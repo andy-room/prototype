@@ -496,30 +496,83 @@ const navIco = k => `<span class="ni">${I[k].replace('class="ic"', 'class="ic l"
 const navSym = k => `<span class="ni"><svg class="l" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${NAV_D[k]}"/>${k === 'career' ? '<path d="M6.5 3.5v17"/>' : ''}</svg><svg class="f" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="${NAV_D[k]}" fill="${DOMC[k]}" stroke="${DOMC[k]}" stroke-width="1.4" stroke-linejoin="round"/>${k === 'career' ? `<path d="M6.5 3.5v17" stroke="${DOMC[k]}" stroke-width="2" stroke-linecap="round"/>` : ''}</svg></span>`;
 const SYM = k => `<svg class="sym" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">${symShape(k, 12, 12, 10, DOMC[k])}</svg>`;
 /* 세 개념 카드 그림 — 같은 바탕(남색 우주·옅은 격자·별) 위에 각자의 기호가 빛나는 한 장 */
-function artBase(k, inner) {
+function artBase(k, inner, f) {   // 71차: f = 떠 있는 모양(갤럭시 화면 이용 가이드) — 남색 배경판 · 격자 · 그림 속 별 없이 기호 · 빛 · 궤도만
   const c = DOMC[k];
-  return `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice"><defs>
-    <radialGradient id="ab-${k}" cx="50%" cy="50%" r="80%"><stop offset="0" stop-color="#171D3F"/><stop offset=".6" stop-color="#0A0D1F"/><stop offset="1" stop-color="#05060D"/></radialGradient>
-    <radialGradient id="ah-${k}"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset=".5" stop-color="${c}" stop-opacity=".14"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>
-    <pattern id="ag-${k}" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
-    <filter id="af-${k}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>
-    <rect width="400" height="160" fill="url(#ab-${k})"/><g class="a-flow"><rect x="-32" y="-16" width="464" height="192" fill="url(#ag-${k})"/>${stars(k.length * 7 + 3, 55, .45)}${stars(k.length * 11 + 5, 14, .35).replace(/cx="([\d.]+)"/g, (m, x) => `cx="${(+x / 400 * 40 + 400).toFixed(1)}"`)}</g>
-    <ellipse class="a-halo" cx="200" cy="80" rx="130" ry="66" fill="url(#ah-${k})"/>
+  if (f) inner = inner.replace(/#af-${k}\)/g, `#af-${k}-f)`);
+  const K = f ? k + '-f' : k;
+  return `<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid ${f ? 'meet' : 'slice'}"><defs>
+    <radialGradient id="ab-${K}" cx="50%" cy="50%" r="80%"><stop offset="0" stop-color="#171D3F"/><stop offset=".6" stop-color="#0A0D1F"/><stop offset="1" stop-color="#05060D"/></radialGradient>
+    <radialGradient id="ah-${K}"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset=".5" stop-color="${c}" stop-opacity=".14"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>
+    <pattern id="ag-${K}" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
+    <filter id="af-${K}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+    ${f ? '' : `<rect width="400" height="160" fill="url(#ab-${K})"/><g class="a-flow"><rect x="-32" y="-16" width="464" height="192" fill="url(#ag-${K})"/>${stars(k.length * 7 + 3, 55, .45)}${stars(k.length * 11 + 5, 14, .35).replace(/cx="([\d.]+)"/g, (m, x) => `cx="${(+x / 400 * 40 + 400).toFixed(1)}"`)}</g>`}
+    <ellipse class="a-halo" cx="200" cy="80" rx="130" ry="66" fill="url(#ah-${K})"/>
     <g fill="none" stroke="#fff" stroke-opacity=".1"><circle cx="200" cy="80" r="46"/><circle cx="200" cy="80" r="72" stroke-dasharray="2 5"/></g>
     <g class="a-rip" fill="none" stroke="${c}" stroke-width="1.5"><circle cx="200" cy="80" r="30" vector-effect="non-scaling-stroke"/><circle cx="200" cy="80" r="30" vector-effect="non-scaling-stroke"/></g>${inner}</svg>`;
 }
 const glowSym = (k, r) => `<g class="a-core"><g class="a-glow" filter="url(#af-${k})" opacity=".85">${symShape(k, 200, 80, r * 1.05, DOMC[k])}</g>${symShape(k, 200, 80, r, DOMC[k])}</g>`;
 const sat = (k, pts, r, op = .55) => `<g class="a-sat">${pts.map(([x, y]) => `<path d="M200 80L${x} ${y}" stroke="#fff" stroke-opacity=".16"/>`).join('') + pts.map(([x, y], i) => `<g opacity="${i % 2 ? op : 1}">${symShape(k, x, y, r, DOMC[k])}</g>`).join('')}</g>`;
-const artSkill = () => artBase('skill', sat('skill', [[118, 44], [104, 112], [286, 40], [300, 116], [246, 140], [156, 22]], 7) + glowSym('skill', 26));   // 번개 육각형이 중심, 이어진 작은 스킬들
-const artContent = () => artBase('content', sat('content', [[124, 50], [116, 114], [284, 46], [292, 110]], 7) + glowSym('content', 24));
-const artCareer = () => artBase('career', `<path d="M70 140L118 118 160 104 200 80" fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="3 5"/>${[[70, 140], [118, 118], [160, 104]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="${DOMC.career}"/><circle cx="${x}" cy="${y}" r="9" fill="${DOMC.career}" fill-opacity=".18"/>`).join('')}` + sat('career', [[290, 42], [300, 114]], 7) + glowSym('career', 24));
-function introSec() {
-  if (S.introOff) return '';
-  const items = [['skill', '스킬', INTRO_IMG.skill ? `<img src="${INTRO_IMG.skill}" alt="">` : artSkill(), '스킬로 성장을 확인해요', '배운 만큼 스킬 포인트가 쌓여요. 스킬 갤럭시에서 스킬·콘텐츠·커리어가 어떻게 이어지는지 볼 수 있어요.', 'skills', '스킬 둘러보기'],
+const artSkill = f => artBase('skill', sat('skill', [[118, 44], [104, 112], [286, 40], [300, 116], [246, 140], [156, 22]], 7) + glowSym('skill', 26), f);   // 번개 육각형이 중심, 이어진 작은 스킬들
+const artContent = f => artBase('content', sat('content', [[124, 50], [116, 114], [284, 46], [292, 110]], 7) + glowSym('content', 24), f);
+const artCareer = f => artBase('career', `<path d="M70 140L118 118 160 104 200 80" fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="3 5"/>${[[70, 140], [118, 118], [160, 104]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="${DOMC.career}"/><circle cx="${x}" cy="${y}" r="9" fill="${DOMC.career}" fill-opacity=".18"/>`).join('')}` + sat('career', [[290, 42], [300, 114]], 7) + glowSym('career', 24), f);
+const introItems = () => [['skill', '스킬', INTRO_IMG.skill ? `<img src="${INTRO_IMG.skill}" alt="">` : artSkill(), '스킬로 성장을 확인해요', '배운 만큼 스킬 포인트가 쌓여요. 스킬 갤럭시에서 스킬·콘텐츠·커리어가 어떻게 이어지는지 볼 수 있어요.', 'skills', '스킬 둘러보기'],
     ['content', '콘텐츠', INTRO_IMG.content ? `<img src="${INTRO_IMG.content}" alt="">` : artContent(), `${TOTAL.toLocaleString()}개 콘텐츠로 배워요`, '강의마다 키워 주는 스킬이 붙어 있어요. 필요한 스킬부터 골라 들을 수 있어요.', 'contents', '콘텐츠 보기'],
     ['career', '커리어', INTRO_IMG.career ? `<img src="${INTRO_IMG.career}" alt="">` : artCareer(), '커리어를 목표로 정해요', '마이커리어를 정하면 필요한 스킬과 같은 목표의 학습자가 많이 듣는 콘텐츠를 추천해요.', 'careers', '커리어 찾기']];
+function introSec() {
+  if (S.introOff) return '';
+  const items = introItems();
   return `<section class="sec intro"><div class="sec-h"><div><h2>${S.auth ? 'HU를 이렇게 쓰면 좋아요' : 'HU가 처음이세요? 세 가지만 알면 돼요'}</h2></div><button class="lk" id="introX">닫기</button></div>
     <div class="intro-grid">${items.map(([key, k, art, t, d, h, b], i) => `<article class="ic3" style="--dc:${DOMC[key]}"><div class="art">${art}</div><div class="ib"><span class="eb" style="color:${DOMC[key]}">${String(i + 1).padStart(2, '0')} · ${k}</span><h3>${t}</h3><p>${d}</p><a class="btn line sm" href="#${h}">${b}</a></div></article>`).join('')}</div></section>`;
+}
+/* 70차: 로그인 전 갤럭시 화면(#galaxy) — 들어오면 먼저 홈 'HU가 처음이세요?' 세 장(스킬 · 콘텐츠 · 커리어)을 갤럭시 이용 안내로 한 장씩 보여 줌.
+   건너뛰기 · 이전/다음 · 아래 점(인디케이터, 눌러서 이동) · 좌우 밀기 · ←/→ · Esc(건너뛰기). 마지막 장 '갤럭시 시작하기' 또는 건너뛰면 갤럭시로(다시 불러오기 전까지는 다시 안 뜸) */
+function gxIntro(show) {
+  const box = document.getElementById('gx'); let el = document.getElementById('gxIntro');
+  if (!show) { if (el) el.remove(); try { box.querySelector('iframe').contentDocument.documentElement.classList.remove('hu-intro'); } catch (e) {} return; }
+  if (el) return;
+  const FA = { skill: artSkill, content: artContent, career: artCareer };   // 71차: 배경판 없이 떠 있는 그림
+  const items = introItems().map(x => { const y = [...x]; if (!INTRO_IMG[y[0]]) y[2] = FA[y[0]](true); return y; }); let i = 0;
+  const heroHide = on => { try { box.querySelector('iframe').contentDocument.documentElement.classList.toggle('hu-intro', on); } catch (e) {} };
+  heroHide(true);
+  box.insertAdjacentHTML('beforeend', `<div class="gx-intro" id="gxIntro" role="dialog" aria-label="스킬 갤럭시 이용 안내">
+    <div class="gi-top"><span class="gi-eb">HU가 처음이세요? 세 가지만 알면 돼요</span><button class="gi-skip" data-gi="skip">건너뛰기</button></div>
+    <div class="gi-view"><div class="gi-track">${items.map(([key, k, art, t, d], n) => `<section class="gi-slide" style="--dc:${DOMC[key]}" aria-hidden="${n ? 'true' : 'false'}"><div class="gi-art">${art}</div><div class="gi-tx"><span class="gi-k">${String(n + 1).padStart(2, '0')} · ${k}</span><h2>${t}</h2><p>${d}</p></div></section>`).join('')}</div></div>
+    <div class="gi-nav"><button class="gi-arr" data-gi="prev" aria-label="이전">${I.left}</button><div class="gi-dots">${items.map((_, n) => `<button data-gi="${n}" aria-label="${n + 1}번째 안내"></button>`).join('')}</div><button class="gi-arr" data-gi="next" aria-label="다음">${I.right}</button></div>
+    <button class="btn gi-go" data-gi="done">갤럭시 시작하기 ${I.right}</button>
+  </div>`);
+  el = document.getElementById('gxIntro');
+  const draw = () => { el.querySelector('.gi-track').style.transform = `translateX(${-i * 100}%)`; el.querySelectorAll('.gi-slide').forEach((x, n) => x.setAttribute('aria-hidden', n !== i)); el.querySelectorAll('.gi-dots button').forEach((x, n) => x.classList.toggle('on', n === i));
+    el.querySelector('[data-gi="prev"]').disabled = i === 0; const last = i === items.length - 1; el.classList.toggle('last', last); };
+  const close = () => { S.gxIntroDone = true; removeEventListener('keydown', key); heroHide(false); el.classList.add('out'); setTimeout(() => el.remove(), 320); gxCold(current[0] === 'galaxy' && !S.auth); };
+  const to = n => { i = Math.max(0, Math.min(items.length - 1, n)); draw(); };
+  const key = e => { if (!document.getElementById('gxIntro')) return removeEventListener('keydown', key); if (e.key === 'ArrowRight') to(i + 1); else if (e.key === 'ArrowLeft') to(i - 1); else if (e.key === 'Escape') close(); };
+  addEventListener('keydown', key);
+  el.addEventListener('click', e => { const b = e.target.closest('[data-gi]'); if (!b) return; const v = b.dataset.gi;
+    if (v === 'skip' || v === 'done') close(); else if (v === 'prev') to(i - 1); else if (v === 'next') { if (i === items.length - 1) close(); else to(i + 1); } else to(+v); });
+  let x0 = null; const vw = el.querySelector('.gi-view');   // 좌우로 밀어 넘기기
+  vw.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  vw.addEventListener('pointerup', e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 40) to(i + (d < 0 ? 1 : -1)); });
+  draw();
+}
+/* 70차: 로그인 전 갤럭시 화면 — 이용 안내가 끝나면(아무것도 고르지 않은 상태) 갤럭시 오른쪽 패널 자리에 처음 온 사람이 할 일 안내 +
+   '지금 시작하기 좋은 커리어' · '요즘 많이 보는 스킬'(로그인 전 홈에서 옮겨 옴). 항목을 누르면 그 커리어 · 스킬 상세. 갤럭시 가운데 안내 문구는 패널만큼 왼쪽으로 */
+const GX_COLD_CR = ['팀장', '데이터 분석가', '서비스 기획자', '퍼포먼스 마케터', 'HRD 담당자', 'UX 디자이너', 'AI 기획자', '프로젝트 매니저'];
+function gxCold(show) {
+  const box = document.getElementById('gx'); let el = document.getElementById('gxCold');
+  try { const d = box.querySelector('iframe').contentDocument; d.documentElement.classList.toggle('hu-gpanel', !!show); } catch (e) {}
+  if (!show) { if (el) el.remove(); return; }
+  if (el) return;
+  const crs = careersTo(GX_COLD_CR, 8), sks = guestSkills().slice(0, 8);
+  const row = (go, ico, nm, why) => `<button class="gc-it" data-gcgo="${go}"><span class="gc-ic">${ico}</span><span class="gc-tx"><b>${nm}</b><small>${why}</small></span>${I.right}</button>`;
+  box.insertAdjacentHTML('beforeend', `<aside class="gx-cold" id="gxCold" aria-label="처음 시작하기 안내">
+    <div class="gc-h"><span class="gc-eb">처음 오셨나요?</span><h2>갤럭시를 이렇게 시작해 보세요</h2></div>
+    <ol class="gc-steps"><li><b>목표 커리어 고르기</b><span>관심 있는 커리어를 눌러 필요한 스킬을 확인해요</span></li><li><b>스킬 살펴보기</b><span>많이 보는 스킬에서 바로 배울 콘텐츠를 찾아요</span></li><li><b>로그인하고 내 갤럭시 만들기</b><span>목표를 정하면 내 스킬이 갤럭시에 쌓여요</span></li></ol>
+    <button class="btn gc-login" data-gcgo="login">로그인하고 시작하기 ${I.right}</button>
+    <section class="gc-sec"><h3>지금 시작하기 좋은 커리어</h3>${crs.map(c => row('careers/' + encodeURIComponent(c.k), CI(c.tags[0], 22), esc(c.k), `${esc(c.fam)} 직군 · 필요 스킬 ${c.pool.length}개`)).join('')}</section>
+    <section class="gc-sec"><h3>요즘 많이 보는 스킬</h3>${sks.map(k => row('skills/' + encodeURIComponent(k.k), FI(k.g, 22), esc(k.k), `${esc(k.fam)} 스킬`)).join('')}</section>
+  </aside>`);
+  el = document.getElementById('gxCold');
+  el.addEventListener('click', e => { const b = e.target.closest('[data-gcgo]'); if (b) go(b.dataset.gcgo); });
 }
 function bindIntro() { const x = document.getElementById('introX'); if (x) x.onclick = () => { S.introOff = true; x.closest('.intro').remove(); }; }
 
@@ -530,12 +583,16 @@ function renderChrome(page) {
   const now = new Date(), hhmm = now.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
   document.getElementById('top').innerHTML = `<a class="brand" href="#${authed ? 'home' : 'guest'}"><i>HU</i><b>HUNET<br>UNIVERSITY</b></a>
     <label class="tsearch">${I.search}<input id="gq" placeholder="원하는 콘텐츠를 검색해 보세요" autocomplete="off" value="${page === 'search' ? esc(S.q) : ''}"><div class="ac-box" id="acBox"></div></label><button class="tcancel" data-mcancel>취소</button>
-    <div class="tright"><a class="pc" href="javascript:void 0">HU Plus</a><a class="pc" href="javascript:void 0">기업교육 ↗</a><button class="tm" data-msearch aria-label="검색">${I.search}</button>${authed ? `<button class="tm" data-mpanel="noti" aria-label="알림">${navIco('bell')}<em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em></button><button class="tm tm-av" data-mdash aria-label="마이 대시보드"><img src="${AV}" alt=""></button>` : `${ilBtn()}<a class="btn ink sm" href="#login">로그인</a>`}${authed ? ilBtn() : ''}</div>`;   // 비로그인: 로그인 버튼이 맨 오른쪽
+    <div class="tright"><a class="pc" href="javascript:void 0">HU Plus</a><a class="pc" href="javascript:void 0">기업교육 ↗</a><button class="tm" data-msearch aria-label="검색">${I.search}</button>${authed ? `<button class="tm" data-mpanel="noti" aria-label="알림">${navIco('bell')}<em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em></button><button class="tm tm-av" data-mdash aria-label="마이클래스"><img src="${AV}" alt=""></button>` : `${ilBtn()}<a class="btn ink sm" href="#login">로그인</a>`}${authed ? ilBtn() : ''}</div>`;   // 비로그인: 로그인 버튼이 맨 오른쪽
   // 63차: 왼쪽 메뉴(모바일 아래 메뉴)에서 커리어 · 스킬을 뺌 — 스킬 · 커리어 상세는 스킬 갤럭시 패널 · 홈 · 검색 · 상세 페이지 안 링크로 들어감(목록 화면 #skills · #careers는 그대로 있음)
   // 64차: 홈을 빼고(로고가 홈) 맨 위에 '갤럭시'(#galaxy — 콘텐츠 칸을 스킬 갤럭시로 채운 화면). 마이클래스는 왼쪽 메뉴에서 빼고(맨 위 프로필이 마이클래스) 모바일 아래 메뉴에만(.mo)
   const nav = [['galaxy', '#galaxy', 'orbit', '갤럭시'], ['contents', '#contents', 'play', '콘텐츠'], ['myclass', authed ? '#myclass' : '#login', 'myclass', '마이클래스'], ['premium', '#premium', 'premium', '프리미엄']];
   document.getElementById('lnb').innerHTML = `<div class="lp on ${lpCur() ? 'cur' : ''}"><button class="lp-btn" id="lpBtn" aria-label="${authed ? '마이클래스' : '로그인'}"><img class="lp-av" src="${authed ? AV : AV_DEF}" alt=""><span>${authed ? NAME : '로그인'}</span></button></div>` + nav.map(([k, h, icn, l], i) => { const d = NAVDOM[k]; return `<a href="${h}" class="${on === k ? 'on' : ''} ${k === 'premium' ? 'pc' : k === 'myclass' ? 'mo' : ''}" ${d ? `data-dom="${d}"` : ''}>${d ? navSym(d) : navIco(icn)}<span>${l}</span></a>`; }).join('') + `<hr><a class="pc ${authed && S.panel === 'noti' ? 'on' : ''}" href="javascript:void 0" data-panel="noti">${navIco('bell')}<span>알림</span><em class="nbadge" ${authed && unread() ? '' : 'hidden'}>${unread()}</em></a><a class="pc ${authed && S.panel === 'set' ? 'on' : ''}" href="javascript:void 0" data-panel="set">${navIco('gear')}<span>설정</span></a>`;
   document.querySelectorAll('.lnb [data-panel]').forEach(a => a.onclick = e => { e.preventDefault(); openPanel(a.dataset.panel); });
+  if (page === 'galaxy' && vp() !== 'mo') {   // 71차: 갤럭시 화면에서는 왼쪽 메뉴 뒤에도 갤럭시와 같은 흘러가는 별(밀도는 넓이에 맞춰, 큰 구 윤곽선 없이) — 메뉴까지 갤럭시의 한 영역처럼
+    const lnb = document.getElementById('lnb'); lnb.insertAdjacentHTML('afterbegin', '<canvas class="au-sky lnb-sky" aria-hidden="true"></canvas>');
+    skyRun(lnb.querySelector('.lnb-sky'), { net: false, n: Math.max(16, Math.round(300 * lnb.clientWidth * innerHeight / (1600 * 1000))) });
+  }
   const top = document.getElementById('top');   // 모바일 위쪽 바: 검색(누르면 바 전체가 검색 칸) · 알림 · 프로필(마이 대시보드 서랍)
   top.querySelector('[data-msearch]').onclick = () => { document.body.classList.add('m-search'); document.getElementById('gq').focus(); };
   top.querySelector('[data-mcancel]').onclick = () => { document.body.classList.remove('m-search'); document.getElementById('acBox').classList.remove('on'); };
@@ -579,7 +636,7 @@ const fold = (key, label, body, extra = '') => `<section class="ds ${S.open[key]
 /* 화면 폭: PC(1200~) = 지금 틀 그대로 · 태블릿(768~1199) = 왼쪽 메뉴 + 서랍형 마이 대시보드 · 모바일(~767) = 아래 탭 + 전체 화면 서랍 */
 const vp = () => innerWidth >= 1200 ? 'pc' : innerWidth >= 768 ? 'tab' : 'mo';
 const wide = () => vp() === 'pc';   // 접기·크게 보기는 PC에서만(태블릿·모바일은 서랍으로 연다)
-const dclose = `<button class="dtog dx" data-dclose aria-label="마이 대시보드 닫기">${I.close}</button>`;
+const dclose = `<button class="dtog dx" data-dclose aria-label="마이클래스 닫기">${I.close}</button>`;
 function dovSet(on) {   // 태블릿·모바일: 마이 대시보드 서랍 열기·닫기
   S.dov = !!on; const b = document.body;
   if (!b.classList.contains('dov-anim')) { b.classList.add('dov-anim'); void document.getElementById('dash').offsetWidth; }
@@ -633,7 +690,7 @@ const NOTI = [
   { id: 'n6', type: '공지', title: '12월 HU 정기 점검 안내', time: '11.20', read: true,
     body: ['12월 3일(수) 02:00~05:00에 서비스 점검이 있어요. 점검 중에는 학습과 수강 신청을 이용할 수 없어요.', '점검이 끝나면 학습 기록은 그대로 이어져요.'] },
   { id: 'n7', type: '이벤트', title: '연말 학습 챌린지 — 30일 연속 학습하면 배지를 드려요', time: '11.18', read: true,
-    body: ['12월 한 달 동안 매일 10분 이상 학습하면 「꾸준함」 스킬 배지를 드려요.', '참여는 자동이에요. 마이 대시보드의 연속 학습 일수로 확인할 수 있어요.'] },
+    body: ['12월 한 달 동안 매일 10분 이상 학습하면 「꾸준함」 스킬 배지를 드려요.', '참여는 자동이에요. 마이클래스의 연속 학습 일수로 확인할 수 있어요.'] },
 ];
 const NOTI_IC = { 학습: 'time', 추천: 'star', 스킬: 'skill', 수강: 'myclass', 커리어: 'career', 공지: 'bell', 이벤트: 'premium' };
 S.panel = 'dash'; S.nf = '전체'; S.set = { remind: true, rec: true, point: true, mkt: false, daily: '30분', autoplay: true, caption: false, theme: '라이트', font: '보통', open: true };
@@ -652,7 +709,7 @@ function openPanel(p, fromDash = false) {   // 알림·설정을 누르면 대�
   syncLnbPanel();
 }
 function syncLnbPanel() { const lp = document.querySelector('.lp'); if (lp) lp.classList.toggle('cur', lpCur()); document.querySelectorAll('.lnb [data-panel]').forEach(a => a.classList.toggle('on', S.auth && S.panel === a.dataset.panel)); const b = document.querySelector('.lnb .nbadge'); if (b) { const n = unread(); b.textContent = n; b.hidden = !n || !S.auth; } }
-const panelHead = (t, right = '') => `${S.pfrom ? `<button class="pback" data-panel-go="dash">${I.left}<span>마이 대시보드</span></button>` : ''}<div class="dh"><div class="dh-l"><h2>${t}</h2></div><span class="dh-r">${right}${wide() ? `<button class="dtog" data-dmode="closed" title="접기" aria-label="패널 접기">${I.left}</button>` : dclose}</span></div>`;
+const panelHead = (t, right = '') => `${S.pfrom ? `<button class="pback" data-panel-go="dash">${I.left}<span>마이클래스</span></button>` : ''}<div class="dh"><div class="dh-l"><h2>${t}</h2></div><span class="dh-r">${right}${wide() ? `<button class="dtog" data-dmode="closed" title="접기" aria-label="패널 접기">${I.left}</button>` : dclose}</span></div>`;
 function notiPanel() {
   const F = ['전체', '안 읽음', '학습', '추천', '공지'], cur = current[0] === 'noti' ? (current[1] || NOTI[0].id) : '';
   const list = NOTI.filter(n => S.nf === '전체' || (S.nf === '안 읽음' ? !n.read : S.nf === '공지' ? ['공지', '이벤트'].includes(n.type) : S.nf === '학습' ? ['학습', '수강', '스킬'].includes(n.type) : ['추천', '커리어'].includes(n.type)));
@@ -702,8 +759,8 @@ function nudgeRun() {
 }
 const logoutBtn = `<button class="logout" data-logout>${I.logout}로그아웃</button>`;
 const dashCtl = () => `<span class="dh-r">${S.dash === 'full'
-  ? `<button class="dtog" data-dmode="open" title="기본 크기로" aria-label="마이 대시보드 기본 크기로">${I.shrink}</button>`
-  : `<button class="dtog" data-dmode="full" title="크게 보기" aria-label="마이 대시보드 크게 보기">${I.expand}</button>`}<button class="dtog" data-dmode="closed" title="접기" aria-label="마이 대시보드 접기">${I.left}</button></span>`;
+  ? `<button class="dtog" data-dmode="open" title="기본 크기로" aria-label="마이클래스 기본 크기로">${I.shrink}</button>`
+  : `<button class="dtog" data-dmode="full" title="크게 보기" aria-label="마이클래스 크게 보기">${I.expand}</button>`}<button class="dtog" data-dmode="closed" title="접기" aria-label="마이클래스 접기">${I.left}</button></span>`;
 /* 60차: 학습 현황 기간 탭(이번 주 · 이번 달 · 올해)마다 다른 예시 값(시안용) — 누르면 네 칸만 바뀜 */
 const PERIOD_ST = { '이번 주': [6.4, 3, '1,240', 5], '이번 달': [23.5, 8, '2,860', 12], '올해': [142, 41, '4,180', 21] };
 const tilesHTML = (anim) => { const [t, d, p, k] = PERIOD_ST[S.period] || PERIOD_ST['이번 주'];
@@ -991,13 +1048,15 @@ function gxBridge(f) {
     + 'html.hu-mini .top,html.hu-mini .trailbar,html.hu-mini #panel,html.hu-mini .legend,html.hu-mini .hint,html.hu-mini .viewseg,html.hu-mini .tidybtn,html.hu-mini .gauge,html.hu-mini .nudge,html.hu-mini .resume,html.hu-mini .hero,html.hu-mini .tiltbadge{display:none!important}'
     + 'html.hu-prev #panel,html.hu-prev .trailbar,html.hu-prev .hint,html.hu-prev .viewseg,html.hu-prev .tidybtn,html.hu-prev .nudge,html.hu-prev .resume,html.hu-prev .tip{display:none!important}html.hu-prev .app{grid-template-rows:minmax(0,1fr)!important}html.hu-prev .stage{height:100%!important}html.hu-prev .legend{pointer-events:none}'   // 모바일 미리보기: 패널·도구 없이 지도와 범례만(누르면 전체 화면)
     + 'html.hu-mo .hint{top:100px!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.hu-mo .legend{left:12px!important;right:12px!important}html.hu-mo .chip{height:28px!important;padding:0 10px!important;font-size:12px!important}html.hu-mo .trailbar{padding:8px 12px!important}html.hu-mo .panel{height:min(78dvh,calc(100% - 56px))!important}';   // 모바일 전체 화면: 안내 문구는 정리하기 줄 아래로(노드를 가리지 않게), 범례 칩은 작게
-  st.textContent += 'html.hu-guest .scene,html.hu-guest #sEdges,html.hu-guest .legend,html.hu-guest .picker,html.hu-guest .uilayer,html.hu-guest .gauge,html.hu-guest .tiltbadge,html.hu-guest .lens,html.hu-guest .tip,html.hu-guest .trailbar{display:none!important}'
+  st.textContent += 'html.hu-intro .app.guest .hero{opacity:0!important;pointer-events:none}'   // 71차: 이용 가이드가 떠 있는 동안 가운데 로그인 문구 숨김
+    + 'html.hu-gpanel .app.guest .hero{left:calc(50% - 180px)!important}'   // 70차: 오른쪽 처음 시작하기 패널(360px)만큼 가운데 안내 문구를 왼쪽으로
+    + 'html.hu-guest .scene,html.hu-guest #sEdges,html.hu-guest .legend,html.hu-guest .picker,html.hu-guest .uilayer,html.hu-guest .gauge,html.hu-guest .tiltbadge,html.hu-guest .lens,html.hu-guest .tip,html.hu-guest .trailbar{display:none!important}'
     + 'html.hu-guest .app.guest .hero{top:50%!important;transform:translate(-50%,-50%)!important;text-align:center;animation:none!important}html.hu-guest .hero-h{font-size:clamp(22px,2.4vw,30px)!important}html.hu-guest .hero-cta{background:none!important;color:#fff!important;height:auto!important;padding:6px 2px!important;border-radius:0!important;text-decoration:underline;text-underline-offset:6px;text-decoration-color:rgba(255,255,255,.45)}html.hu-guest .hero-cta::after{content:" →"}html.hu-guest .hero-cta:hover{text-decoration-color:#fff}'
     + 'html.hu-guest .hero-eyebrow{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.1);font-size:14px;font-weight:700;letter-spacing:0;color:#C9D3FF}html.hu-guest .hero-h{margin-top:14px;font-weight:700!important;letter-spacing:-.01em}html.hu-guest .hero-sub{color:rgba(255,255,255,.72)}html.hu-guest .hero-cta{font-weight:700!important;letter-spacing:0}html.hu-guest .hero-cta::after{content:"›";display:inline-block;margin-left:12px;font-size:1.25em;line-height:1;vertical-align:-1px;text-decoration:none}';   // 32차: 펼친 갤럭시 안내 문구 = 접힌 배너와 같은 스타일(알약 머리말 · 굵게 700 제목 · 72% 흰 설명 · 밑줄 글자 + ›), 크기는 그대로   // 로그인 전: 흐르는 우주 배경 + 가운데 안내 문구·흰 버튼만
   d.documentElement.classList.toggle('hu-guest', !S.auth);
   [60, 400].forEach(t => setTimeout(() => { try { f.contentWindow.dispatchEvent(new Event('resize')); } catch (e) {} }, t));   // 머리 줄을 숨긴 뒤 별 배경을 칸 높이에 맞춰 다시 그리게
   d.documentElement.classList.toggle('hu-mini', document.getElementById('gx').classList.contains('gx-mini'));
-  d.head.appendChild(st); gxSync();
+  d.head.appendChild(st); gxSync(); d.documentElement.classList.toggle('hu-gpanel', !!document.getElementById('gxCold')); d.documentElement.classList.toggle('hu-intro', !!document.getElementById('gxIntro'));
   d.querySelectorAll('.trail-actions .icon-btn').forEach(b => { if (!b.title) b.title = (b.textContent.trim() || b.getAttribute('aria-label') || '').split(' — ')[0]; });   // 38차: 지도가 좁으면 아이콘만 보이므로 이름을 말풍선으로
   // 로그인은 HU 흐름(#login → 온보딩)으로 보낸다
   d.addEventListener('click', e => { if (e.target.closest('#heroGo,#loginBtn')) { e.preventDefault(); e.stopImmediatePropagation(); go('login'); } }, true);
@@ -1041,12 +1100,8 @@ function renderGuest() {
   const used = new Set();
   const trend = upto(courses('HLAP01419', 'HLSP88622', 'HLAP00417', 'HLSP76039'), 8, ['AI', 'ChatGPT', '생성형', '업무 자동화'], used);
   const free = freeList(courses('HLSP28153', 'HLAP00612', 'HLSP20337', 'HLAP08209'), 8, used);
-  const skills = guestSkills();
-  view.innerHTML = `${mh(`${TOTAL.toLocaleString()}개 콘텐츠로 시작하는 HU`, '배운 만큼 성장이 눈에 보이는 새로운 경험을 만듭니다.', '<a class="btn line" href="#skills">전체 스킬 보기</a><a class="btn ink" href="#login">로그인하고 내 갤럭시 확인하기</a>', 'mh-hero')}
-    ${introSec()}
+  view.innerHTML = `${''/* 70차: 로그인 전 홈 — '7,368개 콘텐츠로 시작하는 HU' 머리말과 세 가지 안내(스킬 · 콘텐츠 · 커리어) 칸을 없앰. 이 안내는 왼쪽 메뉴 '갤럭시' 화면에 들어갈 때 이용 안내로(gxIntro) */}
     <section class="sec">${secR('지금 뜨고 있는 콘텐츠', '이번 주 학습자가 가장 많이 늘어난 콘텐츠', 'contents')}${rail(trend.map(c => card(c)))}</section>
-    <section class="sec">${secR('지금 시작하기 좋은 커리어', '', 'careers')}${rail(careersTo(['팀장', '데이터 분석가', '서비스 기획자', '퍼포먼스 마케터', 'HRD 담당자', 'UX 디자이너', 'AI 기획자', '프로젝트 매니저'], 8).map(c => careerCard(c)))}</section>
-    <section class="sec">${secR('요즘 많이 보는 스킬', '', 'skills')}${rail(skills.map(k => skillCard(k)))}</section>
     <section class="sec">${secR('무료 콘텐츠', '로그인 없이 바로 볼 수 있어요', 'contents')}${rail(free.map(c => card(c)))}</section>
     <section class="sec">${secR('프리미엄 과정', '학위·자격 수준의 심화 과정', 'premium')}${rail(PREM.slice(0, 8).map(premCard))}</section>
     ${plusSec()}`;
@@ -1408,7 +1463,7 @@ function renderMyclass() {
   const tabs = MC_TABS;
   const T = S.mcTab || '학습 중';
   const data = mcData(T, S.fresh);
-  view.innerHTML = `${mh(`마이클래스 · ${T} ${data.length}개`, wide() ? '왼쪽 마이 대시보드와 함께 나의 학습을 관리해요' : '프로필을 누르면 마이 대시보드에서 학습 현황을 함께 볼 수 있어요')}
+  view.innerHTML = `${mh(`마이클래스 · ${T} ${data.length}개`, vp() !== 'mo' ? '왼쪽 맨 위 프로필을 누르면 마이클래스에서 학습 현황과 함께 볼 수 있어요' : '위쪽 프로필을 누르면 마이클래스에서 학습 현황을 함께 볼 수 있어요')}
     <section class="sec list"><div class="bar-f"><div class="pills">${tabs.map(t => `<button class="pill ${T === t ? 'on' : ''}" data-mc="${t}">${PT(t)}</button>`).join('')}</div><div class="pills"><button class="pill sm">최근 학습순 ${I.down}</button></div></div>
     ${data.length ? `<div class="cards">${data.map(([cd, p]) => card(course(cd), T === '관심 목록' ? {} : { prog: p, right: `<span class="pr">${p}<small>%</small></span>` })).join('')}</div>` : `<div class="nores">아직 ${T} 항목이 없어요. 홈의 추천에서 첫 강의를 골라 보세요.</div>`}</section>`;
   view.querySelectorAll('[data-mc]').forEach(b => b.onclick = () => { S.mcTab = b.dataset.mc; renderMyclass(); });
@@ -1416,17 +1471,17 @@ function renderMyclass() {
 
 /* 로그인·맵 만드는 중 화면 배경 — 스킬 갤럭시(skill-galaxy-v2 새 스타일·다크)의 '흘러가는 별 공간'과 같은 그림·움직임 */
 function skyMount() { document.querySelectorAll('canvas.au-sky:not([data-on])').forEach(skyRun); }
-function skyRun(cv) {
+function skyRun(cv, o = {}) {   // 71차: o.n = 별 개수(기본 300), o.net = false면 큰 구 윤곽선 없이(좁은 왼쪽 메뉴용)
   cv.dataset.on = '1';
-  const ctx = cv.getContext('2d'), st = [], N = 300, TN = ['255,255,255', '236,238,242', '210,214,222'];
+  const ctx = cv.getContext('2d'), st = [], N = o.n || 300, TN = ['255,255,255', '236,238,242', '210,214,222'];
   let w = 0, h = 0, dust = null, last = performance.now();
   for (let i = 0; i < N; i++) { const z = Math.pow(Math.random(), 1.8) * .9 + .1; st.push({ x: Math.random(), y: Math.random(), z, tw: Math.random() * 6.28, ci: i, big: i % 29 === 0 }); }
   function makeNet() {   // 큰 구 윤곽과 고운 입자 — 한 번 그려 두고 매 프레임 바닥에 깐다
     const dpr = Math.min(2, devicePixelRatio || 1), c = document.createElement('canvas'); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
     const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const ink = 'rgba(255,255,255,', cx = w * .47, cy = h * .5, R = Math.max(w, h) * .6; g.lineWidth = 1;
-    g.strokeStyle = ink + '.07)'; g.beginPath(); g.ellipse(cx, cy, R, R * .96, 0, 0, Math.PI * 2); g.stroke();
-    g.strokeStyle = ink + '.045)'; g.beginPath(); g.ellipse(cx, cy, R * .5, R * .96, 0, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.ellipse(cx, cy, R, R * .34, 0, 0, Math.PI * 2); g.stroke();
+    if (o.net !== false) { g.strokeStyle = ink + '.07)'; g.beginPath(); g.ellipse(cx, cy, R, R * .96, 0, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = ink + '.045)'; g.beginPath(); g.ellipse(cx, cy, R * .5, R * .96, 0, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.ellipse(cx, cy, R, R * .34, 0, 0, Math.PI * 2); g.stroke(); }
     const n = Math.round(w * h / 110); for (let i = 0; i < n; i++) { g.fillStyle = ink + (Math.random() * .035).toFixed(3) + ')'; g.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
     dust = c;
   }
@@ -1675,7 +1730,7 @@ const savedOn = k => k.startsWith('s:') ? S.liked.has(k.slice(2)) : k.startsWith
 
 /* ---------- 라우팅 ---------- */
 let current = ['guest', ''];
-function renderAll() { const [page, arg] = current; document.body.classList.toggle('gx-page', page === 'galaxy'); renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); ROUTES[page](arg); mountGalaxy(page === 'home' || page === 'guest' || page === 'galaxy'); }
+function renderAll() { const [page, arg] = current; document.body.classList.toggle('gx-page', page === 'galaxy'); renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); ROUTES[page](arg); mountGalaxy(page === 'home' || page === 'guest' || page === 'galaxy'); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone); gxCold(page === 'galaxy' && !S.auth && !!S.gxIntroDone); }
 /* 64차: 갤럭시 화면(#galaxy) — 홈 맨 위와 같은 스킬 갤럭시(iframe 그대로, 탐색 위치 유지)를 콘텐츠 칸 높이만큼 채움. 아래 추천 목록 없음 */
 function renderGalaxyPage() { view.innerHTML = ''; }
 /* 66차: 마이 대시보드 화면(#dashboard, 왼쪽 맨 위 프로필) — 마이 대시보드를 콘텐츠 칸까지 크게 펼친 모양(크게 보기와 같은 화면). 다른 메뉴로 가면 원래 대시보드로 돌아감.

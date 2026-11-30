@@ -2001,3 +2001,138 @@ body.dash-full .dash>.fd{animation:pgIn .32s cubic-bezier(.22,.9,.25,1) both}
 .mc-done{font-size:var(--fs-s);font-weight:var(--font-bold);color:#0E7A47}
 .mc-cert{height:32px;padding:0 12px;font-size:var(--fs-s);white-space:nowrap}
 @media (min-width:1301px){ .mc-box .minis2 .mblock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--spacing-6)} }
+
+/* 70차: 갤럭시 화면(#galaxy, 왼쪽 메뉴 '갤럭시') = 전체 화면 갤럭시 + 왼쪽 메뉴(PC · 태블릿). 위쪽 바 · 'Skill Galaxy' 제목 줄 · 둥근 모서리 없이
+   갤럭시가 화면 끝까지 채우고, 왼쪽 메뉴는 갤럭시 배경(가장자리 #18181B 안팎)과 이어지는 다크로 — 글자 · 아이콘 반전, 메뉴 동작은 그대로.
+   갤럭시는 같은 iframe이라 가운데 노드 · 오른쪽 패널 등 탐색하던 상태가 그대로 이어짐. 모바일은 그대로(미리보기 → 탐색하기) */
+@media (min-width:768px){
+  body.gx-page{--top:0px}
+  body.gx-page .top,body.gx-page .tool{display:none}
+  body.gx-page .main{padding:0!important;background:#121214;overflow:hidden}
+  body.gx-page #view{display:none}
+  body.gx-page .gx{margin:0;max-width:none}
+  body.gx-page .gx-bar,body.gx-page .gx-grip{display:none!important}
+  body.gx-page #gxF{height:100vh!important;min-height:0;border-radius:0;box-shadow:none;background:#121214}
+  body.gx-page .lnb{background:#17171A;border-right-color:transparent;color-scheme:dark}
+  body.gx-page .lnb a,body.gx-page .lp-btn{color:rgba(255,255,255,.6)}
+  body.gx-page .lnb a:hover,body.gx-page .lnb a.on,body.gx-page .lp-btn:hover,body.gx-page .lp.cur .lp-btn{color:#fff}
+  body.gx-page .lnb a:hover>svg,body.gx-page .lnb a:hover .ni .l{color:#fff}
+  body.gx-page .lnb a.on::before{background:#fff}
+  body.gx-page .lp-av{box-shadow:0 0 0 2px #17171A,0 0 0 3.5px rgba(255,255,255,.85)}
+  body.gx-page .lnb .nbadge{box-shadow:0 0 0 2px #17171A}
+}
+/* 70차: 홈 갤럭시 'Skill Galaxy' 제목 옆 '전체 화면' 버튼 없앰(PC · 태블릿 — 전체 화면은 왼쪽 메뉴 '갤럭시' 화면이 맡음). 모바일은 미리보기 → '탐색하기'라 그대로 */
+@media (min-width:768px){ .gx-b[data-gx="fs"]{display:none!important} }
+
+/* 70차: 로그인 전 갤럭시 화면 — 들어오면 먼저 세 가지 이용 안내(스킬 · 콘텐츠 · 커리어). 갤럭시 위를 덮는 다크 층, 한 장씩 가로로 넘김 */
+body.gx-page .gx{position:relative}
+.gx-intro{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--spacing-6);padding:var(--spacing-10) var(--spacing-8);
+  background:radial-gradient(70% 70% at 50% 45%,#212125 0%,#1A1A1D 55%,#121214 100%);color:#fff;animation:giIn .35s ease both}
+.gx-intro.out{animation:giOut .3s ease both}
+@keyframes giIn{from{opacity:0}}
+@keyframes giOut{to{opacity:0;visibility:hidden}}
+.gi-top{position:absolute;top:var(--spacing-6);left:var(--spacing-8);right:var(--spacing-6);display:flex;align-items:center;justify-content:space-between}
+.gi-eb{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.1);font-size:var(--fs-s);font-weight:var(--font-bold);color:#C9D3FF}
+.gi-skip{height:36px;padding:0 14px;border-radius:10px;font-size:var(--fs-s);color:rgba(255,255,255,.72);cursor:pointer}
+.gi-skip:hover{background:rgba(255,255,255,.08);color:#fff}
+.gi-view{width:min(640px,100%);overflow:hidden;touch-action:pan-y;user-select:none}
+.gi-track{display:flex;transition:transform .45s cubic-bezier(.22,.9,.25,1)}
+.gi-slide{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;gap:var(--spacing-6);text-align:center}
+.gi-art{width:min(560px,100%);aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 24px 60px -24px color-mix(in srgb,var(--dc) 45%,transparent)}
+.gi-art>svg,.gi-art>img{display:block;width:100%;height:100%;object-fit:cover}
+.gi-k{font-size:var(--fs-s);font-weight:var(--font-bold);color:var(--dc)}
+.gi-tx h2{margin-top:var(--spacing-2);font-size:24px;font-weight:700;letter-spacing:-.01em}
+.gi-tx p{max-width:460px;margin:var(--spacing-3) auto 0;font-size:var(--fs-m);line-height:1.6;color:rgba(255,255,255,.72)}
+.gi-nav{display:flex;align-items:center;gap:var(--spacing-5)}
+.gi-arr{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:background .15s,opacity .15s}
+.gi-arr:hover:not(:disabled){background:rgba(255,255,255,.16)}
+.gi-arr:disabled{opacity:.3;cursor:default}
+.gi-arr svg{width:18px;height:18px}
+.gi-dots{display:flex;gap:8px}
+.gi-dots button{width:8px;height:8px;padding:0;border-radius:999px;background:rgba(255,255,255,.28);cursor:pointer;transition:width .3s,background .3s}
+.gi-dots button.on{width:24px;background:#fff}
+.gi-go{height:44px;padding:0 20px;border-radius:12px;background:#fff;color:#121214;font-weight:var(--font-bold);visibility:hidden;opacity:0;transition:opacity .25s}
+.gx-intro.last .gi-go{visibility:visible;opacity:1}
+.gi-go svg{width:16px;height:16px}
+@media (max-width:767px){
+  .gx-intro{padding:var(--spacing-12) var(--spacing-4) var(--spacing-5);gap:var(--spacing-4);border-radius:14px}
+  .gi-top{top:var(--spacing-3);left:var(--spacing-4);right:var(--spacing-3)}
+  .gi-tx h2{font-size:20px}
+  .gi-tx p{font-size:var(--fs-s)}
+}
+@media (prefers-reduced-motion:reduce){ .gx-intro,.gx-intro.out{animation:none} .gi-track{transition:none} }
+
+/* 70차: 로그인 전 갤럭시 화면 오른쪽 '처음 오셨나요?' 패널 — 갤럭시 오른쪽 패널(#18181B, 360px)과 같은 다크. 할 일 3단계 + 로그인 + 시작하기 좋은 커리어 · 많이 보는 스킬(누르면 상세) */
+.gx-cold{display:none}
+@media (min-width:768px){
+  body.gx-page .gx-cold{position:absolute;top:0;right:0;bottom:0;z-index:10;display:flex;flex-direction:column;gap:var(--spacing-5);width:360px;padding:var(--spacing-6) var(--spacing-5) var(--spacing-8);
+    background:#18181B;border-left:1px solid rgba(255,255,255,.07);color:#fff;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent;animation:giIn .35s ease both}
+}
+.gc-eb{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.1);font-size:var(--fs-s);font-weight:var(--font-bold);color:#C9D3FF}
+.gc-h h2{margin-top:var(--spacing-3);font-size:20px;font-weight:700;letter-spacing:-.01em}
+.gc-steps{display:grid;gap:var(--spacing-3);margin:0;padding:0;list-style:none;counter-reset:gc}
+.gc-steps li{position:relative;display:grid;gap:2px;padding-left:36px;counter-increment:gc}
+.gc-steps li::before{content:counter(gc);position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:rgba(255,255,255,.1);font-size:var(--fs-s);font-weight:var(--font-bold);color:#fff;font-family:var(--font-number)}
+.gc-steps b{font-size:var(--fs-m);font-weight:var(--font-bold)}
+.gc-steps span{font-size:var(--fs-s);line-height:1.5;color:rgba(255,255,255,.6)}
+.gc-login{height:44px;border-radius:12px;background:#fff;color:#121214;font-weight:var(--font-bold)}
+.gc-login svg{width:16px;height:16px}
+.gc-sec{display:grid;gap:2px;padding-top:var(--spacing-5);border-top:1px solid rgba(255,255,255,.07)}
+.gc-sec h3{margin-bottom:var(--spacing-2);font-size:var(--fs-s);font-weight:var(--font-bold);color:rgba(255,255,255,.6)}
+.gc-it{display:grid;grid-template-columns:36px minmax(0,1fr) 16px;align-items:center;gap:var(--spacing-3);width:100%;padding:8px;margin:0 -8px;width:calc(100% + 16px);border-radius:10px;text-align:left;color:#fff;cursor:pointer}
+.gc-it:hover{background:rgba(255,255,255,.06)}
+.gc-ic{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08)}
+.gc-tx{min-width:0}
+.gc-tx b{display:block;font-size:var(--fs-s);font-weight:var(--font-bold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-tx small{display:block;margin-top:1px;font-size:var(--fs-s);color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-it>svg{width:16px;height:16px;color:rgba(255,255,255,.35)}
+@media (prefers-reduced-motion:reduce){ body.gx-page .gx-cold{animation:none} }
+.gx-cold>*{flex:none}   /* 70차: 패널이 넘쳐 스크롤될 때 버튼 · 구역이 눌려 납작해지지 않게 */
+@media (max-width:767px){   /* 70차: 모바일은 갤럭시 칸이 낮아 설명이 잘림 → 이용 안내를 화면 전체 층으로 */
+  .gx-intro{position:fixed;inset:0;z-index:95;border-radius:0;padding:var(--spacing-16) var(--spacing-5) var(--spacing-8)}
+  .gi-eb{max-width:calc(100vw - 120px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:28px}
+  .gi-go{width:100%}
+}
+
+/* 71차: 갤럭시 화면 — 넓은 화면에서 갤럭시 칸 최대 폭(#gx 1600px, id 규칙이라 70차 .gx 규칙보다 셈)에 막혀 양옆에 검은 여백이 남던 것 → 왼쪽 메뉴 옆을 끝까지 채움.
+   갤럭시 안 흘러가는 별 배경도 칸 크기를 따라 화면 전체로 다시 그려짐(크기가 바뀌면 iframe에 resize를 보냄) */
+@media (min-width:768px){ body.gx-page #gx{max-width:none;margin:0;width:100%} }
+@media (min-width:768px){   /* 71차: 갤럭시 화면 왼쪽 메뉴 뒤 별(.lnb-sky) — 메뉴 항목은 별 위로 */
+  body.gx-page .lnb{position:relative}
+  body.gx-page .lnb>:not(.lnb-sky){position:relative;z-index:1}
+  body.gx-page .lnb-sky{z-index:0}
+}
+.lnb-sky{display:none}
+@media (min-width:768px){ body.gx-page .lnb-sky{display:block} }
+
+/* 71차: 갤럭시 화면 이용 가이드 — 배경 · 박스 없이 갤럭시 위에 떠 있게. 그림도 남색 판 없이 기호 · 빛 번짐 · 궤도만(뒤로 갤럭시 별이 그대로 흐름).
+   글자가 별 위에서도 읽히게 아주 옅은 글자 그림자만. 모바일은 화면 전체 층이라 어두운 바탕 유지 */
+@media (min-width:768px){
+  .gx-intro{background:none}
+  .gx-intro .gi-tx h2,.gx-intro .gi-tx p,.gx-intro .gi-k{text-shadow:0 1px 12px rgba(0,0,0,.6)}
+}
+.gi-art{aspect-ratio:5/2;border-radius:0;overflow:visible;box-shadow:none}
+.gi-art>svg{overflow:visible}
+.gi-view{overflow:hidden;padding:24px 0;margin:-24px 0}   /* 빛 번짐이 위아래로 잘리지 않게 */
+
+/* 71차: 갤럭시 화면에도 위쪽 바(로고 · 검색 · HU Plus · 기업교육 · 아이런 · 로그인)를 그대로 — 70차에서 숨겼던 것을 되살리고 왼쪽 메뉴와 같은 다크로.
+   갤럭시는 위쪽 바 아래를 화면 끝까지 채움(이용 가이드 · 처음 오셨나요 패널도 그 안에서) */
+@media (min-width:768px){
+  body.gx-page{--top:76px}
+  body.gx-page .top{display:flex;background:#17171A;border-bottom-color:rgba(255,255,255,.06);color:#fff}
+  body.gx-page #gxF{height:calc(100vh - var(--top))!important}
+  body.gx-page .brand i{background:#fff;color:#17171A}
+  body.gx-page .brand b{color:#fff}
+  body.gx-page .top .tsearch{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:rgba(255,255,255,.6)}
+  body.gx-page .top .tsearch input{color:#fff}
+  body.gx-page .top .tsearch input::placeholder{color:rgba(255,255,255,.45)}
+  body.gx-page .top .tsearch.open{background:#fff;color:var(--typography-black-60)}
+  body.gx-page .top .tsearch.open input{color:var(--ink)}
+  body.gx-page .top .tright,body.gx-page .top .tright a{color:rgba(255,255,255,.85)}
+  body.gx-page .top .tright a:hover{color:#fff}
+  body.gx-page .il-btn{color:#fff}
+  body.gx-page .il-face{background:#232327;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  body.gx-page .il-face::after{background:#232327}
+  body.gx-page .top .btn.ink{background:#fff;color:#17171A}
+  body.gx-page .top .tm{color:#fff}
+}
