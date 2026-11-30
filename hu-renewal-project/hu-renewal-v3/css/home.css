@@ -1951,7 +1951,7 @@ body.pk-ov .sec.peeking .cards.icons{grid-template-columns:repeat(auto-fill,minm
 
 /* 60차: 학습 시간 분포 — 고른 기간 안 막대는 많이 한 날일수록 진한 초록(콘텐츠 색), 적게 한 날은 옅은 초록. 기간 밖은 회색 그대로.
    진하기는 JS가 막대마다 --p(옅은 색에 진한 색을 섞는 비율 12~100%)로 줌. 사이트 톤(레드 · 블루 · 보라)을 고르면 그 색으로 */
-.hist{--hist-hi:#0E7A47;--hist-lo:#D3F2E1}
+.hist{--hist-hi:#0050CC;--hist-lo:#D6E6FF}   /* 62차: 초록 → 블루 톤(사이트 블루 톤의 진한 색 #0050CC ~ 옅은 파랑 #D6E6FF) */
 html[data-ac] .hist{--hist-hi:var(--ac-dark);--hist-lo:var(--ac-tint)}
 .hist i.in{background:color-mix(in oklab,var(--hist-hi) var(--p,100%),var(--hist-lo))}
 /* 60차: 이름표(학습 시간 · 스킬 포인트)가 두 줄로 꺾이던 것 — 한 줄 고정, 상자 좌우 여백 16 → 14 · 가운데 선 양옆 16 → 12 */
