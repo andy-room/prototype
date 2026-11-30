@@ -126,7 +126,7 @@ body.dash-full .main{visibility:hidden;padding:0}
 .sec.list .bar-f{margin-top:0;margin-bottom:var(--spacing-6)}
 .sec>.mh{padding:var(--spacing-2) 0}
 .sec-h{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:var(--spacing-4)}
-.sec-h h2{font-size:var(--fs-l);font-weight:var(--font-medium)}
+.sec-h h2{font-size:var(--fs-l);font-weight:var(--font-bold)}   /* 32차: 섹션 제목 h2 = 700(31차 600에서 한 단계 더) */
 .sec-h p{margin-top:4px;font-size:var(--fs-s);color:var(--typography-black-60)}
 .sec-h a{font-size:var(--fs-s);color:var(--typography-black-60);white-space:nowrap}
 .sec-h a:hover{color:var(--ink)}
@@ -1094,6 +1094,7 @@ body.bare .main,body.bare .app{transition:none}
 @media (max-width:1199px){
   /* 마이 대시보드 = 서랍(밀어내지 않고 위에 덮는다) */
   body.dash-ov .app,body.no-dash .app{grid-template-columns:var(--lnb) minmax(0,1fr)}
+  body.no-dash .dash{display:none}   /* 비로그인: 두 칸 격자에서 대시보드가 자리를 차지하면 본문이 왼쪽 84px 칸으로 밀림 */
   body.dash-ov .dash{position:fixed;z-index:60;top:var(--top);bottom:0;left:var(--lnb);width:min(420px,calc(100vw - var(--lnb)));padding:var(--spacing-6) var(--spacing-6) var(--spacing-16);border-right:var(--border-1) solid var(--line);overflow-y:auto;overscroll-behavior:contain;
     transform:translateX(calc(-100% - var(--lnb)));visibility:hidden;box-shadow:12px 0 40px rgba(0,0,0,.12)}
   body.dov-anim.dash-ov .dash{transition:transform .38s cubic-bezier(.22,.9,.25,1),visibility 0s linear .38s}
@@ -1270,3 +1271,622 @@ body.bare .main,body.bare .app{transition:none}
 @media (max-width:767px){ .au-art{height:150px} .au-side{padding:var(--spacing-4) var(--spacing-4) var(--spacing-5)} .au-main{padding:var(--spacing-6) var(--spacing-4) var(--spacing-16)} }
 /* 태블릿 세로: 갤럭시 안 정보 패널(아래 시트)이 지도를 가리지 않게 칸을 더 높게 */
 @media (min-width:768px) and (max-width:1199px) and (orientation:portrait){ .gx:not(.gx-mini):not(.tall):not(.fs) .gx-f{height:min(64vh,760px)} }
+/* 31차: 처음 불러올 때는 전환 없이 제자리에 — 기본 3단 틀(대시보드 칸 360)이 먼저 그려졌다가 비로그인·접힘 상태로 바뀌며 왼쪽으로 흘러오던 움직임 없앰(app.js가 첫 화면 뒤 boot를 뗀다) */
+body.boot *,body.boot *::before,body.boot *::after{transition:none!important}
+body.boot .top,body.boot .app{visibility:hidden}   /* 화면을 그리기 전 기본 틀(빈 회색 대시보드 칸)이 잠깐 보였다 사라지지 않게 */
+/* 31차: 알림 행 — 마우스 오버(옅은 흰색)와 선택(흰색)을 같은 밝은 방향으로. 오버가 선택보다 어두워 누를 때 흰색↔회색으로 튀던 것 정리 */
+.dash .nt:hover{background:rgba(255,255,255,.7)}
+.dash .nt.on,.dash .nt.on:hover{background:var(--bg-surface)}
+/* 31차: 강의 카드 아래 줄 — "2시간·10차시 • ★4.3  가격"이 한 줄에 들어가게 표기·간격을 줄임(좁으면 예전처럼 가격이 다음 줄) */
+.card .cf{column-gap:6px;container-type:inline-size}
+.card .mt{gap:2px}
+.card .mt .ms{margin:0 -1px;font-weight:inherit;color:var(--typography-black-45)}
+.card .mt i{margin:0 2px}
+.card .mt .star{margin-right:-1px}
+@container (max-width:206px){ .card:not(.has-rk) .cf .mt>.ic:first-child{display:none} }   /* 아주 좁은 카드(정보 패널을 연 목록 등)는 시계 아이콘을 빼서 한 줄 유지 */
+@media (min-width:768px){ .peeking .cards:not(.icons):not(:has(> .ic-card)){grid-template-columns:repeat(auto-fill,minmax(232px,1fr))} }   /* 정보 패널을 연 목록: 강의 카드 최소 폭 196→232(아래 줄이 한 줄에 들어가는 폭) */
+.card .sub .why{color:var(--typography-black-80);font-weight:var(--font-medium)}   /* 31차: 추천 카드 — 고른 이유(스킬) 강조 */
+@media (min-width:768px){ .cards{column-gap:var(--spacing-1)} }   /* 31차: 콘텐츠·스킬·커리어 목록 카드 가로 간격 16 → 4(카드 안쪽 여백 6+6을 더해 보이는 간격은 28 → 16) */
+@media (min-width:768px){ .rail-track{--gap:var(--spacing-1)} }   /* 31차: 홈 가로 목록도 목록 페이지와 같은 카드 간격 4(보이는 그림 칸 사이 16) */
+/* ---------- 31차: HU+ 구독서비스 — 휴넷CEO · 리더십저니 좌우 반반(같은 틀). 홈의 옅은 회색 면 · 흰 카드 · 검정 버튼 톤 그대로, 브랜드 색은 로고 칸에만 ---------- */
+.plus2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-4)}
+.hp{display:flex;flex-direction:column;gap:var(--spacing-4);min-width:0;padding:var(--spacing-5);border-radius:20px;background:var(--fill);box-shadow:0 0 0 var(--border-1) var(--soft)}
+.hp-h{display:flex;align-items:center;gap:var(--spacing-3)}
+.hp-logo{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:12px}
+.hp-logo svg{width:22px;height:24px}
+.hp-ceo .hp-logo{background:#131415}
+.hp-lj .hp-logo{background:linear-gradient(140deg,#05060C 0%,#1A2770 55%,#3557F2 100%)}
+.hp-h>div{flex:1;min-width:0}
+.hp-h b{display:block;font-size:var(--fs-l);font-weight:600;color:var(--ink);line-height:1.3}
+.hp-h small{display:block;margin-top:2px;font-size:var(--fs-s);color:var(--typography-black-60)}
+.hp-more{display:inline-flex;align-items:center;gap:2px;flex:none;font-size:var(--fs-s);color:var(--typography-black-60);white-space:nowrap}
+.hp-more:hover{color:var(--ink)}
+.hp-more svg{width:14px;height:14px}
+.hp-links{display:flex;flex-wrap:wrap;align-items:center;row-gap:4px;font-size:var(--fs-s);line-height:1.5}   /* 서비스 메뉴 = 글자 링크(각 페이지로), 가운데 점으로 구분 */
+.hp-links a{color:var(--typography-black-80);text-underline-offset:3px}
+.hp-links a:hover{color:var(--ink);text-decoration:underline}
+.hp-links a+a::before{content:"·";display:inline-block;margin:0 8px;color:var(--typography-black-25,#C5C6CA);text-decoration:none}
+.hp{container-type:inline-size}
+.hp-today{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);flex:1;overflow:hidden;border-radius:16px;background:var(--bg-surface);box-shadow:0 0 0 var(--border-1) var(--soft);color:inherit;transition:box-shadow .2s}   /* 사진 왼쪽 · 내용 오른쪽(높이를 줄임). 누르면 서비스 사이트로 */
+.hp-today:hover{box-shadow:0 0 0 var(--border-1) var(--line),0 10px 28px -14px rgba(17,17,26,.28)}
+.hp-media{position:relative;min-height:184px;overflow:hidden;background:#E9E9EC}
+.hp-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,.9,.25,1)}
+.hp-today:hover .hp-media img{transform:scale(1.04)}
+.hp-badge{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:var(--radius-full);background:rgba(17,17,20,.72);color:#fff;font-size:var(--fs-s);font-weight:var(--font-medium);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hp-credit{position:absolute;right:8px;bottom:6px;font-size:var(--fs-s);color:rgba(255,255,255,.8);text-shadow:0 1px 2px rgba(0,0,0,.45);white-space:nowrap}
+.hp-c{display:flex;flex-direction:column;min-width:0;padding:var(--spacing-4) var(--spacing-5)}
+.hp-eb{font-size:var(--fs-s);color:var(--typography-black-60)}
+.hp-c h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:4px;font-size:var(--fs-l);font-weight:600;line-height:1.4;color:var(--ink)}
+.hp-c p{margin-top:6px;max-height:3.2em;overflow:hidden;font-size:var(--fs-s);line-height:1.6;color:var(--typography-black-60);-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}   /* 두 줄에서 흐려지며 끊김 = 궁금증 */
+.hp-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px var(--spacing-3);margin-top:auto;padding-top:var(--spacing-3);font-size:var(--fs-s);color:var(--typography-black-60)}
+.hp-meta span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.hp-meta svg{width:16px;height:16px}
+@container (max-width:560px){ .hp-c{padding:var(--spacing-3) var(--spacing-4)} .hp-c h3{font-size:var(--fs-m);line-height:1.45} .hp-media{min-height:156px} .hp-au{display:none!important} }   /* 칸이 좁으면 제목 16 · 팟캐스트 표시 뺌 */
+@container (max-width:400px){ .hp-c p{display:none} .hp-c h3{-webkit-line-clamp:3} .hp-media{min-height:132px} .hp-credit{left:8px;white-space:normal;text-align:right;line-height:1.3} }
+@container (max-width:480px){ .hp-links{column-gap:14px} .hp-links a+a::before{content:none} }   /* 좁으면 줄이 바뀌니 가운데 점 없이 간격으로만(줄 첫머리에 점이 오지 않게) */
+@media (max-width:899px){ .plus2{grid-template-columns:1fr} }
+@media (max-width:767px){ .hp{padding:var(--spacing-4);border-radius:16px} }
+/* ---------- 31차: 콘텐츠 목록 — 인기 콘텐츠(관리자 배치) 상자 · 필터 바(필터 | 콘텐츠 유형 · 정렬) · 적용한 필터 칩 ---------- */
+.sec.pop{margin-bottom:var(--spacing-2)}
+.flt-bar{align-items:center}
+.flt-btn em{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:2px;border-radius:var(--radius-full);background:var(--ink);color:#fff;font-size:var(--fs-s);font-style:normal;line-height:1}
+.flt-sep{width:1px;height:20px;background:var(--line);margin:0 2px}
+.tdd{position:relative}
+.tdd-m{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:220px;padding:6px;border-radius:14px;background:var(--bg-surface);box-shadow:0 0 0 var(--border-1) var(--line),0 16px 36px -12px rgba(17,17,26,.22)}
+.tdd-m[hidden]{display:none}
+.tdd-i{display:flex;align-items:center;justify-content:space-between;width:100%;height:40px;padding:0 10px;border-radius:10px;font-size:var(--fs-s);color:var(--ink);text-align:left;cursor:pointer}
+.tdd-i:hover{background:var(--fill)}
+.tdd-i span{display:flex;align-items:baseline;gap:6px}
+.tdd-i small{font-size:var(--fs-s);color:var(--typography-black-45)}
+.tdd-i:first-child{font-weight:600}
+.tck{display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px var(--line-outline);color:transparent}
+.tck svg{width:14px;height:14px}
+.tdd-i.on .tck{background:var(--ink);box-shadow:none;color:#fff}
+.flt-on{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:calc(var(--spacing-3) * -1) 0 var(--spacing-5)}
+.flt-on:empty{display:none}
+.fon{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 8px 0 12px;border-radius:var(--radius-full);background:var(--fill);font-size:var(--fs-s);color:var(--ink);cursor:pointer}
+.fon:hover{background:#EDEDF0}
+.fon svg{width:14px;height:14px;color:var(--typography-black-45)}
+.fon-reset{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 6px;font-size:var(--fs-s);color:var(--typography-black-60);cursor:pointer}
+.fon-reset:hover{color:var(--ink)}
+.fon-reset svg{width:14px;height:14px}
+
+/* 상세 필터 모달 — 칩 32 · 구역 사이 14 · 제목 14 굵게로 촘촘하게. 아래 고정 버튼에 맞는 콘텐츠 수 */
+body.flt-lock{overflow:hidden}
+.flt-ov{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:var(--spacing-6);background:rgba(12,12,16,.4);animation:fltFade .2s ease}
+.flt{display:flex;flex-direction:column;width:min(480px,100%);max-height:min(720px,calc(100vh - 48px));border-radius:20px;background:var(--bg-surface);box-shadow:0 24px 60px -20px rgba(0,0,0,.35);animation:fltIn .28s cubic-bezier(.22,.9,.25,1)}
+@keyframes fltFade{from{opacity:0}}
+@keyframes fltIn{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.flt-h{display:flex;align-items:center;justify-content:space-between;padding:14px 12px 10px 20px}
+.flt-h b{font-size:var(--fs-l);font-weight:600}
+.flt-x{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;color:var(--typography-black-60);cursor:pointer}
+.flt-x:hover{background:var(--fill);color:var(--ink)}
+.flt-b{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 20px}
+.flt-b section{padding:14px 0;border-top:var(--border-1) solid var(--soft)}
+.flt-b section:first-child{border-top:0;padding-top:4px}
+.flt-b h4{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:var(--fs-s);font-weight:600;color:var(--ink)}
+.flt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fc{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:var(--radius-full);box-shadow:inset 0 0 0 var(--border-1) var(--line-outline);background:var(--bg-surface);font-size:var(--fs-s);color:var(--typography-black-80);white-space:nowrap;cursor:pointer;transition:background .15s,box-shadow .15s,color .15s}
+.fc:hover{box-shadow:inset 0 0 0 var(--border-1) var(--line-strong)}
+.fc.on{background:var(--ink);box-shadow:none;color:#fff}
+.fc svg{width:14px;height:14px}
+.fc .star{color:var(--star)}
+.fc.on .star{color:#FFD15C}
+.fc.sk.on{background:#EEF3FF;box-shadow:inset 0 0 0 1.5px #2F6BFF;color:#1F4FC9}   /* 스킬 = 여러 개 고르는 칩(체크 표시) */
+.fc.sk.on svg{color:#2F6BFF}
+.flt-lbl{margin:12px 0 6px;font-size:var(--fs-s);color:var(--typography-black-60)}
+.flt-hint{margin-top:8px;font-size:var(--fs-s);color:var(--typography-black-45)}
+.flt-mine{font-size:var(--fs-s);font-weight:var(--font-regular);color:#1F5FD6;cursor:pointer}
+.flt-mine:hover{text-decoration:underline}
+.flt-sk{margin-top:12px;padding:12px;border-radius:14px;background:var(--fill)}
+.flt-sk .flt-lbl:first-of-type{margin-top:8px}
+.flt-sk-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:var(--fs-s);color:var(--typography-black-60)}
+.flt-sk-h b{color:var(--ink);font-weight:600}
+.flt-sk-h button{flex:none;font-size:var(--fs-s);color:#1F5FD6;cursor:pointer}
+.flt-f{display:flex;gap:8px;padding:12px 20px 16px;border-top:var(--border-1) solid var(--line)}
+.flt-f .btn.line{flex:none;padding:0 14px}
+.flt-f .btn.ink{flex:1}
+@media (max-width:767px){
+  .flt-ov{align-items:flex-end;padding:0}
+  .flt{width:100%;max-height:88dvh;border-radius:20px 20px 0 0;animation:fltUp .3s cubic-bezier(.22,.9,.25,1)}
+  .flt-f{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .flt-bar{flex-wrap:nowrap}
+}
+@keyframes fltUp{from{transform:translateY(100%)}}
+.sec.pk-snap,.sec.pk-snap .cards,.sec.pk-snap .card{transition:none!important}   /* 32차: 패널 여닫을 때 목록은 한 번에 최종 배치로(카드 이동 움직임 없음) */
+/* 31차: 카드 UI 모서리 8로 통일 — 콘텐츠·스킬·커리어 카드와 썸네일·아이콘 칸, 'HU를 이렇게 쓰면 좋아요' 카드, HU+ 구독서비스 칸·오늘의 콘텐츠 */
+.card,.card .media,.card .media .th,.ic3,.ic3 .art,.hp,.hp-today{border-radius:8px}
+@media (max-width:767px){ .card .media,.ic-card .media.icon,.hp{border-radius:8px} }
+/* 인기 콘텐츠(콘텐츠 목록) · 맞춤 커리어 추천(홈) 상자: 같은 색 계열에서 한 단계 진하게, 카드는 배경 없이 마우스를 올렸을 때만 흰 면 */
+.forme .fm-box{background:linear-gradient(135deg,#DFE9FF 0%,#E9E3FF 52%,#FFE9D2 100%);box-shadow:none;border:0}
+.forme .fm-box .card{background:transparent;box-shadow:none;transition:background .2s,box-shadow .2s}   /* 카드 배경·선 없음 — 상자 위에 썸네일·글만 */
+.forme .fm-box .card:hover{background:rgba(255,255,255,.38);box-shadow:none}   /* 마우스를 올렸을 때만 아주 옅은 흰 면(그림자 없음) — 상자 색이 비쳐 도드라지지 않게 */
+/* 32차: 카테고리 선택 줄(콘텐츠·스킬·커리어·프리미엄·검색·마이클래스 목록 맨 위 줄) — 고른 것만 테두리, 나머지는 배경·선 없는 고스트. 칸 안·사이 간격 좁게 */
+.bar-f>.pills:first-child{gap:2px}
+.bar-f>.pills:first-child .pill{padding:0 12px}
+.bar-f>.pills:first-child .pill:not(.on){box-shadow:none;background:transparent;color:var(--typography-black-60)}
+.bar-f>.pills:first-child .pill:not(.on):hover{background:var(--fill);color:var(--ink)}
+.box h2,.dh h2{font-weight:var(--font-bold)}   /* 32차: 상세 페이지 구역 제목·알림·설정 패널 제목 h2도 700 */
+.mh h1,.mh h1 b,.dt h1{font-weight:var(--font-bold)}   /* 32차: 페이지 제목·상세 제목 h1도 700(h2와 맞춤) */
+.mh-hero h1{font-size:var(--text-28);line-height:1.3;letter-spacing:-0.02em}   /* 32차: 비로그인 홈 대표 제목 24 → 28(처음 24와 32의 중간, 14~24 규칙의 사용자 지정 예외) */
+@media (max-width:767px){ .mh-hero h1{font-size:26px} }
+/* 32차: 카테고리 선택 줄의 고른 칸 — 테두리 대신 옅은 회색 면 + 진한 글자(굵기는 그대로라 옆 칸이 밀리지 않음). 톤을 바꾸면 그 색의 옅은 면 */
+.bar-f>.pills:first-child .pill.on{box-shadow:none;background:#EDEDF0;color:var(--ink)}
+.bar-f>.pills:first-child .pill:not(.on):hover{background:#F6F6F8}
+html[data-ac] .bar-f>.pills:first-child .pill.on{background:var(--ac-tint);color:var(--ac-text)}
+/* 32차: 커리어 카드 맨 아래 연관 스킬 — 스킬 아이콘 + 이름 12px(14~24 규칙의 사용자 지정 예외), 갈래 색을 옅게 깐 작은 태그를 줄 처음부터 인라인으로 */
+.ic-card .cf.sk-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px}
+.sk-tag{display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 7px 0 5px;border-radius:6px;background:color-mix(in srgb,var(--c) 10%,#fff);color:color-mix(in srgb,var(--c) 55%,#1A1B1F);font-size:12px;font-weight:var(--font-medium);line-height:1;white-space:nowrap}
+.sk-tag svg{width:14px;height:14px;flex:none}
+.sk-more{display:inline-flex;align-items:center;height:22px;padding:0 4px;font-size:12px;font-weight:var(--font-medium);color:var(--typography-black-45)}
+.cr-card .sub.two{-webkit-line-clamp:1}
+.sk-last{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+/* ---------- 32차: 스킬 이미지 — 스킬마다 고유 아이콘·색(js GL·SKX·skColor, 참고 스킬은 data/skills-ref.js). 옅은 색 둥근 사각 칸 + 같은 색 선 아이콘 ---------- */
+.ski{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--b);height:var(--b);border-radius:calc(var(--b) * .3);background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c)}
+.card.has-rk .cb{position:relative;padding-left:30px;padding-right:6px}   /* 32차: 순위는 썸네일 왼쪽 선에 맞춘 칸(0~24px)에, 제목·추가 정보·아래 줄은 모두 같은 왼쪽 선(30px)에서 시작 */
+.card .rk{position:absolute;left:0;top:13px;width:24px;font-family:var(--font-number);font-size:var(--text-24);font-weight:800;font-style:italic;line-height:1;letter-spacing:-0.04em;color:var(--ink)}   /* 순위 숫자: 24px 검정 기울임, 윗선을 강의명 첫 줄에 맞춤 */
+/* ---------- 32차: 위쪽 검색창을 누르면(비어 있을 때) 최근 검색어 + 인기 검색어 — 검색창과 한 덩어리로 붙어 펼쳐짐 ---------- */
+.top .tsearch.open{z-index:41;border-radius:20px 20px 0 0;background:var(--bg-surface);box-shadow:inset 0 0 0 var(--border-1) var(--line),0 16px 40px -16px rgba(17,17,26,.25)}
+.top .ac-box.focus{top:100%;margin-top:-1px;padding:var(--spacing-5) var(--spacing-6) var(--spacing-6);border-radius:0 0 20px 20px;box-shadow:0 0 0 var(--border-1) var(--line),0 20px 40px -16px rgba(17,17,26,.28);clip-path:inset(0 -60px -60px -60px)}
+.sp-sec+.sp-sec{margin-top:var(--spacing-6)}
+.sp-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--spacing-3)}
+.sp-h b{font-size:var(--fs-m);font-weight:var(--font-bold);color:var(--ink)}
+.sp-h button{font-size:var(--fs-s);color:var(--typography-black-60);cursor:pointer}
+.sp-h button:hover{color:var(--ink)}
+.sp-chips{display:flex;flex-wrap:wrap;gap:var(--spacing-2)}
+.sp-chip{display:inline-flex;align-items:center;height:36px;padding:0 6px 0 14px;border-radius:var(--radius-full);box-shadow:inset 0 0 0 var(--border-1) var(--line-outline);background:var(--bg-surface)}
+.sp-chip button{font-size:var(--fs-s);color:var(--typography-black-80);cursor:pointer}
+.sp-chip button:hover{color:var(--ink)}
+.sp-chip .x{display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:2px;border-radius:50%;color:var(--typography-black-45)}
+.sp-chip .x:hover{background:var(--fill)}
+.sp-chip .x svg{width:14px;height:14px}
+.sp-empty{padding:0!important;font-size:var(--fs-s);color:var(--typography-black-45)!important}
+.sp-pop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:2px var(--spacing-6);margin:0;padding:0;list-style:none}   /* 1~4 왼쪽 열, 5~8 오른쪽 열 */
+.sp-pop button{display:flex;align-items:center;gap:var(--spacing-3);width:100%;height:40px;padding:0 var(--spacing-2);margin-left:calc(var(--spacing-2) * -1);border-radius:10px;font-size:var(--fs-m);color:var(--ink);text-align:left;cursor:pointer}
+.sp-pop button:hover{background:var(--fill)}
+.sp-pop em{min-width:14px;font-family:var(--font-number);font-size:var(--fs-m);font-weight:var(--font-bold);font-style:normal;color:var(--typography-black-45)}
+.sp-pop em.hot{color:#E5484D}
+@media (max-width:767px){ .top .ac-box.focus{top:var(--top);margin-top:0;border-radius:0 0 16px 16px;padding:var(--spacing-4)} .sp-pop{column-gap:var(--spacing-4)} }
+.bd-copy{margin-top:var(--spacing-10)}   /* 32차: 홈 만들기 — 그림과 제목 사이를 더 띄움(24 → 24+40) */
+@media (max-width:767px){ .bd-copy{margin-top:var(--spacing-6)} }
+.msg{max-width:960px}   /* 32차: 알림 글 보기 폭 760 → 960(콘텐츠 영역 가운데) */
+/* 32차: 종류 칩(정보 패널·상세) — 성격 색을 옅은 바탕 + 같은 색 선 + 진한 글자로. 스킬 주황 · 콘텐츠 초록 · 커리어 파랑(갤럭시 노드 색) */
+.chip.dom.d-skill{background:#FFF4E5;box-shadow:inset 0 0 0 var(--border-1) #FFD19A;color:#A65A00}
+.chip.dom.d-content{background:#E8F7EF;box-shadow:inset 0 0 0 var(--border-1) #A7E3C4;color:#0E7A47}
+.chip.dom.d-career{background:#EAF2FF;box-shadow:inset 0 0 0 var(--border-1) #B4CEFF;color:#1F5FD6}
+/* ---------- 32차: 마이 대시보드 — 이름 아래 마이커리어 팝오버 · 고르면 아래 내용이 차례로 올라옴 · 스킬 갤럭시 연동 칸 숨김 ---------- */
+.prof-t{position:relative;min-width:0}
+.cr-sel{display:inline-flex;align-items:center;gap:2px;max-width:100%;margin-top:2px;padding:2px 4px 2px 0;border-radius:6px;font-size:var(--fs-s);color:var(--typography-black-60);cursor:pointer;white-space:nowrap}
+.cr-sel:hover,.cr-sel[aria-expanded="true"]{color:var(--ink)}
+.cr-sel svg{width:14px;height:14px;flex:none;transition:transform .2s}
+.cr-sel[aria-expanded="true"] svg{transform:rotate(180deg)}
+.cr-pop{position:absolute;z-index:70;top:calc(100% + 6px);left:-6px;min-width:228px;padding:6px;border-radius:14px;background:var(--bg-surface);box-shadow:0 0 0 var(--border-1) var(--line),0 16px 36px -12px rgba(17,17,26,.22);animation:crPop .18s ease}
+.cr-pop[hidden]{display:none}
+@keyframes crPop{from{opacity:0;transform:translateY(-4px)}}
+.cr-pop p{padding:6px 10px 4px;font-size:var(--fs-s);color:var(--typography-black-45)}
+.cr-it{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-2);width:100%;height:40px;padding:0 10px;border-radius:10px;font-size:var(--fs-s);color:var(--ink);text-align:left;cursor:pointer}
+.cr-it:hover{background:var(--fill)}
+.cr-it span{display:flex;align-items:center;gap:8px;min-width:0}
+.cr-it .ci{width:18px;height:18px;flex:none}
+.cr-it>svg{width:16px;height:16px;flex:none;color:var(--ink)}
+.cr-it.on{font-weight:var(--font-bold)}
+.cr-add{display:flex;align-items:center;height:40px;margin-top:4px;padding:0 10px;border-top:var(--border-1) solid var(--soft);border-radius:0 0 10px 10px;font-size:var(--fs-s);color:#1F5FD6}
+.cr-add:hover{background:var(--fill)}
+@keyframes dashRise{from{opacity:0;transform:translateY(16px)}}
+.dash .rise{animation:dashRise .5s cubic-bezier(.22,.9,.25,1) both}
+@media (prefers-reduced-motion:reduce){ .dash .rise{animation:none} }
+.lv-note{margin-top:2px}   /* '나의 스킬 포인트' ↔ 설명 간격 8 → 2 */
+#gxNow{display:none!important}   /* 스킬 갤럭시 연동 칸은 잠시 숨김(코드는 남김 — 다시 쓸 때 이 줄만 지우면 됨) */
+
+/* ===== 33차 조정 ===== */
+/* 2뎁스 세부 분류 — 1뎁스 아래 옅은 판 위에 글자 항목, 고른 것만 흰 바탕(굵기는 그대로 두어 옆 항목이 밀리지 않게) */
+.cat2{margin:calc(var(--spacing-6) * -1 + 8px) 0 var(--spacing-6)}
+.cat2[hidden]{display:none}
+.cat2.in{animation:c2In .22s ease}
+@keyframes c2In{from{opacity:0;transform:translateY(-4px)}}
+.cat2-in{display:flex;flex-wrap:wrap;gap:2px;padding:6px;border-radius:8px;background:#F4F4F6}
+.c2{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:6px;font-size:var(--fs-s);color:var(--typography-black-60);white-space:nowrap;cursor:pointer;transition:background .12s,color .12s,box-shadow .12s}
+.c2 small{font-family:var(--font-number);font-size:var(--fs-s);color:var(--typography-black-45)}
+.c2:hover{color:var(--ink);background:rgba(255,255,255,.65)}
+.c2.on{background:var(--bg-surface);color:var(--ink);box-shadow:0 1px 2px rgba(17,17,26,.08),0 0 0 var(--border-1) rgba(17,17,26,.05)}
+.c2.on small{color:var(--typography-black-60)}
+html[data-ac] .c2.on{color:var(--ac-text)}
+@media (max-width:767px){
+  .cat2{margin-top:calc(var(--spacing-3) * -1 + 4px)}
+}
+
+/* 필터 모달 — 둥근 알약·체크박스 없이 글자 칸(1뎁스 메뉴 톤): 평소 글자만, 올리면 옅은 회색, 고르면 회색 면 + 오른쪽 X(누르면 해제).
+   옵션 글자 13px·칸 높이 30px로 촘촘하게(사용자 지정). 창은 한 번만 만들고 본문만 다시 그림 + 높이 고정 + 스크롤 막대 자리 고정 → 고를 때 창이 움직이지 않음 */
+.flt{height:min(720px,calc(100vh - 48px));border-radius:16px}
+.flt-x{border-radius:8px}
+.flt-b{scrollbar-gutter:stable}
+.flt-b section{padding:12px 0}
+.flt-b section:first-child{padding-top:2px}
+.flt-b h4{margin-bottom:4px}
+.fo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:0 -8px}
+.fo-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fo{position:relative;display:flex;align-items:center;min-height:30px;padding:4px 22px 4px 8px;border-radius:6px;font-size:13px;line-height:1.3;color:var(--typography-black-60);text-align:left;cursor:pointer;transition:background .12s,color .12s}
+.fo>span{display:inline-flex;align-items:center;gap:3px;min-width:0}
+.fo:hover{background:#F6F6F8;color:var(--ink)}
+.fo.on{background:#EDEDF0;color:var(--ink);font-weight:var(--font-medium)}
+.fo.on:hover{background:#E6E6EA}
+.fo-x{position:absolute;right:5px;top:50%;display:flex;width:14px;height:14px;margin-top:-7px;color:var(--typography-black-60)}
+.fo-x svg{width:14px;height:14px;stroke-width:2.2}
+.fo.on:hover .fo-x{color:var(--ink)}
+.fo .star{width:13px;height:13px;color:var(--star)}
+html[data-ac] .fo.on{background:var(--ac-tint);color:var(--ac-text)}
+html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
+.flt-lbl{margin:10px 0 4px;font-size:13px}
+.flt-hint{margin-top:6px;font-size:13px}
+.flt-sk{margin-top:12px;padding:10px 0 0;border-radius:0;background:none;border-top:var(--border-1) dashed var(--line)}
+.flt-sk .flt-lbl:first-of-type{margin-top:6px}
+.flt-f{align-items:center;gap:12px}
+.flt-reset{display:inline-flex;align-items:center;gap:4px;height:48px;padding:0 10px;border-radius:8px;font-size:var(--fs-s);color:var(--typography-black-60);cursor:pointer}
+.flt-reset:hover{background:var(--fill);color:var(--ink)}
+.flt-reset svg{width:16px;height:16px}
+.flt-f .btn.ink{flex:1;height:48px;border-radius:8px}
+@media (max-width:767px){
+  .flt{height:min(88dvh,720px);border-radius:16px 16px 0 0}
+  .fo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fo-grid.c3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* 상세·정보 패널 맨 위 칩 줄(콘텐츠 · 분류 · 세부) — 회색 바탕 위에서도 칩 면이 보이게 하고 칩 사이를 6px로 고르게 */
+.chips{gap:6px}
+.chips .chip:not(.dom){padding:0 10px;background:rgba(17,17,26,.05);color:var(--typography-black-80)}
+
+/* 세 개념 그림(스킬·콘텐츠·커리어) 호버 — 35차: 썸네일 안에 마우스를 올렸을 때만, 썸네일 안에서만 움직임(중심에서 파장 한 번 · 별 배경이 살짝 흘러감 · 빛이 커지고 기호가 톡 커짐).
+   카드 바탕·그림 밖 색 그림자 등 썸네일 밖 효과는 없음 */
+.ic3 .a-flow{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.ic3 .a-halo,.ic3 .a-core,.ic3 .a-sat,.ic3 .a-rip circle{transform-origin:200px 80px}
+.ic3 .a-halo{transition:transform .6s ease,opacity .6s ease;opacity:.85}
+.ic3 .a-core{transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.ic3 .a-sat{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ic3 .a-rip circle{opacity:0}
+@media (hover:hover){
+  .ic3 .art:hover .a-flow{transform:translate(-24px,-6px)}
+  .ic3 .art:hover .a-halo{transform:scale(1.14);opacity:1}
+  .ic3 .art:hover .a-core{transform:scale(1.08)}
+  .ic3 .art:hover .a-sat{transform:scale(1.05)}
+  .ic3 .art:hover .a-rip circle:first-child{animation:aRip .9s cubic-bezier(.2,.6,.3,1) both}   /* 파장은 한 번만, 고리 하나 */
+}
+@keyframes aRip{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+@media (prefers-reduced-motion:reduce){ .ic3 .a-flow,.ic3 .a-halo,.ic3 .a-core,.ic3 .a-sat{transition:none} .ic3 .art:hover .a-rip circle{animation:none} }
+
+/* 카드 마우스 오버 — 그림자·선 없이 1뎁스 메뉴와 같은 옅은 회색 면(#F6F6F8)만. 인기 콘텐츠·개인 큐레이션(.forme)은 자기 규칙(옅은 흰 면) 유지, 고른 카드(.on)도 그대로. 세 개념 카드(.ic3)는 35차에 뺌(썸네일 안 효과만) */
+.card,.hp-today{transition:background .2s}
+@media (hover:hover){
+  .card:hover{background:#F6F6F8;box-shadow:none}
+  .hp-today:hover{background:#F6F6F8;box-shadow:0 0 0 var(--border-1) var(--soft)}
+  .hp-today:hover .hp-media img{transform:none}
+}
+
+/* 메뉴 줄 가로 넘기기(목록 위 분류 · 2뎁스) — 줄바꿈 없이 한 줄, 넘칠 때만 끝에 흐림 + 화살표 */
+@media (min-width:768px){
+  .bar-f{flex-wrap:nowrap}
+  .bar-f>.hs:first-child{flex:1 1 auto}
+  .bar-f>.pills:not(:first-child){flex:none}
+}
+.hs{position:relative;display:block;min-width:0}
+.hs-in{display:flex;flex-wrap:nowrap;gap:inherit;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.hs-in::-webkit-scrollbar{display:none}
+.hs-in>*{flex:none}
+.hs::before,.hs::after{content:'';position:absolute;top:0;bottom:0;z-index:1;width:72px;pointer-events:none;opacity:0;transition:opacity .15s}
+.hs::before{left:0;background:linear-gradient(90deg,var(--hs-bg,var(--bg-surface)) 40%,transparent)}
+.hs::after{right:0;background:linear-gradient(270deg,var(--hs-bg,var(--bg-surface)) 40%,transparent)}
+.hs.can-l::before,.hs.can-r::after{opacity:1}
+.hs-b{position:absolute;top:50%;z-index:2;display:none;align-items:center;justify-content:center;width:32px;height:32px;margin-top:-16px;border-radius:8px;background:var(--bg-surface);color:var(--ink);box-shadow:inset 0 0 0 var(--border-1) var(--line);cursor:pointer}
+.hs-b:hover{background:#F6F6F8}
+.hs-b svg{width:18px;height:18px}
+.hs-b.l{left:0}
+.hs-b.r{right:0}
+.hs.can-l .hs-b.l,.hs.can-r .hs-b.r{display:flex}
+.cat2-in.hs{display:block;--hs-bg:#F4F4F6}
+.cat2-in.hs::before{left:6px}.cat2-in.hs::after{right:6px}
+.cat2-in .hs-b.l{left:6px}.cat2-in .hs-b.r{right:6px}
+@media (max-width:767px){
+  .bar-f>.pills.hs:first-child{overflow:visible;padding:0}
+  .bar-f>.hs .hs-in{padding:2px var(--spacing-4)}
+  .bar-f>.hs .hs-b.l{left:var(--spacing-4)}.bar-f>.hs .hs-b.r{right:var(--spacing-4)}
+}
+
+/* 마이 스킬 — 체크박스 대신 스킬 분야 아이콘, 글자 14px. 가진 스킬은 색, 아직 없는 스킬은 회색 */
+.msk-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;margin:0 -6px}
+.msk{display:flex;align-items:center;gap:8px;min-width:0;height:32px;padding:0 6px;border-radius:6px;font-size:var(--fs-s);color:var(--typography-black-45);transition:background .12s,color .12s}
+.msk svg{flex:none;width:18px;height:18px;filter:grayscale(1);opacity:.45}
+.msk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msk.on{color:var(--ink);font-weight:var(--font-medium)}
+.msk.on svg{filter:none;opacity:1}
+.msk:hover{background:rgba(17,17,26,.05);color:var(--ink)}
+
+/* 로그아웃 위 선 없앰 — 바로 앞 구역의 아래 선을 지움 */
+.dash .ds:has(+ .logout-row){border-bottom:0}
+
+/* 모바일 아래 메뉴 — next-one 하단 메뉴 스타일(떠 있는 유리 바, iOS 느낌): 구성(홈·콘텐츠·커리어·스킬·마이클래스)은 그대로.
+   아이콘만(글자는 화면 읽기용으로 남김) · 고른 칸은 옅은 회색 면(그림자 없음) · 아래로 스크롤하면 살짝 작아지고 위로 올리거나 멈추면 돌아옴 */
+@media (max-width:767px){
+  body .lnb{left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);height:auto;padding:5px 6px;gap:0;border-radius:30px;overflow:visible;
+    border:1px solid rgba(255,255,255,.8);border-top-color:rgba(255,255,255,.95);
+    background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(246,247,250,.42));
+    -webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);
+    box-shadow:0 12px 32px rgba(21,23,27,.16),0 2px 6px rgba(21,23,27,.06),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.4);
+    transform-origin:50% 100%;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  body .lnb::before{content:"";position:absolute;left:1px;right:1px;top:1px;height:48%;border-radius:29px 29px 16px 16px;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0));pointer-events:none}
+  body .lnb.min{transform:scale(.8)}
+  body .lnb a{flex:1;height:auto;padding:7px 0;gap:0;border-radius:24px;font-size:0;color:var(--ink);transition:background .25s cubic-bezier(.2,.8,.2,1)}
+  body .lnb a::before{display:none}
+  body .lnb a>span:not(.ni){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  body .lnb a.on,body .lnb a[data-dom].on{background:rgba(21,23,27,.07)}
+  body .lnb a:active{opacity:.5}
+  body .lnb .ni{width:28px;height:28px}
+  body .lnb a>svg{width:28px;height:28px}
+  .tool-tab{bottom:96px}
+}
+
+/* 34차: 입체 스킬 아이콘의 바탕 = 그 분야 색을 옅게 깐 단색(그라데이션 없음) — 스킬 카드 · 스킬 상세 · 정보 패널 */
+.card .media.icon.tint{background:color-mix(in srgb,var(--c) 11%,#fff)}
+.card.on .media.icon.tint{background:color-mix(in srgb,var(--c) 14%,#fff)}
+.big-ic.tint,.pk-media.icn.tint{background:color-mix(in srgb,var(--c) 11%,#fff)}
+
+/* 37차: 마이 대시보드 학습 현황 — 기간 탭(이번 주·이번 달·올해)과 아래 4칸 사이 8 → 16px */
+.dash .tiles{margin-top:var(--spacing-4)}
+
+/* 37차: 알림 — 목록·본문 앞 아이콘 상자 없앰. 목록 제목은 위 필터 칩 왼쪽 선에 맞추고, 고른/올린 항목의 면은 양옆으로 12px 넓게 */
+.nt{grid-template-columns:minmax(0,1fr);margin:0 calc(var(--spacing-3) * -1);width:calc(100% + var(--spacing-3) * 2)}
+.nt .dot{right:12px}
+
+/* 37차: '나의 스킬 포인트' ↔ '같은 커리어 학습자 중 상위 %' 간격 더 좁게 — 줄 높이(1.6)가 만들던 위아래 여백을 줄임(글자 사이 약 16 → 7px) */
+.lv .lv-h{line-height:1.3}
+.lv .lv-note{margin-top:2px;line-height:1.4}
+
+/* 39차: 메뉴(목록 위 분류 · 2뎁스 · 검색·마이클래스 탭)에서 고른 항목은 굵게. 굵은 글자 폭을 미리 잡아 두어(.pt::after) 골라도 옆 항목이 밀리지 않음 */
+.pt{display:inline-flex;flex-direction:column;align-items:center}
+.pt::after{content:attr(data-t);height:0;overflow:hidden;visibility:hidden;font-weight:var(--font-bold);pointer-events:none;user-select:none}
+.bar-f>.pills:first-child .pill.on,.c2.on{font-weight:var(--font-bold)}
+.c2.on small{font-weight:var(--font-regular)}   /* 숫자는 굵게 하지 않음(폭이 바뀌지 않게) */
+
+/* 40차: 2뎁스 — 회색 판(박스)을 없애고 위에 옅은 선 한 줄만. 1뎁스와의 간격은 8 → 16px로 벌림. 고른 칸은 흰 바탕 위라 옅은 회색 면(#F1F1F4) + 굵게 */
+.cat2{margin-top:calc(var(--spacing-6) * -1 + 16px)}
+.cat2-in{padding:10px 0 0;border-radius:0;background:none;border-top:var(--border-1) solid rgba(17,17,26,.07)}
+.c2:hover{background:#F6F6F8}
+.c2.on{background:#F1F1F4;box-shadow:none}
+.cat2-in.hs{--hs-bg:var(--bg-surface)}
+.cat2-in.hs::before,.cat2-in.hs::after{top:11px}
+.cat2-in.hs::before{left:0}.cat2-in.hs::after{right:0}
+.cat2-in .hs-b{top:calc(50% + 5px)}
+.cat2-in .hs-b.l{left:0}.cat2-in .hs-b.r{right:0}
+@media (max-width:767px){ .cat2{margin-top:calc(var(--spacing-3) * -1 + 12px)} }
+
+/* 41차: 갤럭시 손잡이 두 번 눌러 접기/펼치기 — 그때만 높이가 부드럽게 바뀜(끌 때는 바로 따라옴) */
+#gxF.gx-anim{transition:height .36s cubic-bezier(.2,.8,.2,1)}
+
+/* 42차: 2뎁스 — 고르거나 올려도 면(박스) 없이 글자만: 고른 것은 진한 굵은 글자, 올리면 진한 글자. 면이 없으니 칸 여백 12 → 8, 칸 사이 2 → 4(글자 사이 약 28 → 20px) */
+.cat2-in .hs-in{gap:4px}
+.c2{height:32px;padding:0 8px;gap:4px;border-radius:0;transition:color .12s}
+.c2:hover,.c2.on,.c2.on:hover{background:none;box-shadow:none}
+.c2:hover{color:var(--ink)}
+.c2.on{color:var(--ink)}
+html[data-ac] .c2.on{color:var(--ac-text)}
+.cat2-in .hs-in{padding-left:4px}   /* 2뎁스 첫 글자를 1뎁스 첫 글자('전체')와 같은 선에 */
+
+/* 43차: 학습 현황 4칸을 '나의 스킬 포인트'처럼 흰 상자 하나로 — 칸마다 따로 있던 흰 면을 없애고 한 상자 안에 2×2, 칸 사이는 옅은 선 */
+.dash .tiles{gap:0;padding:4px var(--spacing-4);border-radius:14px;background:var(--bg-surface)}
+.dash .tiles div{height:46px;padding:0;border-radius:0;background:none}
+.dash .tiles div:nth-child(odd){padding-right:var(--spacing-4);border-right:var(--border-1) solid rgba(17,17,26,.07)}
+.dash .tiles div:nth-child(even){padding-left:var(--spacing-4)}
+.dash .tiles div:nth-child(-n+2){border-bottom:var(--border-1) solid rgba(17,17,26,.07)}
+
+/* 44차(추가 제안): AI 튜터 아이런(iLearn) — GNB 오른쪽 끝 버튼 + 화면을 갈라 오른쪽에 여는 창(참고: showcaseall.labs.hunet.com)
+   버튼 마우스 효과는 showcase와 같게: 올리면 2px 떠오르고(살짝 튕김) 흐르는 그라데이션 테두리 + 뒤 빛(50%), 누르면 98%로 눌리며 안쪽에 빛 */
+:root{--il:380px}
+.il-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;height:40px;padding:0 12px 0 9.84px;border-radius:999px;background:none;font-size:var(--fs-s);font-weight:var(--font-regular);letter-spacing:-.25px;color:var(--ink);white-space:nowrap;cursor:pointer;transition:translate .28s cubic-bezier(.2,.7,.3,1.35),scale .28s cubic-bezier(.2,.7,.3,1.35)}
+.il-btn:hover{translate:0 -2px}
+.il-btn:active{transition-duration:.1s;scale:.98}
+.il-btn>i{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.il-glow{z-index:-2;background:linear-gradient(90deg,#86A4F3,#9E76EE);filter:blur(8px);opacity:0;transition:opacity .3s}
+.il-face{z-index:-1;overflow:hidden;background:var(--bg-surface);box-shadow:inset 0 0 0 1px #E1E2E4}
+.il-face::before,.il-face::after{content:"";position:absolute;opacity:0;transition:opacity .12s}
+.il-face::before{inset:0;background:linear-gradient(90deg,#86A4F3,#9E76EE);filter:blur(20px)}
+.il-face::after{top:3px;bottom:3px;left:4px;right:4px;border-radius:inherit;background:var(--bg-surface);filter:blur(10px)}
+.il-btn>.il-hit{pointer-events:auto;background:none;transition:bottom .2s}
+.il-ring{z-index:2;padding:1px;background:linear-gradient(90deg,#86A4F3 0,#9E76EE 51.3px,#86A4F3 102.6px) 0 0/102.6px 100% repeat-x;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;animation:ilFlow 3s linear infinite}
+.il-btn:hover .il-ring{opacity:1}
+.il-btn:hover .il-glow{opacity:.5}
+.il-btn:hover .il-hit{bottom:-3px}
+.il-btn:active .il-glow{opacity:0}
+.il-btn:active .il-face::before{opacity:.5}
+.il-btn:active .il-face::after{opacity:1}
+.il-btn .il-logo{position:relative;width:68px;height:36px;margin:0 -1.58px 0 -1.42px;flex:none}   /* 로고 그림 왼쪽 빈자리(약 2px)를 빼고 보이는 여백을 좌우 12px로 같게(왼쪽 안쪽 여백 9.84) */
+.il-btn .il-tx{position:relative}
+.il-btn .il-mark{display:none;position:relative}
+@keyframes ilFlow{to{background-position-x:102.6px}}
+@media (prefers-reduced-motion:reduce){.il-btn{transition:none}.il-btn:hover,.il-btn:active{translate:none;scale:none}.il-ring{animation:none}}
+
+.app{transition:grid-template-columns .45s cubic-bezier(.22,.9,.25,1),margin-right .45s cubic-bezier(.22,.9,.25,1)}
+body.il-on .app{margin-right:var(--il)}
+.il{position:fixed;top:var(--top);right:0;bottom:0;z-index:35;width:var(--il);display:flex;flex-direction:column;background:var(--bg-surface);border-left:var(--border-1) solid var(--line);transform:translateX(100%);transition:transform .45s cubic-bezier(.22,.9,.25,1)}
+.il.in{transform:none}
+.il-h{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 12px 0 20px;flex:none}
+.il-ttl{display:inline-flex;align-items:center;gap:8px}
+.il-ttl b{font-size:var(--fs-m);font-weight:var(--font-bold)}
+.il .il-mark{width:22px;height:24px;flex:none}
+.il-x{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:var(--typography-black-60);cursor:pointer}
+.il-x:hover{background:var(--fill);color:var(--ink)}
+.il-b{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:16px;padding:4px 20px 20px}
+.il-note{padding:12px 14px;border-radius:8px;background:var(--fill);font-size:var(--fs-s);line-height:1.55;color:var(--typography-black-60)}
+.il-date{text-align:center;font-size:var(--fs-s);color:var(--typography-black-45)}
+.il-m{display:flex;gap:8px;font-size:var(--fs-s);line-height:1.6;color:var(--ink)}
+.il-m.il-bot>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.il-m.il-bot .il-mark{margin-top:1px}
+.il-m.il-me{justify-content:flex-end}
+.il-m.il-me p{max-width:80%;padding:8px 12px;border-radius:12px 12px 4px 12px;background:#F1F1F4}
+.il-qs{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:2px}
+.il-qs button{padding:6px 10px;border-radius:8px;box-shadow:inset 0 0 0 1px #E1E2E4;background:var(--bg-surface);font-size:var(--fs-s);color:var(--typography-black-80);text-align:left;cursor:pointer}
+.il-qs button:hover{background:#F6F6F8;color:var(--ink)}
+.il-l{display:flex;flex-direction:column;gap:4px;padding-left:16px;list-style:disc}
+.il-l a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(17,17,26,.25)}
+.il-l a:hover{text-decoration-color:currentColor}
+.il-f{position:relative;flex:none;margin:0 16px 16px;padding:12px 48px 12px 14px;border-radius:12px;box-shadow:inset 0 0 0 1px #E1E2E4;background:var(--bg-surface)}
+.il-f:focus-within{box-shadow:inset 0 0 0 1.5px #9E76EE}
+.il-f textarea{display:block;width:100%;border:0;outline:none;resize:none;background:none;font:inherit;font-size:var(--fs-s);line-height:1.5;color:var(--ink)}
+.il-send{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--ink);color:#fff;cursor:pointer}
+@media (max-width:767px){
+  .il-btn{width:40px;padding:0;justify-content:center}
+  .il-btn .il-logo,.il-btn .il-tx{display:none}
+  .il-btn .il-mark{display:block;width:24px;height:26px}
+  body.il-on .app{margin-right:0}
+  .il{width:100%;border-left:0}
+}
+
+/* 44차: 콘텐츠 목록 — 이번 주 인기 콘텐츠 아래 구분선 없앰 */
+.sec.forme.pop{border-bottom:0}
+
+/* 45차: 콘텐츠 목록 카테고리 · 2뎁스 · 필터 줄 — 내리면 위에 붙어 따라옴. 붙은 동안은 뒤가 흐리게 비치는 반투명 바탕 + 옅은 그림자로 떠 있음(크기는 그대로라 붙는 순간 목록이 튀지 않음) */
+.lhead{position:sticky;top:12px;z-index:20;margin:0 -12px var(--spacing-6);padding:8px 12px;border-radius:14px;transition:background-color .25s,box-shadow .25s,-webkit-backdrop-filter .25s,backdrop-filter .25s}
+.sec.list .lhead .bar-f{margin-bottom:0}
+.lhead .cat2{margin:16px 0 0}
+.lhead.stuck{background-color:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 0 0 var(--border-1) rgba(17,17,26,.06),0 12px 28px -14px rgba(17,17,26,.28)}
+.lhead.stuck .hs{--hs-bg:rgba(250,250,251,.92)}
+.lhead.stuck .cat2-in{border-top-color:rgba(17,17,26,.06)}
+@media (max-width:767px){
+  .lhead{top:calc(var(--top) + 8px);margin:0 -8px var(--spacing-5);padding:8px}
+  .lhead .cat2{margin-top:12px}
+}
+.lhead{top:calc(12px - var(--spacing-8))}   /* main 위쪽 여백(32) 안쪽이 기준이라, 화면 위에서 12px에 붙도록 여백만큼 올림 */
+@media (max-width:767px){ .lhead{top:calc(var(--top) + 8px)} }
+
+/* 45차: 대시보드(모바일 서랍) 설정 버튼 — 아이콘이 왼쪽 아래로 치우치던 것(.ni 높이 0) 바로잡고 가운데 18px */
+.dash .dtog.dx .ni{display:block;width:18px;height:18px}
+.dash .dtog.dx .ni .l{position:absolute;inset:0;width:18px;height:18px}
+@media (max-width:767px){ .app{overflow:clip} }   /* 모바일: hidden은 스크롤 상자를 만들어 따라붙는 줄(sticky)이 안 붙음 → clip으로(잘라내기만) */
+
+/* 57차: 46차의 '테두리 · 위 공백 없이 좌우 끝까지' 모양은 정보 패널을 열었을 때 어설퍼서 빼고 45차 모양(위 12px 띄운 둥근 상자 + 옅은 테두리 + 흐린 바탕)으로 되돌림 */
+
+/* 46차: 오른쪽 정보 패널 아래 콘텐츠 목록 썸네일 모서리 8 → 4px */
+.pk-mini .th{border-radius:4px}
+
+/* 47차: 정보 패널 스킬 목록 = 마이 대시보드 마이 스킬 모양(아이콘 + 이름, 2열), 글자 15px · 아이콘 20px */
+.pk-msk{margin-top:2px}
+.pk-msk .msk{height:36px;font-size:15px;text-align:left;cursor:pointer}
+.pk-msk .msk svg{width:20px;height:20px}
+.pk-msk .msk small{flex:none;margin-left:auto;padding-left:4px;font-size:var(--fs-s);font-weight:var(--font-regular);color:var(--typography-black-45)}
+
+/* 48차: 콘텐츠 · 커리어 상세 페이지의 스킬 목록도 아이콘 + 이름(정보 패널 · 마이 스킬과 같은 모양), 넓은 화면은 여러 열 */
+.dt-msk{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-top:var(--spacing-2)}
+.dt-msk .msk small{margin-left:0;padding-left:6px}   /* 넓은 칸에서는 +pt를 이름 바로 옆에 */
+
+/* 49차: 콘텐츠 정보 패널 '이 과정으로 얻는 스킬' = 커리어 카드의 연관 스킬 태그(.sk-tag)와 같은 모양. 누를 수 있게 올리면 색 면이 조금 진해짐 */
+.pk-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.pk-tags .sk-tag{cursor:pointer;transition:background .12s}
+.pk-tags .sk-tag:hover{background:color-mix(in srgb,var(--c) 18%,#fff)}
+.sk-tag small{margin-left:3px;font-size:12px;font-weight:var(--font-regular);opacity:.75}
+
+/* 51차: 콘텐츠 정보 패널 커리큘럼 — 왼쪽 번호 원(01 · 02 …) + 항목마다 아래 옅은 선 */
+.pk-cur{display:block;margin:2px 0 0;padding:0;list-style:none;counter-reset:cur}
+.pk-cur li{counter-increment:cur;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 0;border-bottom:var(--border-1) solid rgba(17,17,26,.08);font-size:var(--fs-m);line-height:1.4;color:var(--ink)}
+.pk-cur li:last-child{border-bottom:0}
+.pk-cur li::before{content:counter(cur,decimal-leading-zero);flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--bg-surface);box-shadow:inset 0 0 0 var(--border-1) rgba(17,17,26,.12);font-family:var(--font-number);font-size:var(--fs-s);font-weight:var(--font-bold);color:var(--typography-black-80);letter-spacing:-.02em}
+
+/* 52차: 필터 모달 옵션 — 고정 칸(4열 · 3열) 대신 글자 폭만큼만 차지하며 줄 이어 붙임(옵션 사이 약 6px). X 자리는 늘 비워 두어(오른쪽 22px) 골라도 옆 옵션이 밀리지 않음 */
+.fo-grid,.fo-grid.c3{display:flex;flex-wrap:wrap;gap:4px 6px}
+@media (max-width:767px){ .fo-grid,.fo-grid.c3{display:flex} }
+.fo .pt{align-items:flex-start}
+
+/* 53차: 콘텐츠 카드 가격 — 무료만 보통 굵기, 멤버십 · 가격은 굵게. 할인 카드는 빨간 할인율 + 줄 그은 원래 가격(카드 아래 줄이 좁으면 원래 가격은 숨김) */
+.card .pr:not(.free){font-weight:var(--font-bold);color:var(--ink)}
+.card .pr.sale{display:inline-flex;align-items:baseline;gap:4px}
+.card .pr.sale em{font-style:normal;font-weight:var(--font-bold);color:var(--sale,#E5483D)}
+.card .pr.sale s{font-weight:var(--font-regular);font-size:12px;color:var(--typography-black-45)}
+@container (max-width:280px){ .card .pr.sale s{display:none} }
+
+/* 55 · 56차(추가 제안): 회원정보 — 가운데 콘텐츠 칸(.msg 폭). 선은 거의 없이: 탭(밑줄) · 회색 프로필 상자 · 회색 타일(이름표 위 · 값 아래 · 연필).
+   '변경'을 누르면 그 타일이 흰 카드로 떠오르며 입력칸이 되고(큰 글자 · 밑줄 없음), 아래 오른쪽에 취소 · 저장 */
+.pf h1{margin-top:0}
+.pf-tabs{display:flex;gap:var(--spacing-6);margin-top:var(--spacing-4)}
+.pf-tabs button{position:relative;height:40px;font-size:var(--fs-m);color:var(--typography-black-45);cursor:pointer}
+.pf-tabs button:hover{color:var(--ink)}
+.pf-tabs button.on{color:var(--ink);font-weight:var(--font-bold)}
+.pf-tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--ink)}
+.pf-head{display:flex;align-items:center;gap:var(--spacing-5);margin-top:var(--spacing-5);padding:var(--spacing-5) var(--spacing-6);border-radius:16px;background:var(--fill)}
+.pf-av{position:relative;flex:none;width:80px;height:80px}
+.pf-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--bg-surface)}
+.pf-cam{position:absolute;right:-2px;bottom:-2px;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--bg-surface);box-shadow:0 2px 8px rgba(17,17,26,.16);color:var(--ink);cursor:pointer}
+.pf-who{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.pf-who b{font-size:var(--fs-l);font-weight:var(--font-bold)}
+.pf-who>span:not(.pf-tags){font-size:var(--fs-s);color:var(--typography-black-60)}
+.pf-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pf-tags .chip{background:var(--bg-surface)}
+.pf-act{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.pf-pic{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;background:var(--bg-surface);font-size:var(--fs-s);font-weight:var(--font-medium);cursor:pointer;transition:background .15s}
+.pf-pic:hover{background:#ECECEF}
+.pf-pic svg{width:16px;height:16px}
+.pf-txt{font-size:var(--fs-s);color:var(--typography-black-60);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.pf-txt:hover{color:var(--ink)}
+.pf-sub{margin:var(--spacing-8) 0 var(--spacing-3);font-size:var(--fs-m);font-weight:var(--font-bold)}
+.pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pf-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:78px;padding:14px 48px 14px 18px;border-radius:12px;background:var(--fill);text-align:left;cursor:pointer;transition:background .15s,box-shadow .2s}
+.pf-tile:hover{background:#EFEFF2}
+.pf-tile.ro{cursor:default}
+.pf-tile.ro:hover{background:var(--fill)}
+.pf-l{font-size:var(--fs-s);color:var(--typography-black-60)}
+.pf-val{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink)}
+.pf-val.none{font-weight:var(--font-regular);color:var(--typography-black-45)}
+.pf-val.sub{font-weight:var(--font-regular);color:var(--typography-black-80)}
+.pf-ed{position:absolute;top:12px;right:12px;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;color:var(--typography-black-45);transition:background .15s,color .15s}
+.pf-tile:not(.ro):hover .pf-ed{background:var(--bg-surface);color:var(--ink)}
+.pf-ed.lock{color:var(--typography-black-25,#C5C6CA)}
+.pf-tile.edit{grid-column:span 1;padding:14px 18px 12px;background:var(--bg-surface);box-shadow:0 0 0 var(--border-1) rgba(17,17,26,.06),0 12px 28px -14px rgba(17,17,26,.3);cursor:default;animation:pfLift .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes pfLift{from{transform:translateY(2px);box-shadow:0 0 0 var(--border-1) rgba(17,17,26,.04)}}
+.pf-tile.edit input{width:100%;height:30px;padding:0;border:0;outline:none;background:none;font:inherit;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);caret-color:var(--ac,#2F6BFF)}
+.pf-tile.edit input::placeholder{color:var(--typography-black-25,#C5C6CA);font-weight:var(--font-regular)}
+.pf-eact{display:flex;justify-content:flex-end;gap:4px;align-self:stretch;margin-top:4px}
+.pf-cancel,.pf-save{height:30px;padding:0 12px;border-radius:8px;font-size:var(--fs-s);font-weight:var(--font-medium);cursor:pointer}
+.pf-cancel{color:var(--typography-black-60)}
+.pf-cancel:hover{background:#F6F6F8;color:var(--ink)}
+.pf-save{background:var(--ink);color:#fff}
+.pf-save:hover{background:#3A3B3F}
+.pf-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-4);margin-top:var(--spacing-8);font-size:var(--fs-s);color:var(--typography-black-60)}
+.pf-foot .pf-txt[data-pfset]{color:var(--ink);font-weight:var(--font-medium)}
+/* 멤버십 · 구독 — 홈 HU+ 구독서비스 칸(.hp) 모양: 로고 · 이름 · 한 줄 소개 + 오른쪽 상태 */
+.ms-intro{margin-top:var(--spacing-5);font-size:var(--fs-s);color:var(--typography-black-60)}
+.ms-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-3);margin-top:var(--spacing-4)}
+.ms-card.ms-main{grid-column:1 / -1}
+.ms-hu{background:var(--ink);color:#fff;font-family:var(--font-number);font-size:15px;font-weight:var(--font-bold)}
+.ms-st{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:var(--fs-s);font-weight:var(--font-medium)}
+.ms-st.on{background:#E8F7EF;color:#0E7A47}
+.ms-st.trial{background:#EAF2FF;color:#1F5FD6}
+.ms-st.off{background:var(--bg-surface);color:var(--typography-black-60)}
+.ms-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:0}
+.ms-rows div{padding:12px 14px;border-radius:10px;background:var(--bg-surface)}
+.ms-rows dt{font-size:var(--fs-s);color:var(--typography-black-60)}
+.ms-rows dd{margin:2px 0 0;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink)}
+.ms-ben{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:var(--fs-s);color:var(--typography-black-80)}
+.ms-ben li{display:inline-flex;align-items:center;gap:4px}
+.ms-ben svg{width:16px;height:16px;color:#0E7A47}
+.ms-act{display:flex;align-items:center;gap:8px;margin-top:auto}
+.ms-act .btn{height:38px;border-radius:8px}
+.ms-act .btn svg{width:16px;height:16px}
+.ms-quit{margin-left:auto}
+.ms-empty{display:flex;flex-direction:column;gap:var(--spacing-3);flex:1}
+.ms-empty>b{font-size:var(--fs-l);font-weight:var(--font-bold)}
+.ms-ben1{display:flex;align-items:center;gap:12px}
+.ms-ben1 i{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;background:#F4EEE2;box-shadow:inset 0 0 0 1px #E3D3B4;color:#8A6A2C}
+.ms-ben1 i svg{width:22px;height:22px;stroke-width:2.2}
+.ms-ben1 span{display:flex;flex-direction:column;gap:2px}
+.ms-ben1 b{font-size:var(--fs-m);font-weight:var(--font-bold)}
+.ms-ben1 small{font-size:var(--fs-s);color:var(--typography-black-60)}
+@media (max-width:767px){
+  .pf-head{flex-wrap:wrap;padding:var(--spacing-5)}
+  .pf-act{flex-direction:row;align-items:center;width:100%}
+  .pf-grid,.ms-list{grid-template-columns:1fr}
+}
+
+/* 59차: 모바일 갤럭시 배너(최소 높이) — 높이가 iframe 기본 150px로 잡혀 글자가 위아래 끝에 붙던 것 → 최소 220px + 위아래 안쪽 여백 28px */
+@media (max-width:767px){
+  .gx.gx-mini .gx-f{min-height:220px}
+  .gx.gx-mini .gx-ad{padding:28px 20px}
+}
+
+/* 59차: 모바일 로그인 · 온보딩 · 마이커리어(.au) — 위 갤럭시 그림 아래 내용을 가운데가 아니라 위로 붙임(남는 높이만큼 생기던 빈 공간 없앰) */
+@media (max-width:767px){ .au-main{align-items:flex-start;justify-content:flex-start} }
+.ad-dots{display:none!important}   /* 59차: 갤럭시 배너의 좌우 넘김 표시(점) 없앰 — 배너는 5초마다 저절로 넘어감 */
