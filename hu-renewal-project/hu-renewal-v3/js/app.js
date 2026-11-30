@@ -530,8 +530,9 @@ function renderChrome(page) {
   document.getElementById('top').innerHTML = `<a class="brand" href="#${authed ? 'home' : 'guest'}"><i>HU</i><b>HUNET<br>UNIVERSITY</b></a>
     <label class="tsearch">${I.search}<input id="gq" placeholder="원하는 콘텐츠를 검색해 보세요" autocomplete="off" value="${page === 'search' ? esc(S.q) : ''}"><div class="ac-box" id="acBox"></div></label><button class="tcancel" data-mcancel>취소</button>
     <div class="tright"><a class="pc" href="javascript:void 0">HU Plus</a><a class="pc" href="javascript:void 0">기업교육 ↗</a><button class="tm" data-msearch aria-label="검색">${I.search}</button>${authed ? `<button class="tm" data-mpanel="noti" aria-label="알림">${navIco('bell')}<em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em></button><button class="tm tm-av" data-mdash aria-label="마이 대시보드"><img src="${AV}" alt=""></button>` : `${ilBtn()}<a class="btn ink sm" href="#login">로그인</a>`}${authed ? ilBtn() : ''}</div>`;   // 비로그인: 로그인 버튼이 맨 오른쪽
-  const nav = [['home', authed ? '#home' : '#guest', 'home', '홈'], ['contents', '#contents', 'play', '콘텐츠'], ['careers', '#careers', 'career', '커리어'], ['skills', '#skills', 'skill', '스킬'], ['myclass', authed ? '#myclass' : '#login', 'myclass', '마이클래스'], ['premium', '#premium', 'premium', '프리미엄']];
-  document.getElementById('lnb').innerHTML = `<div class="lp on ${lpCur() ? 'cur' : ''}"><button class="lp-btn" id="lpBtn" aria-label="${authed ? '마이 대시보드' : '로그인'}"><img class="lp-av" src="${authed ? AV : AV_DEF}" alt=""><span>${authed ? NAME : '로그인'}</span></button></div>` + nav.map(([k, h, icn, l], i) => { const d = NAVDOM[k]; return `<a href="${h}" class="${on === k ? 'on' : ''} ${i === 5 ? 'pc' : ''}" ${d ? `data-dom="${d}"` : ''}>${d ? navSym(d) : navIco(icn)}<span>${l}</span></a>`; }).join('') + `<hr><a class="pc ${authed && S.panel === 'noti' ? 'on' : ''}" href="javascript:void 0" data-panel="noti">${navIco('bell')}<span>알림</span><em class="nbadge" ${authed && unread() ? '' : 'hidden'}>${unread()}</em></a><a class="pc ${authed && S.panel === 'set' ? 'on' : ''}" href="javascript:void 0" data-panel="set">${navIco('gear')}<span>설정</span></a>`;
+  // 63차: 왼쪽 메뉴(모바일 아래 메뉴)에서 커리어 · 스킬을 뺌 — 스킬 · 커리어 상세는 스킬 갤럭시 패널 · 홈 · 검색 · 상세 페이지 안 링크로 들어감(목록 화면 #skills · #careers는 그대로 있음)
+  const nav = [['home', authed ? '#home' : '#guest', 'home', '홈'], ['contents', '#contents', 'play', '콘텐츠'], ['myclass', authed ? '#myclass' : '#login', 'myclass', '마이클래스'], ['premium', '#premium', 'premium', '프리미엄']];
+  document.getElementById('lnb').innerHTML = `<div class="lp on ${lpCur() ? 'cur' : ''}"><button class="lp-btn" id="lpBtn" aria-label="${authed ? '마이 대시보드' : '로그인'}"><img class="lp-av" src="${authed ? AV : AV_DEF}" alt=""><span>${authed ? NAME : '로그인'}</span></button></div>` + nav.map(([k, h, icn, l], i) => { const d = NAVDOM[k]; return `<a href="${h}" class="${on === k ? 'on' : ''} ${k === 'premium' ? 'pc' : ''}" ${d ? `data-dom="${d}"` : ''}>${d ? navSym(d) : navIco(icn)}<span>${l}</span></a>`; }).join('') + `<hr><a class="pc ${authed && S.panel === 'noti' ? 'on' : ''}" href="javascript:void 0" data-panel="noti">${navIco('bell')}<span>알림</span><em class="nbadge" ${authed && unread() ? '' : 'hidden'}>${unread()}</em></a><a class="pc ${authed && S.panel === 'set' ? 'on' : ''}" href="javascript:void 0" data-panel="set">${navIco('gear')}<span>설정</span></a>`;
   document.querySelectorAll('.lnb [data-panel]').forEach(a => a.onclick = e => { e.preventDefault(); openPanel(a.dataset.panel); });
   const top = document.getElementById('top');   // 모바일 위쪽 바: 검색(누르면 바 전체가 검색 칸) · 알림 · 프로필(마이 대시보드 서랍)
   top.querySelector('[data-msearch]').onclick = () => { document.body.classList.add('m-search'); document.getElementById('gq').focus(); };
@@ -932,6 +933,24 @@ function gxAdRun() { clearInterval(gxAdT); if (document.getElementById('gx').cla
   grip.title = '끌어서 높이 조절 · 두 번 눌러 접기/펼치기';
   gxSync();
 })();
+/* 63차: 스킬 갤럭시 오른쪽 패널 → V3 상세 페이지 연동. 갤럭시는 자체 샘플 데이터(언론 · 콘텐츠 분야)라
+   이름이 V3에 있으면 그 상세로, 없으면 가장 가까운 V3 스킬 · 커리어 · 실제 강의(과정코드)로 보낸다(이름이 다르면 토스트로 알림) */
+const GX_NEAR = {
+  skill: { '뉴스 취재': '뉴스 보도', '뉴스 작성': '특집 기사 작성', '뉴스 편집': '콘텐츠 큐레이션', '저널리즘': '뉴스 보도', '뉴스 분석': '데이터 분석', '탐사 보도': '데이터 검증', '기사 글쓰기': '특집 기사 작성', '방송 뉴스': '뉴스 보도',
+    '언론 보도 대응': '홍보', '미디어 홍보': '홍보', '콘텐츠 재가공': '소셜 미디어 콘텐츠 제작', '팩트체크': '사실 확인', '인터뷰': '질문 기술', 'SEO 글쓰기': '키워드 리서치', '뉴스 앵커링': '비즈니스 발표' },
+  career: { '기자·에디터': '콘텐츠 기획자', '아나운서·앵커': '콘텐츠 기획자', '콘텐츠 마케터': '그로스 마케터', '방송 PD': '콘텐츠 기획자', '데이터 저널리스트': '데이터 분석가', '홍보 담당자': '콘텐츠 기획자', 'AI 콘텐츠 크리에이터': 'AI 기획자' },
+  content: { 'Chat GPT는 우리의 미래를 어떻게 바꿀까?': 'HLSP77592', '[트렌드] AI 글로벌 콘텐츠 혁신': 'HLAP22059', 'AI를 활용한 마케팅 실행 전략': 'HLAP20397', '콘텐츠 비즈니스와 생성형 AI': 'HLSP88145',
+    '[ChatGPT] 콘텐츠 생성을 위한 프롬프트': 'HLSP91792', '실시간 정보 수집 및 관리 시스템': 'HLAP09371', '‘미장센’이 아니라 ‘날것’을 기록하라': 'HLSP67988', '[텍스트+이미지] SNS 콘텐츠 제작': 'HLAP00114',
+    'ChatGPT의 기본 개념 및 핵심 스킬': 'HLSP91588', 'Generative AI가 만드는 마케팅 대전환': 'HLAP12799', '기사 한 줄로 독자를 붙잡는 리드 쓰기': 'HLSP88032', '탐사보도는 어떻게 시작되는가': 'HLAP05017',
+    '숫자로 말하는 기사, 데이터 저널리즘 입문': 'HLSP88953', '카메라 앞에서 전달력 높이기': 'HLSP58803', '보도자료, 기자가 읽게 쓰는 법': 'HLSP48568', '숏폼 영상 편집 실무': 'HLAP21005',
+    '브랜드 스토리텔링의 기술': 'HLSP69677', '팩트체크 실전, 가짜뉴스 가려내기': 'HLSP59277', '인터뷰 질문 설계법': 'HLSP85294', '검색에 걸리는 글쓰기': 'HLAP00052' },
+};
+function gxTarget(dom, name) {   // → { route, note }
+  if (dom === 'skill') { const v = skillOf(name) ? name : GX_NEAR.skill[name]; if (v && skillOf(v)) return { route: 'skills/' + encodeURIComponent(v), note: v !== name ? `‘${name}’${josa(name, '과', '와')} 가장 가까운 ‘${v}’ 스킬을 보여 드려요` : '' }; }
+  if (dom === 'career') { const v = careerOf(name) ? name : GX_NEAR.career[name]; if (v && careerOf(v)) return { route: 'careers/' + encodeURIComponent(v), note: v !== name ? `‘${name}’${josa(name, '과', '와')} 가장 가까운 ‘${v}’ 커리어를 보여 드려요` : '' }; }
+  if (dom === 'content') { const ex = ALL.find(c => c.name === name), cd = ex ? ex.cd : GX_NEAR.content[name]; if (cd && META.has(cd)) return { route: 'c/' + cd, note: ex ? '' : `‘${name}’${josa(name, '과', '와')} 가장 가까운 강의를 보여 드려요` }; }
+  return name ? { route: 'search/' + encodeURIComponent(name), note: '' } : null;   // 대응이 없으면 검색 결과로
+}
 function gxBridge(f) {
   let d; try { d = f.contentDocument; } catch (e) { return; }
   if (!d || !d.getElementById('ptop')) return;
@@ -956,6 +975,15 @@ function gxBridge(f) {
   d.querySelectorAll('.trail-actions .icon-btn').forEach(b => { if (!b.title) b.title = (b.textContent.trim() || b.getAttribute('aria-label') || '').split(' — ')[0]; });   // 38차: 지도가 좁으면 아이콘만 보이므로 이름을 말풍선으로
   // 로그인은 HU 흐름(#login → 온보딩)으로 보낸다
   d.addEventListener('click', e => { if (e.target.closest('#heroGo,#loginBtn')) { e.preventDefault(); e.stopImmediatePropagation(); go('login'); } }, true);
+  // 63차: 오른쪽 패널의 목록 항목 · '스킬/커리어 상세 보기' · '학습하기'를 누르면 갤럭시 안에서 옮겨 가는 대신 V3 그 항목의 상세로(지도 위 노드를 누르면 지금처럼 갤럭시 안에서 이어서 탐색)
+  d.addEventListener('click', e => {
+    const it = e.target.closest('#list .item'), cta = e.target.closest('#ctaBtn'); let dom = '', name = '';
+    if (it) { dom = { s: 'skill', c: 'career', k: 'content' }[(it.dataset.id || '')[0]]; name = ((it.querySelector('.nm') || {}).textContent || '').trim(); }
+    else if (cta) { const k = cta.textContent; dom = /스킬 상세/.test(k) ? 'skill' : /커리어 상세/.test(k) ? 'career' : /학습하기/.test(k) ? 'content' : ''; name = ((d.querySelector('#ptop h2') || {}).textContent || '').trim(); }
+    const t = dom && gxTarget(dom, name); if (!t) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    go(t.route); if (t.note) setTimeout(() => toast(t.note), 250);
+  }, true);
   const lg = d.getElementById('login');
   if (lg) new MutationObserver(() => { if (!lg.hidden) { lg.hidden = true; go('login'); } }).observe(lg, { attributes: true, attributeFilter: ['hidden'] });
   const read = () => {
