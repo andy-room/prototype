@@ -22,6 +22,7 @@ const I = {
   bm: ic('<path d="M7 4h10v16l-5-4-5 4z"/>', 16),
   share: ic('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>'),
   heart: ic('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),
+  orbit: ic('<circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(60 12 12)"/>'),   // 64차: 왼쪽 메뉴 '갤럭시'
   galaxy: ic('<circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"/>', 16),
   reset: ic('<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/>', 16),
 };
@@ -486,7 +487,7 @@ const symShape = (k, cx, cy, r, fill) => k === 'skill'
 /* 왼쪽 메뉴용: 평소엔 회색 선 기호, 고르면 갤럭시 색으로 채운 기호 */
 const NAVDOM = { contents: 'content', careers: 'career', skills: 'skill' };
 const NAV_D = { skill: 'M13.6 2.8 5.6 13.6h5.9l-1.1 7.6 8-10.8h-5.9z', content: 'M7.5 4.8v14.4L19 12z', career: 'M6.5 4.5h11.5l-3 4.3 3 4.3H6.5z' };
-const NAV_FILL = { home: '<path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+const NAV_FILL = { orbit: '<circle cx="12" cy="12" r="3.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(60 12 12)" fill="none" stroke="currentColor" stroke-width="2.2"/>', home: '<path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
   myclass: '<path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.6 17a2.6 2.6 0 0 1 2.6-2.6H16" fill="none" stroke="#F3F3F5" stroke-width="1.6" stroke-linecap="round"/>',
   premium: '<path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
@@ -523,7 +524,7 @@ function introSec() {
 function bindIntro() { const x = document.getElementById('introX'); if (x) x.onclick = () => { S.introOff = true; x.closest('.intro').remove(); }; }
 
 /* ---------- 위쪽 바 · 왼쪽 메뉴 ---------- */
-const SECTION = { guest: 'home', home: 'home', contents: 'contents', c: 'contents', skills: 'skills', careers: 'careers', myclass: 'myclass', premium: 'premium' };
+const SECTION = { galaxy: 'galaxy', guest: 'home', home: 'home', contents: 'contents', c: 'contents', skills: 'skills', careers: 'careers', myclass: 'myclass', premium: 'premium' };
 function renderChrome(page) {
   const authed = S.auth, on = SECTION[page] || '';
   const now = new Date(), hhmm = now.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
@@ -531,8 +532,9 @@ function renderChrome(page) {
     <label class="tsearch">${I.search}<input id="gq" placeholder="원하는 콘텐츠를 검색해 보세요" autocomplete="off" value="${page === 'search' ? esc(S.q) : ''}"><div class="ac-box" id="acBox"></div></label><button class="tcancel" data-mcancel>취소</button>
     <div class="tright"><a class="pc" href="javascript:void 0">HU Plus</a><a class="pc" href="javascript:void 0">기업교육 ↗</a><button class="tm" data-msearch aria-label="검색">${I.search}</button>${authed ? `<button class="tm" data-mpanel="noti" aria-label="알림">${navIco('bell')}<em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em></button><button class="tm tm-av" data-mdash aria-label="마이 대시보드"><img src="${AV}" alt=""></button>` : `${ilBtn()}<a class="btn ink sm" href="#login">로그인</a>`}${authed ? ilBtn() : ''}</div>`;   // 비로그인: 로그인 버튼이 맨 오른쪽
   // 63차: 왼쪽 메뉴(모바일 아래 메뉴)에서 커리어 · 스킬을 뺌 — 스킬 · 커리어 상세는 스킬 갤럭시 패널 · 홈 · 검색 · 상세 페이지 안 링크로 들어감(목록 화면 #skills · #careers는 그대로 있음)
-  const nav = [['home', authed ? '#home' : '#guest', 'home', '홈'], ['contents', '#contents', 'play', '콘텐츠'], ['myclass', authed ? '#myclass' : '#login', 'myclass', '마이클래스'], ['premium', '#premium', 'premium', '프리미엄']];
-  document.getElementById('lnb').innerHTML = `<div class="lp on ${lpCur() ? 'cur' : ''}"><button class="lp-btn" id="lpBtn" aria-label="${authed ? '마이 대시보드' : '로그인'}"><img class="lp-av" src="${authed ? AV : AV_DEF}" alt=""><span>${authed ? NAME : '로그인'}</span></button></div>` + nav.map(([k, h, icn, l], i) => { const d = NAVDOM[k]; return `<a href="${h}" class="${on === k ? 'on' : ''} ${k === 'premium' ? 'pc' : ''}" ${d ? `data-dom="${d}"` : ''}>${d ? navSym(d) : navIco(icn)}<span>${l}</span></a>`; }).join('') + `<hr><a class="pc ${authed && S.panel === 'noti' ? 'on' : ''}" href="javascript:void 0" data-panel="noti">${navIco('bell')}<span>알림</span><em class="nbadge" ${authed && unread() ? '' : 'hidden'}>${unread()}</em></a><a class="pc ${authed && S.panel === 'set' ? 'on' : ''}" href="javascript:void 0" data-panel="set">${navIco('gear')}<span>설정</span></a>`;
+  // 64차: 홈을 빼고(로고가 홈) 맨 위에 '갤럭시'(#galaxy — 콘텐츠 칸을 스킬 갤럭시로 채운 화면). 마이클래스는 왼쪽 메뉴에서 빼고(맨 위 프로필이 마이클래스) 모바일 아래 메뉴에만(.mo)
+  const nav = [['galaxy', '#galaxy', 'orbit', '갤럭시'], ['contents', '#contents', 'play', '콘텐츠'], ['myclass', authed ? '#myclass' : '#login', 'myclass', '마이클래스'], ['premium', '#premium', 'premium', '프리미엄']];
+  document.getElementById('lnb').innerHTML = `<div class="lp on ${lpCur() ? 'cur' : ''}"><button class="lp-btn" id="lpBtn" aria-label="${authed ? '마이클래스' : '로그인'}"><img class="lp-av" src="${authed ? AV : AV_DEF}" alt=""><span>${authed ? NAME : '로그인'}</span></button></div>` + nav.map(([k, h, icn, l], i) => { const d = NAVDOM[k]; return `<a href="${h}" class="${on === k ? 'on' : ''} ${k === 'premium' ? 'pc' : k === 'myclass' ? 'mo' : ''}" ${d ? `data-dom="${d}"` : ''}>${d ? navSym(d) : navIco(icn)}<span>${l}</span></a>`; }).join('') + `<hr><a class="pc ${authed && S.panel === 'noti' ? 'on' : ''}" href="javascript:void 0" data-panel="noti">${navIco('bell')}<span>알림</span><em class="nbadge" ${authed && unread() ? '' : 'hidden'}>${unread()}</em></a><a class="pc ${authed && S.panel === 'set' ? 'on' : ''}" href="javascript:void 0" data-panel="set">${navIco('gear')}<span>설정</span></a>`;
   document.querySelectorAll('.lnb [data-panel]').forEach(a => a.onclick = e => { e.preventDefault(); openPanel(a.dataset.panel); });
   const top = document.getElementById('top');   // 모바일 위쪽 바: 검색(누르면 바 전체가 검색 칸) · 알림 · 프로필(마이 대시보드 서랍)
   top.querySelector('[data-msearch]').onclick = () => { document.body.classList.add('m-search'); document.getElementById('gq').focus(); };
@@ -540,7 +542,8 @@ function renderChrome(page) {
   top.querySelectorAll('[data-mpanel]').forEach(b => b.onclick = () => openPanel(b.dataset.mpanel));
   top.querySelectorAll('[data-mdash]').forEach(b => b.onclick = () => { if (S.dov && S.panel === 'dash') return dovSet(false); S.panel = 'dash'; renderDash(); dovSet(true); });
   syncTopM();
-  document.getElementById('lpBtn').onclick = () => { if (!S.auth) return go('login'); if (!wide()) { if (S.dov && S.panel === 'dash') return dovSet(false); S.panel = 'dash'; renderDash(); dovSet(true); return; } if (S.panel !== 'dash') { S.panel = 'dash'; if (S.dash === 'closed') setDash('open'); else renderDash(); syncLnbPanel(); return; } setDash(S.dash === 'closed' ? 'open' : 'closed'); };   // 프로필 = 마이 대시보드 열기·닫기
+  document.querySelectorAll('.lnb a[href="#myclass"]').forEach(a => a.onclick = myclassGo);
+  document.getElementById('lpBtn').onclick = e => { if (!S.auth) return go('login'); myclassGo(e); };   // 64차: 왼쪽 맨 위 프로필 = 마이클래스(마이 대시보드를 펼친 채로). 회원정보는 대시보드 이름 옆 연필
   const gq = document.getElementById('gq'), box = document.getElementById('acBox');
   const mark = (t, q) => { const i = t.indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(q) + '</mark>' + esc(t.slice(i + q.length)); };
   /* 32차: 검색창을 누르면(비어 있을 때) 최근 검색어(지우기·전체 삭제) + 인기 검색어 1~8. 글자를 치면 기존 자동완성 */
@@ -784,7 +787,15 @@ function renderDash(syncLp = true) {
 }
 const saveDash = () => { try { localStorage.setItem('hu-v3-dash', S.dash); } catch (e) {} };
 let dashT;
-const lpCur = () => S.auth && S.panel === 'dash' && (wide() ? S.dash !== 'closed' : !!S.dov);   // 왼쪽 메뉴 프로필 = 마이 대시보드 메뉴(열려 있으면 선택 표시)
+const lpCur = () => S.auth && current[0] === 'myclass';   // 64차: 왼쪽 메뉴 프로필 = 마이클래스(그 화면이면 선택 표시) — 전에는 마이 대시보드 메뉴
+/* 64차: 왼쪽 맨 위 프로필(모바일은 아래 메뉴 '마이클래스') — 마이클래스로 가면서 마이 대시보드를 펼친 상태로(PC는 기본 크기로 펼침 · 알림/설정 패널이면 대시보드로, 태블릿은 서랍을 엶, 모바일은 이동만 — 위쪽 바 프로필이 서랍) */
+function myclassGo(e) {
+  if (!S.auth) return;
+  e.preventDefault();
+  const open = () => { if (vp() === 'mo') return; S.panel = 'dash'; setDash('open'); };
+  if (location.hash === '#myclass') { open(); return; }
+  addEventListener('hashchange', () => setTimeout(open, 0), { once: true }); go('myclass');
+}
 function setDash(mode) {
   if (!wide()) { dovSet(mode !== 'closed'); return; }
   if (mode === 'full' && S.panel !== 'dash') { S.panel = 'dash'; syncLnbPanel(); }
@@ -937,8 +948,9 @@ function gxAdRun() { clearInterval(gxAdT); if (document.getElementById('gx').cla
    이름이 V3에 있으면 그 상세로, 없으면 가장 가까운 V3 스킬 · 커리어 · 실제 강의(과정코드)로 보낸다(이름이 다르면 토스트로 알림) */
 const GX_NEAR = {
   skill: { '뉴스 취재': '뉴스 보도', '뉴스 작성': '특집 기사 작성', '뉴스 편집': '콘텐츠 큐레이션', '저널리즘': '뉴스 보도', '뉴스 분석': '데이터 분석', '탐사 보도': '데이터 검증', '기사 글쓰기': '특집 기사 작성', '방송 뉴스': '뉴스 보도',
-    '언론 보도 대응': '홍보', '미디어 홍보': '홍보', '콘텐츠 재가공': '소셜 미디어 콘텐츠 제작', '팩트체크': '사실 확인', '인터뷰': '질문 기술', 'SEO 글쓰기': '키워드 리서치', '뉴스 앵커링': '비즈니스 발표' },
-  career: { '기자·에디터': '콘텐츠 기획자', '아나운서·앵커': '콘텐츠 기획자', '콘텐츠 마케터': '그로스 마케터', '방송 PD': '콘텐츠 기획자', '데이터 저널리스트': '데이터 분석가', '홍보 담당자': '콘텐츠 기획자', 'AI 콘텐츠 크리에이터': 'AI 기획자' },
+    '언론 보도 대응': '홍보', '미디어 홍보': '홍보', '콘텐츠 재가공': '소셜 미디어 콘텐츠 제작', '팩트체크': '사실 확인', '인터뷰': '질문 기술', 'SEO 글쓰기': '키워드 리서치', '뉴스 앵커링': '비즈니스 발표',
+    '피드백 주고받기': '건설적 피드백', '대시보드 설계': '데이터 시각화', '영상 촬영': '촬영 기술', '팟캐스트 제작': '콘텐츠 제작' },   // 65차: 갤럭시 확장 데이터(xs) 중 V3에 없는 것
+  career: { '기자·에디터': '콘텐츠 기획자', '아나운서·앵커': '콘텐츠 기획자', '콘텐츠 마케터': '그로스 마케터', '방송 PD': '콘텐츠 기획자', '데이터 저널리스트': '데이터 분석가', '홍보 담당자': '콘텐츠 기획자', 'AI 콘텐츠 크리에이터': 'AI 기획자', '영상 PD': '콘텐츠 기획자' },
   content: { 'Chat GPT는 우리의 미래를 어떻게 바꿀까?': 'HLSP77592', '[트렌드] AI 글로벌 콘텐츠 혁신': 'HLAP22059', 'AI를 활용한 마케팅 실행 전략': 'HLAP20397', '콘텐츠 비즈니스와 생성형 AI': 'HLSP88145',
     '[ChatGPT] 콘텐츠 생성을 위한 프롬프트': 'HLSP91792', '실시간 정보 수집 및 관리 시스템': 'HLAP09371', '‘미장센’이 아니라 ‘날것’을 기록하라': 'HLSP67988', '[텍스트+이미지] SNS 콘텐츠 제작': 'HLAP00114',
     'ChatGPT의 기본 개념 및 핵심 스킬': 'HLSP91588', 'Generative AI가 만드는 마케팅 대전환': 'HLAP12799', '기사 한 줄로 독자를 붙잡는 리드 쓰기': 'HLSP88032', '탐사보도는 어떻게 시작되는가': 'HLAP05017',
@@ -948,7 +960,10 @@ const GX_NEAR = {
 function gxTarget(dom, name) {   // → { route, note }
   if (dom === 'skill') { const v = skillOf(name) ? name : GX_NEAR.skill[name]; if (v && skillOf(v)) return { route: 'skills/' + encodeURIComponent(v), note: v !== name ? `‘${name}’${josa(name, '과', '와')} 가장 가까운 ‘${v}’ 스킬을 보여 드려요` : '' }; }
   if (dom === 'career') { const v = careerOf(name) ? name : GX_NEAR.career[name]; if (v && careerOf(v)) return { route: 'careers/' + encodeURIComponent(v), note: v !== name ? `‘${name}’${josa(name, '과', '와')} 가장 가까운 ‘${v}’ 커리어를 보여 드려요` : '' }; }
-  if (dom === 'content') { const ex = ALL.find(c => c.name === name), cd = ex ? ex.cd : GX_NEAR.content[name]; if (cd && META.has(cd)) return { route: 'c/' + cd, note: ex ? '' : `‘${name}’${josa(name, '과', '와')} 가장 가까운 강의를 보여 드려요` }; }
+  if (dom === 'content') { const ex = ALL.find(c => c.name === name), cd = ex ? ex.cd : GX_NEAR.content[name]; if (cd && META.has(cd)) return { route: 'c/' + cd, note: ex ? '' : `‘${name}’${josa(name, '과', '와')} 가장 가까운 강의를 보여 드려요` };
+    // 65차: 갤럭시 확장 데이터 콘텐츠('{스킬} 실무 입문' · '사례로 배우는 {스킬}' 등)는 그 스킬의 V3 추천 강의 첫째로
+    const sk0 = name.replace(/사례로 배우는|실무 입문|한 번에 정리|체크리스트|실전 워크숍/g, '').trim(), sk = skillOf(sk0) ? sk0 : GX_NEAR.skill[sk0] || sk0, c = sk && skillContents(sk, 1)[0];
+    if (c && META.has(c.cd)) return { route: 'c/' + c.cd, note: `‘${sk0}’ 스킬의 추천 강의를 보여 드려요` }; }
   return name ? { route: 'search/' + encodeURIComponent(name), note: '' } : null;   // 대응이 없으면 검색 결과로
 }
 function gxBridge(f) {
@@ -975,12 +990,12 @@ function gxBridge(f) {
   d.querySelectorAll('.trail-actions .icon-btn').forEach(b => { if (!b.title) b.title = (b.textContent.trim() || b.getAttribute('aria-label') || '').split(' — ')[0]; });   // 38차: 지도가 좁으면 아이콘만 보이므로 이름을 말풍선으로
   // 로그인은 HU 흐름(#login → 온보딩)으로 보낸다
   d.addEventListener('click', e => { if (e.target.closest('#heroGo,#loginBtn')) { e.preventDefault(); e.stopImmediatePropagation(); go('login'); } }, true);
-  // 63차: 오른쪽 패널의 목록 항목 · '스킬/커리어 상세 보기' · '학습하기'를 누르면 갤럭시 안에서 옮겨 가는 대신 V3 그 항목의 상세로(지도 위 노드를 누르면 지금처럼 갤럭시 안에서 이어서 탐색)
+  // 63차 → 65차: 오른쪽 패널의 '스킬 상세 보기' · '커리어 상세 보기' · '학습하기' 버튼만 V3 그 항목의 상세로(이름이 다르면 가장 가까운 항목).
+  // 패널 목록 항목은 갤럭시 원래대로 — 누른 노드가 가운데(중심)로 오며 갤럭시 안에서 이어서 탐색(63차에 상세로 보내던 것을 되돌림)
   d.addEventListener('click', e => {
-    const it = e.target.closest('#list .item'), cta = e.target.closest('#ctaBtn'); let dom = '', name = '';
-    if (it) { dom = { s: 'skill', c: 'career', k: 'content' }[(it.dataset.id || '')[0]]; name = ((it.querySelector('.nm') || {}).textContent || '').trim(); }
-    else if (cta) { const k = cta.textContent; dom = /스킬 상세/.test(k) ? 'skill' : /커리어 상세/.test(k) ? 'career' : /학습하기/.test(k) ? 'content' : ''; name = ((d.querySelector('#ptop h2') || {}).textContent || '').trim(); }
-    const t = dom && gxTarget(dom, name); if (!t) return;
+    const cta = e.target.closest('#ctaBtn'); if (!cta) return;
+    const k = cta.textContent, dom = /스킬 상세/.test(k) ? 'skill' : /커리어 상세/.test(k) ? 'career' : /학습하기/.test(k) ? 'content' : '';
+    const t = dom && gxTarget(dom, ((d.querySelector('#ptop h2') || {}).textContent || '').trim()); if (!t) return;
     e.preventDefault(); e.stopImmediatePropagation();
     go(t.route); if (t.note) setTimeout(() => toast(t.note), 250);
   }, true);
@@ -1646,8 +1661,10 @@ const savedOn = k => k.startsWith('s:') ? S.liked.has(k.slice(2)) : k.startsWith
 
 /* ---------- 라우팅 ---------- */
 let current = ['guest', ''];
-function renderAll() { const [page, arg] = current; renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); ROUTES[page](arg); mountGalaxy(page === 'home' || page === 'guest'); }
-const ROUTES = { guest: renderGuest, home: renderHome, login: renderLogin, onboard: renderOnboard, mycareer: renderMyCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile };
+function renderAll() { const [page, arg] = current; document.body.classList.toggle('gx-page', page === 'galaxy'); renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); ROUTES[page](arg); mountGalaxy(page === 'home' || page === 'guest' || page === 'galaxy'); }
+/* 64차: 갤럭시 화면(#galaxy) — 홈 맨 위와 같은 스킬 갤럭시(iframe 그대로, 탐색 위치 유지)를 콘텐츠 칸 높이만큼 채움. 아래 추천 목록 없음 */
+function renderGalaxyPage() { view.innerHTML = ''; }
+const ROUTES = { galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, onboard: renderOnboard, mycareer: renderMyCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile };
 /* 55차(추가 제안): 회원정보 — 마이 대시보드 '편집'에서 옴(#profile). 위 = 프로필 사진 바꾸기, 아래 = 개인정보(알림 글처럼 가운데 콘텐츠 칸).
    알림 · 보안 같은 설정은 왼쪽 메뉴 '설정'에 이미 있으니 여기서는 안내만. 값은 시안용 예시(저장하면 이 화면 · 대시보드에 반영) */
 I.camera = ic('<path d="M4 8.5h3.2l1.8-2.5h6l1.8 2.5H20V19H4z"/><circle cx="12" cy="13" r="3.4"/>', 16);

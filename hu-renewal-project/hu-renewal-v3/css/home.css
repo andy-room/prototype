@@ -1959,3 +1959,15 @@ html[data-ac] .hist{--hist-hi:var(--ac-dark);--hist-lo:var(--ac-tint)}
 .dash .tiles div{gap:6px;white-space:nowrap}
 .dash .tiles div:nth-child(odd){padding-right:12px}
 .dash .tiles div:nth-child(even){padding-left:12px}
+
+/* 64차: 갤럭시 화면(#galaxy, 왼쪽 메뉴 '갤럭시') — 홈 맨 위와 같은 스킬 갤럭시를 콘텐츠 칸 높이만큼 채움(위 여백 32 · 머리 줄 36+12 · 아래 여백 32를 뺀 높이).
+   높이 조절 손잡이 · 크게 보기는 숨기고 전체 화면만. 페이지가 스크롤되지 않게 아래 여백을 줄임 */
+body.gx-page #gxF{height:calc(100vh - var(--top) - 112px)!important;min-height:360px}
+body.gx-page .gx-grip,body.gx-page .gx-b[data-gx="tall"]{display:none!important}
+body.gx-page .gx{margin-bottom:0}
+body.gx-page .main{padding-bottom:var(--spacing-8)}
+@media (max-width:767px){
+  body.gx-page #gxF{height:calc(100dvh - var(--top) - 160px)!important;min-height:300px}   /* 모바일: 아래 떠 있는 메뉴 자리만큼 더 뺌 */
+  body.gx-page .main{padding-bottom:0}
+}
+@media (min-width:768px){ .lnb a.mo{display:none} }   /* 64차: 마이클래스는 모바일 아래 메뉴에만(PC · 태블릿은 왼쪽 맨 위 프로필이 마이클래스) */
