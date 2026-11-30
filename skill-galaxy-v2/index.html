@@ -2618,23 +2618,30 @@ const SKY={cam:{x:0,y:0}};
 (function(){
   const svg=$('sEdges');
   function rectOf(el,sr){if(!el||!el.isConnected)return null;const d=el.querySelector('.dot');if(!d)return null;const r=d.getBoundingClientRect();if(!r.width)return null;
-    let rad=r.width/2;
-    if(el.classList.contains('center')){const s=parseFloat(el.style.getPropertyValue('--s'))||r.width;rad+=12*(r.width/s)}   // 중심 노드는 바깥 링까지가 노드
+    let rad=r.width/2,k='c',f=1;const v2=S.style!=='v1',sh=d.querySelector('svg.shp'),sc=r.width/(parseFloat(el.style.getPropertyValue('--s'))||r.width);
+    if(v2&&sh){if(sh.querySelector('polygon'))k='hex';else if(sh.querySelector('rect'))k='sq';else f=.9}   // 선이 노드에 딱 붙게 — 칸이 아니라 실제로 보이는 도형(육각형 · 둥근 네모 · 원) 가장자리까지
+    if(el.classList.contains('center')){if(!v2)rad+=10.5*sc;else if(!sh)rad+=3.5*sc}   // 중심 노드는 바깥 링 끝까지(이전 스타일 10.5 · 사진 노드 링 3.5)
     let x=r.left-sr.left+r.width/2,y=r.top-sr.top+r.height/2;
     if(el._mag&&el._mag!==1){x-=el._ox||0;y-=el._oy||0;rad/=el._mag}   // 돋보기로 옮겨진 노드는 원래(축소 화면) 자리 기준 — 확대는 선을 그릴 때 한 번에
-    return {x,y,r:rad}}
+    return {x,y,r:rad,k,f}}
+  function bound(P,h,ux,uy){   // 중심에서 (ux,uy) 쪽으로 보이는 도형 가장자리까지 거리(h = 칸 반지름). 육각형은 위아래가 평평한 모양, 둥근 네모는 모서리 둥글기까지
+    if(P.k==='hex'){const a=Math.atan2(uy,ux)*57.29578;let g=((a-30)%60+60)%60;if(g>30)g-=60;return .78*h/Math.cos(g/57.29578)}
+    if(P.k==='sq'){const cx=Math.abs(ux),cy=Math.abs(uy),A=.56*h,R=.28*h;let t=.84*h/Math.max(cx,cy,1e-6);if(t*cx>A&&t*cy>A){const b=A*(cx+cy);t=b+Math.sqrt(Math.max(0,b*b-(2*A*A-R*R)))}return t}
+    return P.f*h;
+  }
   const opOf=el=>{const b=el.firstChild;return b?parseFloat(getComputedStyle(b).opacity):1};
   function seg(A,B,ra,rb,lp){
     const dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
-    if(len<ra+rb+6&&lp===undefined)return null;
-    const x1=A.x+ux*(ra+3),y1=A.y+uy*(ra+3);let x2=B.x-ux*(rb+3),y2=B.y-uy*(rb+3);
+    const da=bound(A,ra,ux,uy),db=bound(B,rb,-ux,-uy);   // 간격 없이 도형 가장자리에서 시작 · 끝
+    if(len<da+db+2&&lp===undefined)return null;
+    const x1=A.x+ux*da,y1=A.y+uy*da;let x2=B.x-ux*db,y2=B.y-uy*db;
     if(lp!==undefined){x2=x1+(x2-x1)*lp;y2=y1+(y2-y1)*lp}
     return `x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"`;
   }
   function edge(A,B,ra,rb,attrs){
     if(stage.classList.contains('treeview')){   // 트리: 부모 오른쪽 → 자식 왼쪽을 부드러운 S 곡선으로
       const L=A.x<=B.x?A:B,R=L===A?B:A,rl=L===A?ra:rb,rr=L===A?rb:ra;
-      const x1=L.x+rl+3,y1=L.y,x2=R.x-rr-3,y2=R.y;if(x2-x1<4)return '';const mx=x1+(x2-x1)*.5;
+      const x1=L.x+bound(L,rl,1,0),y1=L.y,x2=R.x-bound(R,rr,-1,0),y2=R.y;if(x2-x1<4)return '';const mx=x1+(x2-x1)*.5;
       return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} C${mx.toFixed(1)} ${y1.toFixed(1)} ${mx.toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" ${attrs}/>`;
     }
     const sg=seg(A,B,ra,rb);return sg?`<line ${sg} ${attrs}/>`:'';
@@ -2683,7 +2690,7 @@ const SKY={cam:{x:0,y:0}};
     }
     const at=(e,k)=>`stroke="${e.c}" stroke-opacity="${e.o.toFixed(3)}" stroke-width="${(e.w*k).toFixed(2)}" stroke-linecap="round"`;
     if(LENS.on){   // 돋보기: 렌즈 밖은 원래 선(렌즈 구멍만 비움), 렌즈 안은 확대된 노드 자리로 이어 그린다 — 선은 끊기지 않고, 두께만 그대로(확대하지 않음)
-      const M=LENS.M,cx=LENS.x,cy=LENS.y,R=LENS.R,mg=P=>({x:cx+(P.x-cx)*M,y:cy+(P.y-cy)*M,r:P.r*M}),W0=sr.width,H0=sr.height;
+      const M=LENS.M,cx=LENS.x,cy=LENS.y,R=LENS.R,mg=P=>({...P,x:cx+(P.x-cx)*M,y:cy+(P.y-cy)*M,r:P.r*M}),W0=sr.width,H0=sr.height;
       html=`<defs><mask id="lensHole" maskUnits="userSpaceOnUse" x="0" y="0" width="${W0}" height="${H0}"><rect width="${W0}" height="${H0}" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#000"/></mask><clipPath id="lensClip"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs>`
         +`<g mask="url(#lensHole)">${L.map(e=>edge(e.A,e.B,e.ra,e.rb,at(e,1))).join('')}</g>`
         +`<g clip-path="url(#lensClip)">${L.map(e=>edge(mg(e.A),mg(e.B),e.ra*M,e.rb*M,at(e,1))).join('')}</g>`;
