@@ -1989,3 +1989,15 @@ body.dash-full .dash>.fd{animation:pgIn .32s cubic-bezier(.22,.9,.25,1) both}
   .pf-tile:hover .pf-ed,.pf-tile:focus-visible .pf-ed{opacity:1}
 }
 .pf-foot [data-pfout]{flex:none;white-space:nowrap}
+
+/* 69차: 마이클래스(대시보드 화면) 아래 '나의 강의' — 탭 네 개(학습 중 · 학습 완료 · 관심 목록 · 증명서), 학습 현황 기간 탭과 같은 밑줄 글자 탭 + 개수. 칸은 가로 전체 */
+.fd-grid .span3{grid-column:1 / -1}
+.dash .mc-tabs{gap:var(--spacing-4);margin:var(--spacing-2) 0 var(--spacing-3)}
+.dash .mc-tabs .pill{height:28px;padding:0;border-radius:0;background:none;box-shadow:none;font-size:var(--fs-s);color:var(--typography-black-45)}
+.dash .mc-tabs .pill:hover{color:var(--ink);background:none;box-shadow:none}
+.dash .mc-tabs .pill.on{color:var(--ink);font-weight:var(--font-bold);box-shadow:inset 0 -2px 0 var(--ac,#171719)}
+.dash .mc-tabs .pill small{margin-left:4px;font-family:var(--font-number);font-weight:var(--font-regular);color:var(--typography-black-45)}
+.mc-box .mblock .mini{grid-template-columns:76px minmax(0,1fr) auto}
+.mc-done{font-size:var(--fs-s);font-weight:var(--font-bold);color:#0E7A47}
+.mc-cert{height:32px;padding:0 12px;font-size:var(--fs-s);white-space:nowrap}
+@media (min-width:1301px){ .mc-box .minis2 .mblock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--spacing-6)} }

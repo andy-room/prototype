@@ -726,6 +726,19 @@ function dashParts() {   // 33차: 처음 시작한 상태(S.fresh)여도 대시
     saved: `<div class="mblock">${[...S.saved].map(cd => { const x = course(cd); return x ? `<div class="mini" data-go="c/${cd}">${thumb(x)}<div><b>${esc(x.title)}</b><small>${esc(x.cat2)}</small></div></div>` : ''; }).join('') || '<p class="note">카드의 상세에서 관심 목록에 담은 강의가 여기에 모여요.</p>'}</div>${S.saved.size ? '<button class="mmore" data-mctab="관심 목록">전체 보기 ›</button>' : ''}`,
   };
 }
+/* 69차: 마이클래스(#dashboard, 프로필로 여는 화면) 아래 강의 칸 — 예전 마이클래스 화면의 탭 네 개(학습 중 · 학습 완료 · 관심 목록 · 증명서)를 여기서 바꿔 봄 */
+function mcBoxHTML() {
+  const T = MC_TABS.includes(S.mcTab) ? S.mcTab : '학습 중', data = mcData(T, false);
+  const row = ([cd, p]) => { const x = course(cd); if (!x) return '';
+    const sub = T === '학습 중' ? `<span class="prog"><i style="width:${p}%"></i></span>${p}%` : T === '관심 목록' ? esc(x.cat2) : `${MC_DATE[cd] || ''} 수료`;
+    return `<div class="mini" data-go="c/${cd}">${thumb(x)}<div><b>${esc(x.title)}</b><small>${sub}</small></div>${T === '증명서' ? '<button class="btn line sm mc-cert" data-cert>증명서 보기</button>' : T === '학습 완료' ? '<span class="mc-done">완료</span>' : ''}</div>`; };
+  return `<div class="lbl">나의 강의</div><div class="pills mc-tabs">${MC_TABS.map(t => `<button class="pill ${t === T ? 'on' : ''}" data-mct="${t}">${PT(t)}<small>${mcData(t, false).length}</small></button>`).join('')}</div>
+    <div class="bd minis2"><div class="mblock">${data.length ? data.map(row).join('') : `<p class="note">아직 ${T} 항목이 없어요.</p>`}</div></div>`;
+}
+function mcBoxBind(box) {
+  box.querySelectorAll('[data-mct]').forEach(b => b.onclick = () => { S.mcTab = b.dataset.mct; box.innerHTML = mcBoxHTML(); mcBoxBind(box); });
+  box.querySelectorAll('[data-cert]').forEach(b => b.onclick = e => { e.stopPropagation(); toast('시안에서는 증명서 화면으로 이동하지 않아요'); });
+}
 function crPopBind(el) {   // 32차: 이름 아래 마이커리어 팝오버 — 고르면 대표 마이커리어로(맨 앞), 대시보드·홈 추천을 다시 그림
   const sel = el.querySelector('[data-crsel]'), pop = el.querySelector('.cr-pop'); if (!sel || !pop) return;
   const close = () => { pop.hidden = true; sel.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', outside, true); document.removeEventListener('keydown', esc1); };
@@ -760,8 +773,7 @@ function renderDash(syncLp = true) {
         <section class="fbox" id="gxNow">${gxNowHTML()}</section>
         <section class="fbox"><div class="lbl">마이 스킬 · ${esc(P.c.k)}</div><div class="bd">${P.skills}</div></section>
         <section class="fbox"><div class="lbl">학습 시간 분포 · 최근 26일</div><div class="bd">${P.hist}</div></section>
-        <section class="fbox span2"><div class="lbl">학습 중인 강의</div><div class="bd minis2">${P.learning}</div></section>
-        <section class="fbox"><div class="lbl">관심 목록 · ${S.saved.size}</div><div class="bd">${P.saved}</div></section>
+        <section class="fbox span3 mc-box" id="mcBox">${mcBoxHTML()}</section>
       </div><div class="logout-row">${logoutBtn}</div></div>`;
   } else {
     el.innerHTML = `<div class="dh dh-prof">${P.prof}${desk ? dashCtl() : `<span class="dh-r">${vp() === 'mo' ? `<button class="dtog dx" data-dpanel="set" aria-label="설정">${navIco('gear')}</button>` : ''}${dclose}</span>`}</div>
@@ -776,6 +788,7 @@ function renderDash(syncLp = true) {
       <div class="logout-row">${logoutBtn}</div>`;
   }
   const sw = document.getElementById('sw'); if (sw) sw.onclick = () => { S.alarm = !S.alarm; renderDash(); };
+  const mcb = document.getElementById('mcBox'); if (mcb) mcBoxBind(mcb);   // 69차
   el.querySelectorAll('[data-period]').forEach(b => b.onclick = () => {   // 60차: 대시보드 전체를 다시 그리지 않고 탭 표시와 네 칸만 바꿈
     if (S.period === b.dataset.period) return; S.period = b.dataset.period;
     const box = b.closest('.pills').parentElement; box.querySelectorAll('[data-period]').forEach(x => x.classList.toggle('on', x === b));
@@ -1388,10 +1401,13 @@ function renderSearch(q) {
     ${tabs[0][1] ? '' : `<div class="nores">‘${esc(q)}’에 맞는 결과가 없어요.</div>`}`;
   view.querySelectorAll('[data-tab]').forEach(a => a.onclick = () => { S.srTab = a.dataset.tab; renderSearch(q); });
 }
+const MC_TABS = ['학습 중', '학습 완료', '관심 목록', '증명서'];
+const mcData = (T, fresh) => ({ '학습 중': fresh ? [] : [['HLSP91107', 45], ['HLAP21002', 12], ['HLAP01419', 27], ['HLSP28153', 61]], '학습 완료': fresh ? [] : [['HLSP78181', 100], ['HLSP38380', 100], ['HLAP08209', 100]], '관심 목록': [...S.saved].map(cd => [cd, 0]), '증명서': fresh ? [] : [['HLSP78181', 100], ['HLSP38380', 100]] }[T]);
+const MC_DATE = { HLSP78181: '2026.10.28', HLSP38380: '2026.09.14', HLAP08209: '2026.08.02' };   // 69차: 수료일(시안용 예시)
 function renderMyclass() {
-  const tabs = ['학습 중', '학습 완료', '관심 목록', '증명서'];
+  const tabs = MC_TABS;
   const T = S.mcTab || '학습 중';
-  const data = { '학습 중': S.fresh ? [] : [['HLSP91107', 45], ['HLAP21002', 12], ['HLAP01419', 27], ['HLSP28153', 61]], '학습 완료': S.fresh ? [] : [['HLSP78181', 100], ['HLSP38380', 100], ['HLAP08209', 100]], '관심 목록': [...S.saved].map(cd => [cd, 0]), '증명서': S.fresh ? [] : [['HLSP78181', 100], ['HLSP38380', 100]] }[T];
+  const data = mcData(T, S.fresh);
   view.innerHTML = `${mh(`마이클래스 · ${T} ${data.length}개`, wide() ? '왼쪽 마이 대시보드와 함께 나의 학습을 관리해요' : '프로필을 누르면 마이 대시보드에서 학습 현황을 함께 볼 수 있어요')}
     <section class="sec list"><div class="bar-f"><div class="pills">${tabs.map(t => `<button class="pill ${T === t ? 'on' : ''}" data-mc="${t}">${PT(t)}</button>`).join('')}</div><div class="pills"><button class="pill sm">최근 학습순 ${I.down}</button></div></div>
     ${data.length ? `<div class="cards">${data.map(([cd, p]) => card(course(cd), T === '관심 목록' ? {} : { prog: p, right: `<span class="pr">${p}<small>%</small></span>` })).join('')}</div>` : `<div class="nores">아직 ${T} 항목이 없어요. 홈의 추천에서 첫 강의를 골라 보세요.</div>`}</section>`;
