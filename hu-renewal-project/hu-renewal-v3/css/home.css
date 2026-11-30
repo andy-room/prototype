@@ -2299,11 +2299,10 @@ body.gx-page .gx-cold:hover::-webkit-scrollbar-thumb{background:rgba(255,255,255
   body.gx-page #gxF iframe{position:relative;z-index:1;color-scheme:dark;background:transparent}
   body.gx-page .gx-cold{box-shadow:0 24px 60px -24px rgba(0,0,0,.75)}
 }
-/* 92차: 할인 가격 = 위에 줄 그은 정상가, 아래 줄에 할인율(빨강) + 할인가 — 크기는 이전과 같게(정상가 12 · 할인가 16) */
-.card .pr.sale{display:inline-flex;flex-direction:column;align-items:flex-end;gap:0;line-height:1.25}
-.card .pr.sale s{display:block}
-.card .pr-now{display:inline-flex;align-items:baseline;gap:4px}
-@container (max-width:280px){ .card .pr.sale s{display:block} }
+/* 92차: 할인 가격 = 위에 줄 그은 정상가, 아래 줄에 할인율(빨강) + 할인가 → 102차: 카드 아래 줄은 한 줄로 — 할인율 + 할인가만 같은 줄에, 줄 그은 정상가는 아래 줄이 넉넉할 때(360px 이상)만 그 앞에. 정상가는 정보 패널 · 상세에서 보임 */
+.card .pr.sale{display:inline-flex;flex-direction:row;align-items:baseline;gap:4px;line-height:inherit}
+.card .pr.sale s{display:none}
+@container (min-width:360px){ .card .pr.sale s{display:inline} }
 
 /* 93차: 정보 패널(콘텐츠 · 스킬 · 커리어 목록 · 갤럭시) 기본 너비 = 화면 기준 — 넓은 화면에서 600px, 좁아질수록 조금씩 줄어 380px까지(왼쪽 메뉴를 뺀 폭의 42%) */
 :root{--pkd:min(600px,max(380px,calc((100vw - var(--lnb)) * .42)))}
@@ -2319,14 +2318,10 @@ body[data-page="dashboard"].dash-full .dash>*{max-width:1800px}
 .card .cf{flex-wrap:nowrap;align-items:flex-end}
 .card .cf .mt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .card .cf>.pr{flex:none}
-@container (max-width:250px){ .card .cf:has(.pr.sale) .mt>.ic:first-child{display:none} }
+@container (max-width:270px){ .card .cf:has(.pr.sale) .mt>.ic:first-child{display:none} }   /* 102차: 250 → 270 — 할인 카드는 시계 아이콘을 빼서 한 줄 유지 */
 /* 100차: 강의 카드 제목 아래 '분류 · 제공사' 줄 제거(콘텐츠 리스트 등 같은 카드 모두) */
 .card:not(.ic-card) .cb>p.sub{display:none}
-/* 100차: 좁은 카드(인기 콘텐츠 등)에서 할인가(두 줄)일 때 — 왼쪽도 두 줄(시간·차시 / ★평점)로 나눠 평점이 잘리지 않게 */
-@container (max-width:240px){
-  .card .cf:has(.pr.sale) .mt{flex-wrap:wrap;overflow:visible;row-gap:0;line-height:1.25}
-  .card .cf:has(.pr.sale) .mt>i{flex-basis:100%;height:0;margin:0;padding:0;border:0}
-}
+/* 100차: 좁은 카드에서 할인가일 때 왼쪽을 두 줄(시간·차시 / ★평점)로 나누던 것 → 102차: 가격이 한 줄이 되어 왼쪽도 늘 한 줄 */
 /* 100차: 카드 아래 정보(시간·차시·평점 | 가격)를 아랫 줄 글자 기준선에 맞춤 */
 .card .cf{align-items:last baseline}
 .card .cf .mt{align-self:last baseline}
@@ -2361,3 +2356,100 @@ body[data-page="dashboard"].dash-full .dash>*{max-width:1800px}
 .pk-stats>div{padding:14px 16px;border-radius:12px;background:#fff}
 .pk-stats dt{font-size:14px;color:var(--typography-black-60)}
 .pk-stats dd{margin:4px 0 0;font-size:24px;font-weight:var(--font-bold);color:var(--ink);font-family:var(--font-number)}
+
+/* 102차: 정보 패널 '갤럭시에서 보기' 버튼 — 글자가 있는 어두운 버튼(갤럭시 화면 색). 103차: 그림자 · 그라데이션 · 별 무늬 없이 평평하게, 마우스를 올리면 바탕만 조금 밝아지고 궤도 아이콘이 돎 */
+.pk-h .pk-gx{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px 0 11px;border-radius:10px;background:#1B1C20;color:#fff;font-size:14px;font-weight:var(--font-bold);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:background .15s}
+.pk-h .pk-gx svg{width:18px;height:18px;color:#9DBBFF;transition:transform .5s cubic-bezier(.22,.9,.25,1)}
+.pk-h .pk-gx:hover{background:#2C2D33}
+.pk-h .pk-gx:hover svg{transform:rotate(60deg)}
+.pk-h .pk-gx:focus-visible{outline:2px solid #9DBBFF;outline-offset:2px}
+@media (max-width:1199px){ .peek .pk-h .pk-gx{height:40px} }
+@media (prefers-reduced-motion:reduce){ .pk-h .pk-gx svg{transition:none} }
+
+/* 102 · 103차의 갤럭시 ↔ 목록 전환(뒤집히는 카드 · 바탕) 스타일은 104차에 뺌 — 그냥 화면 이동 */
+
+/* 102차: 강의 카드 아래 줄 = 어느 폭에서나 한 줄. 아주 좁은 카드(콘텐츠 화면 '이번 주 인기 콘텐츠' 등 230px 이하)는 시계 아이콘 → 차시 순으로 빼서 시간 · 평점 | 가격이 넘치지 않게 */
+.card .mt .mt-ch{display:inline-flex;align-items:center;gap:inherit;white-space:nowrap}   /* 차시 묶음(· 11차시) — 안쪽 간격은 바깥 줄과 같게 */
+@container (max-width:240px){ .card .cf .mt>.ic:first-child{display:none} }
+@container (max-width:230px){ .card .cf .mt .mt-ch{display:none} }
+
+/* 104차: 알림 · 설정 — 옆 칸(목록을 밀어내는 패널) 대신 화면으로. 알림 = 가운데 알림 목록(#noti) ↔ 글(#noti/n1, 왼쪽 위 '← 알림 목록') */
+.msg-back{display:inline-flex;align-items:center;gap:6px;height:36px;margin:0 0 var(--spacing-4) -8px;padding:0 12px 0 8px;border-radius:10px;font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-60);transition:background .15s,color .15s}
+.msg-back:hover{background:var(--fill);color:var(--ink)}
+.msg-back svg{width:18px;height:18px}
+.nl-h{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-4);margin-top:var(--spacing-5)}
+.msg .nl-h h1{display:flex;align-items:center;gap:8px;margin:0}
+.nl-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--heart);color:#fff;font-size:14px;font-style:normal;font-weight:var(--font-bold);font-family:var(--font-number)}
+.nl-f{margin-top:var(--spacing-5)}
+.nl-box{display:flex;flex-direction:column;gap:2px;margin-top:var(--spacing-4);padding:6px;border-radius:16px;background:var(--fill)}
+.nl-it{position:relative;display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:12px;color:inherit;transition:background .15s}
+.nl-it:hover{background:var(--bg-surface)}
+.nl-b{flex:1;min-width:0}
+.nl-b b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-m);font-weight:var(--font-regular);color:var(--typography-black-80)}
+.nl-it.unread .nl-b b{font-weight:var(--font-bold);color:var(--ink)}
+.nl-b small{display:block;margin-top:4px;font-size:var(--fs-s);color:var(--typography-black-45)}
+.nl-it .dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--heart)}
+.nl-it>svg{flex:none;width:18px;height:18px;color:var(--typography-black-25,#C5C6CA);transition:color .15s,transform .15s}
+.nl-it:hover>svg{color:var(--ink);transform:translateX(2px)}
+.nl-empty{margin-top:var(--spacing-6);font-size:var(--fs-m);color:var(--typography-black-45)}
+
+/* 104차: 설정 = 회원정보 '계정' 아래 · '로그아웃' 위(옆 칸 설정 패널의 항목) — 기본 정보 · 계정과 같은 큰 박스, 켜고 끄기는 줄 오른쪽 스위치 */
+.pf-tile.pf-sw{justify-content:center;padding-right:84px}
+.pf-sw .pf-l,.pf-pick .pf-l{font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink)}
+.pf-d{font-size:var(--fs-s);color:var(--typography-black-45)}
+.pf-sw .sw{position:absolute;top:50%;right:18px;width:40px;height:22px;margin-top:-11px}
+.pf-sw .sw::after{top:3px;left:3px;width:16px;height:16px}
+.pf-sw .sw.on::after{left:21px}
+.pf-tile.pf-pick{gap:10px;cursor:default}
+.pf-tile.pf-pick:hover{background:none}
+.pf-out{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-4);margin-top:var(--spacing-8)}
+.pf-out .logout{margin-left:-12px}
+.pf-sw .sw:not(.on){background:#D5D6DC}   /* 꺼진 스위치가 회색 박스 위에서 묻히지 않게 */
+/* 105차: 갤럭시 → 목록으로 돌아올 때 정보 패널은 미끄러져 들어오지 않고 그 자리에 */
+body.pk-instant .peek,body.pk-instant .pk-rz{transition:none!important}
+/* 105차: 알림 목록 = 둥근 큰 박스 대신 줄로 나뉜 일반 목록 */
+.nl-box{gap:0;padding:0;border-radius:0;background:none;border-top:1px solid var(--line)}
+.nl-it{padding:18px 8px;border-radius:0;border-bottom:1px solid var(--line)}
+.nl-it:hover{background:var(--fill)}
+/* 105차: 알림 목록 아래 페이지네이션(한 페이지 10개) */
+.nl-pg{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:var(--spacing-8)}
+.nl-pg button{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 6px;border-radius:8px;font-size:var(--fs-s);font-family:var(--font-number);color:var(--typography-black-60);cursor:pointer;transition:background .15s,color .15s}
+.nl-pg button:hover:not(:disabled):not(.on){background:var(--fill);color:var(--ink)}
+.nl-pg button.on{background:var(--ink);color:#fff;font-weight:var(--font-bold)}
+.nl-pg button:disabled{opacity:.3;cursor:default}
+.nl-pg button svg{width:18px;height:18px}
+/* 105차: 태블릿 정보 패널 = 갤럭시 오른쪽 패널과 같은 떠 있는 둥근 상자(위 · 오른쪽 · 아래 12px, 너비 = 같은 기본 너비) — 갤럭시로 가고 올 때 패널 크기 · 자리가 그대로 이어지게(전에는 화면 끝에 붙은 460px 시트) */
+@media (min-width:768px) and (max-width:1199px){
+  .peek{top:calc(var(--top) + 12px);right:12px;bottom:12px;width:var(--pkw,var(--pkd));border-radius:16px;box-shadow:0 0 0 1px var(--line),0 12px 36px -16px rgba(17,17,26,.22);transform:translateX(calc(100% + 24px))}
+}
+
+/* 106차: 마이클래스 화면(#dashboard) — 왼쪽(프로필 · 목표 커리어 상자 → 마이 스킬) · 오른쪽 학습 현황 정사각형 상자(학습 시간 분포 포함) · 아래 나의 강의(콘텐츠 카드) */
+.fd2{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:var(--spacing-4);align-items:stretch}
+.fd2 .fd-main{display:flex;flex-direction:column;gap:var(--spacing-4);min-width:0}
+.fd2 .fd-hero{grid-template-columns:minmax(240px,.9fr) minmax(300px,1.1fr);align-items:start}
+.fd2 .fd-sk{flex:1}
+.fd2 .fd-st{display:flex;flex-direction:column;min-width:0;min-height:480px}   /* 왼쪽 두 상자 높이에 맞춰 늘어남 — 너비 480 · 높이 약 500으로 정사각형에 가깝게 */
+.fd2 .fd-st .tiles{margin-top:var(--spacing-4)}
+.fd-hist{margin-top:auto;padding-top:var(--spacing-5)}
+.fd-hist>.lbl{margin-bottom:var(--spacing-3)}
+.fd2 .mc-box,.fd2 .logout-row{grid-column:1 / -1}
+@media (max-width:1279px){ .fd2{grid-template-columns:1fr} .fd2 .fd-st{min-height:0} }
+/* 106차: 이름 · 멤버십 줄 높이에 맞춘 프로필 사진, 멤버십 = 누르는 칩(→ 회원정보 멤버십 · 구독), 그 아래 커리어(누르면 마이커리어 고르기) */
+.prof-row{display:flex;align-items:center;gap:12px}
+.prof-av{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--fill)}
+.prof-id{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.prof-ms{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px 0 10px;border-radius:999px;background:var(--fill);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--ink);white-space:nowrap;cursor:pointer;transition:background .15s}
+.prof-ms:hover{background:#ECECEF}
+.prof-ms .dot{width:6px;height:6px;border-radius:50%;background:#2F7BFF}
+.prof-ms svg{width:14px;height:14px;color:var(--typography-black-45)}
+.prof-t>.cr-sel{gap:6px;margin-top:14px;padding:0}
+.cr-sel .cr-ic{display:flex}
+.cr-sel b{font-weight:var(--font-medium);color:var(--ink)}
+.cr-sel small{font-size:var(--fs-s);color:var(--typography-black-45)}
+/* 106차: 목표 커리어 구역이 위, 나의 스킬 포인트가 아래 */
+.lv-g.top{margin-top:0;padding-top:0;border-top:0}
+.lv-pt-box{margin-top:var(--spacing-5);padding-top:var(--spacing-4);border-top:var(--border-1) solid var(--line)}
+/* 106차: 나의 강의 = 콘텐츠 카드(학습 중 · 학습 완료는 아래 진행 막대 유지) */
+.mc-cards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.mc-cards .card>.mc-cert{align-self:flex-start;margin-top:var(--spacing-3)}
+.mc-date{font-size:var(--fs-s);color:var(--typography-black-45);white-space:nowrap}
