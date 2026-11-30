@@ -1977,3 +1977,15 @@ body.dash-snap .app,body.dash-snap .main,body.dash-snap .dash{transition:none!im
 body.dash-full .dash>.fd{animation:pgIn .32s cubic-bezier(.22,.9,.25,1) both}
 @keyframes pgIn{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){ body.dash-full .dash>.fd{animation:none} }
+
+/* 68차: 회원정보 — 항목마다 나뉘어 있던 박스 → 구역(기본 정보·계정)마다 큰 박스 하나. 칸 구분 없이 두고, 마우스를 올린 항목만 흰 바탕으로 떠오름. 연필·자물쇠 아이콘도 마우스를 올렸을 때만(터치 기기는 항상 표시) */
+.pf-grid{gap:2px;padding:6px;border-radius:16px;background:var(--fill)}
+.pf-tile{min-height:76px;border-radius:12px;background:none}
+.pf-tile:hover{background:var(--bg-surface)}
+.pf-tile.ro:hover{background:none}
+.pf-tile:not(.ro):hover .pf-ed{background:var(--fill)}
+@media (hover:hover){
+  .pf-ed{opacity:0;transition:opacity .15s,background .15s,color .15s}
+  .pf-tile:hover .pf-ed,.pf-tile:focus-visible .pf-ed{opacity:1}
+}
+.pf-foot [data-pfout]{flex:none;white-space:nowrap}
