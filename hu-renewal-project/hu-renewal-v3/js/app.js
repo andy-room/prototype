@@ -1529,6 +1529,7 @@ function peekDraw() {
   if (cur) { cur.classList.add('on'); cur.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); }
 }
 const onHome = () => ['home', 'guest'].includes(current[0]) || ['home', 'guest'].includes((location.hash.slice(1) || 'guest').split('/')[0]);   // 32차: 홈(로그인 전·후)에서는 정보 패널을 쓰지 않음 — 카드는 무조건 상세로
+const PK_RZ = ['contents', 'skills', 'careers'];   // 61차: 정보 패널 너비 조절 손잡이가 나오는 목록
 function openPeek(sec, key) {
   if (onHome()) { go(key); return; }
   document.querySelectorAll('.sec.peeking').forEach(x => { if (x !== sec) closePeek(x); });
@@ -1537,7 +1538,7 @@ function openPeek(sec, key) {
     while (sec.firstChild) m.appendChild(sec.firstChild);
     const pk = document.createElement('aside'); pk.className = 'peek'; pk.setAttribute('aria-label', '선택한 항목 정보');
     sec.append(m, pk); sec.classList.add('pk-ready');
-    if (current[0] === 'contents') {   // 58차: 목록 · 패널 너비 조절 손잡이는 콘텐츠 목록에서만(다른 화면은 기본 너비)
+    if (PK_RZ.includes(current[0])) {   // 58차: 목록 · 패널 너비 조절 손잡이는 콘텐츠 목록에서만 → 61차: 스킬 · 커리어 목록에도(조절한 너비는 세 목록이 함께 씀, 다른 화면은 기본 너비)
       const rz = document.createElement('div'); rz.className = 'pk-rz'; rz.title = '끌어서 목록·패널 너비 조절'; rz.innerHTML = '<i></i>';
       sec.append(rz); if (S.pkw) sec.style.setProperty('--pkw', S.pkw + 'px'); pkResize(sec, rz);
     }
@@ -1562,7 +1563,7 @@ mainEl.addEventListener('scroll', pkFitSoon, { passive: true }); addEventListene
 function pkMode() {
   const sec = view.querySelector('.sec.pk-ready') || view.querySelector('.sec.list');
   let ov = false;
-  if (sec && wide()) { const W = sec.getBoundingClientRect().width, pw = current[0] === 'contents' && S.pkw ? S.pkw : Math.min(380, W * .42); ov = W - pw - 24 < 440; }
+  if (sec && wide()) { const W = sec.getBoundingClientRect().width, pw = PK_RZ.includes(current[0]) && S.pkw ? S.pkw : Math.min(380, W * .42); ov = W - pw - 24 < 440; }
   if (ov === document.body.classList.contains('pk-ov')) return;
   document.body.classList.toggle('pk-ov', ov); pkFitSoon();
 }
