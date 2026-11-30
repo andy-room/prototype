@@ -1717,7 +1717,7 @@ function mkWNode(id){
   if(id==='me'){const d=b.querySelector('.dot');d.innerHTML='';d.style.backgroundImage=`url(${avatarSrc()})`}
   b.addEventListener('click',()=>{if(S.guest){startLogin();return}if(id==='me'&&!S.goal){openGoal();return}
     if(stage.classList.contains('lensing')){toast('돋보기 중에는 고를 수 없어요. 확대한 뒤 골라 주세요');return}
-    {const m=W.nodes.get(id);if(m&&m.expanded&&id!==W.focus)selectNode(id)}   // 이미 펼친 노드는 누르면 지금 노드로(선택 스타일·연관 노드 강조) — 화면은 그대로
+    {const m=W.nodes.get(id);if(m&&(m.expanded||HU_LIVE)&&id!==W.focus)selectNode(id)}   // 이미 펼친 노드는 누르면 지금 노드로(선택 스타일·연관 노드 강조) — 화면은 그대로 · HU에 넣었을 때는 모든 노드가 누르는 순간 오른쪽 패널에 정보(세 갈래와 함께)
     pickOpen(id,true)});   // 세 갈래를 고정해 띄운다 — 갈래를 골라야 옮겨 가며 펼친다
   b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover(id,true);ringOpen(id);pickOpen(id)}});
   b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover(id,false);ringClose();pickClose()}});
@@ -2040,7 +2040,10 @@ addEventListener('pointerdown',e=>{ptrKind=e.pointerType||'mouse'},true);
 addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')ptrKind='key'},true);
 const canHover=()=>ptrKind==='mouse';
 function expandGo(id,how,opts){
-  if(!byId.has(id))return;
+  if(!byId.has(id)||!W.steps.length)return;   // 지도가 아직 없으면(처음 방문 화면 전 · 주소가 먼저 바뀐 경우) 무시
+  if(HUL&&opts&&opts.domains&&opts.domains.length){   // HU에 넣었을 때(로그인 전): 바깥으로 뻗어 나간 단계 수 제한 — 넘으면 펼치지 않고 HU에 알림
+    if(HUdepth(id)+HUL.base>HUL.max){if(HUL.cb)HUL.cb();return}   // 시작 노드의 스킬 5개 = 1단계, 그 뒤로 바깥으로 5단계까지. 다른 노드를 누르거나 같은 단계에서 더 펼치는 것은 세지 않는다
+  }
   const pickAfter=how!=='지나온 길'&&(!opts||(opts.domains&&!opts.domains.length));opts=opts||{domains:[]};   // 노드만 누르면 그 노드로 옮겨 가기만 한다
   if(pickAfter&&!canHover()&&!expandGo.inG)setTimeout(()=>pickOpen(id,true),W.nodes.has(id)&&id===(W.steps[wIdx()]||{}).id?0:720);
   if(S.treeView&&!expandGo.inG){   // 트리 보기에서도 배치는 갤럭시 좌표로 계산해 두고, 화면에는 트리로 정렬한다
@@ -2332,6 +2335,7 @@ function placeMe(announce){
 
 /* ================= 처음 방문 → 로그인(데모) → 목표 커리어 → 가진 스킬 → 성장 시작 ================= */
 function enterGuest(){   // 가운데 빈 원(기본 프로필) + 좌우에 스킬·콘텐츠·커리어 5개 + 위쪽 소개 문구
+  if(HU_HOLD)return;   // HU에 넣었을 때: HU가 시작 노드를 정했으면 처음 방문 화면으로 되돌리지 않는다
   S.guest=true;$('app').classList.add('guest');pickHideNow();
   if(S.mode!=='expand'){S.mode='expand';worldFloor.hidden=false;curFloor.hidden=true}
   resetPan();
@@ -2731,6 +2735,33 @@ $('grip').addEventListener('pointerup',e=>{if(sy===null)return;const dy=e.client
 /* ---------- resize / hash ---------- */
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{syncPeek();renderMap(false)},120)});
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(byId.has(id)&&id!==S.center)go(id,'주소')});
+
+/* ---------- HU V3에 넣었을 때 쓰는 연결(HU_GX) — 갤럭시 단독 화면에서는 쓰지 않는다 ----------
+   find(d, 이름): 노드 id 찾기(같은 이름 → 포함하는 이름) · start(id, {domains, k}): 그 노드 하나만 가운데에 두고 고른 갈래(기본 스킬 5개)만 펼친다.
+   로그인 전 화면이라도 세 갈래 · 휠 · 끌기 · 돋보기 등 갤럭시 조작은 그대로 쓴다(오른쪽 패널은 로그인 전처럼 숨긴 채) */
+var HUL=null,HU_HOLD=false,HU_LIVE=false;   // HU 단계 제한 {base, max, cb} — 갤럭시 단독 화면에서는 늘 null
+function HUdepth(id){let k=0,m=W.nodes.get(id);while(m&&m.parent){k++;m=W.nodes.get(m.parent)}return k}   // 시작 노드에서 몇 단계 바깥인지
+window.HU_GX={
+  limit(max,cb,n0){HUL=max?{base:n0||0,max,cb}:null},   // max = 1단계(시작 스킬 5개) 뒤로 더 뻗을 수 있는 단계 수 · n0 = 다시 들어올 때 이미 쓴 단계
+  current(){const st=W.steps[wIdx()];return st?st.id:null},
+  live(on){HU_LIVE=!!on},   // 노드를 누르는 순간 오른쪽 패널도 그 노드로(실시간 연동)   // 지금 가운데(마지막으로 옮겨 간 · 펼친) 노드
+  used(){if(!HUL)return 0;let d=0;for(const m of W.nodes.values())d=Math.max(d,HUdepth(m.id));return HUL.base+Math.max(0,d-1)},   // 지금까지 바깥으로 뻗은 단계(시작 스킬 단계 뺌)
+  find(d,name){const L=NODES.filter(n=>n.d===d);const x=L.find(n=>n.name===name)||L.find(n=>n.name.includes(name)||name.includes(n.name));return x?x.id:null},
+  has(id){return byId.has(id)},
+  add(d,name,like,min){const ex=NODES.find(n=>n.d===d&&n.name===name);if(ex)return ex.id;const tags=[...new Set((like||[]).flatMap(i=>byId.has(i)?byId.get(i).tags:[]))];if(!tags.length)return null;const n={id:'hu'+NODES.length,d,name,en:'',tags,pop:60,min:min||0};NODES.push(n);byId.set(n.id,n);relCache.clear();return n.id},   // V3 강의를 갤럭시에 콘텐츠 노드로 넣는다(태그 = 그 강의 스킬들의 태그) — 정보 패널 '갤럭시에서 보기'
+  start(id,o){if(!byId.has(id))return false;o=o||{};
+    HU_HOLD=true;$('app').classList.remove('guest');   // 81차: 로그인 전이라도 탐색을 시작하면 오른쪽 패널(고른 노드 정보)을 로그인 후와 똑같이 보여 준다
+    S.guest=false;pickHideNow();if(S.mode!=='expand'){S.mode='expand';worldFloor.hidden=false;curFloor.hidden=true}
+    resetPan();if(hoverId)hover(hoverId,false);
+    W.nodes.clear();W.edges.clear();W.els.forEach(el=>el.remove());W.els.clear();W.steps=[];
+    const g=geom(),r=wAdd(id,null,0,0,'');r.x=r.y=0;r.s=g.cs*.5;r.ts=g.cs;
+    W.steps=[{id,cam:{x:0,y:0}}];W.t=W.tt=0;W.cam={x:0,y:0};W.camHold=null;
+    S.log.push({id,how:'HU',t:Date.now()});wCommit(false);wKick();
+    wExpand(id,380,{domains:o.domains||['skill'],k:o.k||5});wClasses();wKick();
+    return true},
+  center(){const id=W.steps[0]&&W.steps[0].id,N=id&&nodeScreen(id);if(!N)return;const r=stage.getBoundingClientRect();   // 가운데 노드를 지도 칸 정가운데로(기울어진 시점 때문에 아래로 내려 보이는 만큼 올림)
+    S.panX+=Math.round(r.width/2-N.x);S.panY+=Math.round(r.height/2-N.y);applyPan()}
+};
 
 /* ---------- boot ---------- */
 const saved=load();

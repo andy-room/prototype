@@ -2119,7 +2119,7 @@ body.gx-page .gx{position:relative}
    갤럭시는 위쪽 바 아래를 화면 끝까지 채움(이용 가이드 · 처음 오셨나요 패널도 그 안에서) */
 @media (min-width:768px){
   body.gx-page{--top:76px}
-  body.gx-page .top{display:flex;background:#17171A;border-bottom-color:rgba(255,255,255,.06);color:#fff}
+  body.gx-page .top{display:grid;background:#17171A;border-bottom-color:rgba(255,255,255,.06);color:#fff}
   body.gx-page #gxF{height:calc(100vh - var(--top))!important}
   body.gx-page .brand i{background:#fff;color:#17171A}
   body.gx-page .brand b{color:#fff}
@@ -2136,3 +2136,228 @@ body.gx-page .gx{position:relative}
   body.gx-page .top .btn.ink{background:#fff;color:#17171A}
   body.gx-page .top .tm{color:#fff}
 }
+
+/* 72차: 갤럭시 화면 다듬기
+   ① 갤럭시 메뉴로 들어올 때 홈 배너(왼쪽 문구 · 오른쪽 키비주얼)가 남아 보이던 흔적 → 갤럭시 화면에서는 배너를 바로 숨김
+   ② 이용 안내 넘김: 640px 칸에서 딱 잘려 보이던 것 → 칸을 넓히고 양끝을 투명하게(마스크) — 안내가 왼쪽으로 흐려지며 빠지고 오른쪽에서 흐려진 채 들어옴 */
+body.gx-page .gx-ad{display:none!important}
+.gi-view{width:min(1040px,100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 max(48px,calc((100% - 600px) / 2)),#000 min(calc(100% - 48px),calc((100% + 600px) / 2)),transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 max(48px,calc((100% - 600px) / 2)),#000 min(calc(100% - 48px),calc((100% + 600px) / 2)),transparent 100%)}
+.gi-slide{padding:0 var(--spacing-6)}
+/* 갤럭시 화면으로 바뀔 때 홈 크기(둥근 칸 · 여백)에서 커지는 움직임도 흔적처럼 보여 → 바로 꽉 찬 상태로 */
+body.gx-page .main,body.gx-page #gx,body.gx-page .gx-f,body.gx-page .app{transition:none!important}
+/* 72차: 갤럭시 ↔ 오른쪽 패널 너비 조절 손잡이 — 목록 정보 패널 손잡이(.pk-rz)와 같은 모양, 다크 갤럭시 위라 밝은 색 */
+.gx-rz{display:none;position:absolute;top:0;bottom:0;right:calc(var(--gpw,384px) - 8px);width:16px;z-index:15;cursor:col-resize;touch-action:none}
+.gx.gx-rzon .gx-rz{display:block}
+.gx-rz i{position:absolute;top:50%;left:50%;width:6px;height:56px;margin:-28px 0 0 -3px;border-radius:3px;background:rgba(255,255,255,.55);opacity:0;transform:scaleY(.6);transition:opacity .2s,transform .2s,background .2s}
+.gx-rz::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff;opacity:0;transition:opacity .2s}
+.gx-rz:hover i,.gx.rz .gx-rz i{opacity:1;transform:none}
+.gx-rz:hover::before,.gx.rz .gx-rz::before{opacity:.22}
+.gx.rz .gx-rz i{background:#fff}
+.gx.rz,.gx.rz *{user-select:none}
+.gx.rz iframe{pointer-events:none}
+@media (min-width:768px){
+  body.gx-page .gx-cold{width:var(--gpw,360px)}
+  body.gx-page .gx:has(> .gx-cold) .gx-intro{right:var(--gpw,360px)}   /* 이용 안내는 오른쪽 패널을 가리지 않게 그 왼쪽 칸에서 */
+}
+.gc-it.on{background:rgba(255,255,255,.08)}
+/* 72차 ②: 이용 안내 마지막 '갤럭시 시작하기' = 라인 버튼(심플) */
+.gi-go{background:none;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);font-weight:var(--font-medium)}
+.gi-go:hover{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px #fff}
+/* 72차 ③: 홈 갤럭시 칸의 높이 조절 손잡이(배너 ↔ 펼친 갤럭시) 없앰 — 크기는 화면이 정함 */
+.gx-grip{display:none!important}
+.gx .gx-b[data-gx="tall"]{display:none!important}   /* 홈 갤럭시 칸의 '크게 보기'도 없앰(크게 보는 것은 왼쪽 메뉴 '갤럭시' 화면이 맡음) */
+/* 72차 ④: 이용 안내 그림 — 빛 번짐 · 큰 원은 남기되 약하게, 홈 카드의 마우스 오버 움직임(빛이 커지고 · 기호가 톡 · 주변이 살짝 벌어지고 · 파장 한 번)을
+   마우스 대신 그 장이 보일 때마다(.gi-slide.play, 돌아올 때도) 자동으로 — 스킬 · 콘텐츠 · 커리어 세 장 모두 */
+.gi-art .a-halo,.gi-art .a-core,.gi-art .a-sat,.gi-art .a-rip circle{transform-origin:200px 80px}
+.gi-art .a-halo{opacity:.4;transition:transform .6s ease .3s,opacity .6s ease .3s}
+.gi-art .a-glow{opacity:.35}
+.gi-art .a-orb{opacity:.8}
+.gi-art .a-core{transition:transform .45s cubic-bezier(.3,1.5,.5,1) .3s}
+.gi-art .a-sat{transition:transform .8s cubic-bezier(.2,.7,.2,1) .3s}
+.gi-art .a-rip circle{opacity:0}
+.gi-slide.play .a-halo{transform:scale(1.14);opacity:.55}
+.gi-slide.play .a-core{transform:scale(1.08)}
+.gi-slide.play .a-sat{transform:scale(1.05)}
+.gi-slide.play .a-rip circle:first-child{animation:aRip .9s cubic-bezier(.2,.6,.3,1) .35s both}
+@media (prefers-reduced-motion:reduce){ .gi-art .a-halo,.gi-art .a-core,.gi-art .a-sat{transition:none} .gi-slide.play .a-rip circle{animation:none} }
+.gx.gx-mini .gx-rz{display:none!important}   /* 배너일 때는 너비 손잡이 없음 */
+/* 72차 ⑤: 이용 안내 마지막 '갤럭시 시작하기' = 완전한 텍스트 버튼(테두리 · 바탕 없이) */
+.gi-go{height:auto;padding:6px 4px;border-radius:0;background:none!important;box-shadow:none!important;color:rgba(255,255,255,.88);font-weight:var(--font-medium);gap:6px}
+.gi-go:hover{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:rgba(255,255,255,.45)}
+/* '처음 오셨나요?' 패널: 글자 굵기를 한 단계씩 낮추고, 설명 글은 아래 커리어 · 스킬 목록의 보조 글과 같은 색 */
+.gc-eb{font-weight:var(--font-medium)}
+.gc-h h2{font-weight:600}
+.gc-steps b{font-weight:var(--font-medium)}
+.gc-steps span{color:rgba(255,255,255,.5)}
+.gc-steps li::before{font-weight:var(--font-medium)}
+.gc-login{font-weight:var(--font-medium)}
+.gc-sec h3{font-weight:var(--font-medium)}
+.gc-tx b{font-weight:var(--font-medium)}
+
+/* 73차: 로그인 전 갤럭시 — 목표 커리어 고르기(로그인 흐름 마이커리어 고르기를 다크로) · 펼치기 5번 뒤 로그인 토스트 */
+.gx-goal{position:absolute;top:0;left:0;bottom:0;right:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:var(--spacing-8);background:rgba(12,12,14,.55);backdrop-filter:blur(2px);animation:giIn .3s ease both}
+.gx:has(> .gx-cold) .gx-goal{right:var(--gpw,360px)}
+.gx-goal.out{animation:giOut .26s ease both}
+.gg-card{width:min(520px,100%);padding:var(--spacing-8);border-radius:20px;background:#18181B;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 80px -20px rgba(0,0,0,.7);color:#fff}
+.gg-eb{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.1);font-size:var(--fs-s);font-weight:var(--font-medium);color:#C9D3FF}
+.gg-card h2{margin-top:var(--spacing-4);font-size:24px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.gg-sub{margin-top:var(--spacing-2);font-size:var(--fs-m);line-height:1.6;color:rgba(255,255,255,.5)}
+.gg-srch{display:flex;align-items:center;gap:var(--spacing-2);height:48px;margin-top:var(--spacing-6);padding:0 var(--spacing-4);border-radius:12px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:rgba(255,255,255,.5)}
+.gg-srch:focus-within{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.gg-srch input{flex:1;min-width:0;border:0;outline:none;background:none;color:#fff;font-size:var(--fs-m)}
+.gg-srch input::placeholder{color:rgba(255,255,255,.4)}
+.gg-list{display:flex;flex-wrap:wrap;gap:var(--spacing-2);margin-top:var(--spacing-3);max-height:216px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+.gg-list button{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 var(--spacing-3);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;font-size:var(--fs-m);cursor:pointer;transition:background .15s,box-shadow .15s}
+.gg-list button i{font-style:normal;font-size:var(--fs-s);color:rgba(255,255,255,.5)}
+.gg-list button:hover{background:rgba(255,255,255,.06)}
+.gg-list button.on{background:rgba(47,123,255,.18);box-shadow:inset 0 0 0 1.5px #2F7BFF}
+.gg-list button.on i{color:#9DBEFF}
+.gg-empty{font-size:var(--fs-s);color:rgba(255,255,255,.5)}
+.gg-row{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-3);margin-top:var(--spacing-6)}
+.gg-later{padding:6px 2px;font-size:var(--fs-s);color:rgba(255,255,255,.6);cursor:pointer}
+.gg-later:hover{color:#fff}
+.gg-go{height:44px;padding:0 20px;border-radius:12px;background:#fff;color:#121214;font-weight:var(--font-medium);gap:6px}
+.gg-go svg{width:16px;height:16px}
+.gg-go:disabled{opacity:.35;cursor:default}
+.gx-lt{position:absolute;left:calc((100% - var(--gpw,0px)) / 2);bottom:var(--spacing-8);z-index:25;display:flex;align-items:center;gap:var(--spacing-4);max-width:min(620px,calc(100% - 48px));padding:var(--spacing-3) var(--spacing-3) var(--spacing-3) var(--spacing-5);border-radius:16px;background:#232327;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 50px -10px rgba(0,0,0,.7);color:#fff;
+  opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.22,.9,.25,1)}
+.gx-lt.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.gl-tx{display:grid;gap:2px;min-width:0}
+.gl-tx b{font-size:var(--fs-m);font-weight:var(--font-medium)}
+.gl-tx small{font-size:var(--fs-s);color:rgba(255,255,255,.55)}
+.gl-go{flex:none;height:40px;padding:0 18px;border-radius:10px;background:#fff;color:#121214;font-size:var(--fs-s);font-weight:var(--font-medium);cursor:pointer}
+.gl-x{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;color:rgba(255,255,255,.5);cursor:pointer}
+.gl-x:hover{background:rgba(255,255,255,.08);color:#fff}
+.gl-x svg{width:16px;height:16px}
+body:not(.gx-page) .gx-lt,body:not(.gx-page) .gx-goal{display:none}
+.gc-ic{background:rgba(255,255,255,.035)}   /* 73차: 오른쪽 패널 목록 아이콘 박스 바탕을 더 옅게 */
+
+
+/* 78차: 홈 배너 바탕 = 갤럭시 화면과 같은 차콜 + 흘러가는 별 + 큰 구 곡선(움직임 그대로). 글이 있는 왼쪽만 살짝 어둡게 */
+.gx-ad-sky{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:none;pointer-events:none;background:radial-gradient(70% 70% at 48% 50%,#212125 0%,#1A1A1D 55%,#141416 100%)}
+.gx.gx-mini .gx-ad-sky{display:block}
+.gx-ad{background:linear-gradient(90deg,rgba(20,20,22,.72) 0%,rgba(20,20,22,.35) 45%,rgba(20,20,22,0) 75%)}
+/* 81차: 로그인 전 갤럭시 — 탐색을 시작하면 '처음 오셨나요?' 패널은 비키고 고른 노드 정보 패널(갤럭시 패널)이 그 자리에 */
+@media (min-width:768px){ body.gx-page .gx.gx-exon .gx-cold{display:none} }
+/* 84차: HU+ 구독서비스 '오늘의 콘텐츠' 두 칸(좌우 대칭) 높이를 줄임 — 남은 높이를 채우지 않고, 사진 · 안쪽 여백 · 소개 글을 짧게 */
+.hp-today{flex:0 0 auto}
+.hp-media{min-height:136px}
+.hp-c{padding:var(--spacing-3) var(--spacing-5)}
+.hp-c h3{font-size:var(--fs-m);line-height:1.45}
+.hp-c p{max-height:1.6em;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent);white-space:nowrap}
+.hp-meta{padding-top:var(--spacing-2)}
+.hp-today{height:160px}   /* 좌우 대칭: 두 칸 같은 높이(제목이 한 줄이든 두 줄이든) */
+
+/* 85차: 콘텐츠 화면 = 양옆 여백 없이 꽉(카드 크기는 그대로 — 칸 수가 늘어남) */
+body[data-page="contents"] #view,body[data-page="premium"] #view{max-width:1800px}   /* 95차: 콘텐츠 · 프리미엄 목록 최대 폭 1800(꽉 채우던 것을 줄임, 두 목록 같게) */
+/* 85차: PC 정보 패널 = 구글 이미지 검색처럼 오른쪽에 높이를 꽉 채운 둥근 상자(아이런 창이 열리던 자리). 목록은 그 왼쪽으로 다시 배치되고, 패널 안만 따로 스크롤 */
+@media (min-width:1200px){
+  .sec.pk-ready,.sec.pk-ready.peeking{display:block}
+  .peek{position:fixed;z-index:40;top:calc(var(--top) + 12px);right:12px;bottom:12px;left:auto;width:var(--pkw,var(--pkd));height:auto!important;max-height:none!important;
+    display:flex;flex-direction:column;align-self:stretch;justify-self:stretch;border-radius:16px;background:#F6F6F7;box-shadow:0 0 0 1px var(--line),0 12px 36px -16px rgba(17,17,26,.22);overflow:hidden;
+    opacity:0;transform:translateX(28px);visibility:hidden;pointer-events:none;transition:opacity .25s,transform .38s cubic-bezier(.22,.9,.25,1),visibility 0s linear .38s}
+  .peeking .peek{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .25s,transform .38s cubic-bezier(.22,.9,.25,1)}
+  .peek .pk-b{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  body.pk-open .app{margin-right:calc(var(--pkw,var(--pkd)) + 24px)}
+  .pk-rz{position:fixed!important;top:calc(var(--top) + 12px);bottom:12px;right:calc(var(--pkw,var(--pkd)) + 12px)!important;width:12px;z-index:41}
+  .pk-rz i{position:absolute;top:50%;left:50%;margin:-28px 0 0 -3px}
+  .peeking .cards:not(.icons):not(:has(> .ic-card)){grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}   /* 카드 크기는 패널을 열기 전과 같게 — 칸 수만 줄어듦 */
+}
+/* 86차: 정보 패널을 열어도 목록 스크롤바는 브라우저 맨 오른쪽에 — 목록 칸(.main)은 화면 끝까지 두고, 패널 자리만큼 안쪽 오른쪽 여백으로 비움.
+   패널 안 스크롤바는 패널에 마우스를 올렸을 때만 */
+@media (min-width:1200px){
+  body.pk-open .app{margin-right:0}
+  body.pk-open .main{padding-right:calc(var(--pkw,var(--pkd)) + 16px + var(--spacing-8))}
+  .peek{right:16px}
+  .pk-rz{right:calc(var(--pkw,var(--pkd)) + 16px)!important}
+  .peek .pk-b{scrollbar-width:thin;scrollbar-color:transparent transparent;transition:scrollbar-color .2s}
+  .peek:hover .pk-b{scrollbar-color:rgba(17,17,26,.28) transparent}
+  .peek .pk-b::-webkit-scrollbar{width:8px}
+  .peek .pk-b::-webkit-scrollbar-thumb{border-radius:4px;background:transparent}
+  .peek:hover .pk-b::-webkit-scrollbar-thumb{background:rgba(17,17,26,.28)}
+}
+/* 87차: 갤럭시 화면 오른쪽 패널('처음 오셨나요?' · 고른 노드 정보) = 콘텐츠 화면 정보 패널과 같은 모양 — 위 · 아래 12px, 오른쪽 16px 띄운 높이 꽉 찬 둥근 상자.
+   지도 칸은 상자 왼쪽 12px까지(상자 너비 + 28px를 비움). 손잡이 · 이용 안내 · 커리어 고르기 · 토스트도 그 기준으로 */
+@media (min-width:768px){
+  body.gx-page .gx-cold{top:12px;right:16px;bottom:12px;border-radius:16px;border:1px solid rgba(255,255,255,.08)}
+  body.gx-page .gx-rz{right:calc(var(--gpw,384px) + 22px - 8px)}
+  body.gx-page .gx:has(> .gx-cold) .gx-intro,body.gx-page .gx:has(> .gx-cold) .gx-goal{right:calc(var(--gpw,360px) + 28px)}
+  body.gx-page .gx-lt{left:calc((100% - var(--gpw,0px) - 28px) / 2)}
+}
+/* 87차: '처음 오셨나요?' 패널 스크롤바도 마우스를 올렸을 때만 */
+body.gx-page .gx-cold{scrollbar-width:thin;scrollbar-color:transparent transparent;transition:scrollbar-color .2s}
+body.gx-page .gx-cold:hover{scrollbar-color:rgba(255,255,255,.22) transparent}
+body.gx-page .gx-cold::-webkit-scrollbar{width:8px}
+body.gx-page .gx-cold::-webkit-scrollbar-thumb{border-radius:4px;background:transparent}
+body.gx-page .gx-cold:hover::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22)}
+/* 89차: 갤럭시 화면 — 별 바탕을 화면 전체(오른쪽 패널 둘레까지) 하나로 깔고 갤럭시 안 바탕은 투명하게 → 오른쪽 패널이 별 위에 떠 있는 느낌 */
+.gx-pg-sky{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:none;pointer-events:none;background:radial-gradient(70% 70% at 48% 50%,#212125 0%,#1A1A1D 55%,#141416 100%)}
+@media (min-width:768px){
+  body.gx-page .gx-pg-sky{display:block}
+  body.gx-page #gxF iframe{position:relative;z-index:1;color-scheme:dark;background:transparent}
+  body.gx-page .gx-cold{box-shadow:0 24px 60px -24px rgba(0,0,0,.75)}
+}
+/* 92차: 할인 가격 = 위에 줄 그은 정상가, 아래 줄에 할인율(빨강) + 할인가 — 크기는 이전과 같게(정상가 12 · 할인가 16) */
+.card .pr.sale{display:inline-flex;flex-direction:column;align-items:flex-end;gap:0;line-height:1.25}
+.card .pr.sale s{display:block}
+.card .pr-now{display:inline-flex;align-items:baseline;gap:4px}
+@container (max-width:280px){ .card .pr.sale s{display:block} }
+
+/* 93차: 정보 패널(콘텐츠 · 스킬 · 커리어 목록 · 갤럭시) 기본 너비 = 화면 기준 — 넓은 화면에서 600px, 좁아질수록 조금씩 줄어 380px까지(왼쪽 메뉴를 뺀 폭의 42%) */
+:root{--pkd:min(600px,max(380px,calc((100vw - var(--lnb)) * .42)))}
+/* 96차: 홈(로그인 전 · 후)도 최대 폭 1800 — 위 갤럭시 배너와 아래 목록 모두 */
+body[data-page="home"] #view,body[data-page="home"] #gx,body[data-page="guest"] #view,body[data-page="guest"] #gx{max-width:1800px}
+/* 97차: 마이 페이지(마이클래스 화면 #dashboard · 나의 강의 #myclass · 회원정보 #profile)도 최대 폭 1800 */
+body[data-page="myclass"] #view,body[data-page="profile"] #view,body[data-page="dashboard"] #view{max-width:1800px}
+body[data-page="dashboard"].dash-full .dash>*{max-width:1800px}
+/* 98차: 로그인 후 배너 오른쪽 그림('나' 가운데 작은 갤럭시) — 더 크게, 배너 안 위아래 여백을 같게(배너 높이의 88%), 그림자로 입체감 */
+.gx-ad .ad-art.ad-me{width:auto;height:77%;max-height:none;max-width:42%;background:none;border-radius:0;opacity:1}   /* 100차: 클래스 me → ad-me(아바타 .me의 검은 바탕이 덮어 별이 안 보였음), 크기 20% 축소(배너 320 기준 246px) */
+
+/* 100차: 카드 아래 줄(시간·차시·별점 | 가격) — 할인가(두 줄)일 때 가격만 아랫줄로 떨어지던 것 → 한 줄 고정, 아래 맞춤 */
+.card .cf{flex-wrap:nowrap;align-items:flex-end}
+.card .cf .mt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.card .cf>.pr{flex:none}
+@container (max-width:250px){ .card .cf:has(.pr.sale) .mt>.ic:first-child{display:none} }
+/* 100차: 강의 카드 제목 아래 '분류 · 제공사' 줄 제거(콘텐츠 리스트 등 같은 카드 모두) */
+.card:not(.ic-card) .cb>p.sub{display:none}
+/* 100차: 좁은 카드(인기 콘텐츠 등)에서 할인가(두 줄)일 때 — 왼쪽도 두 줄(시간·차시 / ★평점)로 나눠 평점이 잘리지 않게 */
+@container (max-width:240px){
+  .card .cf:has(.pr.sale) .mt{flex-wrap:wrap;overflow:visible;row-gap:0;line-height:1.25}
+  .card .cf:has(.pr.sale) .mt>i{flex-basis:100%;height:0;margin:0;padding:0;border:0}
+}
+/* 100차: 카드 아래 정보(시간·차시·평점 | 가격)를 아랫 줄 글자 기준선에 맞춤 */
+.card .cf{align-items:last baseline}
+.card .cf .mt{align-self:last baseline}
+/* 101차: 정보 패널 · 갤럭시 패널 오른쪽 여백 = 위 · 아래 여백(12px). 콘텐츠 목록은 오른쪽 끝 스크롤바가 여백 안에 겹쳐 좁아 보이던 것 → 스크롤바 너비(--sbw)만큼 더 띄움 */
+@media (min-width:1200px){
+  .peek{right:calc(12px + var(--sbw,0px))}
+  .pk-rz{right:calc(var(--pkw,var(--pkd)) + 12px + var(--sbw,0px))!important}
+  body.pk-open .main{padding-right:calc(var(--pkw,var(--pkd)) + 12px + var(--spacing-8))}
+}
+@media (min-width:768px){
+  body.gx-page .gx-cold{right:12px}
+  body.gx-page .gx-rz{right:calc(var(--gpw,384px) + 18px - 8px)}
+  body.gx-page .gx:has(> .gx-cold) .gx-intro,body.gx-page .gx:has(> .gx-cold) .gx-goal{right:calc(var(--gpw,360px) + 24px)}
+  body.gx-page .gx-lt{left:calc((100% - var(--gpw,0px) - 24px) / 2)}
+}
+/* 101차: 정보 패널 왼쪽 위 갤럭시 버튼(오른쪽 X와 대칭) — 누르면 갤럭시에서 이 콘텐츠 · 스킬 · 커리어를 가운데에 */
+.pk-h .pk-gx svg{width:18px;height:18px}
+/* 101차: 스킬 · 커리어 정보 패널 윗부분 = 갤럭시 오른쪽 패널 윗부분의 라이트 버전 */
+.pk-top{padding-top:4px}
+.pk-hd{display:flex;align-items:center;gap:14px}
+.pk-ico{flex:none;width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.pk-ico svg{width:34px;height:34px}
+.pk-nm{flex:1;min-width:0}
+.peek .pk-nm .pk-t{margin:0;font-size:24px;font-weight:var(--font-bold);line-height:1.3;color:var(--ink)}
+.pk-sub{margin-top:6px;font-size:14px;color:var(--typography-black-60)}
+.pk-heart{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 0 0 1px var(--line);color:var(--typography-black-60);cursor:pointer}
+.pk-heart svg{width:19px;height:19px}
+.pk-heart.on{color:var(--sale,#E5483D)}
+.pk-heart.on svg{fill:currentColor}
+.pk-desc{margin:16px 0 0;font-size:16px;line-height:1.6;color:var(--typography-black-80)}
+.pk-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
+.pk-stats>div{padding:14px 16px;border-radius:12px;background:#fff}
+.pk-stats dt{font-size:14px;color:var(--typography-black-60)}
+.pk-stats dd{margin:4px 0 0;font-size:24px;font-weight:var(--font-bold);color:var(--ink);font-family:var(--font-number)}
