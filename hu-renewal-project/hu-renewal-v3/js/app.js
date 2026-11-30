@@ -693,19 +693,23 @@ function nudgeRun() {
   if (!S.nudged) { clearTimeout(nudgeT); nudgeT = setTimeout(() => { const e = document.getElementById('nudgeN'); if (e) { e.classList.add('show'); S.nudged = true; } }, 1400); }
 }
 const logoutBtn = `<button class="logout" data-logout>${I.logout}로그아웃</button>`;
-const dashCtl = () => `<span class="dh-r"><a href="#profile">편집 ${I.pencil}</a>${S.dash === 'full'
+const dashCtl = () => `<span class="dh-r">${S.dash === 'full'
   ? `<button class="dtog" data-dmode="open" title="기본 크기로" aria-label="마이 대시보드 기본 크기로">${I.shrink}</button>`
   : `<button class="dtog" data-dmode="full" title="크게 보기" aria-label="마이 대시보드 크게 보기">${I.expand}</button>`}<button class="dtog" data-dmode="closed" title="접기" aria-label="마이 대시보드 접기">${I.left}</button></span>`;
+/* 60차: 학습 현황 기간 탭(이번 주 · 이번 달 · 올해)마다 다른 예시 값(시안용) — 누르면 네 칸만 바뀜 */
+const PERIOD_ST = { '이번 주': [6.4, 3, '1,240', 5], '이번 달': [23.5, 8, '2,860', 12], '올해': [142, 41, '4,180', 21] };
+const tilesHTML = (anim) => { const [t, d, p, k] = PERIOD_ST[S.period] || PERIOD_ST['이번 주'];
+  return `<div class="tiles${anim ? ' tl-in' : ''}"><div>학습 시간<b>${t}<small>시간</small></b></div><div>완료<b>${d}<small>개</small></b></div><div>스킬 포인트<b>${p}<small>pt</small></b></div><div>${S.period === '이번 주' ? '연속 학습' : '최장 연속'}<b>${k}<small>일</small></b></div></div>`; };
 function dashParts() {   // 33차: 처음 시작한 상태(S.fresh)여도 대시보드는 기본 예시 데이터(학습 시간·분포·학습 중인 강의·가진 스킬)를 늘 보여 준다
   const fresh = false, cs = S.careers.length ? S.careers : ['서비스 기획자'], c = careerOf(cs[0]);
   const learning = fresh ? [] : [['HLSP91107', 45], ['HLAP21002', 12], ['HLAP01419', 27], ['HLSP28153', 61]];
   const owned = fresh ? new Set() : new Set(c.pool.slice(0, 3));
   return {
     cs, c,
-    prof: `<div class="prof"><div class="prof-t"><b>${NAME}</b><button type="button" class="cr-sel" data-crsel aria-haspopup="listbox" aria-expanded="false">HU 멤버 · ${esc(cs[0])}${I.down}</button>
+    prof: `<div class="prof"><div class="prof-t"><div class="prof-nm"><b>${NAME}</b><a class="prof-ed" href="#profile" title="회원정보 편집" aria-label="회원정보 편집">${I.pencil}</a></div><button type="button" class="cr-sel" data-crsel aria-haspopup="listbox" aria-expanded="false">HU 멤버 · ${esc(cs[0])}${I.down}</button>
       <div class="cr-pop" hidden role="listbox" aria-label="마이커리어 선택"><p>마이커리어</p>${cs.map((k, i) => `<button type="button" class="cr-it ${i ? '' : 'on'}" data-crpick="${esc(k)}" role="option" aria-selected="${!i}"><span>${CI((careerOf(k) || { tags: ['pm'] }).tags[0], 18)}${esc(k)}</span>${i ? '' : I.check}</button>`).join('')}${S.careers.length < 3 ? '<a class="cr-add" href="#mycareer">+ 마이커리어 추가</a>' : ''}</div></div></div>`,   // 32차: 마이커리어는 이름 아래 팝오버에서 고름
     career: `<div class="lbl">마이커리어</div><div class="bd"><div class="pills">${cs.map((k, i) => `<a class="pill ${i ? '' : 'on'}" href="#careers/${encodeURIComponent(k)}">${esc(k)}</a>`).join('')}${cs.length < 3 ? `<a class="pill" href="#careers">+ 추가</a>` : ''}</div></div>`,
-    tiles: `<div class="tiles"><div>학습 시간<b>${fresh ? 0 : 6.4}<small>시간</small></b></div><div>완료<b>${fresh ? 0 : 3}<small>개</small></b></div><div>스킬 포인트<b>${fresh ? 0 : '1,240'}<small>pt</small></b></div><div>연속 학습<b>${fresh ? 0 : 5}<small>일</small></b></div></div>`,
+    tiles: tilesHTML(),
     alarm: `<div class="tog"><span class="lbl" style="flex:1">오늘의 학습 알림</span><span class="sw ${S.alarm ? 'on' : ''}" id="sw" role="switch" aria-checked="${S.alarm}"></span></div>`,
     hist: `${fresh ? '<p class="note">학습을 시작하면 날마다 쌓인 시간이 여기에 그려져요.</p>' + hist(26, 0, 0, true) : hist(26, 9, 24)}<div class="hist-ax"><span>11.02 시작</span><span>오늘 11.27</span></div>`,
     skills: `<div class="msk-l">${c.pool.slice(0, 8).map(k => { const s = skillOf(k), g = s ? s.g : 'plus', on = owned.has(k);   // 33차: 체크박스 대신 스킬 분야 아이콘 — 가진 스킬은 색, 아직 없는 스킬은 회색
@@ -751,7 +755,7 @@ function renderDash(syncLp = true) {
         <section class="fbox"><div class="lbl">관심 목록 · ${S.saved.size}</div><div class="bd">${P.saved}</div></section>
       </div><div class="logout-row">${logoutBtn}</div></div>`;
   } else {
-    el.innerHTML = `<div class="dh dh-prof">${P.prof}${desk ? dashCtl() : `<span class="dh-r"><a href="#profile">편집 ${I.pencil}</a>${vp() === 'mo' ? `<button class="dtog dx" data-dpanel="set" aria-label="설정">${navIco('gear')}</button>` : ''}${dclose}</span>`}</div>
+    el.innerHTML = `<div class="dh dh-prof">${P.prof}${desk ? dashCtl() : `<span class="dh-r">${vp() === 'mo' ? `<button class="dtog dx" data-dpanel="set" aria-label="설정">${navIco('gear')}</button>` : ''}${dclose}</span>`}</div>
       <div class="lv" id="gxLv">${levelHTML()}</div>
       ${nudgeHTML()}
       <section class="ds" id="gxNow">${gxNowHTML()}</section>
@@ -763,7 +767,11 @@ function renderDash(syncLp = true) {
       <div class="logout-row">${logoutBtn}</div>`;
   }
   const sw = document.getElementById('sw'); if (sw) sw.onclick = () => { S.alarm = !S.alarm; renderDash(); };
-  el.querySelectorAll('[data-period]').forEach(b => b.onclick = () => { S.period = b.dataset.period; renderDash(); });
+  el.querySelectorAll('[data-period]').forEach(b => b.onclick = () => {   // 60차: 대시보드 전체를 다시 그리지 않고 탭 표시와 네 칸만 바꿈
+    if (S.period === b.dataset.period) return; S.period = b.dataset.period;
+    const box = b.closest('.pills').parentElement; box.querySelectorAll('[data-period]').forEach(x => x.classList.toggle('on', x === b));
+    const t = box.querySelector('.tiles'); if (t) t.outerHTML = tilesHTML(true);
+  });
   el.querySelectorAll('[data-dmode]').forEach(b => b.onclick = () => setDash(b.dataset.dmode));
   el.querySelectorAll('[data-dclose]').forEach(b => b.onclick = () => dovSet(false));
   el.querySelectorAll('[data-dpanel]').forEach(b => b.onclick = () => openPanel(b.dataset.dpanel, true));   // 모바일: 설정은 서랍 머리에서
@@ -970,7 +978,8 @@ function gxBridge(f) {
 function hist(n, a, b, empty) {
   let sd = 11; const r = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
   const hs = Array.from({ length: n }, (_, i) => empty ? 6 : Math.round(20 + Math.sin(i / 3) * 18 + r() * 50));
-  return `<div class="hist">${hs.map((h, i) => `<i class="${!empty && i >= a && i <= b ? 'in' : ''}" style="height:${h}%"></i>`).join('')}${empty ? '' : `<span class="rng" style="left:${a / n * 100}%;right:${100 - (b + 1) / n * 100}%"></span><span class="h" style="left:${a / n * 100}%"></span><span class="h" style="left:${(b + 1) / n * 100}%"></span>`}</div>`;
+  const inR = i => !empty && i >= a && i <= b, vin = hs.filter((h, i) => inR(i)), lo = Math.min(...vin), hi = Math.max(...vin);   // 60차: 고른 기간 안 막대는 많이 한 날일수록 진하게(--p: 옅은 색 → 진한 색 섞는 비율)
+  return `<div class="hist">${hs.map((h, i) => `<i class="${inR(i) ? 'in' : ''}" style="height:${h}%${inR(i) ? `;--p:${Math.round(12 + (hi > lo ? (h - lo) / (hi - lo) : 1) * 88)}%` : ''}" ${empty ? '' : `title="${(h / 100 * 3).toFixed(1)}시간"`}></i>`).join('')}${empty ? '' : `<span class="rng" style="left:${a / n * 100}%;right:${100 - (b + 1) / n * 100}%"></span><span class="h" style="left:${a / n * 100}%"></span><span class="h" style="left:${(b + 1) / n * 100}%"></span>`}</div>`;
 }
 
 /* ---------- 오른쪽: 홈 ---------- */
@@ -1536,18 +1545,28 @@ function openPeek(sec, key) {
   }
   const keys = [...sec.querySelectorAll('.sec-main .card[data-go]')].map(c => c.dataset.go).filter((k, j, a) => a.indexOf(k) === j);
   PK = { sec, keys, key, i: keys.indexOf(key), hist: [] };   // hist: 패널 안에서 옮겨 다닌 기록(뒤로 가기용) — 목록에서 새로 고르면 비움
-  peekDraw();
+  peekDraw(); pkMode();
   if (!sec.classList.contains('peeking')) reflowCards(sec, () => sec.classList.add('peeking'), key); document.body.classList.add('pk-open'); lockSync(); pkFit();
 }
 /* 패널 높이 = 패널 위 끝부터 브라우저 바닥까지(붙기 전에도 바닥에 닿게) */
 function pkFit() {
   if (!PK || !PK.sec.isConnected) return;
   const pk = PK.sec.querySelector(':scope > .peek'); if (!pk) return;
-  if (!wide()) { pk.style.height = ''; return; }   // 태블릿·모바일은 화면 위에 뜨는 시트(높이는 CSS)
+  if (!wide() || document.body.classList.contains('pk-ov')) { pk.style.height = ''; return; }   // 태블릿·모바일 · 좁은 PC(60차)는 화면 위에 뜨는 시트(높이는 CSS)
   pk.style.height = Math.max(320, innerHeight - pk.getBoundingClientRect().top - 16) + 'px';   // 지금 위치에서 브라우저 바닥 16px 위까지(아래 둥근 모서리가 화면 안에)
 }
 let pkRaf; const pkFitSoon = () => { cancelAnimationFrame(pkRaf); pkRaf = requestAnimationFrame(() => { pkFit(); requestAnimationFrame(pkFit); }); };
 mainEl.addEventListener('scroll', pkFitSoon, { passive: true }); addEventListener('resize', pkFitSoon);
+/* 60차: PC에서도 콘텐츠 칸이 좁으면(마이 대시보드 · 아이런을 함께 열어서 등) 정보 패널을 목록 옆이 아니라 화면 위에 덮는다(body.pk-ov).
+   기준 = 패널을 옆에 놓았을 때 목록이 카드 2열(440px)을 못 지키면(너비 조절 손잡이의 최소 목록 폭과 같음). 콘텐츠 칸 너비가 바뀔 때마다(대시보드 · 아이런 여닫기 움직임 포함) 다시 잰다 */
+function pkMode() {
+  const sec = view.querySelector('.sec.pk-ready') || view.querySelector('.sec.list');
+  let ov = false;
+  if (sec && wide()) { const W = sec.getBoundingClientRect().width, pw = current[0] === 'contents' && S.pkw ? S.pkw : Math.min(380, W * .42); ov = W - pw - 24 < 440; }
+  if (ov === document.body.classList.contains('pk-ov')) return;
+  document.body.classList.toggle('pk-ov', ov); pkFitSoon();
+}
+new ResizeObserver(pkMode).observe(view);
 /* 목록 ↔ 패널 경계 손잡이: 마우스를 올리면 나타나고, 끌면 패널 너비가 바뀐다(최소 320px, 최대는 목록이 카드 2열(약 440px)을 지킬 만큼·전체의 62%) */
 try { const w = +localStorage.getItem('hu-v3-pkw'); if (w >= 320) S.pkw = w; } catch (e) {}
 function pkResize(sec, rz) {
