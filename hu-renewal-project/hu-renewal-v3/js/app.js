@@ -542,7 +542,7 @@ function renderChrome(page) {
   top.querySelectorAll('[data-mpanel]').forEach(b => b.onclick = () => openPanel(b.dataset.mpanel));
   top.querySelectorAll('[data-mdash]').forEach(b => b.onclick = () => { if (S.dov && S.panel === 'dash') return dovSet(false); S.panel = 'dash'; renderDash(); dovSet(true); });
   syncTopM();
-  document.getElementById('lpBtn').onclick = () => { if (!S.auth) return go('login'); S.panel = 'dash'; if (wide()) go('dashboard'); else { renderDash(); dovSet(true); } };   // 66차: 왼쪽 맨 위 프로필 = 마이 대시보드를 크게 펼친 화면(#dashboard, 태블릿은 대시보드 서랍). 회원정보는 대시보드 이름 옆 연필
+  document.getElementById('lpBtn').onclick = () => { if (!S.auth) return go('login'); S.panel = 'dash'; go('dashboard'); };   // 67차: 펼치는 동작 없이 마이 대시보드 화면으로 이동(PC · 태블릿)   // 66차: 왼쪽 맨 위 프로필 = 마이 대시보드를 크게 펼친 화면(#dashboard, 태블릿은 대시보드 서랍). 회원정보는 대시보드 이름 옆 연필
   const gq = document.getElementById('gq'), box = document.getElementById('acBox');
   const mark = (t, q) => { const i = t.indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(q) + '</mark>' + esc(t.slice(i + q.length)); };
   /* 32차: 검색창을 누르면(비어 있을 때) 최근 검색어(지우기·전체 삭제) + 인기 검색어 1~8. 글자를 치면 기존 자동완성 */
@@ -641,8 +641,12 @@ const unread = () => NOTI.filter(n => !n.read).length;
 function openPanel(p, fromDash = false) {   // 알림·설정을 누르면 대시보드 자리에서 열고, 다시 누르면 마이 대시보드로
   if (!S.auth) return go('login');
   S.pfrom = fromDash;   // 대시보드 안에서 열었을 때만 맨 위에 '‹ 마이 대시보드' 돌아가기 줄(메뉴에서 바로 열면 없음)
+  if (current[0] === 'dashboard') {   // 66 · 67차: 마이 대시보드 화면에서는 들어오기 전 화면으로 돌아가 그 패널을 엶(PC는 옆 칸, 태블릿은 서랍)
+    S.panel = p; S.dash = 'open'; saveDash();
+    if (!wide()) addEventListener('hashchange', () => setTimeout(() => { S.panel = p; renderDash(); dovSet(true); }, 0), { once: true });
+    go(S.dashFrom || 'galaxy'); return;
+  }
   if (!wide()) { if (S.dov && S.panel === p) return dovSet(false); S.panel = p; renderDash(); dovSet(true); return; }   // 서랍: 고른 패널로 열고, 같은 것을 다시 누르면 닫는다
-  if (current[0] === 'dashboard') { S.panel = p; S.dash = 'open'; saveDash(); go(S.dashFrom || 'galaxy'); return; }   // 66차: 마이 대시보드 화면에서는 들어오기 전 화면으로 돌아가 그 패널을 엶
   S.panel = S.panel === p ? 'dash' : p;
   if (S.dash === 'closed') setDash('open'); else { if (S.dash === 'full') { S.dash = 'open'; saveDash(); } renderDash(); }
   syncLnbPanel();
@@ -668,7 +672,7 @@ function setPanel() {
     <div class="logout-row">${logoutBtn}<p class="note">HU 프로토타입 · 버전 3</p></div>`;
 }
 function bindPanel(el) {
-  el.querySelectorAll('[data-panel-go]').forEach(b => b.onclick = () => { S.panel = 'dash'; renderDash(); syncLnbPanel(); });
+  el.querySelectorAll('[data-panel-go]').forEach(b => b.onclick = () => { S.panel = 'dash'; if (vp() !== 'mo') go('dashboard'); else { renderDash(); syncLnbPanel(); } });   // 67차: 마이 대시보드 화면으로
   el.querySelectorAll('[data-nf]').forEach(b => b.onclick = () => { S.nf = b.dataset.nf; renderDash(); });
   el.querySelectorAll('[data-noti]').forEach(b => b.onclick = () => { const n = NOTI.find(x => x.id === b.dataset.noti); n.read = true; go('noti/' + n.id); });
   el.querySelectorAll('[data-readall]').forEach(b => b.onclick = () => { NOTI.forEach(n => n.read = true); renderDash(); syncLnbPanel(); toast('알림을 모두 읽음으로 표시했어요'); });
@@ -738,7 +742,9 @@ function crPopBind(el) {   // 32차: 이름 아래 마이커리어 팝오버 —
 }
 function renderDash(syncLp = true) {
   const el = document.getElementById('dash'), body = document.body, desk = wide();
-  const mode = !S.auth ? 'none' : desk ? (current[0] === 'dashboard' ? 'full' : S.dash === 'full' ? 'open' : S.dash) : 'drawer';   // 66차: 크게 보기 = 마이 대시보드 화면(#dashboard)일 때만
+  const mode = !S.auth ? 'none' : current[0] === 'dashboard' && vp() !== 'mo' ? 'full' : desk ? (S.panel !== 'dash' ? 'open' : 'closed') : 'drawer';   // 67차: 옆 칸 마이 대시보드는 쓰지 않음 — PC 옆 칸은 알림 · 설정 패널을 열 때만, 마이 대시보드는 #dashboard 화면(PC · 태블릿)
+  const toFull = mode === 'full', wasFull = body.classList.contains('dash-full');
+  if (toFull !== wasFull) { body.classList.add('dash-snap'); requestAnimationFrame(() => requestAnimationFrame(() => body.classList.remove('dash-snap'))); if (toFull) el.scrollTop = 0; }   // 67차: 화면이 바뀌듯 바로(칸이 벌어지는 움직임 없이)
   body.classList.toggle('no-dash', mode === 'none');
   body.classList.toggle('dash-ov', mode === 'drawer'); body.classList.toggle('dov-open', mode === 'drawer' && !!S.dov);
   body.classList.toggle('dash-off', mode === 'closed');
@@ -786,15 +792,16 @@ function renderDash(syncLp = true) {
 }
 const saveDash = () => { try { localStorage.setItem('hu-v3-dash', S.dash); } catch (e) {} };
 let dashT;
-const lpCur = () => S.auth && (current[0] === 'dashboard' || (!wide() && !!S.dov && S.panel === 'dash'));   // 66차: 왼쪽 메뉴 프로필 = 마이 대시보드 화면(그 화면이면 선택 표시, 태블릿은 서랍이 열려 있으면)
+const lpCur = () => S.auth && current[0] === 'dashboard';   // 66차: 왼쪽 메뉴 프로필 = 마이 대시보드 화면(그 화면이면 선택 표시, 태블릿은 서랍이 열려 있으면)
 function setDash(mode) {
   if (!wide()) { dovSet(mode !== 'closed'); return; }
   if (mode === 'full') { S.panel = 'dash'; go('dashboard'); return; }   // 66차: 크게 보기 = 마이 대시보드 화면(#dashboard)
+  if (mode === 'closed') S.panel = 'dash';   // 67차: 옆 칸은 알림 · 설정 패널뿐이라 접기 = 패널 닫기
   S.dash = mode; saveDash(); renderDash(); syncLnbPanel();
 }
 let wasWide = wide();
 let wasVp = vp();
-addEventListener('resize', () => { if (vp() !== wasVp) { wasVp = vp(); wasWide = wide(); S.dov = false; document.body.classList.remove('m-search'); if (!document.body.classList.contains('bare')) { renderChrome(current[0]); renderDash(); } if (PK && PK.sec.isConnected) closePeek(PK.sec); gxSync(); if (current[0] === 'dashboard' && !wide()) renderDashPage(); } });   // 66차: 마이 대시보드 화면에서 태블릿 폭으로 줄면 마이클래스 + 서랍
+addEventListener('resize', () => { if (vp() !== wasVp) { wasVp = vp(); wasWide = wide(); S.dov = false; document.body.classList.remove('m-search'); if (!document.body.classList.contains('bare')) { renderChrome(current[0]); renderDash(); } if (PK && PK.sec.isConnected) closePeek(PK.sec); gxSync(); if (current[0] === 'dashboard' && vp() === 'mo') renderDashPage(); } });   // 66차: 마이 대시보드 화면에서 태블릿 폭으로 줄면 마이클래스 + 서랍
 
 /* ---------- 스킬 갤럭시(iframe) — skill-galaxy-v2/index.html#me 를 그대로 넣고, 갤럭시 패널의 변화를 대시보드로 받아 온다 ---------- */
 const GX_SRC = '../../skill-galaxy-v2/index.html#me', GX_SKEY = 'skill-galaxy-settings-v1';
@@ -1657,7 +1664,7 @@ function renderAll() { const [page, arg] = current; document.body.classList.togg
 function renderGalaxyPage() { view.innerHTML = ''; }
 /* 66차: 마이 대시보드 화면(#dashboard, 왼쪽 맨 위 프로필) — 마이 대시보드를 콘텐츠 칸까지 크게 펼친 모양(크게 보기와 같은 화면). 다른 메뉴로 가면 원래 대시보드로 돌아감.
    태블릿 · 모바일에는 크게 보기가 없어 마이클래스로 옮기고 대시보드 서랍을 엶 */
-function renderDashPage() { view.innerHTML = ''; if (!wide()) { location.replace('#myclass'); setTimeout(() => { S.panel = 'dash'; renderDash(); dovSet(true); }, 0); } }
+function renderDashPage() { view.innerHTML = ''; if (vp() === 'mo') { location.replace('#myclass'); setTimeout(() => { S.panel = 'dash'; renderDash(); dovSet(true); }, 0); } }   // 67차: 태블릿도 화면으로, 모바일만 마이클래스 + 서랍
 const ROUTES = { dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, onboard: renderOnboard, mycareer: renderMyCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile };
 /* 55차(추가 제안): 회원정보 — 마이 대시보드 '편집'에서 옴(#profile). 위 = 프로필 사진 바꾸기, 아래 = 개인정보(알림 글처럼 가운데 콘텐츠 칸).
    알림 · 보안 같은 설정은 왼쪽 메뉴 '설정'에 이미 있으니 여기서는 안내만. 값은 시안용 예시(저장하면 이 화면 · 대시보드에 반영) */

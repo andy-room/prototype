@@ -1971,3 +1971,9 @@ body.gx-page .main{padding-bottom:var(--spacing-8)}
   body.gx-page .main{padding-bottom:0}
 }
 @media (min-width:768px){ .lnb a.mo{display:none} }   /* 64차: 마이클래스는 모바일 아래 메뉴에만(PC · 태블릿은 왼쪽 맨 위 프로필이 마이클래스) */
+
+/* 67차: 옆 칸 마이 대시보드는 쓰지 않음 — 마이 대시보드는 #dashboard 화면(프로필). 화면이 바뀌듯 바로 바뀌고(칸이 벌어지는 움직임 없음) 내용만 살짝 올라오며 나타남 */
+body.dash-snap .app,body.dash-snap .main,body.dash-snap .dash{transition:none!important}
+body.dash-full .dash>.fd{animation:pgIn .32s cubic-bezier(.22,.9,.25,1) both}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){ body.dash-full .dash>.fd{animation:none} }
