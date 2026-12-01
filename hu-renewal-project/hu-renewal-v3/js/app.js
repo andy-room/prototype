@@ -654,12 +654,14 @@ function gxFocusRun() {
 function gxWarm() { if (!document.querySelector('#gxF iframe')) mountGalaxy(false, true); }
 let gxWarmT; const gxWarmSoon = () => { clearTimeout(gxWarmT); gxWarmT = setTimeout(gxWarm, 700); };
 document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest('.pk-gx')) gxWarm(); }, { passive: true });   // 버튼에 마우스를 올리면 바로
-const gxwFromLabel = h => { const p = (h || '').split('/')[0]; return p === 'skills' ? '스킬 목록' : p === 'careers' ? '커리어 목록' : p === 'search' ? '검색 결과' : p === 'premium' ? '프리미엄 목록' : '콘텐츠 목록'; };
-function gxWarp(key) {
-  S.gxFrom = { hash: location.hash.slice(1) || current[0], key, top: mainEl.scrollTop };   // 갤럭시 패널의 '목록' 버튼으로 돌아올 곳
+const gxwFromLabel = h => { const p = (h || '').split('/')[0]; return p === 'c' ? '콘텐츠 상세' : p === 'skills' ? '스킬 목록' : p === 'careers' ? '커리어 목록' : p === 'search' ? '검색 결과' : p === 'premium' ? '프리미엄 목록' : '콘텐츠 목록'; };
+function gxWarp(key, peek = true) {   // peek: 정보 패널에서 눌렀는지(107차: 상세 화면에서 누르면 false)
+  S.gxFrom = { hash: location.hash.slice(1) || current[0], key, top: mainEl.scrollTop, peek };   // 갤럭시 패널의 '목록' 버튼으로 돌아올 곳
   gxWarm(); gxFocus(key);
 }
-function gxWarpBack() { const f = S.gxFrom; if (!f) return; S.gxFrom = null; S.reopen = { key: f.key, top: f.top }; document.body.classList.add('pk-instant'); go(f.hash); const t0 = Date.now(), off = () => (document.querySelector('.sec.peeking > .peek') || Date.now() - t0 > 3000) ? setTimeout(() => document.body.classList.remove('pk-instant'), 120) : setTimeout(off, 50); off(); }   // 105차: 돌아올 때도 정보 패널은 미끄러져 들어오지 않고 그 크기 그대로 그 자리에
+function gxWarpBack() { const f = S.gxFrom; if (!f) return; S.gxFrom = null;
+  if (!f.peek) { go(f.hash); setTimeout(() => { mainEl.scrollTop = f.top || 0; }, 0); return; }   // 107차: 상세 화면에서 왔으면 그 상세(보던 위치)로
+  S.reopen = { key: f.key, top: f.top }; document.body.classList.add('pk-instant'); go(f.hash); const t0 = Date.now(), off = () => (document.querySelector('.sec.peeking > .peek') || Date.now() - t0 > 3000) ? setTimeout(() => document.body.classList.remove('pk-instant'), 120) : setTimeout(off, 50); off(); }   // 105차: 돌아올 때도 정보 패널은 미끄러져 들어오지 않고 그 크기 그대로 그 자리에
 function gxBackBtn() {   // 갤럭시 오른쪽 패널 왼쪽 위 '콘텐츠 목록'(104차: 목록 아이콘)(정보 패널의 '갤럭시에서 보기'와 같은 자리) — 정보 패널에서 들어왔을 때만, 모바일 빼고
   const f = document.querySelector('#gxF iframe'); let d; try { d = f && f.contentDocument; } catch (e) { return; }
   const p = d && d.getElementById('panel'); if (!p) return;
@@ -805,7 +807,7 @@ function syncTopM() { document.querySelectorAll('.top [data-mpanel]').forEach(b 
 /* 프로필 아래 '지금 수준' — 레벨·포인트·상위 % + 스킬 갤럭시의 목표 커리어·가진 스킬(갤럭시와 연동) */
 function levelHTML() {   // 레벨은 없애고 '나의 스킬 포인트' + 같은 커리어 학습자 중 상위 % · 32차: 목표 커리어 = 고른(대표) 마이커리어
   const fresh = false, pt = fresh ? 0 : 4740, k = S.careers[0] || '서비스 기획자', c = careerOf(k), n = c ? c.pool.length : 0, own = fresh ? 0 : Math.min(3, n);
-  return `<dl class="lv-g top"><div><dt>목표 커리어</dt><dd>${esc(k)}</dd></div><div><dt>가진 스킬</dt><dd class="num">${own}개</dd></div><div><dt>목표까지</dt><dd class="num">${own}/${n}</dd></div></dl>
+  return `<dl class="lv-g lv-g1"><div><dt>목표 커리어</dt><dd>${esc(k)}</dd></div><div><dt>가진 스킬</dt><dd class="num">${own}개</dd></div><div><dt>목표까지</dt><dd class="num">${own}/${n}</dd></div></dl>
     <div class="lv-bar thin"><i style="width:${n ? Math.round(own / n * 100) : 0}%"></i></div>
     <div class="lv-pt-box"><div class="lv-h"><b>나의 스킬 포인트</b><span class="lv-pt num">${pt.toLocaleString()}pt</span></div>
     <p class="lv-note">${fresh ? '첫 학습을 마치면 포인트가 쌓이기 시작해요' : '같은 커리어 학습자 중 <b>상위 18%</b>'}</p></div>`;   // 106차: 목표 커리어 구역 ↔ 나의 스킬 포인트 위아래 바꿈
@@ -913,6 +915,7 @@ function renderNotiList() {   // 104차: 알림 목록 = 가운데 콘텐츠 구
     <div class="nl-f">${pills(NL_F, S.nf, 'data-nlf')}</div>
     ${list.length ? `<div class="nl-box">${list.map(n => `<a class="nl-it ${n.read ? '' : 'unread'}" href="#noti/${n.id}"><span class="nl-b"><b>${esc(n.title)}</b><small>${n.type} · ${n.time}</small></span>${n.read ? '' : '<i class="dot" aria-label="안 읽음"></i>'}${I.right}</a>`).join('')}</div>${pager}` : '<p class="nl-empty">이 조건의 알림이 없어요.</p>'}</article>`;
 }
+document.addEventListener('click', e => { const b = e.target.closest('[data-dtgx]'); if (b) gxWarp(b.dataset.dtgx, false); });   // 107차: 상세 화면 오른쪽 위 '갤럭시에서 보기'
 document.addEventListener('click', e => {   // 106차: 마이클래스 이름 아래 멤버십 칩 → 회원정보 '멤버십 · 구독' 탭
   if (!e.target.closest('[data-goms]')) return;
   S.pfTab = 'ms'; S.pfEdit = null; S.dov = false; go('profile');
@@ -1639,9 +1642,10 @@ function drawFilter() {
 }
 function renderContent(cd) {
   const c = course(cd); if (!c) return go('contents');
+  gxWarmSoon();   // 107차: '갤럭시에서 보기'를 누르면 바로 보이게 미리 불러 둠
   const f = info(cd), h = META.get(cd).h, rel = match([c.cat3, ...f.sks], 3, new Set([cd]));
   const chapters = [['오리엔테이션', 1], ['핵심 개념 이해하기', Math.max(2, Math.round(f.chap * .35))], ['현업 사례로 적용하기', Math.max(2, Math.round(f.chap * .4))], ['정리와 실천 계획', 1]];
-  view.innerHTML = `<a class="back" href="#contents">${I.left}콘텐츠 목록</a>
+  view.innerHTML = `<div class="dt-top"><a class="back" href="#contents">${I.left}콘텐츠 목록</a><span class="dt-r"><button class="pk-gx" data-dtgx="c/${cd}" aria-label="갤럭시에서 이 콘텐츠를 가운데에 두고 보기">${I.galaxy}<span>갤럭시에서 보기</span></button></span></div>${''/* 107차: 상세 화면도 오른쪽 위에 갤럭시로 가는 버튼(정보 패널과 같은 버튼) */}
     <section class="dt">${thumb(c)}<div>
       <div class="chips"><span class="chip dom d-content">${domIco('content', 16)}콘텐츠</span><span class="chip">${esc(f.cat)}</span><span class="chip">${esc(c.cat3)}</span></div>
       <h1>${esc(c.title)}</h1>
@@ -2207,7 +2211,7 @@ function render() {
   S.dov = false; document.body.classList.remove('dov-open', 'pk-open', 'm-search'); document.documentElement.classList.remove('lock');   // 화면이 바뀌면 서랍·시트·검색 칸은 닫는다
   if (S.fromPeek && location.hash.slice(1) !== S.fromPeek.key && location.hash.slice(1) !== S.fromPeek.from) S.fromPeek = null;
   renderAll(); mainEl.scrollTop = 0; window.scrollTo(0, 0);
-  if (S.fromPeek && location.hash.slice(1) === S.fromPeek.key) view.insertAdjacentHTML('afterbegin', `<div class="dt-tools"><button class="btn line sm" data-shrink title="목록 옆 패널로 돌아가기">${I.shrink}패널로 줄이기</button></div>`);   // 상세 = 줄이기 버튼
+  if (S.fromPeek && location.hash.slice(1) === S.fromPeek.key) { const shrink = `<button class="btn line sm" data-shrink title="목록 옆 패널로 돌아가기">${I.shrink}패널로 줄이기</button>`, dr = view.querySelector('.dt-top .dt-r'); if (dr) dr.insertAdjacentHTML('afterbegin', shrink); else view.insertAdjacentHTML('afterbegin', `<div class="dt-tools">${shrink}</div>`); }   // 107차: 상세 위 줄이 있으면 그 오른쪽(갤럭시 버튼 앞)에   // 상세 = 줄이기 버튼
   if (S.reopen) { const f = S.reopen; S.reopen = null; if (!onHome()) requestAnimationFrame(() => {   // 목록으로 돌아오면 같은 항목의 패널을 다시 연다
     const card = document.querySelector(`.sec .card[data-go="${CSS.escape(f.key)}"]`), sec = card ? card.closest('.sec') : document.querySelector('.sec.list') || document.querySelector('.sec');
     if (!sec) return; mainEl.scrollTop = f.top || 0; openPeek(sec, f.key); }); }
