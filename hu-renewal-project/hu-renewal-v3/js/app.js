@@ -1323,7 +1323,7 @@ function gxPanelX(d) {
   } else if (dom === 'content') {
     const t = gxTarget('content', cur.name), cd = t && t.route.startsWith('c/') ? t.route.slice(2) : null, c = cd && course(cd); if (!c) return;
     const f = info(cd); pt.classList.add('hu-cx');
-    const pn = d.getElementById('panel'); if (pn) pn.classList.remove('hu-dv');   // 110차: 다른 노드로 바뀌면 패널 안 상세는 닫힘
+    const pn = d.getElementById('panel'); if (pn) pn.classList.remove('hu-dv'); const ob = d.getElementById('huDvBack'); if (ob) ob.remove();   // 110차: 다른 노드로 바뀌면 패널 안 상세는 닫힘
     const bk = pt.querySelector('.hu-back'); (bk || pt)[bk ? 'insertAdjacentHTML' : 'insertAdjacentHTML'](bk ? 'afterend' : 'afterbegin', `<div class="hu-x hu-c"><div class="hu-thw"><img class="hu-th" src="https://hunetdown.cdn.hunet.co.kr/cms/thumbnail/elearning/${cd}.png" alt=""><button type="button" class="hu-thb" data-hucv="c/${cd}">${I.right.replace('class="ic"', 'class="ic" style="transform:scaleX(-1)"')}콘텐츠에서 보기</button></div>
       <div class="hu-chips"><span class="hu-chip dom">콘텐츠</span><span class="hu-chip">${esc(f.cat)}</span><span class="hu-chip">${esc(c.cat3)}</span></div>
       <h3>${esc(c.title)}</h3><p class="hu-cd">${esc(c.cat2)} 분야에서 바로 쓰는 ${esc(c.cat3)} 역량을 ${f.chap}차시로 정리한 과정이에요.</p>
@@ -1339,7 +1339,7 @@ function gxDetailHTML(cd) {
   const chapters = [['오리엔테이션', 1], ['핵심 개념 이해하기', Math.max(2, Math.round(f.chap * .35))], ['현업 사례로 적용하기', Math.max(2, Math.round(f.chap * .4))], ['정리와 실천 계획', 1]];
   const tag = k => { const sk = skillOf(k), g = sk ? sk.g : 'plus'; return `<span class="hu-tag" style="--c:${FAM_COLOR[g] || '#8E94A0'}"><i></i>${esc(k)}<small>+${f.pt}pt</small></span>`; };
   const sec = (t, body, sm = '') => `<section class="hu-ds"><h4>${t}${sm ? `<small>${sm}</small>` : ''}</h4>${body}</section>`;
-  return `<div class="hu-x hu-dvw"><div class="hu-thw"><img class="hu-th" src="https://hunetdown.cdn.hunet.co.kr/cms/thumbnail/elearning/${cd}.png" alt=""><button type="button" class="hu-thb" data-hudback>${I.left}뒤로</button></div>
+  return `<div class="hu-x hu-dvw"><div class="hu-thw"><img class="hu-th" src="https://hunetdown.cdn.hunet.co.kr/cms/thumbnail/elearning/${cd}.png" alt=""></div>
     <div class="hu-chips"><span class="hu-chip dom">콘텐츠</span><span class="hu-chip">${esc(f.cat)}</span><span class="hu-chip">${esc(c.cat3)}</span></div>
     <h3>${esc(c.title)}</h3><p class="hu-cd">${esc(c.cat2)} 분야에서 바로 쓰는 ${esc(c.cat3)} 역량을 ${f.chap}차시로 정리한 과정이에요.</p>
     <dl class="hu-kv"><div><dt>차시</dt><dd>${f.chap}차시</dd></div><div><dt>학습 시간</dt><dd>약 ${f.dur}</dd></div><div><dt>평점</dt><dd>★ ${f.rate}</dd></div><div><dt>학습자</dt><dd>${f.users.toLocaleString()}명</dd></div></dl>
@@ -1356,8 +1356,10 @@ function gxDetailHTML(cd) {
 function gxDetail(d, cd) {   // 패널 안 상세 열기(cd) · 닫기(null)
   const pt = d.getElementById('ptop'), pn = d.getElementById('panel'); if (!pt || !pn) return;
   pt.querySelectorAll('.hu-dvw').forEach(x => x.remove());
+  const ob = d.getElementById('huDvBack'); if (ob) ob.remove();
   if (!cd) { pn.classList.remove('hu-dv'); pt.scrollTop = 0; return; }
   pt.insertAdjacentHTML('beforeend', gxDetailHTML(cd)); pn.classList.add('hu-dv'); pt.scrollTop = 0;
+  pn.insertAdjacentHTML('afterbegin', `<button class="hu-back-btn" id="huDvBack" type="button" data-hudback>${I.left}<span>뒤로</span></button>`);   // 111차: '뒤로'는 패널 왼쪽 위 — '콘텐츠 목록' 버튼 자리(상세 동안 그 버튼은 숨김)
 }
 function gxBridge(f) {
   let d; try { d = f.contentDocument; } catch (e) { return; }
@@ -1396,7 +1398,7 @@ function gxBridge(f) {
     + '.setwrap{display:none!important}.hu-lt svg{flex:none}'   // 110차: 보기 설정 버튼 숨김 · 라이트 보기 버튼
     + 'html.hu-gpage:not(.dark) .panel{border-color:rgba(17,20,28,.08)!important;box-shadow:0 12px 36px -16px rgba(17,17,26,.18)!important}html:not(.dark) .hu-back-btn{background:var(--surface-2);color:var(--text)}html:not(.dark) .hu-back-btn:hover{background:var(--surface-3)}html:not(.dark) .hu-bar i{background:#C9CCD3}html:not(.dark) .hu-tag{color:color-mix(in srgb,var(--c) 60%,#1A1B1F)}'   // 110차: 라이트 보기일 때 V3가 덧붙인 것도 밝게
     + '.hu-thw{position:relative}.hu-thb{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px 0 8px;border:0;border-radius:9px;background:rgba(18,18,20,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}.hu-thb:hover{background:rgba(18,18,20,.9)}.hu-thb svg{width:16px;height:16px}'   // 110차: 썸네일 왼쪽 위 '콘텐츠에서 보기' · '뒤로'
-    + '.panel.hu-dv .tabs,.panel.hu-dv .list-note,.panel.hu-dv .list,.panel.hu-dv .more{display:none!important}.panel.hu-dv .p-top{flex:1 1 auto;min-height:0;overflow-y:auto;border-bottom:0!important;scrollbar-width:thin}.panel.hu-dv .hu-c{display:none!important}html.hu-back .panel.hu-dv .p-top{margin-top:60px;padding-top:1px!important}'
+    + '.panel.hu-dv .tabs,.panel.hu-dv .list-note,.panel.hu-dv .list,.panel.hu-dv .more{display:none!important}.panel.hu-dv .p-top{flex:1 1 auto;min-height:0;overflow-y:auto;border-bottom:0!important;scrollbar-width:thin}.panel.hu-dv .hu-c{display:none!important}.panel.hu-dv{position:relative}.panel.hu-dv .p-top{margin-top:60px;padding-top:1px!important}.panel.hu-dv #huBack{display:none!important}html.hu-back .hu-c .hu-thb{display:none!important}'   // 111차: 상세 '뒤로' = 패널 왼쪽 위(콘텐츠 목록 자리), 위에 '콘텐츠 목록' 버튼이 있으면 썸네일 위 '콘텐츠에서 보기'는 숨김
     + '.hu-dvw{display:grid;gap:10px;padding-bottom:20px}.hu-price{font-size:20px;font-weight:700;color:var(--text)}.hu-price s{margin-left:8px;font-size:14px;font-weight:400;color:var(--text-3)}.hu-price em{margin-left:6px;font-style:normal;font-size:16px;color:#FF6B5E}.hu-ds{margin-top:14px}.hu-ds h4{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--text)}.hu-ds h4 small{margin-left:6px;font-size:13px;font-weight:400;color:var(--text-3)}'
     + '.hu-tags{display:flex;flex-wrap:wrap;gap:6px}.hu-tag{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 16%,transparent);color:color-mix(in srgb,var(--c) 55%,#fff);font-size:14px;font-weight:600}.hu-tag i{width:8px;height:8px;border-radius:50%;background:var(--c)}.hu-tag small{font-size:12px;font-weight:400;opacity:.75}'
     + '.hu-txt{margin:0;font-size:14px;line-height:1.65;color:var(--text-2)}.hu-cur{margin:0;padding:0;list-style:none;counter-reset:c}.hu-cur li{counter-increment:c;display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid var(--line);font-size:14px;color:var(--text)}.hu-cur li:last-child{border-bottom:0}.hu-cur li::before{content:counter(c,decimal-leading-zero);flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--surface-2);font-size:12px;color:var(--text-2)}.hu-cur li span{flex:1}.hu-cur li small{font-size:13px;color:var(--text-3)}'
