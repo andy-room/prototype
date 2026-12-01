@@ -2519,3 +2519,29 @@ body.pk-instant .peek,body.pk-instant .pk-rz{transition:none!important}
 .lnb .lnb-cs{margin-top:auto;height:72px;line-height:1.25;text-align:center}
 .lnb .lnb-cs span{font-size:13px}
 .pk-prof .av{display:flex;align-items:center;justify-content:center;width:48px;height:48px;font-size:var(--fs-m);font-weight:var(--font-bold);color:var(--ink);background:var(--bg-surface);box-shadow:0 0 0 1px var(--line)}   /* 정보 패널 강사 정보: 글자 동그라미를 작게 */
+
+/* 109차: 마이클래스 프로필 — 사진을 이름 · 멤버십 · 커리어 세 줄 높이로 크게(88), 멤버십 칩 · 커리어 이름은 작게 */
+.prof-row{align-items:center;gap:16px}
+.prof-av{width:88px;height:88px}
+.prof-id{gap:6px}
+.prof-ms{height:24px;gap:5px;padding:0 6px 0 9px;font-size:13px}
+.prof-ms .dot{width:5px;height:5px}
+.prof-ms svg{width:12px;height:12px}
+.prof-id>.cr-sel{gap:5px;margin-top:2px;padding:0}
+.prof .cr-sel b{display:inline;font-size:var(--fs-s);font-weight:var(--font-medium)}
+.prof .cr-sel small{font-size:13px}
+.prof .cr-sel .cr-ic svg{width:14px;height:14px}
+/* 109차: 설정 = 별도 화면(#settings) — 회원정보와 같은 폭 · 큰 박스 */
+body[data-page="settings"] #view{max-width:1800px}
+.st-intro{margin-top:var(--spacing-3);font-size:var(--fs-s);color:var(--typography-black-60)}
+.st-intro .pf-txt{color:var(--ink);font-weight:var(--font-medium)}
+.st .pf-sub:first-of-type{margin-top:var(--spacing-6)}
+
+/* 110차: 마이클래스 학습 현황 상자 — 학습 시간 분포 그래프가 남는 높이를 채우게(전에는 96px 고정이라 위가 비었음) */
+.fd2 .fd-hist{flex:1;display:flex;flex-direction:column;min-height:0}
+.fd2 .fd-hist .hist{flex:1;height:auto;min-height:150px}
+/* 110차: 로그인 후 홈 — 맞춤 추천 상자 위 빈 공간 줄이기(배너 아래 40 + 구역 위 32 → 40), 상자 아래 구분선 없앰 */
+body[data-page="home"] #view>.sec.forme:first-child{padding-top:0;border-bottom:0}
+/* 110차: 갤럭시 라이트 보기 — 갤럭시 칸 뒤 별 바탕 대신 밝은 바탕(위쪽 바 · 왼쪽 메뉴는 그대로) */
+#gx.gx-light .gx-pg-sky{display:none!important}
+body.gx-page #gx.gx-light #gxF{background:#F6F6F7}

@@ -602,7 +602,7 @@ function gxBegin(id) {
   const f = document.querySelector('#gxF iframe'); let api; try { api = f.contentWindow.HU_GX; } catch (e) {} if (!api) return;
   if (!S.auth) api.limit(GX_FREE, gxLimitToast, 0);   // 79차: 시작할 때마다 0부터 — 시작 노드에서 바깥으로 5단계까지(이전 탐색에서 쓴 단계를 이어 세면 다시 들어오자마자 막혀 버림)
   try { f.contentDocument.documentElement.classList.add('hu-ex'); } catch (e) {}
-  api.start(id, { domains: ['skill'], k: 5 });
+  api.start(id, { domains: ['skill'], k: 10 });   // 110차: 시작 노드에서도 10개씩
   [1000, 1700].forEach(t => setTimeout(() => { try { api.center(); } catch (e) {} }, t));   // 기울어진 시점이라 가운데 노드가 아래로 내려 보이는 만큼 올려 화면 한가운데에
   if (!S.auth) { S.gxIntroDone = true; gxLastSave(id); document.getElementById('gx').classList.add('gx-exon'); }   // 81차: 로그인 전에도 탐색을 시작하면 오른쪽은 고른 노드 정보(로그인 후와 같음)
 }
@@ -619,6 +619,7 @@ function gxLastSave(id) {
 function gxResume() {   // 갤럭시 화면(로그인 전)에 들어올 때: 기억한 노드가 있으면 거기서 시작
   if (S.gxFocus && current[0] === 'galaxy') return gxFocusRun();   // 101차: 정보 패널 '갤럭시에서 보기'로 들어왔으면 그 콘텐츠부터(로그인 전 · 후 모두)
   if (S.auth || current[0] !== 'galaxy') return false;
+  if (!S.auth) { try { localStorage.removeItem(GX_LAST_K); } catch (e) {} return false; }   // 110차: 로그인 전에는 기억한 노드에서 시작하지 않고 늘 이용 안내(온보딩)부터 — 기억(브라우저 저장)이 남아 온보딩이 안 나오던 것
   let last = null; try { last = JSON.parse(localStorage.getItem(GX_LAST_K) || 'null'); } catch (e) {}
   if (!last || !last.id) return false;
   const f = document.querySelector('#gxF iframe'); let api, ex = false; try { api = f.contentWindow.HU_GX; ex = f.contentDocument.documentElement.classList.contains('hu-ex'); } catch (e) {}
@@ -663,6 +664,18 @@ function gxWarp(key, peek = true) {   // peek: 정보 패널에서 눌렀는지(
 function gxWarpBack() { const f = S.gxFrom; if (!f) return; S.gxFrom = null;
   if (!f.peek) { go(f.hash); setTimeout(() => { mainEl.scrollTop = f.top || 0; }, 0); return; }   // 107차: 상세 화면에서 왔으면 그 상세(보던 위치)로
   S.reopen = { key: f.key, top: f.top }; document.body.classList.add('pk-instant'); go(f.hash); const t0 = Date.now(), off = () => (document.querySelector('.sec.peeking > .peek') || Date.now() - t0 > 3000) ? setTimeout(() => document.body.classList.remove('pk-instant'), 120) : setTimeout(off, 50); off(); }   // 105차: 돌아올 때도 정보 패널은 미끄러져 들어오지 않고 그 크기 그대로 그 자리에
+/* 110차: 갤럭시 왼쪽 위 기능 버튼에 '라이트로 보기' ↔ '다크로 보기'(갤럭시 원본의 배경 설정 light/space를 그대로 씀) — 갤럭시 화면에서만, 다른 화면(홈 배너 등)은 늘 다크.
+   '보기 설정' 버튼은 숨김(V3 주입 CSS) */
+function gxTheme() {
+  const f = document.querySelector('#gxF iframe'); let d; try { d = f && f.contentDocument; } catch (e) { return; }
+  if (!d || !d.getElementById('ptop')) return;
+  const light = current[0] === 'galaxy' && !!S.gxLight;
+  const b = d.querySelector(`.seg button[data-bg="${light ? 'light' : 'space'}"]`); if (b && b.getAttribute('aria-checked') !== 'true') b.click();
+  document.getElementById('gx').classList.toggle('gx-light', light);   // 클래스 gx-lt는 펼치기 제한 토스트가 쓰고 있어 gx-light
+  let t = d.getElementById('huLt'); const acts = d.querySelector('.trail-actions');
+  if (!t && acts) { acts.insertAdjacentHTML('afterbegin', '<button class="icon-btn hu-lt" id="huLt" type="button"></button>'); t = d.getElementById('huLt'); t.addEventListener('click', () => { S.gxLight = !S.gxLight; gxTheme(); }); }
+  if (t) { t.innerHTML = light ? `${ic('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', 16)}<span class="lbl">다크로 보기</span>` : `${ic('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>', 16)}<span class="lbl">라이트로 보기</span>`; t.title = light ? '다크로 보기' : '라이트로 보기'; t.setAttribute('aria-pressed', light); }
+}
 function gxBackBtn() {   // 갤럭시 오른쪽 패널 왼쪽 위 '콘텐츠 목록'(104차: 목록 아이콘)(정보 패널의 '갤럭시에서 보기'와 같은 자리) — 정보 패널에서 들어왔을 때만, 모바일 빼고
   const f = document.querySelector('#gxF iframe'); let d; try { d = f && f.contentDocument; } catch (e) { return; }
   const p = d && d.getElementById('panel'); if (!p) return;
@@ -746,7 +759,7 @@ function renderChrome(page) {
   // 63차: 왼쪽 메뉴(모바일 아래 메뉴)에서 커리어 · 스킬을 뺌 — 스킬 · 커리어 상세는 스킬 갤럭시 패널 · 홈 · 검색 · 상세 페이지 안 링크로 들어감(목록 화면 #skills · #careers는 그대로 있음)
   // 64차: 홈을 빼고(로고가 홈) 맨 위에 '갤럭시'(#galaxy — 콘텐츠 칸을 스킬 갤럭시로 채운 화면). 마이클래스는 왼쪽 메뉴에서 빼고(맨 위 프로필이 마이클래스) 모바일 아래 메뉴에만(.mo)
   const nav = [['galaxy', '#galaxy', 'orbit', '갤럭시'], ['contents', '#contents', 'play', '콘텐츠'], ['myclass', authed ? '#myclass' : '#login', 'myclass', '마이클래스'], ['premium', '#premium', 'premium', '프리미엄']];
-  document.getElementById('lnb').innerHTML = `<div class="lp on ${lpCur() ? 'cur' : ''}"><button class="lp-btn" id="lpBtn" aria-label="${authed ? '마이클래스' : '로그인'}"><img class="lp-av" src="${authed ? AV : AV_DEF}" alt="">${authed ? '' : '<span>로그인</span>'}</button></div>` + nav.map(([k, h, icn, l], i) => { const d = NAVDOM[k]; return `<a href="${h}" class="${on === k ? 'on' : ''} ${k === 'premium' ? 'pc' : k === 'myclass' ? 'mo' : ''}" ${d ? `data-dom="${d}"` : ''}>${d ? navSym(d) : navIco(icn)}<span>${l}</span></a>`; }).join('') + (authed ? `<hr><a class="pc ${page === 'noti' ? 'on' : ''}" href="#noti" data-panel="noti">${navIco('bell')}<span>알림</span><em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em></a><a class="pc ${page === 'profile' ? 'on' : ''}" href="#profile" data-panel="set">${navIco('gear')}<span>설정</span></a>` : '')   // 104차: 알림 · 설정은 로그인한 뒤에만
+  document.getElementById('lnb').innerHTML = `<div class="lp on ${lpCur() ? 'cur' : ''}"><button class="lp-btn" id="lpBtn" aria-label="${authed ? '마이클래스' : '로그인'}"><img class="lp-av" src="${authed ? AV : AV_DEF}" alt="">${authed ? '' : '<span>로그인</span>'}</button></div>` + nav.map(([k, h, icn, l], i) => { const d = NAVDOM[k]; return `<a href="${h}" class="${on === k ? 'on' : ''} ${k === 'premium' ? 'pc' : k === 'myclass' ? 'mo' : ''}" ${d ? `data-dom="${d}"` : ''}>${d ? navSym(d) : navIco(icn)}<span>${l}</span></a>`; }).join('') + (authed ? `<hr><a class="pc ${page === 'noti' ? 'on' : ''}" href="#noti" data-panel="noti">${navIco('bell')}<span>알림</span><em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em></a><a class="pc ${page === 'settings' ? 'on' : ''}" href="#settings" data-panel="set">${navIco('gear')}<span>설정</span></a>` : '')   // 104차: 알림 · 설정은 로그인한 뒤에만
     + `<a class="pc lnb-cs" href="javascript:void 0" data-cs>${navIco('cs')}<span>고객<br>행복센터</span></a>`;   // 108차: 맨 아래 고정 고객행복센터
   document.querySelectorAll('.lnb [data-panel]').forEach(a => a.onclick = e => { e.preventDefault(); openPanel(a.dataset.panel); });
   if (page === 'galaxy' && vp() !== 'mo') {   // 71차: 갤럭시 화면에서는 왼쪽 메뉴 뒤에도 갤럭시와 같은 흘러가는 별(밀도는 넓이에 맞춰, 큰 구 윤곽선 없이) — 메뉴까지 갤럭시의 한 영역처럼
@@ -877,9 +890,9 @@ const unread = () => NOTI.filter(n => !n.read).length;
 function openPanel(p) {   // 104차: 알림 · 설정은 옆 칸(목록을 밀어내는 패널) · 서랍을 쓰지 않고 화면으로 — 알림 = 가운데 알림 목록(#noti), 설정 = 회원정보(#profile, 계정 아래 설정 항목)
   if (!S.auth) return go('login');
   S.panel = 'dash';
-  if (p === 'noti') go('noti'); else { S.pfTab = 'info'; S.pfEdit = null; go('profile'); }
+  if (p === 'noti') go('noti'); else go('settings');   // 109차: 설정 = 별도 화면
 }
-function syncLnbPanel() { const lp = document.querySelector('.lp'); if (lp) lp.classList.toggle('cur', lpCur()); document.querySelectorAll('.lnb [data-panel]').forEach(a => a.classList.toggle('on', S.auth && current[0] === (a.dataset.panel === 'noti' ? 'noti' : 'profile'))); const b = document.querySelector('.lnb .nbadge'); if (b) { const n = unread(); b.textContent = n; b.hidden = !n || !S.auth; } }
+function syncLnbPanel() { const lp = document.querySelector('.lp'); if (lp) lp.classList.toggle('cur', lpCur()); document.querySelectorAll('.lnb [data-panel]').forEach(a => a.classList.toggle('on', S.auth && current[0] === (a.dataset.panel === 'noti' ? 'noti' : 'settings'))); const b = document.querySelector('.lnb .nbadge'); if (b) { const n = unread(); b.textContent = n; b.hidden = !n || !S.auth; } }
 const panelHead = (t, right = '') => `${S.pfrom ? `<button class="pback" data-panel-go="dash">${I.left}<span>마이클래스</span></button>` : ''}<div class="dh"><div class="dh-l"><h2>${t}</h2></div><span class="dh-r">${right}${wide() ? `<button class="dtog" data-dmode="closed" title="접기" aria-label="패널 접기">${I.left}</button>` : dclose}</span></div>`;
 function notiPanel() {
   const F = ['전체', '안 읽음', '학습', '추천', '공지'], cur = current[0] === 'noti' ? (current[1] || NOTI[0].id) : '';
@@ -986,7 +999,7 @@ function dashParts() {   // 33차: 처음 시작한 상태(S.fresh)여도 대시
   const owned = fresh ? new Set() : new Set(c.pool.slice(0, 3));
   return {
     cs, c,
-    prof: `<div class="prof"><div class="prof-t"><div class="prof-row"><img class="prof-av" src="${AV}" alt="${esc(NAME)} 프로필 사진"><div class="prof-id"><div class="prof-nm"><b>${NAME}</b><a class="prof-ed" href="#profile" title="회원정보 편집" aria-label="회원정보 편집">${I.pencil}</a></div><button type="button" class="prof-ms" data-goms title="멤버십 정보 보기"><i class="dot" aria-hidden="true"></i>HU 멤버십${I.right}</button></div></div><button type="button" class="cr-sel" data-crsel aria-haspopup="listbox" aria-expanded="false"><span class="cr-ic">${CI((c || { tags: ['pm'] }).tags[0], 16)}</span><b>${esc(cs[0])}</b>${c ? `<small>${esc(c.fam)} 직군</small>` : ''}${I.down}</button>
+    prof: `<div class="prof"><div class="prof-t"><div class="prof-row"><img class="prof-av" src="${AV}" alt="${esc(NAME)} 프로필 사진"><div class="prof-id"><div class="prof-nm"><b>${NAME}</b><a class="prof-ed" href="#profile" title="회원정보 편집" aria-label="회원정보 편집">${I.pencil}</a></div><button type="button" class="prof-ms" data-goms title="멤버십 정보 보기"><i class="dot" aria-hidden="true"></i>HU 멤버십${I.right}</button><button type="button" class="cr-sel" data-crsel aria-haspopup="listbox" aria-expanded="false"><span class="cr-ic">${CI((c || { tags: ['pm'] }).tags[0], 16)}</span><b>${esc(cs[0])}</b>${c ? `<small>${esc(c.fam)} 직군</small>` : ''}${I.down}</button></div></div>
       <div class="cr-pop" hidden role="listbox" aria-label="마이커리어 선택"><p>마이커리어</p>${cs.map((k, i) => `<button type="button" class="cr-it ${i ? '' : 'on'}" data-crpick="${esc(k)}" role="option" aria-selected="${!i}"><span>${CI((careerOf(k) || { tags: ['pm'] }).tags[0], 18)}${esc(k)}</span>${i ? '' : I.check}</button>`).join('')}${S.careers.length < 3 ? '<a class="cr-add" href="#mycareer">+ 마이커리어 추가</a>' : ''}</div></div></div>`,   // 32차: 마이커리어는 이름 아래 팝오버에서 고름
     career: `<div class="lbl">마이커리어</div><div class="bd"><div class="pills">${cs.map((k, i) => `<a class="pill ${i ? '' : 'on'}" href="#careers/${encodeURIComponent(k)}">${esc(k)}</a>`).join('')}${cs.length < 3 ? `<a class="pill" href="#careers">+ 추가</a>` : ''}</div></div>`,
     tiles: tilesHTML(),
@@ -1098,6 +1111,8 @@ let gxMode = null;
 function gxPreset(member) {   // 갤럭시는 자기 설정(localStorage)을 읽고 시작한다 → 열기 전에 로그인 여부·목표를 맞춰 둔다
   let v = {}; try { v = JSON.parse(localStorage.getItem(GX_SKEY) || 'null') || {}; } catch (e) {}
   v.auth = member;
+  v.per = 10;   // 110차: 노드가 펼쳐질 때 기본 10개씩(갤럭시 기본 5개 · 모바일 3개)
+  v.bg = current && current[0] === 'galaxy' && S.gxLight ? 'light' : 'space';   // 110차: 라이트 보기는 갤럭시 화면에서만
   if (member) { if (!v.goal) v.goal = 'c3'; if (!Array.isArray(v.owned) || !v.owned.length) v.owned = S.fresh ? [] : ['s23', 's20', 's22']; if (!v.avatar || v.avatar === 'default') v.avatar = 'photo'; }
   else { v.goal = null; v.owned = []; }
   try { localStorage.setItem(GX_SKEY, JSON.stringify(v)); } catch (e) {}
@@ -1308,12 +1323,41 @@ function gxPanelX(d) {
   } else if (dom === 'content') {
     const t = gxTarget('content', cur.name), cd = t && t.route.startsWith('c/') ? t.route.slice(2) : null, c = cd && course(cd); if (!c) return;
     const f = info(cd); pt.classList.add('hu-cx');
-    const bk = pt.querySelector('.hu-back'); (bk || pt)[bk ? 'insertAdjacentHTML' : 'insertAdjacentHTML'](bk ? 'afterend' : 'afterbegin', `<div class="hu-x hu-c"><img class="hu-th" src="https://hunetdown.cdn.hunet.co.kr/cms/thumbnail/elearning/${cd}.png" alt="">
+    const pn = d.getElementById('panel'); if (pn) pn.classList.remove('hu-dv');   // 110차: 다른 노드로 바뀌면 패널 안 상세는 닫힘
+    const bk = pt.querySelector('.hu-back'); (bk || pt)[bk ? 'insertAdjacentHTML' : 'insertAdjacentHTML'](bk ? 'afterend' : 'afterbegin', `<div class="hu-x hu-c"><div class="hu-thw"><img class="hu-th" src="https://hunetdown.cdn.hunet.co.kr/cms/thumbnail/elearning/${cd}.png" alt=""><button type="button" class="hu-thb" data-hucv="c/${cd}">${I.right.replace('class="ic"', 'class="ic" style="transform:scaleX(-1)"')}콘텐츠에서 보기</button></div>
       <div class="hu-chips"><span class="hu-chip dom">콘텐츠</span><span class="hu-chip">${esc(f.cat)}</span><span class="hu-chip">${esc(c.cat3)}</span></div>
       <h3>${esc(c.title)}</h3><p class="hu-cd">${esc(c.cat2)} 분야에서 바로 쓰는 ${esc(c.cat3)} 역량을 ${f.chap}차시로 정리한 과정이에요.</p>
       <dl class="hu-kv"><div><dt>차시</dt><dd>${f.chap}차시</dd></div><div><dt>학습 시간</dt><dd>약 ${f.dur}</dd></div><div><dt>평점</dt><dd>★ ${f.rate}</dd></div><div><dt>학습자</dt><dd>${f.users.toLocaleString()}명</dd></div></dl>
-      <button class="btn primary hu-go" data-hudt="c/${cd}">상세 보기</button></div>`);
+      <button class="btn primary hu-go" data-hudv="${cd}">상세 보기</button></div>`);   // 110차: 상세 보기 = 패널 안에서 콘텐츠 정보 패널 내용 그대로(화면 이동 없음)
   }
+}
+/* 110차: 갤럭시 콘텐츠 패널 '상세 보기' → 패널 자리가 콘텐츠 상세(콘텐츠 정보 패널과 같은 내용 — 스킬 · 과정 소개 · 커리큘럼 · 함께 학습 · 강사 · 리뷰 · 비슷한 콘텐츠)로 바뀜.
+   썸네일 왼쪽 위 '← 뒤로'로 원래 패널로. 비슷한 콘텐츠를 누르면 그 콘텐츠 상세로(뒤로 = 원래 패널) */
+function gxDetailHTML(cd) {
+  const c = course(cd); if (!c) return '';
+  const f = info(cd), h = META.get(cd).h, rel = match([c.cat3, ...f.sks], 3, new Set([cd]));
+  const chapters = [['오리엔테이션', 1], ['핵심 개념 이해하기', Math.max(2, Math.round(f.chap * .35))], ['현업 사례로 적용하기', Math.max(2, Math.round(f.chap * .4))], ['정리와 실천 계획', 1]];
+  const tag = k => { const sk = skillOf(k), g = sk ? sk.g : 'plus'; return `<span class="hu-tag" style="--c:${FAM_COLOR[g] || '#8E94A0'}"><i></i>${esc(k)}<small>+${f.pt}pt</small></span>`; };
+  const sec = (t, body, sm = '') => `<section class="hu-ds"><h4>${t}${sm ? `<small>${sm}</small>` : ''}</h4>${body}</section>`;
+  return `<div class="hu-x hu-dvw"><div class="hu-thw"><img class="hu-th" src="https://hunetdown.cdn.hunet.co.kr/cms/thumbnail/elearning/${cd}.png" alt=""><button type="button" class="hu-thb" data-hudback>${I.left}뒤로</button></div>
+    <div class="hu-chips"><span class="hu-chip dom">콘텐츠</span><span class="hu-chip">${esc(f.cat)}</span><span class="hu-chip">${esc(c.cat3)}</span></div>
+    <h3>${esc(c.title)}</h3><p class="hu-cd">${esc(c.cat2)} 분야에서 바로 쓰는 ${esc(c.cat3)} 역량을 ${f.chap}차시로 정리한 과정이에요.</p>
+    <dl class="hu-kv"><div><dt>차시</dt><dd>${f.chap}차시</dd></div><div><dt>학습 시간</dt><dd>약 ${f.dur}</dd></div><div><dt>평점</dt><dd>★ ${f.rate}</dd></div><div><dt>학습자</dt><dd>${f.users.toLocaleString()}명</dd></div></dl>
+    <div class="hu-price">${f.pr.t === 'free' ? '무료' : f.pr.t === 'mem' ? '멤버십 전용' : f.pr.off ? `${won(f.pr.now)}<s>${won(f.pr.was)}</s><em>${f.pr.off}%</em>` : won(f.pr.now)}</div>
+    ${sec('이 과정으로 얻는 스킬', `<div class="hu-tags">${f.sks.map(tag).join('')}</div>`)}
+    ${sec('과정 소개', `<p class="hu-txt">「${esc(c.title)}」은(는) ${esc(c.cat3)} 영역에서 자주 부딪히는 문제를 단계별로 풀어 보는 과정이에요. 개념을 짧게 익히고, 실제 업무 장면에 대입해 보는 실습으로 이어져요.</p>`)}
+    ${sec('커리큘럼', `<ol class="hu-cur">${chapters.map(([t, n]) => `<li><span>${t}</span><small>${n}차시</small></li>`).join('')}</ol>`, `${f.chap}차시`)}
+    ${sec('이런 분들이 함께 학습해요', `<div class="hu-hb">${[[S.careers[0] || '팀장', 34], ['HRD 담당자', 21], ['서비스 기획자', 14], ['기타', 31]].map(([k, v], i) => `<div><span>${esc(k)}</span><span class="hu-bar"><i style="width:${v * 2}%" class="${i ? '' : 'on'}"></i></span><b>${v}%</b></div>`).join('')}</div>`)}
+    ${sec('강사 정보', `<div class="hu-tc"><span>${esc(c.cp)[0]}</span><div><b>${esc(c.cp)} 전문 강사진</b><small>${esc(c.cat2)} 분야 현업 경력 10년 이상</small></div></div>`)}
+    ${sec('리뷰', [['박○○', '실무에 바로 쓸 수 있는 내용이라 좋았어요.'], ['이○○', '사례가 많아 이해가 쉬웠어요.'], ['최○○', '차시가 짧아서 출퇴근길에 듣기 좋았어요.']].map(([n, t], i) => `<div class="hu-rv"><div><b>${n}</b><span>★★★★${i === 2 ? '☆' : '★'}</span><small>2026.11.${20 - i * 3}</small></div><p>${t}</p></div>`).join(''), `★ ${f.rate} · ${h % 40 + 12}개`)}
+    ${sec('이런 콘텐츠는 어때요?', rel.map(x => `<button type="button" class="hu-rel" data-hudv="${x.cd}" data-hurel><img src="https://hunetdown.cdn.hunet.co.kr/cms/thumbnail/elearning/${x.cd}.png" alt=""><span><b>${esc(x.title)}</b><small>${esc(x.cat2)}</small></span></button>`).join(''))}
+    <div class="hu-dact"><button type="button" class="hu-pin" data-hupin aria-label="관심 목록">${I.heart}</button><button type="button" class="btn primary hu-apply" data-huapply>${S.auth ? '수강 신청하기' : '로그인하고 신청하기'}</button></div></div>`;
+}
+function gxDetail(d, cd) {   // 패널 안 상세 열기(cd) · 닫기(null)
+  const pt = d.getElementById('ptop'), pn = d.getElementById('panel'); if (!pt || !pn) return;
+  pt.querySelectorAll('.hu-dvw').forEach(x => x.remove());
+  if (!cd) { pn.classList.remove('hu-dv'); pt.scrollTop = 0; return; }
+  pt.insertAdjacentHTML('beforeend', gxDetailHTML(cd)); pn.classList.add('hu-dv'); pt.scrollTop = 0;
 }
 function gxBridge(f) {
   let d; try { d = f.contentDocument; } catch (e) { return; }
@@ -1349,6 +1393,18 @@ function gxBridge(f) {
     + '.p-name h2{line-height:1.3}.hu-desc{margin:10px 0 0;font-size:14px;line-height:1.65;color:var(--text-2)}'   // 76차: 패널 제목 크게 · 이름 아래 설명 한 문단
     + '.hu-sx .stats{gap:8px!important;margin:14px 0 4px!important}.hu-sx .stat{flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;gap:6px!important;padding:14px 16px!important;border-radius:12px!important}.hu-sx .stat dt{font-size:13px}.hu-sx .stat dd{font-size:22px!important;font-weight:700;line-height:1.1}.hu-sx #ctaBtn,.hu-cx #ctaBtn,.hu-cx .stats,.hu-cx .p-head{display:none!important}'   // 76차: 숫자 칸 크게 · 상세 보기 버튼 없앰(콘텐츠는 V3 정보로 바꿈)
     + '.hu-c{display:grid;gap:10px}.hu-th{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--surface-2)}.hu-chips{display:flex;flex-wrap:wrap;gap:6px}.hu-chip{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;background:var(--surface-2);font-size:12px;color:var(--text-2)}.hu-chip.dom{color:var(--content);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--content) 45%,transparent);background:none;font-weight:600}.hu-c h3{font-size:20px;font-weight:700;line-height:1.35;color:var(--text)}.hu-cd{font-size:14px;line-height:1.6;color:var(--text-2)}.hu-kv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 0}.hu-kv div{display:flex;justify-content:space-between;align-items:baseline;padding:9px 12px;border-radius:9px;background:var(--surface-2)}.hu-kv dt{font-size:13px;color:var(--text-3)}.hu-kv dd{margin:0;font-size:14px;font-weight:700;color:var(--text)}.hu-go{height:40px;margin-top:2px;font-size:14px;border-radius:10px}'   // 76차: 콘텐츠 = 콘텐츠 페이지 윗부분
+    + '.setwrap{display:none!important}.hu-lt svg{flex:none}'   // 110차: 보기 설정 버튼 숨김 · 라이트 보기 버튼
+    + 'html.hu-gpage:not(.dark) .panel{border-color:rgba(17,20,28,.08)!important;box-shadow:0 12px 36px -16px rgba(17,17,26,.18)!important}html:not(.dark) .hu-back-btn{background:var(--surface-2);color:var(--text)}html:not(.dark) .hu-back-btn:hover{background:var(--surface-3)}html:not(.dark) .hu-bar i{background:#C9CCD3}html:not(.dark) .hu-tag{color:color-mix(in srgb,var(--c) 60%,#1A1B1F)}'   // 110차: 라이트 보기일 때 V3가 덧붙인 것도 밝게
+    + '.hu-thw{position:relative}.hu-thb{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px 0 8px;border:0;border-radius:9px;background:rgba(18,18,20,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}.hu-thb:hover{background:rgba(18,18,20,.9)}.hu-thb svg{width:16px;height:16px}'   // 110차: 썸네일 왼쪽 위 '콘텐츠에서 보기' · '뒤로'
+    + '.panel.hu-dv .tabs,.panel.hu-dv .list-note,.panel.hu-dv .list,.panel.hu-dv .more{display:none!important}.panel.hu-dv .p-top{flex:1 1 auto;min-height:0;overflow-y:auto;border-bottom:0!important;scrollbar-width:thin}.panel.hu-dv .hu-c{display:none!important}html.hu-back .panel.hu-dv .p-top{margin-top:60px;padding-top:1px!important}'
+    + '.hu-dvw{display:grid;gap:10px;padding-bottom:20px}.hu-price{font-size:20px;font-weight:700;color:var(--text)}.hu-price s{margin-left:8px;font-size:14px;font-weight:400;color:var(--text-3)}.hu-price em{margin-left:6px;font-style:normal;font-size:16px;color:#FF6B5E}.hu-ds{margin-top:14px}.hu-ds h4{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--text)}.hu-ds h4 small{margin-left:6px;font-size:13px;font-weight:400;color:var(--text-3)}'
+    + '.hu-tags{display:flex;flex-wrap:wrap;gap:6px}.hu-tag{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 16%,transparent);color:color-mix(in srgb,var(--c) 55%,#fff);font-size:14px;font-weight:600}.hu-tag i{width:8px;height:8px;border-radius:50%;background:var(--c)}.hu-tag small{font-size:12px;font-weight:400;opacity:.75}'
+    + '.hu-txt{margin:0;font-size:14px;line-height:1.65;color:var(--text-2)}.hu-cur{margin:0;padding:0;list-style:none;counter-reset:c}.hu-cur li{counter-increment:c;display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid var(--line);font-size:14px;color:var(--text)}.hu-cur li:last-child{border-bottom:0}.hu-cur li::before{content:counter(c,decimal-leading-zero);flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--surface-2);font-size:12px;color:var(--text-2)}.hu-cur li span{flex:1}.hu-cur li small{font-size:13px;color:var(--text-3)}'
+    + '.hu-hb{display:grid;gap:8px}.hu-hb div{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px;color:var(--text-2)}.hu-hb b{text-align:right;color:var(--text)}.hu-bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}.hu-bar i{display:block;height:100%;border-radius:4px;background:#4A4B52}.hu-bar i.on{background:#2F7BFF}'
+    + '.hu-tc{display:flex;align-items:center;gap:12px}.hu-tc>span{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--surface-2);font-weight:700;color:var(--text)}.hu-tc b{display:block;font-size:15px;color:var(--text)}.hu-tc small{font-size:13px;color:var(--text-3)}'
+    + '.hu-rv{padding:12px 0;border-top:1px solid var(--line)}.hu-rv:first-of-type{border-top:0;padding-top:0}.hu-rv div{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-3)}.hu-rv b{font-size:14px;color:var(--text)}.hu-rv div span{color:#F5B400}.hu-rv p{margin:4px 0 0;font-size:14px;color:var(--text-2)}'
+    + '.hu-rel{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;width:100%;margin:0 -6px;padding:6px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.hu-rel:hover{background:var(--surface-2)}.hu-rel img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}.hu-rel b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;font-weight:500;line-height:1.45;color:var(--text)}.hu-rel small{display:block;margin-top:2px;font-size:13px;color:var(--text-3)}'
+    + '.hu-dact{position:sticky;bottom:-20px;display:flex;gap:8px;margin:14px -20px -20px;padding:14px 20px 20px;background:linear-gradient(transparent,var(--surface) 18px)}.hu-pin{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:10px;background:var(--surface-2);color:var(--text);cursor:pointer}.hu-pin svg{width:18px;height:18px}.hu-apply{flex:1;height:44px;font-size:14px;border-radius:10px}'
     + 'html.hu-pwset:not(.hu-guest) .main{grid-template-columns:minmax(0,1fr) var(--hu-pw,384px)!important}html.hu-rz .main{transition:none!important}'   // 72차: 손잡이로 정한 오른쪽 패널 너비   // 70차: 오른쪽 처음 시작하기 패널(360px)만큼 가운데 안내 문구를 왼쪽으로
     + 'html.hu-guest:not(.hu-ex) .scene,html.hu-guest:not(.hu-ex) #sEdges,html.hu-guest:not(.hu-ex) .legend,html.hu-guest:not(.hu-ex) .picker,html.hu-guest:not(.hu-ex) .uilayer,html.hu-guest:not(.hu-ex) .gauge,html.hu-guest:not(.hu-ex) .tiltbadge,html.hu-guest:not(.hu-ex) .lens,html.hu-guest:not(.hu-ex) .tip,html.hu-guest:not(.hu-ex) .trailbar{display:none!important}'
     + 'html.hu-guest .app.guest .hero{top:50%!important;transform:translate(-50%,-50%)!important;text-align:center;animation:none!important}html.hu-guest .hero-h{font-size:clamp(22px,2.4vw,30px)!important}html.hu-guest .hero-cta{background:none!important;color:#fff!important;height:auto!important;padding:6px 2px!important;border-radius:0!important;text-decoration:underline;text-underline-offset:6px;text-decoration-color:rgba(255,255,255,.45)}html.hu-guest .hero-cta::after{content:" →"}html.hu-guest .hero-cta:hover{text-decoration-color:#fff}'
@@ -1356,7 +1412,7 @@ function gxBridge(f) {
   d.documentElement.classList.toggle('hu-guest', !S.auth);
   [60, 400].forEach(t => setTimeout(() => { try { f.contentWindow.dispatchEvent(new Event('resize')); } catch (e) {} }, t));   // 머리 줄을 숨긴 뒤 별 배경을 칸 높이에 맞춰 다시 그리게
   d.documentElement.classList.toggle('hu-mini', document.getElementById('gx').classList.contains('gx-mini'));
-  d.head.appendChild(st); gxSync(); gxRzSync(); gxBackBtn(); try { f.contentWindow.HU_GX.live(true); } catch (e) {}   // 76차: 노드를 누르는 순간 오른쪽 패널에 그 노드 정보
+  d.head.appendChild(st); gxSync(); gxRzSync(); gxBackBtn(); gxTheme(); try { f.contentWindow.HU_GX.live(true); } catch (e) {}   // 76차: 노드를 누르는 순간 오른쪽 패널에 그 노드 정보
   if (current[0] === 'galaxy') [300, 1600].forEach(t => setTimeout(gxResume, t));   // 75차: 갤럭시가 다 불러와진 뒤 기억한 노드에서 시작(갤럭시 자체 시작 움직임이 덮어쓰면 한 번 더) — 102차: 한 줄에 붙어 주석 안에 들어가 실행되지 않던 것을 되살림
   d.documentElement.classList.toggle('hu-gpanel', !!document.getElementById('gxCold')); d.documentElement.classList.toggle('hu-intro', !!document.getElementById('gxIntro'));
   d.querySelectorAll('.trail-actions .icon-btn').forEach(b => { if (!b.title) b.title = (b.textContent.trim() || b.getAttribute('aria-label') || '').split(' — ')[0]; });   // 38차: 지도가 좁으면 아이콘만 보이므로 이름을 말풍선으로
@@ -1366,6 +1422,11 @@ function gxBridge(f) {
   // 패널 목록 항목은 갤럭시 원래대로 — 누른 노드가 가운데(중심)로 오며 갤럭시 안에서 이어서 탐색(63차에 상세로 보내던 것을 되돌림)
   d.addEventListener('click', e => {
     const hd = e.target.closest('[data-hudt]'); if (hd) { e.preventDefault(); e.stopImmediatePropagation(); go(hd.dataset.hudt); return; }   // 76차: 콘텐츠 '상세 보기' → V3 콘텐츠 페이지
+    const dv = e.target.closest('[data-hudv]'); if (dv) { e.preventDefault(); e.stopImmediatePropagation(); gxDetail(d, dv.dataset.hudv); return; }   // 110차: 패널 안 상세
+    if (e.target.closest('[data-hudback]')) { e.preventDefault(); e.stopImmediatePropagation(); gxDetail(d, null); return; }
+    const cv = e.target.closest('[data-hucv]'); if (cv) { e.preventDefault(); e.stopImmediatePropagation(); S.reopen = { key: cv.dataset.hucv, top: 0 }; go('contents'); return; }   // 110차: 콘텐츠에서 보기 → 콘텐츠 목록 + 그 콘텐츠 정보 패널
+    if (e.target.closest('[data-hupin]')) { e.preventDefault(); toast(S.auth ? '관심 목록에 담았어요' : '로그인하면 관심 목록에 담을 수 있어요'); return; }
+    if (e.target.closest('[data-huapply]')) { e.preventDefault(); if (S.auth) toast('수강 신청 화면으로 이어져요 (시안)'); else go('login'); return; }
     const cta = e.target.closest('#ctaBtn'); if (!cta) return;
     const k = cta.textContent, dom = /스킬 상세/.test(k) ? 'skill' : /커리어 상세/.test(k) ? 'career' : /학습하기/.test(k) ? 'content' : '';
     const t = dom && gxTarget(dom, ((d.querySelector('#ptop h2') || {}).textContent || '').trim()); if (!t) return;
@@ -2044,13 +2105,13 @@ const savedOn = k => k.startsWith('s:') ? S.liked.has(k.slice(2)) : k.startsWith
 
 /* ---------- 라우팅 ---------- */
 let current = ['guest', ''];
-function renderAll() { const [page, arg] = current; document.body.classList.toggle('gx-page', page === 'galaxy'); document.body.dataset.page = page; renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); ROUTES[page](arg); mountGalaxy(page === 'home' || page === 'guest' || page === 'galaxy'); const resumed = page === 'galaxy' && gxResume(); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone && !resumed); gxCold(page === 'galaxy' && !S.auth); gxRzSync(); gxBackBtn(); }   // 72차: 이용 안내가 떠 있는 동안에도 오른쪽 '처음 오셨나요?' 패널
+function renderAll() { const [page, arg] = current; document.body.classList.toggle('gx-page', page === 'galaxy'); document.body.dataset.page = page; renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); ROUTES[page](arg); mountGalaxy(page === 'home' || page === 'guest' || page === 'galaxy'); const resumed = page === 'galaxy' && gxResume(); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone && !resumed); gxCold(page === 'galaxy' && !S.auth); gxRzSync(); gxBackBtn(); gxTheme(); }   // 72차: 이용 안내가 떠 있는 동안에도 오른쪽 '처음 오셨나요?' 패널
 /* 64차: 갤럭시 화면(#galaxy) — 홈 맨 위와 같은 스킬 갤럭시(iframe 그대로, 탐색 위치 유지)를 콘텐츠 칸 높이만큼 채움. 아래 추천 목록 없음 */
 function renderGalaxyPage() { view.innerHTML = ''; }
 /* 66차: 마이 대시보드 화면(#dashboard, 왼쪽 맨 위 프로필) — 마이 대시보드를 콘텐츠 칸까지 크게 펼친 모양(크게 보기와 같은 화면). 다른 메뉴로 가면 원래 대시보드로 돌아감.
    태블릿 · 모바일에는 크게 보기가 없어 마이클래스로 옮기고 대시보드 서랍을 엶 */
 function renderDashPage() { view.innerHTML = ''; if (vp() === 'mo') { location.replace('#myclass'); setTimeout(() => { S.panel = 'dash'; renderDash(); dovSet(true); }, 0); } }   // 67차: 태블릿도 화면으로, 모바일만 마이클래스 + 서랍
-const ROUTES = { dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, onboard: renderOnboard, mycareer: renderMyCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile };
+const ROUTES = { dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, onboard: renderOnboard, mycareer: renderMyCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile, settings: renderSettings };
 /* 55차(추가 제안): 회원정보 — 마이 대시보드 '편집'에서 옴(#profile). 위 = 프로필 사진 바꾸기, 아래 = 개인정보(알림 글처럼 가운데 콘텐츠 칸).
    알림 · 보안 같은 설정은 왼쪽 메뉴 '설정'에 이미 있으니 여기서는 안내만. 값은 시안용 예시(저장하면 이 화면 · 대시보드에 반영) */
 I.camera = ic('<path d="M4 8.5h3.2l1.8-2.5h6l1.8 2.5H20V19H4z"/><circle cx="12" cy="13" r="3.4"/>', 16);
@@ -2093,8 +2154,7 @@ function renderProfile() {
     <div class="pf-grid"><div class="pf-tile ro"><span class="pf-l">아이디</span><b class="pf-val">${esc(S.me.email)}</b><i class="pf-ed lock" title="변경할 수 없어요">${ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', 16)}</i></div>${PF_F.map(tile).join('')}</div>
     <h2 class="pf-sub">계정</h2>
     <div class="pf-grid">${PF_ACC.map(([k, l, v]) => k === 'pw' ? `<button class="pf-tile" data-pfpw><span class="pf-l">${l}</span><span class="pf-val sub">${v}</span><i class="pf-ed">${I.pencil}</i></button>` : `<div class="pf-tile ro"><span class="pf-l">${l}</span><b class="pf-val">${v}</b></div>`).join('')}</div>
-    ${pfSettings()}
-    <div class="pf-out">${logoutBtn}<button class="pf-txt" data-pfout>회원 탈퇴</button></div>`;
+    <div class="pf-out">${logoutBtn}<button class="pf-txt" data-pfout>회원 탈퇴</button></div>`;   // 109차: 설정 항목은 설정 화면(#settings)으로 옮김
   const ms = `<p class="ms-intro">이용 중인 멤버십과 HU+ 구독 서비스를 한곳에서 확인하고 바꿀 수 있어요.</p>
     <div class="ms-list">${MS_PLANS.map(msCard).join('')}</div>`;
   view.innerHTML = `<article class="msg pf"><h1>회원정보</h1>
@@ -2111,6 +2171,11 @@ function pfSettings() {
     <h2 class="pf-sub">화면</h2><div class="pf-grid">${pfPick('테마', ['라이트', '다크', '시스템'], 'theme', 'data-thm')}${pfPick('글자 크기', ['보통', '크게'], 'font', 'data-font')}</div>
     <h2 class="pf-sub">개인정보</h2><div class="pf-grid">${pfSw('open', '학습 기록 공개', '같은 커리어 학습자에게 내 스킬 순위를 보여 줘요')}<button class="pf-tile" data-pfpriv><span class="pf-l">개인정보 처리방침</span><span class="pf-val sub">개인정보를 어떻게 모으고 쓰는지 안내해요</span><i class="pf-ed">${I.right}</i></button></div>`;
 }
+function renderSettings() {   // 109차: 설정 = 별도 화면 — 알림 받기 · 학습 · 화면 · 개인정보(회원정보와 같은 큰 박스 모양)
+  if (!S.auth) return go('login');
+  view.innerHTML = `<article class="msg pf st"><h1>설정</h1><p class="st-intro">알림 · 학습 · 화면 · 개인정보 설정을 바꿀 수 있어요. 회원정보는 <a class="pf-txt" href="#profile">회원정보</a>에서 바꿔요.</p>${pfSettings()}</article>`;
+}
+const pfRe = () => (current[0] === 'settings' ? renderSettings : renderProfile)();
 function doLogout() { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; toast('로그아웃했어요'); go('guest'); }
 function pfSave(k) {
   const v = (document.getElementById('pfIn').value || '').trim(), l = PF_F.find(f => f[0] === k)[1];
@@ -2120,10 +2185,10 @@ function pfSave(k) {
   renderProfile(); toast(`${l}${josa(l, '을', '를')} 저장했어요`);
 }
 document.addEventListener('click', e => {
-  if (current[0] !== 'profile') return;
+  if (current[0] !== 'profile' && current[0] !== 'settings') return;
   const t = e.target.closest('[data-pfe],[data-pfc],[data-pfs],[data-pfpic],[data-pfdef],[data-pfpw],[data-pfset],[data-pfout],[data-pftab],[data-msact],[data-set],[data-daily],[data-thm],[data-font],[data-pfpriv],[data-logout]'); if (!t || !t.closest('#view')) return; const d = t.dataset;
-  if (d.set) { S.set[d.set] = !S.set[d.set]; renderProfile(); return; }   // 104차: 설정 항목
-  if (d.daily || d.thm || d.font) { const k = d.daily ? 'daily' : d.thm ? 'theme' : 'font'; S.set[k] = d.daily || d.thm || d.font; renderProfile(); toast('설정을 바꿨어요 (시안)'); return; }
+  if (d.set) { S.set[d.set] = !S.set[d.set]; pfRe(); return; }   // 104차: 설정 항목(109차: 설정 화면에서도)
+  if (d.daily || d.thm || d.font) { const k = d.daily ? 'daily' : d.thm ? 'theme' : 'font'; S.set[k] = d.daily || d.thm || d.font; pfRe(); toast('설정을 바꿨어요 (시안)'); return; }
   if ('pfpriv' in d) { toast('개인정보 처리방침은 시안에서 열지 않아요'); return; }
   if ('logout' in d) { doLogout(); return; }
   if (d.pftab) { S.pfTab = d.pftab; S.pfEdit = null; renderProfile(); }
@@ -2230,11 +2295,13 @@ function render() {
   const [p, ...rest] = location.hash.slice(1).split('/'), arg = rest.length ? decodeURIComponent(rest.join('/')) : '';
   const page = ROUTES[p] ? p : 'guest';
   if (page !== 'building') { buildT.forEach(clearTimeout); buildT = []; }
-  if (['home', 'myclass', 'onboard', 'mycareer', 'building', 'profile', 'dashboard'].includes(page)) S.auth = true;
+  if (['home', 'myclass', 'onboard', 'mycareer', 'building', 'profile', 'settings', 'dashboard'].includes(page)) S.auth = true;
   if (page === 'dashboard' && current[0] && current[0] !== 'dashboard') S.dashFrom = current[0] + (current[1] ? '/' + encodeURIComponent(current[1]) : '');   // 66차: 마이 대시보드 화면에 들어오기 전 화면
-  if (page === 'noti' || page === 'profile') S.panel = 'dash';   // 104차: 알림 · 설정 옆 칸 패널은 쓰지 않음
+  if (page === 'noti' || page === 'profile' || page === 'settings') S.panel = 'dash';   // 104차: 알림 · 설정 옆 칸 패널은 쓰지 않음
   if (page === 'login') S.afterLogin = current[0] === 'galaxy' ? 'galaxy' : ['onboard', 'mycareer', 'building', 'login'].includes(current[0]) ? S.afterLogin : null;   // 75차: 갤럭시 화면에서 로그인하러 가면 끝난 뒤 갤럭시로 돌아온다
+  const wasAuth = S.auth;
   if (page === 'guest' || page === 'login') S.auth = false;
+  if ((wasAuth && !S.auth) || (page === 'galaxy' && !S.auth && current[0] !== 'galaxy' && !S.gxFocus)) { S.gxIntroDone = false; S.gxGoal = null; try { localStorage.removeItem(GX_LAST_K); } catch (e) {} }   // 110차: 로그아웃하거나 로그인 전 상태로 갤럭시 화면에 들어오면 늘 이용 안내(온보딩)부터('갤럭시에서 보기'로 온 경우만 빼고)
   if (page === 'myclass' && !S.careers.length) S.careers = ['서비스 기획자'];
   document.body.classList.toggle('bare', ['login', 'onboard', 'mycareer', 'building'].includes(page));
   if (S.dash === 'full' && current[0] && (current[0] !== page || current[1] !== arg)) S.dash = 'open';   // 다른 화면으로 가면 크게 보기는 풀린다
