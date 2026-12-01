@@ -1836,7 +1836,7 @@ body.il-on .app{margin-right:var(--il)}
 .pf-ed.lock{color:var(--typography-black-25,#C5C6CA)}
 .pf-tile.edit{grid-column:span 1;padding:14px 18px 12px;background:var(--bg-surface);box-shadow:0 0 0 var(--border-1) rgba(17,17,26,.06),0 12px 28px -14px rgba(17,17,26,.3);cursor:default;animation:pfLift .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes pfLift{from{transform:translateY(2px);box-shadow:0 0 0 var(--border-1) rgba(17,17,26,.04)}}
-.pf-tile.edit input{width:100%;height:30px;padding:0;border:0;outline:none;background:none;font:inherit;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);caret-color:var(--ac,#2F6BFF)}
+.pf-tile.edit input{width:100%;height:30px;padding:0;border:0;outline:none;background:none;font:inherit;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);caret-color:#2F6BFF}
 .pf-tile.edit input::placeholder{color:var(--typography-black-25,#C5C6CA);font-weight:var(--font-regular)}
 .pf-eact{display:flex;justify-content:flex-end;gap:4px;align-self:stretch;margin-top:4px}
 .pf-cancel,.pf-save{height:30px;padding:0 12px;border-radius:8px;font-size:var(--fs-s);font-weight:var(--font-medium);cursor:pointer}
@@ -2466,3 +2466,56 @@ body.pk-instant .peek,body.pk-instant .pk-rz{transition:none!important}
 
 /* 107차: 커리어 줄을 열 때 화살표만 돌고 깃발 아이콘은 그대로(전에는 줄 안의 아이콘이 모두 뒤집힘) */
 .cr-sel .cr-ic svg{width:16px;height:16px;transform:none!important}
+
+/* 108차: 스킬 태그 — 정보 패널은 조금 크게, 콘텐츠 상세는 그 큰 버전(.sk-tag.lg, 누르면 스킬 상세) */
+.pk-tags{gap:6px}
+.pk-tags .sk-tag{height:30px;padding:0 10px 0 7px;gap:5px;border-radius:8px;font-size:14px}
+.pk-tags .sk-tag svg{width:18px;height:18px}
+.pk-tags .sk-tag small{font-size:13px}
+.dt-tags{gap:8px;margin-top:2px}
+.sk-tag.lg,.pk-tags .sk-tag.lg{height:44px;padding:0 16px 0 12px;gap:8px;border-radius:10px;font-size:16px;font-weight:var(--font-medium);transition:background .12s}
+.sk-tag.lg svg,.pk-tags .sk-tag.lg svg{width:22px;height:22px}
+.sk-tag.lg small,.pk-tags .sk-tag.lg small{margin-left:2px;font-size:14px}
+.sk-tag.lg:hover{background:color-mix(in srgb,var(--c) 18%,#fff)}
+/* 108차: 정보 패널에 상세 화면 내용 모두 — 과정 소개 · 커리큘럼(장별 차시) · 함께 학습하는 사람 · 강사 · 리뷰 · 비슷한 콘텐츠 */
+.pk-s .lbl small{margin-left:6px;font-weight:var(--font-regular);color:var(--typography-black-45)}
+.pk-txt{font-size:var(--fs-m);line-height:1.6;color:var(--typography-black-80)}
+.pk-cur li .pk-ct{flex:1;min-width:0}
+.pk-cur li small{flex:none;font-size:var(--fs-s);color:var(--typography-black-45)}
+.pk-hb div{grid-template-columns:96px minmax(0,1fr) 44px}
+.pk-prof{margin-top:0}
+.pk-s .rv:first-of-type{border-top:0;padding-top:4px}
+
+/* 108차: 마이클래스 — 나의 스킬 포인트 아래 받은 증명서(누르면 나의 강의 '증명서' 탭) */
+.lv-cert{display:flex;align-items:center;gap:8px;width:100%;margin-top:var(--spacing-4);padding:12px 12px 12px 14px;border-radius:12px;background:var(--fill);font-size:var(--fs-s);color:var(--typography-black-80);cursor:pointer;transition:background .15s}
+.lv-cert:hover{background:#ECECEF}
+.lv-cert>svg:first-child{color:#B07A16}
+.lv-cert span{flex:1;text-align:left}
+.lv-cert b{font-size:var(--fs-m);font-weight:var(--font-bold);color:var(--ink)}
+.lv-cert>svg:last-child{width:16px;height:16px;color:var(--typography-black-45)}
+/* 108차: 마이 스킬 — 큰 제목 · 큰 아이콘 · 스킬마다 포인트, 오른쪽 위 '스파이더 차트로 보기' */
+.fd-sk-h{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-3)}
+.fd-sk-h h3{display:flex;align-items:baseline;gap:8px;font-size:20px;font-weight:var(--font-bold)}
+.fd-sk-h h3 small{font-size:var(--fs-m);font-weight:var(--font-regular);color:var(--typography-black-45)}
+.fd-sk-v{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 10px;border-radius:9px;background:var(--fill);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--ink);white-space:nowrap;cursor:pointer;transition:background .15s}
+.fd-sk-v:hover{background:#ECECEF}
+.fd-sk .msk-l{gap:4px 16px}
+.fd-sk .msk{height:44px;gap:10px;font-size:var(--fs-m)}
+.fd-sk .msk svg{width:26px;height:26px}
+.msk-pt{margin-left:auto;padding-left:8px;font-size:var(--fs-s);font-weight:var(--font-bold);color:var(--typography-black-45);white-space:nowrap}
+.msk.on .msk-pt{color:var(--ink)}
+.sk-radar{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.rd-ring{fill:none;stroke:rgba(17,17,26,.1);stroke-width:1}
+.rd-ax{stroke:rgba(17,17,26,.08);stroke-width:1}
+.rd-val{fill:color-mix(in srgb,#2F6BFF 18%,transparent);stroke:#2F6BFF;stroke-width:2;stroke-linejoin:round}
+.rd-dot{fill:#fff;stroke:var(--typography-black-45);stroke-width:2}
+.rd-dot.on{stroke:#2F6BFF}
+.rd-lab{font-size:14px;fill:var(--typography-black-45);font-family:var(--font-default)}
+.rd-lab.on{fill:var(--ink);font-weight:var(--font-medium)}
+.rd-pt{font-size:13px;font-weight:var(--font-bold);fill:var(--typography-black-45)}
+.rd-lab.on .rd-pt{fill:#2F6BFF}
+
+/* 108차: 왼쪽 메뉴 맨 아래 고객행복센터(바닥 고정, 두 줄) */
+.lnb .lnb-cs{margin-top:auto;height:72px;line-height:1.25;text-align:center}
+.lnb .lnb-cs span{font-size:13px}
+.pk-prof .av{display:flex;align-items:center;justify-content:center;width:48px;height:48px;font-size:var(--fs-m);font-weight:var(--font-bold);color:var(--ink);background:var(--bg-surface);box-shadow:0 0 0 1px var(--line)}   /* 정보 패널 강사 정보: 글자 동그라미를 작게 */

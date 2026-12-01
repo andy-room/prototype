@@ -206,6 +206,7 @@ function popularFor(c, n, used = new Set()) {   // 그 커리어 핵심 스킬(�
 
 /* ---------- V3 추가 아이콘 ---------- */
 Object.assign(I, {
+  cs: ic('<path d="M4.5 13.5V12a7.5 7.5 0 0 1 15 0v1.5"/><rect x="3" y="12.5" width="4" height="6.5" rx="1.6"/><rect x="17" y="12.5" width="4" height="6.5" rx="1.6"/><path d="M19 19a3.5 3.5 0 0 1-3.5 2.5H13"/>'),   // 108차: 고객행복센터
   clock: ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
   pin: ic('<path d="M20 4 4 11l7 2 2 7z"/>'),
   star: '<svg class="ic star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
@@ -745,7 +746,8 @@ function renderChrome(page) {
   // 63차: 왼쪽 메뉴(모바일 아래 메뉴)에서 커리어 · 스킬을 뺌 — 스킬 · 커리어 상세는 스킬 갤럭시 패널 · 홈 · 검색 · 상세 페이지 안 링크로 들어감(목록 화면 #skills · #careers는 그대로 있음)
   // 64차: 홈을 빼고(로고가 홈) 맨 위에 '갤럭시'(#galaxy — 콘텐츠 칸을 스킬 갤럭시로 채운 화면). 마이클래스는 왼쪽 메뉴에서 빼고(맨 위 프로필이 마이클래스) 모바일 아래 메뉴에만(.mo)
   const nav = [['galaxy', '#galaxy', 'orbit', '갤럭시'], ['contents', '#contents', 'play', '콘텐츠'], ['myclass', authed ? '#myclass' : '#login', 'myclass', '마이클래스'], ['premium', '#premium', 'premium', '프리미엄']];
-  document.getElementById('lnb').innerHTML = `<div class="lp on ${lpCur() ? 'cur' : ''}"><button class="lp-btn" id="lpBtn" aria-label="${authed ? '마이클래스' : '로그인'}"><img class="lp-av" src="${authed ? AV : AV_DEF}" alt="">${authed ? '' : '<span>로그인</span>'}</button></div>` + nav.map(([k, h, icn, l], i) => { const d = NAVDOM[k]; return `<a href="${h}" class="${on === k ? 'on' : ''} ${k === 'premium' ? 'pc' : k === 'myclass' ? 'mo' : ''}" ${d ? `data-dom="${d}"` : ''}>${d ? navSym(d) : navIco(icn)}<span>${l}</span></a>`; }).join('') + (authed ? `<hr><a class="pc ${page === 'noti' ? 'on' : ''}" href="#noti" data-panel="noti">${navIco('bell')}<span>알림</span><em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em></a><a class="pc ${page === 'profile' ? 'on' : ''}" href="#profile" data-panel="set">${navIco('gear')}<span>설정</span></a>` : '');   // 104차: 알림 · 설정은 로그인한 뒤에만
+  document.getElementById('lnb').innerHTML = `<div class="lp on ${lpCur() ? 'cur' : ''}"><button class="lp-btn" id="lpBtn" aria-label="${authed ? '마이클래스' : '로그인'}"><img class="lp-av" src="${authed ? AV : AV_DEF}" alt="">${authed ? '' : '<span>로그인</span>'}</button></div>` + nav.map(([k, h, icn, l], i) => { const d = NAVDOM[k]; return `<a href="${h}" class="${on === k ? 'on' : ''} ${k === 'premium' ? 'pc' : k === 'myclass' ? 'mo' : ''}" ${d ? `data-dom="${d}"` : ''}>${d ? navSym(d) : navIco(icn)}<span>${l}</span></a>`; }).join('') + (authed ? `<hr><a class="pc ${page === 'noti' ? 'on' : ''}" href="#noti" data-panel="noti">${navIco('bell')}<span>알림</span><em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em></a><a class="pc ${page === 'profile' ? 'on' : ''}" href="#profile" data-panel="set">${navIco('gear')}<span>설정</span></a>` : '')   // 104차: 알림 · 설정은 로그인한 뒤에만
+    + `<a class="pc lnb-cs" href="javascript:void 0" data-cs>${navIco('cs')}<span>고객<br>행복센터</span></a>`;   // 108차: 맨 아래 고정 고객행복센터
   document.querySelectorAll('.lnb [data-panel]').forEach(a => a.onclick = e => { e.preventDefault(); openPanel(a.dataset.panel); });
   if (page === 'galaxy' && vp() !== 'mo') {   // 71차: 갤럭시 화면에서는 왼쪽 메뉴 뒤에도 갤럭시와 같은 흘러가는 별(밀도는 넓이에 맞춰, 큰 구 윤곽선 없이) — 메뉴까지 갤럭시의 한 영역처럼
     const lnb = document.getElementById('lnb'); lnb.insertAdjacentHTML('afterbegin', '<canvas class="au-sky lnb-sky" aria-hidden="true"></canvas>');
@@ -810,7 +812,8 @@ function levelHTML() {   // 레벨은 없애고 '나의 스킬 포인트' + 같�
   return `<dl class="lv-g lv-g1"><div><dt>목표 커리어</dt><dd>${esc(k)}</dd></div><div><dt>가진 스킬</dt><dd class="num">${own}개</dd></div><div><dt>목표까지</dt><dd class="num">${own}/${n}</dd></div></dl>
     <div class="lv-bar thin"><i style="width:${n ? Math.round(own / n * 100) : 0}%"></i></div>
     <div class="lv-pt-box"><div class="lv-h"><b>나의 스킬 포인트</b><span class="lv-pt num">${pt.toLocaleString()}pt</span></div>
-    <p class="lv-note">${fresh ? '첫 학습을 마치면 포인트가 쌓이기 시작해요' : '같은 커리어 학습자 중 <b>상위 18%</b>'}</p></div>`;   // 106차: 목표 커리어 구역 ↔ 나의 스킬 포인트 위아래 바꿈
+    <p class="lv-note">${fresh ? '첫 학습을 마치면 포인트가 쌓이기 시작해요' : '같은 커리어 학습자 중 <b>상위 18%</b>'}</p>
+    <button type="button" class="lv-cert" data-certgo>${ic('<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6"/>', 18)}<span>받은 증명서</span><b class="num">${mcData('증명서', false).length}개</b>${I.right}</button></div>`;   // 106차: 목표 커리어 구역 ↔ 나의 스킬 포인트 위아래 바꿈 · 108차: 그 아래 증명서 개수(누르면 나의 강의 '증명서' 탭)
 }
 /* 스킬 갤럭시에서 지금 고른 노드 — 홈에서는 갤럭시를 누를 때마다 바뀌고, 다른 화면에서는 마지막으로 본 곳 */
 const GX_DOM = { skill: '스킬', career: '커리어', content: '콘텐츠', me: '나 · 목표' };
@@ -915,7 +918,14 @@ function renderNotiList() {   // 104차: 알림 목록 = 가운데 콘텐츠 구
     <div class="nl-f">${pills(NL_F, S.nf, 'data-nlf')}</div>
     ${list.length ? `<div class="nl-box">${list.map(n => `<a class="nl-it ${n.read ? '' : 'unread'}" href="#noti/${n.id}"><span class="nl-b"><b>${esc(n.title)}</b><small>${n.type} · ${n.time}</small></span>${n.read ? '' : '<i class="dot" aria-label="안 읽음"></i>'}${I.right}</a>`).join('')}</div>${pager}` : '<p class="nl-empty">이 조건의 알림이 없어요.</p>'}</article>`;
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-dtgx]'); if (b) gxWarp(b.dataset.dtgx, false); });   // 107차: 상세 화면 오른쪽 위 '갤럭시에서 보기'
+document.addEventListener('click', e => { const b = e.target.closest('[data-dtgx]'); if (b) gxWarp(b.dataset.dtgx, false); });
+document.addEventListener('click', e => { if (e.target.closest('[data-cs]')) { e.preventDefault(); toast('고객행복센터는 시안에서 열지 않아요'); } });   // 108차
+document.addEventListener('click', e => {   // 108차: 마이 스킬 목록 ↔ 스파이더 차트, 증명서 개수 → 나의 강의 '증명서' 탭
+  if (e.target.closest('[data-skview]')) { S.skView = S.skView === 'radar' ? 'list' : 'radar'; renderDash(); return; }
+  if (!e.target.closest('[data-certgo]')) return;
+  S.mcTab = '증명서'; const box = document.getElementById('mcBox');
+  if (box && current[0] === 'dashboard') { box.innerHTML = mcBoxHTML(); mcBoxBind(box); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } else go('myclass');
+});   // 107차: 상세 화면 오른쪽 위 '갤럭시에서 보기'
 document.addEventListener('click', e => {   // 106차: 마이클래스 이름 아래 멤버십 칩 → 회원정보 '멤버십 · 구독' 탭
   if (!e.target.closest('[data-goms]')) return;
   S.pfTab = 'ms'; S.pfEdit = null; S.dov = false; go('profile');
@@ -956,6 +966,20 @@ const dashCtl = () => `<span class="dh-r">${S.dash === 'full'
 const PERIOD_ST = { '이번 주': [6.4, 3, '1,240', 5], '이번 달': [23.5, 8, '2,860', 12], '올해': [142, 41, '4,180', 21] };
 const tilesHTML = (anim) => { const [t, d, p, k] = PERIOD_ST[S.period] || PERIOD_ST['이번 주'];
   return `<div class="tiles${anim ? ' tl-in' : ''}"><div>학습 시간<b>${t}<small>시간</small></b></div><div>완료<b>${d}<small>개</small></b></div><div>스킬 포인트<b>${p}<small>pt</small></b></div><div>${S.period === '이번 주' ? '연속 학습' : '최장 연속'}<b>${k}<small>일</small></b></div></div>`; };
+/* 108차: 마이 스킬 — 스킬마다 포인트(시안용 예시: 가진 스킬 420~1,000pt, 아직 없는 스킬 30~210pt) · 스파이더 차트로 보기 */
+const skPt = (k, on) => on ? 420 + hash(k) % 580 : 30 + hash(k) % 180;
+function skRadar(keys, owned) {
+  const n = keys.length, W = 560, H = 360, cx = W / 2, cy = H / 2 + 4, R = 128, MAX = 1000, ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+  const xy = (i, r) => [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r], pt = (i, r) => xy(i, r).map(v => v.toFixed(1)).join(',');
+  const rings = [.25, .5, .75, 1].map(f => `<polygon points="${keys.map((_, i) => pt(i, R * f)).join(' ')}" class="rd-ring"/>`).join('');
+  const axes = keys.map((_, i) => { const [x, y] = xy(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="rd-ax"/>`; }).join('');
+  const vals = keys.map(k => Math.min(1, skPt(k, owned.has(k)) / MAX));
+  const poly = `<polygon points="${vals.map((v, i) => pt(i, R * Math.max(.04, v))).join(' ')}" class="rd-val"/>`;
+  const dots = vals.map((v, i) => { const [x, y] = xy(i, R * Math.max(.04, v)); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" class="rd-dot ${owned.has(keys[i]) ? 'on' : ''}"/>`; }).join('');
+  const labs = keys.map((k, i) => { const a = ang(i), x = cx + Math.cos(a) * (R + 22), y = cy + Math.sin(a) * (R + 22), anc = Math.abs(Math.cos(a)) < .2 ? 'middle' : Math.cos(a) > 0 ? 'start' : 'end', dy = Math.sin(a) > .5 ? 14 : Math.sin(a) < -.5 ? -4 : 5;
+    return `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anc}" class="rd-lab ${owned.has(k) ? 'on' : ''}">${esc(k)}<tspan class="rd-pt" dx="6">${skPt(k, owned.has(k)).toLocaleString()}</tspan></text>`; }).join('');
+  return `<svg class="sk-radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="마이 스킬 포인트 스파이더 차트">${rings}${axes}${poly}${dots}${labs}</svg>`;
+}
 function dashParts() {   // 33차: 처음 시작한 상태(S.fresh)여도 대시보드는 기본 예시 데이터(학습 시간·분포·학습 중인 강의·가진 스킬)를 늘 보여 준다
   const fresh = false, cs = S.careers.length ? S.careers : ['서비스 기획자'], c = careerOf(cs[0]);
   const learning = fresh ? [] : [['HLSP91107', 45], ['HLAP21002', 12], ['HLAP01419', 27], ['HLSP28153', 61]];
@@ -968,8 +992,9 @@ function dashParts() {   // 33차: 처음 시작한 상태(S.fresh)여도 대시
     tiles: tilesHTML(),
     alarm: `<div class="tog"><span class="lbl" style="flex:1">오늘의 학습 알림</span><span class="sw ${S.alarm ? 'on' : ''}" id="sw" role="switch" aria-checked="${S.alarm}"></span></div>`,
     hist: `${fresh ? '<p class="note">학습을 시작하면 날마다 쌓인 시간이 여기에 그려져요.</p>' + hist(26, 0, 0, true) : hist(26, 9, 24)}<div class="hist-ax"><span>11.02 시작</span><span>오늘 11.27</span></div>`,
-    skills: `<div class="msk-l">${c.pool.slice(0, 8).map(k => { const s = skillOf(k), g = s ? s.g : 'plus', on = owned.has(k);   // 33차: 체크박스 대신 스킬 분야 아이콘 — 가진 스킬은 색, 아직 없는 스킬은 회색
-      return `<a class="msk ${on ? 'on' : ''}" href="#skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI(g, 18)}<span>${esc(k)}</span></a>`; }).join('')}</div><p class="note">${owned.size}/${Math.min(8, c.pool.length)}개 스킬을 갖고 있어요</p>`,
+    skills: `<div class="msk-l">${c.pool.slice(0, 8).map(k => { const s = skillOf(k), g = s ? s.g : 'plus', on = owned.has(k);   // 33차: 체크박스 대신 스킬 분야 아이콘 — 가진 스킬은 색, 아직 없는 스킬은 회색 · 108차: 스킬마다 포인트
+      return `<a class="msk ${on ? 'on' : ''}" href="#skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI(g, 18)}<span>${esc(k)}</span><b class="msk-pt num">${skPt(k, on).toLocaleString()}pt</b></a>`; }).join('')}</div><p class="note">${owned.size}/${Math.min(8, c.pool.length)}개 스킬을 갖고 있어요</p>`,
+    radar: skRadar(c.pool.slice(0, 8), owned),
     learning: `<div class="mblock">${learning.length ? learning.map(([cd, p]) => { const x = course(cd); return `<div class="mini" data-go="c/${cd}">${thumb(x)}<div><b>${esc(x.title)}</b><small><span class="prog"><i style="width:${p}%"></i></span>${p}%</small></div></div>`; }).join('') : '<p class="note">아직 학습 중인 강의가 없어요. 오른쪽 추천에서 첫 강의를 골라 보세요.</p>'}</div>${learning.length ? '<button class="mmore" data-mctab="학습 중">전체 보기 ›</button>' : ''}`,   // 한 블록 안에 가로형 행으로 쌓는다
     saved: `<div class="mblock">${[...S.saved].map(cd => { const x = course(cd); return x ? `<div class="mini" data-go="c/${cd}">${thumb(x)}<div><b>${esc(x.title)}</b><small>${esc(x.cat2)}</small></div></div>` : ''; }).join('') || '<p class="note">카드의 상세에서 관심 목록에 담은 강의가 여기에 모여요.</p>'}</div>${S.saved.size ? '<button class="mmore" data-mctab="관심 목록">전체 보기 ›</button>' : ''}`,
   };
@@ -1019,7 +1044,7 @@ function renderDash(syncLp = true) {
     el.innerHTML = `<div class="fd fd2">${''/* 106차: 학습 현황을 오른쪽 따로 된 정사각형 상자로(학습 시간 분포 포함), 왼쪽은 프로필 · 목표 커리어 상자와 마이 스킬 */}
       <div class="fd-main"><section class="fbox fd-hero">${P.prof}<div class="lv" id="gxLv">${levelHTML()}</div></section>
         <section class="fbox" id="gxNow">${gxNowHTML()}</section>
-        <section class="fbox fd-sk"><div class="lbl">마이 스킬 · ${esc(P.c.k)}</div><div class="bd">${P.skills}</div></section></div>
+        <section class="fbox fd-sk"><div class="fd-sk-h"><h3>마이 스킬 <small>${esc(P.c.k)}</small></h3><button type="button" class="fd-sk-v" data-skview>${S.skView === 'radar' ? `${ic('<path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-width="2.6"/>', 16)}목록으로 보기` : `${ic('<path d="M12 3 20.5 9.2 17.3 19.2H6.7L3.5 9.2Z"/><path d="M12 8 15.6 10.6 14.2 15H9.8L8.4 10.6Z"/>', 16)}스파이더 차트로 보기`}</button></div><div class="bd">${S.skView === 'radar' ? P.radar : P.skills}</div></section></div>
       <section class="fbox fd-st"><div class="lbl">학습 현황</div>${pills(['이번 주', '이번 달', '올해'], S.period, 'data-period')}${P.tiles}
         <div class="fd-hist"><div class="lbl">학습 시간 분포 · 최근 26일</div>${P.hist}</div></section>
       <section class="fbox mc-box" id="mcBox">${mcBoxHTML()}</section>
@@ -1653,7 +1678,7 @@ function renderContent(cd) {
       <div class="kv"><div>차시<b>${f.chap}차시</b></div><div>학습 시간<b>약 ${f.dur}</b></div><div>평점<b>★ ${f.rate}</b></div><div>학습자<b>${f.users.toLocaleString()}명</b></div></div>
       <div class="price">${f.pr.t === 'free' ? '무료' : f.pr.t === 'mem' ? '멤버십 전용' : f.pr.off ? `${won(f.pr.now)}<s>${won(f.pr.was)}</s><em>${f.pr.off}%</em>` : won(f.pr.now)}</div>
       <div class="act"><button class="btn line" data-save="${cd}">${I.heart}</button><button class="btn line">${I.share}</button><button class="btn ink" id="apply">${S.auth ? '수강 신청하기' : '로그인하고 신청하기'}</button></div></div></section>
-    <section class="box"><h2>이 과정으로 얻는 스킬</h2><div class="msk-l pk-msk dt-msk">${f.sks.map(k => skLink(k, `<small>+${f.pt}pt</small>`)).join('')}</div></section>
+    <section class="box"><h2>이 과정으로 얻는 스킬</h2><div class="pk-tags dt-tags">${f.sks.map(k => skTagLink(k, f.pt)).join('')}</div></section>
     <section class="box"><h2>과정 소개</h2><p class="txt">「${esc(c.title)}」은(는) ${esc(c.cat3)} 영역에서 자주 부딪히는 문제를 단계별로 풀어 보는 과정이에요. 개념을 짧게 익히고, 실제 업무 장면에 대입해 보는 실습으로 이어져요.</p></section>
     <section class="box"><h2>이런 분들이 함께 학습해요</h2><div class="hb">${[[S.careers[0] || '팀장', 34], ['HRD 담당자', 21], ['서비스 기획자', 14], ['기타', 31]].map(([k, v], i) => `<div><span>${esc(k)}</span><span class="prog" style="height:8px"><i style="width:${v * 2}%;${i ? 'background:var(--bg-subtle)' : ''}"></i></span><b>${v}%</b></div>`).join('')}</div></section>
     <section class="box"><h2>커리큘럼 <small>${f.chap}차시</small></h2><div class="cur">${chapters.map(([t, n], i) => `<details ${i < 2 ? 'open' : ''}><summary>${i + 1}장. ${t}<span>${n}차시</span></summary><ul>${Array.from({ length: Math.min(n, 3) }, (_, j) => `<li>${i + 1}-${j + 1}. ${t} ${j ? `실습 ${j}` : '들어가기'}<span>${8 + (h + j) % 14}:00</span></li>`).join('')}</ul></details>`).join('')}</div></section>
@@ -1860,16 +1885,22 @@ function renderBuilding() {
 let PK = null;   // { sec, keys, i, key }
 const kvs = rows => `<div class="pk-kv">${rows.map(([t, v]) => `<div>${t}<b>${v}</b></div>`).join('')}</div>`;
 const pkMini = c => `<button class="pk-mini" data-peek="c/${c.cd}">${thumb(c)}<span><b>${esc(c.title)}</b><small>${esc(c.cat2)}</small></span></button>`;
-function peekContent(cd) {
+function peekContent(cd) {   // 108차: 크게 보기(상세 화면)의 내용을 모두 담음 — 과정 소개 · 커리큘럼(장별 차시) · 함께 학습하는 사람 · 강사 · 리뷰 · 비슷한 콘텐츠
   const c = course(cd); if (!c) return '';
-  const f = info(cd), chapters = ['오리엔테이션', '핵심 개념 이해하기', '현업 사례로 적용하기', '정리와 실천 계획'];
+  const f = info(cd), h = META.get(cd).h, rel = match([c.cat3, ...f.sks], 3, new Set([cd]));
+  const chapters = [['오리엔테이션', 1], ['핵심 개념 이해하기', Math.max(2, Math.round(f.chap * .35))], ['현업 사례로 적용하기', Math.max(2, Math.round(f.chap * .4))], ['정리와 실천 계획', 1]];
   return `<div class="pk-media">${thumb(c)}</div>
     <div class="chips"><span class="chip dom d-content">${domIco('content', 16)}콘텐츠</span><span class="chip">${esc(f.cat)}</span><span class="chip">${esc(c.cat3)}</span></div>
     <h3 class="pk-t">${esc(c.title)}</h3><p class="pk-d">${esc(c.cat2)} 분야에서 바로 쓰는 ${esc(c.cat3)} 역량을 ${f.chap}차시로 정리한 과정이에요.</p>
     ${kvs([['차시', `${f.chap}차시`], ['학습 시간', `약 ${f.dur}`], ['평점', `★ ${f.rate}`], ['학습자', `${f.users.toLocaleString()}명`]])}
     <div class="pk-price">${f.pr.t === 'free' ? '무료' : f.pr.t === 'mem' ? '멤버십 전용' : f.pr.off ? `${won(f.pr.now)}<s>${won(f.pr.was)}</s><em>${f.pr.off}%</em>` : won(f.pr.now)}</div>
     <div class="pk-s"><div class="lbl">이 과정으로 얻는 스킬</div><div class="pk-tags">${f.sks.map(k => skTagBtn(k, f.pt)).join('')}</div></div>
-    <div class="pk-s"><div class="lbl">커리큘럼</div><ol class="pk-cur">${chapters.map(t => `<li>${t}</li>`).join('')}</ol></div>
+    <div class="pk-s"><div class="lbl">과정 소개</div><p class="pk-txt">「${esc(c.title)}」은(는) ${esc(c.cat3)} 영역에서 자주 부딪히는 문제를 단계별로 풀어 보는 과정이에요. 개념을 짧게 익히고, 실제 업무 장면에 대입해 보는 실습으로 이어져요.</p></div>
+    <div class="pk-s"><div class="lbl">커리큘럼 <small>${f.chap}차시</small></div><ol class="pk-cur">${chapters.map(([t, n]) => `<li><span class="pk-ct">${t}</span><small>${n}차시</small></li>`).join('')}</ol></div>
+    <div class="pk-s"><div class="lbl">이런 분들이 함께 학습해요</div><div class="hb pk-hb">${[[S.careers[0] || '팀장', 34], ['HRD 담당자', 21], ['서비스 기획자', 14], ['기타', 31]].map(([k, v], i) => `<div><span>${esc(k)}</span><span class="prog" style="height:8px"><i style="width:${v * 2}%;${i ? 'background:var(--bg-subtle)' : ''}"></i></span><b>${v}%</b></div>`).join('')}</div></div>
+    <div class="pk-s"><div class="lbl">강사 정보</div><div class="prof pk-prof"><span class="av">${esc(c.cp)[0]}</span><div><b>${esc(c.cp)} 전문 강사진</b><small>${esc(c.cat2)} 분야 현업 경력 10년 이상</small></div></div></div>
+    <div class="pk-s"><div class="lbl">리뷰 <small>★ ${f.rate} · ${h % 40 + 12}개</small></div>${[['박○○', '실무에 바로 쓸 수 있는 내용이라 좋았어요.'], ['이○○', '사례가 많아 이해가 쉬웠어요.'], ['최○○', '차시가 짧아서 출퇴근길에 듣기 좋았어요.']].map(([n, t], i) => `<div class="rv"><div class="h"><b>${n}</b><span class="st">★★★★${i === 2 ? '☆' : '★'}</span><span>2026.11.${20 - i * 3}</span></div><p>${t}</p></div>`).join('')}</div>
+    <div class="pk-s"><div class="lbl">이런 콘텐츠는 어때요?</div>${rel.map(pkMini).join('')}</div>
     <div class="pk-act"><button class="btn line hb ${S.saved.has(cd) ? 'on' : ''}" data-save="${cd}" aria-label="관심 목록">${I.heart}</button><button class="btn ink" data-apply>${S.auth ? '수강 신청하기' : '로그인하고 신청하기'}</button></div>`;
 }
 /* 101차: 정보 패널(스킬 · 커리어) 윗부분 = 갤럭시 오른쪽 패널 윗부분과 같은 모양의 라이트 버전 — 아이콘 상자 56 + 이름 24 + 보조 글 / 하트 · 설명 한 문단 · 큰 숫자 칸 두 개 */
@@ -1899,6 +1930,7 @@ function peekCareer(k) {
 /* 47차: 정보 패널의 스킬 목록 — 마이 대시보드 '마이 스킬'과 같은 모양(분야 입체 아이콘 + 이름, 2열, 상자 없음), 글자는 15px로 조금 크게. 누르면 그 스킬 패널로 */
 const skLink = (k, tail = '') => { const s = skillOf(k), g = s ? s.g : 'plus'; return `<a class="msk on" title="${esc(k)}" href="#skills/${encodeURIComponent(k)}">${FI(g, 20)}<span>${esc(k)}</span>${tail}</a>`; };   // 48차: 상세 페이지용(누르면 스킬 상세로)
 const skTagBtn = (k, pt) => { const s = skillOf(k), g = s ? s.g : 'plus'; return `<button type="button" class="sk-tag" style="--c:${FAM_COLOR[g] || '#6B7280'}" ${s ? `data-peek="skills/${encodeURIComponent(k)}"` : ''}>${FI(g, 14)}${esc(k)}${pt ? `<small>+${pt}pt</small>` : ''}</button>`; };   // 49차: 콘텐츠 정보 패널의 스킬 = 커리어 카드 연관 스킬 태그와 같은 모양(누르면 그 스킬 패널로)
+const skTagLink = (k, pt) => { const s = skillOf(k), g = s ? s.g : 'plus'; return `<a class="sk-tag lg" style="--c:${FAM_COLOR[g] || '#6B7280'}" href="#skills/${encodeURIComponent(k)}">${FI(g, 22)}${esc(k)}${pt ? `<small>+${pt}pt</small>` : ''}</a>`; };   // 108차: 상세 화면용 — 정보 패널 스킬 태그(skTagBtn)의 큰 버전
 const pkSk = (k, tail = '') => { const s = skillOf(k), g = s ? s.g : 'plus'; return `<button type="button" class="msk on" title="${esc(k)}" ${s ? `data-peek="skills/${encodeURIComponent(k)}"` : ''}>${FI(g, 20)}<span>${esc(k)}</span>${tail}</button>`; };
 function peekBody(key) {
   const [t, ...r] = key.split('/'), a = decodeURIComponent(r.join('/'));
