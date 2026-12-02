@@ -634,6 +634,16 @@ body.dash-full .logout-row{border-top:0;display:flex;justify-content:flex-end}
 .fm-h h2 b{color:#1F5FD6;font-weight:var(--font-bold)}
 .fm-box .card{background:var(--bg-surface)}
 .fm-box .rail-nav button{background:rgba(255,255,255,.85)}
+/* 커리어 없이 시작한 홈(온보딩 '나중에 하기') — 맞춤 추천 자리에 문구 + [커리어 선택하기]만(빈 카드 없음, 사용자 지정) */
+.fm-later .sec-h{align-items:center;gap:var(--spacing-4);margin-bottom:0}
+.fm-later .fm-h h2{line-height:1.4;word-break:keep-all}
+.fm-later .sec-h a.fm-go{height:48px;padding:0 var(--spacing-6);font-size:var(--fs-m);font-weight:var(--font-bold);color:#fff}
+.fm-later .sec-h a.fm-go:hover{color:#fff}
+@media (max-width:767px){
+  .fm-later .sec-h{flex-direction:column;align-items:stretch}
+  .fm-later .fm-h{align-items:flex-start}
+  .fm-later .sec-h a.fm-go{width:100%}
+}
 /* 로그인 전 배너: '로그인하고 시작하기'는 글자 버튼, 제목은 한 단계 작게 */
 .ad-t{font-size:var(--fs-l)}
 .ad-cta.text{height:auto;padding:4px 0;border-radius:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:rgba(255,255,255,.45)}

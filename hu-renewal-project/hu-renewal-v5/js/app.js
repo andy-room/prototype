@@ -1065,7 +1065,7 @@ function renderDash(syncLp = true) {
   const lp = document.querySelector('.lp'); if (lp) lp.classList.toggle('cur', lpCur());
   if (mode === 'none') { el.innerHTML = ''; return; }
   const keepY = el.dataset.pv === S.panel ? el.scrollTop : 0; el.dataset.pv = mode !== 'full' ? S.panel : '';   // 같은 패널을 다시 그리면(알림을 누름 등) 스크롤 위치 유지
-  if (S.panel !== 'dash' && mode !== 'full') { el.innerHTML = S.panel === 'noti' ? notiPanel() : setPanel(); bindPanel(el); el.querySelectorAll('[data-dclose]').forEach(b => b.onclick = () => dovSet(false)); el.querySelectorAll('[data-dmode]').forEach(b => b.onclick = () => setDash(b.dataset.dmode)); el.querySelectorAll('[data-logout]').forEach(b => b.onclick = () => { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; toast('로그아웃했어요'); go('guest'); }); el.scrollTop = keepY; return; }
+  if (S.panel !== 'dash' && mode !== 'full') { el.innerHTML = S.panel === 'noti' ? notiPanel() : setPanel(); bindPanel(el); el.querySelectorAll('[data-dclose]').forEach(b => b.onclick = () => dovSet(false)); el.querySelectorAll('[data-dmode]').forEach(b => b.onclick = () => setDash(b.dataset.dmode)); el.querySelectorAll('[data-logout]').forEach(b => b.onclick = () => { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; S.later = false; toast('로그아웃했어요'); go('guest'); }); el.scrollTop = keepY; return; }
   const P = dashParts();
   if (mode === 'full') {
     el.innerHTML = `<div class="fd fd2">${''/* 106차: 학습 현황을 오른쪽 따로 된 정사각형 상자로(학습 시간 분포 포함), 왼쪽은 프로필 · 목표 커리어 상자와 마이 스킬 */}
@@ -1101,7 +1101,7 @@ function renderDash(syncLp = true) {
   nudgeRun();
   crPopBind(el);
   if (S.dashRise) { S.dashRise = false; [...el.children].filter(x => !x.classList.contains('dh')).forEach((x, i) => { x.style.animationDelay = `${i * 55}ms`; x.classList.add('rise'); }); }   // 커리어를 바꾸면 아래 내용이 한 줄씩 차례로 올라옴
-  el.querySelectorAll('[data-logout]').forEach(b => b.onclick = () => { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; toast('로그아웃했어요'); go('guest'); });
+  el.querySelectorAll('[data-logout]').forEach(b => b.onclick = () => { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; S.later = false; toast('로그아웃했어요'); go('guest'); });
   el.querySelectorAll('[data-fold]').forEach(b => b.onclick = () => { S.open[b.dataset.fold] = !S.open[b.dataset.fold]; renderDash(); });
 }
 const saveDash = () => { try { localStorage.setItem('hu-v5-dash', S.dash); } catch (e) {} };
@@ -1516,9 +1516,15 @@ function forMeSec(used) {   // 로그인하면 생기는 나만의 구역 — �
   return `<section class="sec forme"><div class="fm-box"><div class="sec-h"><div class="fm-h"><img class="fm-av" src="${AV}" alt="${NAME} 프로필"><div><h2>${NAME}님의 맞춤 커리어 <b>${esc(c.k)}</b>${josa(c.k, '으로', '로')} 추천드려요</h2><p>${esc(c.k)}의 핵심 스킬 ${core.slice(0, 3).map(esc).join(' · ')}${josa(core[2], '을', '를')} 키우는 강의를 골랐어요</p></div></div>
     <div class="sec-r"><span class="rail-nav"><button data-rail="-1" aria-label="이전">${I.left}</button><button data-rail="1" aria-label="다음">${I.right}</button></span></div></div>${rail(list.map(r => card(r.c, { sub: whySub(r.why) })))}</div></section>`;
 }
+// 온보딩에서 '나중에 하기'로 커리어 없이 들어온 홈 — 맞춤 큐레이션 자리에 "커리어를 정하면 여기에 추천이 떠요" 문구 + [커리어 선택하기](빈 카드는 없음) → 온보딩 커리어 고르기(사용자 지정)
+const homeLater = () => S.auth && S.later && !S.careers.length;
+function laterSec() {
+  return `<section class="sec forme fm-later"><div class="fm-box"><div class="sec-h"><div class="fm-h"><img class="fm-av" src="${AV}" alt="${NAME} 프로필"><div><h2>향해 갈 커리어를 정하면<br>여기에 <b>${NAME}님 맞춤 추천</b>이 바로 떠요</h2><p>필요한 스킬을 키우는 강의를 골라 이 자리에 모아 드려요</p></div></div>
+    <div class="sec-r"><a class="btn ink fm-go" href="#mycareer">커리어 선택하기</a></div></div></div></section>`;
+}
 function renderHome() {   // 102차: 로그인 전 홈과 같은 구역 + 내 커리어 맞춤 큐레이션 하나(맨 위). 전에 있던 Weekly Top Pick · 부족한 스킬 보완하기 · 스킬 연관성 높은 콘텐츠 · ○○ 인기 콘텐츠 구역은 뺌(비슷한 추천이 겹쳐 보이던 것)
   const used = new Set();
-  view.innerHTML = `${forMeSec(used)}${homeBase(used)}`;
+  view.innerHTML = `${homeLater() ? laterSec() : forMeSec(used)}${homeBase(used)}`;
   bindIntro(); railsSync();
 }
 /* 위즈덤스프링 썸네일(직접 그린 일러스트) — 다른 HU+ AI 썸네일처럼 16:9 · 왼쪽 큰 제목 · 오른쪽 그림(펼친 책에서 돋아나는 새싹, 떠다니는 꽃잎, 옅은 물음표 = 오늘의 질문) */
@@ -2416,7 +2422,7 @@ function renderOnboard() {
   view.innerHTML = authShell(1, `<h1>${NAME}님만의<br>학습을 준비할게요</h1><p class="sub">어떤 커리어를 향해 갈지 하나만 정하면 바로 시작할 수 있어요.</p>
     <ul class="au-ben">${B.map(([k, t, d]) => `<li><span>${auSym(k)}</span><div><b>${t}</b><small>${d}</small></div></li>`).join('')}</ul>
     <div class="au-row"><button class="btn au-sub" id="later">나중에 하기</button><a class="btn au-go" href="#mycareer">시작하기</a></div>`);
-  document.getElementById('later').onclick = () => { S.careers = []; S.fresh = true; go('building'); };
+  document.getElementById('later').onclick = () => { S.careers = []; S.fresh = true; S.later = true; go('building'); };
 }
 const SUGGEST = ['팀장', '데이터 분석가', '서비스 기획자', '퍼포먼스 마케터', 'HRD 담당자', 'UX 디자이너', 'AI 기획자'];
 function renderMyCareer() {   // V5 4차: 마이커리어는 하나만 고름(사용자 지정, 전에는 최대 3개 + 1·2·3 자리 표시)
@@ -2426,7 +2432,7 @@ function renderMyCareer() {   // V5 4차: 마이커리어는 하나만 고름(�
     <div class="au-row"><a class="btn au-sub" href="#onboard">이전</a><button class="btn au-go" id="cGo">내 갤럭시 만들기</button></div>`);
   const inp = document.getElementById('cq');
   inp.oninput = () => { S.lq = inp.value; careerParts(); };
-  document.getElementById('cGo').onclick = () => { S.fresh = true; go('building'); };
+  document.getElementById('cGo').onclick = () => { S.fresh = true; S.later = false; go('building'); };
   careerParts();
 }
 /* 목록이 길면 커리어 구역 안에서만 스크롤 — 위 · 아래로 더 있을 때만 그쪽 끝을 그라데이션으로 흐리게(.ft · .fb), 스크롤 막대는 마우스를 올릴 때만 */
@@ -2743,7 +2749,7 @@ function renderSettings() {   // 109차: 설정 = 별도 화면 — 알림 받�
   view.innerHTML = `<article class="msg pf st"><h1>설정</h1><p class="st-intro">알림 · 학습 · 화면 · 개인정보 설정을 바꿀 수 있어요. 회원정보는 <a class="pf-txt" href="#profile">회원정보</a>에서 바꿔요.</p>${pfSettings()}</article>`;
 }
 const pfRe = () => (current[0] === 'settings' ? renderSettings : renderProfile)();
-function doLogout() { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; toast('로그아웃했어요'); go('guest'); }
+function doLogout() { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; S.later = false; toast('로그아웃했어요'); go('guest'); }
 function pfSave(k) {
   const v = (document.getElementById('pfIn').value || '').trim(), l = PF_F.find(f => f[0] === k)[1];
   if (k === 'name' && !v) { toast('이름은 비워 둘 수 없어요'); return; }
@@ -2926,7 +2932,7 @@ const dnF = (k, v) => () => S.lg.fd && S.lg.fd[k] === v;
 const DN_CVM = LG_LEGACY.hunet1234.mail;
 const dnCv = (id = 'hunet1234', o = {}) => L => { L.conv = true; L.email = id; cvInit(L); Object.assign(L.cv, o); if (L.cv.sent && !L.cv.ok) rsSend(L.cv); };
 const DN = [
-  ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home'], ['콘텐츠', '#contents'], ['콘텐츠 상세', '#c/HLSP91107'], ['스킬', '#skills'], ['커리어', '#careers'], ['프리미엄', '#premium'], ['검색', '#search/AI'], ['마이클래스', '#myclass']]],
+  ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; }, null, () => !homeLater()], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater], ['콘텐츠', '#contents'], ['콘텐츠 상세', '#c/HLSP91107'], ['스킬', '#skills'], ['커리어', '#careers'], ['프리미엄', '#premium'], ['검색', '#search/AI'], ['마이클래스', '#myclass']]],
   ['로그인 · 가입', [
     ['방법 고르기', '#login'],
     ['이메일 입력', 'email', null, null, () => !S.lg.email || S.lg.email.includes('@')],
@@ -2967,7 +2973,7 @@ const DN = [
 const DNI = DN.flatMap(([g, a], gi) => a.map(([n, to, prep, after, test], k) => ({ gi, k, n, h: to.startsWith('#') ? to : '', s: to.startsWith('#') ? '' : to, prep, after, test })));
 let dnCur = -1, dnG = 0;
 const dnOn = it => { const h = location.hash || '#guest', base = s => s.split('/')[0];
-  if (it.h) return it.h === '#login' ? h === '#login' : base(h) === base(it.h);
+  if (it.h) return (it.h === '#login' ? h === '#login' : base(h) === base(it.h)) && (!it.test || it.test());
   return h === '#login/email' && !!S.lg && S.lg.step === it.s && (!it.test || it.test()); };
 function dnList() {
   const dn = document.getElementById('dn'); if (!dn) return;
@@ -2984,7 +2990,7 @@ function dnGo(i) {
   const it = DNI[i]; if (!it) return; dnCur = i; dnG = it.gi;
   document.querySelectorAll('.flt-ov').forEach(o => { const x = o.querySelector('[data-nfback], .flt-x'); if (x) x.click(); else o.remove(); });   // 열린 창은 닫고
   document.body.classList.remove('flt-lock'); clearInterval(RS_T);
-  if (it.h) { if (location.hash === it.h) render(); else location.hash = it.h; return dnList(); }
+  if (it.h) { if (it.prep) it.prep(); if (location.hash === it.h) render(); else location.hash = it.h; return dnList(); }
   const L = lgFresh(); L.email = ''; L.saveId = false; L.rsFrom = 'pw'; if (it.prep) it.prep(L); L.step = it.s; S.lg = L;
   const run = () => { if (it.after && S.lg === L) it.after(); dnSync(); };
   if (location.hash === '#login/email' && document.getElementById('lgStep')) { lgDraw(); run(); }
