@@ -8,6 +8,12 @@
 > - 시안 도구 왼쪽 **V2 | V3 | V4 | V5**로 같은 화면을 번갈아 본다(네 폴더 모두).
 > - 로컬: http://127.0.0.1:8765/hu-renewal-project/hu-renewal-v5/index.html · 배포: https://andy-room.github.io/prototype/hu-renewal-project/hu-renewal-v5/index.html
 
+## V5 1차 (2026-12-02 · 갤럭시 아이콘 = HDS atom-01)
+
+- **갤럭시 아이콘을 HDS Figma 아이콘 `education/atom-01`(style=line)으로 모두 바꿈**: 왼쪽 메뉴 '갤럭시'(`I.orbit`), 고른 상태(`NAV_FILL.orbit` = 같은 선 굵게 + 가운데 점 채움), '갤럭시에서 보기'(정보 패널 · 콘텐츠 상세) · '갤럭시맵 열기'(스킬 목록) · 홈 갤럭시 '전체 화면' 버튼(`I.galaxy`)
+- 선 두께는 다른 아이콘과 같게: HDS 원본 2px 대신 `ic()` 기본 1.8(왼쪽 메뉴에서는 다른 메뉴 아이콘처럼 1.5, 마우스 올리면 2.3)
+- 원본: [🖤 HDS Figma](https://www.figma.com/design/ACoyfy1EcWnzwBDPZ39vIz/%F0%9F%96%A4-HDS?node-id=6-220148) · app.js v201
+
 ## (V3 시작 때 메모) HU 리뉴얼 v3
 
 > `../hu-renewal-v2/`(V2 톤 + V1 구조, 2026-11-27 확정 보관)를 복사해 **톤을 다시 잡는** 작업 폴더. 구조·화면·콘텐츠는 V2와 같고 톤만 바꾼다.
