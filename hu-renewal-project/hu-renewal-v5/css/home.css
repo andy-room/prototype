@@ -22,9 +22,9 @@ body{background:var(--bg-surface);font-size:var(--fs-m);color:var(--ink)}
 
 /* ---------- 위쪽 바 ---------- */
 .top{position:sticky;top:0;z-index:30;height:var(--top);display:flex;align-items:center;gap:var(--spacing-10);padding:0 var(--spacing-6);background:var(--bg-surface);border-bottom:var(--border-1) solid var(--line)}
-.brand{display:flex;align-items:center;gap:var(--spacing-3);flex:none}
-.brand i{width:44px;height:44px;border-radius:12px;background:var(--ink);color:#fff;font-style:normal;font-family:var(--font-number);font-weight:var(--font-bold);font-size:var(--fs-m);display:flex;align-items:center;justify-content:center}
-.brand b{font-size:var(--fs-m);font-weight:var(--font-bold);line-height:1.1;letter-spacing:.01em}
+.brand{display:flex;align-items:center;flex:none;color:var(--ink)}   /* Figma HU 가로형 로고 — 넓은 화면 = 마크 + 글자, 1200 이하 = 마크만 */
+.brand svg{display:block;width:auto;height:26px}
+.brand .lg-mark{display:none}
 .top-meta{display:flex;align-items:center;gap:var(--spacing-8);font-size:var(--fs-m);color:var(--typography-black-80);white-space:nowrap}
 .top-meta span{display:flex;align-items:center;gap:var(--spacing-2)}
 .top-meta svg{width:18px;height:18px}
@@ -299,7 +299,7 @@ body.bare .main{padding:0;background:none}
 
 /* ---------- 반응형 ---------- */
 @media (max-width:1440px){ :root{--dash:360px} .top-meta .opt{display:none} }
-@media (max-width:1200px){ .brand b,.top-meta{display:none} }
+@media (max-width:1200px){ .brand .lg-full,.top-meta{display:none} .brand .lg-mark{display:block} }
 @media (max-width:767px){
   :root{--top:64px}
   .app{display:block;height:auto}
@@ -750,7 +750,7 @@ body.gx-big #view{padding:0 var(--spacing-8) var(--spacing-20)}
 html[data-ac=red]{--ac:#FA2E43;--ac-dark:#C82536;--ac-tint:#FFF1F2;--ac-text:#D41E33;--ac-n:#FA2E43;--ac-n-tint:#FFF1F2}
 html[data-ac=blue]{--ac:#0066FF;--ac-dark:#0050CC;--ac-tint:#EEF4FF;--ac-text:#0057DB;--ac-n:#0066FF;--ac-n-tint:#EEF4FF}
 html[data-ac=violet]{--ac:#6541F2;--ac-dark:#4F2FD0;--ac-tint:#F2EEFF;--ac-text:#5634DE;--ac-n:#6541F2;--ac-n-tint:#F2EEFF}
-.brand i{background:var(--ac);transition:background .3s}
+.brand .lg-m{fill:var(--ac);transition:fill .3s}
 .btn.ink,.ob .btn.ac,.btn.ac{background:var(--ac)}
 .btn.ink:hover{background:var(--ac-dark)}
 .pill.on{box-shadow:inset 0 0 0 1.5px var(--ac);color:var(--ac-text)}
@@ -886,13 +886,12 @@ body.bare .main{padding:0}
 /* V5 4차: 왼쪽 위 HU 로고 → 그 아래 표어(사용자 지정 — 전에는 표어가 왼쪽 아래), 갤럭시 그림은 남은 자리 가운데 */
 .au-side{justify-content:flex-start}
 .au-top{position:relative;display:flex;flex-direction:column;gap:var(--spacing-10)}
-.au-brand{display:flex;align-items:center;gap:var(--spacing-3)}
-.au-brand i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff;color:#17171A;font-style:normal;font-family:var(--font-number);font-size:var(--fs-m);font-weight:var(--font-bold)}
-.au-brand b{font-size:var(--fs-m);font-weight:var(--font-bold);line-height:1.1;letter-spacing:.01em;color:#fff}
+.au-brand{display:flex;color:#fff}   /* Figma HU 가로형 로고(단색) — 어두운 패널 위 흰색 */
+.au-brand svg{display:block;width:auto;height:28px}
 .au-copy b:first-child{margin-top:0}   /* 'Skill Galaxy' 영문 칩 지움(사용자 지정) */
 @media (min-width:768px){ .au-side>.au-art{position:absolute;inset:0;padding:0 var(--spacing-10)} .au-top{z-index:1} }
 @media (min-width:768px) and (max-height:760px){ .au-side>.au-art{top:120px} }   /* 낮은 화면: 표어와 겹치지 않게 그림을 조금만 내림 */   /* 갤럭시 샘플 노드는 패널 한가운데 그대로(로고 · 표어가 위로 가도 밀리지 않게, 사용자 지정) */
-@media (max-width:767px){ .au-top{gap:var(--spacing-5)} .au-brand i{width:36px;height:36px;border-radius:10px;font-size:var(--fs-s)} .au-brand b{font-size:var(--fs-s)} }
+@media (max-width:767px){ .au-top{gap:var(--spacing-5)} .au-brand svg{height:22px} }
 .au-eb{display:inline-flex;height:28px;align-items:center;padding:0 12px;border-radius:var(--radius-full);background:rgba(255,255,255,.1);font-size:var(--fs-s);font-weight:var(--font-bold);color:#C9D3FF;letter-spacing:.02em}
 .au-copy b{display:block;margin-top:var(--spacing-4);font-size:var(--fs-xl);font-weight:var(--font-bold);line-height:1.4;letter-spacing:-0.01em}
 .au-copy p{margin-top:var(--spacing-3);font-size:var(--fs-m);line-height:1.7;color:rgba(255,255,255,.68)}
@@ -1129,7 +1128,7 @@ body.bare .main,body.bare .app{transition:none}
   body{padding-bottom:env(safe-area-inset-bottom,0px)}
   /* 위쪽 바: 로고 · (빈칸) · 검색 · 알림 · 프로필 */
   .top{display:flex;gap:var(--spacing-2);padding:0 var(--spacing-3) 0 var(--spacing-4);height:var(--top)}
-  .brand i{width:36px;height:36px;border-radius:10px;font-size:var(--fs-s)}
+  .brand svg{height:22px}
   .top .tright{margin-left:auto;gap:var(--spacing-1)}
   .tm{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;color:var(--ink)}
   .tm:active{background:var(--fill)}
@@ -2125,8 +2124,7 @@ body.gx-page .gx{position:relative}
   body.gx-page{--top:76px}
   body.gx-page .top{display:grid;background:#17171A;border-bottom-color:rgba(255,255,255,.06);color:#fff}
   body.gx-page #gxF{height:calc(100vh - var(--top))!important}
-  body.gx-page .brand i{background:#fff;color:#17171A}
-  body.gx-page .brand b{color:#fff}
+  body.gx-page .brand,body.gx-page .brand .lg-m{color:#fff;fill:#fff}
   body.gx-page .top .tsearch{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:rgba(255,255,255,.6)}
   body.gx-page .top .tsearch input{color:#fff}
   body.gx-page .top .tsearch input::placeholder{color:rgba(255,255,255,.45)}
@@ -2704,6 +2702,11 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .lg-f.prev{cursor:pointer}
 .lg-f.prev input{cursor:pointer;border-bottom-width:var(--border-1);color:var(--typography-black-80)}
 .lg-f.prev:hover input{border-bottom-color:var(--line-strong)}
+/* SNS 가입: 소셜 계정에서 불러온 이메일 — 고칠 수 없음(누를 수 없음 · 오른쪽 자물쇠) */
+.lg-f.lg-fix{cursor:default}
+.lg-f.lg-fix .lg-nrow{border-bottom-width:var(--border-1)}
+.lg-f.lg-fix input{cursor:default;border-bottom:0;color:var(--typography-black-60)}
+.lg-lock{display:flex;flex:none;color:var(--typography-black-45)}
 @keyframes lgIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 .lg-rule{display:flex;align-items:center;gap:6px;margin-top:var(--spacing-3);font-size:var(--fs-s);color:var(--typography-black-45);transition:color .2s}
 .lg-rule.ok{color:#14A86B}
