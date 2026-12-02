@@ -2412,8 +2412,8 @@ function cvExit() {   // HU 회원 전환 플로우 T-28 — 전환 첫 화면�
   requestAnimationFrame(() => o.querySelector('[data-nfback]').focus());
 }
 function renderOnboard() {
-  const B = [['content', '맞춤 콘텐츠', '마이커리어에 맞춘 강의를 매주 골라 드려요'], ['skill', '필요한 스킬', '목표까지 채워야 할 스킬을 보여 드려요'], ['career', '커리어 지도', '스킬 갤럭시에서 성장 경로를 따라가요']];
-  view.innerHTML = authShell(1, `<h1>${NAME}님만의<br>학습을 준비할게요</h1><p class="sub">마이커리어 하나만 고르면 바로 시작할 수 있어요.</p>
+  const B = [['content', '맞춤 콘텐츠', '목표 커리어에 맞춘 강의를 매주 골라 드려요'], ['skill', '필요한 스킬', '목표까지 채워야 할 스킬을 보여 드려요'], ['career', '커리어 지도', '스킬 갤럭시에서 성장 경로를 따라가요']];
+  view.innerHTML = authShell(1, `<h1>${NAME}님만의<br>학습을 준비할게요</h1><p class="sub">어떤 커리어를 향해 갈지 하나만 정하면 바로 시작할 수 있어요.</p>
     <ul class="au-ben">${B.map(([k, t, d]) => `<li><span>${auSym(k)}</span><div><b>${t}</b><small>${d}</small></div></li>`).join('')}</ul>
     <div class="au-row"><button class="btn au-sub" id="later">나중에 하기</button><a class="btn au-go" href="#mycareer">시작하기</a></div>`);
   document.getElementById('later').onclick = () => { S.careers = []; S.fresh = true; go('building'); };
