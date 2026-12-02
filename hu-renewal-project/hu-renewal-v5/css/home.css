@@ -872,6 +872,16 @@ body.bare .main{padding:0}
 .au-art{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:240px}
 .au-art .ad-art{display:block;width:min(520px,100%);max-height:none;opacity:1}
 .au-copy{position:relative}
+/* V5 4차: 왼쪽 위 HU 로고 → 그 아래 표어(사용자 지정 — 전에는 표어가 왼쪽 아래), 갤럭시 그림은 남은 자리 가운데 */
+.au-side{justify-content:flex-start}
+.au-top{position:relative;display:flex;flex-direction:column;gap:var(--spacing-10)}
+.au-brand{display:flex;align-items:center;gap:var(--spacing-3)}
+.au-brand i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff;color:#17171A;font-style:normal;font-family:var(--font-number);font-size:var(--fs-m);font-weight:var(--font-bold)}
+.au-brand b{font-size:var(--fs-m);font-weight:var(--font-bold);line-height:1.1;letter-spacing:.01em;color:#fff}
+.au-copy b:first-child{margin-top:0}   /* 'Skill Galaxy' 영문 칩 지움(사용자 지정) */
+@media (min-width:768px){ .au-side>.au-art{position:absolute;inset:0;padding:0 var(--spacing-10)} .au-top{z-index:1} }
+@media (min-width:768px) and (max-height:760px){ .au-side>.au-art{top:120px} }   /* 낮은 화면: 표어와 겹치지 않게 그림을 조금만 내림 */   /* 갤럭시 샘플 노드는 패널 한가운데 그대로(로고 · 표어가 위로 가도 밀리지 않게, 사용자 지정) */
+@media (max-width:767px){ .au-top{gap:var(--spacing-5)} .au-brand i{width:36px;height:36px;border-radius:10px;font-size:var(--fs-s)} .au-brand b{font-size:var(--fs-s)} }
 .au-eb{display:inline-flex;height:28px;align-items:center;padding:0 12px;border-radius:var(--radius-full);background:rgba(255,255,255,.1);font-size:var(--fs-s);font-weight:var(--font-bold);color:#C9D3FF;letter-spacing:.02em}
 .au-copy b{display:block;margin-top:var(--spacing-4);font-size:var(--fs-xl);font-weight:var(--font-bold);line-height:1.4;letter-spacing:-0.01em}
 .au-copy p{margin-top:var(--spacing-3);font-size:var(--fs-m);line-height:1.7;color:rgba(255,255,255,.68)}
@@ -2706,10 +2716,7 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .rs-time.low{color:#E5483D}
 .rs-resend{padding:0;border:0;background:none;font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .rs-resend:disabled{color:var(--typography-black-45);text-decoration:none;cursor:default}
-.rs-rules{display:flex;flex-wrap:wrap;gap:var(--spacing-1) var(--spacing-4);margin:var(--spacing-2) 0 0;padding:0;list-style:none;font-size:var(--fs-s);color:var(--typography-black-45)}
-.rs-rules li{display:flex;align-items:center;gap:4px;transition:color .2s}
-.rs-rules li.ok{color:#14A86B}
-.lg-rule:not(.ok) svg,.rs-rules li:not(.ok) svg{color:var(--bg-subtle);transition:color .2s}   /* 꺼진 체크 아이콘 = 동의 체크와 같은 옅은 회색(로그인 전체, 사용자 지정) · 글자는 읽히게 그대로 */
+.lg-rule:not(.ok) svg{color:var(--bg-subtle);transition:color .2s}   /* 꺼진 체크 아이콘 = 동의 체크와 같은 옅은 회색(로그인 전체, 사용자 지정) · 글자는 읽히게 그대로 */
 .rs-done{display:grid;place-items:center;width:56px;height:56px;margin-bottom:var(--spacing-5);border-radius:50%;background:#E8F7F0;color:#14A86B}
 .rs-done svg{stroke-width:2.4}
 /* V5 4차: 위 탭 「비밀번호 재설정」 · 「기존 계정 찾기」(정책서 §2 상단 탭) — 밑줄 탭, 뒤로 버튼과 제목 사이 */
@@ -2744,6 +2751,36 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .rs-nf .flt-f{display:grid;grid-template-columns:1fr 1fr;padding-top:var(--spacing-5)}
 .lg-next{margin-top:var(--spacing-10)}
 .lg-next:disabled{background:var(--bg-muted);color:var(--typography-black-45);box-shadow:none;cursor:default}
+/* V5 4차: 휴넷 아이디 → 이메일 계정 전환 — 단계 표시 · 로그인할 이메일 고르기 카드 · 전환 완료(아이디 → 이메일 · 스킬 갤럭시 안내) */
+.cv-step{display:flex;align-items:center;gap:var(--spacing-2);margin:0 0 var(--spacing-3);font-size:var(--fs-s);font-weight:var(--font-bold);color:var(--typography-black-60)}
+.cv-step span{font-family:var(--font-number);font-weight:var(--font-medium);color:var(--typography-black-45);font-variant-numeric:tabular-nums}
+.cv-opts{display:flex;flex-direction:column;gap:var(--spacing-3);margin-top:var(--spacing-8)}
+.cv-opt{border-radius:12px;box-shadow:inset 0 0 0 var(--border-1) var(--line-outline);transition:box-shadow .15s,background .15s}
+.cv-opt.on{box-shadow:inset 0 0 0 1.5px var(--ac,var(--ink))}
+.cv-opt>button{display:flex;align-items:center;gap:var(--spacing-3);width:100%;min-height:64px;padding:var(--spacing-4);border:0;border-radius:12px;background:none;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer}
+.cv-opt:not(.on):not(.dis):hover{background:var(--fill)}
+.cv-opt>button:disabled{cursor:default}
+.cv-opt i{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--bg-subtle);transition:box-shadow .15s}
+.cv-opt.on i{box-shadow:inset 0 0 0 6px var(--ac,var(--ink))}
+.cv-ot{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cv-ot b{font-size:var(--fs-m);font-weight:var(--font-bold);overflow-wrap:anywhere}
+.cv-ot small{font-size:var(--fs-s);color:var(--typography-black-60)}
+.cv-opt.dis{background:var(--fill);box-shadow:none}
+.cv-opt.dis .cv-ot b{color:var(--typography-black-45)}
+.cv-opt.dis i{box-shadow:inset 0 0 0 2px var(--line)}
+.cv-tag{flex:none;padding:2px 8px;border-radius:var(--radius-full);background:#FFF1F2;font-size:var(--fs-s);font-style:normal;font-weight:var(--font-bold);color:#D41E33}
+.cv-note{margin:calc(var(--spacing-2) * -1) 0 0;padding:0 var(--spacing-4) var(--spacing-4) 48px;font-size:var(--fs-s);line-height:1.5;color:#D41E33;word-break:keep-all}
+.cv-opt .lg-f.cv-f{padding:0 var(--spacing-4) var(--spacing-4) 48px}
+.cv-opt .lg-f.cv-f .lg-err{margin-top:var(--spacing-2)}
+.cv-res{margin-top:var(--spacing-6);border:1px solid var(--line-outline);border-radius:16px;overflow:hidden}   /* 전환 완료: 새 이메일이 주인공, 기존 아이디는 아래 띠로 작게 */
+.cv-now{display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--spacing-3);align-items:center;padding:var(--spacing-5)}
+.cv-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#E8F7F0;color:#14A86B}
+.cv-now small{display:block;font-size:var(--fs-s);color:var(--typography-black-60)}
+.cv-now b{display:block;margin-top:2px;font-size:var(--fs-l);font-weight:var(--font-bold);line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+.cv-was{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-3);padding:var(--spacing-3) var(--spacing-5);background:var(--fill);font-size:var(--fs-s);color:var(--typography-black-60)}
+.cv-was s{color:var(--typography-black-45);text-decoration-color:var(--typography-black-45);overflow-wrap:anywhere}
+.cv-gx{margin-top:var(--spacing-3)}
+.cv-gx+.lg-next{margin-top:var(--spacing-8)}
 /* 약관 동의 */
 .lg-ag{margin-top:var(--spacing-8)}
 .lg-all,.lg-ai{display:flex;align-items:center;gap:var(--spacing-3);width:100%;padding:0;background:none;border:0;text-align:left;cursor:pointer;color:var(--ink)}
