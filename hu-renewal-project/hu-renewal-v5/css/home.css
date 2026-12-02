@@ -636,12 +636,13 @@ body.dash-full .logout-row{border-top:0;display:flex;justify-content:flex-end}
 .fm-box .rail-nav button{background:rgba(255,255,255,.85)}
 /* 커리어 없이 시작한 홈(온보딩 '나중에 하기') — 맞춤 추천 자리에 문구 + [커리어 선택하기]만(빈 카드 없음, 사용자 지정) */
 .fm-later .sec-h{align-items:center;gap:var(--spacing-4);margin-bottom:0}
+.fm-later .fm-h{align-items:flex-start;gap:var(--spacing-5)}   /* 프로필 사진 = 제목 첫 줄 위에 맞춤 · 문구와 간격 20(사용자 지정) */
 .fm-later .fm-h h2{line-height:1.4;word-break:keep-all}
 .fm-later .sec-h a.fm-go{height:48px;padding:0 var(--spacing-6);font-size:var(--fs-m);font-weight:var(--font-bold);color:#fff}
 .fm-later .sec-h a.fm-go:hover{color:#fff}
 @media (max-width:767px){
   .fm-later .sec-h{flex-direction:column;align-items:stretch}
-  .fm-later .fm-h{align-items:flex-start}
+  .fm-later .fm-h{gap:var(--spacing-4)}
   .fm-later .sec-h a.fm-go{width:100%}
 }
 /* 로그인 전 배너: '로그인하고 시작하기'는 글자 버튼, 제목은 한 단계 작게 */
