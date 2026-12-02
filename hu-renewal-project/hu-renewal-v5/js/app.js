@@ -273,8 +273,9 @@ const FAM_COLOR = { lang: '#0EA5E9', law: '#7C5CFF', it: '#2563EB', industry: '#
 /* 커리어 아이콘 = 사원증 배지(사람 + 목걸이 줄). 스킬 아이콘(자유로운 모양)과 달리 모양은 모두 같고, 색만 그 커리어의 주력 스킬 군집 색 */
 /* 커리어 깃발 색 — 직무군(커리어 목록 위 필터)마다 서로 다른 색 */
 const CAREER_C = { lead: '#EF4444', perform: '#2563EB', strategy: '#0D9488', hr: '#8B5CF6', finance: '#D97706', data: '#0284C7', ai: '#4F46E5', pm: '#EA580C', design: '#DB2777', marketing: '#C026D3', cs: '#059669', scm: '#92400E', journalism: '#475569', edu: '#1E3A8A', health: '#65A30D', writing: '#9F1239' };
-const CI = (g, s = 40) => { const c = DOMC.career;   // 74차: 커리어 깃발은 직무군과 상관없이 모두 같은 블루(갤럭시 커리어 색 #2F7BFF)
-   return `<svg class="fi ci" width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><rect x="9.5" y="4.5" width="3.2" height="31" rx="1.6" fill="${c}"/><path d="M12.7 6.5H33l-5.2 7.4 5.2 7.4H12.7z" fill="${c}"/><path d="M12.7 6.5H33l-5.2 7.4H12.7z" fill="#fff" fill-opacity=".16"/></svg>`; };   // 커리어 = 깃발(모양은 같고 직무군 색만 다름)
+/* 커리어 기호 = 실제 갤럭시(skill-galaxy-v2 ICON.career)와 같은 산 + 깃발(뒤 산은 옅게, 오른쪽 면은 그늘) — 24칸 기준, fg = 색. V5 4차: 깃발만 있던 커리어 아이콘을 앱 전체에서 이것으로 바꿈(사용자 지정) */
+const CR_G = fg => `<path fill="${fg}" opacity=".45" d="M11.2 20.6 16.9 12.4 22.2 20.6z"/><path fill="${fg}" d="M1.8 20.6 9.4 9l7.7 11.6z"/><path fill="#000" opacity=".17" d="M9.4 9l7.7 11.6h-6.3z"/><rect fill="${fg}" x="8.85" y="2.5" width="1.25" height="7" rx=".62"/><path fill="${fg}" d="M10 2.8 15.1 4.8 10 6.8z"/><path fill="#000" opacity=".17" d="M10 4.8h5.1L10 6.8z"/>`;
+const CI = (g, s = 40) => `<svg class="fi ci" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${CR_G(DOMC.career)}</svg>`;   // 74차: 직무군과 상관없이 모두 같은 블루 · V5 4차: 깃발 → 산 + 깃발(CR_G)
 /* 36차: 광원 효과를 한 번 더 줄임(사용자 지시) — 광택 14→6% · 하이라이트 35→15% · 위쪽 밝기 흰색 14→6% 섞기(35차: 38→14 · 80→35 · 32→14)
    34차: 스킬 아이콘 입체(아티팩트 시안 버전 5 수준) — 층마다: 두께(아래로 0.9 내린 한 단계 진한 면) → 몸통(위가 밝은 그라데이션) → 빛(왼쪽 위 광택 · 윗선 하이라이트).
    위에 놓인 조각·흰 무늬는 거의 안 보이는 그림자(불투명도 14%, 번짐 0.4, 오른쪽 아래). 바닥 그림자·번짐 없음. 18px 이하는 가는 하이라이트 선을 뺀 작은 크기용.
@@ -349,7 +350,7 @@ function dxIcon(g, sm) {
   if (h) { const p = `dx-${g}-`; dxDef(p, h.defs(p)); return (DX.cache[key] = h.body(p, sm)); }
   return (DX.cache[key] = dxGeneric(FAM_IC[g] ? g : 'plus', sm));
 }
-const CIM = (s = 22) => `<svg class="fi cim" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" style="color:${DOMC.career}"><path fill="currentColor" opacity=".45" d="M11.2 20.6 16.9 12.4 22.2 20.6z"/><path fill="currentColor" d="M1.8 20.6 9.4 9l7.7 11.6z"/><path fill="#000" opacity=".17" d="M9.4 9l7.7 11.6h-6.3z"/><rect fill="currentColor" x="8.85" y="2.5" width="1.25" height="7" rx=".62"/><path fill="currentColor" d="M10 2.8 15.1 4.8 10 6.8z"/><path fill="#000" opacity=".17" d="M10 4.8h5.1L10 6.8z"/></svg>`;   // 74차: 갤럭시 커리어 노드와 같은 산 + 깃발(뒤 산은 옅게, 오른쪽 면은 그늘 — 뎁스 유지)
+const CIM = (s = 22) => `<svg class="fi cim" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" style="color:${DOMC.career}">${CR_G('currentColor')}</svg>`;
 const FI = (g, s = 40) => `<svg class="fi" width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true">${dxIcon(g, s <= 18)}</svg>`;
 /* ---------- 32차: 스킬별 선 아이콘(24×24 SVG 94종) + 색 + 영문명 — 사용자 요청으로 화면에서는 이전 분야 아이콘(FI)으로 원복, 데이터만 남겨 둠 ----------
    참고: hu.dev.hunet.com/skills (옅은 색 둥근 사각 칸 안에 같은 색 선 아이콘, 한글명 + 영문명). 색은 12색 팔레트를 스킬 순서로 고르게 나눔 */
@@ -487,7 +488,7 @@ const symShape = (k, cx, cy, r, fill) => k === 'skill'
   ? `<polygon points="${hexPts(cx, cy, r)}" fill="${fill}" stroke="${fill}" stroke-width="${r * .18}" stroke-linejoin="round"/><path d="M${cx + r * .12} ${cy - r * .62}L${cx - r * .42} ${cy + r * .1}H${cx - r * .02}L${cx - r * .14} ${cy + r * .62}L${cx + r * .42} ${cy - r * .1}H${cx + r * .02}Z" fill="#fff"/>`
   : k === 'content'
     ? `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"/><path d="M${cx - r * .26} ${cy - r * .38}V${cy + r * .38}L${cx + r * .42} ${cy}Z" fill="#fff"/>`
-    : `<rect x="${cx - r * .9}" y="${cy - r * .9}" width="${r * 1.8}" height="${r * 1.8}" rx="${r * .42}" fill="${fill}"/><path d="M${cx - r * .34} ${cy - r * .5}V${cy + r * .52}" stroke="#fff" stroke-width="${r * .14}" stroke-linecap="round"/><path d="M${cx - r * .3} ${cy - r * .48}H${cx + r * .46}L${cx + r * .24} ${cy - r * .22}L${cx + r * .46} ${cy + r * .04}H${cx - r * .3}Z" fill="#fff"/>`;
+    : `<rect x="${cx - r * .9}" y="${cy - r * .9}" width="${r * 1.8}" height="${r * 1.8}" rx="${r * .42}" fill="${fill}"/><g transform="translate(${(cx - r * .6).toFixed(2)} ${(cy - r * .58).toFixed(2)}) scale(${(r * .05).toFixed(3)})">${CR_G('#fff')}</g>`;   // 커리어 = 둥근 네모 + 흰 산·깃발(V5 4차)
 /* 왼쪽 메뉴용: 평소엔 회색 선 기호, 고르면 갤럭시 색으로 채운 기호 */
 const NAVDOM = { contents: 'content', careers: 'career', skills: 'skill' };
 const NAV_D = { skill: 'M13.6 2.8 5.6 13.6h5.9l-1.1 7.6 8-10.8h-5.9z', content: 'M7.5 4.8v14.4L19 12z', career: 'M6.5 4.5h11.5l-3 4.3 3 4.3H6.5z' };
@@ -497,7 +498,10 @@ const NAV_FILL = { orbit: '<path d="M11.9995 11.9997H12.0095M15.535 15.5352C10.8
   bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="#F3F3F5"/>' };
 const navIco = k => `<span class="ni">${I[k].replace('class="ic"', 'class="ic l"')}<svg class="f" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${NAV_FILL[k] || ''}</svg></span>`;
-const navSym = k => `<span class="ni"><svg class="l" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${NAV_D[k]}"/>${k === 'career' ? '<path d="M6.5 3.5v17"/>' : ''}</svg><svg class="f" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="${NAV_D[k]}" fill="${DOMC[k]}" stroke="${DOMC[k]}" stroke-width="1.4" stroke-linejoin="round"/>${k === 'career' ? `<path d="M6.5 3.5v17" stroke="${DOMC[k]}" stroke-width="2" stroke-linecap="round"/>` : ''}</svg></span>`;
+const NAV_CR_L = '<path d="M2.6 20.4 9.4 10.2l6.8 10.2z"/><path d="M14.5 16.7l2.4-3.6 5 7.3h-5.7"/><path d="M9.4 10.2V3.2l5.2 2-5.2 2"/>';   // 커리어 선 기호 = 산 + 깃발(V5 4차)
+const navSym = k => k === 'career'
+  ? `<span class="ni"><svg class="l" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_CR_L}</svg><svg class="f" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${CR_G(DOMC.career)}</svg></span>`
+  : `<span class="ni"><svg class="l" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${NAV_D[k]}"/></svg><svg class="f" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="${NAV_D[k]}" fill="${DOMC[k]}" stroke="${DOMC[k]}" stroke-width="1.4" stroke-linejoin="round"/></svg></span>`;
 const SYM = k => `<svg class="sym" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">${symShape(k, 12, 12, 10, DOMC[k])}</svg>`;
 /* 세 개념 카드 그림 — 같은 바탕(남색 우주·옅은 격자·별) 위에 각자의 기호가 빛나는 한 장 */
 function artBase(k, inner, f) {   // 71차: f = 떠 있는 모양(갤럭시 화면 이용 가이드) — 남색 배경판 · 격자 · 그림 속 별 없이 기호 · 빛 · 궤도만
@@ -750,17 +754,27 @@ function bindIntro() { const x = document.getElementById('introX'); if (x) x.onc
 
 /* ---------- 위쪽 바 · 왼쪽 메뉴 ---------- */
 const SECTION = { galaxy: 'galaxy', guest: 'home', home: 'home', contents: 'contents', c: 'contents', skills: 'skills', careers: 'careers', myclass: 'myclass', premium: 'premium' };
+/* V5 3차: 위쪽 바 'HU Plus' = 오른쪽 아래 화살표로 펼치는 메뉴 — HU+ 구독 서비스 2개(휴넷CEO · 리더십저니, PLUS)를 새 창으로. 항목 오른쪽 ↗ = 새 창 */
+const tplusHTML = () => `<div class="pc tplus"><button type="button" class="tplus-b" data-tplus aria-haspopup="true" aria-expanded="false">HU Plus${I.down}</button><div class="tplus-pop" role="menu" hidden><p class="tplus-h">HU+ 구독 서비스</p>${PLUS.map(p => `<a class="tplus-i hp-${p.k}" role="menuitem" href="${p.url}" target="_blank" rel="noopener noreferrer" title="${p.name}(새 창)"><span class="hp-logo">${HUNET_MARK}</span><span class="tplus-t"><b>${p.name}</b><small>${p.tag}</small></span><span class="tplus-o">${I.out}</span></a>`).join('')}</div></div>`;
+const tplusSet = (w, open) => { w.classList.toggle('on', open); w.querySelector('.tplus-pop').hidden = !open; w.querySelector('[data-tplus]').setAttribute('aria-expanded', open); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-tplus]'); const w = document.querySelector('.tplus');
+  if (b) { tplusSet(b.parentElement, !b.parentElement.classList.contains('on')); return; }
+  if (w && w.classList.contains('on') && (!w.contains(e.target) || e.target.closest('.tplus-i'))) tplusSet(w, false);
+});
+document.addEventListener('keydown', e => { const w = document.querySelector('.tplus.on'); if (e.key === 'Escape' && w) { tplusSet(w, false); w.querySelector('[data-tplus]').focus(); } });
+
 function renderChrome(page) {
   const authed = S.auth, on = SECTION[page] || '';
   const now = new Date(), hhmm = now.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
   document.getElementById('top').innerHTML = `<a class="brand" href="#${authed ? 'home' : 'guest'}"><i>HU</i><b>HUNET<br>UNIVERSITY</b></a>
     <label class="tsearch">${I.search}<input id="gq" placeholder="원하는 콘텐츠를 검색해 보세요" autocomplete="off" value="${page === 'search' ? esc(S.q) : ''}"><div class="ac-box" id="acBox"></div></label><button class="tcancel" data-mcancel>취소</button>
-    <div class="tright"><a class="pc" href="javascript:void 0">HU Plus</a><a class="pc" href="javascript:void 0">기업교육 ↗</a><button class="tm" data-msearch aria-label="검색">${I.search}</button>${authed ? `<button class="tm" data-mpanel="noti" aria-label="알림">${navIco('bell')}<em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em></button><button class="tm tm-av" data-mdash aria-label="마이클래스"><img src="${AV}" alt=""></button>` : `<a class="btn ink sm" href="#login">로그인</a>`}</div>`;   // 비로그인: 로그인 버튼이 맨 오른쪽
+    <div class="tright">${tplusHTML()}<a class="pc" href="javascript:void 0">기업교육 ↗</a><button class="tm" data-msearch aria-label="검색">${I.search}</button>${authed ? `<button class="tm" data-mpanel="noti" aria-label="알림">${navIco('bell')}<em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em></button><button class="tm tm-av" data-mdash aria-label="마이클래스"><img src="${AV}" alt=""></button>` : `<a class="btn ink sm" href="#login">로그인</a>`}</div>`;   // 비로그인: 로그인 버튼이 맨 오른쪽
   // 63차: 왼쪽 메뉴(모바일 아래 메뉴)에서 커리어 · 스킬을 뺌 — 스킬 · 커리어 상세는 스킬 갤럭시 패널 · 홈 · 검색 · 상세 페이지 안 링크로 들어감(목록 화면 #skills · #careers는 그대로 있음)
   // 64차: 홈을 빼고(로고가 홈) 맨 위에 '갤럭시'(#galaxy — 콘텐츠 칸을 스킬 갤럭시로 채운 화면). 마이클래스는 왼쪽 메뉴에서 빼고(맨 위 프로필이 마이클래스) 모바일 아래 메뉴에만(.mo)
   const nav = [['galaxy', '#galaxy', 'orbit', '갤럭시'], ['contents', '#contents', 'play', '콘텐츠'], ['myclass', authed ? '#myclass' : '#login', 'myclass', '마이클래스'], ['premium', '#premium', 'premium', '프리미엄']];
   document.getElementById('lnb').innerHTML = `<div class="lp on ${lpCur() ? 'cur' : ''}"><button class="lp-btn" id="lpBtn" aria-label="${authed ? '마이클래스' : '로그인'}"><img class="lp-av" src="${authed ? AV : AV_DEF}" alt="">${authed ? '' : '<span>로그인</span>'}</button></div>` + nav.map(([k, h, icn, l], i) => { const d = NAVDOM[k]; return `<a href="${h}" class="${on === k ? 'on' : ''} ${k === 'premium' ? 'pc' : k === 'myclass' ? 'mo' : ''}" ${d ? `data-dom="${d}"` : ''}>${d ? navSym(d) : navIco(icn)}<span>${l}</span></a>`; }).join('') + (authed ? `<hr><a class="pc ${page === 'noti' ? 'on' : ''}" href="#noti" data-panel="noti">${navIco('bell')}<span>알림</span><em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em></a><a class="pc ${page === 'settings' ? 'on' : ''}" href="#settings" data-panel="set">${navIco('gear')}<span>설정</span></a>` : '')   // 104차: 알림 · 설정은 로그인한 뒤에만
-    + `<a class="pc lnb-cs" href="javascript:void 0" data-cs>${navIco('cs')}<span>고객<br>행복센터</span></a>`;   // 108차: 맨 아래 고정 고객행복센터
+    + `<a class="pc lnb-cs" href="https://www.hunet.co.kr/CustomerCenter/Index" target="_blank" rel="noopener noreferrer" title="고객행복센터(새 창)">${navIco('cs')}<span>고객<br>행복센터</span></a>`;   // 108차: 맨 아래 고정 고객행복센터
   document.querySelectorAll('.lnb [data-panel]').forEach(a => a.onclick = e => { e.preventDefault(); openPanel(a.dataset.panel); });
   if (page === 'galaxy' && vp() !== 'mo') {   // 71차: 갤럭시 화면에서는 왼쪽 메뉴 뒤에도 갤럭시와 같은 흘러가는 별(밀도는 넓이에 맞춰, 큰 구 윤곽선 없이) — 메뉴까지 갤럭시의 한 영역처럼
     const lnb = document.getElementById('lnb'); lnb.insertAdjacentHTML('afterbegin', '<canvas class="au-sky lnb-sky" aria-hidden="true"></canvas>');
@@ -831,7 +845,7 @@ function levelHTML() {   // 레벨은 없애고 '나의 스킬 포인트' + 같�
 /* 스킬 갤럭시에서 지금 고른 노드 — 홈에서는 갤럭시를 누를 때마다 바뀌고, 다른 화면에서는 마지막으로 본 곳 */
 const GX_DOM = { skill: '스킬', career: '커리어', content: '콘텐츠', me: '나 · 목표' };
 const idDom = id => id === 'me' ? 'me' : { s: 'skill', c: 'career', k: 'content' }[String(id).replace(/^x/, '')[0]] || 'skill';   // 갤럭시 노드 id: s·c·k(확장 노드는 앞에 x)
-const domIco = (dom, sz = 20) => { const k = dom === 'me' ? 'career' : dom; return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true"><path d="${NAV_D[k]}" fill="${DOMC[k]}" stroke="${DOMC[k]}" stroke-width="1.4" stroke-linejoin="round"/>${k === 'career' ? `<path d="M6.5 3.5v17" stroke="${DOMC[k]}" stroke-width="2" stroke-linecap="round"/>` : ''}</svg>`; };   // 콘텐츠 = 재생 · 커리어 = 깃발 · 스킬 = 번개
+const domIco = (dom, sz = 20) => { const k = dom === 'me' ? 'career' : dom; if (k === 'career') return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true">${CR_G(DOMC.career)}</svg>`; return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true"><path d="${NAV_D[k]}" fill="${DOMC[k]}" stroke="${DOMC[k]}" stroke-width="1.4" stroke-linejoin="round"/></svg>`; };   // 콘텐츠 = 재생 · 커리어 = 산 + 깃발(V5 4차) · 스킬 = 번개
 function gxNowHTML() {
   const c = GX.cur, live = (current[0] === 'home' || current[0] === 'guest') && !!document.querySelector('#gx iframe');
   const head = `<div class="lbl">스킬 갤럭시${live ? '<em class="live">연동 중</em>' : `<a class="lk" href="#${S.auth ? 'home' : 'guest'}">홈에서 열기 ›</a>`}</div>`;
@@ -1871,35 +1885,466 @@ function skyRun(cv, o = {}) {   // 71차: o.n = 별 개수(기본 300), o.net = 
 }
 /* ---------- [E02] 로그인 · 온보딩 · 마이커리어 · 홈 만들기 — 왼쪽 갤럭시 그림 + 오른쪽 입력의 두 칸 화면 ---------- */
 const AU_STEPS = ['로그인', '시작하기', '마이커리어', '내 갤럭시'];
-const auLogo = `<a class="au-logo" href="#guest" aria-label="비로그인 홈으로"><i>HU</i><span>HUNET<br>UNIVERSITY</span></a>`;
 function authShell(step, inner) {
   requestAnimationFrame(skyMount);
   return `<div class="au"><aside class="au-side"><canvas class="au-sky" aria-hidden="true"></canvas><div class="au-art">${gxGuestArt()}</div>
     <div class="au-copy"><span class="au-eb">Skill Galaxy</span><b>배운 만큼 성장이<br>눈에 보이는 HU</b><p>목표 커리어를 정하면 필요한 스킬과 콘텐츠가<br>하나의 지도로 이어져요.</p></div>
     </aside>
-    <section class="au-main"><div class="au-card">${auLogo}${inner}</div></section></div>`;
+    <section class="au-main"><div class="au-card">${inner}</div></section></div>`;
 }
-const auEmblem = `<svg class="au-emb" viewBox="0 0 120 72" aria-hidden="true"><g stroke="#C9CBD3" stroke-width="1.2"><path d="M60 36L24 18M60 36L98 20M60 36L92 58"/></g>${symShape('skill', 24, 18, 11, DOMC.skill)}${symShape('content', 98, 20, 10, DOMC.content)}${symShape('career', 92, 58, 10, DOMC.career)}<circle cx="60" cy="36" r="16" fill="#171719"/><circle cx="60" cy="36" r="22" fill="none" stroke="#171719" stroke-opacity=".12"/><text x="60" y="41" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="SUIT Variable, Pretendard, sans-serif">HU</text></svg>`;
-function renderLogin() {
-  view.innerHTML = authShell(0, `<h1>다시 만나서 반가워요</h1><p class="sub">휴넷 계정으로 로그인하고 나의 스킬 갤럭시를 이어 가세요.</p>
-    <div class="fld"><label><small>이메일 또는 기존 휴넷 아이디</small><input value="hunet1234" aria-label="이메일 또는 기존 휴넷 아이디"></label><label><small>비밀번호</small><input type="password" value="demo-pass" aria-label="비밀번호"></label></div>
-    <div class="lrow"><span class="chk"><i>✓</i>이메일 저장</span><a href="javascript:void 0">비밀번호 재설정</a></div>
-    <button class="btn au-go" id="loginGo">로그인</button>
-    <p class="alt">아직 HU 계정이 없나요? <a href="javascript:void 0">회원가입</a></p>
-    <p class="note">프로토타입이라 실제 로그인은 하지 않아요.</p>`);
-  document.getElementById('loginGo').onclick = () => { S.auth = true; S.dash = 'open'; saveDash(); go('onboard'); };
+/* 온보딩 혜택 아이콘 = 갤럭시 세 갈래 기호 그대로(스킬 = 주황 육각형 · 콘텐츠 = 초록 동그라미 · 커리어 = 파랑 둥근 네모, 흰 기호)
+   눈으로 같은 크기(사용자 지정): 동그라미 지름 32 · 육각형 높이 32(+테두리) · 네모 한 변 31 — 육각형이 크고 네모가 작아 보이던 것을 맞춤 */
+const AU_R = { content: 16, skill: 16, career: 17.2 };
+const auSym = k => `<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">${symShape(k, 20, 20, AU_R[k], DOMC[k])}</svg>`;
+/* V5 4차: 로그인 = ① 방법 고르기(간편 로그인 동그라미 4개 + 이메일) → 간편 로그인은 바로 온보딩,
+   ② 이메일은 한 화면에 한 가지씩 묻는 단계(#login/email): 이메일 → (회원) 비밀번호 → 로그인 / (처음) 이름 → 비밀번호 만들기 → 약관 동의 → 가입.
+   새 칸은 위에 열리고 앞에서 입력한 칸은 아래에 남는다(누르면 그 단계로). 시안: LG_MEMBERS에 있는 이메일·아이디 = 기존 회원 */
+const LG_SNS = [
+  ['kakao', '카카오', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.6c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.5.4l4-2.7c.5.1 1 .1 1.5.1 5.3 0 9.6-3.4 9.6-7.6S17.3 3.6 12 3.6z"/></svg>'],
+  ['naver', '네이버', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14.6 12.5 9.2 4.8H4.8v14.4h4.6v-7.7l5.4 7.7h4.4V4.8h-4.6z"/></svg>'],
+  ['apple', '애플', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 12.6c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.1 0 1.6-.7 2.9-.7 1.4 0 1.8.7 3 .7 1.2 0 2-1.1 2.7-2.2.9-1.2 1.2-2.4 1.2-2.5 0 0-2.4-.9-2.5-3.6zM14.2 5.9c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.2z"/></svg>'],
+  ['google', '구글', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.7 19.8 8.1 22 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1C2.4 8.8 2 10.4 2 12s.4 3.2 1.1 4.6z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 3 14.7 2 12 2 8.1 2 4.7 4.2 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>']];
+const LG_MEMBERS = ['kim.hunet@example.com', 'hunet1234'];
+const LG_AGREE = [['req', '휴넷 유니버시티 이용약관'], ['req', '개인정보 수집 · 이용 동의'], ['req', '만 14세 이상이에요'], ['opt', '마케팅 정보 수신 동의(이메일 · 문자)']];
+/* 약관 보기(동의 단계 항목 오른쪽 ›): 필터 창과 같은 틀(.flt-ov · .flt — PC 가운데 창, 모바일 아래에서 올라오는 시트) + 약관 본문(더미 문구).
+   아래 [동의하기] = 그 항목을 체크하고 닫음(이미 체크했으면 [확인]). 닫기 · 바깥 · Esc는 체크를 바꾸지 않음. 문서가 없는 '만 14세 이상'에는 › 없음 */
+const LG_DOC_DATE = '2026년 12월 1일';
+const lgA = (h, ...b) => `<h3>${h}</h3>${b.join('')}`, lgP = t => `<p>${t}</p>`, lgOL = a => `<ol>${a.map(x => `<li>${x}</li>`).join('')}</ol>`;
+const LG_DOC = {
+  '휴넷 유니버시티 이용약관':
+    lgA('제1조 (목적)', lgP('이 약관은 주식회사 휴넷(이하 "회사")이 제공하는 휴넷 유니버시티 및 관련 서비스(이하 "서비스")의 이용과 관련하여 회사와 회원 사이의 권리, 의무, 책임 사항과 그 밖에 필요한 사항을 정하는 것을 목적으로 합니다.'))
+    + lgA('제2조 (용어의 정의)', lgOL(['"회원"이란 이 약관에 동의하고 회사와 서비스 이용계약을 맺은 사람을 말합니다.', '"콘텐츠"란 회사가 서비스에서 제공하는 강의 영상, 학습 자료, 퀴즈 등 모든 정보를 말합니다.', '"멤버십"이란 정해진 기간 동안 회사가 정한 콘텐츠를 이용할 수 있는 유료 이용권을 말합니다.', '"스킬"이란 회원이 콘텐츠를 학습하며 쌓은 역량을 서비스 기준에 따라 나타낸 것을 말합니다.']))
+    + lgA('제3조 (약관의 게시와 개정)', lgOL(['회사는 이 약관을 회원이 쉽게 알 수 있도록 서비스 화면에 게시합니다.', '회사는 관련 법령을 위반하지 않는 범위에서 이 약관을 개정할 수 있습니다.', '약관을 개정할 때에는 적용일과 개정 사유를 밝혀 적용일 7일 전부터 공지합니다. 다만 회원에게 불리하게 바뀌는 경우에는 30일 전부터 공지합니다.']))
+    + lgA('제4조 (이용계약의 성립)', lgOL(['이용계약은 가입 신청자가 이 약관에 동의하고 가입을 신청한 뒤 회사가 이를 승낙하면 성립합니다.', '회사는 다른 사람의 정보를 쓰거나 사실과 다른 정보를 적은 경우, 만 14세 미만인 경우에는 승낙하지 않거나 나중에 이용계약을 해지할 수 있습니다.']))
+    + lgA('제5조 (회원 정보의 변경)', lgP('회원은 마이클래스의 회원정보에서 언제든지 자신의 정보를 보고 고칠 수 있습니다. 닉네임은 다른 회원에게 불쾌감을 주지 않는 범위에서 자유롭게 정할 수 있습니다.'))
+    + lgA('제6조 (서비스의 제공)', lgOL(['회사는 회원에게 학습 콘텐츠, 스킬 갤럭시 등 학습 현황과 스킬 분석, 수료증 · 증명서 발급, 그 밖에 회사가 정하는 서비스를 제공합니다.', '서비스는 연중무휴 하루 24시간 제공을 원칙으로 합니다. 다만 시스템 점검 등 필요한 경우에는 미리 알리고 잠시 중단할 수 있습니다.']))
+    + lgA('제7조 (회원의 의무)', lgP('회원은 다음 행위를 해서는 안 됩니다.') + lgOL(['콘텐츠를 허락 없이 복제 · 배포하거나 상업적으로 이용하는 행위', '계정을 다른 사람과 함께 쓰거나 넘겨주는 행위', '서비스 운영을 방해하는 행위']))
+    + lgA('제8조 (계약 해지)', lgP('회원은 언제든지 마이클래스의 설정에서 탈퇴를 신청할 수 있으며, 회사는 관련 법령에 따라 이를 바로 처리합니다.'))
+    + lgA('부칙', lgP(`이 약관은 ${LG_DOC_DATE}부터 시행합니다.`)),
+  '개인정보 수집 · 이용 동의':
+    lgP('주식회사 휴넷(이하 "회사")은 휴넷 유니버시티 회원가입과 서비스 제공을 위해 아래와 같이 개인정보를 수집 · 이용합니다.')
+    + lgA('1. 수집 항목과 이용 목적', `<table><thead><tr><th>수집 항목</th><th>이용 목적</th><th>보유 기간</th></tr></thead><tbody>
+      <tr><td>이메일(아이디), 비밀번호, 닉네임</td><td>회원 식별, 가입 의사 확인, 로그인</td><td>회원 탈퇴 시까지</td></tr>
+      <tr><td>학습 이력, 스킬 정보</td><td>맞춤 콘텐츠 추천, 스킬 갤럭시 제공, 수료증 발급</td><td>회원 탈퇴 시까지</td></tr>
+      <tr><td>접속 기록, 기기 정보</td><td>부정 이용 방지, 서비스 안정성 확보</td><td>3개월</td></tr></tbody></table>`)
+    + lgA('2. 보유 및 이용 기간', lgP('회사는 회원 탈퇴 시 개인정보를 지체 없이 파기합니다. 다만 관련 법령에 따라 보존해야 하는 정보는 그 법령에서 정한 기간 동안 보관합니다.'))
+    + lgA('3. 동의를 거부할 권리', lgP('개인정보 수집 · 이용에 동의하지 않을 수 있습니다. 다만 필수 항목에 동의하지 않으면 회원가입을 할 수 없습니다.')),
+  '마케팅 정보 수신 동의(이메일 · 문자)':
+    lgP('회사는 아래 목적으로 광고성 정보를 보내기 위해 동의를 받습니다.')
+    + lgA('1. 이용 목적', lgP('새 콘텐츠, 이벤트, 할인 혜택 안내와 회원에게 맞춘 학습 정보 제공'))
+    + lgA('2. 수집 항목', lgP('이메일, 휴대전화 번호'))
+    + lgA('3. 받는 방법', lgP('이메일, 문자(SMS · 알림톡)'))
+    + lgA('4. 보유 기간', lgP('동의를 철회하거나 회원 탈퇴 시까지'))
+    + `<p class="note">동의하지 않아도 서비스는 그대로 이용할 수 있어요. 동의한 뒤에도 설정의 알림 받기에서 언제든지 철회할 수 있어요.</p>`
+};
+function lgDoc(i) {
+  const L = S.lg, [t, n] = LG_AGREE[i], body = LG_DOC[n]; if (!body) return;
+  const o = document.createElement('div'); o.id = 'lgDocOv'; o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt lg-doc" role="dialog" aria-modal="true" aria-labelledby="lgDocT">
+    <header class="flt-h"><b id="lgDocT">${n}</b><button class="flt-x" data-dclose aria-label="닫기">${I.x}</button></header>
+    <div class="flt-b lg-doc-b" tabindex="0"><p class="lg-doc-meta"><em class="${t}">${t === 'req' ? '필수' : '선택'}</em><span>시행일 ${LG_DOC_DATE}</span></p>${body}</div>
+    <footer class="flt-f"><button class="btn ink" data-dok>${L.agree[i] ? '확인' : '동의하기'}</button></footer></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock');
+  const key = e => {
+    if (e.key === 'Escape') return close(false);
+    if (e.key !== 'Tab') return;   // 창 안에서만 돌게
+    const f = [...o.querySelectorAll('button, [tabindex="0"]')], a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  };
+  const close = ok => {
+    if (ok) L.agree[i] = true;
+    o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key);
+    lgDraw(false); const v = document.querySelector(`[data-lgview="${i}"]`); if (v) v.focus();
+  };
+  o.onclick = e => { if (e.target === o) close(false); };
+  o.querySelector('[data-dclose]').onclick = () => close(false);
+  o.querySelector('[data-dok]').onclick = () => close(true);
+  document.addEventListener('keydown', key);
+  requestAnimationFrame(() => o.querySelector('[data-dclose]').focus());
+}
+/* 이메일 저장(로그인 정책서 §2 「아이디 저장」 체크박스 · 기본 해제, §4-4 저장하면 다음에 이메일을 채워 둠).
+   켜고 로그인 · 가입을 마치면 이 브라우저에 저장, 끄고 마치면 지움 */
+const LG_SAVE_KEY = 'hu-v5-saveid';
+const lgSaved = () => { try { return localStorage.getItem(LG_SAVE_KEY) || ''; } catch (e) { return ''; } };
+function lgSaveId() { const L = S.lg; try { if (L.saveId) localStorage.setItem(LG_SAVE_KEY, L.email.trim()); else localStorage.removeItem(LG_SAVE_KEY); } catch (e) {} }
+const lgFresh = () => { const sv = lgSaved(); return { step: 'email', email: sv, saveId: !!sv, nick: '', nickEd: false, pw: '', jvMail: '', agree: LG_AGREE.map(([t]) => t === 'req') }; };
+S.lg = lgFresh();
+const LG_STEP = {   // 제목 · 열린 칸(위부터) · 도움말 · 버튼 · 이전 단계
+  email: { t: '이메일을 입력해 주세요', f: ['email'], go: '다음', back: null },
+  pw: { t: '비밀번호를 입력해 주세요', f: ['pw', 'email'], go: '로그인', back: 'email' },
+  // 처음 온 사람: 이메일 → 이메일 인증(인증번호 6자리) → 비밀번호 만들기 → 닉네임 → 동의(계정 정보 먼저, 프로필은 그다음)
+  newpw: { t: '사용할 비밀번호를<br>만들어 주세요', f: ['pw', 'email'], go: '다음', back: 'email' },   // 이메일 인증(verify, rsDraw가 그림)을 마친 뒤
+  nick: { t: '닉네임을 정해 주세요', d: '휴넷 유니버시티에서 나를 나타내는 이름이에요.', f: ['nick', 'pw', 'email'], go: '다음', back: 'newpw' },
+  agree: { t: '서비스 이용에 꼭 필요한<br>동의만 추렸어요', f: [], go: '동의하고 가입하기', back: 'nick' }
+};
+const LG_F = { email: ['이메일 또는 기존 휴넷 아이디', 'email', 'username', '이메일을 입력해 주세요'], nick: ['닉네임', 'text', 'nickname', '닉네임'], pw: ['비밀번호', 'password', 'current-password', '비밀번호'] };
+const LG_FSTEP = { email: 'email', nick: 'nick', pw: 'newpw' };   // 아래에 남은 칸을 누르면 돌아갈 단계
+/* 닉네임(회원가입 정책서 §4-1 · §4-5): 들어오면 자동으로 채움 = 형용사 + 명사(2자) + 네 자리 숫자(1000~9999), 10자 이하.
+   [다시 만들기]로 새로 뽑거나 직접 고쳐 씀. 직접 고치면 2~10자 · 완성형 한글 · 영문 · 숫자만(공백 · 기호 · 자음/모음 단독 불가) · 금칙어를 바로 확인.
+   자동 생성값은 확인을 마친 상태로 시작(안내 문구 없음). 중복 확인은 서버 몫 */
+const NICK_ADJ = '행복한 성실한 든든한 씩씩한 슬기로운 용감한 따뜻한 재빠른 반짝이는 부지런한 명랑한 상냥한 다정한 정직한 친절한 의젓한 꿋꿋한 야무진 똑똑한 지혜로운 자유로운 평화로운 향기로운 눈부신 빛나는 귀여운 상큼한 산뜻한 포근한 넉넉한 듬직한 차분한 활기찬 해맑은'.split(' ');
+const NICK_NOUN = '판다 펭귄 수달 고래 토끼 사슴 기린 오리 사자 표범 비버 낙타 해마 담비 거북 나비 참새 까치 악어 상어 치타 잉어 거위 새우 벌새 물범 매미 여치 반디 개미 물소'.split(' ');
+const NICK_BADNUM = /1818|4989|2424|4444|69/, NICK_BAN = ['admin', '관리자', 'hu운영팀', '운영자'];
+const lgPick = a => a[Math.floor(Math.random() * a.length)];
+function lgNickGen(prev) { let n; do { let d; do d = String(1000 + Math.floor(Math.random() * 9000)); while (NICK_BADNUM.test(d)); n = lgPick(NICK_ADJ) + lgPick(NICK_NOUN) + d; } while (n === prev || n.length > 10); return n; }
+const lgNickMsg = v => /[^가-힣A-Za-z0-9]/.test(v) ? '닉네임에 사용할 수 없는 문자가 있어요. (한글·영문·숫자만)' : v.length < 2 ? '닉네임은 2자 이상이어야 해요.' : NICK_BAN.some(w => v.toLowerCase().includes(w)) ? '사용할 수 없는 닉네임이에요.' : '';
+const lgPwOk = v => v.length >= 8 && /[A-Za-z]/.test(v) && /\d/.test(v);
+/* 비밀번호 보기/숨기기(로그인 정책서 §2 · §4-1): 처음엔 가림(눈에 사선) → 누르면 글자가 보임(눈) */
+const LG_EYE = [ic('<path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/>', 18),
+  ic('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', 18)];
+const LG_REGEN = ic('<path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>', 18);   // 닉네임 다시 만들기(새로고침, 눈 아이콘과 같은 선 · 작게)
+const LG_CLR = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>';
+/* 로그인 정책서 §4-2: @가 있으면 이메일 형식(로컬부@도메인)이 맞아야 [다음]이 켜지고, 틀리면 칸 아래에 알린다(서버 호출 없음).
+   @가 없으면 기존 휴넷 아이디(HU 회원 전환 플로우 §4-1 — 한 칸 입력)로 본다 */
+const lgIdOk = v => { v = v.trim(); return v.includes('@') ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : /^\S+$/.test(v); };
+const lgIdBad = v => v.trim().includes('@') && !lgIdOk(v);
+const lgCan = () => { const L = S.lg; return L.step === 'email' ? lgIdOk(L.email) : L.step === 'pw' ? !!L.pw : L.step === 'nick' ? !lgNickMsg(L.nick) && L.nick.length <= 10 : L.step === 'newpw' ? lgPwOk(L.pw) : L.agree.every((on, i) => on || LG_AGREE[i][0] !== 'req'); };
+const lgChk = on => `<i class="lg-ck ${on ? 'on' : ''}">${ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 20)}</i>`;
+/* 최근 로그인(추가 제안): 이 브라우저에서 마지막으로 로그인 · 가입한 방법을 기억해 방법 고르기 화면에 '최근 로그인' 말풍선으로 표시
+   — 이메일 찾기 대신, SNS로 했는지 이메일로 했는지 헷갈리는 경우를 풀어 줌. 값 = 카카오 · 네이버 · 애플 · 구글 · 이메일 */
+const LG_LAST_KEY = 'hu-v5-lastlogin';
+const lgLast = () => { try { return localStorage.getItem(LG_LAST_KEY) || ''; } catch (e) { return ''; } };
+const lgLastTag = '<em class="lg-last" aria-hidden="true">최근 로그인</em>';
+function lgDone(how, via) { try { localStorage.setItem(LG_LAST_KEY, via); } catch (e) {} S.auth = true; S.dash = 'open'; saveDash(); toast(how); S.lg = lgFresh(); go('onboard'); }
+function renderLogin(arg) {
+  if (arg !== 'email') {   // ① 방법 고르기
+    S.lg = lgFresh(); const last = lgLast() || '카카오';   // 기록이 없어도 늘 한 곳에 표시(개발 참고용 기본값 = 카카오)
+    view.innerHTML = authShell(0, `<div class="lg lg-pick"><h1>휴넷 유니버시티에<br>오신 것을 환영해요</h1><p class="sub">로그인과 회원가입을 한 번에 할 수 있어요.<br>기존 휴넷 회원은 이메일로 전환해요.</p>
+      <ul class="lg-sns">${LG_SNS.map(([k, n, svg]) => `<li><button type="button" class="lg-sb" data-lgsns="${n}" aria-label="${n}로 계속하기${last === n ? ' (최근 로그인)' : ''}">${last === n ? lgLastTag : ''}<span class="lg-${k}">${svg}</span><b>${n}</b></button></li>`).join('')}</ul>
+      <div class="lg-or"><span>또는</span></div>
+      <a class="lg-pill" href="#login/email"${last === '이메일' ? ' aria-label="이메일로 계속하기 (최근 로그인)"' : ''}>이메일로 계속하기${last === '이메일' ? lgLastTag : ''}</a>
+      <div class="lg-foot"><a href="#guest">로그인 없이 둘러보기</a></div></div>`);
+    view.querySelector('.au-card').classList.add('lg-c');
+    view.querySelectorAll('[data-lgsns]').forEach(b => b.onclick = () => lgDone(`${b.dataset.lgsns}로 로그인했어요`, b.dataset.lgsns));
+    return;
+  }
+  view.innerHTML = authShell(0, '<div class="lg lg-step" id="lgStep"></div>');
+  view.querySelector('.au-card').classList.add('lg-s');
+  lgDraw(true);
+}
+function lgDraw(focus) {
+  const el = document.getElementById('lgStep'); if (!el) return;
+  clearInterval(RS_T); if (S.lg.step !== 'pw') S.lg.pwNew = false;   // 비밀번호를 바꾼 직후 안내는 비밀번호 단계에서만
+  if (typeof dnSync === 'function' && document.getElementById('dn')) dnSync();
+  if (S.lg.step.startsWith('rs') || S.lg.step.startsWith('fd') || S.lg.step === 'verify') return rsDraw(el, focus);   // 인증번호 · 비밀번호 재설정 · 기존 계정 찾기 단계는 따로 그림
+  const L = S.lg, st = LG_STEP[L.step];
+  const field = (k, i) => { const [lab0, type, ac, ph0] = LG_F[k], cur = i === 0, to = !cur && LG_FSTEP[k]; const v = k === 'pw' && !cur ? '••••••••' : L[k];
+    const nw = k === 'pw' && cur && L.pwNew, lab = nw ? '새 비밀번호' : lab0, ph = nw ? '새 비밀번호' : ph0;   // 재설정 완료 → 새 비밀번호로 로그인
+    const clr = `<button type="button" class="lg-clr" data-lgclr aria-label="${lab} 지우기" ${v ? '' : 'hidden'}>${LG_CLR}</button>`;   // 값이 있을 때만 맨 오른쪽 X
+    if (k === 'pw' && cur) return `<div class="lg-f cur lg-pw"><small id="lgPwLab">${lab}</small><div class="lg-nrow"><input data-lgin="pw" type="password" autocomplete="${L.step === 'newpw' ? 'new-password' : ac}" aria-labelledby="lgPwLab"${L.step === 'pw' ? ' aria-describedby="lgPwErr"' : ''} placeholder="${ph}" value="${esc(v)}"><button type="button" class="lg-eye" data-lgeye aria-label="비밀번호 보기" aria-pressed="false">${LG_EYE[0]}</button>${clr}</div>${L.step === 'pw' ? '<span class="lg-err" id="lgPwErr" role="alert" hidden>이메일 또는 비밀번호가 올바르지 않아요.</span>' : ''}${L.step === 'newpw' ? `<p class="lg-rule ${lgPwOk(L.pw) ? 'ok' : ''}" id="lgRule">${ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 16)}영문과 숫자를 섞어 8자 이상</p>` : ''}</div>`;
+    if (k === 'email' && cur) return `<div class="lg-f cur lg-id"><small id="lgIdLab">${lab}</small><div class="lg-nrow"><input data-lgin="email" type="${type}" autocomplete="${ac}" autocapitalize="none" spellcheck="false" aria-labelledby="lgIdLab" aria-describedby="lgErr" placeholder="${ph}" value="${esc(v)}">${clr}</div><span class="lg-err" id="lgErr" role="alert" hidden>올바른 이메일 형식이 아니에요.</span></div>`;
+    if (k === 'nick' && cur) return `<div class="lg-f cur lg-nick"><small id="lgNickLab">${lab}</small><div class="lg-nrow">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', 20)}<input data-lgin="nick" type="text" maxlength="10" autocomplete="${ac}" autocapitalize="none" spellcheck="false" aria-labelledby="lgNickLab" aria-describedby="lgNickMsg" placeholder="${ph}" value="${esc(v)}"><button type="button" class="lg-eye lg-regen" data-lgregen aria-label="닉네임 다시 만들기" title="다시 만들기">${LG_REGEN}</button></div>
+      <div class="lg-nmeta"><span class="lg-nmsg" id="lgNickMsg" aria-live="polite"></span><span class="lg-ncnt" id="lgNickCnt">${v.length}/10</span></div></div>`;
+    return `<label class="lg-f ${cur ? 'cur' : 'prev'}" ${to ? `data-lgto="${to}"` : ''}><small>${lab}</small><input ${cur ? `data-lgin="${k}"` : 'readonly tabindex="-1"'} type="${cur ? type : 'text'}" autocomplete="${ac}" placeholder="${ph}" value="${esc(v)}"></label>`; };
+  const save = L.step === 'pw' ? `<button type="button" class="lg-save" data-lgsave role="checkbox" aria-checked="${L.saveId}">${lgChk(L.saveId)}<span>이메일 저장</span></button>` : '';
+  const agree = L.step === 'agree' ? `<div class="lg-ag"><button type="button" class="lg-all" data-lgall>${lgChk(L.agree.every(Boolean))}<b>모두 동의하기</b></button>
+    <ul>${LG_AGREE.map(([t, n], i) => `<li><button type="button" class="lg-ai" data-lgag="${i}">${lgChk(L.agree[i])}<em class="${t}">${t === 'req' ? '필수' : '선택'}</em><span>${n}</span></button>${LG_DOC[n] ? `<button type="button" class="lg-view" data-lgview="${i}" aria-label="${n} 보기">${I.right}</button>` : ''}</li>`).join('')}</ul></div>` : '';
+  // 비밀번호 단계: [이메일 저장] 왼쪽 · '비밀번호를 잊으셨나요?' 오른쪽 한 줄 → 그 아래 [로그인](저장 여부를 로그인과 함께 정함)
+  const sub = L.step === 'pw' ? `<div class="lg-sub">${save}${L.pwNew ? '' : '<button type="button" class="lg-lnk" data-lgreset>비밀번호를 잊으셨나요?</button>'}</div>` : '';   // 비밀번호 단계에만(가입인지 로그인인지 정해진 뒤 — 일반 로그인 흐름과 같게), 누르면 비밀번호 재설정
+  el.innerHTML = `<button type="button" class="lg-back" data-lgback aria-label="이전 단계">${I.left}</button>
+    <h1>${L.pwNew ? '비밀번호가 변경됐어요' : st.t}</h1>${L.pwNew ? '<p class="lg-desc">새 비밀번호로 다시 로그인해 주세요.</p>' : st.d ? `<p class="lg-desc">${st.d}</p>` : ''}${agree}
+    <div class="lg-fs">${st.f.map(field).join('')}</div>
+    ${st.help ? `<p class="lg-help">${st.help}</p>` : ''}${sub}
+    <button type="button" class="btn au-go lg-next" id="lgNext" ${lgCan() ? '' : 'disabled'}>${st.go}</button>`;
+  const inp = el.querySelector('[data-lgin]');
+  if (inp) {
+    const errEl = document.getElementById('lgErr');
+    const showErr = on => { if (!errEl) return; if (on) { errEl.textContent = '올바른 이메일 형식이 아니에요.'; errEl.dataset.k = ''; } errEl.hidden = !on; inp.closest('.lg-f').classList.toggle('err', on); };
+    const clr = el.querySelector('[data-lgclr]');
+    inp.oninput = () => { L[inp.dataset.lgin] = inp.value; document.getElementById('lgNext').disabled = !lgCan(); const r = document.getElementById('lgRule'); if (r) r.classList.toggle('ok', lgPwOk(L.pw)); if (errEl && !errEl.hidden && (errEl.dataset.k === 'id' || !lgIdBad(L.email))) showErr(false); const pe = document.getElementById('lgPwErr'); if (pe && !pe.hidden) { pe.hidden = true; inp.closest('.lg-f').classList.remove('err'); } if (clr) clr.hidden = !inp.value; };
+    if (clr) {   // X = 칸을 한 번에 비움(누를 때 칸에서 포커스가 빠지지 않게)
+      clr.onmousedown = e => e.preventDefault();
+      clr.onclick = () => { inp.value = ''; inp.oninput(); showErr(false); inp.focus(); };
+    }
+    if (errEl) inp.onblur = () => showErr(lgIdBad(L.email));   // 칸을 벗어날 때 형식을 알려 줌(입력 중에는 지적하지 않음)
+    inp.onkeydown = e => { if (e.key !== 'Enter') return; if (lgCan()) lgNext(); else if (errEl) showErr(lgIdBad(L.email)); };
+    const eye = el.querySelector('[data-lgeye]');
+    if (eye) eye.onclick = () => {   // 보기 ↔ 숨기기, 커서 자리는 그대로
+      const show = inp.type === 'password', s = inp.selectionStart, e2 = inp.selectionEnd;
+      inp.type = show ? 'text' : 'password'; eye.innerHTML = LG_EYE[show ? 1 : 0];
+      eye.setAttribute('aria-pressed', String(show)); eye.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기');
+      inp.focus(); try { inp.setSelectionRange(s, e2); } catch (x) {}
+    };
+    if (inp.dataset.lgin === 'nick') {   // 닉네임: 한글 조합이 끝난 뒤에 확인, 공백 · 기호는 지우고 알림
+      const msg = document.getElementById('lgNickMsg'), cnt = document.getElementById('lgNickCnt'), nb = document.getElementById('lgNext'), regen = el.querySelector('[data-lgregen]');
+      const setMsg = (t, ok) => { msg.textContent = t; msg.className = 'lg-nmsg' + (t ? (ok ? ' ok' : ' bad') : ''); inp.closest('.lg-f').classList.toggle('err', !!t && !ok); };
+      const check = () => {
+        const raw = inp.value, kept = raw.replace(/[^가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9]/g, ''), clean = kept.slice(0, 10);   // 10자 넘는 것은 말없이 자름
+        if (clean !== raw) inp.value = clean;
+        L.nick = clean; L.nickEd = true; cnt.textContent = `${clean.length}/10`; nb.disabled = !lgCan();
+        const m = kept !== raw ? '닉네임에 사용할 수 없는 문자가 있어요. (한글·영문·숫자만)' : lgNickMsg(clean);
+        setMsg(m || '사용할 수 있는 닉네임이에요.', !m);
+      };
+      inp.oninput = e => { if (e.isComposing) { cnt.textContent = `${Math.min(inp.value.length, 10)}/10`; return; } check(); };
+      inp.addEventListener('compositionend', check);
+      if (L.nickEd) { const m = lgNickMsg(L.nick); setMsg(m || '사용할 수 있는 닉네임이에요.', !m); }
+      regen.onclick = () => {   // 연타 방지로 잠깐 잠금, 횟수 제한 없음
+        regen.disabled = true; regen.classList.remove('spin'); void regen.offsetWidth; regen.classList.add('spin'); L.nick = lgNickGen(L.nick); L.nickEd = false; inp.value = L.nick; cnt.textContent = `${L.nick.length}/10`; setMsg(''); nb.disabled = !lgCan();
+        setTimeout(() => { regen.disabled = false; }, 400);
+      };
+    }
+    if (focus !== false) requestAnimationFrame(() => { inp.focus(); const n = inp.value.length; try { inp.setSelectionRange(n, n); } catch (x) {} });
+  }
+  el.onclick = e => {
+    if (e.target.closest('[data-lgback]')) { if (st.back) { L.step = st.back; if (L.step === 'email') L.pw = ''; lgDraw(); } else go('login'); return; }
+    if (e.target.closest('#lgNext')) { lgNext(); return; }
+    const sv = e.target.closest('[data-lgsave]');
+    if (sv) { L.saveId = !L.saveId; sv.setAttribute('aria-checked', String(L.saveId)); sv.querySelector('.lg-ck').classList.toggle('on', L.saveId); return; }
+    const to = e.target.closest('[data-lgto]'); if (to) { L.step = to.dataset.lgto; if (L.step === 'email') L.pw = ''; lgDraw(); return; }
+    if (e.target.closest('[data-lgall]')) { const all = !L.agree.every(Boolean); L.agree = L.agree.map(() => all); lgDraw(false); return; }
+    const ag = e.target.closest('[data-lgag]'); if (ag) { const i = +ag.dataset.lgag; L.agree[i] = !L.agree[i]; lgDraw(false); return; }
+    const vw = e.target.closest('[data-lgview]'); if (vw) { lgDoc(+vw.dataset.lgview); return; }
+    if (e.target.closest('[data-lgreset]')) { rsStart(); return; }
+  };
+}
+function lgNext() {
+  const L = S.lg; if (!lgCan() || document.getElementById('lgNext')?.hasAttribute('aria-busy')) return;   // 보내는 중 · 로그인 중에는 Enter 연타 무시
+  if (L.step === 'email') {
+    const id = L.email.trim().toLowerCase(), member = LG_MEMBERS.includes(id);
+    if (!member && !id.includes('@')) {   // @ 없는 입력 = 기존 휴넷 아이디. 없는 아이디는 가입으로 보내지 않음(로그인 정책서 §6 「회원에 없는 아이디」)
+      const er = document.getElementById('lgErr'); if (er) { er.textContent = '찾을 수 없는 아이디예요. 회원 전환을 완료했다면 이메일로 로그인해 주세요.'; er.dataset.k = 'id'; er.hidden = false; er.closest('.lg-f').classList.add('err'); }
+      return;
+    }
+    L.pw = '';
+    if (member) { L.step = 'pw'; return lgDraw(); }
+    if (L.jvMail === id) { L.step = 'newpw'; return lgDraw(); }   // 이미 인증한 같은 이메일(뒤로 갔다 온 경우)
+    const nb = document.getElementById('lgNext'); if (nb) { nb.disabled = true; nb.setAttribute('aria-busy', 'true'); nb.textContent = '보내는 중…'; }
+    return setTimeout(() => { L.jv = {}; rsSend(L.jv); L.step = 'verify'; lgDraw(); }, 500);
+  }
+  if (L.step === 'pw') {   // 로그인 정책서 §4-3: 누르면 로딩(버튼 잠금) → 틀리면 칸 아래 인라인 오류(§6, 이메일 · 기존 아이디 공통 문구, 횟수 제한 없음)
+    const nb = document.getElementById('lgNext'), pin = document.querySelector('#lgStep [data-lgin="pw"]');
+    if (nb) { nb.disabled = true; nb.setAttribute('aria-busy', 'true'); nb.textContent = '로그인 중…'; }
+    if (pin) pin.readOnly = true;
+    return setTimeout(() => {
+      if (S.lg !== L || L.step !== 'pw') return;
+      if (lgPwOk(L.pw)) { lgSaveId(); return lgDone('로그인했어요', '이메일'); }   // 동작 메모: 가입 규칙(영문 · 숫자 8자 이상)에 맞으면 맞는 비밀번호로 봄
+      const pe = document.getElementById('lgPwErr');
+      if (pe) { pe.hidden = false; pe.closest('.lg-f').classList.add('err'); }
+      if (nb) { nb.removeAttribute('aria-busy'); nb.textContent = LG_STEP.pw.go; nb.disabled = !lgCan(); }
+      if (pin) { pin.readOnly = false; pin.focus(); pin.select(); }
+    }, 500);
+  }
+  if (L.step === 'newpw') { L.step = 'nick'; if (!L.nick) { L.nick = lgNickGen(); L.nickEd = false; } return lgDraw(); }
+  if (L.step === 'nick') { L.step = 'agree'; return lgDraw(false); }
+  lgSaveId(); NAME = L.nick || NAME; if (S.me) S.me.name = NAME; lgDone(`${NAME}님, 가입을 마쳤어요`, '이메일');
+}
+/* 비밀번호 재설정(「(완) 비밀번호 재설정」 정책서 5308219876) — 로그인 비밀번호 단계의 '비밀번호를 잊으셨나요?'로 들어옴.
+   위 탭(정책서 §2 상단 탭) 「비밀번호 재설정」 · 「기존 계정 찾기」. 모양은 로그인 단계와 같음(왼쪽 큰 제목 · 밑줄 칸 · 아래 검은 버튼 · 왼쪽 위 뒤로).
+   ① 비밀번호 재설정: 이메일 → [인증번호 보내기] → 인증번호 → 새 비밀번호 → 비밀번호 단계(변경 안내 + 이메일 · 새 비밀번호 · 이메일 저장 · 로그인, 자동 로그인 아님)
+     인증(회원가입 §4-3과 같은 패턴): 6자리 칸 · 03:00 · 6자리가 차면 바로 확인(버튼 없음) · 틀리면 (n/5) · 5회면 잠금 · 재발송 60초(보낸 뒤에만) · 재발송하면 번호 · 시간 · 횟수 초기화.
+     가입하지 않은 이메일 = 안내 모달 [다시 확인하기] [회원가입하기]. 새 비밀번호가 직전 비밀번호와 같으면 칸 아래 안내(§4-1 서버 검증).
+   ② 기존 계정 찾기(전환 전 기존 아이디 회원 · 판정은 기존 서비스 API): 아이디 찾기 · 비밀번호 찾기 × 이메일로 · 휴대폰 번호로 → [확인]
+     → 결과(아이디 = 앞 4자리만 보이게 / 비밀번호 = 임시 비밀번호를 보냈다는 안내만) → [로그인으로] = 이메일 단계(기존 아이디로 로그인 → 전환)
+   동작 메모(화면에는 안 보임): 가입한 이메일 = LG_MEMBERS, 인증번호는 아무 6자리나 통과하고 000000만 틀림, 직전 비밀번호 = RS_OLD,
+   기존 계정 찾기는 이름이 홍길동이면 일치 계정 없음 · 아이디 찾기 결과 = hunet1234 */
+var RS_T = 0;   // 인증 시간 타이머(단계를 옮기면 멈춤)
+const RS_OLD = 'hunet1234';
+const RS_STEP = {
+  verify: { t: '처음 오셨네요<br>이메일을 인증해 주세요', d: '입력하신 이메일로 인증번호 6자리를 보냈어요.', back: 'email' },   // 가입(회원가입 정책서 §4-3 이메일 인증 — 재설정과 같은 패턴)
+  rs1: { tab: 'rs1', t: '비밀번호를 재설정할<br>이메일을 입력해 주세요', d: '가입한 이메일로 인증번호를 보내 드려요.', go: '인증번호 보내기', back: 'pw' },
+  rs2: { t: '이메일로 받은<br>인증번호를 입력해 주세요', d: '입력하신 이메일로 인증번호를 보냈어요.', back: 'rs1' },
+  rs3: { t: '새 비밀번호를<br>만들어 주세요', d: '기존 비밀번호와 다른 비밀번호로 만들어 주세요.', go: '재설정 완료', back: 'rs1' },
+  fd: { tab: 'fd', t: '기존 휴넷 계정을<br>찾아 드릴게요', d: '전환 전 기존 아이디를 쓰던 회원만 이용할 수 있어요.', go: '확인', back: 'pw' },
+  fd2: { go: '로그인으로', back: 'fd' }   // 제목 · 안내는 결과에 따라(rsDraw)
+};
+const rsMailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+const rsRules = v => [['8자 이상', v.length >= 8], ['영문 포함', /[A-Za-z]/.test(v)], ['숫자 포함', /\d/.test(v)]];
+const rsPwOk = v => rsRules(v).every(([, ok]) => ok);
+const FD_ID = /^[A-Za-z0-9]{5,25}$/, FD_PRE = ['010', '011', '016', '017', '018', '019'];
+const fdFresh = () => ({ mode: 'id', via: 'mail', id: '', name: '', mail: '', pre: '010', tel: '', found: '' });
+const fdMask = s => s.slice(0, 4) + '*'.repeat(Math.max(1, s.length - 4));   // 정책서 §4-1: 앞 4자리 공개 · 그 뒤 가림(hunetuser → hune*****)
+const fdCan = () => { const F = S.lg.fd; return (F.mode === 'id' || FD_ID.test(F.id)) && !!F.name.trim() && (F.via === 'mail' ? rsMailOk(F.mail) : /^\d{7,8}$/.test(F.tel)); };   // §4-2 [확인] 활성
+const rsCan = () => { const L = S.lg, R = L.rs || {}; return L.step === 'rs1' ? rsMailOk(R.email || '') : L.step === 'rs3' ? rsPwOk(R.np || '') && R.np === R.np2 : L.step === 'fd' ? fdCan() : true; };
+const rsFreshR = L => ({ email: L.email.includes('@') ? L.email.trim() : '', code: '', tries: 0, exp: 0, cool: 0, np: '', np2: '' });
+function rsStart() { const L = S.lg; L.rsFrom = L.step; L.rs = rsFreshR(L); L.fd = fdFresh(); L.step = 'rs1'; lgDraw(); }
+function rsSend(R = S.lg.rs) { R.code = ''; R.tries = 0; R.exp = Date.now() + 180000; R.cool = Date.now() + 60000; }   // 보내기 · 다시 보내기
+const rsPwField = (k, lab, ph, extra) => `<div class="lg-f cur lg-pw"><small id="rsLab-${k}">${lab}</small><div class="lg-nrow"><input data-rs="${k}" type="password" maxlength="32" autocomplete="new-password" aria-labelledby="rsLab-${k}" placeholder="${ph}" value="${esc(S.lg.rs[k])}"><button type="button" class="lg-eye" data-lgeye aria-label="비밀번호 보기" aria-pressed="false">${LG_EYE[0]}</button><button type="button" class="lg-clr" data-lgclr aria-label="${lab} 지우기" ${S.lg.rs[k] ? '' : 'hidden'}>${LG_CLR}</button></div>${extra}</div>`;
+function rsDraw(el, focus) {
+  const L = S.lg; if (!L.rs) L.rs = rsFreshR(L); if (!L.fd) L.fd = fdFresh();
+  const R = L.rs, F = L.fd, O = L.step === 'verify' ? L.jv : R, st = RS_STEP[L.step];   // O = 인증번호 상태(가입 인증 · 재설정)
+  const ruleList = () => rsRules(R.np).map(([t, ok]) => `<li class="${ok ? 'ok' : ''}">${ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 16)}${t}</li>`).join('');
+  const otp = (mail, to, login) => `<div class="lg-fs"><div class="lg-f cur rs-code"><small id="rsCodeLab">인증번호</small>
+        <div class="rs-otp" role="group" aria-labelledby="rsCodeLab">${[0, 1, 2, 3, 4, 5].map(i => `<input class="rs-c" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="${i ? 'off' : 'one-time-code'}" aria-label="인증번호 ${i + 1}번째 자리">`).join('')}</div>
+        <div class="rs-meta"><span class="rs-time" id="rsTime" aria-live="off"></span><button type="button" class="rs-resend" id="rsResend"></button></div>
+        <p class="lg-err" id="rsErr" role="alert" hidden></p></div>
+      <label class="lg-f prev" data-rsto="${to}"><small>이메일</small><input readonly tabindex="-1" type="text" value="${esc(mail)}"></label></div>
+      ${login ? '<div class="lg-sub"><button type="button" class="lg-lnk" data-rslogin>로그인으로</button></div>' : ''}`;
+  // 기존 계정 찾기 칸(밑줄 칸 · 값이 있으면 X)
+  const fdF = (k, lab, type, ph, attr, after = '') => `<div class="lg-f cur fd-f"><small id="fdLab-${k}">${lab}</small><div class="lg-nrow"><input data-fd="${k}" type="${type}" ${attr} aria-labelledby="fdLab-${k}" placeholder="${ph}" value="${esc(F[k])}"><button type="button" class="lg-clr" data-lgclr aria-label="${lab} 지우기" ${F[k] ? '' : 'hidden'}>${LG_CLR}</button></div>${after}</div>`;
+  const body = ({
+    rs1: () => `<div class="lg-fs"><div class="lg-f cur lg-id"><small id="rsLab">이메일</small><div class="lg-nrow"><input data-rs="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" aria-labelledby="rsLab" aria-describedby="rsErr" placeholder="이메일을 입력해 주세요" value="${esc(R.email)}"><button type="button" class="lg-clr" data-lgclr aria-label="이메일 지우기" ${R.email ? '' : 'hidden'}>${LG_CLR}</button></div><span class="lg-err" id="rsErr" role="alert" hidden>올바른 이메일 형식이 아니에요.</span></div></div>`,
+    rs2: () => otp(R.email, 'rs1', true),
+    verify: () => otp(L.email, 'email', false),
+    rs3: () => `<div class="lg-fs">${rsPwField('np', '새 비밀번호', '새 비밀번호', `<ul class="rs-rules" id="rsRules" aria-live="polite">${ruleList()}</ul><span class="lg-err" id="rsOld" role="alert" hidden>기존 비밀번호와 같아요. 다른 비밀번호로 만들어 주세요.</span>`)}${rsPwField('np2', '새 비밀번호 확인', '새 비밀번호 확인', '<span class="lg-err" id="rsErr" role="alert" hidden>비밀번호가 일치하지 않아요.</span>')}</div>`,
+    fd: () => `<div class="fd-seg" role="tablist" aria-label="찾을 항목">${[['id', '아이디 찾기'], ['pw', '비밀번호 찾기']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${F.mode === k}" data-fdmode="${k}">${n}</button>`).join('')}</div>
+      <div class="fd-via" role="radiogroup" aria-label="찾는 방법">${[['mail', '이메일로'], ['tel', '휴대폰 번호로']].map(([k, n]) => `<button type="button" role="radio" aria-checked="${F.via === k}" data-fdvia="${k}"><i aria-hidden="true"></i>${n}</button>`).join('')}</div>
+      <div class="lg-fs fd-fs">${F.mode === 'pw' ? fdF('id', '기존 아이디', 'text', '영문 · 숫자 5~25자', 'maxlength="25" autocomplete="username" autocapitalize="none" spellcheck="false"') : ''}
+        ${fdF('name', '이름', 'text', '이름을 입력해 주세요', 'maxlength="30" autocomplete="name"')}
+        ${F.via === 'mail' ? fdF('mail', '이메일', 'email', '이메일을 입력해 주세요', 'autocomplete="email" autocapitalize="none" spellcheck="false"', '<span class="lg-err" id="fdMailErr" role="alert" hidden>올바른 이메일 형식이 아니에요.</span>')
+          : `<div class="lg-f cur fd-f fd-tel"><small id="fdLab-tel">휴대폰 번호</small><div class="lg-nrow"><select data-fdpre aria-label="국번">${FD_PRE.map(p => `<option${F.pre === p ? ' selected' : ''}>${p}</option>`).join('')}</select><input data-fd="tel" type="tel" inputmode="numeric" maxlength="8" autocomplete="tel-national" aria-labelledby="fdLab-tel" placeholder="'-' 없이 숫자만" value="${esc(F.tel)}"><button type="button" class="lg-clr" data-lgclr aria-label="휴대폰 번호 지우기" ${F.tel ? '' : 'hidden'}>${LG_CLR}</button></div></div>`}</div>
+      <p class="lg-err fd-err" id="rsErr" role="alert" hidden></p>`,
+    fd2: () => ''
+  })[L.step]();
+  let t = st.t, d = st.d;
+  if (L.step === 'fd2') {   // 정책서 §6 결과 문구 — 임시 비밀번호 값은 보여 주지 않음
+    if (F.mode === 'id') { t = `회원님의 아이디는<br><em class="fd-id">${esc(fdMask(F.found))}</em>예요`; d = '기존 아이디로 로그인하면 이메일 계정으로 전환할 수 있어요.'; }
+    else { const sms = F.via === 'tel'; t = `임시 비밀번호를<br>${sms ? '문자' : '이메일'}로 보냈어요`; d = `${sms ? '문자를' : '메일을'} 확인해 임시 비밀번호로 로그인해 주세요.`; }
+  }
+  const tabs = st.tab ? `<div class="rs-tabs" role="tablist" aria-label="계정 찾기">${[['rs1', '비밀번호 재설정'], ['fd', '기존 계정 찾기']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${st.tab === k}" data-rstab="${k}">${n}</button>`).join('')}</div>` : '';
+  el.innerHTML = `<button type="button" class="lg-back" data-lgback aria-label="이전 단계">${I.left}</button>${tabs}
+    ${L.step === 'fd2' ? `<span class="rs-done">${ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 28)}</span>` : ''}<h1>${t}</h1>${d ? `<p class="lg-desc">${d}</p>` : ''}${body}
+    ${st.go ? `<button type="button" class="btn au-go lg-next" id="lgNext" ${rsCan() ? '' : 'disabled'}>${st.go}</button>` : ''}
+    ${L.step === 'fd2' && F.mode === 'id' ? '<div class="lg-sub fd-more"><button type="button" class="lg-lnk" data-fdpw>비밀번호도 찾기</button></div>' : ''}`;
+  const nb = document.getElementById('lgNext'), err = document.getElementById('rsErr');
+  const showErr = (on, t) => { if (!err) return; if (t) err.textContent = t; err.hidden = !on; const f = err.closest('.lg-f'); if (f) f.classList.toggle('err', on); };
+  const eyeWire = (inp, eye) => { if (eye) eye.onclick = () => { const show = inp.type === 'password', a = inp.selectionStart, b = inp.selectionEnd; inp.type = show ? 'text' : 'password'; eye.innerHTML = LG_EYE[show ? 1 : 0]; eye.setAttribute('aria-pressed', String(show)); eye.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기'); inp.focus(); try { inp.setSelectionRange(a, b); } catch (x) {} }; };
+  // 이메일 · 새 비밀번호 칸: 입력 · X 지우기 · 눈 보기 · Enter
+  el.querySelectorAll('[data-rs]').forEach(inp => {
+    const k = inp.dataset.rs, f = inp.closest('.lg-f'), clr = f.querySelector('[data-lgclr]');
+    const mism = () => k !== 'email' && R.np2 && R.np2 !== R.np && (R.np2.length >= R.np.length || document.activeElement !== el.querySelector('[data-rs="np2"]'));
+    inp.oninput = () => {
+      if (k !== 'email' && /\s/.test(inp.value)) inp.value = inp.value.replace(/\s/g, '');   // 공백은 쓸 수 없음
+      R[k] = inp.value; if (clr) clr.hidden = !inp.value; if (nb) nb.disabled = !rsCan();
+      if (k === 'email' && err && !err.hidden && (!R.email || rsMailOk(R.email))) showErr(false);
+      if (k === 'np') { const o = document.getElementById('rsOld'); if (o && !o.hidden) { o.hidden = true; f.classList.remove('err'); } }
+      if (k !== 'email') { const ul = document.getElementById('rsRules'); if (ul) ul.innerHTML = ruleList(); showErr(!!mism()); }
+    };
+    if (k === 'email') inp.onblur = () => showErr(!!R.email.trim() && !rsMailOk(R.email));
+    if (k === 'np2') inp.onblur = () => showErr(!!mism());
+    inp.onkeydown = e => { if (e.key !== 'Enter') return; if (rsCan()) rsNext(); else if (k === 'email') showErr(!!R.email.trim() && !rsMailOk(R.email)); };
+    if (clr) { clr.onmousedown = e => e.preventDefault(); clr.onclick = () => { inp.value = ''; inp.oninput(); if (k === 'email') showErr(false); inp.focus(); }; }
+    eyeWire(inp, f.querySelector('[data-lgeye]'));
+  });
+  // 기존 계정 찾기 칸: 휴대폰은 숫자만(§4-1 숫자 외 입력 차단) · 고치면 '일치 계정 없음' 안내를 지움
+  el.querySelectorAll('[data-fd]').forEach(inp => {
+    const k = inp.dataset.fd, f = inp.closest('.lg-f'), clr = f.querySelector('[data-lgclr]'), me = k === 'mail' && document.getElementById('fdMailErr');
+    const mailErr = on => { if (!me) return; me.hidden = !on; f.classList.toggle('err', on); };
+    inp.oninput = () => {
+      if (k === 'tel' && /\D/.test(inp.value)) inp.value = inp.value.replace(/\D/g, '');
+      F[k] = inp.value; if (clr) clr.hidden = !inp.value; if (nb) nb.disabled = !rsCan(); showErr(false);
+      if (me && !me.hidden && (!F.mail || rsMailOk(F.mail))) mailErr(false);
+    };
+    if (me) inp.onblur = () => mailErr(!!F.mail.trim() && !rsMailOk(F.mail));
+    inp.onkeydown = e => { if (e.key !== 'Enter') return; if (rsCan()) rsNext(); else if (me) mailErr(!!F.mail.trim() && !rsMailOk(F.mail)); };
+    if (clr) { clr.onmousedown = e => e.preventDefault(); clr.onclick = () => { inp.value = ''; inp.oninput(); mailErr(false); inp.focus(); }; }
+  });
+  const pre = el.querySelector('[data-fdpre]'); if (pre) pre.onchange = () => { F.pre = pre.value; showErr(false); };
+  // 인증번호 6칸: 한 칸에 한 숫자 · 자동으로 다음 칸 · 지우면 앞 칸 · 붙여넣기 · 6자리가 차면 바로 확인
+  if (L.step === 'rs2' || L.step === 'verify') {
+    const cs = [...el.querySelectorAll('.rs-c')], tm = document.getElementById('rsTime'), rb = document.getElementById('rsResend');
+    const fill = (from, digits) => { digits.split('').slice(0, 6 - from).forEach((d, j) => { cs[from + j].value = d; }); const n = Math.min(from + digits.length, 5); cs[n].focus(); check(); };
+    const lock = (t) => { cs.forEach(c => { c.disabled = true; }); showErr(true, t); };
+    const check = () => {
+      const v = cs.map(c => c.value).join(''); if (v.length < 6) return;
+      if (v !== '000000') { clearInterval(RS_T); if (L.step === 'verify') { L.jvMail = L.email.trim().toLowerCase(); L.step = 'newpw'; L.pw = ''; } else L.step = 'rs3'; return lgDraw(); }
+      O.tries++; cs.forEach(c => { c.value = ''; });
+      if (O.tries >= 5) return lock('인증 시도를 5회 초과했어요. 인증번호를 다시 받아 주세요.');
+      showErr(true, `인증번호가 올바르지 않아요. (${O.tries}/5)`); cs[0].focus();
+    };
+    cs.forEach((c, i) => {
+      c.oninput = () => { const d = c.value.replace(/\D/g, ''); if (d.length > 1) { c.value = ''; return fill(i, d); } c.value = d; if (d && i < 5) cs[i + 1].focus(); if (d && err && !err.hidden && O.tries < 5) showErr(false); check(); };
+      c.onkeydown = e => {
+        if (e.key === 'Backspace' && !c.value && i) { e.preventDefault(); cs[i - 1].value = ''; cs[i - 1].focus(); }
+        else if (e.key === 'ArrowLeft' && i) { e.preventDefault(); cs[i - 1].focus(); }
+        else if (e.key === 'ArrowRight' && i < 5) { e.preventDefault(); cs[i + 1].focus(); }
+      };
+      c.onpaste = e => { e.preventDefault(); const d = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, ''); if (d) fill(i, d); };
+      c.onfocus = () => c.select();
+    });
+    const tick = () => {
+      if (!document.body.contains(tm)) return clearInterval(RS_T);
+      const left = Math.max(0, Math.ceil((O.exp - Date.now()) / 1000)), cool = Math.max(0, Math.ceil((O.cool - Date.now()) / 1000));
+      tm.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`; tm.classList.toggle('low', left <= 30);
+      rb.disabled = cool > 0; rb.textContent = cool > 0 ? `재발송 대기(${cool}초)` : '재발송';
+      if (!left && !cs[0].disabled) lock('인증 시간이 지났어요. 인증번호를 다시 받아 주세요.');
+    };
+    rb.onclick = () => { if (rb.disabled) return; rsSend(O); cs.forEach(c => { c.value = ''; c.disabled = false; }); showErr(false); toast('인증번호를 다시 보냈어요.'); tick(); cs[0].focus(); };
+    tick(); RS_T = setInterval(tick, 1000);
+  }
+  el.onclick = e => {
+    if (e.target.closest('[data-lgback]')) { clearInterval(RS_T); L.step = st.tab ? (L.rsFrom || 'pw') : st.back; if (L.step === 'pw') L.pw = ''; return lgDraw(); }
+    if (e.target.closest('#lgNext')) return rsNext();
+    const tb = e.target.closest('[data-rstab]'); if (tb) { if (tb.dataset.rstab !== L.step) { L.step = tb.dataset.rstab; lgDraw(false); el.querySelector(`[data-rstab="${L.step}"]`).focus(); } return; }
+    const md = e.target.closest('[data-fdmode]'); if (md) { if (F.mode !== md.dataset.fdmode) { F.mode = md.dataset.fdmode; lgDraw(false); el.querySelector(`[data-fdmode="${F.mode}"]`).focus(); } return; }
+    const vi = e.target.closest('[data-fdvia]'); if (vi) { if (F.via !== vi.dataset.fdvia) { F.via = vi.dataset.fdvia; lgDraw(false); el.querySelector(`[data-fdvia="${F.via}"]`).focus(); } return; }
+    if (e.target.closest('[data-fdpw]')) { F.mode = 'pw'; L.step = 'fd'; return lgDraw(); }   // 아이디를 찾은 뒤 비밀번호도 — 이름 · 이메일/휴대폰은 그대로, 기존 아이디만 입력
+    const to = e.target.closest('[data-rsto]'); if (to) { clearInterval(RS_T); L.step = to.dataset.rsto; return lgDraw(); }
+    if (e.target.closest('[data-rslogin]')) { clearInterval(RS_T); L.step = 'pw'; L.pw = ''; return lgDraw(); }
+  };
+  if (focus !== false) requestAnimationFrame(() => { const f = el.querySelector('.rs-c, [data-rs], [data-fd]'); if (f) { f.focus(); if (f.dataset.rs || f.dataset.fd) { const n = f.value.length; try { f.setSelectionRange(n, n); } catch (x) {} } } else if (nb) nb.focus(); });
+}
+// 버튼을 누르면 잠깐 잠금(로딩 · 연타 방지) → 끝나면 되돌림
+function rsBusy(on, label) {
+  const nb = document.getElementById('lgNext'); if (!nb) return;
+  if (on) { nb.disabled = true; nb.setAttribute('aria-busy', 'true'); nb.textContent = label; } else { nb.removeAttribute('aria-busy'); nb.textContent = RS_STEP[S.lg.step].go; nb.disabled = !rsCan(); }
+  document.querySelectorAll('#lgStep [data-rs], #lgStep [data-fd]').forEach(i => { i.readOnly = on; });
+  const p = document.querySelector('#lgStep [data-fdpre]'); if (p) p.disabled = on;
+}
+function rsNext() {
+  const L = S.lg, R = L.rs, F = L.fd; if (!rsCan() || document.getElementById('lgNext')?.hasAttribute('aria-busy')) return;
+  if (L.step === 'rs1') {
+    if (!LG_MEMBERS.includes(R.email.trim().toLowerCase())) return rsNoAcct(R.email.trim());
+    rsBusy(true, '보내는 중…');
+    return setTimeout(() => { if (S.lg !== L || L.step !== 'rs1') return; rsSend(); L.step = 'rs2'; lgDraw(); }, 500);
+  }
+  if (L.step === 'rs3') {   // 정책서 §4-1: 직전 비밀번호와 같으면 안 됨(제출할 때 서버가 확인) → 완료하면 비밀번호 단계에서 새 비밀번호로 로그인
+    rsBusy(true, '바꾸는 중…');
+    return setTimeout(() => {
+      if (S.lg !== L || L.step !== 'rs3') return;
+      if (R.np === RS_OLD) {
+        rsBusy(false); const o = document.getElementById('rsOld'), inp = document.querySelector('#lgStep [data-rs="np"]');
+        if (o) { o.hidden = false; o.closest('.lg-f').classList.add('err'); } if (inp) { inp.focus(); inp.select(); } return;
+      }
+      clearInterval(RS_T); L.email = R.email.trim(); L.pw = ''; L.pwNew = true; L.step = 'pw'; lgDraw();
+    }, 500);
+  }
+  if (L.step === 'fd') {   // 기존 서비스 API로 판정(§4-1) — 일치하지 않으면 버튼 아래 인라인 안내
+    rsBusy(true, '찾는 중…');
+    return setTimeout(() => {
+      if (S.lg !== L || L.step !== 'fd') return;
+      if (F.name.trim() === '홍길동') { rsBusy(false); const er = document.getElementById('rsErr'); if (er) { er.textContent = '입력한 정보와 일치하는 계정이 없어요. 다시 확인해 주세요.'; er.hidden = false; } return; }
+      F.found = F.mode === 'id' ? 'hunet1234' : F.id.trim(); L.step = 'fd2'; lgDraw();
+    }, 600);
+  }
+  if (L.step === 'fd2') {   // [로그인으로] = 이메일 단계 — 비밀번호 찾기였으면 입력한 기존 아이디를 채워 둠(임시 비밀번호로 로그인 → 전환)
+    const id = F.mode === 'pw' ? F.found : '';
+    if (id && !LG_MEMBERS.includes(id.toLowerCase())) LG_MEMBERS.push(id.toLowerCase());
+    L.email = id; L.pw = ''; L.step = 'email'; return lgDraw();
+  }
+}
+function rsNoAcct(mail) {   // 정책서 §6 미가입 이메일 = 모달(탈퇴 · 소셜만 가입도 같은 안내) — 본문 · 이메일 카드 · 기존 회원 안내 한 줄
+  const o = document.createElement('div'); o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt rs-nf" role="alertdialog" aria-modal="true" aria-labelledby="rsNfT" aria-describedby="rsNfD">
+    <div class="rs-nf-b"><h2 id="rsNfT">가입한 계정이 없어요</h2><p id="rsNfD">이 이메일로 가입한 계정이 없어요. 지금 회원가입하고 시작해요.</p><div class="rs-nf-mail">${esc(mail)}</div><p class="rs-nf-old">전환 전 기존 회원이라면 「기존 계정 찾기」 탭에서 아이디 · 비밀번호를 찾아 주세요.</p></div>
+    <footer class="flt-f"><button type="button" class="btn line" data-nfback>다시 확인하기</button><button type="button" class="btn ink" data-nfjoin>회원가입하기</button></footer></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock');
+  const key = e => { if (e.key === 'Escape') close(false); };
+  const close = join => {
+    o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key);
+    if (join) {   // 회원가입(이메일은 그대로 → 이메일 인증 → 비밀번호 만들기), 이미 인증한 같은 이메일이면 인증은 건너뜀
+      const L = S.lg; L.email = mail; L.pw = '';
+      if (L.jvMail === mail.toLowerCase()) L.step = 'newpw'; else { L.jv = {}; rsSend(L.jv); L.step = 'verify'; }
+      return lgDraw();
+    }
+    const i = document.querySelector('[data-rs="email"]'); if (i) i.focus();
+  };
+  o.onclick = e => { if (e.target === o) close(false); };
+  o.querySelector('[data-nfback]').onclick = () => close(false);
+  o.querySelector('[data-nfjoin]').onclick = () => close(true);
+  document.addEventListener('keydown', key);
+  requestAnimationFrame(() => o.querySelector('[data-nfback]').focus());
 }
 function renderOnboard() {
   const B = [['content', '맞춤 콘텐츠', '마이커리어에 맞춘 강의를 매주 골라 드려요'], ['skill', '필요한 스킬', '목표까지 채워야 할 스킬을 보여 드려요'], ['career', '커리어 지도', '스킬 갤럭시에서 성장 경로를 따라가요']];
-  view.innerHTML = authShell(1, `${auEmblem}<h1>${NAME}님만의<br>학습을 준비할게요</h1><p class="sub">마이커리어 하나만 고르면 바로 시작할 수 있어요.</p>
-    <ul class="au-ben">${B.map(([k, t, d]) => `<li><span>${domIco(k, 20)}</span><div><b>${t}</b><small>${d}</small></div></li>`).join('')}</ul>
+  view.innerHTML = authShell(1, `<h1>${NAME}님만의<br>학습을 준비할게요</h1><p class="sub">마이커리어 하나만 고르면 바로 시작할 수 있어요.</p>
+    <ul class="au-ben">${B.map(([k, t, d]) => `<li><span>${auSym(k)}</span><div><b>${t}</b><small>${d}</small></div></li>`).join('')}</ul>
     <div class="au-row"><button class="btn au-sub" id="later">나중에 하기</button><a class="btn au-go" href="#mycareer">시작하기</a></div>`);
   document.getElementById('later').onclick = () => { S.careers = []; S.fresh = true; go('building'); };
 }
 const SUGGEST = ['팀장', '데이터 분석가', '서비스 기획자', '퍼포먼스 마케터', 'HRD 담당자', 'UX 디자이너', 'AI 기획자'];
-function renderMyCareer() {
-  view.innerHTML = authShell(2, `<h1>목표로 할<br>마이커리어를 골라 주세요</h1><p class="sub">최대 3개까지 고를 수 있어요. 고른 커리어에 맞춰 스킬 갤럭시와 추천이 만들어져요.</p>
-    <div class="picked" id="picked"></div>
+function renderMyCareer() {   // V5 4차: 마이커리어는 하나만 고름(사용자 지정, 전에는 최대 3개 + 1·2·3 자리 표시)
+  if (S.careers.length > 1) S.careers = S.careers.slice(0, 1);
+  view.innerHTML = authShell(2, `<h1>목표로 할<br>마이커리어를 골라 주세요</h1><p class="sub">고른 커리어에 맞춰 스킬 갤럭시와 추천이 만들어져요.</p>
     <label class="srch">${I.search}<input id="cq" placeholder="커리어·직무·스킬로 검색" value="${esc(S.lq)}" autocomplete="off"></label><div id="sugg"></div>
     <div class="au-row"><a class="btn au-sub" href="#onboard">이전</a><button class="btn au-go" id="cGo">내 갤럭시 만들기</button></div>`);
   const inp = document.getElementById('cq');
@@ -1907,13 +2352,23 @@ function renderMyCareer() {
   document.getElementById('cGo').onclick = () => { S.fresh = true; go('building'); };
   careerParts();
 }
+/* 목록이 길면 커리어 구역 안에서만 스크롤 — 위 · 아래로 더 있을 때만 그쪽 끝을 그라데이션으로 흐리게(.ft · .fb), 스크롤 막대는 마우스를 올릴 때만 */
+const scrollFade = el => { const f = () => { el.classList.toggle('ft', el.scrollTop > 2); el.classList.toggle('fb', el.scrollTop + el.clientHeight < el.scrollHeight - 2); }; el.onscroll = f; f(); };
 function careerParts() {
-  const q = S.lq.trim(), list = q ? CAREERS.filter(c => c.k.includes(q) || c.fam.includes(q) || c.pool.some(k => k.includes(q))).slice(0, 12) : SUGGEST.map(careerOf).filter(Boolean);
-  document.getElementById('picked').innerHTML = S.careers.map(k => { const c = careerOf(k); return `<span class="p">${c ? CI(c.tags[0], 18) : ''}${esc(k)}<button data-rm="${esc(k)}" aria-label="${esc(k)} 빼기">${I.x}</button></span>`; }).join('') + Array.from({ length: 3 - S.careers.length }, (_, i) => `<span class="e">${S.careers.length + i + 1}</span>`).join('');
-  document.getElementById('sugg').innerHTML = list.length ? `<div class="sugg">${list.map(c => { const on = S.careers.includes(c.k); return `<button class="${on ? 'on' : ''}" data-k="${esc(c.k)}" ${!on && S.careers.length >= 3 ? 'disabled' : ''}>${CI(c.tags[0], 18)}${esc(c.k)}<i>${esc(c.fam)}</i></button>`; }).join('')}</div>` : `<div class="empty">'${esc(q)}'에 맞는 커리어가 없어요.</div>`;
-  document.getElementById('cGo').disabled = !S.careers.length;
-  view.querySelectorAll('.sugg button').forEach(x => x.onclick = () => { const k = x.dataset.k; if (S.careers.includes(k)) S.careers = S.careers.filter(y => y !== k); else if (S.careers.length < 3) S.careers.push(k); else toast('마이커리어는 3개까지 고를 수 있어요'); careerParts(); });
-  view.querySelectorAll('[data-rm]').forEach(x => x.onclick = () => { S.careers = S.careers.filter(y => y !== x.dataset.rm); careerParts(); });
+  const q = S.lq.trim(), pick = S.careers[0] || '';
+  let list = q ? CAREERS.filter(c => c.k.includes(q) || c.fam.includes(q) || c.pool.some(k => k.includes(q))) : SUGGEST.map(careerOf).filter(Boolean);
+  if (pick && !list.some(c => c.k === pick)) { const c = careerOf(pick); if (c) list = [c, ...list]; }   // 고른 커리어는 검색 결과에 없어도 맨 앞에 보여 줌
+  const box = document.getElementById('sugg'), go = document.getElementById('cGo');
+  box.innerHTML = list.length ? `<div class="sugg" role="group" aria-label="마이커리어">${list.map(c => { const on = pick === c.k; return `<button type="button" class="${on ? 'on' : ''}" data-k="${esc(c.k)}" aria-pressed="${on}">${CI(c.tags[0], 18)}${esc(c.k)}<i>${esc(c.fam)}</i></button>`; }).join('')}</div>` : `<div class="empty">'${esc(q)}'에 맞는 커리어가 없어요.</div>`;
+  go.disabled = !pick;
+  const sg = box.querySelector('.sugg'); if (!sg) return;
+  scrollFade(sg);
+  sg.onclick = e => {   // 하나만 — 다른 것을 누르면 바뀌고, 같은 것을 다시 누르면 풀림(목록은 다시 그리지 않아 스크롤 · 포커스가 그대로)
+    const x = e.target.closest('[data-k]'); if (!x) return;
+    const k = x.dataset.k; S.careers = S.careers[0] === k ? [] : [k];
+    sg.querySelectorAll('[data-k]').forEach(b => { const on = S.careers[0] === b.dataset.k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    go.disabled = !S.careers.length;
+  };
 }
 let buildT = [];
 /* 홈 만들기: 가운데 '나'에서 커리어 → 스킬 → 콘텐츠 노드가 차례로 뻗어 나가는 갤럭시 성장 모션 */
@@ -2107,12 +2562,45 @@ const savedOn = k => k.startsWith('s:') ? S.liked.has(k.slice(2)) : k.startsWith
 
 /* ---------- 라우팅 ---------- */
 let current = ['guest', ''];
-function renderAll() { const [page, arg] = current; document.body.classList.toggle('gx-page', page === 'galaxy'); document.body.dataset.page = page; renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); ROUTES[page](arg); mountGalaxy(page === 'home' || page === 'guest' || page === 'galaxy'); const resumed = page === 'galaxy' && gxResume(); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone && !resumed); gxCold(page === 'galaxy' && !S.auth); gxRzSync(); gxBackBtn(); gxTheme(); }   // 72차: 이용 안내가 떠 있는 동안에도 오른쪽 '처음 오셨나요?' 패널
+function renderAll() { const [page, arg] = current; document.body.classList.toggle('gx-page', page === 'galaxy'); document.body.dataset.page = page; renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); ROUTES[page](arg); mountGalaxy(page === 'home' || page === 'guest' || page === 'galaxy'); const resumed = page === 'galaxy' && gxResume(); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone && !resumed); gxCold(page === 'galaxy' && !S.auth); gxRzSync(); gxBackBtn(); gxTheme(); ftShow(page); }   // 72차: 이용 안내가 떠 있는 동안에도 오른쪽 '처음 오셨나요?' 패널
 /* 64차: 갤럭시 화면(#galaxy) — 홈 맨 위와 같은 스킬 갤럭시(iframe 그대로, 탐색 위치 유지)를 콘텐츠 칸 높이만큼 채움. 아래 추천 목록 없음 */
 function renderGalaxyPage() { view.innerHTML = ''; }
 /* 66차: 마이 대시보드 화면(#dashboard, 왼쪽 맨 위 프로필) — 마이 대시보드를 콘텐츠 칸까지 크게 펼친 모양(크게 보기와 같은 화면). 다른 메뉴로 가면 원래 대시보드로 돌아감.
    태블릿 · 모바일에는 크게 보기가 없어 마이클래스로 옮기고 대시보드 서랍을 엶 */
 function renderDashPage() { view.innerHTML = ''; if (vp() === 'mo') { location.replace('#myclass'); setTimeout(() => { S.panel = 'dash'; renderDash(); dovSet(true); }, 0); } }   // 67차: 태블릿도 화면으로, 모바일만 마이클래스 + 서랍
+/* V5 2차: 바닥 푸터 — hu.dev.hunet.com 푸터 정보(휴넷 서비스 · 휴넷 패밀리 · 약관 · 고객행복센터 · 회사 정보 · SNS · 인증)를 V5 톤으로.
+   콘텐츠 칸(.main) 맨 아래에 붙어 함께 스크롤. 갤럭시 화면 · 로그인 흐름(bare: 로그인 · 온보딩 · 마이커리어 · 준비 중)에는 없음 */
+const FT_LOGO = '<svg class="ft-logo-svg" width="62" height="22" viewBox="0 0 69 24" fill="none" aria-hidden="true"><path d="M24.959 17.9387C24.959 19.769 23.3608 21.2059 21.3175 21.2059C19.2741 21.2059 17.7445 19.769 17.7445 17.9387V7.62933H15.0391V18.1439C15.0391 21.4283 17.7959 23.9999 21.3175 23.9999C24.8391 23.9999 27.6473 21.4283 27.6473 18.1439V7.62933H24.959V17.9444V17.9387Z" fill="currentColor"/><path d="M36.3575 6.85952C32.8359 6.85952 30.0791 9.43115 30.0791 12.7155V23.4411H32.7845V12.9208C32.7845 11.0904 34.3541 9.65353 36.3575 9.65353C38.3609 9.65353 39.999 11.0904 39.999 12.9208V23.4411H42.6873V12.7155C42.6873 9.43115 39.9077 6.85952 36.3575 6.85952Z" fill="currentColor"/><path d="M62.8695 1.38581C62.8695 0.621736 62.2645 0.0230197 61.4997 0.0344238C60.7519 0.045828 60.1641 0.684458 60.1641 1.43143V5.06364H62.8695V1.38581Z" fill="currentColor"/><path d="M67.681 20.7783H65.0783C63.6743 20.7783 62.8695 19.8089 62.8695 18.1268V10.0128L62.8581 10.0014H67.7039C68.4344 10.0014 69.0109 9.42549 68.9995 8.68993C68.9881 7.97147 68.3717 7.41267 67.6582 7.41267H60.1698V7.42977H60.1641V18.3435C60.1641 21.4739 61.9448 23.4126 64.8044 23.4126H67.681C68.4116 23.4126 68.9995 22.8253 68.9995 22.0955C68.9995 21.3656 68.4059 20.7783 67.681 20.7783Z" fill="currentColor"/><path d="M6.27842 7.41268H2.70543V1.3685C2.70543 0.58732 2.12325 7.62939e-06 1.35271 7.62939e-06C0.58218 7.62939e-06 0 0.598724 0 1.3685V23.4412H2.70543V10.0128H6.27842C8.32175 10.0128 9.9199 11.4497 9.9199 13.2801V23.4412H12.6082V13.2687C12.6082 9.98431 9.82857 7.41268 6.27842 7.41268Z" fill="currentColor"/><path d="M51.3976 6.86539C47.8759 6.86539 45.1191 9.43702 45.1191 12.7214V18.1384C45.1191 21.4227 47.8988 23.9944 51.4489 23.9944C53.966 23.9944 56.095 22.6772 57.0995 20.7271C57.5104 19.9288 57.0595 18.9538 56.1863 18.7428C55.5813 18.5945 54.9363 18.8625 54.6452 19.4156C54.0687 20.4876 52.8701 21.2118 51.4489 21.2118C49.4056 21.2118 47.8074 19.7748 47.8246 17.9445V16.7927H56.3975H57.7216V12.7271C57.7216 9.44272 54.942 6.87109 51.3918 6.87109L51.3976 6.86539ZM47.8246 12.9153C47.8246 11.0849 49.3942 9.64799 51.3976 9.64799C53.4009 9.64799 55.039 11.0849 55.0219 12.9153V14.2039H47.8246V12.9153Z" fill="currentColor"/></svg>';
+const FT_FAMILY = [['행복한성공', 'https://www.happyceo.or.kr'], ['탤런트뱅크', 'https://www.talentbank.co.kr'], ['쉬플리코리아', 'http://shipleywins.co.kr/'], ['휴넷이지런', 'https://hunetezl.co.kr/']];
+const FT_SNS = [   // [이름, 주소(없으면 시안 안내), 선 기호]
+  ['휴넷 유튜브', 'https://www.youtube.com/user/hunetstory', '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.2 9.3 4.6 2.7-4.6 2.7z" fill="currentColor"/>'],
+  ['휴넷 블로그', 'https://blog.naver.com/hunetstory', '<path d="M4.5 4.5h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-4.6L12 20.4l-2.9-2.9H4.5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><path d="M9 7.8v5.9"/><circle cx="11.1" cy="11.6" r="2.1"/>'],
+  ['휴넷 페이스북', 'https://www.facebook.com/hunet', '<path d="M13.6 21v-7.6h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.4 0-4 1.4-4 4.1v2h-2.6v3h2.6V21"/>'],
+  ['휴넷 링크드인', '', '<rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M8 10.6V16.5M8 7.6v.01M11.6 16.5v-5.9M11.6 13.2c0-1.7 1-2.7 2.4-2.7s2.2.9 2.2 2.7v3.3"/>'],
+  ['휴넷 인스타그램', 'https://www.instagram.com/hunet_official/', '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><path d="M16.9 7.1v.01"/>'],
+  ['휴넷 카카오톡', '', '<path d="M12 4.3c-5 0-9 3.2-9 7.1 0 2.5 1.7 4.7 4.3 6l-.9 3.3 3.9-2.6c.5.1 1.1.1 1.7.1 5 0 9-3.2 9-7.1S17 4.3 12 4.3z"/>']];
+const FT_CERT = ['ISMS 정보보호 관리체계 인증', 'ADL SCORM 2004 인증 학습관리시스템', '인적자원개발 우수기관 인증'];
+const FT_HIDE = ['galaxy', 'login', 'onboard', 'mycareer', 'building'];
+const ftLink = (href, body, cls = '') => `<a ${cls ? `class="${cls}" ` : ''}href="${href}" target="_blank" rel="noopener noreferrer">${body}</a>`;
+function ftShow(page) {
+  const f = document.getElementById('ft'); if (!f) return;
+  const on = !FT_HIDE.includes(page); f.hidden = !on; document.body.classList.toggle('has-ft', on);
+  if (on && !f.firstChild) {
+    f.innerHTML = `<div class="ft-top"><a class="ft-logo" href="#guest" data-ftlogo aria-label="휴넷">${FT_LOGO}</a>
+      <nav class="ft-nav" aria-label="푸터 메뉴">${ftLink('https://hunet.co.kr/', '휴넷 서비스')}<div class="ft-fam"><button type="button" data-ftfam aria-haspopup="true" aria-expanded="false">휴넷 패밀리${I.down}</button><div class="ft-pop" role="menu" hidden>${FT_FAMILY.map(([n, h]) => ftLink(h, `${n}<span>↗</span>`)).join('')}</div></div><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a></nav>
+      ${ftLink('https://www.hunet.co.kr/CustomerCenter/Index', `<span>고객행복센터</span><b>1588-6559</b>${I.right}`, 'ft-cs')}</div>
+    <div class="ft-mid"><p class="ft-info"><span>(주)휴넷 대표이사 : 조영탁</span><i></i><span>사업자등록번호 : 214-86-38356</span><i></i><span>통신판매업신고 : 제 2008-서울 구로-0308호<button type="button" data-ftx="사업자정보확인">사업자정보확인</button></span><br><span>(08389) 서울시 구로구 디지털로 26길 5 (구로3동 235-2) 에이스하이엔드타워 1차 8층 (주)휴넷<button type="button" data-ftx="찾아오시는 길">찾아오시는 길</button></span></p>
+      <ul class="ft-sns">${FT_SNS.map(([n, h, d]) => `<li>${h ? `<a href="${h}" target="_blank" rel="noopener noreferrer" aria-label="${n}" title="${n}">${ic(d)}</a>` : `<button type="button" data-ftx="${n}" aria-label="${n}" title="${n}">${ic(d)}</button>`}</li>`).join('')}</ul></div>
+    <div class="ft-bot"><ul class="ft-cert">${FT_CERT.map(t => `<li>${ic('<path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/>', 16)}${t}</li>`).join('')}</ul><small>Ⓒ HUNET Corp.</small></div>`;
+    f.addEventListener('click', e => {
+      const x = e.target.closest('[data-ftx]'); if (x) { e.preventDefault(); toast(`${x.dataset.ftx}은 시안에서 열지 않아요`); return; }
+      const lg = e.target.closest('[data-ftlogo]'); if (lg) { e.preventDefault(); go(S.auth ? 'home' : 'guest'); mainEl.scrollTop = 0; return; }
+      const fb = e.target.closest('[data-ftfam]'); if (fb) { const w = fb.parentElement, open = !w.classList.contains('on'); w.classList.toggle('on', open); w.querySelector('.ft-pop').hidden = !open; fb.setAttribute('aria-expanded', open); }
+    });
+    document.addEventListener('click', e => { const w = f.querySelector('.ft-fam.on'); if (w && !w.contains(e.target)) { w.classList.remove('on'); w.querySelector('.ft-pop').hidden = true; w.querySelector('[data-ftfam]').setAttribute('aria-expanded', false); } });
+  }
+}
+
 const ROUTES = { dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, onboard: renderOnboard, mycareer: renderMyCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile, settings: renderSettings };
 /* 55차(추가 제안): 회원정보 — 마이 대시보드 '편집'에서 옴(#profile). 위 = 프로필 사진 바꾸기, 아래 = 개인정보(알림 글처럼 가운데 콘텐츠 칸).
    알림 · 보안 같은 설정은 왼쪽 메뉴 '설정'에 이미 있으니 여기서는 안내만. 값은 시안용 예시(저장하면 이 화면 · 대시보드에 반영) */
@@ -2316,7 +2804,7 @@ function render() {
   if (S.reopen) { const f = S.reopen; S.reopen = null; if (!onHome()) requestAnimationFrame(() => {   // 목록으로 돌아오면 같은 항목의 패널을 다시 연다
     const card = document.querySelector(`.sec .card[data-go="${CSS.escape(f.key)}"]`), sec = card ? card.closest('.sec') : document.querySelector('.sec.list') || document.querySelector('.sec');
     if (!sec) return; mainEl.scrollTop = f.top || 0; openPeek(sec, f.key); }); }
-  document.querySelectorAll('.tool-scenes a').forEach(a => a.classList.toggle('on', a.getAttribute('href').split('/')[0] === '#' + page));
+  dnSync();   // 다이렉트 네비: 지금 화면 표시
 }
 document.addEventListener('click', e => {
   const sv = e.target.closest('[data-save]');
@@ -2349,25 +2837,115 @@ document.addEventListener('click', e => {
 });
 document.getElementById('scrim').onclick = () => { if (S.dov) dovSet(false); if (PK && PK.sec.isConnected) closePeek(PK.sec); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && S.dov) dovSet(false); });
-/* 시안 도구: 사이트 톤 — 기본(지금) · 레드 · 블루 · 보라 */
+/* 다이렉트 네비(프로토타입 도구 · V5 4차, 예전 버전 전환 막대를 대신함): 마우스를 브라우저 아래 끝에 1.5초 가만히 두면 아래에서 올라옴(터치 화면은 '바로 가기' 손잡이).
+   화면을 묶음별 · 순서대로 바로 열어 봄 — 로그인 단계처럼 주소가 같은 화면은 그 상태를 만들어 그림. ‹ › 또는 ← → = 이전 · 다음 화면, Esc = 닫기.
+   묶음 · 항목은 DN에 한 줄씩 더하면 됨: [이름, '#주소'] 또는 [이름, 로그인 단계, 준비(L), 그린 뒤(), 맞는지()] */
+const DN_MEM = 'kim.hunet@example.com', DN_NEW = 'new.user@example.com';
+const dnType = (sel, v) => { const i = document.querySelector('#lgStep ' + sel); if (i) { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); } };
+const dnJoin = L => { L.email = DN_NEW; L.jvMail = DN_NEW; L.pw = 'hunet2026'; L.nick = lgNickGen(); };
+const dnRs = L => { L.email = DN_MEM; L.rs = rsFreshR(L); };
+const dnFd = o => L => { L.fd = Object.assign(fdFresh(), o); };
+const dnF = (k, v) => () => S.lg.fd && S.lg.fd[k] === v;
+const DN = [
+  ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home'], ['콘텐츠', '#contents'], ['콘텐츠 상세', '#c/HLSP91107'], ['스킬', '#skills'], ['커리어', '#careers'], ['프리미엄', '#premium'], ['검색', '#search/AI'], ['마이클래스', '#myclass']]],
+  ['로그인 · 가입', [
+    ['방법 고르기', '#login'],
+    ['이메일 입력', 'email'],
+    ['비밀번호 입력', 'pw', L => { L.email = DN_MEM; }, null, () => !S.lg.pwNew],
+    ['비밀번호 틀림', 'pw', L => { L.email = DN_MEM; }, () => { dnType('[data-lgin="pw"]', 'hunet12'); lgNext(); }, () => !S.lg.pwNew],
+    ['이메일 인증', 'verify', L => { L.email = DN_NEW; L.jv = {}; rsSend(L.jv); }],
+    ['비밀번호 만들기', 'newpw', L => { L.email = DN_NEW; L.jvMail = DN_NEW; }],
+    ['닉네임', 'nick', dnJoin],
+    ['약관 동의', 'agree', dnJoin],
+    ['약관 보기', 'agree', dnJoin, () => lgDoc(0)],
+    ['온보딩', '#onboard'], ['마이커리어', '#mycareer'], ['갤럭시 만들기', '#building']]],
+  ['비밀번호 재설정', [
+    ['이메일 입력', 'rs1', dnRs],
+    ['가입 안 된 이메일', 'rs1', L => { dnRs(L); L.rs.email = DN_NEW; }, () => rsNoAcct(DN_NEW)],
+    ['인증번호', 'rs2', L => { dnRs(L); rsSend(L.rs); }],
+    ['새 비밀번호', 'rs3', dnRs],
+    ['같은 비밀번호', 'rs3', L => { dnRs(L); L.rs.np = L.rs.np2 = RS_OLD; }, () => rsNext()],
+    ['변경 완료 · 로그인', 'pw', L => { L.email = DN_MEM; L.pwNew = true; }, null, () => !!S.lg.pwNew]]],
+  ['기존 계정 찾기', [
+    ['아이디 찾기', 'fd', dnFd({}), null, () => dnF('mode', 'id')() && dnF('via', 'mail')()],
+    ['휴대폰 번호로', 'fd', dnFd({ via: 'tel' }), null, dnF('via', 'tel')],
+    ['비밀번호 찾기', 'fd', dnFd({ mode: 'pw' }), null, dnF('mode', 'pw')],
+    ['일치 계정 없음', 'fd', dnFd({ name: '홍길동', mail: DN_NEW }), () => rsNext()],
+    ['아이디 결과', 'fd2', dnFd({ name: '김휴넷', mail: 'kim@example.com', found: 'hunet1234' }), null, dnF('mode', 'id')],
+    ['임시 비밀번호 안내', 'fd2', dnFd({ mode: 'pw', id: 'hunet1234', name: '김휴넷', mail: 'kim@example.com', found: 'hunet1234' }), null, dnF('mode', 'pw')]]]
+];
+const DNI = DN.flatMap(([g, a], gi) => a.map(([n, to, prep, after, test], k) => ({ gi, k, n, h: to.startsWith('#') ? to : '', s: to.startsWith('#') ? '' : to, prep, after, test })));
+let dnCur = -1, dnG = 0;
+const dnOn = it => { const h = location.hash || '#guest', base = s => s.split('/')[0];
+  if (it.h) return it.h === '#login' ? h === '#login' : base(h) === base(it.h);
+  return h === '#login/email' && !!S.lg && S.lg.step === it.s && (!it.test || it.test()); };
+function dnList() {
+  const dn = document.getElementById('dn'); if (!dn) return;
+  dn.querySelectorAll('[data-dng]').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.dng === dnG)));
+  dn.querySelector('.dn-l').innerHTML = DNI.map((it, i) => it.gi !== dnG ? '' : `<button type="button" data-dni="${i}"${i === dnCur ? ' class="on" aria-current="true"' : ''}><span>${it.k + 1}</span>${it.n}</button>`).join('');
+  const c = dn.querySelector('.dn-n'); if (c) c.textContent = dnCur < 0 ? '' : `${dnCur + 1} / ${DNI.length}`;
+}
+function dnSync() {   // 지금 화면에 맞는 항목을 표시(눌러 연 항목이 아직 맞으면 그대로)
+  if (!(dnCur >= 0 && dnOn(DNI[dnCur]))) dnCur = DNI.findIndex(dnOn);
+  if (dnCur >= 0 && !document.getElementById('dn')?.matches(':hover')) dnG = DNI[dnCur].gi;
+  dnList();
+}
+function dnGo(i) {
+  const it = DNI[i]; if (!it) return; dnCur = i; dnG = it.gi;
+  document.querySelectorAll('.flt-ov').forEach(o => { const x = o.querySelector('[data-nfback], .flt-x'); if (x) x.click(); else o.remove(); });   // 열린 창은 닫고
+  document.body.classList.remove('flt-lock'); clearInterval(RS_T);
+  if (it.h) { if (location.hash === it.h) render(); else location.hash = it.h; return dnList(); }
+  const L = lgFresh(); L.email = ''; L.saveId = false; L.rsFrom = 'pw'; if (it.prep) it.prep(L); L.step = it.s; S.lg = L;
+  const run = () => { if (it.after && S.lg === L) it.after(); dnSync(); };
+  if (location.hash === '#login/email' && document.getElementById('lgStep')) { lgDraw(); run(); }
+  else { location.hash = '#login/email'; let n = 0; const wait = () => { if (document.getElementById('lgStep')) run(); else if (n++ < 40) setTimeout(wait, 25); }; setTimeout(wait, 0); }
+  dnList();
+}
+(function dnInit() {
+  const dn = document.createElement('div'); dn.id = 'dn'; dn.className = 'dn'; dn.setAttribute('role', 'navigation'); dn.setAttribute('aria-label', '바로 가기');
+  dn.innerHTML = `<div class="dn-h"><button type="button" class="dn-ar" data-dnstep="-1" aria-label="이전 화면">${I.left}</button><button type="button" class="dn-ar" data-dnstep="1" aria-label="다음 화면">${I.right}</button><span class="dn-n" aria-live="polite"></span>
+    <div class="dn-g" role="tablist" aria-label="화면 묶음">${DN.map(([g], i) => `<button type="button" role="tab" data-dng="${i}">${g}</button>`).join('')}</div>
+    <div class="tool-ac" role="group" aria-label="사이트 톤 바꾸기"><button data-accent="base" title="기본" aria-label="기본 톤"></button><button data-accent="red" title="레드" aria-label="레드 톤"></button><button data-accent="blue" title="블루" aria-label="블루 톤"></button><button data-accent="violet" title="보라" aria-label="보라 톤"></button></div>
+    <button type="button" class="dn-x" data-dnx aria-label="바로 가기 닫기">${I.x}</button></div>
+    <div class="dn-l" role="group" aria-label="화면"></div>`;
+  document.body.appendChild(dn);
+  const tab = document.createElement('button'); tab.type = 'button'; tab.className = 'dn-tab'; tab.textContent = '바로 가기'; tab.setAttribute('aria-label', '바로 가기 열기');
+  document.body.appendChild(tab);
+  const shown = () => dn.classList.contains('show');
+  const show = on => { dn.classList.toggle('show', on); tab.setAttribute('aria-expanded', String(on)); if (on) dnSync(); };
+  tab.onclick = () => show(!shown());
+  dn.onclick = e => {
+    const b = e.target.closest('[data-dni]'); if (b) return dnGo(+b.dataset.dni);
+    const g = e.target.closest('[data-dng]'); if (g) { dnG = +g.dataset.dng; return dnList(); }
+    const st = e.target.closest('[data-dnstep]'); if (st) return dnGo(Math.min(DNI.length - 1, Math.max(0, dnCur + +st.dataset.dnstep)));
+    if (e.target.closest('[data-dnx]')) show(false);
+  };
+  // 아래 끝(24px)에서 1.5초 가만히 → 열림 · 열린 뒤 막대를 벗어나면 0.7초 뒤 닫힘
+  let upT = null, downT = null, ax = 0, ay = 0;
+  addEventListener('mousemove', e => {
+    const edge = e.clientY >= innerHeight - 24;
+    if (shown()) {
+      if (dn.contains(e.target) || edge) { clearTimeout(downT); downT = null; }
+      else if (!downT) downT = setTimeout(() => { show(false); downT = null; }, 700);
+      return;
+    }
+    if (!edge) { clearTimeout(upT); upT = null; return; }
+    if (upT && Math.hypot(e.clientX - ax, e.clientY - ay) < 12) return;   // 조금 흔들린 건 가만히 있는 것으로 봄
+    clearTimeout(upT); ax = e.clientX; ay = e.clientY; upT = setTimeout(() => { show(true); upT = null; }, 1500);
+  });
+  document.documentElement.addEventListener('mouseleave', () => { clearTimeout(upT); upT = null; });
+  addEventListener('keydown', e => {
+    if (!shown()) return;
+    if (e.key === 'Escape' && !document.querySelector('.flt-ov')) return show(false);
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && (dn.matches(':hover') || dn.contains(document.activeElement))) { e.preventDefault(); dnGo(Math.min(DNI.length - 1, Math.max(0, dnCur + (e.key === 'ArrowLeft' ? -1 : 1)))); }
+  });
+})();
+/* 사이트 톤 — 기본(지금) · 레드 · 블루 · 보라(다이렉트 네비 안 점) */
 (function toolAccent() {
   const set = a => { if (a && a !== 'base') document.documentElement.dataset.ac = a; else delete document.documentElement.dataset.ac; document.querySelectorAll('.tool-ac button').forEach(b => b.classList.toggle('on', b.dataset.accent === (a || 'base'))); try { localStorage.setItem('hu-v5-accent', a || 'base'); } catch (e) {} };
   let a = 'base'; try { a = localStorage.getItem('hu-v5-accent') || 'base'; } catch (e) {}
   document.querySelectorAll('.tool-ac button').forEach(b => b.onclick = () => set(b.dataset.accent));
   set(a);
-})();
-/* 시안 도구 막대: 평소에는 숨김 → 마우스를 화면 아래에 1.2초 두면 아래에서 올라온다(터치 화면은 '시안' 손잡이로) */
-(function toolAuto() {
-  const tool = document.querySelector('.tool'); if (!tool) return;
-  let up = null, down = null; const show = () => tool.classList.add('show'), hide = () => tool.classList.remove('show');
-  addEventListener('mousemove', e => {
-    const near = e.clientY > innerHeight - 80 || tool.contains(e.target);
-    if (near) { clearTimeout(down); down = null; if (!tool.classList.contains('show') && !up) up = setTimeout(() => { show(); up = null; }, 1200); }
-    else { clearTimeout(up); up = null; if (tool.classList.contains('show') && !down) down = setTimeout(() => { hide(); down = null; }, 600); }
-  });
-  document.documentElement.addEventListener('mouseleave', () => { clearTimeout(up); up = null; });
-  const tab = document.createElement('button'); tab.className = 'tool-tab'; tab.textContent = '시안'; tab.setAttribute('aria-label', '시안 도구 열기');
-  tab.onclick = () => tool.classList.toggle('show'); document.body.appendChild(tab);
 })();
 addEventListener('hashchange', render);
 /* 처음 불러올 때는 전환 없이 제자리에(body.boot) — 첫 화면이 그려진 다음 프레임부터 보이고 전환을 켠다(render 전에 걸어 두어 오류가 나도 화면은 보이게) */
