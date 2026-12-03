@@ -233,7 +233,7 @@ let AV = 'data/avatar.webp';   // 55차: 회원정보에서 사진을 바꾸면 
 const AV0 = 'data/avatar.webp', AV_DEF = 'data/avatar-default.webp';   // 스킬 갤럭시 가운데 '나' 이미지(사용자 지정 예외)
 const go = h => { if (location.hash !== '#' + h) location.hash = h; else render(); };
 let toastT;
-const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2400); };
+const toast = (m, note) => { const t = document.getElementById('toast'); t.className = 'toast' + (note ? ' tn' : ''); if (note) t.innerHTML = m; else t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), note ? 3600 : 2400); };   // note = 처리 결과 고지(체크 아이콘 + HTML, 조금 더 오래)
 const TOTAL = ALL.length;
 const PREM = ALL.filter(x => x.cat2 === 'MBA' || /MBA/.test(x.name)).filter(x => !/도서/.test(x.name)).slice(0, 12).map(x => x.cd);
 const premInfo = cd => { const h = META.get(cd).h; const st = ['모집중', '마감임박 D-2', '모집예정'][h % 3]; return { st, price: [1250000, 900000, 2500000, 700000, 1000000][h % 5], months: h % 5 + 2, lect: h % 10 + 12, period: ['10.05~10.19 · 10.26 개강', '11.02~11.16 · 11.23 개강', '12.01~12.14 · 12.21 개강'][h % 3] }; };
@@ -971,7 +971,7 @@ function renderNoti(id) {   // 고른 알림 글(이전과 같은 모양) — 10
   view.innerHTML = `<article class="msg"><a class="msg-back" href="#noti">${I.left}<span>알림 목록</span></a><div class="msg-h"><span class="chip">${n.type}</span><span class="msg-t">${n.time}</span></div>
     <h1>${esc(n.title)}</h1><div class="msg-body">${n.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>
     ${c ? `<div class="msg-c">${card(c)}</div>` : ''}
-    <div class="msg-act">${c ? `<a class="btn ink" href="#c/${n.cd}">강의 보러 가기</a>` : n.type === '스킬' ? '<a class="btn ink" href="#home">스킬 갤럭시에서 보기</a>' : n.type === '커리어' ? '<a class="btn ink" href="#careers/프로덕트 오너">커리어 보기</a>' : ''}<a class="btn line" href="#home">홈으로</a></div></article>`;
+    <div class="msg-act">${c ? `<a class="btn ink" href="#c/${n.cd}">강의 보러 가기</a>` : n.type === '스킬' ? '<a class="btn ink" href="#home">스킬 갤럭시에서 보기</a>' : n.type === '커리어' ? '<a class="btn ink" href="#careers/프로덕트 오너">커리어 보기</a>' : n.type === '계정' ? '<a class="btn ink" href="#settings">설정 보기</a>' : ''}<a class="btn line" href="#home">홈으로</a></div></article>`;
 }
 /* 안 읽은 알림이 있으면, 로그인 직후가 아니라 잠시 뒤 레벨 아래에서 펼쳐지며 눈길을 끈다 — 누르면 알림 패널로 */
 let nudgeT;
@@ -2242,7 +2242,7 @@ function rsDraw(el, focus) {
     cv3: () => pwBody('비밀번호', false, `<label class="lg-f prev" data-rsto="cv1"><small>이메일</small><input readonly tabindex="-1" type="text" value="${esc(C.ok)}"></label>`),
     cvdone: () => `<div class="cv-res"><div class="cv-now"><span class="cv-ic" aria-hidden="true">${ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', 22)}</span><div><small>이제 로그인할 이메일</small><b>${esc(C.ok)}</b></div></div>
       <p class="cv-was"><span>기존 휴넷 아이디</span><s>${esc(C.id)}</s></p></div>
-      <ul class="au-ben cv-gx"><li><span>${auSym('career')}</span><div><b>스킬 갤럭시를 시작할 수 있어요</b><small>목표 커리어를 고르면 성장 경로를 보여 드려요</small></div></li></ul>`,   // 전환 결과(새 이메일)를 크게, 갤럭시 안내는 온보딩 항목 수준으로 짧게(사용자 지정)
+      <ul class="au-ben cv-gx"><li><span class="au-gx">${I.galaxy}</span><div><b>스킬 갤럭시를 시작할 수 있어요</b><small>목표 커리어를 고르면 성장 경로를 보여 드려요</small></div></li></ul>`,   // 전환 결과(새 이메일)를 크게, 갤럭시 안내는 온보딩 항목 수준으로 짧게(사용자 지정)
     fd: () => `<div class="fd-seg" role="tablist" aria-label="찾을 항목">${[['id', '아이디 찾기'], ['pw', '비밀번호 찾기']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${F.mode === k}" data-fdmode="${k}">${n}</button>`).join('')}</div>
       <div class="fd-via" role="radiogroup" aria-label="찾는 방법">${[['mail', '이메일로'], ['tel', '휴대폰 번호로']].map(([k, n]) => `<button type="button" role="radio" aria-checked="${F.via === k}" data-fdvia="${k}"><i aria-hidden="true"></i>${n}</button>`).join('')}</div>
       <div class="lg-fs fd-fs">${F.mode === 'pw' ? fdF('id', '기존 휴넷 아이디', 'text', '영문 · 숫자 5~25자', 'maxlength="25" autocomplete="username" autocapitalize="none" spellcheck="false"') : ''}
@@ -2455,7 +2455,7 @@ function cvExit() {   // HU 회원 전환 플로우 T-28 — 전환 첫 화면�
 }
 function renderOnboard() {
   const B = [['content', '맞춤 콘텐츠', '목표 커리어에 맞춘 강의를 매주 골라 드려요'], ['skill', '필요한 스킬', '목표까지 채워야 할 스킬을 보여 드려요'], ['career', '커리어 지도', '스킬 갤럭시에서 성장 경로를 따라가요']];
-  view.innerHTML = authShell(1, `${S.joined ? `<p class="au-joined" role="status">${ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 16)}가입이 완료되었어요</p>` : ''}<h1>${NAME}님만의<br>학습을 준비할게요</h1><p class="sub">어떤 커리어를 향해 갈지 하나만 정하면 바로 시작할 수 있어요.</p>
+  view.innerHTML = authShell(1, `${S.joined ? `<p class="au-joined" role="status">가입이 완료되었어요</p>` : ''}<h1>${NAME}님만의<br>학습을 준비할게요</h1><p class="sub">어떤 커리어를 향해 갈지 하나만 정하면 바로 시작할 수 있어요.</p>
     <ul class="au-ben">${B.map(([k, t, d]) => `<li><span>${auSym(k)}</span><div><b>${t}</b><small>${d}</small></div></li>`).join('')}</ul>
     <div class="au-row"><button class="btn au-sub" id="later">나중에 하기</button><a class="btn au-go" href="#mycareer">시작하기</a></div>`);
   document.getElementById('later').onclick = () => { S.careers = []; S.fresh = true; S.later = true; S.joined = false; go('building'); };
@@ -2704,8 +2704,9 @@ const ftLink = (href, body, cls = '') => `<a ${cls ? `class="${cls}" ` : ''}href
 /* 푸터 정책(「(완) 푸터」 §4.1 세 등급): 전체 = 홈(로그인 전 · 후, 1차) · 축약 = 그 밖의 모든 화면(약관 2종 · 회사 정보 · 저작권 한 줄, 넘치면 줄바꿈)
    · 없음 = 로그인 · 가입 · 온보딩(마이커리어 · 갤럭시 만들기 포함)과 갤럭시 전체 화면(FT_HIDE). 회사 정보는 법정 표시 사항이라 축약에도 남김(§4.4 · §8) */
 const FT_FULL = ['home', 'guest'];
+const FT_MAIL = 'hcenter@hunet.co.kr', FT_HOURS = '평일 09:00~18:00';   // 전자우편주소 = 휴넷 개인정보처리방침의 고객센터 이메일 · 상담 가능 시간 = 정책 §6 값(둘 다 확정 값 받으면 교체, §7.1)
 const ftMini = () => `<p class="ft-line"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a>`
-  + `<span>(주)휴넷 대표이사 조영탁</span><span>사업자등록번호 214-86-38356</span><span>통신판매업신고 제 2008-서울 구로-0308호</span><span>(08389) 서울시 구로구 디지털로 26길 5 에이스하이엔드타워 1차 8층</span><span>고객행복센터 1588-6559</span><small>Ⓒ HUNET Corp.</small></p>`;
+  + `<span>(주)휴넷 대표이사 조영탁</span><span>사업자등록번호 214-86-38356</span><span>통신판매업신고 제 2008-서울 구로-0308호</span><span>(08389) 서울시 구로구 디지털로 26길 5 에이스하이엔드타워 1차 8층</span><span>고객행복센터 1588-6559</span><span>이메일 ${FT_MAIL}</span><span>상담 시간 ${FT_HOURS}</span><a href="javascript:void 0" data-ftx="찾아오시는 길">찾아오시는 길</a><small>Ⓒ HUNET Corp.</small></p>`;
 function ftShow(page) {
   const f = document.getElementById('ft'); if (!f) return;
   const on = !FT_HIDE.includes(page); f.hidden = !on; document.body.classList.toggle('has-ft', on);
@@ -2718,7 +2719,7 @@ function ftShow(page) {
     f.innerHTML = `<div class="ft-top"><a class="ft-logo" href="#guest" data-ftlogo aria-label="휴넷">${FT_LOGO}</a>
       <nav class="ft-nav" aria-label="푸터 메뉴">${ftLink('https://hunet.co.kr/', '휴넷 서비스')}<div class="ft-fam"><button type="button" data-ftfam aria-haspopup="true" aria-expanded="false">휴넷 패밀리${I.down}</button><div class="ft-pop" role="menu" hidden>${FT_FAMILY.map(([n, h]) => ftLink(h, `${n}<span>↗</span>`)).join('')}</div></div><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a></nav>
       ${ftLink('https://www.hunet.co.kr/CustomerCenter/Index', `<span>고객행복센터</span><b>1588-6559</b>${I.right}`, 'ft-cs')}</div>
-    <div class="ft-mid"><p class="ft-info"><span>(주)휴넷 대표이사 : 조영탁</span><i></i><span>사업자등록번호 : 214-86-38356</span><i></i><span>통신판매업신고 : 제 2008-서울 구로-0308호<button type="button" data-ftx="사업자정보확인">사업자정보확인</button></span><br><span>(08389) 서울시 구로구 디지털로 26길 5 (구로3동 235-2) 에이스하이엔드타워 1차 8층 (주)휴넷<button type="button" data-ftx="찾아오시는 길">찾아오시는 길</button></span></p>
+    <div class="ft-mid"><p class="ft-info"><span>(주)휴넷 대표이사 : 조영탁</span><i></i><span>사업자등록번호 : 214-86-38356</span><i></i><span>통신판매업신고 : 제 2008-서울 구로-0308호<button type="button" data-ftx="사업자정보확인">사업자정보확인</button></span><br><span>(08389) 서울시 구로구 디지털로 26길 5 (구로3동 235-2) 에이스하이엔드타워 1차 8층 (주)휴넷</span><br><span>고객행복센터 : 1588-6559</span><i></i><span>이메일 : ${FT_MAIL}</span><i></i><span>상담 시간 : ${FT_HOURS}<button type="button" data-ftx="찾아오시는 길">찾아오시는 길</button></span></p>
       <ul class="ft-sns">${FT_SNS.map(([n, h, d]) => `<li>${h ? `<a href="${h}" target="_blank" rel="noopener noreferrer" aria-label="${n}" title="${n}">${ic(d)}</a>` : `<button type="button" data-ftx="${n}" aria-label="${n}" title="${n}">${ic(d)}</button>`}</li>`).join('')}</ul></div>
     <div class="ft-bot"><ul class="ft-cert">${FT_CERT.map(t => `<li>${ic('<path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/>', 16)}${t}</li>`).join('')}</ul><small>Ⓒ HUNET Corp.</small></div>`;
   }
@@ -2798,6 +2799,37 @@ function renderSettings() {   // 109차: 설정 = 별도 화면 — 알림 받�
   view.innerHTML = `<article class="msg pf st"><h1>설정</h1><p class="st-intro">알림 · 학습 · 화면 · 개인정보 설정을 바꿀 수 있어요. 회원정보는 <a class="pf-txt" href="#profile">회원정보</a>에서 바꿔요.</p>${pfSettings()}</article>`;
 }
 const pfRe = () => (current[0] === 'settings' ? renderSettings : renderProfile)();
+/* 「(완) 알림설정」 §4-3 · §4-4 · §6: 마케팅 정보 수신 동의 토글은 켤 때 · 끌 때 모두 확인 팝업 → [동의하기]/[끄기] 하면 바뀌고
+   처리 결과를 바로 알림(정보통신망법 §50⑧ — 전송자 HU · 처리 사실 · 처리 일시) = 토스트 + 같은 내용을 알림함 카드로(알림 정책서 A-08 · A-09) */
+const ymd = (d, hm) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}` + (hm ? ` ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '');
+function mktAsk() {
+  const on = !S.set.mkt;
+  const T = on ? ['마케팅 정보를 받을까요?', '휴넷 HU가 새 콘텐츠·기획전·이벤트 소식을 보내요. 설정에서 언제든 끌 수 있어요.', '동의하기']
+    : ['마케팅 정보 수신을 끌까요?', '혜택·이벤트 소식을 받을 수 없어요. 다시 받으려면 동의를 새로 해야 해요.', '끄기'];
+  const o = document.createElement('div'); o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt rs-nf" role="alertdialog" aria-modal="true" aria-labelledby="mkT" aria-describedby="mkD">
+    <div class="rs-nf-b"><h2 id="mkT">${T[0]}</h2><p id="mkD">${T[1]}</p></div>
+    <footer class="flt-f"><button type="button" class="btn line" data-nfback>취소</button><button type="button" class="btn ink" data-mkok>${T[2]}</button></footer></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock');
+  const key = e => { if (e.key === 'Escape') close(false); };
+  const close = ok => {
+    o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key);
+    if (ok) {
+      const d = new Date(), msg = on ? '마케팅 정보 수신에 동의했어요' : '마케팅 정보 수신을 껐어요';
+      S.set.mkt = on;
+      NOTI.unshift({ id: 'mk' + d.getTime(), type: '계정', title: msg, time: '오늘 ' + ymd(d, 1).slice(11), read: false,
+        body: [`HU가 ${ymd(d, 1)}에 처리했어요.`, on ? '설정 > 알림 받기에서 언제든 끌 수 있어요.' : '다시 받으려면 설정 > 알림 받기에서 동의해 주세요.'] });
+      pfRe(); syncLnbPanel(); syncTopM();
+      toast(`${ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 18)}<span><em>[HU] ${ymd(d)}</em>${msg}.</span>`, 1);
+    }
+    const b = document.querySelector('#view [data-set="mkt"]'); if (b) b.focus();
+  };
+  o.onclick = e => { if (e.target === o) close(false); };
+  o.querySelector('[data-nfback]').onclick = () => close(false);
+  o.querySelector('[data-mkok]').onclick = () => close(true);
+  document.addEventListener('keydown', key);
+  requestAnimationFrame(() => o.querySelector('[data-nfback]').focus());
+}
 function doLogout() { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; S.later = false; S.joined = false; toast('로그아웃했어요'); go('guest'); }
 function pfSave(k) {
   const v = (document.getElementById('pfIn').value || '').trim(), l = PF_F.find(f => f[0] === k)[1];
@@ -2809,7 +2841,7 @@ function pfSave(k) {
 document.addEventListener('click', e => {
   if (current[0] !== 'profile' && current[0] !== 'settings') return;
   const t = e.target.closest('[data-pfe],[data-pfc],[data-pfs],[data-pfpic],[data-pfdef],[data-pfpw],[data-pfset],[data-pfout],[data-pftab],[data-msact],[data-set],[data-daily],[data-thm],[data-font],[data-pfpriv],[data-logout]'); if (!t || !t.closest('#view')) return; const d = t.dataset;
-  if (d.set) { S.set[d.set] = !S.set[d.set]; pfRe(); return; }   // 104차: 설정 항목(109차: 설정 화면에서도)
+  if (d.set) { if (d.set === 'mkt') return mktAsk(); S.set[d.set] = !S.set[d.set]; pfRe(); return; }   // 104차: 설정 항목(109차: 설정 화면에서도)
   if (d.daily || d.thm || d.font) { const k = d.daily ? 'daily' : d.thm ? 'theme' : 'font'; S.set[k] = d.daily || d.thm || d.font; pfRe(); toast('설정을 바꿨어요 (시안)'); return; }
   if ('pfpriv' in d) { toast('개인정보 처리방침은 시안에서 열지 않아요'); return; }
   if ('logout' in d) { doLogout(); return; }
