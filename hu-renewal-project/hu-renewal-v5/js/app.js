@@ -918,7 +918,7 @@ function notiPanel() {
 const srow = (k, t, d = '') => `<div class="srow"><span>${t}${d ? `<small>${d}</small>` : ''}</span><span class="sw ${S.set[k] ? 'on' : ''}" role="switch" aria-checked="${!!S.set[k]}" data-set="${k}"></span></div>`;
 function setPanel() {
   return `${panelHead('설정')}
-    <section class="ds"><div class="lbl">계정</div><div class="bd"><div class="prof" style="margin-top:0"><div><b>${NAME}</b><small>HU 멤버 · 휴넷 통합 계정</small></div></div>
+    <section class="ds"><div class="lbl">계정</div><div class="bd"><div class="prof" style="margin-top:0"><div><b>${NAME}</b><small>${mbMem() ? 'HU 멤버 · ' : ''}휴넷 통합 계정</small></div></div>
       <div class="kvl"><div><span>아이디</span><b>hunet1234</b></div><div><span>이메일</span><b>kim.hunet@example.com</b></div><div><span>소속</span><b>개인 회원</b></div></div><button class="lk" type="button">계정 정보 수정 ›</button></div></section>
     <section class="ds"><div class="lbl">알림 받기</div><div class="bd">${srow('remind', '학습 리마인드', '정해 둔 시간에 오늘의 학습을 알려 줘요')}${srow('rec', '새 추천 강의')}${srow('point', '스킬 포인트·레벨 변화')}${srow('mkt', '이벤트·혜택 소식', '선택 · 마케팅 정보 수신 동의')}</div></section>
     <section class="ds"><div class="lbl">학습</div><div class="bd"><div class="srow col"><span>하루 목표 학습 시간</span>${pills(['10분', '30분', '60분'], S.set.daily, 'data-daily')}</div>${srow('autoplay', '다음 차시 자동 재생')}${srow('caption', '자막 기본으로 켜기')}</div></section>
@@ -1013,7 +1013,7 @@ function dashParts() {   // 33차: 처음 시작한 상태(S.fresh)여도 대시
   const owned = fresh ? new Set() : new Set(c.pool.slice(0, 3));
   return {
     cs, c,
-    prof: `<div class="prof"><div class="prof-t"><div class="prof-row"><img class="prof-av" src="${AV}" alt="${esc(NAME)} 프로필 사진"><div class="prof-id"><div class="prof-nm"><b>${NAME}</b><a class="prof-ed" href="#profile" title="회원정보 편집" aria-label="회원정보 편집">${I.pencil}</a></div><button type="button" class="prof-ms" data-goms title="멤버십 정보 보기"><i class="dot" aria-hidden="true"></i>HU 멤버십${I.right}</button><button type="button" class="cr-sel" data-crsel aria-haspopup="listbox" aria-expanded="false"><span class="cr-ic">${CI((c || { tags: ['pm'] }).tags[0], 16)}</span><b>${esc(cs[0])}</b>${c ? `<small>${esc(c.fam)} 직군</small>` : ''}${I.down}</button></div></div>
+    prof: `<div class="prof"><div class="prof-t"><div class="prof-row"><img class="prof-av" src="${AV}" alt="${esc(NAME)} 프로필 사진"><div class="prof-id"><div class="prof-nm"><b>${NAME}</b><a class="prof-ed" href="#profile" title="회원정보 편집" aria-label="회원정보 편집">${I.pencil}</a></div><button type="button" class="prof-ms${mbMem() ? '' : ' off'}" data-goms title="멤버십 정보 보기">${mbMem() ? '<i class="dot" aria-hidden="true"></i>HU 멤버십' : '멤버십 가입하기'}${I.right}</button><button type="button" class="cr-sel" data-crsel aria-haspopup="listbox" aria-expanded="false"><span class="cr-ic">${CI((c || { tags: ['pm'] }).tags[0], 16)}</span><b>${esc(cs[0])}</b>${c ? `<small>${esc(c.fam)} 직군</small>` : ''}${I.down}</button></div></div>
       <div class="cr-pop" hidden role="listbox" aria-label="마이커리어 선택"><p>마이커리어</p>${cs.map((k, i) => `<button type="button" class="cr-it ${i ? '' : 'on'}" data-crpick="${esc(k)}" role="option" aria-selected="${!i}"><span>${CI((careerOf(k) || { tags: ['pm'] }).tags[0], 18)}${esc(k)}</span>${i ? '' : I.check}</button>`).join('')}${S.careers.length < 3 ? '<a class="cr-add" href="#mycareer">+ 마이커리어 추가</a>' : ''}</div></div></div>`,   // 32차: 마이커리어는 이름 아래 팝오버에서 고름
     career: `<div class="lbl">마이커리어</div><div class="bd"><div class="pills">${cs.map((k, i) => `<a class="pill ${i ? '' : 'on'}" href="#careers/${encodeURIComponent(k)}">${esc(k)}</a>`).join('')}${cs.length < 3 ? `<a class="pill" href="#careers">+ 추가</a>` : ''}</div></div>`,
     tiles: tilesHTML(),
@@ -2791,26 +2791,262 @@ const pfAddrDirty = () => { const a = S.me.addr, p = S.pfA.pick, det = S.pfA.det
 const pfShow = (k, v) => !v ? '' : k === 'phone' ? v.replace(/^(\d{3})-?(\d{3,4})-?(\d{4})$/, '$1-****-$3') : k === 'addr' ? pfAddrTxt(v) : v;   // 휴대폰은 가운데를 가림
 /* 56차: 회원정보 다시 — 선을 걷어 내고 회색 타일(이름표 위 · 값 아래 · 연필)로, '변경'은 그 타일이 떠오르며 입력칸이 됨. 위에 탭(회원정보 · 멤버십) */
 const PF_ACC = [['pw', '비밀번호', '마지막 변경 2026.09.12'], ['login', '로그인 방식', '휴넷 통합 계정']];
-const MS_PLANS = [   // 멤버십 · 구독(시안용 예시) — 모양은 홈 HU+ 구독서비스 칸(.hp)을 씀
-  { k: 'hu', name: 'HU 멤버십', tag: '스킬 · 커리어 성장 멤버십', st: 'on', rows: [['플랜', '연간 멤버십'], ['이용 기간', '2026.03.01 ~ 2027.02.28'], ['다음 결제', '2027.03.01 · 자동 결제'], ['결제 금액', '238,800원 / 년']],
-    ben: ['콘텐츠 7,368개 무제한', '프리미엄 강의 30% 할인', '스킬 수료증 발급'], act: [['플랜 변경', 'line'], ['결제 내역', 'line']], quit: '구독 해지' },
-  { k: 'ceo', st: 'off', ben1: ['경영 인사이트 무제한', '구독 기간 동안 비즈니스 리뷰 · CEO 리포트를 제한 없이 봐요'] },
-  { k: 'lj', st: 'trial', rows: [['플랜', '무료 체험 14일'], ['체험 종료', '2026.12.12 (D-12)'], ['체험 뒤', '월 29,000원으로 자동 전환']], act: [['정식 구독하기', 'ink']], quit: '체험 해지' },
-];
-const MS_ST = { on: '이용 중', trial: '무료 체험 중', off: '미구독' };
-function msCard(m) {
-  const p = PLUS.find(x => x.k === m.k), name = m.name || p.name, tag = m.tag || p.tag;
-  const logo = m.k === 'hu' ? '<span class="hp-logo ms-hu">HU</span>' : `<span class="hp-logo">${HUNET_MARK}</span>`;
-  const body = m.st === 'off'
-    ? `<div class="ms-empty"><b>이용 중인 구독이 없어요</b><div class="ms-ben1"><i>${ic('<path d="M7.5 9a3 3 0 1 0 0 6c1.8 0 3-1.6 4.5-3s2.7-3 4.5-3a3 3 0 1 1 0 6c-1.8 0-3-1.6-4.5-3S9.3 9 7.5 9z"/>', 18)}</i><span><b>${m.ben1[0]}</b><small>${m.ben1[1]}</small></span></div>
-       <div class="ms-act"><a class="btn ink sm" href="${p.url}" target="_blank" rel="noopener">구독하기 ${I.right}</a></div></div>`
-    : `<dl class="ms-rows">${m.rows.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
-       ${m.ben ? `<ul class="ms-ben">${m.ben.map(t => `<li>${I.check}${t}</li>`).join('')}</ul>` : ''}
-       <div class="ms-act">${m.act.map(([t, c]) => `<button class="btn ${c} sm" data-msact="${t}">${t}</button>`).join('')}<button class="pf-txt ms-quit" data-msact="${m.quit}">${m.quit}</button></div>`;
-  return `<article class="hp hp-${m.k} ms-card ${m.k === 'hu' ? 'ms-main' : ''}"><header class="hp-h">${logo}<div><b>${name}</b><small>${tag}</small></div><span class="ms-st ${m.st}">${MS_ST[m.st]}</span></header>${body}</article>`;
+/* V5 4차(사용자 지정 2026-12-03): 멤버십 — 정책서 「(완)멤버십」 내용 기준, 한 페이지로(서비스 탭 · 단계 팝업 대신 한 화면에 차례로 쌓음).
+   현재 플랜 정보(HU 멤버십 카드 — 상태 배지 · 날짜 · 안내 · 버튼) → 결제 수단 → 멤버십 이용내역 → 다른 휴넷 멤버십(휴넷CEO · 리더십저니 = 상태 + 바깥 링크만, 위즈덤스프링은 종료).
+   가입(멤버십 고르기 + 주문 확인 + 약관 = 한 화면) · 멤버십 변경 · 정기결제 해지 · 되돌리기 확인은 카드 안에서 펼침. 결제창(결제 대행사)만 따로 뜸 — 카드번호 같은 정보는 받지 않음 */
+const MB_P = { m: { nm: '월간', won: 7900, per: '월', cyc: '매월', pay: '월 1회 결제', sh: '월' }, y: { nm: '연간', won: 79000, per: '년', cyc: '매년', pay: '연 1회 결제', sh: '연' } };
+const MB_OFF = Math.floor((MB_P.m.won * 12 - MB_P.y.won) * 100 / (MB_P.m.won * 12));   // 연간 할인율 = 월 요금 12번과 견줘 계산(16%)
+const MB_TERMS = ['유료서비스 이용약관', '서비스 이용약관', '개인정보 처리방침', '취소·환불 정책'];
+const MB_WHY = ['자주 이용 안 함', '가격 부담', '원하는 콘텐츠 부족', '다른 서비스 예정', '기타'];   // 해지 사유 다섯(선택, 하나만)
+const PG_CARDS = ['국민카드', '신한카드', '삼성카드', '현대카드', '롯데카드', '하나카드', '우리카드', 'BC카드', 'NH농협카드'];
+const mbName = k => `HU ${MB_P[k].nm} 멤버십`;
+const mbDot = s => s.replace(/(\d{4})년 (\d{1,2})월 (\d{1,2})일/, (_, y, m, d) => `${y}.${m.padStart(2, '0')}.${d.padStart(2, '0')}`);   // 카드 본문 「2026년 9월 21일」 → 목록 · 토스트 「2026.09.21」
+const MB_SCN = {   // 상태별 예시 값(오늘 = 2026년 12월 3일). hist = [멤버십, 이용 기간, 이용중]
+  y: { st: 'on', plan: 'y', next: '2027년 5월 21일', end: '2027년 5월 20일', hist: [['연간', '2026.05.21 ~ 2027.05.20', 1], ['월간', '2026.04.21 ~ 2026.05.20'], ['월간', '2026.03.21 ~ 2026.04.20']] },
+  m: { st: 'on', plan: 'm', next: '2026년 12월 21일', end: '2026년 12월 20일', hist: [['월간', '2026.11.21 ~ 2026.12.20', 1], ['월간', '2026.10.21 ~ 2026.11.20'], ['월간', '2026.09.21 ~ 2026.10.20']] },
+  pay: { st: 'pay', plan: 'm', next: '2026년 11월 21일', end: '2026년 12월 21일', tries: '카드 결제 실패 2회 · 다음 결제 시도일 2026.12.05', hist: [['월간', '2026.10.21 ~ 2026.11.20', 1], ['월간', '2026.09.21 ~ 2026.10.20']] },
+  exp: { st: 'exp', plan: 'm', end: '2026년 11월 20일', hist: [['월간', '2026.10.21 ~ 2026.11.20'], ['월간', '2026.09.21 ~ 2026.10.20']] },
+  none: { st: 'none', plan: 'y', hist: [] },
+  trial: { st: 'trial', plan: 'y', end: '2026년 12월 12일', dday: 9, hist: [] },
+};
+const mbFresh = (k = 'y', o = {}) => Object.assign({ rsv: false, up: false, card: '국민카드 **** 9856', pick: 'y', ag: [false, false, false, false], mkt: false, fail: false, done: false, open: null, ask: null, busy: false, otFail: [], otBusy: null, why: null, opn: '', from: null, prev: null, pg: null }, JSON.parse(JSON.stringify(MB_SCN[k])), JSON.parse(JSON.stringify(o)));
+S.mb = mbFresh('none');   // 처음 = 멤버십 아님(사용자 지정 2026-12-03 — 가입 전 · 가입 뒤 두 상황을 보려고). 구독중은 가입하거나 다이렉트 네비 '구독중'
+const mbMem = () => ['on', 'pay', 'quit'].includes(S.mb.st);   // 멤버십 혜택을 쓰는 중(구독중 · 결제 확인 필요 · 해지예약)
+const HU_APP = '<svg viewBox="0 0 180 180" aria-hidden="true"><rect width="180" height="180" fill="#FF0019"/><path fill="#fff" d="M67.7951 127.506V92.1616C67.7951 91.4885 66.9074 91.2448 66.5654 91.8233L39.2864 127.947C38.6934 128.951 37.6129 129.565 36.4486 129.565H24.5082C23.3694 129.565 22.449 128.641 22.449 127.506V53.7425C22.449 52.6038 23.3731 51.6797 24.5082 51.6797H35.3608C36.5032 51.6797 37.4237 52.6038 37.4237 53.7425V114.183C37.4237 114.911 38.2968 115.282 38.8207 114.776L64.5462 80.4795C65.1684 79.8355 66.027 79.4679 66.922 79.4679H80.7107C81.8494 79.4679 82.7698 80.392 82.7698 81.5272V127.506C82.7698 128.645 81.8457 129.565 80.7107 129.565H69.8579C68.7192 129.565 67.7987 128.641 67.7987 127.506H67.7951Z M80.5577 51.6797H70.0069C68.7854 51.6797 67.795 52.67 67.795 53.8917V64.4424C67.795 65.664 68.7854 66.6544 70.0069 66.6544H80.5577C81.7794 66.6544 82.7696 65.664 82.7696 64.4424V53.8917C82.7696 52.67 81.7794 51.6797 80.5577 51.6797Z M155.559 51.6797H144.735C143.596 51.6797 142.676 52.6038 142.676 53.7389V101.181C142.752 111.411 139.991 123.388 127.476 123.115C114.982 123.373 112.228 111.389 112.304 101.181V53.7389C112.304 52.6001 111.38 51.6797 110.245 51.6797H99.4217C98.283 51.6797 97.3624 52.6038 97.3624 53.7389V101.111C97.2607 117.618 110.864 131.723 127.476 131.625C144.098 131.748 157.731 117.629 157.625 101.111V53.7389C157.625 52.6001 156.701 51.6797 155.566 51.6797H155.559Z"/></svg>';   // HU 앱 아이콘(Figma HU_brand app-icon/red 144:884 — 브랜드 빨강 #FF0019 바탕 + 흰 HU 마크)
+const mbBd = (c, t) => `<em class="ms-st ${c}">${t}</em>`;
+const mbSpin = t => `<i class="mb-spin" aria-hidden="true"></i>${t}`;
+const MB_MINOR = '<p class="mb-minor">만 19세 미만 미성년자의 멤버십 계약은 법정대리인의 동의 없이 체결된 경우 취소될 수 있어요</p>';
+const I_CARD = ic('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>', 20);
+/* 약관 — 「필수 약관에 모두 동의합니다」(필수 넷을 한 번에) + 필수 넷 각각 + 선택 마케팅(묶음에 안 들어감 · 처음엔 꺼짐). 이름 오른쪽 > = 전문 보기 */
+const mbAgree = () => {
+  const M = S.mb, all = M.ag.every(Boolean);
+  const it = (k, on, req, n) => `<li><button type="button" class="lg-ai" role="checkbox" aria-checked="${on}" data-mb="ag:${k}">${lgChk(on)}<em class="${req ? 'req' : 'opt'}">${req ? '필수' : '선택'}</em><span>${n}</span></button><button type="button" class="lg-view" data-mb="doc:${k}" aria-label="${n} 보기">${I.right}</button></li>`;
+  return `<div class="lg-ag mb-ag"><button type="button" class="lg-all" role="checkbox" aria-checked="${all}" data-mb="ag:all">${lgChk(all)}<b>필수 약관에 모두 동의합니다</b></button>
+    <ul>${MB_TERMS.map((n, i) => it(i, M.ag[i], 1, n)).join('')}</ul>${S.set.mkt ? '' : `<ul class="mb-mkt">${it('mkt', M.mkt, 0, '마케팅 정보 수신에 동의합니다')}</ul>`}</div>`;
+};
+/* 선택 마케팅 동의 = 결제(가입 · 변경)가 끝날 때 반영 + 처리 결과 고지(토스트 + 알림함 카드 — 회원가입 약관과 같은 mktDone, 정보통신망법 §50⑧).
+   변경은 '바꿨어요' 토스트가 먼저라 그 뒤에 이어서 띄움 */
+const mbMkt = (after = false) => { if (!S.mb.mkt || S.set.mkt) return; S.mb.mkt = false; if (after) setTimeout(() => mktDone(true), 2600); else mktDone(true);
+};
+/* 가입(카드 안에서 펼침 — 처음엔 [멤버십 가입하기] 버튼만, 사용자 지정 2026-12-03) = 변경 창과 같은 틀: 왼쪽 월간 · 연간 고르기 + 결제 안내(주문 · 결제 수단 · 정기결제), 오른쪽 약관 · 미성년자 고지 · [닫기] [결제하기] → 결제창 */
+function mbJoin(trial = false, shut = true) {   // shut = [닫기](미구독은 가입 창이 기본이라 없음)
+  const M = S.mb, p = MB_P[M.pick], ok = M.ag.every(Boolean);
+  const plan = k => { const q = MB_P[k], on = M.pick === k;
+    return `<button type="button" class="mb-plan${on ? ' on' : ''}" role="radio" aria-checked="${on}" data-mb="pick:${k}"><i class="mb-rd" aria-hidden="true"></i>
+      <span class="mb-pn">${q.nm} 멤버십<small>${k === 'y' ? `<em>${MB_OFF}% 할인</em> · ` : ''}${q.cyc} 자동 결제</small></span><span class="mb-pp"><b>${won(q.won)}</b> / ${q.per}</span></button>`; };
+  return `<div class="mb-pane mb-two" id="mbJoin"><div class="mb-col"><h3 class="mb-h3" id="mbPickT">멤버십 선택</h3>
+      <div class="mb-plans" role="radiogroup" aria-labelledby="mbPickT">${plan('m')}${plan('y')}</div>
+      <p class="mb-info">신용·체크카드로 정기결제되고, 언제든 해지할 수 있어요.</p>
+      ${trial ? '<p class="mb-info warn">지금 가입하면 무료체험이 끝나요. 남은 체험 기간은 사라져요.</p>' : ''}</div>
+    <div class="mb-col">${M.fail ? '<div class="mb-fail" role="alert"><b>결제에 실패했어요. 다시 시도해 주세요.</b><span>카드 한도가 부족해요. 다른 카드로 결제하거나 카드사에 문의해 주세요.</span></div>' : ''}
+      ${mbAgree()}${MB_MINOR}
+      <div class="mb-pact">${shut ? '<button type="button" class="btn line sm" data-mb="close">닫기</button>' : ''}<button type="button" class="btn ink sm" data-mb="pay"${ok && !M.busy ? '' : ' disabled'}${M.busy ? ' aria-busy="true"' : ''}>${M.busy ? mbSpin('결제 중이에요.') : `${won(p.won)} 결제하기`}</button></div>
+      ${ok || M.busy ? '' : '<p class="mb-why r">필수 약관에 동의해야 멤버십을 시작할 수 있어요</p>'}</div></div>`;
 }
-function renderProfile() {
+/* 멤버십 변경(카드 안에서 펼침) — 월간 → 연간: 바로 · 차액 결제 / 연간 → 월간: 연간 만료일에 바뀜 · 지금 결제 없음(변경 예약) */
+function mbChg() {
+  const M = S.mb, up = M.plan === 'm', q = MB_P[up ? 'y' : 'm'], ok = M.ag.every(Boolean), diff = MB_P.y.won - MB_P.m.won;
+  return `<div class="mb-pane mb-two" id="mbPane"><div class="mb-col"><h3 class="mb-ttl">${MB_P[M.plan].nm} 멤버십을 ${q.nm} 멤버십으로 바꿀까요?</h3>
+    <dl class="mb-sum"><div><dt>바꿀 멤버십</dt><dd><b>${q.nm} 멤버십 · ${won(q.won)} / ${q.per}</b></dd></div>
+      <div><dt>적용 시점</dt><dd><b>${up ? '바로' : `연간 멤버십 만료일(${mbDot(M.end)})`}</b></dd></div>
+      <div><dt>지금 낼 금액</dt><dd><b${up ? ' class="mb-amt"' : ''}>${up ? `차액 ${won(diff)}` : '없음'}</b></dd></div></dl>
+    <p class="mb-info">${up ? '지금 차액이 결제되고 바로 연간 멤버십으로 바뀌어요.<br>오늘 안에는 변경을 취소하고 월간으로 되돌릴 수 있어요.' : '만료일까지는 연간 혜택이 그대로 유지돼요.<br>만료일에 월 요금이 결제되면서 월간 멤버십으로 바뀌어요.<br>만료일 전까지 예약을 취소할 수 있어요.'}</p></div>
+    <div class="mb-col">${mbAgree()}${MB_MINOR}
+    <div class="mb-pact"><button type="button" class="btn line sm" data-mb="close">닫기</button><button type="button" class="btn ink sm" data-mb="chg"${ok && !M.busy ? '' : ' disabled'}>${M.busy ? mbSpin('결제 중이에요.') : up ? `${won(diff)} 결제하기` : '변경 예약하기'}</button></div>
+    ${ok || M.busy ? '' : '<p class="mb-why r">필수 약관에 동의해야 멤버십을 바꿀 수 있어요</p>'}</div></div>`;
+}
+/* 정기결제 해지 = 따로 페이지(#profile/quit — 사용자 지정 2026-12-03, 전에는 카드 안에서 펼침). 폭은 알림 목록과 같은 .msg, 해지 내용만:
+   ← 멤버십 · 제목 · 안내 · 지금 멤버십 · 이용 가능일 · (변경 예약 취소 안내) · 해지 사유(선택, 하나) · 상세 의견(선택) → [해지 안 함] [해지하기] */
+function renderMbQuit() {
+  const M = S.mb, p = MB_P[M.plan];
+  view.innerHTML = `<article class="msg mbq"><a class="msg-back" href="#profile">${I.left}<span>멤버십</span></a>
+    <h1>정기결제를 해지할까요?</h1>
+    <p class="mbq-d">해지해도 멤버십 만료일까지 이용할 수 있어요. 학습 내역·스킬 데이터는 그대로 유지돼요.</p>
+    <dl class="mb-sum mbq-sum"><div><dt>멤버십</dt><dd><b>${mbName(M.plan)}</b><span>${won(p.won)} / ${p.per}</span></dd></div><div><dt>이용 가능일</dt><dd><b>${M.end}까지</b></dd></div></dl>
+    ${M.rsv ? '<p class="mb-info warn mbq-w">해지하면 월간 멤버십 변경 예약도 함께 취소돼요.</p>' : ''}
+    <div class="mb-fs mbq-fs"><p class="mb-l" id="mbWhyT">해지 사유 <small>선택</small></p><div class="mb-whys" role="radiogroup" aria-labelledby="mbWhyT">${MB_WHY.map((t, i) => `<button type="button" class="pill${M.why === i ? ' on' : ''}" role="radio" aria-checked="${M.why === i}" data-mb="why:${i}">${t}</button>`).join('')}</div></div>
+    <label class="mb-fs mbq-fs"><span class="mb-l">상세 의견 <small>선택</small></span><textarea class="mb-ta" data-mbopn maxlength="500" rows="4" placeholder="서비스를 더 낫게 만드는 데 참고할게요">${esc(M.opn)}</textarea></label>
+    <div class="mbq-act"><button type="button" class="btn line" data-mb="close">해지 안 함</button><button type="button" class="btn ink" data-mb="quit">해지하기</button></div></article>`;
+}
+/* 현재 플랜 정보 — 상태별 카드(정책서 §5-1): 미구독 · 구독 만료 · 무료체험 중 · 구독중(변경예약 · 변경 당일) · 결제 확인 필요 · 해지예약 */
+function mbCard() {
+  const M = S.mb, p = MB_P[M.plan];
+  const top = (bd, nm, sub, right = '') => `<div class="mb-top"><span class="mb-logo" aria-hidden="true">${HU_APP}</span><div class="mb-nm">${bd ? `<span class="mb-bds">${bd}</span>` : ''}<b>${nm}</b>${sub ? `<small>${sub}</small>` : ''}</div>${right}</div>`;
+  const rows = r => `<dl class="mb-rows">${r.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  const note = (t, btn, cls = '') => `<div class="mb-note ${cls}"><p>${t}</p>${btn ? `<div class="mb-nb">${btn}</div>` : ''}</div>`;
+  const ask = (q, no, yes, act) => `<div class="mb-note ask" role="group"><p>${q}</p><div class="mb-nb"><button type="button" class="btn line sm" data-mb="no">${no}</button><button type="button" class="btn ink sm" data-mb="${act}">${yes}</button></div></div>`;
+  let h;
+  if (M.st === 'none') h = top('', '이용 중인 멤버십이 없어요', `월 ${won(MB_P.m.won)}부터 마이크로러닝을 무제한으로 학습할 수 있어요`) + mbJoin(false, false);   // 미구독 = 가입 창을 펼친 모습이 기본(사용자 지정 2026-12-03 — 버튼만 있으면 어색해서)
+  else if (M.st === 'exp') h = top(mbBd('off', '구독 만료'), mbName(M.plan)) + rows([['만료일', M.end]])
+    + (M.open === 'join' ? mbJoin() : note('이용 중인 멤버십이 없어요.<small>다시 시작하면 멈춘 곳부터 이어서 볼 수 있어요.</small>', '<button type="button" class="btn ink sm" data-mb="open:join">멤버십 다시 시작하기</button>'));
+  else if (M.st === 'trial') h = top(mbBd('trial', '무료체험 중'), '무료체험', `${M.end}까지 이용할 수 있어요`, `<span class="mb-dd">D-${M.dday}</span>`)
+    + (M.open === 'join' ? mbJoin(true) : '<div class="mb-act"><button type="button" class="btn ink sm" data-mb="open:join">멤버십 가입하기</button></div>');
+  else {
+    const bd = M.st === 'pay' ? mbBd('pay', '결제 확인 필요') : M.st === 'quit' ? mbBd('blue', '해지예약') : mbBd('on', '구독중') + (M.rsv ? mbBd('blue', '변경예약') : '');
+    h = top(bd, mbName(M.plan), `${won(p.won)} / ${p.per}`) + rows([M.st === 'pay' ? ['서비스 이용 가능일', M.end] : M.st === 'quit' ? ['이용 가능일', M.end] : ['다음 결제일', M.next]]);
+    if (M.st === 'pay') h += note(`결제가 되지 않았어요. ${M.end}까지 이용할 수 있어요. 결제 수단을 확인해 주세요.<small>${M.tries}</small>`, '<button type="button" class="btn ink sm" data-mb="card">결제 수단 확인</button>', 'warn');
+    else if (M.st === 'quit') h += M.ask === 'unquit' ? ask('해지 예약을 취소할까요?', '아니요', '해지 예약 취소', 'unquit') : note('다음 결제일부터 결제되지 않아요.<small>이용 가능일까지 혜택은 그대로 유지돼요.</small>', '<button type="button" class="btn line sm" data-mb="ask:unquit">해지 예약 취소</button>');
+    else if (M.rsv) h += note('연간 멤버십 만료일에 월간 멤버십으로 바뀌어요.', '<button type="button" class="btn line sm" data-mb="unrsv">예약 취소</button>');
+    else if (M.up) h += M.ask === 'undo' ? ask('변경을 취소하고 월간으로 되돌릴까요?<small>결제한 차액은 환불돼요.</small>', '아니요', '월간으로 되돌리기', 'undo') : note('오늘 안에는 변경을 취소하고 월간으로 되돌릴 수 있어요.', '<button type="button" class="btn line sm" data-mb="ask:undo">변경 취소</button>');
+    if (M.st !== 'quit') h += M.open === 'chg' ? mbChg()
+      : `<div class="mb-act">${M.st === 'on' && !M.rsv && !M.up ? '<button type="button" class="btn line sm" data-mb="open:chg">멤버십 변경</button>' : ''}<button type="button" class="pf-txt mb-quit" data-mb="open:quit">정기결제 해지</button></div>`;
+  }
+  return `<div class="mb-card">${h}</div>`;
+}
+/* 결제 수단 — 구독중 · 변경예약 · 결제 확인 필요 · 해지예약에서만. [변경] = 바로 결제창(카드 등록). 해지예약은 [변경] 없음, 결제 확인 필요는 [삭제]도 */
+function mbPm() {
+  const M = S.mb; if (!['on', 'pay', 'quit'].includes(M.st)) return '';
+  const btn = M.st === 'quit' || M.ask === 'del' ? '' : `<div class="mb-nb"><button type="button" class="btn line sm" data-mb="card">${M.card ? '변경' : '카드 등록'}</button>${M.st === 'pay' && M.card ? '<button type="button" class="btn line sm" data-mb="ask:del">삭제</button>' : ''}</div>`;
+  return `<h2 class="pf-sub">결제 수단</h2><div class="mb-pm"><div class="mb-pmr"><i class="mb-pmi">${I_CARD}</i><div class="mb-pmt"><b>${M.card || '등록된 카드가 없어요'}</b><small>${M.st === 'quit' ? '해지 예약을 취소하면 바꿀 수 있어요' : M.card ? '신용·체크카드 정기결제' : '카드를 등록하면 바로 다시 결제해요'}</small></div>${btn}</div>
+    ${M.ask === 'del' ? '<div class="mb-note ask"><p>카드 정보를 삭제할까요?</p><div class="mb-nb"><button type="button" class="btn line sm" data-mb="no">삭제 안 함</button><button type="button" class="btn ink sm" data-mb="del">삭제하기</button></div></div>' : ''}</div>`;
+}
+/* 멤버십 이용내역 — 결제 한 건이 한 줄(멤버십 · 이용 기간 · 구매내역 보기). 미구독 · 무료체험은 이력이 없어 숨김 */
+const mbHist = () => !S.mb.hist.length ? '' : `<h2 class="pf-sub">멤버십 이용내역</h2><ul class="mb-hist">${S.mb.hist.map(([nm, per, cur]) => `<li><span class="mb-hn"><b>HU 멤버십 ${nm}</b>${cur ? '<em class="mb-use">이용중</em>' : ''}</span><span class="mb-hp">${per}</span><button type="button" class="pf-txt" data-mb="buy">구매내역 보기</button></li>`).join('')}</ul>`;
+/* 다른 휴넷 멤버십(정책서 §9) — 상태 + 바깥 링크만. 구독중 = 멤버십명 · 이용 중인 혜택 · 바로가기 · 관리 안내 / 미구독 = 한 줄 소개 · 혜택 · 알아보기(서비스 소개) */
+const MB_OT = [
+  { k: 'ceo', nm: '휴넷CEO', st: 'off', cp: '국내 최고 경영자 씽크탱크, 휴넷CEO', url: 'https://ceo.hunet.co.kr/membership/intro',
+    ben: ['프리미엄 아티클·인사이트 영상 매일 업데이트', 'CEO 칼럼·경영 필독서 리뷰·위클리 브리프', '필독서 정기배송 및 먼슬리 조찬 포럼(Premium)'] },
+  { k: 'lj', nm: '리더십저니', st: 'on', plan: '리더십저니 연간 멤버십', cp: '리더의 성장을 위한 맞춤형 솔루션, 리더십저니', url: 'https://leadership.hunet.co.kr/journey/intro',
+    ben: ['데일리 리더십 팁·트렌드와 리더 전용 커뮤니티', '전문 코치진의 개인·그룹 맞춤형 온라인 코칭', '리더 필독서 정기 배송'] },
+];
+const mbOt = o => S.mb.otFail.includes(o.k) ? mbOtErr(o) : `<article class="mb-ot hp-${o.k}"><header class="mb-oh"><span class="hp-logo">${HUNET_MARK}</span><b>${o.nm}</b>${o.st === 'on' ? mbBd('on', '구독중') : mbBd('off', '미구독')}</header>
+  <p class="mb-ocp">${o.st === 'on' ? o.plan : o.cp}</p>${o.st === 'on' ? '<p class="mb-ol">이용 중인 혜택</p>' : ''}
+  <ul class="mb-oben">${o.ben.map(t => `<li>${t}</li>`).join('')}</ul>
+  <div class="mb-ofo">${o.st === 'on' ? `<small>가입·변경·해지는 ${o.nm}에서 관리해요.</small>` : ''}<a class="btn line sm" href="${o.url}" target="_blank" rel="noopener">${o.nm} ${o.st === 'on' ? '바로가기' : '알아보기'}${I.out}</a></div></article>`;   // 버튼은 두 카드 모두 맨 아래(관리 안내는 버튼 위)
+/* 다른 휴넷 멤버십 상태 조회 실패(정책서 §9 · §12 로딩 · 조회 실패) — 그 카드에만 「상태를 불러오지 못했어요」 + [다시 시도], 다른 카드는 그대로. 다시 시도 = 불러오는 동안 버튼 잠금 → 성공하면 원래 카드 */
+const mbOtErr = o => { const busy = S.mb.otBusy === o.k;
+  return `<article class="mb-ot hp-${o.k} err"><header class="mb-oh"><span class="hp-logo">${HUNET_MARK}</span><b>${o.nm}</b></header>
+  <div class="mb-oerr" role="status"><p>상태를 불러오지 못했어요</p><button type="button" class="btn line sm" data-mb="otry:${o.k}"${busy ? ' disabled aria-busy="true"' : ''}>${busy ? mbSpin('불러오는 중이에요') : '다시 시도'}</button></div></article>`; };
+/* 가입 완료(정책서 ③) — 같은 페이지 맨 위에 띄움: 완료 문구 · 멤버십 정보 · 추천 콘텐츠 1~3개(대표 커리어 → 인기 콘텐츠로 채움) · 콘텐츠 더 둘러보기 (+ 온보딩 안 한 회원은 프로필 완성하기) */
+function mbDone() {   // 모양 = 홈 개인 커리어 큐레이션 상자(forme · fm-box · fm-h · 강의 카드 card()) — 사용자 지정 2026-12-03
+  const M = S.mb, used = new Set();
+  const mem = c => info(c.cd).pr.t === 'mem';   // 정책서 ③: 멤버십으로 볼 수 있는 콘텐츠만(무료 · 단건 결제 콘텐츠는 넣지 않음)
+  const rc = [...(S.careers[0] ? match([S.careers[0]], 40, used).filter(mem) : []), ...match(['커뮤니케이션', '엑셀', '리더십'], 40, used).filter(mem)].slice(0, 3);
+  return `<section class="mb-done forme" aria-labelledby="mbDoneT"><div class="fm-box"><div class="sec-h"><div class="fm-h"><img class="fm-av" src="${AV}" alt="${NAME} 프로필"><div><h2 id="mbDoneT"><b>${mbName(M.plan)}</b>을 시작했어요</h2><p>멤버십 기간 동안 콘텐츠를 무제한으로 학습해 보세요</p></div></div>
+    <div class="sec-r"><button type="button" class="flt-x" data-mb="done" aria-label="닫기">${I.x}</button></div></div>
+    ${rc.length ? `<div class="mb-rc">${rc.map(c => card(c)).join('')}</div>` : ''}
+    <div class="mb-dact">${homeLater() ? '<p>맞춤형 콘텐츠와 스킬을 보고 싶다면? <a class="pf-txt" href="#mycareer">프로필 완성하기</a></p>' : ''}<a class="btn ink sm" href="#contents">콘텐츠 더 둘러보기</a></div></div></section>`;
+}
+const MB_OT_ON = false;   // '다른 휴넷 멤버십'(휴넷CEO · 리더십저니) 구역 — 사용자 지정 2026-12-03: 우선 숨김, 다시 보여 달라고 할 때 true로(코드 · 조회 실패 상태는 그대로 둠)
+const mbPage = () => `<div class="mb">${S.mb.done ? mbDone() : ''}<h2 class="pf-sub">현재 플랜 정보</h2>${mbCard()}${mbPm()}${mbHist()}
+  ${MB_OT_ON ? `<h2 class="pf-sub">다른 휴넷 멤버십</h2><div class="mb-svc">${MB_OT.map(mbOt).join('')}</div>` : ''}</div>`;
+const mbRe = sel => { const y = scrollY, my = mainEl.scrollTop; renderProfile(current[1]); mainEl.scrollTop = my; scrollTo(0, y); const el = sel && document.querySelector('#view ' + sel); if (el) el.focus({ preventScroll: true }); };
+/* 결제창(결제 대행사 창 자리) — 가입 결제 · 카드 등록 · 카드 등록 뒤 바로 재결제(결제 확인 필요). 카드사만 고르고, 카드 정보는 받지 않음. 바깥 클릭 · Esc로 닫히지 않음 — [취소]는 상태 그대로 돌아감 */
+function mbPG(mode) {
+  const M = S.mb, join = mode === 'join', p = MB_P[M.pick];
+  document.querySelectorAll('.pg-ov').forEach(x => x.remove());
+  const o = document.createElement('div'); o.className = 'flt-ov pg-ov';
+  const sum = join ? `<div><dt>상품명</dt><dd>${mbName(M.pick)}</dd></div><div><dt>결제 방식</dt><dd>정기결제 · ${p.cyc}</dd></div><div class="pg-tot"><dt>결제 금액</dt><dd>${won(p.won)}</dd></div>`
+    : `<div><dt>사용처</dt><dd>HU 멤버십 정기결제</dd></div><div><dt>${mode === 'retry' ? '등록한 뒤' : '결제'}</dt><dd>${mode === 'retry' ? `바로 다시 결제(${won(MB_P[M.plan].won)})` : '지금 결제되지 않아요'}</dd></div>`;
+  o.innerHTML = `<div class="flt pg" role="dialog" aria-modal="true" aria-labelledby="pgT"><div class="pg-h"><b id="pgT">${join ? '카드 결제' : '카드 등록'}</b><span>신용·체크카드</span></div>
+    <div class="pg-b"><dl class="pg-sum">${sum}</dl><p class="pg-l" id="pgCT">카드사 선택</p>
+      <div class="pg-cards" role="radiogroup" aria-labelledby="pgCT">${PG_CARDS.map((n, i) => `<button type="button" role="radio" aria-checked="${!i}" class="${i ? '' : 'on'}" data-pgc>${n}</button>`).join('')}</div>
+      <p class="pg-note">카드사 인증을 마치면 ${join ? '결제가' : '등록이'} 끝나요.</p></div>
+    <footer class="flt-f"><button type="button" class="btn line" data-pgx>취소</button><button type="button" class="btn ink" data-pgok>${join ? `${won(p.won)} 결제하기` : '카드 등록하기'}</button></footer></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock'); M.pg = mode;
+  const key = e => { if (e.key !== 'Tab') return; const f = [...o.querySelectorAll('button:not([disabled])')], a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } };
+  const close = () => { M.pg = null; o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key); };
+  o.querySelector('.pg-cards').onclick = e => { const b = e.target.closest('[data-pgc]'); if (!b) return; o.querySelectorAll('[data-pgc]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); }); };
+  o.querySelector('[data-pgx]').onclick = () => { close(); M.busy = false; mbRe(join ? '[data-mb="pay"]' : '[data-mb="card"]'); };
+  o.querySelector('[data-pgok]').onclick = e => { const b = e.currentTarget, cn = o.querySelector('[data-pgc].on').textContent; b.disabled = true; o.querySelector('[data-pgx]').disabled = true; b.innerHTML = mbSpin(join || mode === 'retry' ? '결제 중이에요.' : '등록 중이에요.');
+    setTimeout(() => { close(); mbPGDone(mode, cn); }, 900); };
+  document.addEventListener('keydown', key);
+  requestAnimationFrame(() => o.querySelector('[data-pgok]').focus());
+}
+function mbPGDone(mode, cn) {
+  const M = S.mb, card = `${cn} **** ${mode === 'join' ? '7310' : '4021'}`, past = M.hist.map(([n, p]) => [n, p]);
+  M.busy = false;
+  if (mode === 'join') {   // 결제 성공 = 구독중(무료체험은 이때 끝남) + 맨 위 가입 완료
+    const y = M.pick === 'y';
+    Object.assign(M, { st: 'on', plan: M.pick, rsv: false, up: false, card, fail: false, done: true, open: null, ask: null, since: '2026년 12월 3일', next: y ? '2027년 12월 3일' : '2027년 1월 3일', end: y ? '2027년 12월 2일' : '2027년 1월 2일',
+      hist: [[MB_P[M.pick].nm, y ? '2026.12.03 ~ 2027.12.02' : '2026.12.03 ~ 2027.01.02', 1], ...past] });
+    renderProfile(); renderDash(); document.querySelector('#view .mb-done .flt-x')?.focus({ preventScroll: true }); mainEl.scrollTop = 0; scrollTo(0, 0); mbMkt();
+  } else if (mode === 'retry') {   // 결제 확인 필요에서 카드 등록 → 바로 재결제 성공 → 구독중(갱신일은 원래 날짜 기준)
+    Object.assign(M, { st: 'on', card, ask: null, tries: null, next: '2026년 12월 21일', end: '2026년 12월 20일', hist: [['월간', '2026.11.21 ~ 2026.12.20', 1], ...past] });
+    mbRe('[data-mb="card"]'); toast('결제가 완료됐어요. 멤버십이 그대로 이어져요.');
+  } else { M.card = card; mbRe('[data-mb="card"]'); toast(`결제 수단을 변경했어요. 다음 결제일(${mbDot(M.next)})부터 새 카드로 결제돼요.`); }
+}
+/* 약관 전문 보기 — 로그인 약관 보기 창과 같은 틀. [동의하기] = 그 항목 체크 */
+const MB_DOC = [
+  lgP('이 약관은 주식회사 휴넷(이하 "회사")이 제공하는 HU 멤버십 등 유료서비스의 이용 조건과 절차를 정합니다.')
+    + lgA('제1조 정기결제', lgP('멤버십은 회원이 고른 주기(월간 · 연간)마다 같은 금액이 등록한 카드로 자동 결제됩니다. 결제일은 처음 결제한 날과 같은 날짜이며, 그 날짜가 없는 달은 그달 말일에 결제됩니다.'))
+    + lgA('제2조 해지', lgP('회원은 언제든지 정기결제를 해지할 수 있습니다. 해지하면 다음 결제일부터 결제되지 않으며, 이미 결제한 기간이 끝날 때까지 멤버십을 이용할 수 있습니다.'))
+    + lgA('제3조 멤버십 변경', lgP('월간 멤버십을 연간 멤버십으로 바꾸면 바로 적용되고 차액이 결제됩니다. 연간 멤버십을 월간 멤버십으로 바꾸면 연간 멤버십 만료일에 적용됩니다.'))
+    + lgA('제4조 청약철회 및 환불', lgP('청약철회와 환불은 취소·환불 정책을 따릅니다.')),
+  null,   // 서비스 이용약관 = 가입 때 동의한 이용약관(LG_DOC)
+  lgP('회사는 멤버십 결제와 정기결제를 위해 아래 정보를 처리합니다.')
+    + lgA('1. 처리하는 정보', lgP('카드사 이름, 카드번호 마지막 네 자리, 결제 승인 번호, 결제 일시와 금액. 카드번호 전체 · 유효기간 · CVC는 결제 대행사만 처리하며 회사에 저장되지 않습니다.'))
+    + lgA('2. 보유 기간', lgP('전자상거래 등에서의 소비자보호에 관한 법률에 따라 대금 결제와 재화 등의 공급에 관한 기록은 5년간 보관합니다.')),
+  lgP('멤버십 결제의 취소와 환불 기준입니다.')
+    + lgA('1. 결제 취소', lgP('결제 후 7일 이내이고 멤버십 콘텐츠를 이용하지 않았다면 결제를 취소하고 전액 환불받을 수 있습니다.'))
+    + lgA('2. 이용 후 환불', lgP('콘텐츠를 이용한 뒤에는 이용한 기간을 공제한 금액을 환불합니다. 연간 멤버십은 이용한 기간을 월간 정상가로 계산해 공제합니다.'))
+    + lgA('3. 환불 방법', lgP('결제한 카드로 취소 처리하며, 카드사에 따라 영업일 기준 3~7일이 걸릴 수 있습니다.')),
+];
+function mbDoc(k) {
+  const M = S.mb, mkt = k === 'mkt', i = +k, n = mkt ? '마케팅 정보 수신 동의' : MB_TERMS[i];
+  const body = mkt ? LG_DOC['마케팅 정보 수신 동의(이메일 · 문자)'] : MB_DOC[i] || LG_DOC['휴넷 유니버시티 이용약관'];
+  const o = document.createElement('div'); o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt lg-doc" role="dialog" aria-modal="true" aria-labelledby="mbDocT">
+    <header class="flt-h"><b id="mbDocT">${n}</b><button type="button" class="flt-x" data-dclose aria-label="닫기">${I.x}</button></header>
+    <div class="flt-b lg-doc-b" tabindex="0"><p class="lg-doc-meta"><em class="${mkt ? 'opt' : 'req'}">${mkt ? '선택' : '필수'}</em><span>시행일 ${LG_DOC_DATE}</span></p>${body}</div>
+    <footer class="flt-f"><button type="button" class="btn ink" data-dok>${(mkt ? M.mkt : M.ag[i]) ? '확인' : '동의하기'}</button></footer></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock');
+  const key = e => { if (e.key === 'Escape') return close(false); if (e.key !== 'Tab') return; const f = [...o.querySelectorAll('button, [tabindex="0"]')], a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } };
+  const close = ok => { if (ok) { if (mkt) M.mkt = true; else M.ag[i] = true; } o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key); mbRe(`[data-mb="doc:${k}"]`); };
+  o.onclick = e => { if (e.target === o) close(false); };
+  o.querySelector('[data-dclose]').onclick = () => close(false);
+  o.querySelector('[data-dok]').onclick = () => close(true);
+  document.addEventListener('keydown', key);
+  requestAnimationFrame(() => o.querySelector('[data-dclose]').focus());
+}
+function mbAct(a, v) {
+  const M = S.mb, sel = `[data-mb="${a}${v != null ? ':' + v : ''}"]`, ok = M.ag.every(Boolean);
+  switch (a) {
+    case 'pick': M.pick = v; break;
+    case 'ag': if (v === 'all') M.ag = M.ag.map(() => !ok); else if (v === 'mkt') M.mkt = !M.mkt; else M.ag[+v] = !M.ag[+v]; break;
+    case 'doc': return mbDoc(v);
+    case 'pay': if (!ok || M.busy) return; M.busy = true; mbRe(); return mbPG('join');
+    case 'open': if (v === 'quit') { Object.assign(M, { open: null, ask: null, why: null, opn: '' }); return go('profile/quit'); }
+      M.open = M.open === v ? null : v; Object.assign(M, { ask: null, ag: [false, false, false, false], mkt: false, why: null, opn: '' }); mbRe();
+      return document.querySelector('#mbPane, #mbJoin')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    case 'close': if (current[1] === 'quit') { S.mbFocus = '[data-mb="open:quit"]'; return go('profile'); }
+      { const k = M.open; M.open = null; return mbRe(`[data-mb="open:${k}"]`); }
+    case 'chg': if (!ok || M.busy) return;
+      if (M.plan === 'y') { Object.assign(M, { rsv: true, open: null }); mbRe(); toast('월간 멤버십 변경을 예약했어요'); return mbMkt(true); }
+      M.busy = true; mbRe();
+      return setTimeout(() => { M.prev = { plan: M.plan, next: M.next, end: M.end, hist: M.hist };
+        Object.assign(M, { busy: false, open: null, plan: 'y', up: true, next: '2027년 12월 3일', end: '2027년 12월 2일', hist: [['연간', '2026.12.03 ~ 2027.12.02', 1], ['월간', '2026.11.21 ~ 2026.12.03'], ...M.hist.slice(1)] });
+        mbRe(); toast('연간 멤버십으로 바꿨어요'); mbMkt(true); }, 900);
+    case 'quit': Object.assign(M, { from: M.st, st: 'quit', rsv: false, up: false, open: null, ask: null }); S.mbFocus = '[data-mb="ask:unquit"]'; go('profile'); return toast(`정기결제 해지가 예약됐어요. ${mbDot(M.end)}까지 이용할 수 있어요.`);
+    case 'why': M.why = M.why === +v ? null : +v; break;
+    case 'ask': M.ask = v; return mbRe('[data-mb="no"]');
+    case 'no': { const k = M.ask; M.ask = null; return mbRe(`[data-mb="ask:${k}"]`); }
+    case 'undo': Object.assign(M, M.prev, { up: false, ask: null, prev: null }); mbRe(); return toast('월간 멤버십으로 되돌렸어요');
+    case 'unquit': Object.assign(M, { st: M.from || 'on', from: null, ask: null }); mbRe(); return toast('멤버십이 유지돼요');
+    case 'unrsv': M.rsv = false; mbRe(); return toast('변경 예약을 취소했어요');
+    case 'del': Object.assign(M, { card: '', ask: null }); mbRe('[data-mb="card"]'); return toast('카드 정보를 삭제했어요');
+    case 'card': return mbPG(M.st === 'pay' ? 'retry' : 'card');
+    case 'otry': if (M.otBusy) return; M.otBusy = v; mbRe(`[data-mb="otry:${v}"]`);
+      return setTimeout(() => { M.otBusy = null; M.otFail = M.otFail.filter(k => k !== v); mbRe(`.hp-${v} .mb-ofo .btn`); }, 800);
+    case 'buy': return toast('구매내역은 준비 중이에요');
+    case 'done': M.done = false; return mbRe();
+  }
+  mbRe(sel);
+}
+document.addEventListener('click', e => {
+  if (current[0] !== 'profile' || S.pfTab !== 'ms') return;
+  const t = e.target.closest('[data-mb]'); if (!t || !t.closest('#view') || t.disabled) return;
+  const [a, v] = t.dataset.mb.split(':'); mbAct(a, v);
+});
+document.addEventListener('input', e => { if (e.target.matches('[data-mbopn]')) S.mb.opn = e.target.value; });
+/* 다이렉트 네비 — 상태 이름표(맞는 항목 표시용) */
+const mbKey = () => { const M = S.mb; return M.st + (M.rsv ? '-rsv' : '') + (M.up ? '-up' : '') + (M.open ? '-' + M.open : '') + (M.done ? '-done' : '') + (M.fail ? '-fail' : '') + (M.pg ? '-pg' : '') + (M.otFail.length ? '-otfail' : ''); };
+const mbDn = (k, o) => () => { pfDn('ms'); S.mb = mbFresh(k, o); };
+function renderProfile(arg) {
   if (!S.auth) return go('login');
+  if (arg === 'quit') { S.pfTab = 'ms'; S.pfEdit = null; return ['on', 'pay'].includes(S.mb.st) ? renderMbQuit() : go('profile'); }
   const tab = S.pfTab || 'info', ed = S.pfEdit;
   const eact = (k, on = true) => `<div class="pf-eact"><button class="pf-cancel" data-pfc>취소</button><button class="pf-save" data-pfs="${k}"${on ? '' : ' disabled'}>저장</button></div>`;
   const tile = ([k, l, ph]) => ed === k
@@ -2821,7 +3057,7 @@ function renderProfile() {
   const who = ed === 'nick'   // 닉네임 바꾸기 = 가입 닉네임 칸과 같은 모양 · 같은 제한(2~10자 · 한글 · 영문 · 숫자 · 금칙어, 글자 수, 다시 만들기)
     ? `<div class="pf-who pf-nedit"><div class="lg-f cur lg-nick"><small id="pfNickLab">닉네임</small><div class="lg-nrow">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', 20)}<input id="pfNick" type="text" maxlength="10" autocomplete="nickname" autocapitalize="none" spellcheck="false" aria-labelledby="pfNickLab" aria-describedby="pfNickMsg" placeholder="닉네임" value="${esc(NAME)}"><button type="button" class="lg-eye lg-regen" data-pfregen aria-label="닉네임 다시 만들기" title="다시 만들기">${LG_REGEN}</button></div>
         <div class="lg-nmeta"><span class="lg-nmsg" id="pfNickMsg" aria-live="polite">${PF_NICK_RULE}</span><span class="lg-ncnt" id="pfNickCnt">${NAME.length}/10</span></div></div>${eact('nick', false)}</div>`
-    : `<div class="pf-who"><div class="pf-nm"><b>${esc(NAME)}</b><button type="button" class="pf-ned" data-pfe="nick" aria-label="닉네임 바꾸기" title="닉네임 바꾸기">${I.pencil}</button></div><span>${esc(S.me.email)}</span><span class="pf-tags"><span class="chip">HU 멤버</span>${crChip}</span></div>`;
+    : `<div class="pf-who"><div class="pf-nm"><b>${esc(NAME)}</b><button type="button" class="pf-ned" data-pfe="nick" aria-label="닉네임 바꾸기" title="닉네임 바꾸기">${I.pencil}</button></div><span>${esc(S.me.email)}</span><span class="pf-tags"><button type="button" class="chip pf-ms${mbMem() ? '' : ' none'}" data-pftab="ms" title="멤버십 정보 보기">${mbMem() ? 'HU 멤버십' : '멤버십 가입하기'}${I.right}</button>${crChip}</span></div>`;
   const info = `<section class="pf-head">
       <div class="pf-av"><img src="${AV}" alt="프로필 사진"><button class="pf-cam" data-pfpic aria-label="프로필 사진 바꾸기" title="사진 바꾸기">${I.camera}</button></div>
       ${who}
@@ -2833,13 +3069,13 @@ function renderProfile() {
     <h2 class="pf-sub">계정</h2>
     <div class="pf-grid">${PF_ACC.map(([k, l, v]) => `<div class="pf-tile ro"><span class="pf-l">${l}</span>${k === 'pw' ? `<span class="pf-val sub">${v}</span>` : `<b class="pf-val">${v}</b>`}</div>`).join('')}</div>
     <div class="pf-out">${logoutBtn}<button class="pf-txt" data-pfout>회원 탈퇴</button></div>`;   // 109차: 설정 항목은 설정 화면(#settings)으로 옮김
-  const ms = `<p class="ms-intro">이용 중인 멤버십과 HU+ 구독 서비스를 한곳에서 확인하고 바꿀 수 있어요.</p>
-    <div class="ms-list">${MS_PLANS.map(msCard).join('')}</div>`;
   view.innerHTML = `<article class="msg pf"><h1>회원정보</h1>
-    <nav class="pf-tabs" role="tablist"><button role="tab" class="${tab === 'info' ? 'on' : ''}" aria-selected="${tab === 'info'}" data-pftab="info">기본 정보</button><button role="tab" class="${tab === 'ms' ? 'on' : ''}" aria-selected="${tab === 'ms'}" data-pftab="ms">멤버십 · 구독</button></nav>
-    ${tab === 'ms' ? ms : info}</article>`;
+    <nav class="pf-tabs" role="tablist"><button role="tab" class="${tab === 'info' ? 'on' : ''}" aria-selected="${tab === 'info'}" data-pftab="info">기본 정보</button><button role="tab" class="${tab === 'ms' ? 'on' : ''}" aria-selected="${tab === 'ms'}" data-pftab="ms">멤버십</button></nav>
+    ${tab === 'ms' ? mbPage() : info}</article>`;
   pfBind();
   if (S.pfPc != null && tab !== 'ms') { const q = S.pfPc; S.pfPc = null; pfAddrModal(q); }
+  if (tab === 'ms' && S.mb.pgAuto) { const m = S.mb.pgAuto; S.mb.pgAuto = null; mbPG(m); }   // 다이렉트 네비 '결제창'
+  if (tab === 'ms' && S.mbFocus) { document.querySelector('#view ' + S.mbFocus)?.focus({ preventScroll: true }); S.mbFocus = null; }   // 해지 페이지에서 돌아올 때
 }
 /* 회원정보 입력 칸 = 로그인 칸 양식(밑줄 · 값이 있으면 오른쪽 X로 한 번에 지우기 · 칸 아래 빨간 안내) */
 const pfFld = (attr, v, ph, l) => `<div class="lg-f cur pf-f"><div class="lg-nrow"><input id="pfIn" ${attr} value="${esc(v)}" placeholder="${ph}"${attr.includes('aria-describedby') ? '' : ' aria-describedby="pfErr"'}><button type="button" class="lg-clr" data-lgclr aria-label="${l} 지우기"${v ? '' : ' hidden'}>${LG_CLR}</button></div><p class="lg-err" id="pfErr" role="alert" hidden></p></div>`;
@@ -2995,13 +3231,12 @@ function pfSave(k) {
 }
 document.addEventListener('click', e => {
   if (current[0] !== 'profile' && current[0] !== 'settings') return;
-  const t = e.target.closest('[data-pfe],[data-pfc],[data-pfs],[data-pfpc],[data-pfpic],[data-pfdef],[data-pfset],[data-pfout],[data-pftab],[data-msact],[data-set],[data-daily],[data-thm],[data-font],[data-pfpriv],[data-logout]'); if (!t || !t.closest('#view')) return; const d = t.dataset;
+  const t = e.target.closest('[data-pfe],[data-pfc],[data-pfs],[data-pfpc],[data-pfpic],[data-pfdef],[data-pfset],[data-pfout],[data-pftab],[data-set],[data-daily],[data-thm],[data-font],[data-pfpriv],[data-logout]'); if (!t || !t.closest('#view')) return; const d = t.dataset;
   if (d.set) { if (d.set === 'mkt') return mktAsk(); S.set[d.set] = !S.set[d.set]; pfRe(); return; }   // 104차: 설정 항목(109차: 설정 화면에서도)
   if (d.daily || d.thm || d.font) { const k = d.daily ? 'daily' : d.thm ? 'theme' : 'font'; S.set[k] = d.daily || d.thm || d.font; pfRe(); toast('설정을 바꿨어요 (시안)'); return; }
   if ('pfpriv' in d) { toast('개인정보 처리방침은 시안에서 열지 않아요'); return; }
   if ('logout' in d) { doLogout(); return; }
   if (d.pftab) { S.pfTab = d.pftab; S.pfEdit = null; renderProfile(); }
-  else if (d.msact) toast(`'${d.msact}'은 시안이라 안내만 해요`);
   else if (d.pfe === 'addr') { const a = S.me.addr; if (!a) return pfAddrModal(); S.pfEdit = 'addr'; S.pfA = { pick: { zip: a.zip, base: a.base }, det: a.det || '' }; renderProfile(); }   // 미등록 = 바로 주소 검색 창 · 등록됨 = 주소 칸(상세 주소만 고치거나 다시 검색)
   else if (d.pfe) { S.pfEdit = d.pfe; renderProfile(); }
   else if ('pfc' in d) { S.pfEdit = null; renderProfile(); }
@@ -3184,9 +3419,24 @@ const DN = [
     ['주소 검색', '#profile', () => pfDn('info', null, { pc: '' }), null, () => !!PC && PC.res === null],
     ['주소 검색 결과', '#profile', () => pfDn('info', null, { pc: '디지털로' }), null, () => !!PC && !!PC.res],
     ['상세 주소 입력', '#profile', () => pfDn('info', 'addr', { pick: { zip: '08390', base: '서울 구로구 디지털로 300' } }), null, () => !PC && S.pfTab !== 'ms' && S.pfEdit === 'addr'],
-    ['멤버십 · 구독', '#profile', () => pfDn('ms'), null, () => S.pfTab === 'ms'],
     ['설정', '#settings', () => { S.auth = true; }],
     ['알림', '#noti', () => { S.auth = true; }]]],
+  ['멤버십', [   // V5 4차: 정책서 「(완)멤버십」 상태 · 동작을 한 페이지에서
+    ['미구독 · 가입', '#profile', mbDn('none'), null, () => S.pfTab === 'ms' && mbKey() === 'none'],
+    ['구독중', '#profile', mbDn('y'), null, () => S.pfTab === 'ms' && mbKey() === 'on'],
+    ['결제창', '#profile', mbDn('none', { ag: [true, true, true, true], busy: true, pgAuto: 'join' }), null, () => S.pfTab === 'ms' && mbKey() === 'none-pg'],
+    ['결제 실패', '#profile', mbDn('none', { fail: true }), null, () => S.pfTab === 'ms' && mbKey() === 'none-fail'],
+    ['가입 완료', '#profile', mbDn('y', { done: true, since: '2026년 12월 3일', next: '2027년 12월 3일', end: '2027년 12월 2일', card: '국민카드 **** 7310', hist: [['연간', '2026.12.03 ~ 2027.12.02', 1]] }), null, () => S.pfTab === 'ms' && mbKey() === 'on-done'],
+    ['멤버십 변경(월간 → 연간)', '#profile', mbDn('m', { open: 'chg' }), null, () => S.pfTab === 'ms' && mbKey() === 'on-chg' && S.mb.plan === 'm'],
+    ['멤버십 변경(연간 → 월간)', '#profile', mbDn('y', { open: 'chg' }), null, () => S.pfTab === 'ms' && mbKey() === 'on-chg' && S.mb.plan === 'y'],
+    ['변경 당일(되돌리기)', '#profile', mbDn('y', { up: true, next: '2027년 12월 3일', end: '2027년 12월 2일', prev: { plan: 'm', next: '2026년 12월 21일', end: '2026년 12월 20일', hist: MB_SCN.m.hist }, hist: [['연간', '2026.12.03 ~ 2027.12.02', 1], ['월간', '2026.11.21 ~ 2026.12.03'], ['월간', '2026.10.21 ~ 2026.11.20']] }), null, () => S.pfTab === 'ms' && mbKey().startsWith('on-up')],
+    ['변경예약', '#profile', mbDn('y', { rsv: true }), null, () => S.pfTab === 'ms' && mbKey().startsWith('on-rsv')],
+    ['정기결제 해지', '#profile/quit', mbDn('y'), null, () => current[0] === 'profile' && current[1] === 'quit'],
+    ['해지예약', '#profile', mbDn('y', { st: 'quit', from: 'on' }), null, () => S.pfTab === 'ms' && mbKey() === 'quit'],
+    ['결제 확인 필요', '#profile', mbDn('pay'), null, () => S.pfTab === 'ms' && mbKey().startsWith('pay')],
+    ['구독 만료', '#profile', mbDn('exp'), null, () => S.pfTab === 'ms' && mbKey().startsWith('exp')],
+    ['무료체험 중', '#profile', mbDn('trial'), null, () => S.pfTab === 'ms' && mbKey().startsWith('trial')],
+    ...(MB_OT_ON ? [['다른 멤버십 조회 실패', '#profile', mbDn('y', { otFail: ['lj'] }), null, () => S.pfTab === 'ms' && mbKey().endsWith('-otfail')]] : [])]],
   ['로그인 · 가입', [
     ['방법 고르기', '#login'],
     ['SNS 가입(닉네임 · 약관)', 'sns', L => snsPrep(L, '카카오')],

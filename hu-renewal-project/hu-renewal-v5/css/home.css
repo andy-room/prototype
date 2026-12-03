@@ -1825,6 +1825,10 @@ body.il-on .app{margin-right:var(--il)}
 .pf-who>span:not(.pf-tags){font-size:var(--fs-s);color:var(--typography-black-60)}
 .pf-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .pf-tags .chip{background:var(--bg-surface)}
+.pf-tags .pf-ms{gap:2px;padding-right:6px;font-weight:var(--font-medium);color:var(--ink);cursor:pointer;transition:background .15s}   /* 멤버십 칩 = 누르면 멤버십 탭 */
+.pf-tags .pf-ms:hover{background:#ECECEF}
+.pf-tags .pf-ms svg{width:14px;height:14px;color:var(--typography-black-45)}
+.pf-tags .pf-ms.none{font-weight:var(--font-regular);color:var(--typography-black-60)}
 .pf-act{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .pf-pic{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;background:var(--bg-surface);font-size:var(--fs-s);font-weight:var(--font-medium);cursor:pointer;transition:background .15s}
 .pf-pic:hover{background:#ECECEF}
@@ -1856,38 +1860,187 @@ body.il-on .app{margin-right:var(--il)}
 .pf-save:hover{background:#3A3B3F}
 .pf-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-4);margin-top:var(--spacing-8);font-size:var(--fs-s);color:var(--typography-black-60)}
 .pf-foot .pf-txt[data-pfset]{color:var(--ink);font-weight:var(--font-medium)}
-/* 멤버십 · 구독 — 홈 HU+ 구독서비스 칸(.hp) 모양: 로고 · 이름 · 한 줄 소개 + 오른쪽 상태 */
-.ms-intro{margin-top:var(--spacing-5);font-size:var(--fs-s);color:var(--typography-black-60)}
-.ms-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-3);margin-top:var(--spacing-4)}
-.ms-card.ms-main{grid-column:1 / -1}
-.ms-hu{background:var(--ink);color:#fff;font-family:var(--font-number);font-size:15px;font-weight:var(--font-bold)}
-.ms-st{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:var(--fs-s);font-weight:var(--font-medium)}
+/* V5 4차(사용자 지정 2026-12-03): 멤버십 — 정책서 「(완)멤버십」 기준 한 페이지. 현재 플랜 카드(회색 상자) 안에서 가입 · 변경 · 해지가 흰 판으로 펼쳐짐, 결제창만 따로.
+   배지 = 구독중 초록 · 변경예약 · 해지예약 파랑 · 결제 확인 필요 노랑 · 무료체험 보라 · 미구독 · 구독 만료 회색 */
+.ms-st{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:var(--fs-s);font-style:normal;font-weight:var(--font-medium);white-space:nowrap}
 .ms-st.on{background:#E8F7EF;color:#0E7A47}
-.ms-st.trial{background:#EAF2FF;color:#1F5FD6}
+.ms-st.blue{background:#EAF2FF;color:#1F5FD6}
+.ms-st.pay{background:#FFF4D6;color:#8A5A00}
+.ms-st.trial{background:#F2EEFF;color:#5634DE}
 .ms-st.off{background:var(--bg-surface);color:var(--typography-black-60)}
-.ms-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:0}
-.ms-rows div{padding:12px 14px;border-radius:10px;background:var(--bg-surface)}
-.ms-rows dt{font-size:var(--fs-s);color:var(--typography-black-60)}
-.ms-rows dd{margin:2px 0 0;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink)}
-.ms-ben{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:var(--fs-s);color:var(--typography-black-80)}
-.ms-ben li{display:inline-flex;align-items:center;gap:4px}
-.ms-ben svg{width:16px;height:16px;color:#0E7A47}
-.ms-act{display:flex;align-items:center;gap:8px;margin-top:auto}
-.ms-act .btn{height:38px;border-radius:8px}
-.ms-act .btn svg{width:16px;height:16px}
-.ms-quit{margin-left:auto}
-.ms-empty{display:flex;flex-direction:column;gap:var(--spacing-3);flex:1}
-.ms-empty>b{font-size:var(--fs-l);font-weight:var(--font-bold)}
-.ms-ben1{display:flex;align-items:center;gap:12px}
-.ms-ben1 i{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;background:#F4EEE2;box-shadow:inset 0 0 0 1px #E3D3B4;color:#8A6A2C}
-.ms-ben1 i svg{width:22px;height:22px;stroke-width:2.2}
-.ms-ben1 span{display:flex;flex-direction:column;gap:2px}
-.ms-ben1 b{font-size:var(--fs-m);font-weight:var(--font-bold)}
-.ms-ben1 small{font-size:var(--fs-s);color:var(--typography-black-60)}
+.mb>.pf-sub:first-child,.mb>.mb-done+.pf-sub{margin-top:var(--spacing-6)}
+.mb>.mb-done:first-child{margin-top:var(--spacing-6)}
+.mb-card{display:flex;flex-direction:column;gap:var(--spacing-5);padding:var(--spacing-6);border-radius:16px;background:var(--fill)}
+.mb-top{display:flex;align-items:flex-start;gap:var(--spacing-4)}
+.mb-logo{flex:none;width:48px;height:48px;border-radius:12px;overflow:hidden}   /* HU 앱 아이콘(Figma app-icon/red) */
+.mb-logo svg{display:block;width:100%;height:100%}
+.mb-nm{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.mb-bds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:2px}
+.mb-nm>b,.mb-ocp{font-size:17px;font-weight:var(--font-medium);line-height:1.5;letter-spacing:-0.03em}   /* HU 카드 제목 = 다른 휴넷 멤버십 대표 문구와 같은 글꼴(사용자 지정 2026-12-03: HU 18 볼드 · CEO · 저니 16 보통의 중간 = 17 미디엄) */
+.mb-top>.btn{flex:none;align-self:center}
+.mb-nm>small{font-size:var(--fs-s);color:var(--typography-black-60)}
+.mb-dd{flex:none;align-self:center;font-family:var(--font-number);font-size:var(--fs-m);font-weight:var(--font-medium);color:#5634DE}
+.mb-rows{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0}
+.mb-rows div{display:flex;align-items:baseline;gap:12px}
+.mb-rows dt{font-size:var(--fs-s);color:var(--typography-black-60)}
+.mb-rows dd{margin:0;font-size:var(--fs-m);font-weight:var(--font-medium)}
+.mb-note{display:flex;align-items:center;gap:var(--spacing-4);padding:16px 20px;border-radius:12px;background:var(--bg-surface)}
+.mb-note p{flex:1;min-width:0;font-size:var(--fs-m);line-height:1.5}
+.mb-note small{display:block;margin-top:2px;font-size:var(--fs-s);color:var(--typography-black-60)}
+.mb-note.warn{background:#FFF1F2}   /* 결제 확인 필요 안내 = 붉은 톤(사용자 지정 2026-12-03 — 전에는 노란 톤). 결제 실패 안내(.mb-fail)와 같은 색 */
+.mb-note.warn small{color:#D41E33}
+.mb-note.ask{box-shadow:inset 0 0 0 1px var(--ink);animation:pfLift .22s cubic-bezier(.2,.8,.2,1)}
+.mb-nb{display:flex;flex:none;gap:8px}
+.mb-card .btn.sm,.mb-pm .btn.sm,.mb-ot .btn.sm,.mb-done .btn.sm{height:40px;padding:0 var(--spacing-4);border-radius:8px}
+.mb-act{display:flex;align-items:center;gap:var(--spacing-3)}
+.mb-quit{margin-left:auto}
+/* 가입 — 왼쪽 멤버십 고르기 · 오른쪽 주문 확인(흰 판) */
+.mb-h3{font-size:var(--fs-m);font-weight:var(--font-medium);line-height:1.5}
+.mb-ttl{font-size:var(--text-18);font-weight:var(--font-bold);line-height:1.4;word-break:keep-all}   /* 멤버십 변경 창 제목 = 문장형 서브타이틀(사용자 지정 2026-12-03 — 전에는 '월간 멤버십 → 연간 멤버십' 16 미디엄이라 아래 항목과 위계가 안 맞음) */
+.mb-plans{display:flex;flex-direction:column;gap:8px}
+.mb-plan{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;width:100%;padding:14px 16px;border-radius:12px;background:var(--bg-surface);box-shadow:inset 0 0 0 1px var(--line-outline);text-align:left;cursor:pointer;transition:box-shadow .15s}
+.mb-plan:hover{box-shadow:inset 0 0 0 1px var(--typography-black-45)}
+.mb-plan.on{box-shadow:inset 0 0 0 1.5px var(--ac)}
+.mb-rd{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--bg-subtle);transition:box-shadow .15s}
+.mb-plan.on .mb-rd{box-shadow:inset 0 0 0 5.5px var(--ac)}
+.mb-pn{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:var(--fs-m);font-weight:var(--font-medium)}
+.mb-pn small{font-size:var(--fs-s);font-weight:var(--font-regular);color:var(--typography-black-60)}
+.mb-pn em{font-style:normal;color:var(--sale)}
+.mb-pp{display:flex;align-items:baseline;gap:4px;white-space:nowrap;font-size:var(--fs-s);color:var(--typography-black-60)}
+.mb-pp b,.mb-sum dd b.mb-amt{font-family:var(--font-number);font-size:var(--fs-m);font-weight:var(--font-bold);color:var(--ink)}   /* 금액 = 볼드(사용자 지정 2026-12-03) */
+.mb-pane{display:flex;flex-direction:column;gap:var(--spacing-4);padding:var(--spacing-5);border-radius:12px;background:var(--bg-surface)}
+.mb-pane{animation:pfLift .22s cubic-bezier(.2,.8,.2,1)}
+.mb-pane.mb-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-6);align-items:start}
+.mb-col{display:flex;flex-direction:column;gap:var(--spacing-4);min-width:0}
+.mb-sum{display:flex;flex-direction:column;gap:12px;margin:0}
+.mb-sum>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}
+.mb-sum dt{padding-top:1px;font-size:var(--fs-s);color:var(--typography-black-60)}
+.mb-sum dd{display:flex;flex-direction:column;gap:2px;margin:0}
+.mb-sum dd b{font-size:var(--fs-m);font-weight:var(--font-medium)}
+.mb-sum dd span{font-size:var(--fs-s);color:var(--typography-black-60)}
+.mb-info{font-size:var(--fs-s);line-height:1.6;color:var(--typography-black-60)}
+.mb-info.warn{padding:10px 12px;border-radius:10px;background:#FFF8E6;color:#8A5A00}
+.mb-desc{font-size:var(--fs-s);line-height:1.6;color:var(--typography-black-80)}
+.mb-minor{font-size:var(--fs-s);line-height:1.6;color:var(--typography-black-45)}
+.lg-ag.mb-ag{margin-top:0}
+.lg-ag.mb-ag .lg-all{height:auto;padding:0 0 12px;border-radius:0;background:none;border-bottom:var(--border-1) solid var(--soft)}
+.lg-ag.mb-ag .lg-all b{font-weight:var(--font-medium)}
+.lg-ag.mb-ag ul{margin-top:4px;padding-left:0}
+.lg-ag.mb-ag .mb-mkt{margin-top:0}
+.lg-ag.mb-ag li{height:40px}
+.lg-ag.mb-ag .lg-ai em{font-weight:var(--font-regular);color:var(--typography-black-60)}
+.lg-ag.mb-ag .lg-ai em.opt{color:var(--typography-black-45)}
+.mb-why{font-size:var(--fs-s);color:var(--typography-black-60);text-align:center}
+.mb-why.r{text-align:right}
+.mb-fail{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:10px;background:#FFF1F2;font-size:var(--fs-s)}
+.mb-fail b{font-weight:var(--font-medium);color:#D41E33}
+.mb-fail span{color:var(--typography-black-80)}
+.mb-spin{display:inline-block;flex:none;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:bdSpin .8s linear infinite}
+.mb-pact{display:flex;justify-content:flex-end;gap:8px}
+.mb-fs{display:flex;flex-direction:column;gap:8px}
+.mb-l{font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-80)}
+.mb-l small{margin-left:4px;font-size:var(--fs-s);font-weight:var(--font-regular);color:var(--typography-black-45)}
+.mb-whys{display:flex;flex-wrap:wrap;gap:8px}
+.mb-whys .pill{height:36px;font-size:var(--fs-s)}
+.mb-ta{width:100%;min-height:112px;padding:12px 14px;border:0;border-radius:10px;background:var(--fill);font:inherit;font-size:var(--fs-s);line-height:1.6;color:var(--ink);resize:vertical;outline:none}
+.mb-ta:focus{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mb-ta::placeholder{color:var(--typography-black-45)}
+/* 결제 수단 · 이용내역 · 다른 휴넷 멤버십 */
+.mb-pm{display:flex;flex-direction:column;gap:var(--spacing-3);padding:16px 20px;border-radius:12px;background:var(--fill)}
+.mb-pmr{display:flex;align-items:center;gap:var(--spacing-3)}
+.mb-pmi{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:10px;background:var(--bg-surface);color:var(--ink)}
+.mb-pmt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.mb-pmt b{font-size:var(--fs-m);font-weight:var(--font-medium)}
+.mb-pmt small{font-size:var(--fs-s);color:var(--typography-black-60)}
+.mb-hist{list-style:none;margin:0;padding:4px 20px;border-radius:12px;background:var(--fill)}
+.mb-hist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--spacing-6);min-height:56px}
+.mb-hist li+li{border-top:var(--border-1) solid var(--soft)}
+.mb-hn{display:flex;align-items:center;gap:8px;min-width:0}
+.mb-hn b{font-size:var(--fs-m);font-weight:var(--font-medium)}
+.mb-use{flex:none;padding:1px 8px;border-radius:999px;background:#E8F7EF;color:#0E7A47;font-size:var(--fs-s);font-style:normal;font-weight:var(--font-medium)}
+.mb-hp{font-family:var(--font-number);font-size:var(--fs-s);color:var(--typography-black-60)}
+.mb-svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-3)}
+.mb-ot{display:flex;flex-direction:column;gap:var(--spacing-3);padding:var(--spacing-5);border-radius:16px;background:var(--fill)}
+.mb-oh{display:flex;align-items:center;gap:var(--spacing-3)}
+.mb-oh .hp-logo{width:40px;height:40px;border-radius:10px}
+.mb-oh .hp-logo svg{width:20px;height:22px}
+.mb-oh b{flex:1;font-size:var(--fs-m);font-weight:var(--font-medium)}
+.mb-ol{margin-bottom:-4px;font-size:var(--fs-s);color:var(--typography-black-60)}
+.mb-oben{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none;font-size:var(--fs-s);line-height:1.5;color:var(--typography-black-80)}
+.mb-oben li{position:relative;padding-left:12px}
+.mb-oben li::before{content:"";position:absolute;left:2px;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--typography-black-45)}
+.mb-ofo{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:auto;padding-top:var(--spacing-2)}
+.mb-ofo .btn svg{width:16px;height:16px}
+.mb-ofo small{font-size:var(--fs-s);color:var(--typography-black-45)}
+.mb-oerr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:160px;text-align:center}   /* 상태 조회 실패 */
+.mb-oerr p{font-size:var(--fs-s);color:var(--typography-black-60)}
+/* 가입 완료 — 페이지 맨 위 흰 판 */
+.mb-done{animation:pfLift .3s cubic-bezier(.2,.8,.2,1)}   /* 가입 완료 = 홈 개인 커리어 큐레이션 상자와 같은 모양(사용자 지정 2026-12-03 — .forme .fm-box 배경 · 모서리 · 여백, .fm-h 머리, 홈 강의 카드) */
+.mb-done .sec-h{align-items:flex-start}
+.mb-done .fm-box{overflow:hidden}
+.mb-done .card .cf{display:none}   /* 추천 카드 = 썸네일 · 제목만(시간 · 차시 · 별점 · '멤버십' 줄 없음, 사용자 지정) */   /* 모바일 옆으로 넘김이 상자 밖으로 안 삐져나오게 */
+.mb-done .flt-x{margin:-6px -8px 0 0}
+.mb-rc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-3)}
+.mb-dact{display:flex;align-items:center;justify-content:flex-end;gap:var(--spacing-4);margin-top:var(--spacing-4)}
+.mb-dact p{flex:1;font-size:var(--fs-s);color:var(--typography-black-60)}
+.mb-dact .pf-txt{margin-left:4px;color:var(--ink);font-weight:var(--font-medium)}
+/* 정기결제 해지 페이지(#profile/quit, 알림 목록과 같은 .msg 폭) */
+.mbq h1{margin-top:0}
+.mbq-d{margin-top:8px;font-size:var(--fs-m);line-height:1.6;color:var(--typography-black-60)}
+.mbq-sum{margin-top:var(--spacing-6);padding:var(--spacing-5);border-radius:12px;background:var(--fill)}
+.mbq-w{margin-top:var(--spacing-3)}
+.mbq-fs{margin-top:var(--spacing-8)}
+.mbq-fs+.mbq-fs{margin-top:var(--spacing-6)}
+.mbq-act{display:flex;justify-content:flex-end;gap:8px;margin-top:var(--spacing-8)}
+.mbq-act .btn{min-width:120px}
+/* 결제창(결제 대행사 창 자리) */
+.pg{width:min(440px,100%);height:auto}
+.pg-h{display:flex;align-items:baseline;gap:8px;padding:22px 24px 14px}
+.pg-h b{font-size:var(--fs-l);font-weight:var(--font-bold)}
+.pg-h span{font-size:var(--fs-s);color:var(--typography-black-45)}
+.pg-b{padding:0 24px}
+.pg-sum{display:flex;flex-direction:column;gap:8px;margin:0;padding:16px;border-radius:12px;background:var(--fill)}
+.pg-sum div{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-s)}
+.pg-sum dt{color:var(--typography-black-60)}
+.pg-sum dd{margin:0;font-weight:var(--font-medium);text-align:right}
+.pg-sum .pg-tot{margin-top:4px;padding-top:12px;border-top:var(--border-1) solid var(--soft)}
+.pg-sum .pg-tot dd{font-size:var(--fs-l);font-weight:var(--font-bold)}
+.pg-sum .pg-tot dt{align-self:center}
+.pg-l{margin:var(--spacing-5) 0 8px;font-size:var(--fs-s);font-weight:var(--font-medium)}
+.pg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pg-cards button{height:44px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line-outline);font-size:var(--fs-s);cursor:pointer}
+.pg-cards button:hover{background:var(--fill)}
+.pg-cards button.on{box-shadow:inset 0 0 0 1.5px var(--ac);font-weight:var(--font-medium)}
+.pg-note{margin-top:var(--spacing-3);font-size:var(--fs-s);color:var(--typography-black-60)}
+.pg .flt-f .btn{flex:1}
+.pg .flt-f .btn.line{flex:0 0 96px}
+@media (max-width:767px){
+  .mb-card{padding:var(--spacing-5)}
+  .mb-svc,.mb-pane.mb-two{grid-template-columns:1fr}
+  .mb-top{flex-wrap:wrap}
+  .mb-pane{padding:var(--spacing-4)}
+  .mbq-act .btn{flex:1;min-width:0}
+  .mb-top>.btn{flex:1 0 100%}
+  .mb-note{flex-direction:column;align-items:stretch}
+  .mb-note .mb-nb{justify-content:flex-end}
+  .mb-sum>div{grid-template-columns:84px minmax(0,1fr)}
+  .mb-pmr{flex-wrap:wrap}
+  .mb-pmt{min-width:max-content}
+  .mb-pmr .mb-nb{margin-left:auto}
+  .mb-hist{padding:4px 16px}
+  .mb-hist li{grid-template-columns:minmax(0,1fr) auto;row-gap:2px;padding:12px 0}
+  .mb-hp{grid-row:2;grid-column:1}
+  .mb-hist .pf-txt{grid-row:1 / span 2;grid-column:2}
+  .mb-rc{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scroll-snap-type:x mandatory}   /* 모바일 = 홈처럼 옆으로 넘김 */
+  .mb-rc::-webkit-scrollbar{display:none}
+  .mb-rc .card{scroll-snap-align:start}
+  .mb-dact{flex-direction:column;align-items:stretch}
+  .mb-dact .btn{width:100%}
+}
 @media (max-width:767px){
   .pf-head{flex-wrap:wrap;padding:var(--spacing-5)}
   .pf-act{flex-direction:row;align-items:center;width:100%}
-  .pf-grid,.ms-list{grid-template-columns:1fr}
+  .pf-grid{grid-template-columns:1fr}
 }
 
 /* 59차: 모바일 갤럭시 배너(최소 높이) — 높이가 iframe 기본 150px로 잡혀 글자가 위아래 끝에 붙던 것 → 최소 220px + 위아래 안쪽 여백 28px */
@@ -2450,6 +2603,7 @@ body.pk-instant .peek,body.pk-instant .pk-rz{transition:none!important}
 .prof-ms{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px 0 10px;border-radius:999px;background:var(--fill);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--ink);white-space:nowrap;cursor:pointer;transition:background .15s}
 .prof-ms:hover{background:#ECECEF}
 .prof-ms .dot{width:6px;height:6px;border-radius:50%;background:#2F7BFF}
+.prof-ms.off{color:var(--typography-black-60)}   /* 멤버십 아님 = 점 없이 '멤버십 가입하기' */
 .prof-ms svg{width:14px;height:14px;color:var(--typography-black-45)}
 .prof-t>.cr-sel{gap:6px;margin-top:14px;padding:0}
 .cr-sel .cr-ic{display:flex}
