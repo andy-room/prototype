@@ -442,15 +442,31 @@ const iconCard = ({ go, g, ico, tc, title, sub, left = '', right = '', foot = ''
   <div class="media icon ${ico && !tc ? '' : 'tint'}" ${ico && !tc ? '' : `style="--c:${ico ? tc : FAM_COLOR[g] || '#6B7280'}"`}>${ico || FI(g)}</div>
   <div class="cb"><div class="ct"><h3>${title}</h3>${save}</div><p class="sub two">${sub}</p>${foot ? `<div class="cf sk-row">${foot}</div>` : left || right ? `<div class="cf"><span class="mt">${left}</span>${right}</div>` : ''}</div>
 </article>`;
-const skillCard = (s, on) => iconCard({ go: `skills/${encodeURIComponent(s.k)}`, g: s.g, title: esc(s.k), on,   // 이전 카드 디자인·분야 아이콘 그대로(32차 원복)
-  sub: (n => `${esc(s.fam)} 스킬${n ? ` · 커리어 ${n}개에서 써요` : ' · 여러 업무에 두루 쓰여요'}`)(CAREERS.filter(c => c.pool.includes(s.k)).length),
-  left: `콘텐츠 ${countFor(s.k).toLocaleString()}개`, right: `<span class="pr">+${hash(s.k) % 30 + 8}<small>pt</small></span>` });
+/* 스킬 기본 카드(2026-12-03 사용자 지정 — 「HU 검색 결과 개선안」 B안 가로 레일 스킬 카드를 스킬 카드의 기본으로): 분야 아이콘(갈래 색을 옅게 깐 48칸) · 스킬명 · 콘텐츠 수 · 얻는 포인트.
+   스킬 목록 · 검색 결과(전체 = 가로 레일, 스킬 탭 = 격자) 등 스킬을 카드로 보여 주는 곳은 모두 이것을 쓴다. card 클래스 + data-go는 그대로라 정보 패널 · 상세 이동도 같다 */
+const skillCard = (s, on) => `<article class="card skc${on ? ' on' : ''}" data-go="skills/${encodeURIComponent(s.k)}" style="--c:${FAM_COLOR[s.g] || '#6B7280'}"><span class="skc-ic">${FI(s.g, 28)}</span><b>${esc(s.k)}</b><span class="skc-n">콘텐츠 ${countFor(s.k).toLocaleString()}개</span><span class="skc-pt">+${hash(s.k) % 30 + 8}<small>pt</small></span></article>`;
+const skillRail = list => `<div class="rail"><div class="rail-track skc-r">${list.map(x => skillCard(x)).join('')}</div></div>`;   // B안: 한 줄 가로 레일(좌우 넘김)
 /* 32차: 커리어 카드 — 제목 아래 한 줄은 직군 · 보유자, 맨 아래 줄은 연관 스킬(스킬 아이콘 + 이름, 12px, 그 스킬 갈래 색을 옅게). 줄 처음부터 인라인으로 이어지고 넘치면 다음 줄 */
 const skTag = k => { const s = skillOf(k), g = s ? s.g : 'plus'; return `<span class="sk-tag" style="--c:${FAM_COLOR[g] || '#6B7280'}">${FI(g, 14)}${esc(k)}</span>`; };   // 스킬 목록과 같은 분야 아이콘·색
 const crColor = g => CAREER_C[g] || FAM_COLOR[g] || '#17171A';   // 커리어 깃발 색(54차: 썸네일 바탕은 원래 회색 단색으로 되돌림 — iconCard의 tc를 넘기면 다시 색 바탕)
-const careerCard = (c, on) => iconCard({ go: `careers/${encodeURIComponent(c.k)}`, ico: CI(c.tags[0]), title: esc(c.k), on, cls: 'cr-card',
-  sub: `${esc(c.fam)} 직군 · 보유자 ${(hash(c.k) % 5000 + 800).toLocaleString()}명`,
-  foot: (t => `${t.slice(0, -1).join('')}<span class="sk-last">${t.at(-1)}${c.pool.length > 3 ? `<span class="sk-more" title="필요 스킬 ${c.pool.length}개">+${c.pool.length - 3}</span>` : ''}</span>`)(c.pool.slice(0, 3).map(skTag)) });   // '+N'은 마지막 스킬과 묶어 혼자 줄바꿈되지 않게
+/* 커리어 기본 카드(2026-12-03 사용자 지정 — 「HU 검색 결과 개선안」 B안 커리어 카드): 커리어 아이콘(옅은 회색 48칸) · 커리어명 · 직군 · 보유자 · 필요 스킬 태그 한 줄.
+   태그는 카드 폭에 들어가는 만큼만 보이고 나머지는 '+N'(crcFit). 커리어 목록 · 검색 결과(전체 = 가로 레일, 커리어 탭 = 격자)에서 쓴다 */
+const careerCard = (c, on) => { const tg = c.pool.slice(0, 3); return `<article class="card crc${on ? ' on' : ''}" data-go="careers/${encodeURIComponent(c.k)}"><span class="crc-ic">${CI(c.tags[0], 28)}</span><b>${esc(c.k)}</b><span class="crc-n">${esc(c.fam)} 직군 · 보유자 ${(hash(c.k) % 5000 + 800).toLocaleString()}명</span><span class="crc-sk" data-total="${c.pool.length}">${tg.map(skTag).join('')}<span class="sk-more" title="필요 스킬 ${c.pool.length}개">${c.pool.length > tg.length ? `+${c.pool.length - tg.length}` : ''}</span></span></article>`; };
+const careerRail = list => `<div class="rail"><div class="rail-track crc-r">${list.map(x => careerCard(x)).join('')}</div></div>`;
+function crcFit(el) {   // 태그 줄: 넘치면 뒤에서부터 숨기고 숨긴 수만큼 '+N'
+  if (!el.isConnected) { crcRO.unobserve(el); return; }
+  if (!el.offsetParent) return;
+  const tags = [...el.querySelectorAll('.sk-tag')], more = el.querySelector('.sk-more'), total = +el.dataset.total || tags.length;
+  for (let n = tags.length; n >= 1; n--) {
+    tags.forEach((x, i) => { x.style.display = i < n ? '' : 'none'; });
+    const rest = total - n; more.textContent = rest > 0 ? `+${rest}` : ''; more.style.display = rest > 0 ? '' : 'none';
+    const r = el.getBoundingClientRect().right, end = Math.max(...[...el.children].filter(x => x.style.display !== 'none').map(x => x.getBoundingClientRect().right));
+    if (end <= r + 0.5) break;   // 소수점까지 재서 반 픽셀 넘침도 잡음
+  }
+}
+const crcRO = new ResizeObserver(es => es.forEach(e => crcFit(e.target)));
+document.fonts.ready.then(() => document.querySelectorAll('.crc-sk').forEach(crcFit));   // 글꼴이 늦게 들어오면 태그 폭이 바뀌므로 다시 맞춤
+new MutationObserver(() => document.querySelectorAll('.crc-sk:not([data-ro])').forEach(el => { el.dataset.ro = '1'; crcRO.observe(el); })).observe(document.body, { childList: true, subtree: true });
 const premCard = cd => { const c = course(cd), p = premInfo(cd); return card(c, { sub: `${p.lect}강 · ${p.months}개월 · ${p.st}`, right: `<span class="pr">${(p.price / 10000).toLocaleString()}<small>만원</small></span>` }); };
 /* 홈 가로 목록: 8개를 한 줄로 — 화면 폭에 맞춰 1~7열이 오른쪽 여백 없이 꽉 차고, 넘치는 것은 좌우로 넘겨 본다 */
 const rail = items => `<div class="rail"><div class="rail-track">${items.join('')}</div></div>`;
@@ -469,7 +485,21 @@ function railGo(tr, dir) {   // 한 화면만큼 넘긴다 — 직접 움직이�
   const step = now => { const k = Math.min(1, (now - t0) / D); tr.scrollLeft = from + (to - from) * ease(k); if (k < 1) requestAnimationFrame(step); else { tr.style.scrollSnapType = ''; railSync(tr); } };
   requestAnimationFrame(step);
 }
-const railsSync = () => document.querySelectorAll('.rail-track').forEach(railSync);
+/* 레일 폭이 바뀌면(정보 패널 여닫기 · 창 크기) 스크롤을 카드 시작에 다시 맞춰 잘린 카드가 없게 하고, 고른 카드(.on)가 화면 안에 오게 */
+function railFit(tr) {
+  if (!tr.isConnected) { railRO.unobserve(tr); return; }
+  const k = [...tr.children]; if (k.length < 2) return;
+  const step = k[1].offsetLeft - k[0].offsetLeft; if (step <= 0) return;
+  const cs = getComputedStyle(tr), pad = parseFloat(cs.paddingLeft) || 0, gap = parseFloat(cs.columnGap) || 0;
+  const n = Math.max(1, Math.round((tr.clientWidth - 2 * pad + gap) / step)), on = k.findIndex(c => c.classList.contains('on'));
+  let first = Math.round(tr.scrollLeft / step);
+  if (on >= 0) { if (on < first) first = on; else if (on > first + n - 1) first = on - n + 1; }
+  first = Math.max(0, Math.min(first, k.length - n));
+  if (Math.abs(tr.scrollLeft - first * step) > 1) tr.scrollLeft = first * step;
+  railSync(tr);
+}
+const railRO = new ResizeObserver(es => es.forEach(e => railFit(e.target)));
+const railsSync = () => document.querySelectorAll('.rail-track').forEach(tr => { if (!tr.dataset.ro) { tr.dataset.ro = '1'; railRO.observe(tr); } railSync(tr); });
 document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('rail-track')) railSync(e.target); }, true);
 new ResizeObserver(railsSync).observe(document.getElementById('main'));
 const secH = (t, p = '', link) => `<div class="sec-h"><div><h2>${t}</h2>${p ? `<p>${p}</p>` : ''}</div>${link ? `<a href="#${link}">전체보기 ›</a>` : ''}</div>`;
@@ -953,6 +983,10 @@ document.addEventListener('click', e => {   // 108차: 마이 스킬 목록 ↔ 
   S.mcTab = '증명서'; const box = document.getElementById('mcBox');
   if (box && current[0] === 'dashboard') { box.innerHTML = mcBoxHTML(); mcBoxBind(box); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } else go('myclass');
 });   // 107차: 상세 화면 오른쪽 위 '갤럭시에서 보기'
+document.addEventListener('click', e => {   // 프로필 줄 오른쪽 아이콘: 기본 정보 = 회원정보 '기본 정보' 탭, 설정 = 설정 화면
+  if (e.target.closest('[data-goinfo]')) { S.pfTab = 'info'; S.pfEdit = null; S.dov = false; return go('profile'); }
+  if (e.target.closest('[data-goset]')) { S.dov = false; return go('settings'); }
+});
 document.addEventListener('click', e => {   // 106차: 마이클래스 이름 아래 멤버십 칩 → 회원정보 '멤버십 · 구독' 탭
   if (!e.target.closest('[data-goms]')) return;
   S.pfTab = 'ms'; S.pfEdit = null; S.dov = false; go('profile');
@@ -975,6 +1009,11 @@ function renderNoti(id) {   // 고른 알림 글(이전과 같은 모양) — 10
 }
 /* 안 읽은 알림이 있으면, 로그인 직후가 아니라 잠시 뒤 레벨 아래에서 펼쳐지며 눈길을 끈다 — 누르면 알림 패널로 */
 let nudgeT;
+/* 마이클래스 화면 프로필 아래 '읽지 않은 알림' 칸(사용자 지정 2026-12-03) — 안 읽은 개수 + 가장 최근 안 읽은 알림 제목, 누르면 그 알림(읽음 처리). 없으면 '읽지 않은 알림이 없어요' → 알림함 */
+function notiBox() {
+  const n = unread(), last = NOTI.find(x => !x.read);
+  return `<a class="pn${n ? '' : ' none'}" href="${n ? `#noti/${last.id}` : '#noti'}"><span class="pn-ic">${I.bell}${n ? '<i></i>' : ''}</span><span class="pn-b"><b>${n ? `읽지 않은 알림 <em>${n}</em>` : '읽지 않은 알림이 없어요'}</b><small>${n ? esc(last.title) : '지난 알림은 알림함에서 볼 수 있어요'}</small></span>${I.right}</a>`;
+}
 function nudgeHTML() {
   const n = unread(); if (!n) return '';
   const last = NOTI.find(x => !x.read);
@@ -1013,7 +1052,7 @@ function dashParts() {   // 33차: 처음 시작한 상태(S.fresh)여도 대시
   const owned = fresh ? new Set() : new Set(c.pool.slice(0, 3));
   return {
     cs, c,
-    prof: `<div class="prof"><div class="prof-t"><div class="prof-row"><img class="prof-av" src="${AV}" alt="${esc(NAME)} 프로필 사진"><div class="prof-id"><div class="prof-nm"><b>${NAME}</b><a class="prof-ed" href="#profile" title="회원정보 편집" aria-label="회원정보 편집">${I.pencil}</a></div><button type="button" class="prof-ms${mbMem() ? '' : ' off'}" data-goms title="멤버십 정보 보기">${mbMem() ? '<i class="dot" aria-hidden="true"></i>HU 멤버십' : '멤버십 가입하기'}${I.right}</button><button type="button" class="cr-sel" data-crsel aria-haspopup="listbox" aria-expanded="false"><span class="cr-ic">${CI((c || { tags: ['pm'] }).tags[0], 16)}</span><b>${esc(cs[0])}</b>${c ? `<small>${esc(c.fam)} 직군</small>` : ''}${I.down}</button></div></div>
+    prof: `<div class="prof"><div class="prof-t"><div class="prof-row"><img class="prof-av" src="${AV}" alt="${esc(NAME)} 프로필 사진"><div class="prof-id"><div class="prof-nm"><b>${NAME}</b></div><button type="button" class="prof-ms${mbMem() ? '' : ' off'}" data-goms title="멤버십 정보 보기">${mbMem() ? '<i class="dot" aria-hidden="true"></i>HU 멤버십' : '멤버십 가입하기'}${I.right}</button><button type="button" class="cr-sel" data-crsel aria-haspopup="listbox" aria-expanded="false"><span class="cr-ic">${CI((c || { tags: ['pm'] }).tags[0], 16)}</span><b>${esc(cs[0])}</b>${c ? `<small>${esc(c.fam)} 직군</small>` : ''}${I.down}</button></div><div class="prof-acts"><button type="button" class="prof-ic" data-goinfo title="기본 정보" aria-label="기본 정보">${I.user}</button><button type="button" class="prof-ic" data-goset title="설정" aria-label="설정">${I.gear}</button></div></div>
       <div class="cr-pop" hidden role="listbox" aria-label="마이커리어 선택"><p>마이커리어</p>${cs.map((k, i) => `<button type="button" class="cr-it ${i ? '' : 'on'}" data-crpick="${esc(k)}" role="option" aria-selected="${!i}"><span>${CI((careerOf(k) || { tags: ['pm'] }).tags[0], 18)}${esc(k)}</span>${i ? '' : I.check}</button>`).join('')}${S.careers.length < 3 ? '<a class="cr-add" href="#mycareer">+ 마이커리어 추가</a>' : ''}</div></div></div>`,   // 32차: 마이커리어는 이름 아래 팝오버에서 고름
     career: `<div class="lbl">마이커리어</div><div class="bd"><div class="pills">${cs.map((k, i) => `<a class="pill ${i ? '' : 'on'}" href="#careers/${encodeURIComponent(k)}">${esc(k)}</a>`).join('')}${cs.length < 3 ? `<a class="pill" href="#careers">+ 추가</a>` : ''}</div></div>`,
     tiles: tilesHTML(),
@@ -1063,13 +1102,13 @@ function renderDash(syncLp = true) {
   body.classList.toggle('dash-off', mode === 'closed');
   body.classList.toggle('dash-full', mode === 'full');
   const lp = document.querySelector('.lp'); if (lp) lp.classList.toggle('cur', lpCur());
-  if (mode === 'none') { el.innerHTML = ''; return; }
+  if (mode === 'none' || mode === 'closed') { el.innerHTML = ''; el.dataset.pv = ''; return; }   // PC 옆 칸(줄어든 마이 대시보드)은 쓰지 않음 — 접힌 칸에 그리지 않음(사용자 지정 2026-12-03, 브라우저 크기를 바꿀 때 비치던 것)
   const keepY = el.dataset.pv === S.panel ? el.scrollTop : 0; el.dataset.pv = mode !== 'full' ? S.panel : '';   // 같은 패널을 다시 그리면(알림을 누름 등) 스크롤 위치 유지
   if (S.panel !== 'dash' && mode !== 'full') { el.innerHTML = S.panel === 'noti' ? notiPanel() : setPanel(); bindPanel(el); el.querySelectorAll('[data-dclose]').forEach(b => b.onclick = () => dovSet(false)); el.querySelectorAll('[data-dmode]').forEach(b => b.onclick = () => setDash(b.dataset.dmode)); el.querySelectorAll('[data-logout]').forEach(b => b.onclick = () => { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; S.later = false; S.joined = false; toast('로그아웃했어요'); go('guest'); }); el.scrollTop = keepY; return; }
   const P = dashParts();
   if (mode === 'full') {
     el.innerHTML = `<div class="fd fd2">${''/* 106차: 학습 현황을 오른쪽 따로 된 정사각형 상자로(학습 시간 분포 포함), 왼쪽은 프로필 · 목표 커리어 상자와 마이 스킬 */}
-      <div class="fd-main"><section class="fbox fd-hero">${P.prof}<div class="lv" id="gxLv">${levelHTML()}</div></section>
+      <div class="fd-main"><section class="fbox fd-hero">${P.prof.replace(/<\/div>$/, notiBox() + '</div>')}<div class="lv" id="gxLv">${levelHTML()}</div></section>
         <section class="fbox" id="gxNow">${gxNowHTML()}</section>
         <section class="fbox fd-sk"><div class="fd-sk-h"><h3>마이 스킬 <small>${esc(P.c.k)}</small></h3><button type="button" class="fd-sk-v" data-skview>${S.skView === 'radar' ? `${ic('<path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-width="2.6"/>', 16)}목록으로 보기` : `${ic('<path d="M12 3 20.5 9.2 17.3 19.2H6.7L3.5 9.2Z"/><path d="M12 8 15.6 10.6 14.2 15H9.8L8.4 10.6Z"/>', 16)}스파이더 차트로 보기`}</button></div><div class="bd">${S.skView === 'radar' ? P.radar : P.skills}</div></section></div>
       <section class="fbox fd-st"><div class="lbl">학습 현황</div>${pills(['이번 주', '이번 달', '올해'], S.period, 'data-period')}${P.tiles}
@@ -1077,7 +1116,7 @@ function renderDash(syncLp = true) {
       <section class="fbox mc-box" id="mcBox">${mcBoxHTML()}</section>
       <div class="logout-row">${logoutBtn}</div></div>`;
   } else {
-    el.innerHTML = `<div class="dh dh-prof">${P.prof}${desk ? dashCtl() : `<span class="dh-r">${vp() === 'mo' ? `<button class="dtog dx" data-dpanel="set" aria-label="설정">${navIco('gear')}</button>` : ''}${dclose}</span>`}</div>
+    el.innerHTML = `<div class="dh dh-prof">${P.prof}${desk ? dashCtl() : `<span class="dh-r">${dclose}</span>`}</div>
       <div class="lv" id="gxLv">${levelHTML()}</div>
       ${nudgeHTML()}
       <section class="ds" id="gxNow">${gxNowHTML()}</section>
@@ -1812,7 +1851,7 @@ function renderSkills(sel) {
   const n = S.skShown || 60;
   view.innerHTML = `${mh(`${list.length.toLocaleString()}개 스킬`, '스킬을 누르면 배울 수 있는 콘텐츠와 이 스킬을 쓰는 커리어를 보여 드려요', `<button class="btn line">${I.galaxy}갤럭시맵 열기</button>`)}
     <section class="sec list"><div class="bar-f">${pills(doms, S.skDom, 'data-dom')}</div>
-    <div class="cards icons">${list.slice(0, n).map(x => skillCard(x)).join('')}</div>${list.length > n ? `<div class="more"><button class="btn line" id="skMore">더 보기 (${n}/${list.length.toLocaleString()})</button></div>` : ''}</section>`;
+    <div class="cards skc-g">${list.slice(0, n).map(x => skillCard(x)).join('')}</div>${list.length > n ? `<div class="more"><button class="btn line" id="skMore">더 보기 (${n}/${list.length.toLocaleString()})</button></div>` : ''}</section>`;
   view.querySelectorAll('[data-dom]').forEach(a => a.onclick = () => { S.skDom = a.dataset.dom; S.skShown = 60; renderSkills(); });
   const more = document.getElementById('skMore'); if (more) more.onclick = () => { const y = mainEl.scrollTop; S.skShown = n + 60; renderSkills(); mainEl.scrollTop = y; };
 }
@@ -1834,7 +1873,7 @@ function renderCareers(sel) {
   const list = CAREERS.filter(x => S.fam === '전체' || x.fam === S.fam);
   view.innerHTML = `${mh(`${list.length}개 커리어`, '커리어를 누르면 필요한 스킬과 많이 학습하는 콘텐츠를 보여 드려요')}
     <section class="sec list"><div class="bar-f">${pills(['전체', ...FAMS], S.fam, 'data-fam')}</div>
-    <div class="cards icons">${list.map(x => careerCard(x)).join('')}</div></section>`;
+    <div class="cards crc-g">${list.map(x => careerCard(x)).join('')}</div></section>`;
   view.querySelectorAll('[data-fam]').forEach(b => b.onclick = () => { S.fam = b.dataset.fam; renderCareers(); });
 }
 
@@ -1854,10 +1893,11 @@ function renderSearch(q) {
   view.innerHTML = `${mh(`‘${esc(q)}’ 검색 결과 ${tabs[0][1].toLocaleString()}개`)}
     <div class="bar-f"><div class="pills">${tabs.map(([t, n]) => `<button class="pill ${T === t ? 'on' : ''}" data-tab="${t}">${PT(`${t} ${n.toLocaleString()}`)}</button>`).join('')}</div></div>
     ${(T === '전체' || T === '콘텐츠') && ct.length ? `<section class="sec">${T === '전체' ? secH('콘텐츠', `${ct.length.toLocaleString()}개`) : ''}<div class="cards">${ct.slice(0, T === '전체' ? 6 : 36).map(x => card(course(x.cd))).join('')}</div></section>` : ''}
-    ${(T === '전체' || T === '스킬') && sk.length ? `<section class="sec">${T === '전체' ? secH('스킬', `${sk.length}개`) : ''}<div class="cards icons">${sk.slice(0, T === '전체' ? 3 : 60).map(x => skillCard(x)).join('')}</div></section>` : ''}
-    ${(T === '전체' || T === '커리어') && cr.length ? `<section class="sec">${T === '전체' ? secH('커리어', `${cr.length}개`) : ''}<div class="cards icons">${cr.slice(0, T === '전체' ? 3 : 60).map(x => careerCard(x)).join('')}</div></section>` : ''}
+    ${(T === '전체' || T === '스킬') && sk.length ? `<section class="sec">${T === '전체' ? `${secR('스킬', `${sk.length}개`)}${skillRail(sk.slice(0, 12))}` : `<div class="cards skc-g">${sk.slice(0, 60).map(x => skillCard(x)).join('')}</div>`}</section>` : ''}
+    ${(T === '전체' || T === '커리어') && cr.length ? `<section class="sec">${T === '전체' ? `${secR('커리어', `${cr.length}개`)}${careerRail(cr.slice(0, 12))}` : `<div class="cards crc-g">${cr.slice(0, 60).map(x => careerCard(x)).join('')}</div>`}</section>` : ''}
     ${tabs[0][1] ? '' : `<div class="nores">‘${esc(q)}’에 맞는 결과가 없어요.</div>`}`;
   view.querySelectorAll('[data-tab]').forEach(a => a.onclick = () => { S.srTab = a.dataset.tab; renderSearch(q); });
+  railsSync();
 }
 const MC_TABS = ['학습 중', '학습 완료', '관심 목록', '증명서'];
 const mcData = (T, fresh) => ({ '학습 중': fresh ? [] : [['HLSP91107', 45], ['HLAP21002', 12], ['HLAP01419', 27], ['HLSP28153', 61]], '학습 완료': fresh ? [] : [['HLSP78181', 100], ['HLSP38380', 100], ['HLAP08209', 100]], '관심 목록': [...S.saved].map(cd => [cd, 0]), '증명서': fresh ? [] : [['HLSP78181', 100], ['HLSP38380', 100]] }[T]);
@@ -2605,7 +2645,7 @@ function peekDraw() {
   pkSwipe(pk);
   sec.querySelectorAll('.card.on').forEach(c => c.classList.remove('on'));
   const cur = i >= 0 ? sec.querySelector(`.sec-main .card[data-go="${CSS.escape(keys[i])}"]`) : null;
-  if (cur) { cur.classList.add('on'); cur.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); }
+  if (cur) { cur.classList.add('on'); const tr = cur.closest('.rail-track'); if (tr) { railFit(tr); tr.parentElement.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } else cur.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); }   // 레일 안 카드 = 가로는 카드 시작에 바로 맞추고 위아래만 레일 묶음 기준으로 부드럽게(카드의 부드러운 스크롤이 움직이는 중 위치로 가로 목표를 잡아 잘린 카드가 보이던 것)
 }
 const onHome = () => ['home', 'guest'].includes(current[0]) || ['home', 'guest'].includes((location.hash.slice(1) || 'guest').split('/')[0]);   // 32차: 홈(로그인 전·후)에서는 정보 패널을 쓰지 않음 — 카드는 무조건 상세로
 const PK_RZ = ['contents', 'skills', 'careers'];   // 61차: 정보 패널 너비 조절 손잡이가 나오는 목록
@@ -2677,9 +2717,10 @@ function reflowCards(sec, change, key) {
   const pick = () => key && sec.querySelector(`.sec-main .card[data-go="${CSS.escape(key)}"]`);
   const a = pick(), y0 = a ? a.getBoundingClientRect().top : null;
   // 91차: 화면에 보이는 카드의 자리를 먼저 재 두고 → 여백 · 칸 수를 한 번에 바꾼 뒤 → 이전 자리에서 새 자리로 미끄러지게(FLIP). 툭툭 끊기며 다시 놓이던 것 없앰
-  const vh = innerHeight, cards = wide() ? [...view.querySelectorAll('.card')].filter(c => { const r = c.getBoundingClientRect(); return r.width && r.bottom > -40 && r.top < vh + 40; }) : [];
+  const vh = innerHeight, cards = wide() ? [...view.querySelectorAll('.card')].filter(c => { if (c.closest('.rail-track')) return false; const r = c.getBoundingClientRect(); return r.width && r.bottom > -40 && r.top < vh + 40; }) : [];   // 가로 레일 카드는 움직임에서 뺌 — 움직이는 중 위치로 브라우저가 자석 정렬을 다시 해 잘린 카드가 보이던 것
   const first = new Map(cards.map(c => [c, c.getBoundingClientRect()]));
   sec.classList.add('pk-snap'); mainEl.style.transition = 'none'; change(); void sec.offsetWidth;
+  sec.querySelectorAll('.rail-track').forEach(railFit);   // 레일 폭이 바뀐 직후 카드 시작에 맞춤(움직임 계산 전에)
   const b = pick();
   if (b && y0 !== null) { const d = b.getBoundingClientRect().top - y0; if (Math.abs(d) > 1) { if (mainEl.scrollHeight > mainEl.clientHeight + 1) mainEl.scrollTop += d; else window.scrollBy(0, d); } }
   cards.forEach(c => { const p = first.get(c), q = c.getBoundingClientRect(); if (!q.width) return;
@@ -2864,10 +2905,30 @@ function renderMbQuit() {
     <p class="mbq-d">해지해도 멤버십 만료일까지 이용할 수 있어요. 학습 내역·스킬 데이터는 그대로 유지돼요.</p>
     <dl class="mb-sum mbq-sum"><div><dt>멤버십</dt><dd><b>${mbName(M.plan)}</b><span>${won(p.won)} / ${p.per}</span></dd></div><div><dt>이용 가능일</dt><dd><b>${M.end}까지</b></dd></div></dl>
     ${M.rsv ? '<p class="mb-info warn mbq-w">해지하면 월간 멤버십 변경 예약도 함께 취소돼요.</p>' : ''}
-    <div class="mb-fs mbq-fs"><p class="mb-l" id="mbWhyT">해지 사유 <small>선택</small></p><div class="mb-whys" role="radiogroup" aria-labelledby="mbWhyT">${MB_WHY.map((t, i) => `<button type="button" class="pill${M.why === i ? ' on' : ''}" role="radio" aria-checked="${M.why === i}" data-mb="why:${i}">${t}</button>`).join('')}</div></div>
+    <div class="mb-fs mbq-fs"><p class="mb-l" id="mbWhyT">해지 사유 <small>선택</small></p><div class="mb-whys" role="radiogroup" aria-labelledby="mbWhyT">${MB_WHY.map((t, i) => `<button type="button" class="mb-ro${M.why === i ? ' on' : ''}" role="radio" aria-checked="${M.why === i}" data-mb="why:${i}"><i class="mb-rd" aria-hidden="true"></i>${t}</button>`).join('')}</div></div>
     <label class="mb-fs mbq-fs"><span class="mb-l">상세 의견 <small>선택</small></span><textarea class="mb-ta" data-mbopn maxlength="500" rows="4" placeholder="서비스를 더 낫게 만드는 데 참고할게요">${esc(M.opn)}</textarea></label>
     <div class="mbq-act"><button type="button" class="btn line" data-mb="close">해지 안 함</button><button type="button" class="btn ink" data-mb="quit">해지하기</button></div></article>`;
 }
+/* 회원 탈퇴 = 따로 페이지(#profile/leave — 사용자 지정 2026-12-03): 정기결제 해지 페이지(.mbq)와 같은 결.
+   위 = 탈퇴 전 확인(삭제 · 보관 안내, 붉은 톤 상자), 아래 = 탈퇴 사유(하나 고르기, 라디오) · 상세 의견(선택, 0/500) → [탈퇴 안 함] [탈퇴하기](사유를 골라야 누를 수 있음) */
+const LV_WHY = ['자주 이용하지 않아서', '원하는 콘텐츠가 없어서', '다른 서비스를 이용할 예정이어서', '개인정보 보호를 위해', '기타'];
+const LV_CHK = ['학습이력·진도율, 스킬포인트·스킬 데이터가 삭제돼요.', '수료증·오픈배지, 마이클래스 데이터가 삭제돼요.', '결제·거래 기록은 관련 법령에 따라 일정 기간 보관돼요.'];
+function renderLeave() {
+  const L = S.lv || (S.lv = { why: null, opn: '' });
+  view.innerHTML = `<article class="msg mbq lvq"><a class="msg-back" href="#profile">${I.left}<span>회원정보</span></a>
+    <h1>회원 탈퇴할까요?</h1>
+    <p class="mbq-d">탈퇴하면 이 계정으로 다시 로그인할 수 없어요.</p>
+    <section class="lvq-chk" aria-labelledby="lvChkT"><p class="lvq-ct" id="lvChkT">탈퇴 전 아래 내용을 꼭 확인해요.</p><ul>${LV_CHK.map(t => `<li>${t}</li>`).join('')}</ul></section>
+    <div class="mb-fs mbq-fs"><p class="mb-l" id="lvWhyT">탈퇴 사유</p><div class="mb-whys" role="radiogroup" aria-labelledby="lvWhyT">${LV_WHY.map((t, i) => `<button type="button" class="mb-ro${L.why === i ? ' on' : ''}" role="radio" aria-checked="${L.why === i}" data-lvwhy="${i}"><i class="mb-rd" aria-hidden="true"></i>${t}</button>`).join('')}</div></div>
+    <label class="mb-fs mbq-fs"><span class="mb-l">상세 의견 <small>선택</small></span><span class="lvq-ta"><textarea class="mb-ta" data-lvopn maxlength="500" rows="4" placeholder="서비스를 더 낫게 만드는 데 참고할게요" aria-describedby="lvCnt">${esc(L.opn)}</textarea><small class="lvq-cnt" id="lvCnt">${L.opn.length}/500</small></span></label>
+    <div class="mbq-act"><a class="btn line" href="#profile">탈퇴 안 함</a><button type="button" class="btn ink" data-lvgo${L.why === null ? ' disabled' : ''}>탈퇴하기</button></div></article>`;
+}
+document.addEventListener('input', e => { if (e.target.matches('[data-lvopn]')) { S.lv.opn = e.target.value; const c = document.getElementById('lvCnt'); if (c) c.textContent = `${e.target.value.length}/500`; } });
+document.addEventListener('click', e => {
+  const r = e.target.closest('[data-lvwhy]');
+  if (r) { S.lv.why = +r.dataset.lvwhy; r.parentElement.querySelectorAll('[data-lvwhy]').forEach(b => { const on = b === r; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); const g = document.querySelector('[data-lvgo]'); if (g) g.disabled = false; return; }
+  if (e.target.closest('[data-lvgo]')) { S.lv = null; S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; S.later = false; S.joined = false; toast('회원 탈퇴가 완료됐어요. 그동안 이용해 주셔서 감사해요'); go('guest'); }
+});
 /* 현재 플랜 정보 — 상태별 카드(정책서 §5-1): 미구독 · 구독 만료 · 무료체험 중 · 구독중(변경예약 · 변경 당일) · 결제 확인 필요 · 해지예약 */
 function mbCard() {
   const M = S.mb, p = MB_P[M.plan];
@@ -2900,8 +2961,8 @@ function mbPm() {
   return `<h2 class="pf-sub">결제 수단</h2><div class="mb-pm"><div class="mb-pmr"><i class="mb-pmi">${I_CARD}</i><div class="mb-pmt"><b>${M.card || '등록된 카드가 없어요'}</b><small>${M.st === 'quit' ? '해지 예약을 취소하면 바꿀 수 있어요' : M.card ? '신용·체크카드 정기결제' : '카드를 등록하면 바로 다시 결제해요'}</small></div>${btn}</div>
     ${M.ask === 'del' ? '<div class="mb-note ask"><p>카드 정보를 삭제할까요?</p><div class="mb-nb"><button type="button" class="btn line sm" data-mb="no">삭제 안 함</button><button type="button" class="btn ink sm" data-mb="del">삭제하기</button></div></div>' : ''}</div>`;
 }
-/* 멤버십 이용내역 — 결제 한 건이 한 줄(멤버십 · 이용 기간 · 구매내역 보기). 미구독 · 무료체험은 이력이 없어 숨김 */
-const mbHist = () => !S.mb.hist.length ? '' : `<h2 class="pf-sub">멤버십 이용내역</h2><ul class="mb-hist">${S.mb.hist.map(([nm, per, cur]) => `<li><span class="mb-hn"><b>HU 멤버십 ${nm}</b>${cur ? '<em class="mb-use">이용중</em>' : ''}</span><span class="mb-hp">${per}</span><button type="button" class="pf-txt" data-mb="buy">구매내역 보기</button></li>`).join('')}</ul>`;
+/* 멤버십 이용내역 — 결제 한 건이 한 줄(멤버십 · 이용 기간 · 결제내역 보기). 미구독 · 무료체험은 이력이 없어 숨김 */
+const mbHist = () => !S.mb.hist.length ? '' : `<h2 class="pf-sub">멤버십 이용내역</h2><ul class="mb-hist">${S.mb.hist.map(([nm, per, cur], i) => `<li><span class="mb-hn"><b>HU 멤버십 ${nm}</b>${cur ? '<em class="mb-use">이용중</em>' : ''}</span><span class="mb-hp">${per}</span><button type="button" class="pf-txt" data-mb="buy:${i}" aria-haspopup="dialog">결제내역 보기</button></li>`).join('')}</ul>`;
 /* 다른 휴넷 멤버십(정책서 §9) — 상태 + 바깥 링크만. 구독중 = 멤버십명 · 이용 중인 혜택 · 바로가기 · 관리 안내 / 미구독 = 한 줄 소개 · 혜택 · 알아보기(서비스 소개) */
 const MB_OT = [
   { k: 'ceo', nm: '휴넷CEO', st: 'off', cp: '국내 최고 경영자 씽크탱크, 휴넷CEO', url: 'https://ceo.hunet.co.kr/membership/intro',
@@ -2930,7 +2991,12 @@ function mbDone() {   // 모양 = 홈 개인 커리어 큐레이션 상자(forme
 const MB_OT_ON = false;   // '다른 휴넷 멤버십'(휴넷CEO · 리더십저니) 구역 — 사용자 지정 2026-12-03: 우선 숨김, 다시 보여 달라고 할 때 true로(코드 · 조회 실패 상태는 그대로 둠)
 const mbPage = () => `<div class="mb">${S.mb.done ? mbDone() : ''}<h2 class="pf-sub">현재 플랜 정보</h2>${mbCard()}${mbPm()}${mbHist()}
   ${MB_OT_ON ? `<h2 class="pf-sub">다른 휴넷 멤버십</h2><div class="mb-svc">${MB_OT.map(mbOt).join('')}</div>` : ''}</div>`;
-const mbRe = sel => { const y = scrollY, my = mainEl.scrollTop; renderProfile(current[1]); mainEl.scrollTop = my; scrollTo(0, y); const el = sel && document.querySelector('#view ' + sel); if (el) el.focus({ preventScroll: true }); };
+/* 다시 그리기 — 이미 열려 있던 판(가입 · 변경 창, 카드 안 확인, 가입 완료)은 등장 효과(pfLift)를 다시 틀지 않음: 멤버십 고르기 · 약관 체크 때마다 판이 튀던 현상 */
+const MB_ANI = '#view .mb-pane, #view .mb-note.ask, #view .mb-done', mbAk = el => el.id || el.className;
+const mbRe = sel => { const y = scrollY, my = mainEl.scrollTop, had = new Set([...document.querySelectorAll(MB_ANI)].map(mbAk));
+  renderProfile(current[1]); mainEl.scrollTop = my; scrollTo(0, y);
+  document.querySelectorAll(MB_ANI).forEach(el => { if (had.has(mbAk(el))) el.getAnimations().forEach(a => a.finish()); });
+  const el = sel && document.querySelector('#view ' + sel); if (el) el.focus({ preventScroll: true }); };
 /* 결제창(결제 대행사 창 자리) — 가입 결제 · 카드 등록 · 카드 등록 뒤 바로 재결제(결제 확인 필요). 카드사만 고르고, 카드 정보는 받지 않음. 바깥 클릭 · Esc로 닫히지 않음 — [취소]는 상태 그대로 돌아감 */
 function mbPG(mode) {
   const M = S.mb, join = mode === 'join', p = MB_P[M.pick];
@@ -3001,6 +3067,31 @@ function mbDoc(k) {
   document.addEventListener('keydown', key);
   requestAnimationFrame(() => o.querySelector('[data-dclose]').focus());
 }
+/* 결제내역 모달 — 이용내역 한 줄 = 결제 한 건. 구매내역 정책 §4-1 「멤버십 결제완료」 주문 상세의 항목을 모달로 간단히 보여 줌
+   (상태 · 주문번호 · 멤버십명 · 멤버십 기간 · 결제일 · 결제 수단 · 결제 금액 + 영수증 보기). 월간 → 연간 변경 줄 = 차액 결제 */
+function mbBill(i) {
+  const M = S.mb, [nm, per] = M.hist[i], nx = M.hist[i + 1], st = per.split(' ~ ')[0];
+  const chg = nm === '연간' && !!nx && nx[0] === '월간' && nx[1].split(' ~ ')[1] === st;
+  const h = [...per].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const no = `HU-${st.replace(/\./g, '')}-${h % 900000 + 100000}`, at = `${st} ${String(9 + h % 12).padStart(2, '0')}:${String(h % 60).padStart(2, '0')}`;
+  const amt = chg ? MB_P.y.won - MB_P.m.won : MB_P[nm === '연간' ? 'y' : 'm'].won;
+  const o = document.createElement('div'); o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt mb-bill" role="dialog" aria-modal="true" aria-labelledby="mbBillT">
+    <header class="flt-h"><b id="mbBillT">결제내역</b><button type="button" class="flt-x" data-bx aria-label="닫기">${I.x}</button></header>
+    <div class="flt-b"><div class="mb-bh"><em class="ms-st on">결제완료</em><span>주문번호 ${no}</span></div>
+      <h3 class="mb-ttl">HU 멤버십 ${nm}</h3>
+      <dl class="mb-bl"><div><dt>멤버십 기간</dt><dd>${per}</dd></div><div><dt>결제일</dt><dd>${at}</dd></div>
+        <div><dt>결제 수단</dt><dd>${M.card || '국민카드 **** 9856'}</dd></div>
+        <div><dt>결제 금액</dt><dd><b>${won(amt)}</b>${chg ? '<small>월간 → 연간 변경 차액</small>' : ''}</dd></div></dl></div>
+    <footer class="flt-f"><button type="button" class="btn line" data-brc>영수증 보기</button><button type="button" class="btn ink" data-bx>확인</button></footer></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock');
+  const key = e => { if (e.key === 'Escape') return close(); if (e.key !== 'Tab') return; const f = [...o.querySelectorAll('button')], a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } };
+  const close = () => { o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key); document.querySelector(`#view [data-mb="buy:${i}"]`)?.focus(); };
+  o.onclick = e => { if (e.target === o || e.target.closest('[data-bx]')) close(); else if (e.target.closest('[data-brc]')) toast('영수증은 준비 중이에요'); };
+  document.addEventListener('keydown', key);
+  requestAnimationFrame(() => o.querySelector('.flt-x').focus());
+}
 function mbAct(a, v) {
   const M = S.mb, sel = `[data-mb="${a}${v != null ? ':' + v : ''}"]`, ok = M.ag.every(Boolean);
   switch (a) {
@@ -3020,7 +3111,7 @@ function mbAct(a, v) {
         Object.assign(M, { busy: false, open: null, plan: 'y', up: true, next: '2027년 12월 3일', end: '2027년 12월 2일', hist: [['연간', '2026.12.03 ~ 2027.12.02', 1], ['월간', '2026.11.21 ~ 2026.12.03'], ...M.hist.slice(1)] });
         mbRe(); toast('연간 멤버십으로 바꿨어요'); mbMkt(true); }, 900);
     case 'quit': Object.assign(M, { from: M.st, st: 'quit', rsv: false, up: false, open: null, ask: null }); S.mbFocus = '[data-mb="ask:unquit"]'; go('profile'); return toast(`정기결제 해지가 예약됐어요. ${mbDot(M.end)}까지 이용할 수 있어요.`);
-    case 'why': M.why = M.why === +v ? null : +v; break;
+    case 'why': M.why = +v; break;
     case 'ask': M.ask = v; return mbRe('[data-mb="no"]');
     case 'no': { const k = M.ask; M.ask = null; return mbRe(`[data-mb="ask:${k}"]`); }
     case 'undo': Object.assign(M, M.prev, { up: false, ask: null, prev: null }); mbRe(); return toast('월간 멤버십으로 되돌렸어요');
@@ -3030,7 +3121,7 @@ function mbAct(a, v) {
     case 'card': return mbPG(M.st === 'pay' ? 'retry' : 'card');
     case 'otry': if (M.otBusy) return; M.otBusy = v; mbRe(`[data-mb="otry:${v}"]`);
       return setTimeout(() => { M.otBusy = null; M.otFail = M.otFail.filter(k => k !== v); mbRe(`.hp-${v} .mb-ofo .btn`); }, 800);
-    case 'buy': return toast('구매내역은 준비 중이에요');
+    case 'buy': return mbBill(+v);
     case 'done': M.done = false; return mbRe();
   }
   mbRe(sel);
@@ -3047,6 +3138,7 @@ const mbDn = (k, o) => () => { pfDn('ms'); S.mb = mbFresh(k, o); };
 function renderProfile(arg) {
   if (!S.auth) return go('login');
   if (arg === 'quit') { S.pfTab = 'ms'; S.pfEdit = null; return ['on', 'pay'].includes(S.mb.st) ? renderMbQuit() : go('profile'); }
+  if (arg === 'leave') { S.pfTab = 'info'; S.pfEdit = null; return renderLeave(); }
   const tab = S.pfTab || 'info', ed = S.pfEdit;
   const eact = (k, on = true) => `<div class="pf-eact"><button class="pf-cancel" data-pfc>취소</button><button class="pf-save" data-pfs="${k}"${on ? '' : ' disabled'}>저장</button></div>`;
   const tile = ([k, l, ph]) => ed === k
@@ -3245,7 +3337,7 @@ document.addEventListener('click', e => {
   else if ('pfpic' in d) document.getElementById('pfFile').click();
   else if ('pfdef' in d) { AV = AV0; renderChrome(current[0]); renderDash(); renderProfile(); toast('기본 사진으로 바꿨어요'); }
   else if ('pfset' in d) openPanel('set');
-  else if ('pfout' in d) toast('회원 탈퇴는 시안에서 지원하지 않아요');
+  else if ('pfout' in d) { S.lv = { why: null, opn: '' }; go('profile/leave'); }
 });
 document.addEventListener('change', e => {
   if (e.target.id !== 'pfFile' || !e.target.files[0]) return;
@@ -3419,6 +3511,7 @@ const DN = [
     ['주소 검색', '#profile', () => pfDn('info', null, { pc: '' }), null, () => !!PC && PC.res === null],
     ['주소 검색 결과', '#profile', () => pfDn('info', null, { pc: '디지털로' }), null, () => !!PC && !!PC.res],
     ['상세 주소 입력', '#profile', () => pfDn('info', 'addr', { pick: { zip: '08390', base: '서울 구로구 디지털로 300' } }), null, () => !PC && S.pfTab !== 'ms' && S.pfEdit === 'addr'],
+    ['회원 탈퇴', '#profile/leave', () => { pfDn('info'); S.lv = { why: null, opn: '' }; }, null, () => current[0] === 'profile' && current[1] === 'leave'],
     ['설정', '#settings', () => { S.auth = true; }],
     ['알림', '#noti', () => { S.auth = true; }]]],
   ['멤버십', [   // V5 4차: 정책서 「(완)멤버십」 상태 · 동작을 한 페이지에서
