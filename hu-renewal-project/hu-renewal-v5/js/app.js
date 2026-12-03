@@ -1493,8 +1493,30 @@ function homeBase(used) {
   const free = freeList(courses('HLSP28153', 'HLAP00612', 'HLSP20337', 'HLAP08209'), 8, used);
   return `<section class="sec">${secR('지금 뜨고 있는 콘텐츠', '이번 주 학습자가 가장 많이 늘어난 콘텐츠', 'contents')}${rail(trend.map(c => card(c)))}</section>
     <section class="sec">${secR('무료 콘텐츠', '로그인 없이 바로 볼 수 있어요', 'contents')}${rail(free.map(c => card(c)))}</section>
-    <section class="sec">${secR('프리미엄 과정', '학위·자격 수준의 심화 과정', 'premium')}${rail(PREM.slice(0, 8).map(premCard))}</section>
+    ${premSec()}
     ${plusSec()}`;
+}
+/* V5 4차(사용자 지정 2026-12-03): 홈 프리미엄 과정 — 위 큐레이션 가로 목록과 다른 요소 · 다른 배치.
+   요소 = 「프리미엄 과정」 정책서 목록 카드 정보: 썸네일 + 유형(온라인 · 온·오프) · 카테고리 · 학습 기간 · 총 강수 · 과정명 · 설명(2줄) · 모집 기간 · 개강일 · 정가 취소선 · 할인율 N%↓ · 판매가 · 상태 배지
+   (마감 임박 D-N 배지 · 정원 마감 = 썸네일 딤 + '정원 마감'). 카드에 버튼 없음(카드 전체 = 상세). 강사 · 평점 · 학습자 수 · 커리큘럼 · 기수 번호 · 교재 · 찜은 넣지 않음.
+   배치 = 개강이 가까운 4개(모집중 → 정원 마감 순)를 왼쪽 큰 카드 1 + 오른쪽 가로 카드 3으로. 일정 · 가격 값은 예시 */
+const PREM_HOME = [   // 홈 프리미엄 과정(개강이 가까운 순) 6개 — 세로 썸네일 = 사용자가 준 글자 없는 이미지(img/premium/<과정코드>.webp, 540×960) + 그 위 글자는 코드로(eb 시리즈명 · tt 제목, 모두 같은 모양). 유형 · 분류 · 학습 기간 · 총 강수 · 모집 기간 · 개강일 · 모집 상태(soon 마감 임박 · open 모집 중 · full 정원 마감) · 정가 · 판매가
+  { cd: 'HLSP83242', eb: '뉴노멀 MBA', tt: '경영학', ds: '전략 · 마케팅 · 재무 · 조직까지 경영의 핵심을 다섯 달 동안 체계적으로 익히고, 기업 사례로 의사결정 감각을 키워요.', type: '온라인', cat: 'MBA', months: 5, lect: 40, rec: ['2026.11.10', '12.08'], open: '12.15', st: 'soon', dday: 5, was: 1800000, now: 1440000 },
+  { cd: 'HLSP75828', eb: '세일즈 뉴노멀 · 데일 카네기', tt: '성과를 이끄는<br>세일즈 리더십', ds: '데일 카네기의 관계 원칙을 세일즈 현장에 맞게 풀어, 목표 설정부터 코칭 · 동기부여까지 성과를 내는 리더십을 다져요.', type: '온라인', cat: '리더십', months: 2, lect: 12, rec: ['2026.11.17', '12.10'], open: '12.17', st: 'open', was: 450000, now: 450000 },
+  { cd: 'HLSP26201', eb: 'Smart MBA', tt: '전략수립실무', ds: '환경 분석부터 전략 과제 도출, 실행 계획까지 실무에서 바로 쓰는 전략 기획 과정을 단계별 템플릿으로 익혀요.', type: '온라인', cat: 'MBA', months: 2, lect: 16, rec: ['2026.11.20', '12.12'], open: '12.19', st: 'full', was: 600000, now: 480000 },
+  { cd: 'HLAP22329', eb: 'hunet MBA', tt: '전략경영', ds: '경쟁 우위의 원천을 찾고 사업 포트폴리오를 설계하는 법을 글로벌 기업 사례와 토론으로 배우는 MBA 핵심 과목이에요.', type: '온라인', cat: 'MBA', months: 3, lect: 24, rec: ['2026.11.24', '12.14'], open: '12.21', st: 'open', was: 1250000, now: 875000 },
+  { cd: 'HLAP13527', eb: 'PO스쿨', tt: '프로덕트 오너가<br>일하는 방법', ds: '문제 정의 · 백로그 관리 · 지표 설계까지 PO가 일하는 방식을 온라인 강의와 오프라인 워크숍으로 함께 익혀요.', type: '온·오프', cat: 'IT 기획', months: 2, lect: 16, rec: ['2026.11.24', '12.15'], open: '12.22', st: 'open', was: 690000, now: 552000 },
+  { cd: 'HLSP68285', eb: 'R&D', tt: '전략 수립과정', ds: '기술 로드맵과 사업 전략을 잇는 R&D 전략 수립법을 배우고, 과제 선정 · 포트폴리오 관리 기준을 직접 만들어 봐요.', type: '온라인', cat: 'R&D', months: 3, lect: 20, rec: ['2026.12.01', '12.21'], open: '12.28', st: 'open', was: 520000, now: 416000 },
+];
+const pmOff = p => p.was > p.now ? Math.floor((1 - p.now / p.was) * 100) : 0;   // 할인율은 정수로 내림
+function premSec() {   // V5 4차: 쇼츠 비율(9:16) 세로 썸네일 가로 목록(위 큐레이션과 같은 넘김) — 제목은 썸네일 안에만, 아래엔 개강일 · 모집 마감 / 분류 · 학습 기간 · 총 강수 / 할인율 · 판매가, 마우스 오버 때는 딤 위에 시리즈명 · 강의명 · 간략 소개(ds)
+  const card = p => { const c = course(p.cd), full = p.st === 'full', off = pmOff(p);
+    return `<article class="pv${full ? ' full' : ''}" data-go="c/${p.cd}" aria-label="${esc(c.title)}">
+      <div class="pv-th"><img src="img/premium/${p.cd}.webp" alt="" loading="lazy" decoding="async"><div class="pv-tt" aria-hidden="true"><span>${p.eb}</span><strong>${p.tt}</strong></div>
+        <span class="pv-bd"><span>${p.type}</span>${p.st === 'soon' ? `<span class="hot">마감 임박 D-${p.dday}</span>` : ''}${full ? '<span class="end">정원 마감</span>' : ''}</span>
+        <div class="pv-ov"><span class="pv-eb">${p.eb}</span><strong class="pv-ot">${p.tt}</strong><p class="pv-ds">${p.ds}</p></div></div>
+      <p class="pv-sub"><b>${p.open} 개강</b> · 모집 ~${p.rec[1]}</p><p class="pv-sub2">${p.cat} · ${p.months}개월 · 총 ${p.lect}강</p><p class="pv-price">${off ? `<em>${off}%</em>` : ''}<b>${p.now.toLocaleString()}<small>원</small></b></p></article>`; };
+  return `<section class="sec pm">${secR('프리미엄 과정', '기수제로 모집하는 휴넷 대표 종합과정', 'premium')}${rail(PREM_HOME.map(card))}</section>`;
 }
 function renderGuest() {
   view.innerHTML = `${''/* 70차: 로그인 전 홈 — '7,368개 콘텐츠로 시작하는 HU' 머리말과 세 가지 안내(스킬 · 콘텐츠 · 커리어) 칸을 없앰. 이 안내는 왼쪽 메뉴 '갤럭시' 화면에 들어갈 때 이용 안내로(gxIntro) */}${homeBase(new Set())}`;
@@ -1894,7 +1916,7 @@ const AU_STEPS = ['로그인', '시작하기', '마이커리어', '내 갤럭시
 function authShell(step, inner) {
   requestAnimationFrame(skyMount);
   return `<div class="au"><aside class="au-side"><canvas class="au-sky" aria-hidden="true"></canvas>
-    <div class="au-top"><span class="au-brand" role="img" aria-label="휴넷 유니버시티">${HU_LOGO}</span>
+    <div class="au-top"><a class="au-brand" href="#${S.auth ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}</a>
       <div class="au-copy"><b>배운 만큼 성장이<br>눈에 보이는 HU</b><p>목표 커리어를 정하면 필요한 스킬과 콘텐츠가<br>하나의 지도로 이어져요.</p></div></div>
     <div class="au-art">${gxGuestArt()}</div>
     </aside>
@@ -1904,7 +1926,7 @@ function authShell(step, inner) {
    눈으로 같은 크기(사용자 지정): 동그라미 지름 32 · 육각형 높이 32(+테두리) · 네모 한 변 31 — 육각형이 크고 네모가 작아 보이던 것을 맞춤 */
 const AU_R = { content: 16, skill: 16, career: 17.2 };
 /* HU 가로형 로고(Figma HU_brand · logo/horizontal/mono 143:687, 원본 img/hu-logo-horizontal.svg) — 글자색(currentColor)으로 칠함.
-   HU_LOGO = 마크 + 'hunet university' 한 줄 · HU_MARK = 마크만(좁은 화면 위쪽 바). 마크는 <g class="lg-m">라 위쪽 바에서는 사이트 톤 색으로 */
+   HU_LOGO = 마크 + 'hunet university' 한 줄 · HU_MARK = 마크만(좁은 화면 위쪽 바). 마크는 <g class="lg-m">라 위쪽 바에서는 브랜드 빨강(#FF0019, Figma logo/horizontal/color 143:662) · 로그인 왼쪽 패널은 흰색 그대로 */
 const HU_LOGO = '<svg class="lg-full" viewBox="0 0 995 120" fill="currentColor" aria-hidden="true" focusable="false"><g class="lg-m"><path d="M68.0652 113.817V60.764C68.0652 59.7536 66.7327 59.3879 66.2195 60.2562L25.2732 114.478C24.3831 115.985 22.7612 116.908 21.0137 116.908H3.09088C1.38162 116.908 0 115.521 0 113.817V3.09635C0 1.38708 1.38708 0 3.09088 0H19.3809C21.0956 0 22.4772 1.38708 22.4772 3.09635V93.8189C22.4772 94.9113 23.7879 95.4682 24.5742 94.7092L63.1885 43.2289C64.1225 42.2623 65.4113 41.7106 66.7547 41.7106H87.4517C89.1609 41.7106 90.5425 43.0976 90.5425 44.8016V113.817C90.5425 115.526 89.1554 116.908 87.4517 116.908H71.1614C69.4522 116.908 68.0706 115.521 68.0706 113.817H68.0652Z"/><path d="M87.2221 0H71.3853C69.5517 0 68.0652 1.48653 68.0652 3.32024V19.157C68.0652 20.9907 69.5517 22.4772 71.3853 22.4772H87.2221C89.0559 22.4772 90.5422 20.9907 90.5422 19.157V3.32024C90.5422 1.48653 89.0559 0 87.2221 0Z"/><path d="M199.799 0H183.553C181.844 0 180.462 1.38708 180.462 3.09088V74.3017C180.577 89.6576 176.432 107.635 157.646 107.226C138.893 107.613 134.76 89.625 134.874 74.3017V3.09088C134.874 1.38162 133.487 0 131.783 0H115.537C113.828 0 112.446 1.38708 112.446 3.09088V74.1979C112.293 98.9743 132.712 120.146 157.646 119.999C182.597 120.184 203.06 98.9905 202.901 74.1979V3.09088C202.901 1.38162 201.514 0 199.81 0H199.799Z"/></g><g><path d="M282.741 88.2026H272.3V13.8245H282.543V41.5654H283.229C285.715 35.5041 290.695 31.7049 298.939 31.7049C309.823 31.7049 317.089 38.7953 317.089 52.7647V88.2093H306.651V54.1035C306.651 45.8854 302.455 41.1565 295.431 41.1565C288.406 41.1565 282.747 46.2416 282.747 55.1257V88.2093L282.741 88.2026Z"/><path d="M363.346 32.4174H373.686V88.2026H363.536V78.5465H362.949C360.509 84.5026 355.093 88.9214 347.141 88.9214C336.896 88.9214 329.676 81.6795 329.676 67.8619V32.4174H340.115V66.5228C340.115 74.1276 344.507 78.9557 350.845 78.9557C356.652 78.9557 363.34 74.4839 363.34 64.9862V32.4174H363.346Z"/><path d="M396.818 88.2026H386.377V32.4173H396.428V41.5587H397.015C399.502 35.5501 404.727 31.6985 412.626 31.6985C423.51 31.6985 430.725 38.9404 430.679 52.7581V88.2026H420.338V54.0968C420.292 45.9776 416.143 41.1499 409.119 41.1499C402.095 41.1499 396.824 46.235 396.824 55.1193V88.2026H396.818Z"/><path d="M441.028 60.6728C440.981 43.5181 450.737 31.7051 465.522 31.7051C477.574 31.7051 489.042 39.5673 489.042 59.7496V63.6541H451.376C451.666 74.2861 457.622 80.2947 466.308 80.2947C472.21 80.2947 476.062 77.6235 477.823 74.2334H488.362C486.023 83.2759 477.878 89.3372 466.216 89.3372C450.604 89.3372 440.996 77.9864 441.039 60.6728H441.028ZM478.794 55.4296C478.794 46.9541 473.569 40.6884 465.623 40.7413C457.278 40.6884 451.865 47.5741 451.423 55.4296H478.794Z"/><path d="M524.172 41.1496H513.343V71.7663C513.389 78.0847 516.315 79.2127 519.687 79.2653C521.196 79.2653 523.492 79.1138 524.955 78.9554V88.5123C523.538 88.7167 521.297 88.9214 518.42 88.9214C510.275 88.9214 502.907 84.1923 503 74.022V41.1496H495.189V32.417H503V19.0612H513.343V32.417H524.172V41.1496Z"/><path d="M592.389 32.4174H602.73V88.2026H592.58V78.5465H591.993C589.553 84.5026 584.137 88.9214 576.182 88.9214C565.94 88.9214 558.717 81.6795 558.717 67.8619V32.4174H569.158V66.5228C569.158 74.1276 573.551 78.9557 579.889 78.9557C585.695 78.9557 592.384 74.4839 592.384 64.9862V32.4174H592.389Z"/><path d="M625.862 88.2026H615.421V32.4173H625.472V41.5587H626.059C628.545 35.5501 633.771 31.6985 641.67 31.6985C652.554 31.6985 659.769 38.9404 659.722 52.7581V88.2026H649.382V54.0968C649.336 45.9776 645.186 41.1499 638.163 41.1499C631.139 41.1499 625.868 46.235 625.868 55.1193V88.2026H625.862Z"/><path d="M677.682 10.8434C681.244 10.8434 684.22 13.719 684.22 17.3136C684.22 20.9082 681.244 23.8366 677.682 23.7839C674.076 23.8366 671.095 20.9082 671.049 17.3136C671.095 13.719 674.076 10.8434 677.682 10.8434ZM672.413 32.4174H682.855V88.2026H672.413V32.4174Z"/><path d="M721.793 88.2026H710.573L691.347 32.4174H702.567L715.937 75.2553H716.426L729.794 32.4174H741.013L721.787 88.2026H721.793Z"/><path d="M745.313 60.6728C745.267 43.5181 755.023 31.7051 769.81 31.7051C781.859 31.7051 793.33 39.5673 793.33 59.7496V63.6541H755.662C755.951 74.2861 761.907 80.2947 770.594 80.2947C776.498 80.2947 780.35 77.6235 782.111 74.2334H792.651C790.308 83.2759 782.163 89.3372 770.501 89.3372C754.89 89.3372 745.275 77.9864 745.327 60.6728H745.313ZM783.079 55.4296C783.079 46.9541 777.857 40.6884 769.908 40.7413C761.566 40.6884 756.15 47.5741 755.708 55.4296H783.079Z"/><path d="M803.67 32.4173H813.724V41.2554H814.311C816.263 35.2996 821.578 31.5467 827.777 31.5996C829.044 31.5467 831.097 31.7051 832.17 31.804V42.2845C831.293 42.0798 828.853 41.6183 826.702 41.6709C819.481 41.6183 814.112 46.9078 814.112 54.2027V88.2092H803.67V32.424V32.4173Z"/><path d="M859.689 40.3321C853.738 40.3321 849.49 43.5707 849.536 47.8314C849.49 51.1159 851.977 53.4838 857.835 54.9215L866.224 56.9795C875.98 59.2878 880.713 64.1685 880.759 72.0833C880.713 82.1482 872.614 89.3439 859.102 89.3439C846.364 89.3439 838.852 83.3881 837.533 73.0065H848.172C849.103 78.039 852.708 80.5584 859 80.5058C865.735 80.5584 870.075 77.5772 870.127 72.901C870.081 69.3065 867.542 66.9915 861.93 65.6064L853.634 63.7596C844.068 61.5502 839.095 56.1551 839.095 48.4514C839.095 38.5382 847.295 31.7051 859.587 31.7051C871.882 31.7051 878.761 38.0238 879.791 47.627H869.74C868.762 43.2078 865.446 40.3321 859.689 40.3321Z"/><path d="M896.186 10.8434C899.748 10.8434 902.724 13.719 902.724 17.3136C902.724 20.9082 899.748 23.8366 896.186 23.7839C892.58 23.8366 889.599 20.9082 889.553 17.3136C889.599 13.719 892.58 10.8434 896.186 10.8434ZM890.918 32.4174H901.359V88.2026H890.918V32.4174Z"/><path d="M938.834 41.1496H928.005V71.7663C928.051 78.0847 930.977 79.2127 934.349 79.2653C935.858 79.2653 938.154 79.1138 939.617 78.9554V88.5123C938.2 88.7167 935.957 88.9214 933.082 88.9214C924.937 88.9214 917.569 84.1923 917.662 74.022V41.1496H909.852V32.417H917.662V19.0612H928.005V32.417H938.834V41.1496Z"/><path d="M949.862 108.853V99.7119C951.036 99.8175 953.08 99.8634 954.544 99.9163C957.762 99.8634 960.448 99.659 962.935 92.6215L964.201 88.9214L944.782 32.4174H955.908L969.279 75.6709H969.866L983.234 32.4174H994.453L972.596 95.5961C969.522 104.434 964.155 109.104 955.423 109.157C953.271 109.104 951.175 109.051 949.862 108.847V108.853Z"/></g></svg>';
 const HU_MARK = '<svg class="lg-mark" viewBox="0 0 203 120" fill="currentColor" aria-hidden="true" focusable="false"><g class="lg-m"><path d="M68.0652 113.817V60.764C68.0652 59.7536 66.7327 59.3879 66.2195 60.2562L25.2732 114.478C24.3831 115.985 22.7612 116.908 21.0137 116.908H3.09088C1.38162 116.908 0 115.521 0 113.817V3.09635C0 1.38708 1.38708 0 3.09088 0H19.3809C21.0956 0 22.4772 1.38708 22.4772 3.09635V93.8189C22.4772 94.9113 23.7879 95.4682 24.5742 94.7092L63.1885 43.2289C64.1225 42.2623 65.4113 41.7106 66.7547 41.7106H87.4517C89.1609 41.7106 90.5425 43.0976 90.5425 44.8016V113.817C90.5425 115.526 89.1554 116.908 87.4517 116.908H71.1614C69.4522 116.908 68.0706 115.521 68.0706 113.817H68.0652Z"/><path d="M87.2221 0H71.3853C69.5517 0 68.0652 1.48653 68.0652 3.32024V19.157C68.0652 20.9907 69.5517 22.4772 71.3853 22.4772H87.2221C89.0559 22.4772 90.5422 20.9907 90.5422 19.157V3.32024C90.5422 1.48653 89.0559 0 87.2221 0Z"/><path d="M199.799 0H183.553C181.844 0 180.462 1.38708 180.462 3.09088V74.3017C180.577 89.6576 176.432 107.635 157.646 107.226C138.893 107.613 134.76 89.625 134.874 74.3017V3.09088C134.874 1.38162 133.487 0 131.783 0H115.537C113.828 0 112.446 1.38708 112.446 3.09088V74.1979C112.293 98.9743 132.712 120.146 157.646 119.999C182.597 120.184 203.06 98.9905 202.901 74.1979V3.09088C202.901 1.38162 201.514 0 199.81 0H199.799Z"/></g></svg>';
 const auSym = k => `<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">${symShape(k, 20, 20, AU_R[k], DOMC[k])}</svg>`;
@@ -1982,6 +2004,7 @@ function lgDoc(i) {
 const LG_SAVE_KEY = 'hu-v5-saveid';
 const lgSaved = () => { try { return localStorage.getItem(LG_SAVE_KEY) || ''; } catch (e) { return ''; } };
 function lgSaveId() { const L = S.lg; try { if (L.saveId) localStorage.setItem(LG_SAVE_KEY, L.email.trim()); else localStorage.removeItem(LG_SAVE_KEY); } catch (e) {} }
+const LG_MKT = LG_AGREE.findIndex(([t]) => t === 'opt');   // 약관 동의의 [선택] 마케팅 정보 수신 동의
 const lgFresh = () => { const sv = lgSaved(); return { step: 'email', email: sv, saveId: !!sv, nick: '', nickEd: false, pw: '', jvMail: '', agree: LG_AGREE.map(([t]) => t === 'req') }; };
 S.lg = lgFresh();
 const LG_STEP = {   // 제목 · 열린 칸(위부터) · 도움말 · 버튼 · 이전 단계
@@ -2160,12 +2183,12 @@ function lgNext() {
   }
   if (L.step === 'newpw') { L.step = 'nick'; if (!L.nick) { L.nick = lgNickGen(); L.nickEd = false; } return lgDraw(); }
   if (L.step === 'nick') { L.step = 'agree'; return lgDraw(false); }
-  if (L.step === 'sns') { NAME = L.nick || NAME; if (S.me) S.me.name = NAME; return lgDone('', L.sns, true); }
+  if (L.step === 'sns') { NAME = L.nick || NAME; const mk = L.agree[LG_MKT]; lgDone('', L.sns, true); if (mk) mktDone(true); return; }   // 마케팅 동의 = 처리 결과 고지(정보통신망법 §50⑧)
   if (L.conv && L.cv) {   // 전환 마무리: 고른 이메일이 로그인 아이디가 됨(아이디 저장을 켰으면 이 이메일로 저장) · 닉네임은 자동 생성(정책 — 화면엔 안 보임) → 전환 완료 화면
     const nb = document.getElementById('lgNext'); if (nb) { nb.disabled = true; nb.setAttribute('aria-busy', 'true'); nb.textContent = '전환하는 중…'; }
-    return setTimeout(() => { if (S.lg !== L || L.step !== 'agree') return; const m = L.cv.ok.toLowerCase(); if (!LG_MEMBERS.includes(m)) LG_MEMBERS.push(m); L.email = L.cv.ok; lgSaveId(); L.nick = lgNickGen(); L.step = 'cvdone'; lgDraw(); }, 600);
+    return setTimeout(() => { if (S.lg !== L || L.step !== 'agree') return; const m = L.cv.ok.toLowerCase(); if (!LG_MEMBERS.includes(m)) LG_MEMBERS.push(m); L.email = L.cv.ok; lgSaveId(); L.nick = lgNickGen(); L.step = 'cvdone'; lgDraw(); if (L.agree[LG_MKT]) mktDone(true); }, 600);   // 전환 약관에서 마케팅 동의 = 전환 완료 화면에서 처리 결과 고지
   }
-  lgSaveId(); NAME = L.nick || NAME; if (S.me) S.me.name = NAME; lgDone('', '이메일', true);
+  lgSaveId(); NAME = L.nick || NAME; const mk = L.agree[LG_MKT]; lgDone('', '이메일', true); if (mk) mktDone(true);   // 가입 때 마케팅 정보 수신에 동의 = 온보딩에서 처리 결과 고지(토스트 + 알림함, §50⑧)
 }
 /* 비밀번호 재설정(「(완) 비밀번호 재설정」 정책서 5308219876) — 로그인 비밀번호 단계의 '비밀번호를 잊으셨나요?'로 들어옴.
    위 탭(정책서 §2 상단 탭) 「비밀번호 재설정」 · 「휴넷 계정 찾기」. 모양은 로그인 단계와 같음(왼쪽 큰 제목 · 밑줄 칸 · 아래 검은 버튼 · 왼쪽 위 뒤로).
@@ -2738,9 +2761,34 @@ const ROUTES = { dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: ren
 /* 55차(추가 제안): 회원정보 — 마이 대시보드 '편집'에서 옴(#profile). 위 = 프로필 사진 바꾸기, 아래 = 개인정보(알림 글처럼 가운데 콘텐츠 칸).
    알림 · 보안 같은 설정은 왼쪽 메뉴 '설정'에 이미 있으니 여기서는 안내만. 값은 시안용 예시(저장하면 이 화면 · 대시보드에 반영) */
 I.camera = ic('<path d="M4 8.5h3.2l1.8-2.5h6l1.8 2.5H20V19H4z"/><circle cx="12" cy="13" r="3.4"/>', 16);
-S.me = { name: NAME, email: 'kim.hunet@example.com', phone: '010-2468-1357', company: '(주)휴넷', dept: '서비스기획팀', addr: '' };
-const PF_F = [['name', '이름', '이름을 입력해 주세요'], ['phone', '휴대폰 번호', '010-0000-0000'], ['company', '회사', '회사 이름'], ['dept', '부서', '부서 이름'], ['addr', '주소', '주소를 입력해 주세요']];
-const pfShow = (k, v) => !v ? '' : k === 'phone' ? v.replace(/^(\d{3})-?(\d{3,4})-?(\d{4})$/, '$1-****-$3') : v;   // 휴대폰은 가운데를 가림
+/* V5 4차(사용자 지정): 이름 = 실명(수료증에 들어가는 이름)이라 처음엔 미등록 · 닉네임은 위 프로필에서 바꿈(NAME) · 회사 · 부서 칸 없앰 · 미등록 칸은 모두 '등록하기' */
+S.me = { name: '', email: 'kim.hunet@example.com', phone: '010-2468-1357', addr: null };   // addr = { zip, base, det }
+const PF_F = [['name', '이름', '실명을 입력해 주세요'], ['phone', '휴대폰 번호', "'-' 없이 숫자만 입력해 주세요"], ['addr', '주소', '']];
+/* 주소 등록(사용자 지정 2026-12-03) = '등록하기' → 주소 검색 창(바깥 우편번호 서비스 자리 — 검색 칸 + tip / 결과) → 고른 기본 주소가 주소 칸으로 → 그 칸에서 상세 주소 입력 → 저장.
+   주소 칸 아래 따로 두던 검색 요령 안내는 없앰(검색 창 tip이 같은 역할). 검색은 예시 주소 목록에서 찾음 */
+const PF_ADDR = [['08389', '서울 구로구 디지털로26길 5', '서울 구로구 구로동 222-22'], ['08390', '서울 구로구 디지털로 300', '서울 구로구 구로동 1124-1'], ['08381', '서울 구로구 디지털로 288', '서울 구로구 구로동 1126-1'], ['08380', '서울 구로구 디지털로 272', '서울 구로구 구로동 1124-58'],
+  ['08294', '서울 구로구 구로동로 123', '서울 구로구 구로동 123-4'], ['06236', '서울 강남구 테헤란로 152', '서울 강남구 역삼동 737'], ['13494', '경기 성남시 분당구 판교역로 235', '경기 성남시 분당구 삼평동 681'], ['48058', '부산 해운대구 센텀중앙로 79', '부산 해운대구 우동 1505']];
+const pfNorm = v => v.replace(/[\s,]+/g, '').toLowerCase();
+const pfFind = q => { const ts = q.split(/[\s,]+/).map(pfNorm).filter(Boolean); if (pfNorm(q).length < 2) return [];
+  return PF_ADDR.filter(r => { const all = pfNorm(r.join(' ')); return all.includes(pfNorm(q)) || ts.every(t => all.includes(t)); }); };
+S.pfA = { pick: null, det: '' };   // 주소 칸 편집 중: 고른 기본 주소 { zip, base } + 상세 주소
+const pfDn = (tab, ed = null, o = {}) => { S.auth = true; S.pfTab = tab; S.pfEdit = ed; S.pfA = { pick: o.pick || null, det: '' }; S.pfV = o.v ?? null; S.pfPc = o.pc ?? null; };   // 다이렉트 네비(v = 칸에 미리 넣을 값 · pc = 주소 검색 창 검색어)
+const PF_NICK_RULE = '한글 · 영문 · 숫자로 2~10자';
+const pfErrOn = () => !!document.querySelector('#pfErr:not([hidden])');
+/* 휴대폰 번호: 숫자만 받고 '-'는 저절로(010은 3-4-4, 그 밖은 10자리 3-3-4 · 11자리 3-4-4) */
+const telDig = v => v.replace(/\D/g, '').slice(0, 11);
+const telFmt = d => { const m = d.startsWith('010') || d.length > 10 ? 7 : 6; return d.length <= 3 ? d : d.length <= m ? `${d.slice(0, 3)}-${d.slice(3)}` : `${d.slice(0, 3)}-${d.slice(3, m)}-${d.slice(m)}`; };
+const telOk = d => /^010\d{8}$/.test(d) || /^01[16789]\d{7,8}$/.test(d);
+/* 칸별 형식 확인(사용자 지정 2026-12-03) → [안내, 바로] — 바로 = 쓸 수 없는 글자라 입력하는 동안 바로 보임, 아니면 칸을 벗어나거나 Enter를 누를 때 보임 */
+const pfRule = (k, v) => {
+  if (k === 'name') { if (/[^가-힣A-Za-z\s]/.test(v)) return ['이름에 사용할 수 없는 문자가 있어요. (한글·영문만)', 1]; const n = v.replace(/\s/g, '').length; if (!n) return ['이름을 입력해 주세요.', 0]; if (n < 2) return ['이름은 2자 이상 입력해 주세요.', 0]; }
+  if (k === 'phone') { const d = telDig(v); if (!d) return ['휴대폰 번호를 입력해 주세요.', 0]; if (!telOk(d)) return ['올바른 휴대폰 번호 형식이 아니에요.', 0]; }
+  if (k === 'addr' && /[^가-힣A-Za-z0-9\s\-,.#()\/~·]/.test(v)) return ['상세 주소에 사용할 수 없는 문자가 있어요.', 1];
+  return null;
+};
+const pfAddrTxt = a => a ? `(${a.zip}) ${a.base}${a.det ? ' ' + a.det : ''}` : '';
+const pfAddrDirty = () => { const a = S.me.addr, p = S.pfA.pick, det = S.pfA.det.trim(); return !!p && (!a || a.zip !== p.zip || a.base !== p.base || (a.det || '') !== det); };
+const pfShow = (k, v) => !v ? '' : k === 'phone' ? v.replace(/^(\d{3})-?(\d{3,4})-?(\d{4})$/, '$1-****-$3') : k === 'addr' ? pfAddrTxt(v) : v;   // 휴대폰은 가운데를 가림
 /* 56차: 회원정보 다시 — 선을 걷어 내고 회색 타일(이름표 위 · 값 아래 · 연필)로, '변경'은 그 타일이 떠오르며 입력칸이 됨. 위에 탭(회원정보 · 멤버십) */
 const PF_ACC = [['pw', '비밀번호', '마지막 변경 2026.09.12'], ['login', '로그인 방식', '휴넷 통합 계정']];
 const MS_PLANS = [   // 멤버십 · 구독(시안용 예시) — 모양은 홈 HU+ 구독서비스 칸(.hp)을 씀
@@ -2764,27 +2812,128 @@ function msCard(m) {
 function renderProfile() {
   if (!S.auth) return go('login');
   const tab = S.pfTab || 'info', ed = S.pfEdit;
+  const eact = (k, on = true) => `<div class="pf-eact"><button class="pf-cancel" data-pfc>취소</button><button class="pf-save" data-pfs="${k}"${on ? '' : ' disabled'}>저장</button></div>`;
   const tile = ([k, l, ph]) => ed === k
-    ? `<div class="pf-tile edit"><label class="pf-l" for="pfIn">${l}</label><input id="pfIn" value="${esc(S.me[k] || '')}" placeholder="${ph}" autocomplete="off"><div class="pf-eact"><button class="pf-cancel" data-pfc>취소</button><button class="pf-save" data-pfs="${k}">저장</button></div></div>`
-    : `<button class="pf-tile" data-pfe="${k}" aria-label="${l} ${S.me[k] ? '변경' : '등록'}"><span class="pf-l">${l}</span>${S.me[k] ? `<b class="pf-val">${esc(pfShow(k, S.me[k]))}</b>` : '<span class="pf-val none">등록하기</span>'}<i class="pf-ed">${I.pencil}</i></button>`;
+    ? (k === 'addr' ? pfAddrEdit(eact) : `<div class="pf-tile edit"><label class="pf-l" for="pfIn">${l}</label>${pfFld(k === 'phone' ? 'type="tel" inputmode="numeric" maxlength="13" autocomplete="tel-national"' : `type="text" maxlength="30" autocomplete="name" aria-describedby="pfErr pfHelp"`, S.pfV ?? S.me[k] ?? '', ph, l)}${k === 'name' ? '<p class="pf-help" id="pfHelp">수료증을 발급할 때 표시되는 이름이에요. 배송 상품의 주문자명, 결제 영수증에도 쓰여요.</p>' : ''}${eact(k, false)}</div>`)
+    : `<button class="pf-tile" data-pfe="${k}" aria-label="${l} ${S.me[k] ? '변경' : '등록'}"><span class="pf-l">${l}${k === 'name' ? '<span class="pf-hint">수료증에 표시되는 실명</span>' : ''}</span>${S.me[k] ? `<b class="pf-val">${esc(pfShow(k, S.me[k]))}</b>` : '<span class="pf-val none">등록하기</span>'}<i class="pf-ed">${I.pencil}</i></button>`;
+  const cr = S.careers[0] || (S.later ? '' : '서비스 기획자');   // 커리어 없음(나중에 하기) = '등록하기' → 마이커리어
+  const crChip = cr ? `<span class="chip pf-cr">${CI('', 16)}${esc(cr)}</span>` : `<a class="chip pf-cr none" href="#mycareer" aria-label="커리어 등록하기">${CI('', 16)}등록하기</a>`;
+  const who = ed === 'nick'   // 닉네임 바꾸기 = 가입 닉네임 칸과 같은 모양 · 같은 제한(2~10자 · 한글 · 영문 · 숫자 · 금칙어, 글자 수, 다시 만들기)
+    ? `<div class="pf-who pf-nedit"><div class="lg-f cur lg-nick"><small id="pfNickLab">닉네임</small><div class="lg-nrow">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', 20)}<input id="pfNick" type="text" maxlength="10" autocomplete="nickname" autocapitalize="none" spellcheck="false" aria-labelledby="pfNickLab" aria-describedby="pfNickMsg" placeholder="닉네임" value="${esc(NAME)}"><button type="button" class="lg-eye lg-regen" data-pfregen aria-label="닉네임 다시 만들기" title="다시 만들기">${LG_REGEN}</button></div>
+        <div class="lg-nmeta"><span class="lg-nmsg" id="pfNickMsg" aria-live="polite">${PF_NICK_RULE}</span><span class="lg-ncnt" id="pfNickCnt">${NAME.length}/10</span></div></div>${eact('nick', false)}</div>`
+    : `<div class="pf-who"><div class="pf-nm"><b>${esc(NAME)}</b><button type="button" class="pf-ned" data-pfe="nick" aria-label="닉네임 바꾸기" title="닉네임 바꾸기">${I.pencil}</button></div><span>${esc(S.me.email)}</span><span class="pf-tags"><span class="chip">HU 멤버</span>${crChip}</span></div>`;
   const info = `<section class="pf-head">
       <div class="pf-av"><img src="${AV}" alt="프로필 사진"><button class="pf-cam" data-pfpic aria-label="프로필 사진 바꾸기" title="사진 바꾸기">${I.camera}</button></div>
-      <div class="pf-who"><b>${esc(S.me.name)}</b><span>${esc(S.me.email)}</span><span class="pf-tags"><span class="chip">HU 멤버</span><span class="chip">${esc(S.careers[0] || '서비스 기획자')}</span></span></div>
+      ${who}
       <div class="pf-act"><button class="pf-pic" data-pfpic>${I.camera}사진 바꾸기</button>${AV !== AV0 ? '<button class="pf-txt" data-pfdef>기본 사진으로</button>' : ''}</div>
       <input type="file" id="pfFile" accept="image/*" hidden>
     </section>
     <h2 class="pf-sub">기본 정보</h2>
     <div class="pf-grid"><div class="pf-tile ro"><span class="pf-l">아이디</span><b class="pf-val">${esc(S.me.email)}</b><i class="pf-ed lock" title="변경할 수 없어요">${ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', 16)}</i></div>${PF_F.map(tile).join('')}</div>
     <h2 class="pf-sub">계정</h2>
-    <div class="pf-grid">${PF_ACC.map(([k, l, v]) => k === 'pw' ? `<button class="pf-tile" data-pfpw><span class="pf-l">${l}</span><span class="pf-val sub">${v}</span><i class="pf-ed">${I.pencil}</i></button>` : `<div class="pf-tile ro"><span class="pf-l">${l}</span><b class="pf-val">${v}</b></div>`).join('')}</div>
+    <div class="pf-grid">${PF_ACC.map(([k, l, v]) => `<div class="pf-tile ro"><span class="pf-l">${l}</span>${k === 'pw' ? `<span class="pf-val sub">${v}</span>` : `<b class="pf-val">${v}</b>`}</div>`).join('')}</div>
     <div class="pf-out">${logoutBtn}<button class="pf-txt" data-pfout>회원 탈퇴</button></div>`;   // 109차: 설정 항목은 설정 화면(#settings)으로 옮김
   const ms = `<p class="ms-intro">이용 중인 멤버십과 HU+ 구독 서비스를 한곳에서 확인하고 바꿀 수 있어요.</p>
     <div class="ms-list">${MS_PLANS.map(msCard).join('')}</div>`;
   view.innerHTML = `<article class="msg pf"><h1>회원정보</h1>
     <nav class="pf-tabs" role="tablist"><button role="tab" class="${tab === 'info' ? 'on' : ''}" aria-selected="${tab === 'info'}" data-pftab="info">기본 정보</button><button role="tab" class="${tab === 'ms' ? 'on' : ''}" aria-selected="${tab === 'ms'}" data-pftab="ms">멤버십 · 구독</button></nav>
     ${tab === 'ms' ? ms : info}</article>`;
-  const inp = document.getElementById('pfIn'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  pfBind();
+  if (S.pfPc != null && tab !== 'ms') { const q = S.pfPc; S.pfPc = null; pfAddrModal(q); }
 }
+/* 회원정보 입력 칸 = 로그인 칸 양식(밑줄 · 값이 있으면 오른쪽 X로 한 번에 지우기 · 칸 아래 빨간 안내) */
+const pfFld = (attr, v, ph, l) => `<div class="lg-f cur pf-f"><div class="lg-nrow"><input id="pfIn" ${attr} value="${esc(v)}" placeholder="${ph}"${attr.includes('aria-describedby') ? '' : ' aria-describedby="pfErr"'}><button type="button" class="lg-clr" data-lgclr aria-label="${l} 지우기"${v ? '' : ' hidden'}>${LG_CLR}</button></div><p class="lg-err" id="pfErr" role="alert" hidden></p></div>`;
+function pfAddrEdit(eact) {   // 주소 칸 — 주소 검색 창에서 고른 기본 주소 + 상세 주소 입력
+  const p = S.pfA.pick;
+  return `<div class="pf-tile edit pf-addr"><label class="pf-l" for="pfIn">주소</label>
+    <div class="pf-apick"><span class="pf-azip">${p.zip}</span><b>${esc(p.base)}</b><button type="button" class="pf-txt" data-pfpc>다시 검색</button></div>
+    ${pfFld('type="text" maxlength="50" autocomplete="address-line2"', S.pfA.det, '상세 주소를 입력해 주세요 (선택)', '상세 주소')}${eact('addr', pfAddrDirty())}</div>`;
+}
+/* 주소 검색 창(바깥 우편번호 서비스 자리) — 검색 칸 + 처음엔 tip, 검색하면 결과(우편번호 · 도로명 · 지번), 고르면 닫히고 주소 칸에서 상세 주소 입력 */
+let PC = null;   // 열린 주소 검색 창 { q, res }
+function pfAddrModal(q = '') {
+  document.querySelectorAll('.pc-ov').forEach(x => x.remove());
+  const opener = document.activeElement, o = document.createElement('div'); o.className = 'flt-ov pc-ov';
+  o.innerHTML = `<div class="flt pc" role="dialog" aria-modal="true" aria-labelledby="pcT"><div class="flt-h"><b id="pcT">주소 검색</b><button type="button" class="flt-x" data-pcx aria-label="닫기">${I.x}</button></div>
+    <div class="pc-b"><form class="pc-q" role="search"><input id="pcQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="예) 디지털로 300, 구로동 123-4" aria-label="도로명, 지번으로 주소 검색" value="${esc(q)}"><button type="submit" aria-label="검색">${I.search}</button></form><div class="pc-r" id="pcR" aria-live="polite"></div></div></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock');
+  const inp = o.querySelector('#pcQ'), out = o.querySelector('#pcR');
+  PC = { q, res: null };
+  const draw = () => {
+    const R = PC.res;
+    out.innerHTML = R === null
+      ? `<div class="pc-tip"><b>tip</b><p>아래와 같은 조합으로 검색하면 더 정확한 결과를 찾을 수 있어요.</p><dl><dt>도로명 + 건물번호</dt><dd>예) 디지털로 300, 판교역로 235</dd><dt>지역명(동 · 리) + 번지</dt><dd>예) 구로동 123-4, 삼평동 681</dd></dl></div>`
+      : R.length ? `<p class="pc-n">검색 결과 <b>${R.length}</b>건</p><ul class="pc-l">${R.map((r, i) => `<li><button type="button" data-pcpick="${i}"><span class="pc-zip">${r[0]}</span><span class="pc-a"><em>도로명</em>${esc(r[1])}</span><span class="pc-a j"><em>지번</em>${esc(r[2])}</span></button></li>`).join('')}</ul>`
+      : `<p class="pc-none">${pfNorm(PC.q).length < 2 ? '검색어를 2자 이상 입력해 주세요.' : `‘${esc(PC.q)}’ 검색 결과가 없어요.<br>도로명, 건물번호, 동 이름을 다시 확인해 주세요.`}</p>`;
+  };
+  const run = () => { PC.q = inp.value.trim(); PC.res = PC.q ? pfFind(PC.q) : null; draw(); };
+  const key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
+  const close = () => { o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key, true); PC = null; if (opener && opener.isConnected) opener.focus(); };
+  o.querySelector('form').onsubmit = e => { e.preventDefault(); run(); };
+  o.onclick = e => {
+    if (e.target === o || e.target.closest('[data-pcx]')) return close();
+    const b = e.target.closest('[data-pcpick]'); if (!b) return;
+    const r = PC.res[+b.dataset.pcpick]; close();
+    S.pfEdit = 'addr'; S.pfA = { pick: { zip: r[0], base: r[1] }, det: '' }; renderProfile();
+  };
+  document.addEventListener('keydown', key, true);
+  if (q) run(); else draw();
+  requestAnimationFrame(() => inp.focus());
+}
+function pfBind() {   // 그린 뒤 입력 칸 연결 · 포커스
+  const end = el => { el.focus(); const n = el.value.length; try { el.setSelectionRange(n, n); } catch (x) {} };
+  const nk = document.getElementById('pfNick');
+  if (nk) {   // 가입 닉네임 단계와 같은 확인: 한글 조합이 끝난 뒤 · 공백 · 기호는 지우고 알림 · 10자 넘으면 말없이 자름 · 지금 닉네임과 같으면 저장 꺼짐
+    const msg = document.getElementById('pfNickMsg'), cnt = document.getElementById('pfNickCnt'), sv = document.querySelector('[data-pfs="nick"]'), regen = document.querySelector('[data-pfregen]'), f = nk.closest('.lg-f');
+    const set = (t, c) => { msg.textContent = t; msg.className = 'lg-nmsg' + (c ? ' ' + c : ''); f.classList.toggle('err', c === 'bad'); };
+    const check = () => {
+      const raw = nk.value, kept = raw.replace(/[^가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9]/g, ''), v = kept.slice(0, 10);
+      if (v !== raw) nk.value = v;
+      cnt.textContent = `${v.length}/10`;
+      const m = kept !== raw ? '닉네임에 사용할 수 없는 문자가 있어요. (한글·영문·숫자만)' : lgNickMsg(v);
+      sv.disabled = !!m || v === NAME;
+      if (m) set(m, 'bad'); else if (v === NAME) set(PF_NICK_RULE, ''); else set('사용할 수 있는 닉네임이에요.', 'ok');
+    };
+    nk.oninput = e => { if (e.isComposing) { cnt.textContent = `${Math.min(nk.value.length, 10)}/10`; return; } check(); };
+    nk.addEventListener('compositionend', check);
+    regen.onclick = () => { regen.disabled = true; regen.classList.remove('spin'); void regen.offsetWidth; regen.classList.add('spin'); nk.value = lgNickGen(nk.value); check(); setTimeout(() => { regen.disabled = false; }, 400); };
+    return end(nk);
+  }
+  pfEnter = null;
+  const inp = document.getElementById('pfIn'); if (!inp) return;
+  /* 이름 · 휴대폰 · 상세 주소: 쓸 수 없는 글자는 입력하는 동안 바로, 형식(빈칸 · 글자 수 · 번호 형식)은 칸을 벗어나거나 Enter일 때 칸 아래에 알림 → 고치면 바로 지움.
+     [저장]은 형식에 맞고 바뀐 것이 있을 때만 켜짐 */
+  const k = S.pfEdit, f = inp.closest('.lg-f'), clr = f.querySelector('[data-lgclr]'), err = document.getElementById('pfErr'), sv = document.querySelector(`#view [data-pfs="${k}"]`);
+  let kind = '';   // 지금 보이는 안내: now(바로) · late(칸을 벗어나거나 Enter 때)
+  const show = (m, kd = '') => { kind = m ? kd : ''; err.textContent = m || ''; err.hidden = !m; f.classList.toggle('err', !!m); };
+  const same = () => k === 'addr' ? !pfAddrDirty() : k === 'phone' ? telFmt(telDig(inp.value)) === S.me.phone : inp.value.trim().replace(/\s+/g, ' ') === (S.me[k] || '');
+  const sync = () => { clr.hidden = !inp.value; if (k === 'addr') S.pfA.det = inp.value; const r = pfRule(k, inp.value); sv.disabled = !!r || same(); return r; };
+  const onType = extra => {
+    const r = sync();
+    if (extra) return show(extra, 'now');
+    if (r && r[1]) return show(r[0], 'now');
+    if (kind === 'now' || !r || !inp.value.trim()) return show('');
+    if (kind === 'late') show(r[0], 'late');
+  };
+  const onLeave = () => { const r = sync(); if (r && inp.value.trim()) show(r[0], r[1] ? 'now' : 'late'); };
+  inp.oninput = e => {
+    if (k === 'phone') {   // 숫자만 · '-' 저절로 · 커서는 같은 숫자 뒤에
+      const raw = inp.value, bad = /[^\d\s-]/.test(raw), before = raw.slice(0, inp.selectionStart).replace(/\D/g, '').length, fv = telFmt(telDig(raw));
+      if (fv !== raw) { inp.value = fv; let i = 0, c = 0; while (i < fv.length && c < before) { if (/\d/.test(fv[i])) c++; i++; } try { inp.setSelectionRange(i, i); } catch (x) {} }
+      return onType(bad ? '숫자만 입력할 수 있어요.' : '');
+    }
+    if (e.isComposing) { clr.hidden = !inp.value; return; }
+    onType();
+  };
+  inp.addEventListener('compositionend', () => onType());
+  inp.onblur = onLeave;
+  clr.onmousedown = e => e.preventDefault();
+  clr.onclick = () => { inp.value = ''; onType(); inp.focus(); };
+  pfEnter = () => { const r = sync(); if (r) return show(r[0], r[1] ? 'now' : 'late'); if (!sv.disabled) pfSave(k); };
+  end(inp);
+  if (S.pfV != null) { S.pfV = null; onLeave(); } else sync();
+}
+let pfEnter = null;
 /* 104차: 설정(옆 칸 설정 패널에 있던 항목) = 회원정보 '계정' 아래, '로그아웃' 위 — 기본 정보 · 계정과 같은 큰 박스, 마우스를 올린 줄만 흰 바탕 */
 const pfSw = (k, t, d = '') => `<button class="pf-tile pf-sw" data-set="${k}" role="switch" aria-checked="${!!S.set[k]}"><span class="pf-l">${t}</span>${d ? `<span class="pf-d">${d}</span>` : ''}<span class="sw ${S.set[k] ? 'on' : ''}" aria-hidden="true"></span></button>`;
 const pfPick = (t, items, k, attr) => `<div class="pf-tile pf-pick"><span class="pf-l">${t}</span>${pills(items, S.set[k], attr)}</div>`;
@@ -2802,6 +2951,14 @@ const pfRe = () => (current[0] === 'settings' ? renderSettings : renderProfile)(
 /* 「(완) 알림설정」 §4-3 · §4-4 · §6: 마케팅 정보 수신 동의 토글은 켤 때 · 끌 때 모두 확인 팝업 → [동의하기]/[끄기] 하면 바뀌고
    처리 결과를 바로 알림(정보통신망법 §50⑧ — 전송자 HU · 처리 사실 · 처리 일시) = 토스트 + 같은 내용을 알림함 카드로(알림 정책서 A-08 · A-09) */
 const ymd = (d, hm) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}` + (hm ? ` ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '');
+function mktDone(on) {   // 동의 · 철회를 반영하고 처리 결과 고지(토스트 + 알림함 카드) — 설정 토글과 가입 · 전환 약관 동의에서 같이 씀
+  const d = new Date(), msg = on ? '마케팅 정보 수신에 동의했어요' : '마케팅 정보 수신을 껐어요';
+  S.set.mkt = on;
+  NOTI.unshift({ id: 'mk' + d.getTime(), type: '계정', title: msg, time: '오늘 ' + ymd(d, 1).slice(11), read: false,
+    body: [`HU가 ${ymd(d, 1)}에 처리했어요.`, on ? '설정 > 알림 받기에서 언제든 끌 수 있어요.' : '다시 받으려면 설정 > 알림 받기에서 동의해 주세요.'] });
+  syncLnbPanel(); syncTopM();
+  toast(`${ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 18)}<span><em>[HU] ${ymd(d)}</em>${msg}.</span>`, 1);
+}
 function mktAsk() {
   const on = !S.set.mkt;
   const T = on ? ['마케팅 정보를 받을까요?', '휴넷 HU가 새 콘텐츠·기획전·이벤트 소식을 보내요. 설정에서 언제든 끌 수 있어요.', '동의하기']
@@ -2814,14 +2971,7 @@ function mktAsk() {
   const key = e => { if (e.key === 'Escape') close(false); };
   const close = ok => {
     o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key);
-    if (ok) {
-      const d = new Date(), msg = on ? '마케팅 정보 수신에 동의했어요' : '마케팅 정보 수신을 껐어요';
-      S.set.mkt = on;
-      NOTI.unshift({ id: 'mk' + d.getTime(), type: '계정', title: msg, time: '오늘 ' + ymd(d, 1).slice(11), read: false,
-        body: [`HU가 ${ymd(d, 1)}에 처리했어요.`, on ? '설정 > 알림 받기에서 언제든 끌 수 있어요.' : '다시 받으려면 설정 > 알림 받기에서 동의해 주세요.'] });
-      pfRe(); syncLnbPanel(); syncTopM();
-      toast(`${ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 18)}<span><em>[HU] ${ymd(d)}</em>${msg}.</span>`, 1);
-    }
+    if (ok) { mktDone(on); pfRe(); }
     const b = document.querySelector('#view [data-set="mkt"]'); if (b) b.focus();
   };
   o.onclick = e => { if (e.target === o) close(false); };
@@ -2832,27 +2982,33 @@ function mktAsk() {
 }
 function doLogout() { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; S.later = false; S.joined = false; toast('로그아웃했어요'); go('guest'); }
 function pfSave(k) {
-  const v = (document.getElementById('pfIn').value || '').trim(), l = PF_F.find(f => f[0] === k)[1];
-  if (k === 'name' && !v) { toast('이름은 비워 둘 수 없어요'); return; }
-  S.me[k] = v; S.pfEdit = null;
-  if (k === 'name') { NAME = v; renderChrome(current[0]); renderDash(); }
+  if (k === 'nick') {   // 닉네임 = 화면 전체에 쓰는 이름(NAME)
+    const v = document.getElementById('pfNick').value; if (lgNickMsg(v) || v === NAME) return;
+    NAME = v; S.pfEdit = null; renderChrome(current[0]); renderDash(); renderProfile(); toast('닉네임을 저장했어요'); return;
+  }
+  const inp = document.getElementById('pfIn'), l = PF_F.find(f => f[0] === k)[1], raw = inp ? inp.value : '';
+  if (pfRule(k, raw)) return;
+  if (k === 'addr') { if (!pfAddrDirty()) return; S.me.addr = { ...S.pfA.pick, det: raw.trim().replace(/\s+/g, ' ') }; }   // 우편번호 + 기본 주소 + 상세 주소
+  else S.me[k] = k === 'phone' ? telFmt(telDig(raw)) : raw.trim().replace(/\s+/g, ' ');
+  S.pfEdit = null;
   renderProfile(); toast(`${l}${josa(l, '을', '를')} 저장했어요`);
 }
 document.addEventListener('click', e => {
   if (current[0] !== 'profile' && current[0] !== 'settings') return;
-  const t = e.target.closest('[data-pfe],[data-pfc],[data-pfs],[data-pfpic],[data-pfdef],[data-pfpw],[data-pfset],[data-pfout],[data-pftab],[data-msact],[data-set],[data-daily],[data-thm],[data-font],[data-pfpriv],[data-logout]'); if (!t || !t.closest('#view')) return; const d = t.dataset;
+  const t = e.target.closest('[data-pfe],[data-pfc],[data-pfs],[data-pfpc],[data-pfpic],[data-pfdef],[data-pfset],[data-pfout],[data-pftab],[data-msact],[data-set],[data-daily],[data-thm],[data-font],[data-pfpriv],[data-logout]'); if (!t || !t.closest('#view')) return; const d = t.dataset;
   if (d.set) { if (d.set === 'mkt') return mktAsk(); S.set[d.set] = !S.set[d.set]; pfRe(); return; }   // 104차: 설정 항목(109차: 설정 화면에서도)
   if (d.daily || d.thm || d.font) { const k = d.daily ? 'daily' : d.thm ? 'theme' : 'font'; S.set[k] = d.daily || d.thm || d.font; pfRe(); toast('설정을 바꿨어요 (시안)'); return; }
   if ('pfpriv' in d) { toast('개인정보 처리방침은 시안에서 열지 않아요'); return; }
   if ('logout' in d) { doLogout(); return; }
   if (d.pftab) { S.pfTab = d.pftab; S.pfEdit = null; renderProfile(); }
   else if (d.msact) toast(`'${d.msact}'은 시안이라 안내만 해요`);
+  else if (d.pfe === 'addr') { const a = S.me.addr; if (!a) return pfAddrModal(); S.pfEdit = 'addr'; S.pfA = { pick: { zip: a.zip, base: a.base }, det: a.det || '' }; renderProfile(); }   // 미등록 = 바로 주소 검색 창 · 등록됨 = 주소 칸(상세 주소만 고치거나 다시 검색)
   else if (d.pfe) { S.pfEdit = d.pfe; renderProfile(); }
   else if ('pfc' in d) { S.pfEdit = null; renderProfile(); }
-  else if (d.pfs) pfSave(d.pfs);
+  else if (d.pfs) { if (!t.disabled) pfSave(d.pfs); }
+  else if ('pfpc' in d) pfAddrModal();
   else if ('pfpic' in d) document.getElementById('pfFile').click();
   else if ('pfdef' in d) { AV = AV0; renderChrome(current[0]); renderDash(); renderProfile(); toast('기본 사진으로 바꿨어요'); }
-  else if ('pfpw' in d) toast('비밀번호는 휴넷 통합 계정에서 바꿔요(시안)');
   else if ('pfset' in d) openPanel('set');
   else if ('pfout' in d) toast('회원 탈퇴는 시안에서 지원하지 않아요');
 });
@@ -2861,8 +3017,12 @@ document.addEventListener('change', e => {
   const r = new FileReader(); r.onload = () => { AV = r.result; renderChrome(current[0]); renderDash(); renderProfile(); toast('프로필 사진을 바꿨어요'); }; r.readAsDataURL(e.target.files[0]);
 });
 document.addEventListener('keydown', e => {
-  if (e.target.id !== 'pfIn') return;
-  if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); pfSave(S.pfEdit); } else if (e.key === 'Escape') { S.pfEdit = null; renderProfile(); }
+  const id = e.target.id; if (id !== 'pfIn' && id !== 'pfNick') return;
+  if (e.key === 'Escape') { e.preventDefault(); S.pfEdit = null; renderProfile(); return; }
+  if (e.key !== 'Enter' || e.isComposing) return;
+  e.preventDefault();
+  if (id === 'pfIn' && pfEnter) return pfEnter();
+  const sv = document.querySelector(`#view [data-pfs="${S.pfEdit}"]`); if (sv && !sv.disabled) pfSave(S.pfEdit);
 });
 /* 44차(추가 제안): AI 튜터 아이런(iLearn) — GNB 오른쪽 끝 'iLearn에게 물어보기'. 누르면 화면을 갈라 오른쪽에 아이런 창이 열림(참고: showcaseall.labs.hunet.com).
    로고는 참고 페이지의 iLearn 로고(보라 육각형 마크 + 글자) 그대로. 답변은 시안용 예시(추천 질문만 대답) */
@@ -3014,6 +3174,19 @@ const DN_CVM = LG_LEGACY.hunet1234.mail;
 const dnCv = (id = 'hunet1234', o = {}) => L => { L.conv = true; L.email = id; cvInit(L); Object.assign(L.cv, o); if (L.cv.sent && !L.cv.ok) rsSend(L.cv); };
 const DN = [
   ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; }, null, () => !homeLater()], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater], ['콘텐츠', '#contents'], ['콘텐츠 상세', '#c/HLSP91107'], ['스킬', '#skills'], ['커리어', '#careers'], ['프리미엄', '#premium'], ['검색', '#search/AI'], ['마이클래스', '#myclass']]],
+  ['회원정보 · 설정', [
+    ['기본 정보', '#profile', () => pfDn('info'), null, () => S.pfTab !== 'ms' && !S.pfEdit],
+    ['닉네임 바꾸기', '#profile', () => pfDn('info', 'nick'), null, () => S.pfTab !== 'ms' && S.pfEdit === 'nick'],
+    ['이름 등록', '#profile', () => pfDn('info', 'name'), null, () => S.pfTab !== 'ms' && S.pfEdit === 'name' && !pfErrOn()],
+    ['이름 형식 오류', '#profile', () => pfDn('info', 'name', { v: '김휴넷1' }), null, () => S.pfTab !== 'ms' && S.pfEdit === 'name' && pfErrOn()],
+    ['휴대폰 번호 바꾸기', '#profile', () => pfDn('info', 'phone'), null, () => S.pfTab !== 'ms' && S.pfEdit === 'phone' && !pfErrOn()],
+    ['휴대폰 번호 형식 오류', '#profile', () => pfDn('info', 'phone', { v: '010-123-45' }), null, () => S.pfTab !== 'ms' && S.pfEdit === 'phone' && pfErrOn()],
+    ['주소 검색', '#profile', () => pfDn('info', null, { pc: '' }), null, () => !!PC && PC.res === null],
+    ['주소 검색 결과', '#profile', () => pfDn('info', null, { pc: '디지털로' }), null, () => !!PC && !!PC.res],
+    ['상세 주소 입력', '#profile', () => pfDn('info', 'addr', { pick: { zip: '08390', base: '서울 구로구 디지털로 300' } }), null, () => !PC && S.pfTab !== 'ms' && S.pfEdit === 'addr'],
+    ['멤버십 · 구독', '#profile', () => pfDn('ms'), null, () => S.pfTab === 'ms'],
+    ['설정', '#settings', () => { S.auth = true; }],
+    ['알림', '#noti', () => { S.auth = true; }]]],
   ['로그인 · 가입', [
     ['방법 고르기', '#login'],
     ['SNS 가입(닉네임 · 약관)', 'sns', L => snsPrep(L, '카카오')],
@@ -3091,30 +3264,30 @@ function dnGo(i) {
   document.body.appendChild(tab);
   const shown = () => dn.classList.contains('show');
   const show = on => { dn.classList.toggle('show', on); tab.setAttribute('aria-expanded', String(on)); if (on) dnSync(); };
-  tab.onclick = () => show(!shown());
+  tab.onclick = () => { if (shown()) armed = false; show(!shown()); };
   dn.onclick = e => {
     const b = e.target.closest('[data-dni]'); if (b) return dnGo(+b.dataset.dni);
     const g = e.target.closest('[data-dng]'); if (g) { dnG = +g.dataset.dng; return dnList(); }
     const st = e.target.closest('[data-dnstep]'); if (st) return dnGo(Math.min(DNI.length - 1, Math.max(0, dnCur + +st.dataset.dnstep)));
-    if (e.target.closest('[data-dnx]')) show(false);
+    if (e.target.closest('[data-dnx]')) { armed = false; show(false); }
   };
-  // 아래 끝(24px)에서 0.5초 머물면 → 열림 · 열린 뒤 막대를 벗어나면 0.7초 뒤 닫힘
-  let upT = null, downT = null, ax = 0, ay = 0;
+  // 아래 끝 80px 안으로 들어오면 바로 열림(2026-12-03 사용자 지정 — 기다림 0.5초 없앰 · 구역 24 → 80px) · 열린 뒤 막대를 벗어나면 0.7초 뒤 닫힘
+  // 직접 닫은 뒤(닫기 · Esc · 바로 가기 탭)에는 마우스가 그 구역을 한 번 벗어났다 들어와야 다시 열림
+  const DN_EDGE = 80;
+  let downT = null, armed = true;
   addEventListener('mousemove', e => {
-    const edge = e.clientY >= innerHeight - 24;
+    const edge = e.clientY >= innerHeight - DN_EDGE;
     if (shown()) {
       if (dn.contains(e.target) || edge) { clearTimeout(downT); downT = null; }
       else if (!downT) downT = setTimeout(() => { show(false); downT = null; }, 700);
       return;
     }
-    if (!edge) { clearTimeout(upT); upT = null; return; }
-    if (upT && Math.hypot(e.clientX - ax, e.clientY - ay) < 12) return;   // 조금 흔들린 건 가만히 있는 것으로 봄
-    clearTimeout(upT); ax = e.clientX; ay = e.clientY; upT = setTimeout(() => { show(true); upT = null; }, 500);
+    if (!edge) { armed = true; return; }
+    if (armed) show(true);
   });
-  document.documentElement.addEventListener('mouseleave', () => { clearTimeout(upT); upT = null; });
   addEventListener('keydown', e => {
     if (!shown()) return;
-    if (e.key === 'Escape' && !document.querySelector('.flt-ov')) return show(false);
+    if (e.key === 'Escape' && !document.querySelector('.flt-ov')) { armed = false; return show(false); }
     if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && (dn.matches(':hover') || dn.contains(document.activeElement))) { e.preventDefault(); dnGo(Math.min(DNI.length - 1, Math.max(0, dnCur + (e.key === 'ArrowLeft' ? -1 : 1)))); }
   });
 })();
