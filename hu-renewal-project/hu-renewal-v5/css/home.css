@@ -1827,14 +1827,13 @@ body.il-on .app{margin-right:var(--il)}
 .pf-who>span:not(.pf-tags){font-size:var(--fs-s);color:var(--typography-black-60)}
 .pf-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .pf-tags .chip{background:var(--bg-surface)}
-.pf-tags .pf-ms{gap:2px;padding-right:6px;font-weight:var(--font-medium);color:var(--ink);cursor:pointer;transition:background .15s}   /* 멤버십 칩 = 누르면 멤버십 탭 */
-.pf-tags .pf-ms:hover{background:#ECECEF}
-.pf-tags .pf-ms svg{width:14px;height:14px;color:var(--typography-black-45)}
-.pf-tags .pf-ms.none{font-weight:var(--font-regular);color:var(--typography-black-60)}
-.pf-act{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto}   /* 닉네임 고치는 중(이름 칸 최대 440)에도 오른쪽 끝 제자리 */
-.pf-pic{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;background:var(--bg-surface);font-size:var(--fs-s);font-weight:var(--font-medium);cursor:pointer;transition:background .15s}
-.pf-pic:hover{background:#ECECEF}
-.pf-pic svg{width:16px;height:16px}
+.pf-act{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto}   /* 멤버십 버튼(+ 사진을 바꿨을 때만 '기본 사진으로') — 닉네임 고치는 중(이름 칸 최대 440)에도 오른쪽 끝 제자리 */
+.pf-mb{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 10px 0 10px;border-radius:10px;background:var(--bg-surface);font-size:var(--fs-m);color:var(--ink);white-space:nowrap;cursor:pointer;transition:box-shadow .15s}   /* 멤버십 버튼 = 누르면 멤버십 탭(배지 + 이름 + 화살표만) */
+.pf-mb:hover{box-shadow:inset 0 0 0 1px #D5D7DB}
+.pf-mb.none{padding-left:14px}
+.pf-mb b{font-weight:var(--font-medium)}
+.pf-mb .ms-st{height:24px;padding:0 8px}
+.pf-mb>svg{flex:none;width:18px;height:18px;margin-left:auto;color:var(--typography-black-45)}
 .pf-txt{font-size:var(--fs-s);color:var(--typography-black-60);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .pf-txt:hover{color:var(--ink)}
 .pf-sub{margin:var(--spacing-8) 0 var(--spacing-3);font-size:var(--fs-m);font-weight:var(--font-bold)}
@@ -2058,6 +2057,7 @@ body.il-on .app{margin-right:var(--il)}
 @media (max-width:767px){
   .pf-head{flex-wrap:wrap;padding:var(--spacing-5)}
   .pf-act{flex-direction:row;align-items:center;width:100%}
+  .pf-act .pf-mb{flex:1;min-width:0}
   .pf-grid{grid-template-columns:1fr}
 }
 
@@ -2877,10 +2877,6 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .lg-clr{flex:none;display:grid;place-items:center;width:32px;height:32px;margin-right:-6px;padding:0;border:0;border-radius:var(--radius-full);background:none;color:#B5B8BE;cursor:pointer;transition:color .15s}
 .lg-clr:hover{color:#8A8E96}
 .lg-clr[hidden]{display:none}
-/* 이메일 저장 체크 */
-.lg-save{display:inline-flex;align-items:center;gap:var(--spacing-2);padding:0;border:0;background:none;font-size:var(--fs-s);color:var(--typography-black-80);cursor:pointer}
-.lg-save .lg-ck{width:20px;height:20px}
-.lg-save:hover .lg-ck:not(.on){color:var(--typography-black-45)}
 .lg-regen:disabled{cursor:default}
 .lg-regen.spin svg{animation:lgSpin .4s cubic-bezier(.4,0,.2,1)}
 @keyframes lgSpin{to{transform:rotate(360deg)}}
@@ -2975,13 +2971,11 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .cv-note{margin:calc(var(--spacing-2) * -1) 0 0;padding:0 var(--spacing-4) var(--spacing-4) 48px;font-size:var(--fs-s);line-height:1.5;color:#D41E33;word-break:keep-all}
 .cv-opt .lg-f.cv-f{padding:0 var(--spacing-4) var(--spacing-4) 48px}
 .cv-opt .lg-f.cv-f .lg-err{margin-top:var(--spacing-2)}
-.cv-res{margin-top:var(--spacing-6);border:1px solid var(--line-outline);border-radius:16px;overflow:hidden}   /* 전환 완료: 새 이메일이 주인공, 기존 아이디는 아래 띠로 작게 */
+.cv-res{margin-top:var(--spacing-6);border:1px solid var(--line-outline);border-radius:16px;overflow:hidden}   /* 전환 완료: 이제 로그인할 이메일만(기존 휴넷 아이디 줄은 없앰, 사용자 지정 2026-12-03) */
 .cv-now{display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--spacing-3);align-items:center;padding:var(--spacing-5)}
 .cv-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#E8F7F0;color:#14A86B}
 .cv-now small{display:block;font-size:var(--fs-s);color:var(--typography-black-60)}
 .cv-now b{display:block;margin-top:2px;font-size:var(--fs-l);font-weight:var(--font-bold);line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
-.cv-was{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-3);padding:var(--spacing-3) var(--spacing-5);background:var(--fill);font-size:var(--fs-s);color:var(--typography-black-60)}
-.cv-was s{color:var(--typography-black-45);text-decoration-color:var(--typography-black-45);overflow-wrap:anywhere}
 .cv-gx{margin-top:var(--spacing-3)}
 .au-ben li>span.au-gx{align-items:center;justify-content:center;width:32px;height:32px;margin:4px;border-radius:9px;background:#1B1C20;color:#fff}   /* 전환 완료 갤럭시 안내 = 갤럭시 아이콘(atom-01, 갤럭시 버튼과 같은 검정 바탕), 사용자 지정 — 전에는 커리어 기호 */
 .au-gx .ic{width:20px;height:20px}
@@ -3129,7 +3123,7 @@ a.pf-cr.none:hover{color:var(--ink)}
 .pv-tt{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:4px;padding:64px 14px 20px 18px;color:#fff;transition:opacity .2s;
   background:linear-gradient(to top,rgba(10,10,14,.88) 0%,rgba(10,10,14,.6) 40%,rgba(10,10,14,0) 100%)}   /* 썸네일 위 글자(코드) — 아래 어둡게 깐 위에 시리즈명 · 제목, 좌 18 · 아래 20 = 오버 정보와 같은 자리 */
 .pv-tt span{font-size:var(--fs-s);font-weight:var(--font-medium);line-height:1.4;color:rgba(255,255,255,.78)}
-.pv-tt strong{font-size:clamp(20px,13.6cqw,28px);font-weight:var(--font-bold);line-height:1.25;word-break:keep-all;text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.pv-tt strong{font-size:clamp(18px,11.6cqw,24px);font-weight:var(--font-bold);line-height:1.25;word-break:keep-all;text-shadow:0 1px 12px rgba(0,0,0,.25)}
 .pv.lt .pv-tt{color:var(--ink);background:linear-gradient(to top,rgba(255,255,255,.9) 0%,rgba(255,255,255,.55) 40%,rgba(255,255,255,0) 100%)}   /* 밝은 사진(lt) — 글자 검정 + 아래 흰 그라디언트(모양 · 자리는 같음) */
 .pv.lt .pv-tt span{color:var(--typography-black-60)}
 .pv.lt .pv-tt strong{text-shadow:none}
@@ -3185,10 +3179,10 @@ a.pf-cr.none:hover{color:var(--ink)}
    오버 = 바탕 한 단계 진하게(#F2F3F5) + 선 진하게(#D5D7DB) · 고른 카드(정보 패널) = 흰 바탕 + 1.5px 강조색 선 */
 .card.skc,.card.crc{background:#FAFAFB;box-shadow:inset 0 0 0 1px #EBECEE;transition:background .15s,box-shadow .15s}
 .card.skc:hover,.card.crc:hover{background:#F2F3F5;box-shadow:inset 0 0 0 1px #D5D7DB}
-.card.skc.on,.card.skc.on:hover,.card.crc.on,.card.crc.on:hover{background:var(--bg-surface);box-shadow:inset 0 0 0 1.5px var(--ac)}
+.card.skc.on,.card.skc.on:hover,.card.crc.on,.card.crc.on:hover{background:var(--bg-surface);box-shadow:inset 0 0 0 1px var(--ink)}   /* 고른 카드 = 흰 바탕 + 1px 선(1.5px 강조색이 너무 진해서 가볍게, 사용자 지정 2026-12-03) */
 .skc-ic{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;margin-bottom:var(--spacing-3);border-radius:var(--radius-md);background:color-mix(in srgb,var(--c) 11%,#fff)}
 .skc-ic .fi{width:28px;height:28px}
-.card.skc>b{max-width:100%;margin-bottom:var(--spacing-0-5);font-size:16px;font-weight:var(--font-medium);line-height:1.45;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.card.skc>b{max-width:100%;margin-bottom:var(--spacing-0-5);font-size:16px;font-weight:var(--font-bold);line-height:1.45;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 스킬명 = 늘 한 줄 말줄임 · 16 볼드(커리어명과 같음, 사용자 지정 2026-12-03) */
 .skc-n{font-size:14px;line-height:1.5;color:var(--typography-black-60)}
 .skc-pt{align-self:flex-end;margin-top:auto;padding-top:var(--spacing-2);font-family:var(--font-number);font-size:20px;font-weight:800;line-height:1.3;color:var(--ink)}   /* 카드 오른쪽 아래 · 숫자 20 · 굵기 800(사용자 지정, 2026-12-03 — 더 크고 굵게) */
 .skc-pt small{margin-left:1px;font-size:16px;font-weight:var(--font-bold)}
@@ -3228,13 +3222,13 @@ a.pf-cr.none:hover{color:var(--ink)}
   .fd-hero .lv-cert{margin-top:auto}
 }
 
-/* 커리어 기본 카드(2026-12-03 사용자 지정 — 「HU 검색 결과 개선안」 B안 커리어 카드). 선 · 마우스 오버는 스킬 카드와 같음(위 .card.skc,.card.crc), 아이콘 칸은 옅은 회색 */
+/* 커리어 기본 카드(2026-12-03 사용자 지정 — 「HU 검색 결과 개선안」 B안 커리어 카드). 선 · 마우스 오버는 스킬 카드와 같음(위 .card.skc,.card.crc), 머리 = 아이콘 + 커리어명 옅은 파랑 상자 */
 .card.crc{align-items:flex-start;gap:0;padding:var(--spacing-5);border-radius:var(--radius-lg)}
-.crc-ic{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;margin-bottom:var(--spacing-3);border-radius:var(--radius-md);background:var(--bg-surface)}   /* 카드 바탕이 옅은 회색이라 아이콘 칸은 흰색
-.crc-ic .fi{width:28px;height:28px}
-.card.crc>b{max-width:100%;margin-bottom:var(--spacing-0-5);font-size:16px;font-weight:var(--font-medium);line-height:1.45;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crc-n{max-width:100%;font-size:14px;line-height:1.5;color:var(--typography-black-60);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crc-sk{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--spacing-2);width:100%;min-width:0;margin-top:auto;padding-top:var(--spacing-3);overflow:hidden}
+.crc-hd{display:flex;align-items:center;gap:var(--spacing-2);align-self:stretch;min-width:0;height:48px;margin-bottom:var(--spacing-3);padding:0 var(--spacing-4) 0 10px;border-radius:var(--radius-md);background:#EAF2FF}   /* 커리어 아이콘 + 커리어명 = 옅은 파랑 상자 하나(사용자 지정 2026-12-03) */
+.crc-hd .fi{flex:none;width:28px;height:28px}
+.crc-hd b{min-width:0;font-size:16px;font-weight:var(--font-bold);line-height:1.45;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 커리어명 = 한 줄 말줄임 · 16 볼드(스킬명과 같음) */
+.crc-n{max-width:100%;font-size:14px;line-height:1.5;color:var(--typography-black-60);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 부가정보 = 스킬 카드 '콘텐츠 N개'와 같은 글자 */
+.crc-sk{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--spacing-2);width:100%;min-width:0;margin-top:auto;padding-top:14px;overflow:hidden}   /* 태그는 늘 한 줄(넘치면 +N) — 카드 높이가 같아 아래 빈 여백 없음 */
 .crc-sk .sk-tag{flex:none}
 .crc-sk .sk-more{flex:none;padding:0 var(--spacing-1);color:var(--typography-black-60)}
 .cards.crc-g,.sec .cards.crc-g:not(.icons):not(:has(> .ic-card)){grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:var(--spacing-4)}
@@ -3244,7 +3238,7 @@ a.pf-cr.none:hover{color:var(--ink)}
 @media (min-width:768px){
   .pf-head:has(.pf-nedit){align-items:flex-start}
   .pf-head:has(.pf-nedit) .pf-av{margin-top:7px}
-  .pf-head:has(.pf-nedit) .pf-act{margin-top:29px}
+  .pf-head:has(.pf-nedit) .pf-act{height:94px;justify-content:center}   /* 평소 프로필 칸 높이(94) 안 가운데 = 평소와 같은 자리(멤버십 버튼 · 기본 사진으로 모두) */
 }
 /* 회원 탈퇴 페이지(#profile/leave — 사용자 지정, 2026-12-03): 정기결제 해지 페이지(.mbq)와 같은 틀. 탈퇴 전 확인 = 노란 톤 상자 */
 .lvq-chk{margin-top:var(--spacing-6);padding:var(--spacing-5);border-radius:12px;background:#FFF8E6}   /* 멤버십 안내(.mb-info.warn)와 같은 노란 톤(사용자 지정, 2026-12-03) */

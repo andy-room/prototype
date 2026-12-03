@@ -444,14 +444,14 @@ const iconCard = ({ go, g, ico, tc, title, sub, left = '', right = '', foot = ''
 </article>`;
 /* 스킬 기본 카드(2026-12-03 사용자 지정 — 「HU 검색 결과 개선안」 B안 가로 레일 스킬 카드를 스킬 카드의 기본으로): 분야 아이콘(갈래 색을 옅게 깐 48칸) · 스킬명 · 콘텐츠 수 · 얻는 포인트.
    스킬 목록 · 검색 결과(전체 = 가로 레일, 스킬 탭 = 격자) 등 스킬을 카드로 보여 주는 곳은 모두 이것을 쓴다. card 클래스 + data-go는 그대로라 정보 패널 · 상세 이동도 같다 */
-const skillCard = (s, on) => `<article class="card skc${on ? ' on' : ''}" data-go="skills/${encodeURIComponent(s.k)}" style="--c:${FAM_COLOR[s.g] || '#6B7280'}"><span class="skc-ic">${FI(s.g, 28)}</span><b>${esc(s.k)}</b><span class="skc-n">콘텐츠 ${countFor(s.k).toLocaleString()}개</span><span class="skc-pt">+${hash(s.k) % 30 + 8}<small>pt</small></span></article>`;
+const skillCard = (s, on) => `<article class="card skc${on ? ' on' : ''}" data-go="skills/${encodeURIComponent(s.k)}" style="--c:${FAM_COLOR[s.g] || '#6B7280'}"><span class="skc-ic">${FI(s.g, 28)}</span><b title="${esc(s.k)}">${esc(s.k)}</b><span class="skc-n">콘텐츠 ${countFor(s.k).toLocaleString()}개</span><span class="skc-pt">+${hash(s.k) % 30 + 8}<small>pt</small></span></article>`;
 const skillRail = list => `<div class="rail"><div class="rail-track skc-r">${list.map(x => skillCard(x)).join('')}</div></div>`;   // B안: 한 줄 가로 레일(좌우 넘김)
 /* 32차: 커리어 카드 — 제목 아래 한 줄은 직군 · 보유자, 맨 아래 줄은 연관 스킬(스킬 아이콘 + 이름, 12px, 그 스킬 갈래 색을 옅게). 줄 처음부터 인라인으로 이어지고 넘치면 다음 줄 */
 const skTag = k => { const s = skillOf(k), g = s ? s.g : 'plus'; return `<span class="sk-tag" style="--c:${FAM_COLOR[g] || '#6B7280'}">${FI(g, 14)}${esc(k)}</span>`; };   // 스킬 목록과 같은 분야 아이콘·색
 const crColor = g => CAREER_C[g] || FAM_COLOR[g] || '#17171A';   // 커리어 깃발 색(54차: 썸네일 바탕은 원래 회색 단색으로 되돌림 — iconCard의 tc를 넘기면 다시 색 바탕)
-/* 커리어 기본 카드(2026-12-03 사용자 지정 — 「HU 검색 결과 개선안」 B안 커리어 카드): 커리어 아이콘(옅은 회색 48칸) · 커리어명 · 직군 · 보유자 · 필요 스킬 태그 한 줄.
+/* 커리어 기본 카드(2026-12-03 사용자 지정 — 「HU 검색 결과 개선안」 B안 커리어 카드): 머리 = 커리어 아이콘 + 커리어명을 옅은 파랑 상자 하나로 · 직군 · 보유자 · 필요 스킬 태그 한 줄.
    태그는 카드 폭에 들어가는 만큼만 보이고 나머지는 '+N'(crcFit). 커리어 목록 · 검색 결과(전체 = 가로 레일, 커리어 탭 = 격자)에서 쓴다 */
-const careerCard = (c, on) => { const tg = c.pool.slice(0, 3); return `<article class="card crc${on ? ' on' : ''}" data-go="careers/${encodeURIComponent(c.k)}"><span class="crc-ic">${CI(c.tags[0], 28)}</span><b>${esc(c.k)}</b><span class="crc-n">${esc(c.fam)} 직군 · 보유자 ${(hash(c.k) % 5000 + 800).toLocaleString()}명</span><span class="crc-sk" data-total="${c.pool.length}">${tg.map(skTag).join('')}<span class="sk-more" title="필요 스킬 ${c.pool.length}개">${c.pool.length > tg.length ? `+${c.pool.length - tg.length}` : ''}</span></span></article>`; };
+const careerCard = (c, on) => { const tg = c.pool.slice(0, 3); return `<article class="card crc${on ? ' on' : ''}" data-go="careers/${encodeURIComponent(c.k)}"><span class="crc-hd">${CI(c.tags[0], 28)}<b title="${esc(c.k)}">${esc(c.k)}</b></span><span class="crc-n">${esc(c.fam)} 직군 · 보유자 ${(hash(c.k) % 5000 + 800).toLocaleString()}명</span><span class="crc-sk" data-total="${c.pool.length}">${tg.map(skTag).join('')}<span class="sk-more" title="필요 스킬 ${c.pool.length}개">${c.pool.length > tg.length ? `+${c.pool.length - tg.length}` : ''}</span></span></article>`; };
 const careerRail = list => `<div class="rail"><div class="rail-track crc-r">${list.map(x => careerCard(x)).join('')}</div></div>`;
 function crcFit(el) {   // 태그 줄: 넘치면 뒤에서부터 숨기고 숨긴 수만큼 '+N'
   if (!el.isConnected) { crcRO.unobserve(el); return; }
@@ -1555,7 +1555,8 @@ function premSec() {   // V5 4차: 쇼츠 비율(9:16) 세로 썸네일 가로 �
         <span class="pv-bd"><span>${p.type}</span>${p.st === 'soon' ? `<span class="hot">마감 임박 D-${p.dday}</span>` : ''}${full ? '<span class="end">정원 마감</span>' : ''}</span>
         <div class="pv-ov"><span class="pv-eb">${p.eb}</span><strong class="pv-ot">${p.tt}</strong><p class="pv-ds">${p.ds}</p></div></div>
       <p class="pv-sub"><span class="pv-row"><span><b>${p.open} 개강</b></span><span>${p.rec[1]}까지 모집</span></span></p><p class="pv-sub2"><span class="pv-row"><span>${p.cat}</span><span>${p.months}개월</span><span>총 ${p.lect}강</span></span></p><p class="pv-price">${off ? `<em>${off}%</em>` : ''}<b>${p.now.toLocaleString()}<small>원</small></b></p></article>`; };
-  return `<section class="sec pm">${secR('프리미엄 과정', '기수제로 모집하는 휴넷 대표 종합과정', 'premium')}${rail(PREM_HOME.map(card))}</section>`;
+  const ord = [...PREM_HOME.filter(p => p.st !== 'full'), ...PREM_HOME.filter(p => p.st === 'full')];   // 모집중(마감 임박 포함) → 정원 마감 순, 같은 상태 안에서는 개강이 가까운 순(사용자 지정 2026-12-03)
+  return `<section class="sec pm">${secR('프리미엄 과정', '기수제로 모집하는 휴넷 대표 종합과정', 'premium')}${rail(ord.map(card))}</section>`;
 }
 function renderGuest() {
   view.innerHTML = `${''/* 70차: 로그인 전 홈 — '7,368개 콘텐츠로 시작하는 HU' 머리말과 세 가지 안내(스킬 · 콘텐츠 · 커리어) 칸을 없앰. 이 안내는 왼쪽 메뉴 '갤럭시' 화면에 들어갈 때 이용 안내로(gxIntro) */}${homeBase(new Set())}`;
@@ -2039,13 +2040,8 @@ function lgDoc(i) {
   document.addEventListener('keydown', key);
   requestAnimationFrame(() => o.querySelector('[data-dclose]').focus());
 }
-/* 이메일 저장(로그인 정책서 §2 「아이디 저장」 체크박스 · 기본 해제, §4-4 저장하면 다음에 이메일을 채워 둠).
-   켜고 로그인 · 가입을 마치면 이 브라우저에 저장, 끄고 마치면 지움 */
-const LG_SAVE_KEY = 'hu-v5-saveid';
-const lgSaved = () => { try { return localStorage.getItem(LG_SAVE_KEY) || ''; } catch (e) { return ''; } };
-function lgSaveId() { const L = S.lg; try { if (L.saveId) localStorage.setItem(LG_SAVE_KEY, L.email.trim()); else localStorage.removeItem(LG_SAVE_KEY); } catch (e) {} }
 const LG_MKT = LG_AGREE.findIndex(([t]) => t === 'opt');   // 약관 동의의 [선택] 마케팅 정보 수신 동의
-const lgFresh = () => { const sv = lgSaved(); return { step: 'email', email: sv, saveId: !!sv, nick: '', nickEd: false, pw: '', jvMail: '', agree: LG_AGREE.map(([t]) => t === 'req') }; };
+const lgFresh = () => ({ step: 'email', email: '', nick: '', nickEd: false, pw: '', jvMail: '', agree: LG_AGREE.map(([t]) => t === 'req') });   // 아이디(이메일) 저장 없음(사용자 지정 2026-12-03) — 늘 빈 칸에서 시작
 S.lg = lgFresh();
 const LG_STEP = {   // 제목 · 열린 칸(위부터) · 도움말 · 버튼 · 이전 단계
   email: { t: '이메일 또는 휴넷 아이디를<br>입력해 주세요', d: '휴넷 아이디로 로그인하면 이메일 계정으로 전환돼요.', f: ['email'], go: '다음', back: null },   // 기존 휴넷 아이디 회원도 여기로(첫 화면 전환 버튼 대신, 사용자 지정)
@@ -2124,11 +2120,10 @@ function lgDraw(focus) {
       <div class="lg-nmeta"><span class="lg-nmsg" id="lgNickMsg" aria-live="polite"></span><span class="lg-ncnt" id="lgNickCnt">${v.length}/10</span></div></div>`;
     if (k === 'email' && L.step === 'sns') return `<div class="lg-f prev lg-fix"><small id="lgSnsLab">${esc(L.sns)} 계정 이메일</small><div class="lg-nrow"><input readonly tabindex="-1" type="text" aria-labelledby="lgSnsLab" value="${esc(v)}"><span class="lg-lock" title="소셜 계정 이메일은 바꿀 수 없어요">${I.lock}</span></div></div>`;   // SNS에서 불러온 이메일 — 고칠 수 없음
     return `<label class="lg-f ${cur ? 'cur' : 'prev'}" ${to ? `data-lgto="${to}"` : ''}><small>${lab}</small><input ${cur ? `data-lgin="${k}"` : 'readonly tabindex="-1"'} type="${cur ? type : 'text'}" autocomplete="${ac}" placeholder="${ph}" value="${esc(v)}"></label>`; };
-  const save = L.step === 'pw' ? `<button type="button" class="lg-save" data-lgsave role="checkbox" aria-checked="${L.saveId}">${lgChk(L.saveId)}<span>${L.email.includes('@') ? '이메일' : '아이디'} 저장</span></button>` : '';
   const agree = L.step === 'agree' || L.step === 'sns' ? `<div class="lg-ag"><button type="button" class="lg-all" data-lgall>${lgChk(L.agree.every(Boolean))}<b>모두 동의하기</b></button>
     <ul>${LG_AGREE.map(([t, n], i) => `<li><button type="button" class="lg-ai" data-lgag="${i}">${lgChk(L.agree[i])}<em class="${t}">${t === 'req' ? '필수' : '선택'}</em><span>${n}</span></button>${LG_DOC[n] ? `<button type="button" class="lg-view" data-lgview="${i}" aria-label="${n} 보기">${I.right}</button>` : ''}</li>`).join('')}</ul></div>` : '';
-  // 비밀번호 단계: [이메일 저장] 왼쪽 · '비밀번호를 잊으셨나요?' 오른쪽 한 줄 → 그 아래 [로그인](저장 여부를 로그인과 함께 정함)
-  const sub = L.step === 'pw' ? `<div class="lg-sub">${save}${L.pwNew ? '' : '<button type="button" class="lg-lnk" data-lgreset>비밀번호를 잊으셨나요?</button>'}</div>`
+  // 비밀번호 단계: '비밀번호를 잊으셨나요?' 오른쪽 한 줄 → 그 아래 [로그인]
+  const sub = L.step === 'pw' ? (L.pwNew ? '' : '<div class="lg-sub"><button type="button" class="lg-lnk" data-lgreset>비밀번호를 잊으셨나요?</button></div>')
     : L.step === 'email' ? '<div class="lg-sub"><button type="button" class="lg-lnk" data-lgfind>휴넷 아이디를 잊으셨나요?</button></div>' : '';   // 이메일 또는 휴넷 아이디 단계: 아이디를 잊은 기존 회원 → 휴넷 계정 찾기(아이디 찾기)
   el.innerHTML = `<button type="button" class="lg-back" data-lgback aria-label="이전 단계">${I.left}</button>${cvAg ? cvStep(3) : ''}
     <h1>${L.pwNew ? '비밀번호가 변경됐어요' : st.t}</h1>${L.pwNew ? '<p class="lg-desc">새 비밀번호로 다시 로그인해 주세요.</p>' : st.d ? `<p class="lg-desc">${st.d}</p>` : ''}${L.step === 'sns' ? '' : agree}
@@ -2182,8 +2177,6 @@ function lgDraw(focus) {
   el.onclick = e => {
     if (e.target.closest('[data-lgback]')) { if (st.back) { L.step = st.back; if (L.step === 'email') L.pw = ''; lgDraw(); } else go('login'); return; }
     if (e.target.closest('#lgNext')) { lgNext(); return; }
-    const sv = e.target.closest('[data-lgsave]');
-    if (sv) { L.saveId = !L.saveId; sv.setAttribute('aria-checked', String(L.saveId)); sv.querySelector('.lg-ck').classList.toggle('on', L.saveId); return; }
     const to = e.target.closest('[data-lgto]'); if (to) { L.step = to.dataset.lgto; if (L.step === 'email') L.pw = ''; lgDraw(); return; }
     if (e.target.closest('[data-lgall]')) { const all = !L.agree.every(Boolean); L.agree = L.agree.map(() => all); lgDraw(false); return; }
     const ag = e.target.closest('[data-lgag]'); if (ag) { const i = +ag.dataset.lgag; L.agree[i] = !L.agree[i]; lgDraw(false); return; }
@@ -2213,7 +2206,7 @@ function lgNext() {
     if (pin) pin.readOnly = true;
     return setTimeout(() => {
       if (S.lg !== L || L.step !== 'pw') return;
-      if (lgPwOk(L.pw)) { lgSaveId(); return L.email.includes('@') ? lgDone('로그인했어요', '이메일') : cvStart(); }   // 기존 휴넷 아이디로 로그인 = 이메일 계정 전환으로(HU 회원 전환 플로우 §4-1)   // 동작 메모: 가입 규칙(영문 · 숫자 8자 이상)에 맞으면 맞는 비밀번호로 봄
+      if (lgPwOk(L.pw)) return L.email.includes('@') ? lgDone('로그인했어요', '이메일') : cvStart();   // 기존 휴넷 아이디로 로그인 = 이메일 계정 전환으로(HU 회원 전환 플로우 §4-1)   // 동작 메모: 가입 규칙(영문 · 숫자 8자 이상)에 맞으면 맞는 비밀번호로 봄
       const pe = document.getElementById('lgPwErr');
       if (pe) { pe.hidden = false; pe.closest('.lg-f').classList.add('err'); }
       L.pwBad = lgPwKey(L);   // 고칠 때까지 [로그인] 꺼 둠
@@ -2224,15 +2217,15 @@ function lgNext() {
   if (L.step === 'newpw') { L.step = 'nick'; if (!L.nick) { L.nick = lgNickGen(); L.nickEd = false; } return lgDraw(); }
   if (L.step === 'nick') { L.step = 'agree'; return lgDraw(false); }
   if (L.step === 'sns') { NAME = L.nick || NAME; const mk = L.agree[LG_MKT]; lgDone('', L.sns, true); if (mk) mktDone(true); return; }   // 마케팅 동의 = 처리 결과 고지(정보통신망법 §50⑧)
-  if (L.conv && L.cv) {   // 전환 마무리: 고른 이메일이 로그인 아이디가 됨(아이디 저장을 켰으면 이 이메일로 저장) · 닉네임은 자동 생성(정책 — 화면엔 안 보임) → 전환 완료 화면
+  if (L.conv && L.cv) {   // 전환 마무리: 고른 이메일이 로그인 아이디가 됨 · 닉네임은 자동 생성(정책 — 화면엔 안 보임) → 전환 완료 화면
     const nb = document.getElementById('lgNext'); if (nb) { nb.disabled = true; nb.setAttribute('aria-busy', 'true'); nb.textContent = '전환하는 중…'; }
-    return setTimeout(() => { if (S.lg !== L || L.step !== 'agree') return; const m = L.cv.ok.toLowerCase(); if (!LG_MEMBERS.includes(m)) LG_MEMBERS.push(m); L.email = L.cv.ok; lgSaveId(); L.nick = lgNickGen(); L.step = 'cvdone'; lgDraw(); if (L.agree[LG_MKT]) mktDone(true); }, 600);   // 전환 약관에서 마케팅 동의 = 전환 완료 화면에서 처리 결과 고지
+    return setTimeout(() => { if (S.lg !== L || L.step !== 'agree') return; const m = L.cv.ok.toLowerCase(); if (!LG_MEMBERS.includes(m)) LG_MEMBERS.push(m); L.email = L.cv.ok; L.nick = lgNickGen(); L.step = 'cvdone'; lgDraw(); if (L.agree[LG_MKT]) mktDone(true); }, 600);   // 전환 약관에서 마케팅 동의 = 전환 완료 화면에서 처리 결과 고지
   }
-  lgSaveId(); NAME = L.nick || NAME; const mk = L.agree[LG_MKT]; lgDone('', '이메일', true); if (mk) mktDone(true);   // 가입 때 마케팅 정보 수신에 동의 = 온보딩에서 처리 결과 고지(토스트 + 알림함, §50⑧)
+  NAME = L.nick || NAME; const mk = L.agree[LG_MKT]; lgDone('', '이메일', true); if (mk) mktDone(true);   // 가입 때 마케팅 정보 수신에 동의 = 온보딩에서 처리 결과 고지(토스트 + 알림함, §50⑧)
 }
 /* 비밀번호 재설정(「(완) 비밀번호 재설정」 정책서 5308219876) — 로그인 비밀번호 단계의 '비밀번호를 잊으셨나요?'로 들어옴.
    위 탭(정책서 §2 상단 탭) 「비밀번호 재설정」 · 「휴넷 계정 찾기」. 모양은 로그인 단계와 같음(왼쪽 큰 제목 · 밑줄 칸 · 아래 검은 버튼 · 왼쪽 위 뒤로).
-   ① 비밀번호 재설정: 이메일 → [인증번호 보내기] → 인증번호 → 새 비밀번호 → 비밀번호 단계(변경 안내 + 이메일 · 새 비밀번호 · 이메일 저장 · 로그인, 자동 로그인 아님)
+   ① 비밀번호 재설정: 이메일 → [인증번호 보내기] → 인증번호 → 새 비밀번호 → 비밀번호 단계(변경 안내 + 이메일 · 새 비밀번호 · 로그인, 자동 로그인 아님)
      인증(회원가입 §4-3과 같은 패턴): 6자리 칸 · 03:00 · 6자리가 차면 바로 확인(버튼 없음) · 틀리면 (n/5) · 5회면 잠금 · 재발송 60초(보낸 뒤에만) · 재발송하면 번호 · 시간 · 횟수 초기화.
      가입하지 않은 이메일 = 안내 모달 [다시 확인하기] [회원가입하기]. 새 비밀번호가 직전 비밀번호와 같으면 칸 아래 안내(§4-1 서버 검증).
    ② 휴넷 계정 찾기(아직 이메일로 전환하지 않은 기존 휴넷 아이디 회원 · 판정은 기존 서비스 API): 아이디 찾기 · 비밀번호 찾기 × 이메일로 · 휴대폰 번호로 → [확인]
@@ -2303,8 +2296,7 @@ function rsDraw(el, focus) {
         ${cvOpt('new', C.pick === 'new', false, '<span class="cv-ot"><b>다른 이메일 쓰기</b><small>인증번호로 확인해요</small></span>', C.pick === 'new' ? `<div class="lg-f cur lg-id cv-f"><div class="lg-nrow"><input data-cv="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-label="새 이메일" aria-describedby="rsErr" placeholder="이메일을 입력해 주세요" value="${esc(C.email)}"><button type="button" class="lg-clr" data-lgclr aria-label="이메일 지우기" ${C.email ? '' : 'hidden'}>${LG_CLR}</button></div><span class="lg-err" id="rsErr" role="alert" hidden>올바른 이메일 형식이 아니에요.</span></div>` : '')}</div>`,
     cv2: () => otp(C.sent, 'cv1', false),
     cv3: () => pwBody('비밀번호', false, `<label class="lg-f prev" data-rsto="cv1"><small>이메일</small><input readonly tabindex="-1" type="text" value="${esc(C.ok)}"></label>`),
-    cvdone: () => `<div class="cv-res"><div class="cv-now"><span class="cv-ic" aria-hidden="true">${ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', 22)}</span><div><small>이제 로그인할 이메일</small><b>${esc(C.ok)}</b></div></div>
-      <p class="cv-was"><span>기존 휴넷 아이디</span><s>${esc(C.id)}</s></p></div>
+    cvdone: () => `<div class="cv-res"><div class="cv-now"><span class="cv-ic" aria-hidden="true">${ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', 22)}</span><div><small>이제 로그인할 이메일</small><b>${esc(C.ok)}</b></div></div></div>
       <ul class="au-ben cv-gx"><li><span class="au-gx">${I.galaxy}</span><div><b>스킬 갤럭시를 시작할 수 있어요</b><small>목표 커리어를 고르면 성장 경로를 보여 드려요</small></div></li></ul>`,   // 전환 결과(새 이메일)를 크게, 갤럭시 안내는 온보딩 항목 수준으로 짧게(사용자 지정)
     fd: () => `<div class="fd-seg" role="tablist" aria-label="찾을 항목">${[['id', '아이디 찾기'], ['pw', '비밀번호 찾기']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${F.mode === k}" data-fdmode="${k}">${n}</button>`).join('')}</div>
       <div class="fd-via" role="radiogroup" aria-label="찾는 방법">${[['mail', '이메일로'], ['tel', '휴대폰 번호로']].map(([k, n]) => `<button type="button" role="radio" aria-checked="${F.via === k}" data-fdvia="${k}"><i aria-hidden="true"></i>${n}</button>`).join('')}</div>
@@ -2802,7 +2794,7 @@ const ROUTES = { dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: ren
 /* 55차(추가 제안): 회원정보 — 마이 대시보드 '편집'에서 옴(#profile). 위 = 프로필 사진 바꾸기, 아래 = 개인정보(알림 글처럼 가운데 콘텐츠 칸).
    알림 · 보안 같은 설정은 왼쪽 메뉴 '설정'에 이미 있으니 여기서는 안내만. 값은 시안용 예시(저장하면 이 화면 · 대시보드에 반영) */
 I.camera = ic('<path d="M4 8.5h3.2l1.8-2.5h6l1.8 2.5H20V19H4z"/><circle cx="12" cy="13" r="3.4"/>', 16);
-/* V5 4차(사용자 지정): 이름 = 실명(수료증에 들어가는 이름)이라 처음엔 미등록 · 닉네임은 위 프로필에서 바꿈(NAME) · 회사 · 부서 칸 없앰 · 미등록 칸은 모두 '등록하기' */
+/* V5 4차(사용자 지정): 이름 = 실명(증명서에 들어가는 이름)이라 처음엔 미등록 · 닉네임은 위 프로필에서 바꿈(NAME) · 회사 · 부서 칸 없앰 · 미등록 칸은 모두 '등록하기' */
 S.me = { name: '', email: 'kim.hunet@example.com', phone: '010-2468-1357', addr: null };   // addr = { zip, base, det }
 const PF_F = [['name', '이름', '실명을 입력해 주세요'], ['phone', '휴대폰 번호', "'-' 없이 숫자만 입력해 주세요"], ['addr', '주소', '']];
 /* 주소 등록(사용자 지정 2026-12-03) = '등록하기' → 주소 검색 창(바깥 우편번호 서비스 자리 — 검색 칸 + tip / 결과) → 고른 기본 주소가 주소 칸으로 → 그 칸에서 상세 주소 입력 → 저장.
@@ -3143,17 +3135,19 @@ function renderProfile(arg) {
   const eact = (k, on = true) => `<div class="pf-eact"><button class="pf-cancel" data-pfc>취소</button><button class="pf-save" data-pfs="${k}"${on ? '' : ' disabled'}>저장</button></div>`;
   const tile = ([k, l, ph]) => ed === k
     ? (k === 'addr' ? pfAddrEdit(eact) : `<div class="pf-tile edit"><label class="pf-l" for="pfIn">${l}</label>${pfFld(k === 'phone' ? 'type="tel" inputmode="numeric" maxlength="13" autocomplete="tel-national"' : `type="text" maxlength="30" autocomplete="name" aria-describedby="pfErr pfHelp"`, S.pfV ?? S.me[k] ?? '', ph, l)}${k === 'name' ? '<p class="pf-help" id="pfHelp">수료증을 발급할 때 표시되는 이름이에요. 배송 상품의 주문자명, 결제 영수증에도 쓰여요.</p>' : ''}${eact(k, false)}</div>`)
-    : `<button class="pf-tile" data-pfe="${k}" aria-label="${l} ${S.me[k] ? '변경' : '등록'}"><span class="pf-l">${l}${k === 'name' ? '<span class="pf-hint">수료증에 표시되는 실명</span>' : ''}</span>${S.me[k] ? `<b class="pf-val">${esc(pfShow(k, S.me[k]))}</b>` : '<span class="pf-val none">등록하기</span>'}<i class="pf-ed">${I.pencil}</i></button>`;
+    : `<button class="pf-tile" data-pfe="${k}" aria-label="${l} ${S.me[k] ? '변경' : '등록'}"><span class="pf-l">${l}${k === 'name' ? '<span class="pf-hint">증명서에 표시되는 실명</span>' : ''}</span>${S.me[k] ? `<b class="pf-val">${esc(pfShow(k, S.me[k]))}</b>` : '<span class="pf-val none">등록하기</span>'}<i class="pf-ed">${I.pencil}</i></button>`;
   const cr = S.careers[0] || (S.later ? '' : '서비스 기획자');   // 커리어 없음(나중에 하기) = '등록하기' → 마이커리어
   const crChip = cr ? `<span class="chip pf-cr">${CI('', 16)}${esc(cr)}</span>` : `<a class="chip pf-cr none" href="#mycareer" aria-label="커리어 등록하기">${CI('', 16)}등록하기</a>`;
   const who = ed === 'nick'   // 닉네임 바꾸기 = 가입 닉네임 칸과 같은 모양 · 같은 제한(2~10자 · 한글 · 영문 · 숫자 · 금칙어, 글자 수, 다시 만들기)
     ? `<div class="pf-who pf-nedit"><div class="lg-f cur lg-nick"><small id="pfNickLab">닉네임</small><div class="lg-nrow">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', 20)}<input id="pfNick" type="text" maxlength="10" autocomplete="nickname" autocapitalize="none" spellcheck="false" aria-labelledby="pfNickLab" aria-describedby="pfNickMsg" placeholder="닉네임" value="${esc(NAME)}"><button type="button" class="lg-eye lg-regen" data-pfregen aria-label="닉네임 다시 만들기" title="다시 만들기">${LG_REGEN}</button></div>
         <div class="lg-nmeta"><span class="lg-nmsg" id="pfNickMsg" aria-live="polite">${PF_NICK_RULE}</span><span class="lg-ncnt" id="pfNickCnt">${NAME.length}/10</span></div></div>${eact('nick', false)}</div>`
-    : `<div class="pf-who"><div class="pf-nm"><b>${esc(NAME)}</b><button type="button" class="pf-ned" data-pfe="nick" aria-label="닉네임 바꾸기" title="닉네임 바꾸기">${I.pencil}</button></div><span>${esc(S.me.email)}</span><span class="pf-tags"><button type="button" class="chip pf-ms${mbMem() ? '' : ' none'}" data-pftab="ms" title="멤버십 정보 보기">${mbMem() ? 'HU 멤버십' : '멤버십 가입하기'}${I.right}</button>${crChip}</span></div>`;
+    : `<div class="pf-who"><div class="pf-nm"><b>${esc(NAME)}</b><button type="button" class="pf-ned" data-pfe="nick" aria-label="닉네임 바꾸기" title="닉네임 바꾸기">${I.pencil}</button></div><span>${esc(S.me.email)}</span><span class="pf-tags">${crChip}</span></div>`;
+  const M = S.mb, mem = mbMem();   // 멤버십 = 프로필 오른쪽 끝 간결한 버튼(사용자 지정 2026-12-03 — 이름 아래 칩에서 옮김, 아이콘 없이): 상태 배지(멤버십 탭과 같은 색) + 멤버십 이름 + 화살표 → 멤버십 탭
+  const mbBtn = `<button type="button" class="pf-mb${mem ? '' : ' none'}" data-pftab="ms" title="${mem ? '멤버십 정보 보기' : '멤버십 가입하기'}">${mem ? (M.st === 'pay' ? mbBd('pay', '결제 확인 필요') : M.st === 'quit' ? mbBd('blue', '해지예약') : mbBd('on', '구독중')) : ''}<b>${mem ? mbName(M.plan) : '멤버십 가입하기'}</b>${I.right}</button>`;
   const info = `<section class="pf-head">
       <div class="pf-av"><img src="${AV}" alt="프로필 사진"><button class="pf-cam" data-pfpic aria-label="프로필 사진 바꾸기" title="사진 바꾸기">${I.camera}</button></div>
       ${who}
-      <div class="pf-act"><button class="pf-pic" data-pfpic>${I.camera}사진 바꾸기</button>${AV !== AV0 ? '<button class="pf-txt" data-pfdef>기본 사진으로</button>' : ''}</div>
+      <div class="pf-act">${mbBtn}${AV !== AV0 ? '<button class="pf-txt" data-pfdef>기본 사진으로</button>' : ''}</div>
       <input type="file" id="pfFile" accept="image/*" hidden>
     </section>
     <h2 class="pf-sub">기본 정보</h2>
@@ -3500,7 +3494,7 @@ const dnF = (k, v) => () => S.lg.fd && S.lg.fd[k] === v;
 const DN_CVM = LG_LEGACY.hunet1234.mail;
 const dnCv = (id = 'hunet1234', o = {}) => L => { L.conv = true; L.email = id; cvInit(L); Object.assign(L.cv, o); if (L.cv.sent && !L.cv.ok) rsSend(L.cv); };
 const DN = [
-  ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; }, null, () => !homeLater()], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater], ['콘텐츠', '#contents'], ['콘텐츠 상세', '#c/HLSP91107'], ['스킬', '#skills'], ['커리어', '#careers'], ['프리미엄', '#premium'], ['검색', '#search/AI'], ['마이클래스', '#myclass']]],
+  ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; }, null, () => !homeLater()], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater], ['콘텐츠', '#contents'], ['콘텐츠 상세', '#c/HLSP91107'], ['스킬', '#skills'], ['커리어', '#careers'], ['프리미엄', '#premium'], ['통합검색 · 결과 많음', `#search/${encodeURIComponent('기획')}`], ['통합검색 · 결과 적음', `#search/${encodeURIComponent('예산')}`], ['마이클래스', '#myclass']]],
   ['회원정보 · 설정', [
     ['기본 정보', '#profile', () => pfDn('info'), null, () => S.pfTab !== 'ms' && !S.pfEdit],
     ['닉네임 바꾸기', '#profile', () => pfDn('info', 'nick'), null, () => S.pfTab !== 'ms' && S.pfEdit === 'nick'],
@@ -3589,7 +3583,7 @@ function dnGo(i) {
   document.querySelectorAll('.flt-ov').forEach(o => { const x = o.querySelector('[data-nfback], .flt-x'); if (x) x.click(); else o.remove(); });   // 열린 창은 닫고
   document.body.classList.remove('flt-lock'); clearInterval(RS_T);
   if (it.h) { if (it.prep) it.prep(); if (location.hash === it.h) render(); else location.hash = it.h; return dnList(); }
-  const L = lgFresh(); L.email = ''; L.saveId = false; L.rsFrom = 'pw'; if (it.prep) it.prep(L); L.step = it.s; S.lg = L;
+  const L = lgFresh(); L.rsFrom = 'pw'; if (it.prep) it.prep(L); L.step = it.s; S.lg = L;
   const run = () => { if (it.after && S.lg === L) it.after(); dnSync(); };
   if (location.hash === '#login/email' && document.getElementById('lgStep')) { lgDraw(); run(); }
   else { location.hash = '#login/email'; let n = 0; const wait = () => { if (document.getElementById('lgStep')) run(); else if (n++ < 40) setTimeout(wait, 25); }; setTimeout(wait, 0); }
