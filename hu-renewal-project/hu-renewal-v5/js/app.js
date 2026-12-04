@@ -503,6 +503,9 @@ const railsSync = () => document.querySelectorAll('.rail-track').forEach(tr => {
 document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('rail-track')) railSync(e.target); }, true);
 new ResizeObserver(railsSync).observe(document.getElementById('main'));
 const secH = (t, p = '', link) => `<div class="sec-h"><div><h2>${t}</h2>${p ? `<p>${p}</p>` : ''}</div>${link ? `<a href="#${link}">전체보기 ›</a>` : ''}</div>`;
+/* V5 4차(사용자 지정 2026-12-04): 검색 · 필터로 결과가 없을 때 = 어디서나 같은 모양 · 같은 문구(빈 칸으로 두지 않음) — 돋보기 동그라미 + '찾는 결과가 없어요' + '다른 검색어나 조건으로 다시 찾아보세요'.
+   m: 'sm' = 창 · 자동완성 · 고르기 목록 안(작게), 'dk' = 갤럭시(다크) */
+const NORES = (m = '') => `<div class="nores${m ? ' ' + m : ''}" role="status"><span class="nores-ic">${I.search}</span><b>찾는 결과가 없어요</b><p>다른 검색어나 조건으로 다시 찾아보세요</p></div>`;
 const mh = (title, sub = '', right = '', cls = '') => `<div class="mh ${cls}"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${right ? `<div class="r">${right}</div>` : ''}</div>`;
 const PT = t => `<span class="pt" data-t="${esc(String(t))}">${t}</span>`;   // 39차: 고른 항목을 굵게 해도 옆 항목이 밀리지 않게 굵은 글자 폭을 미리 잡아 둠
 const pills = (items, on, attr) => `<div class="pills">${items.map(t => `<button class="pill ${t === on ? 'on' : ''}" ${attr}="${esc(t)}">${PT(t)}</button>`).join('')}</div>`;
@@ -690,7 +693,10 @@ function gxFocusRun() {
 function gxWarm() { if (!document.querySelector('#gxF iframe')) mountGalaxy(false, true); }
 let gxWarmT; const gxWarmSoon = () => { clearTimeout(gxWarmT); gxWarmT = setTimeout(gxWarm, 700); };
 document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest('.pk-gx')) gxWarm(); }, { passive: true });   // 버튼에 마우스를 올리면 바로
-const gxwFromLabel = h => { const p = (h || '').split('/')[0]; return p === 'c' ? '콘텐츠 상세' : p === 'skills' ? '스킬 목록' : p === 'careers' ? '커리어 목록' : p === 'search' ? '검색 결과' : p === 'premium' ? '프리미엄 목록' : p === 'myskills' ? '마이 스킬' : '콘텐츠 목록'; };
+/* V5 4차(사용자 지정 2026-12-04): 갤럭시 패널 왼쪽 위 돌아가기 버튼 글자 = 어디서 왔든 '보던 화면으로'(전에는 들어온 곳 이름 — 홈 · 마이클래스에서 와도 '콘텐츠 목록'으로 보여 콘텐츠에서만 오는 것처럼 보였음).
+   갤럭시 안에서 아래 탭 · 다른 항목을 눌러 정보가 바뀌어도 늘 처음 들어온 화면 · 항목으로 돌아감(S.gxFrom). 실제로 돌아갈 곳은 마우스 오버 툴팁('검색 결과로 돌아가기' 등) */
+const GXW_FROM = { c: '콘텐츠 상세', contents: '콘텐츠 목록', search: '검색 결과', premium: '프리미엄 목록', myskills: '마이 스킬', srskills: '스킬 전체보기', srcareers: '커리어 전체보기', dashboard: '마이클래스', myclass: '마이클래스', home: '홈', guest: '홈', skills: '스킬 목록', careers: '커리어 목록' };
+const gxwFromLabel = h => GXW_FROM[(h || '').split('/')[0]] || '보던 화면';
 function gxWarp(key, peek = true) {   // peek: 정보 패널에서 눌렀는지(107차: 상세 화면에서 누르면 false)
   S.gxFrom = { hash: location.hash.slice(1) || current[0], key, top: mainEl.scrollTop, peek };   // 갤럭시 패널의 '목록' 버튼으로 돌아올 곳
   gxWarm(); gxFocus(key);
@@ -710,15 +716,15 @@ function gxTheme() {
   if (!t && acts) { acts.insertAdjacentHTML('afterbegin', '<button class="icon-btn hu-lt" id="huLt" type="button"></button>'); t = d.getElementById('huLt'); t.addEventListener('click', () => { S.gxLight = !S.gxLight; gxTheme(); }); }
   if (t) { t.innerHTML = light ? `${ic('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', 16)}<span class="lbl">다크로 보기</span>` : `${ic('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>', 16)}<span class="lbl">라이트로 보기</span>`; t.title = light ? '다크로 보기' : '라이트로 보기'; t.setAttribute('aria-pressed', light); }
 }
-function gxBackBtn() {   // 갤럭시 오른쪽 패널 왼쪽 위 '콘텐츠 목록'(104차: 목록 아이콘)(정보 패널의 '갤럭시에서 보기'와 같은 자리) — 정보 패널에서 들어왔을 때만, 모바일 빼고
+function gxBackBtn() {   // 갤럭시 오른쪽 패널 왼쪽 위 '보던 화면으로'(V5 4차 — 전에는 '콘텐츠 목록' 등 들어온 곳 이름 + 목록 아이콘)(정보 패널의 '갤럭시에서 보기'와 같은 자리) — 정보 패널에서 들어왔을 때만, 모바일 빼고
   const f = document.querySelector('#gxF iframe'); let d; try { d = f && f.contentDocument; } catch (e) { return; }
   const p = d && d.getElementById('panel'); if (!p) return;
   const on = current[0] === 'galaxy' && !!S.gxFrom && vp() !== 'mo';
   d.documentElement.classList.toggle('hu-back', on);
   let b = d.getElementById('huBack');
   if (!on) { if (b) b.remove(); return; }
-  if (!b) { p.insertAdjacentHTML('afterbegin', `<button class="hu-back-btn" id="huBack" type="button">${ic('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="2.6"/>')}<span></span></button>`); b = d.getElementById('huBack'); b.addEventListener('click', () => gxWarpBack()); }
-  b.querySelector('span').textContent = gxwFromLabel(S.gxFrom.hash); b.setAttribute('aria-label', gxwFromLabel(S.gxFrom.hash) + '으로 돌아가기');
+  if (!b) { p.insertAdjacentHTML('afterbegin', `<button class="hu-back-btn" id="huBack" type="button">${I.left}<span>보던 화면으로</span></button>`); b = d.getElementById('huBack'); b.addEventListener('click', () => gxWarpBack()); }   // 아이콘 = 목록(≡) → 돌아가기 화살표(글자가 '목록'이 아니게 돼서)
+  { const w = gxwFromLabel(S.gxFrom.hash), t = `${w}${josa(w, '으로', '로')} 돌아가기`; b.title = t; b.setAttribute('aria-label', t); }
 }
 /* 73차: 로그인 전 갤럭시 — 이용 안내를 마치면 목표 커리어 고르기(로그인 흐름의 마이커리어 고르기를 다크로, 하나만).
    고르면 그 커리어가 갤럭시 가운데 + 스킬 5개로 시작. 노드 펼치기는 5번까지, 그 뒤로는 아래 토스트로 로그인 안내 */
@@ -735,7 +741,7 @@ function gxGoalPick(show) {
   el = document.getElementById('gxGoal'); let pick = '';
   const draw = () => {
     const q = gxGq.trim(), list = q ? CAREERS.filter(c => c.k.includes(q) || c.fam.includes(q) || c.pool.some(k => k.includes(q))).slice(0, 12) : SUGGEST.map(careerOf).filter(Boolean);
-    document.getElementById('ggList').innerHTML = list.length ? list.map(c => `<button class="${pick === c.k ? 'on' : ''}" data-k="${esc(c.k)}" aria-pressed="${pick === c.k}">${CI(c.tags[0], 18)}${esc(c.k)}<i>${esc(c.fam)}</i></button>`).join('') : `<p class="gg-empty">'${esc(q)}'에 맞는 커리어가 없어요.</p>`;
+    document.getElementById('ggList').innerHTML = list.length ? list.map(c => `<button class="${pick === c.k ? 'on' : ''}" data-k="${esc(c.k)}" aria-pressed="${pick === c.k}">${CI(c.tags[0], 18)}${esc(c.k)}<i>${esc(c.fam)}</i></button>`).join('') : NORES('sm dk');
     el.querySelector('[data-gg="go"]').disabled = !pick;
   };
   const inp = document.getElementById('ggq'); inp.oninput = () => { gxGq = inp.value; draw(); };
@@ -798,7 +804,7 @@ function renderChrome(page) {
   const authed = S.auth, on = SECTION[page] || '';
   const now = new Date(), hhmm = now.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
   document.getElementById('top').innerHTML = `<a class="brand" href="#${authed ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}${HU_MARK}</a>
-    <label class="tsearch">${I.search}<input id="gq" placeholder="원하는 콘텐츠를 검색해 보세요" autocomplete="off" value="${page === 'search' ? esc(S.q) : ''}"><div class="ac-box" id="acBox"></div></label><button class="tcancel" data-mcancel>취소</button>
+    <label class="tsearch">${I.search}<input id="gq" placeholder="원하는 콘텐츠를 검색해 보세요" autocomplete="off" value="${page === 'search' || page === 'srskills' || page === 'srcareers' ? esc(S.q) : ''}"><button type="button" class="tclr" data-gclr aria-label="검색어 지우기" title="검색어 지우기">${LG_CLR}</button><div class="ac-box" id="acBox"></div></label><button class="tcancel" data-mcancel>취소</button>
     <div class="tright">${tplusHTML()}<a class="pc" href="javascript:void 0">기업교육 ↗</a><button class="tm" data-msearch aria-label="검색">${I.search}</button>${authed ? `<button class="tm" data-mpanel="noti" aria-label="알림">${navIco('bell')}<em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em></button><button class="tm tm-av" data-mdash aria-label="마이클래스"><img src="${AV}" alt=""></button>` : `<a class="btn ink sm" href="#login">로그인</a>`}</div>`;   // 비로그인: 로그인 버튼이 맨 오른쪽
   // 63차: 왼쪽 메뉴(모바일 아래 메뉴)에서 커리어 · 스킬을 뺌 — 스킬 · 커리어 상세는 스킬 갤럭시 패널 · 홈 · 검색 · 상세 페이지 안 링크로 들어감(목록 화면 #skills · #careers는 그대로 있음)
   // 64차: 홈을 빼고(로고가 홈) 맨 위에 '갤럭시'(#galaxy — 콘텐츠 칸을 스킬 갤럭시로 채운 화면). 마이클래스는 왼쪽 메뉴에서 빼고(맨 위 프로필이 마이클래스) 모바일 아래 메뉴에만(.mo)
@@ -828,18 +834,24 @@ function renderChrome(page) {
     box.classList.add('on', 'focus'); ts.classList.add('open');
   };
   gq.onfocus = () => { if (!gq.value.trim()) focusPanel(); };
+  /* V5 4차(사용자 지정 2026-12-04): 검색창에 포커스가 있고 글자가 있으면 맨 오른쪽 지우기(x) — 누르면 비우고 포커스 그대로 최근 · 인기 검색어 */
+  const hasV = () => ts.classList.toggle('has-v', !!gq.value); hasV();
+  const clr = ts.querySelector('[data-gclr]'); clr.onmousedown = e => e.preventDefault();   // 눌러도 검색창 포커스가 풀리지 않게
+  clr.onclick = e => { e.preventDefault(); e.stopPropagation(); gq.value = ''; hasV(); gq.focus(); focusPanel(); };
   box.onmousedown = e => e.preventDefault();   // 패널 안을 눌러도 검색창 포커스가 풀리지 않게
   box.onclick = e => {
     const del = e.target.closest('[data-rdel]'); if (del) { S.recent = S.recent.filter(x => x !== del.dataset.rdel); saveRecent(); focusPanel(); return; }
     if (e.target.closest('[data-rclear]')) { S.recent = []; saveRecent(); focusPanel(); return; }
     const q = e.target.closest('[data-q]'); if (q) { doSearch(q.dataset.q); return; }
+    const ap = e.target.closest('[data-acpk]'); if (ap) { const k = ap.dataset.acpk, d = pkDock(); box.classList.remove('on'); document.body.classList.remove('m-search'); gq.blur(); if (!(PK && PK.sec === d && PK.key === k && d.classList.contains('peeking'))) openPeek(d, k); return; }   // 스킬 · 커리어 → 그 자리 오른쪽 정보 패널(이미 열린 것이면 그대로)
     const all = e.target.closest('a[href^="#search/"]'); if (all) { e.preventDefault(); doSearch(decodeURIComponent(all.getAttribute('href').slice(8))); }
   };
   gq.oninput = () => {
-    const q = gq.value.trim(); if (!q) { focusPanel(); return; } box.classList.remove('focus'); ts.classList.remove('open');
+    hasV(); const q = gq.value.trim(); if (!q) { focusPanel(); return; } box.classList.remove('focus'); ts.classList.remove('open');
     const sk = SKILLS.filter(s => s.k.includes(q)).slice(0, 3), cr = CAREERS.filter(c => c.k.includes(q)).slice(0, 2), ct = ALL.filter(c => c.name.includes(q)).slice(0, 4);
-    box.innerHTML = (sk.length ? '<p>스킬</p>' + sk.map(s => `<a href="#skills/${encodeURIComponent(s.k)}">${I.skill}<span>${mark(s.k, q)}</span><span class="chip">스킬</span></a>`).join('') : '')
-      + (cr.length ? '<p>직무</p>' + cr.map(c => `<a href="#careers/${encodeURIComponent(c.k)}">${I.career}<span>${mark(c.k, q)}</span><span class="chip">커리어</span></a>`).join('') : '')
+    if (!ALL.some(c => c.name.includes(q)) && !SKILLS.some(s => s.k.includes(q) || s.fam.includes(q)) && !CAREERS.some(c => c.k.includes(q) || c.fam.includes(q) || c.pool.some(k => k.includes(q)))) { box.innerHTML = NORES('sm'); box.classList.add('on'); return; }   // V5 4차: 통합검색 결과도 없으면 '전체 결과 보기' 대신 같은 안내
+    box.innerHTML = (sk.length ? '<p>스킬</p>' + sk.map(s => `<button type="button" data-acpk="skills/${encodeURIComponent(s.k)}">${I.skill}<span>${mark(s.k, q)}</span><span class="chip">스킬</span></button>`).join('') : '')   // V5 4차: 스킬 · 커리어 = 상세 화면(쓰지 않음) 대신 오른쪽 정보 패널
+      + (cr.length ? '<p>직무</p>' + cr.map(c => `<button type="button" data-acpk="careers/${encodeURIComponent(c.k)}">${I.career}<span>${mark(c.k, q)}</span><span class="chip">커리어</span></button>`).join('') : '')
       + (ct.length ? '<p>콘텐츠</p>' + ct.map(c => `<a href="#c/${c.cd}">${I.grid}<span class="clamp1">${mark(c.name, q)}</span></a>`).join('') : '')
       + `<a href="#search/${encodeURIComponent(q)}">${I.search}<span>‘${esc(q)}’ 전체 결과 보기</span></a>`;
     box.classList.add('on');
@@ -855,6 +867,7 @@ const vp = () => innerWidth >= 1200 ? 'pc' : innerWidth >= 768 ? 'tab' : 'mo';
 const wide = () => vp() === 'pc';   // 접기·크게 보기는 PC에서만(태블릿·모바일은 서랍으로 연다)
 const dclose = `<button class="dtog dx" data-dclose aria-label="마이클래스 닫기">${I.close}</button>`;
 function dovSet(on) {   // 태블릿·모바일: 마이 대시보드 서랍 열기·닫기
+  if (on && !S.dov && S.skView === 'radar') { S.skView = 'list'; renderDash(); }   // 서랍 마이클래스도 열 때마다 마이 스킬 = 목록 보기(사용자 지정 2026-12-04)
   S.dov = !!on; const b = document.body;
   if (!b.classList.contains('dov-anim')) { b.classList.add('dov-anim'); void document.getElementById('dash').offsetWidth; }
   b.classList.toggle('dov-open', S.dov && b.classList.contains('dash-ov'));
@@ -958,7 +971,7 @@ function notiPanel() {
   const list = NOTI.filter(n => S.nf === '전체' || (S.nf === '안 읽음' ? !n.read : S.nf === '공지' ? ['공지', '이벤트'].includes(n.type) : S.nf === '학습' ? ['학습', '수강', '스킬'].includes(n.type) : ['추천', '커리어'].includes(n.type)));
   return `${panelHead(`알림 <em class="cnt-b">${unread() || ''}</em>`, unread() ? '<button class="lk" data-readall>모두 읽음</button>' : '')}
     <div class="nfilter">${pills(F, S.nf, 'data-nf')}</div>
-    <div class="nlist">${list.map(n => `<button class="nt ${n.read ? '' : 'unread'} ${n.id === cur ? 'on' : ''}" data-noti="${n.id}"><span class="nt-b"><b>${esc(n.title)}</b><small>${n.type} · ${n.time}</small></span>${n.read ? '' : '<i class="dot"></i>'}</button>`).join('') || '<p class="note">이 조건의 알림이 없어요.</p>'}</div>`;
+    <div class="nlist">${list.map(n => `<button class="nt ${n.read ? '' : 'unread'} ${n.id === cur ? 'on' : ''}" data-noti="${n.id}"><span class="nt-b"><b>${esc(n.title)}</b><small>${n.type} · ${n.time}</small></span>${n.read ? '' : '<i class="dot"></i>'}</button>`).join('') || NORES('sm')}</div>`;
 }
 const srow = (k, t, d = '') => `<div class="srow"><span>${t}${d ? `<small>${d}</small>` : ''}</span><span class="sw ${S.set[k] ? 'on' : ''}" role="switch" aria-checked="${!!S.set[k]}" data-set="${k}"></span></div>`;
 function setPanel() {
@@ -988,13 +1001,15 @@ function renderNotiList() {   // 104차: 알림 목록 = 가운데 콘텐츠 구
   const pager = `<nav class="nl-pg" aria-label="알림 페이지"><button data-nlpg="${p - 1}" ${p === 1 ? 'disabled' : ''} aria-label="이전 페이지">${I.left}</button>${Array.from({ length: pages }, (_, i) => i + 1).map(i => `<button class="${i === p ? 'on' : ''}" data-nlpg="${i}" ${i === p ? 'aria-current="page"' : ''}>${i}</button>`).join('')}<button data-nlpg="${p + 1}" ${p === pages ? 'disabled' : ''} aria-label="다음 페이지">${I.right}</button></nav>`;
   view.innerHTML = `<article class="msg nl"><div class="nl-h"><h1>알림${k ? `<em class="nl-cnt">${k}</em>` : ''}</h1>${k ? '<button class="pf-txt" data-nlread>모두 읽음</button>' : ''}</div>
     <div class="nl-f">${pills(NL_F, S.nf, 'data-nlf')}</div>
-    ${list.length ? `<div class="nl-box">${list.map(n => `<a class="nl-it ${n.read ? '' : 'unread'}" href="#noti/${n.id}"><span class="nl-b"><b>${esc(n.title)}</b><small>${n.type} · ${n.time}</small></span>${n.read ? '' : '<i class="dot" aria-label="안 읽음"></i>'}${I.right}</a>`).join('')}</div>${pager}` : '<p class="nl-empty">이 조건의 알림이 없어요.</p>'}</article>`;
+    ${list.length ? `<div class="nl-box">${list.map(n => `<a class="nl-it ${n.read ? '' : 'unread'}" href="#noti/${n.id}"><span class="nl-b"><b>${esc(n.title)}</b><small>${n.type} · ${n.time}</small></span>${n.read ? '' : '<i class="dot" aria-label="안 읽음"></i>'}${I.right}</a>`).join('')}</div>${pager}` : NORES()}</article>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-dtgx]'); if (b) gxWarp(b.dataset.dtgx, false); });
 document.addEventListener('click', e => { if (e.target.closest('[data-cs]')) { e.preventDefault(); toast('고객행복센터는 시안에서 열지 않아요'); } });   // 108차
 document.addEventListener('click', e => {   // 108차: 마이 스킬 목록 ↔ 스파이더 차트, 증명서 개수 → 나의 강의 '증명서' 탭
   const stKeep = () => { const st = document.querySelector('.fd2:not(.sk-rd) .fd-st'); if (st) S.stH = Math.round(st.getBoundingClientRect().height); };
   if (e.target.closest('[data-skview]')) { stKeep(); S.skView = S.skView === 'radar' ? 'list' : 'radar'; renderDash(); return; }
+  { const tb = e.target.closest('[data-skt]'); if (tb) { stKeep(); S.skT = tb.dataset.skt === 'etc' ? 'etc' : ''; S.mskOpen = false; renderDash(); document.querySelector(`[data-skt="${tb.dataset.skt}"]`)?.focus(); return; } }   // 커리어 스킬 · 그 외 스킬
+  if (e.target.closest('[data-rdmine]')) { stKeep(); S.rdMine = !S.rdMine; renderDash(); document.querySelector('[data-rdmine]')?.focus(); return; }   // 스파이더 '내 것만 보기' = 평균 점선 감춤
   if (e.target.closest('[data-mskopen]')) { stKeep(); S.mskOpen = !S.mskOpen; renderDash(); document.querySelector('[data-mskopen]')?.focus(); return; }   // 마이 스킬 펼쳐보기 · 접기   // 스파이더로 볼 때 학습 현황은 목록일 때 높이 그대로(그 높이를 재 둠)
   if (!e.target.closest('[data-certgo]')) return;
   S.mcTab = '증명서'; const box = document.getElementById('mcBox');
@@ -1197,30 +1212,41 @@ document.addEventListener('click', e => {   // ‹ › = 앞뒤 기간(그래프
 });
 /* 108차: 마이 스킬 — 스킬마다 포인트(시안용 예시: 가진 스킬 420~1,000pt, 아직 없는 스킬 30~210pt) · 스파이더 차트로 보기 */
 const skPt = (k, on) => on ? 420 + hash(k) % 580 : 30 + hash(k) % 180;
-function skRadar(items, grp = 0, cur = 0, sm = false) {   // items = [{ k: 축 이름, g: 분야 키, pt: 보이는 포인트, v: 축 길이 0~1, on: 가진 스킬(있는 분야), ks: 분야 스킬 [[이름, pt, 보유]] }] · grp = 분야로 묶은 스킬 수(0 = 스킬마다 축) · cur = 오른쪽 목록에 보일 분야
+/* 같은 커리어 학습자 평균 포인트(사용자 지정 2026-12-04 — 마이커리어 스킬에만, 내 수준을 가늠하게): 예시 260~659pt */
+const skAvg = k => 260 + hash(k + '·평균') % 400;
+/* 그 외 스킬(사용자 지정 2026-12-04): 마이커리어와 상관없이 들은 강의로 쌓은 스킬 — 예시 5개, 앞 2개 보유. 마이커리어 스킬에 드는 것은 커리어 스킬로 */
+const SK_ETC = ['재무제표 분석', '코칭', '퍼포먼스 마케팅', '시간 관리', '스트레스 관리'];
+const skEtc = pool => SK_ETC.filter(k => skillOf(k) && !pool.includes(k)), skEtcOwn = k => SK_ETC.indexOf(k) < 2;
+/* 스킬 줄 오른쪽 값 = 내 포인트(굵게) + 아래 '평균 N'(같은 커리어 학습자, 커리어 스킬만) */
+const mskV = (p, av, cr) => av == null ? `<b class="msk-pt num">${p.toLocaleString()}pt</b>` : `<span class="msk-v" title="${cr ? `${esc(cr)} 학습자` : '같은 커리어 학습자'} 평균 ${av.toLocaleString()}pt"><b class="msk-pt num">${p.toLocaleString()}pt</b><small class="msk-av">평균 <span class="num">${av.toLocaleString()}</span></small></span>`;
+function skRadar(items, grp = 0, cur = 0, sm = false, avLab = '') {   // avLab = 평균을 낸 커리어 이름(있으면 items[].av · va = 같은 커리어 평균 포인트 · 축 길이 → 점선 다각형 + 범례 + '내 것만 보기')   // items = [{ k: 축 이름, g: 분야 키, pt: 보이는 포인트, v: 축 길이 0~1, on: 가진 스킬(있는 분야), ks: 분야 스킬 [[이름, pt, 보유]] }] · grp = 분야로 묶은 스킬 수(0 = 스킬마다 축) · cur = 오른쪽 목록에 보일 분야
   const n = items.length, W = sm ? 320 : 480, H = sm ? 276 : 336, cx = W / 2, cy = sm ? 138 : H / 2 + 2, R = sm ? 78 : 108, LO = sm ? 14 : 20, ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;   // sm = 서랍용 320(칸 폭 그대로 = 글자 14), 이름 · 포인트 두 줄   // 차트 칸 480 = 글자 14px 그대로(오른쪽에 분야 스킬 목록을 두려고 560 → 480, 반지름 128 → 108)
   const xy = (i, r) => [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r], pt = (i, r) => xy(i, r).map(v => v.toFixed(1)).join(',');
   const rings = [.25, .5, .75, 1].map(f => `<polygon points="${items.map((_, i) => pt(i, R * f)).join(' ')}" class="rd-ring"/>`).join('');
   const axes = items.map((_, i) => { const [x, y] = xy(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="rd-ax"/>`; }).join('');
   const vals = items.map(o => Math.min(1, o.v));
   const poly = `<polygon points="${vals.map((v, i) => pt(i, R * Math.max(.04, v))).join(' ')}" class="rd-val"/>`;
+  const hasAv = !!avLab && items.every(o => o.av != null), showAv = hasAv && !S.rdMine;
+  const avPoly = showAv ? `<polygon points="${items.map((o, i) => pt(i, R * Math.max(.04, Math.min(1, o.va)))).join(' ')}" class="rd-avg"/>` : '';   // 평균 = 회색 점선(내 것 아래에 깔림)
+  const lg = hasAv ? `<div class="rd-lg"><span class="rd-li rd-me"><i aria-hidden="true"></i>나</span>${showAv ? `<span class="rd-li av"><i aria-hidden="true"></i>${esc(avLab)} 평균</span>` : ''}<button type="button" class="rd-only${S.rdMine ? ' on' : ''}" data-rdmine aria-pressed="${!!S.rdMine}"><i class="tck" aria-hidden="true">${I.check}</i>내 것만 보기</button></div>` : '';
   const dots = vals.map((v, i) => { const [x, y] = xy(i, R * Math.max(.04, v)); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" class="rd-dot${items[i].on ? ' on' : ''}${grp && i === cur ? ' cur' : ''}"/>`; }).join('');
   const labs = items.map((o, i) => { const a = ang(i), x = cx + Math.cos(a) * (R + LO), y = cy + Math.sin(a) * (R + LO), anc = Math.abs(Math.cos(a)) < .2 ? 'middle' : Math.cos(a) > 0 ? 'start' : 'end', up = Math.sin(a) < -.5, dn = Math.sin(a) > .5, dy = dn ? 14 : up ? -4 : 5, cut = sm ? 4 : 8, nm = grp || o.k.length <= cut ? o.k : o.k.slice(0, cut - 1) + '…';
-    return `<g class="rd-g${grp && i === cur ? ' cur' : ''}" data-rdi="${i}"${grp ? ` data-g="${esc(o.g)}"` : ` data-pkey="skills/${encodeURIComponent(o.k)}"`} tabindex="0" role="button" aria-label="${esc(o.k)} ${o.pt.toLocaleString()}포인트 — ${grp ? `스킬 ${o.ks.length}개 보기` : '스킬 정보 보기'}">${sm ? `<text x="${x.toFixed(1)}" y="${(y + (up ? -21 : dn ? 14 : -3)).toFixed(1)}" text-anchor="${anc}" class="rd-lab ${o.on ? 'on' : ''}">${esc(nm)}</text><text x="${x.toFixed(1)}" y="${(y + (up ? -4 : dn ? 31 : 14)).toFixed(1)}" text-anchor="${anc}" class="rd-lab ${o.on ? 'on' : ''}"><tspan class="rd-pt">${o.pt.toLocaleString()}</tspan></text>` : `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anc}" class="rd-lab ${o.on ? 'on' : ''}">${esc(nm)}<tspan class="rd-pt" dx="6">${o.pt.toLocaleString()}</tspan></text>`}</g>`; }).join('');
-  const row = ([k, p, on]) => `<button type="button" class="msk${on ? ' on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI((skillOf(k) || {}).g || 'plus', 18)}<span>${esc(k)}</span><b class="msk-pt num">${p.toLocaleString()}pt</b></button>`;
+    return `<g class="rd-g${grp && i === cur ? ' cur' : ''}" data-rdi="${i}"${grp ? ` data-g="${esc(o.g)}"` : ` data-pkey="skills/${encodeURIComponent(o.k)}"`} tabindex="0" role="button" aria-label="${esc(o.k)} ${o.pt.toLocaleString()}포인트${o.av != null ? `(평균 ${o.av.toLocaleString()})` : ''} — ${grp ? `스킬 ${o.ks.length}개 보기` : '스킬 정보 보기'}">${sm ? `<text x="${x.toFixed(1)}" y="${(y + (up ? -21 : dn ? 14 : -3)).toFixed(1)}" text-anchor="${anc}" class="rd-lab ${o.on ? 'on' : ''}">${esc(nm)}</text><text x="${x.toFixed(1)}" y="${(y + (up ? -4 : dn ? 31 : 14)).toFixed(1)}" text-anchor="${anc}" class="rd-lab ${o.on ? 'on' : ''}"><tspan class="rd-pt">${o.pt.toLocaleString()}</tspan></text>` : `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anc}" class="rd-lab ${o.on ? 'on' : ''}">${esc(nm)}<tspan class="rd-pt" dx="6">${o.pt.toLocaleString()}</tspan></text>`}</g>`; }).join('');
+  const row = ([k, p, on, av]) => `<button type="button" class="msk${on ? ' on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI((skillOf(k) || {}).g || 'plus', 18)}<span>${esc(k)}</span>${mskV(p, av, avLab)}</button>`;
   const side = grp ? items.map((o, i) => `<div class="rd-sd" data-rdg="${i}"${i === cur ? '' : ' hidden'}><p class="rd-sh"><b>${esc(o.k)}</b><span>스킬 <span class="num">${o.ks.length}</span>개 · <span class="num">${o.pt.toLocaleString()}</span>pt</span></p><div class="msk-l rd-sl">${o.ks.map(row).join('')}</div></div>`).join('')
-    : `<div class="rd-sd"><p class="rd-sh"><b>스킬별 포인트</b><span>스킬 <span class="num">${n}</span>개</span></p><div class="msk-l rd-sl">${items.map(o => [o.k, o.pt, o.on]).sort((x, y) => y[2] - x[2] || y[1] - x[1]).map(row).join('')}</div></div>`;
-  return `<div class="rd-wrap"><div class="rd-c"><svg class="sk-radar${sm ? ' sm' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="마이 스킬 포인트 스파이더 차트${grp ? ` — 스킬 ${grp}개를 분야 ${n}개로 묶음` : ''}">${rings}${axes}${poly}${dots}${labs}</svg>${grp ? `<p class="note rd-note">스킬 <span class="num">${grp}</span>개를 분야 <span class="num">${n}</span>개로 묶었어요 · 분야 이름${sm ? '을 눌러' : '에 마우스를 올려'} 보세요</p>` : ''}</div><div class="rd-side">${side}</div></div>`;
+    : `<div class="rd-sd"><p class="rd-sh"><b>스킬별 포인트</b><span>스킬 <span class="num">${n}</span>개</span></p><div class="msk-l rd-sl">${items.map(o => [o.k, o.pt, o.on, o.av]).sort((x, y) => y[2] - x[2] || y[1] - x[1]).map(row).join('')}</div></div>`;
+  return `<div class="rd-wrap"><div class="rd-c">${lg}<svg class="sk-radar${sm ? ' sm' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="마이 스킬 포인트 스파이더 차트${grp ? ` — 스킬 ${grp}개를 분야 ${n}개로 묶음` : ''}${showAv ? ` · 파란 선 = 나, 회색 점선 = ${esc(avLab)} 학습자 평균` : ''}">${rings}${axes}${avPoly}${poly}${dots}${labs}</svg>${grp ? `<p class="note rd-note">스킬 <span class="num">${grp}</span>개를 분야 <span class="num">${n}</span>개로 묶었어요 · 분야 이름${sm ? '을 눌러' : '에 마우스를 올려'} 보세요</p>` : ''}</div><div class="rd-side">${side}</div></div>`;
 }
 /* 마이 스킬 스파이더(사용자 지정 2026-12-04): 스킬이 12개 이하 = 스킬마다 축 · 그보다 많으면(서비스 기획자 33개) 분야(갈래)마다 축 — 축 값 = 그 분야 스킬 포인트 합, 축 길이 = 평균(1,000 기준).
    스킬을 버리지 않고 전부 차트에 넣음. 차트 오른쪽 = 고른 분야의 스킬 1열 목록(분야 이름에 마우스 · 누름 · 키보드 초점으로 바뀜, 고른 분야는 S.rdG로 기억) → 스킬을 누르면 오른쪽 정보 패널.
    스킬마다 축일 때는 오른쪽 = 전체 스킬 목록, 축 이름을 누르면 바로 정보 패널. 숨긴 스킬은 빠짐 */
-function skRadarFor(pool, owned, z, sm = false) {
-  const P = k => z ? 0 : skPt(k, owned.has(k));
-  if (pool.length <= 12) return skRadar(pool.map(k => ({ k, pt: P(k), v: P(k) / 1000, on: owned.has(k) })), 0, 0, sm);
+function skRadarFor(pool, owned, z, sm = false, avLab = '') {   // avLab = 마이커리어 이름 → 같은 커리어 평균을 함께(그 외 스킬은 없음)
+  const P = k => z ? 0 : skPt(k, owned.has(k)), A = k => avLab ? skAvg(k) : null;
+  if (pool.length < 3) return `<p class="note rd-few">${pool.length ? '스파이더 차트는 스킬이 3개 이상일 때 볼 수 있어요. 목록으로 보기에서 확인해 보세요.' : '아직 이 구분에 쌓은 스킬이 없어요.'}</p>`;
+  if (pool.length <= 12) return skRadar(pool.map(k => ({ k, pt: P(k), v: P(k) / 1000, on: owned.has(k), av: A(k), va: avLab ? A(k) / 1000 : 0 })), 0, 0, sm, avLab);
   const G = new Map(); pool.forEach(k => { const g = (skillOf(k) || {}).g || 'etc'; if (!G.has(g)) G.set(g, []); G.get(g).push(k); });
-  const items = [...G].map(([g, ks]) => { const sum = ks.reduce((a, k) => a + P(k), 0); return { k: TAG[g] || g, g, pt: sum, v: sum / ks.length / 1000, on: ks.some(k => owned.has(k)), ks: ks.map(k => [k, P(k), owned.has(k)]).sort((x, y) => y[2] - x[2] || y[1] - x[1]) }; });
-  return skRadar(items, pool.length, Math.max(0, items.findIndex(o => o.g === S.rdG)), sm);
+  const items = [...G].map(([g, ks]) => { const sum = ks.reduce((a, k) => a + P(k), 0), av = avLab ? ks.reduce((a, k) => a + skAvg(k), 0) : null; return { k: TAG[g] || g, g, pt: sum, v: sum / ks.length / 1000, av, va: avLab ? av / ks.length / 1000 : 0, on: ks.some(k => owned.has(k)), ks: ks.map(k => [k, P(k), owned.has(k), A(k)]).sort((x, y) => y[2] - x[2] || y[1] - x[1]) }; });   // 분야 평균 = 그 분야 스킬 평균의 합(축 길이는 내 것과 같은 셈)
+  return skRadar(items, pool.length, Math.max(0, items.findIndex(o => o.g === S.rdG)), sm, avLab);
 }
 /* 스파이더 분야 고르기: 마우스는 잠깐(0.14초) 머물러야 바뀜 — 목록으로 가는 길에 다른 분야 이름을 스쳐도 그대로. 누름 · 키보드 초점은 바로 */
 function rdBind(root) {
@@ -1244,18 +1270,20 @@ function dashParts() {   // 33차: 처음 시작한 상태(S.fresh)여도 대시
   const fresh = false, cs = S.careers.length ? S.careers : ['서비스 기획자'], c = careerOf(cs[0]), z = crNew(cs[0]);   // z = 막 담은 커리어: 학습 중인 강의 · 학습 현황은 그대로, 그 커리어 스킬만 0부터
   const learning = fresh ? [] : [['HLSP91107', 45], ['HLAP21002', 12], ['HLAP01419', 27], ['HLSP28153', 61]];
   const owned = fresh || z ? new Set() : new Set(c.pool.slice(0, 3)), hid = S.skHide || new Set(), vis = c.pool.filter(k => !hid.has(k));   // vis = 숨기지 않은 스킬(숨김은 마이 스킬 전체 화면에서)
+  const etc = skEtc(c.pool).filter(k => !hid.has(k)).sort((a, b) => skEtcOwn(b) - skEtcOwn(a) || skPt(b, skEtcOwn(b)) - skPt(a, skEtcOwn(a))), eOwn = new Set(etc.filter(skEtcOwn)), ET = S.skT === 'etc';   // 그 외 스킬(사용자 지정 2026-12-04) = 마이커리어와 상관없이 쌓은 스킬 — 평균 비교 없음
   return {
     cs, c,
-    prof: `<div class="prof"><div class="prof-t"><div class="prof-row"><img class="prof-av" src="${AV}" alt="${esc(NAME)} 프로필 사진"><div class="prof-id"><div class="prof-nm"><b>${NAME}</b></div><button type="button" class="prof-ms${mbMem() ? '' : ' off'}" data-goms title="멤버십 정보 보기">${mbMem() ? '<i class="dot" aria-hidden="true"></i>HU 멤버십' : '멤버십 가입하기'}${I.right}</button><button type="button" class="cr-sel" data-crsel aria-haspopup="listbox" aria-expanded="false"><span class="cr-ic">${CI((c || { tags: ['pm'] }).tags[0], 16)}</span><b>${esc(cs[0])}</b>${c ? `<small>${esc(c.fam)} 직군</small>` : ''}${I.down}</button></div><div class="prof-acts"><button type="button" class="prof-ic" data-goinfo title="기본 정보" aria-label="기본 정보">${I.user}</button><button type="button" class="prof-ic" data-goset title="설정" aria-label="설정">${I.gear}</button></div></div>
-      <div class="cr-pop" hidden role="listbox" aria-label="마이커리어 선택"><p>마이커리어</p>${cs.map((k, i) => `<button type="button" class="cr-it ${i ? '' : 'on'}" data-crpick="${esc(k)}" role="option" aria-selected="${!i}"><span>${CI((careerOf(k) || { tags: ['pm'] }).tags[0], 18)}${esc(k)}</span>${i ? '' : I.check}</button>`).join('')}${S.careers.length < 3 ? '<button type="button" class="cr-add" data-cradd>+ 마이커리어 추가</button>' : ''}</div></div></div>`,   // 32차: 마이커리어는 이름 아래 팝오버에서 고름
-    career: `<div class="lbl">마이커리어</div><div class="bd"><div class="pills">${cs.map((k, i) => `<a class="pill ${i ? '' : 'on'}" href="#careers/${encodeURIComponent(k)}">${esc(k)}</a>`).join('')}${cs.length < 3 ? `<a class="pill" href="#careers">+ 추가</a>` : ''}</div></div>`,
+    prof: `<div class="prof"><div class="prof-t"><div class="prof-row"><img class="prof-av" src="${AV}" alt="${esc(NAME)} 프로필 사진"><div class="prof-id"><div class="prof-nm"><b>${NAME}</b></div><button type="button" class="prof-ms${mbMem() ? '' : ' off'}" data-goms title="멤버십 정보 보기">${mbMem() ? `<i class="dot ${({ pay: 'pay', quit: 'blue', trial: 'trial' })[S.mb.st] || 'on'}" aria-hidden="true"></i>HU 멤버십` : '멤버십 가입하기'}${I.right}</button></div><div class="prof-acts"><button type="button" class="prof-ic" data-goinfo title="기본 정보" aria-label="기본 정보">${I.user}</button><button type="button" class="prof-ic" data-goset title="설정" aria-label="설정">${I.gear}</button></div></div>
+      </div></div>`,   // 2026-12-04: 마이커리어는 늘 한 개(사용자 지정) — 이름 아래 커리어 고르기(팝오버 · '+ 마이커리어 추가') 없앰, 목표 커리어는 오른쪽 '목표 커리어' 구역에만
     tiles: tilesHTML(),
     alarm: `<div class="tog"><span class="lbl" style="flex:1">오늘의 학습 알림</span><span class="sw ${S.alarm ? 'on' : ''}" id="sw" role="switch" aria-checked="${S.alarm}"></span></div>`,
     hist: histBlock(),   // 기간 탭 · ‹ › 앞뒤 기간(사용자 지정 2026-12-04, 전에는 기간과 상관없이 최근 26일)
-    skills: `<div class="msk-l${S.mskOpen ? ' open' : ''}">${vis.map(k => { const s = skillOf(k), g = s ? s.g : 'plus', on = owned.has(k);   // 33차: 체크박스 대신 스킬 분야 아이콘 — 가진 스킬은 색, 아직 없는 스킬은 회색 · 108차: 스킬마다 포인트
-      return `<button type="button" class="msk ${on ? 'on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI(g, 18)}<span>${esc(k)}</span><b class="msk-pt num">${(z ? 0 : skPt(k, on)).toLocaleString()}pt</b></button>`; }).join('')}</div><div class="msk-f"><p class="note"><span class="num">${owned.size}/${c.pool.length}</span>개 스킬을 갖고 있어요${hid.size && c.pool.some(k => hid.has(k)) ? ` · 숨긴 스킬 <span class="num">${c.pool.filter(k => hid.has(k)).length}</span>개` : ''}</p>${vis.length > 12 ? `<button type="button" class="msk-more" data-mskopen aria-expanded="${!!S.mskOpen}">${S.mskOpen ? '접기' : '펼쳐보기'}${I.down}</button>` : ''}</div>`,   // 펼쳐보기 = 목록 높이 제한을 풀고 이 상자만 아래로 늘어남(학습 현황 높이는 그대로)
-    radar: skRadarFor(vis, owned, z),
-    radarC: skRadarFor(vis, owned, z, true),   // 서랍(모바일 · 태블릿) = 좁은 칸용 작은 차트(글자 14 그대로, 이름 · 포인트 두 줄)
+    tabs: `<div class="pills fd-sk-t" role="group" aria-label="마이 스킬 나눠 보기">${[['cr', '커리어 스킬', vis.length], ['etc', '그 외 스킬', etc.length]].map(([v, t, n]) => `<button type="button" class="pill sm${(v === 'etc') === ET ? ' on' : ''}" data-skt="${v}" aria-pressed="${(v === 'etc') === ET}"${v === 'etc' ? ' title="마이커리어와 상관없이 학습해 쌓은 스킬"' : ''}>${PT(t)}<small class="num">${n}</small></button>`).join('')}</div>`,   // 커리어 스킬 · 그 외 스킬 나눠 보기(사용자 지정 2026-12-04) — 마이 스킬 전체와 같은 구분(S.skT 함께 씀)
+    skills: ET ? (etc.length ? `<div class="msk-l">${etc.map(k => { const on = eOwn.has(k); return `<button type="button" class="msk ${on ? 'on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI((skillOf(k) || {}).g || 'plus', 18)}<span>${esc(k)}</span>${mskV(skPt(k, on))}</button>`; }).join('')}</div>` : '<p class="note msk-none">아직 마이커리어 밖에서 쌓은 스킬이 없어요.</p>') + `<div class="msk-f"><p class="note">${etc.length ? `<span class="num">${eOwn.size}/${etc.length}</span>개 스킬을 갖고 있어요 · ` : ''}마이커리어와 상관없이 학습해 쌓은 스킬이에요</p></div>`
+    : `<div class="msk-l${S.mskOpen ? ' open' : ''}">${vis.map(k => { const s = skillOf(k), g = s ? s.g : 'plus', on = owned.has(k);   // 33차: 체크박스 대신 스킬 분야 아이콘 — 가진 스킬은 색, 아직 없는 스킬은 회색 · 108차: 스킬마다 포인트
+      return `<button type="button" class="msk ${on ? 'on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI(g, 18)}<span>${esc(k)}</span>${mskV(z ? 0 : skPt(k, on), skAvg(k), c.k)}</button>`; }).join('')}</div><div class="msk-f"><p class="note"><span class="num">${owned.size}/${c.pool.length}</span>개 스킬을 갖고 있어요${hid.size && c.pool.some(k => hid.has(k)) ? ` · 숨긴 스킬 <span class="num">${c.pool.filter(k => hid.has(k)).length}</span>개` : ''} · 평균 = ${esc(c.k)} 학습자 평균</p>${vis.length > 12 ? `<button type="button" class="msk-more" data-mskopen aria-expanded="${!!S.mskOpen}">${S.mskOpen ? '접기' : '펼쳐보기'}${I.down}</button>` : ''}</div>`,   // 펼쳐보기 = 목록 높이 제한을 풀고 이 상자만 아래로 늘어남(학습 현황 높이는 그대로)
+    radar: ET ? skRadarFor(etc, eOwn, false) : skRadarFor(vis, owned, z, false, c.k),
+    radarC: ET ? skRadarFor(etc, eOwn, false, true) : skRadarFor(vis, owned, z, true, c.k),   // 서랍(모바일 · 태블릿) = 좁은 칸용 작은 차트(글자 14 그대로, 이름 · 포인트 두 줄)
     learning: `<div class="mblock">${learning.length ? learning.map(([cd, p]) => { const x = course(cd); return `<div class="mini" data-go="c/${cd}">${thumb(x)}<div><b>${esc(x.title)}</b><small><span class="prog"><i style="width:${p}%"></i></span>${p}%</small></div></div>`; }).join('') : '<p class="note">아직 학습 중인 강의가 없어요. 오른쪽 추천에서 첫 강의를 골라 보세요.</p>'}</div>${learning.length ? '<button class="mmore" data-mctab="학습 중">전체 보기 ›</button>' : ''}`,   // 한 블록 안에 가로형 행으로 쌓는다
     saved: `<div class="mblock">${[...S.saved].map(cd => { const x = course(cd); return x ? `<div class="mini" data-go="c/${cd}">${thumb(x)}<div><b>${esc(x.title)}</b><small>${esc(x.cat2)}</small></div></div>` : ''; }).join('') || '<p class="note">카드의 상세에서 관심 목록에 담은 강의가 여기에 모여요.</p>'}</div>${S.saved.size ? '<button class="mmore" data-mctab="관심 목록">전체 보기 ›</button>' : ''}`,
   };
@@ -1273,45 +1301,34 @@ function mcBoxBind(box) {
   box.querySelectorAll('[data-mct]').forEach(b => b.onclick = () => { S.mcTab = b.dataset.mct; box.innerHTML = mcBoxHTML(); mcBoxBind(box); });
   box.querySelectorAll('[data-cert]').forEach(b => b.onclick = e => { e.stopPropagation(); toast('시안에서는 증명서 화면으로 이동하지 않아요'); });
 }
-function crPopBind(el) {   // 32차: 이름 아래 마이커리어 팝오버 — 고르면 대표 마이커리어로(맨 앞), 대시보드·홈 추천을 다시 그림
-  const sel = el.querySelector('[data-crsel]'), pop = el.querySelector('.cr-pop'); if (!sel || !pop) return;
-  const close = () => { pop.hidden = true; sel.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', outside, true); document.removeEventListener('keydown', esc1); };
-  const outside = e => { if (!e.target.closest('.prof-t')) close(); }, esc1 = e => { if (e.key === 'Escape') close(); };
-  sel.onclick = e => { e.stopPropagation(); if (!pop.hidden) return close(); pop.hidden = false; sel.setAttribute('aria-expanded', 'true'); document.addEventListener('click', outside, true); document.addEventListener('keydown', esc1); };
-  pop.querySelectorAll('[data-crpick]').forEach(b => b.onclick = () => {
-    const k = b.dataset.crpick; close();
-    S.lvCount = !!S.careers.length && S.careers[0] !== k;   // 다른 커리어로 바꿀 때만 숫자를 다시 셈
-    if (S.careers.length && S.careers[0] !== k) S.careers = [k, ...S.careers.filter(x => x !== k)];
-    S.dashRise = true; renderDash();
-    if (current[0] === 'home') { const y = mainEl.scrollTop; ROUTES.home(); mainEl.scrollTop = y; }
-    toast(`마이커리어를 ${k}${josa(k, '으로', '로')} 보고 있어요`);
-  });
-  pop.querySelector('[data-cradd]')?.addEventListener('click', e => { e.stopPropagation(); close(); crAddOpen(); });   // 그 자리에서 '마이커리어 추가' 창(전에는 #mycareer)
-}
 /* 마이 스킬 전체(#myskills — 추가 제안 · 사용자 지정 2026-12-04): 마이클래스 마이 스킬 '전체보기'로 들어옴. 회원정보 · 알림처럼 가운데 960 칸.
-   위 = 내 커리어별 필터(전체 + 마이커리어, 전체 = 마이커리어 스킬을 모두 겹치지 않게) · 요약(보유 · 숨김) → 스킬 목록 3열(보유 먼저, 포인트 큰 순) → 맨 아래 '숨긴 스킬'(접힘).
+   위 = 제목 줄(내 마이커리어 하나 — 커리어 필터는 없앰, 2026-12-04) · 요약(보유 · 숨김) → 스킬 목록 3열(보유 먼저, 포인트 큰 순) → 맨 아래 '숨긴 스킬'(접힘).
    줄에 마우스를 올리면 오른쪽 [숨기기](눈 끔 아이콘, 터치 기기는 늘 보임) → 숨긴 스킬은 마이클래스 마이 스킬 목록 · 스파이더에서도 빠지고, 아래 '숨긴 스킬'에서 [다시 보기] */
-const MSA_CS = () => S.careers.length ? S.careers : CR_DEF;
+const MSA_CS = () => S.careers.length ? S.careers.slice(0, 1) : CR_DEF;   // 마이커리어 한 개
+const MSA_ETC = '그 외 스킬';   // 마이커리어와 상관없이 쌓은 스킬(사용자 지정 2026-12-04) — S.skT = 'etc'(마이클래스 마이 스킬 상자와 함께 씀)
 const MSA_LK = '관심 스킬';   // 마이 스킬 전체 필터 줄 오른쪽 '관심 스킬' = 커리어와 상관없이 담은 스킬(정보 패널 '관심 스킬로 담기', S.liked) — 사용자 지정 2026-12-04
 function msaData(f) {   // 그 필터의 스킬 · 보유 · 포인트(막 담은 커리어만의 스킬 = 0)
-  if (f === MSA_LK) { const D = msaData('전체'), all = [...S.liked].filter(k => skillOf(k)), pt = k => D.all.includes(k) ? D.pt(k) : skPt(k, false); all.sort((a, b) => (D.own.has(b) - D.own.has(a)) || pt(b) - pt(a)); return { all, own: D.own, pt }; }
+  if (f === MSA_ETC) { const D = msaData('전체'), all = D.etc.slice().sort((a, b) => (D.own.has(b) - D.own.has(a)) || D.pt(b) - D.pt(a)); return { ...D, all }; }
+  if (f === MSA_LK) { const D = msaData('전체'), all = [...S.liked].filter(k => skillOf(k)), pt = k => D.all.includes(k) || D.etc.includes(k) ? D.pt(k) : skPt(k, false); all.sort((a, b) => (D.own.has(b) - D.own.has(a)) || pt(b) - pt(a)); return { all, own: D.own, pt, etc: D.etc }; }
   const cs = MSA_CS(), pick = f === '전체' ? cs : [f], own = new Set(), live = new Set(), all = [];
   pick.forEach(k => { const c = careerOf(k); if (!c) return; const z = crNew(k); c.pool.forEach((x, i) => { if (!all.includes(x)) all.push(x); if (!z) { live.add(x); if (i < 3) own.add(x); } }); });
   const pt = x => live.has(x) ? skPt(x, own.has(x)) : 0;
+  const etc = skEtc(all); etc.forEach(k => { live.add(k); if (skEtcOwn(k)) own.add(k); });   // 그 외 스킬도 보유 · 포인트(통합검색 '보유 스킬'에도 듦)
   all.sort((a, b) => (own.has(b) - own.has(a)) || pt(b) - pt(a));
-  return { all, own, pt };
+  return { all, own, pt, etc };
 }
 function renderMySkills() {
-  const cs = MSA_CS(), f = S.mskF === MSA_LK || cs.includes(S.mskF) ? S.mskF : '전체', hid = S.skHide || (S.skHide = new Set()), D = msaData(f), lk = f === MSA_LK;
+  const cs = MSA_CS(), f = S.mskF === MSA_LK ? MSA_LK : S.skT === 'etc' ? MSA_ETC : '전체', hid = S.skHide || (S.skHide = new Set()), D = msaData(f), lk = f === MSA_LK, et = f === MSA_ETC;
+  const CD = msaData('전체'), crSet = new Set(CD.all), nCr = CD.all.filter(k => !hid.has(k)).length, nEt = CD.etc.filter(k => !hid.has(k)).length;
   const vis = D.all.filter(k => !hid.has(k)), off = D.all.filter(k => hid.has(k)), own = vis.filter(k => D.own.has(k)).length;
-  const row = (k, h) => { const s = skillOf(k), on = D.own.has(k); return `<div class="msa-it${h ? ' hid' : ''}"><button type="button" class="msk ${on ? 'on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI(s ? s.g : 'plus', 22)}<span>${esc(k)}</span><b class="msk-pt num">${D.pt(k).toLocaleString()}pt</b></button><button type="button" class="msa-x" ${h ? 'data-msashow' : 'data-msahide'}="${esc(k)}" aria-label="${esc(k)} ${h ? '다시 보기' : '숨기기'}" title="${h ? '다시 보기' : '숨기기'}">${LG_EYE[h ? 1 : 0]}</button></div>`; };
+  const row = (k, h) => { const s = skillOf(k), on = D.own.has(k); return `<div class="msa-it${h ? ' hid' : ''}"><button type="button" class="msk ${on ? 'on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI(s ? s.g : 'plus', 22)}<span>${esc(k)}</span>${mskV(D.pt(k), crSet.has(k) ? skAvg(k) : null, cs[0])}</button><button type="button" class="msa-x" ${h ? 'data-msashow' : 'data-msahide'}="${esc(k)}" aria-label="${esc(k)} ${h ? '다시 보기' : '숨기기'}" title="${h ? '다시 보기' : '숨기기'}">${LG_EYE[h ? 1 : 0]}</button></div>`; };
   view.innerHTML = `<article class="msg msa"><a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a>
-    <h1>마이 스킬</h1><p class="mbq-d">마이커리어에 필요한 스킬과 쌓은 포인트예요. 보지 않을 스킬은 숨길 수 있어요.</p>
-    <div class="msa-f"><div class="pills">${['전체', ...cs].map(t => `<button class="pill ${t === f ? 'on' : ''}" data-msaf="${esc(t)}">${t === '전체' ? '' : CI((careerOf(t) || { tags: ['pm'] }).tags[0], 16)}${PT(t)}</button>`).join('')}</div><button type="button" class="pill msa-lk${lk ? ' on' : ''}" data-msaf="${lk ? '전체' : MSA_LK}" aria-pressed="${lk}" aria-label="관심 스킬 ${S.liked.size}개" title="관심 스킬(커리어와 상관없이 담은 스킬)">${I.heart}<b class="num">${S.liked.size}</b></button></div>
-    ${(() => { const sum = `<p class="msa-sum">보유 스킬 <b class="num">${own}</b><span class="num msa-of"><i>/</i>${vis.length}</span>${off.length ? `<i aria-hidden="true">·</i>숨긴 스킬 <b class="num">${off.length}</b>` : ''}</p>`;
-      if (f === '전체' || lk) return `<div class="msa-hd">${sum}</div>`;   // 요약만 있을 때도 같은 자리 · 같은 높이(36) — 필터를 바꿔도 목록이 위아래로 튀지 않게   /* 커리어를 고르면 필터 아래 = 커리어 아이콘 + 이름 · 보유 스킬 N / 전체 · 오른쪽 '갤럭시에서 보기'(정보 패널과 같은 버튼, 사용자 지정 2026-12-04) */
-      return `<div class="msa-hd"><h2 class="msa-ct">${CI((careerOf(f) || { tags: ['pm'] }).tags[0], 24)}<span>${esc(f)}</span></h2>${sum}<button type="button" class="pk-gx msa-gx" data-msagx="careers/${encodeURIComponent(f)}" aria-label="갤럭시에서 ${esc(f)} 커리어를 가운데에 두고 보기">${I.galaxy}<span>갤럭시에서 보기</span></button></div>`; })()}
-    ${vis.length ? `<div class="msa-l">${vis.map(k => row(k)).join('')}</div>` : `<div class="msa-empty">${lk && !off.length ? '관심 스킬이 없어요. 스킬을 눌러 정보 패널에서 \'관심 스킬로 담기\'를 하면 여기에 모여요.' : '모든 스킬을 숨겼어요. 아래 \'숨긴 스킬\'에서 다시 볼 수 있어요.'}</div>`}
+    <h1>마이 스킬</h1><p class="mbq-d">마이커리어 스킬과 그 밖에 학습해 쌓은 스킬의 포인트예요. 커리어 스킬은 같은 커리어 학습자 평균과 함께 보여 줘요. 보지 않을 스킬은 숨길 수 있어요.</p>
+    <div class="msa-f"><div class="pills" role="group" aria-label="마이 스킬 나눠 보기">${[['cr', '커리어 스킬', nCr], ['etc', '그 외 스킬', nEt]].map(([v, t, n]) => { const on = !lk && (v === 'etc') === et; return `<button type="button" class="pill${on ? ' on' : ''}" data-mskt="${v}" aria-pressed="${on}"${v === 'etc' ? ' title="마이커리어와 상관없이 학습해 쌓은 스킬"' : ''}>${PT(t)}<small class="num">${n}</small></button>`; }).join('')}</div></div>
+    ${(() => { const sum = `<p class="msa-sum">보유 스킬 <b class="num">${own}</b><span class="num msa-of"><i>/</i>${vis.length}</span>${off.length ? `<i aria-hidden="true">·</i>숨긴 스킬 <b class="num">${off.length}</b>` : ''}${!lk && !et ? `<i aria-hidden="true">·</i><span class="msa-avn">평균 = ${esc(cs[0])} 학습자 평균</span>` : ''}</p>`;   /* 2026-12-04: 마이커리어는 늘 한 개(사용자 지정) — 커리어 필터 칩 없앰. 제목 줄 = 내 커리어(아이콘 + 이름) · 요약 · 오른쪽 [갤럭시에서 보기] + 관심 스킬 버튼(핀 + 숫자, 누르면 그 스킬만 — 제목이 '관심 스킬'로) */
+      const lkb = `<button type="button" class="pill msa-lk${lk ? ' on' : ''}" data-msaf="${lk ? '전체' : MSA_LK}" aria-pressed="${lk}" aria-label="관심 스킬 ${S.liked.size}개" title="관심 스킬(커리어와 상관없이 담은 스킬)">${I.heart}<b class="num">${S.liked.size}</b></button>`;
+      return `<div class="msa-hd">${lk ? `<h2 class="msa-ct msa-ct-lk">${I.heart}<span>관심 스킬</span></h2>` : et ? `<h2 class="msa-ct msa-ct-et">${I.skill}<span>그 외 스킬</span></h2>` : `<h2 class="msa-ct">${CI((careerOf(cs[0]) || { tags: ['pm'] }).tags[0], 24)}<span>${esc(cs[0])}</span></h2>`}${sum}<span class="msa-hr">${lk || et ? '' : `<button type="button" class="pk-gx msa-gx" data-msagx="careers/${encodeURIComponent(cs[0])}" aria-label="갤럭시에서 ${esc(cs[0])} 커리어를 가운데에 두고 보기">${I.galaxy}<span>갤럭시에서 보기</span></button>`}${lkb}</span></div>`; })()}
+    ${vis.length ? `<div class="msa-l">${vis.map(k => row(k)).join('')}</div>` : (lk && !off.length ? NORES() : et && !off.length ? '<div class="msa-empty">아직 마이커리어 밖에서 쌓은 스킬이 없어요.</div>' : `<div class="msa-empty">모든 스킬을 숨겼어요. 아래 '숨긴 스킬'에서 다시 볼 수 있어요.</div>`)}
     ${off.length ? `<section class="msa-hs"><button type="button" class="msa-ht" data-msahid aria-expanded="${!!S.mskHidOpen}">숨긴 스킬 <b class="num">${off.length}</b>${I.down}</button>${S.mskHidOpen ? `<div class="msa-l">${off.map(k => row(k, true)).join('')}</div>` : ''}</section>` : ''}</article>`;
   pkOnSync();
 }
@@ -1319,67 +1336,13 @@ document.addEventListener('click', e => {
   if (current[0] !== 'myskills') return;
   const keepY = () => { const y = mainEl.scrollTop; renderMySkills(); mainEl.scrollTop = y; };
   const gb = e.target.closest('[data-msagx]'); if (gb) { gxWarp(gb.dataset.msagx, false); return; }   // 갤럭시에서 그 커리어를 가운데에 — 갤럭시 패널 '마이 스킬'로 돌아오면 보던 필터 · 위치 그대로
-  const fb = e.target.closest('[data-msaf]'); if (fb) { const lb = fb.classList.contains('msa-lk'); S.mskF = fb.dataset.msaf; keepY(); (lb ? document.querySelector('.msa-lk') : document.querySelector(`.msa-f .pills [data-msaf="${CSS.escape(S.mskF)}"]`))?.focus(); return; }
+  const tb = e.target.closest('[data-mskt]'); if (tb) { S.skT = tb.dataset.mskt === 'etc' ? 'etc' : ''; S.mskF = '전체'; keepY(); document.querySelector(`[data-mskt="${tb.dataset.mskt}"]`)?.focus(); return; }   // 커리어 스킬 · 그 외 스킬(관심 스킬 보기도 풀림)
+  const fb = e.target.closest('[data-msaf]'); if (fb) { S.mskF = fb.dataset.msaf; keepY(); document.querySelector('.msa-lk')?.focus(); return; }
   const hb = e.target.closest('[data-msahide]'); if (hb) { const k = hb.dataset.msahide; S.skHide.add(k); keepY(); (document.querySelector('.msa-l .msa-x') || document.querySelector('[data-msahid]'))?.focus(); toast(`${k} 스킬을 숨겼어요`); return; }
   const sb = e.target.closest('[data-msashow]'); if (sb) { const k = sb.dataset.msashow; S.skHide.delete(k); if (!S.skHide.size) S.mskHidOpen = false; keepY(); (document.querySelector('.msa-hs .msa-x') || document.querySelector('[data-msahid]') || document.querySelector('.msa-l .msa-x'))?.focus(); toast(`${k} 스킬을 다시 보여 줘요`); return; }
   if (e.target.closest('[data-msahid]')) { S.mskHidOpen = !S.mskHidOpen; keepY(); document.querySelector('[data-msahid]')?.focus(); }
 });
-/* 마이커리어 추가 창(추가 제안 · 사용자 지정 2026-12-04): 팝오버 '+ 마이커리어 추가'를 누르면 그 자리에서 열림 — 전에는 온보딩 커리어 고르기(#mycareer)로 가서
-   하나만 고를 수 있어 지금 커리어가 바뀌고 갤럭시 만들기(온보딩)가 다시 시작됐음. 온보딩과 같은 커리어 검색(검색 칸 + 추천 · 검색 결과 칩).
-   이미 담은 것은 위 '담은 마이커리어'에만 보이고 목록에서는 빠짐, 남은 자리(최대 3개 — 커리어 상세 '마이커리어 담기'와 같은 제한)만큼 여러 개 고름 → [N개 담기] = 처음 고른 커리어로 바로 바뀜(대표 · 목표 커리어, 사용자 지정 2026-12-04)
-   — 막 담은 커리어는 학습 기록이 없어 목표 커리어 구역(보유 스킬 · 포인트) · 마이 스킬이 0부터, 상위 % 대신 '첫 학습을 마치면 …' 안내 */
-const CR_MAX = 3, CR_DEF = ['서비스 기획자', 'UX 디자이너'];
-function crAddOpen() {
-  const mine = S.careers.length ? [...S.careers] : ['서비스 기획자'], room = CR_MAX - mine.length;
-  if (room <= 0) return toast(`마이커리어는 ${CR_MAX}개까지 담을 수 있어요`);
-  const P = { q: '', pick: [] }, ico = k => CI((careerOf(k) || { tags: ['pm'] }).tags[0], 16);
-  const o = document.createElement('div'); o.className = 'flt-ov';
-  o.innerHTML = `<div class="flt cra" role="dialog" aria-modal="true" aria-labelledby="craT">
-    <header class="flt-h"><b id="craT">마이커리어 추가</b><button type="button" class="flt-x" data-crax aria-label="닫기">${I.x}</button></header>
-    <div class="flt-b"><p class="cra-lead">목표로 할 커리어를 더 담아 두면 이름 옆에서 골라 가며 볼 수 있어요.</p>
-      <div class="cra-mine"><span class="cra-mh">담은 마이커리어<b class="num">${mine.length}/${CR_MAX}</b></span><div class="cra-chips">${mine.map(k => `<span class="cra-chip">${ico(k)}${esc(k)}</span>`).join('')}</div></div>
-      <label class="srch cra-srch">${I.search}<input id="craQ" type="search" placeholder="커리어·직무·스킬로 검색" autocomplete="off" aria-label="추가할 커리어 검색"></label>
-      <p class="cra-hint" id="craH" aria-live="polite"></p><div id="craL"></div></div>
-    <footer class="flt-f"><button type="button" class="btn line" data-crax>취소</button><button type="button" class="btn ink" data-craok disabled>담기</button></footer></div>`;
-  document.body.appendChild(o); document.body.classList.add('flt-lock');
-  const box = o.querySelector('#craL'), hint = o.querySelector('#craH'), ok = o.querySelector('[data-craok]'), inp = o.querySelector('#craQ');
-  const sync = () => {
-    const n = P.pick.length, full = n >= room;
-    ok.disabled = !n; ok.textContent = n ? `${n}개 담기` : '담기';
-    hint.textContent = full ? `최대 ${CR_MAX}개까지 담을 수 있어요` : `${room - n}개 더 고를 수 있어요`;
-    box.querySelectorAll('[data-crak]').forEach(b => { const on = P.pick.includes(b.dataset.crak); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.disabled = !on && full; });
-  };
-  const list = () => {
-    const q = P.q.trim();
-    const L = (q ? CAREERS.filter(c => c.k.includes(q) || c.fam.includes(q) || c.pool.some(k => k.includes(q))) : SUGGEST.map(careerOf).filter(Boolean)).filter(c => !mine.includes(c.k));
-    box.innerHTML = L.length ? `<div class="sugg cra-sg" role="group" aria-label="추가할 커리어">${L.map(c => `<button type="button" data-crak="${esc(c.k)}" aria-pressed="false">${CI(c.tags[0], 18)}${esc(c.k)}<i>${esc(c.fam)}</i></button>`).join('')}</div>`
-      : `<div class="empty">'${esc(q)}'에 맞는 커리어가 없어요.</div>`;
-    const sg = box.querySelector('.sugg'); if (sg) scrollFade(sg);
-    sync();
-  };
-  const focusable = () => [...o.querySelectorAll('button:not([disabled]), input')];
-  const key = e => { if (e.key === 'Escape') return close(); if (e.key !== 'Tab') return; const f = focusable(), a = f[0], z = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } };
-  const close = () => { o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key); document.querySelector('[data-crsel]')?.focus(); if (typeof dnSync === 'function') dnSync(); };
-  inp.oninput = () => { P.q = inp.value; list(); };
-  o.onclick = e => {
-    if (e.target === o || e.target.closest('[data-crax]')) return close();
-    const b = e.target.closest('[data-crak]');
-    if (b && !b.disabled) { const k = b.dataset.crak; P.pick = P.pick.includes(k) ? P.pick.filter(x => x !== k) : [...P.pick, k]; return sync(); }   // 목록은 다시 그리지 않음(스크롤 · 포커스 그대로)
-    if (e.target.closest('[data-craok]') && P.pick.length) {
-      const add = P.pick.slice(0, room), k0 = add[0];
-      if (!S.crNew) S.crNew = new Set(); add.forEach(k => S.crNew.add(k));
-      S.careers = [k0, ...mine, ...add.slice(1)]; close();   // 처음 고른 커리어가 바로 대표(목표) 커리어 — 나머지는 뒤에
-      S.lvCount = true; S.dashRise = true; renderDash(); document.querySelector('[data-crsel]')?.focus();
-      if (current[0] === 'home') { const y = mainEl.scrollTop; ROUTES.home(); mainEl.scrollTop = y; }
-      toast(add.length === 1 ? `${k0}${josa(k0, '을', '를')} 담고 이 커리어로 바꿨어요` : `마이커리어 ${add.length}개를 담고 ${k0}${josa(k0, '으로', '로')} 바꿨어요`);
-    }
-  };
-  document.addEventListener('keydown', key);
-  list();
-  requestAnimationFrame(() => (vp() === 'mo' ? o.querySelector('.flt-x') : inp).focus());
-  if (typeof dnSync === 'function') dnSync();
-}
+const CR_DEF = ['서비스 기획자'];   // 최초 로그인 마이커리어 — 마이커리어는 늘 한 개(사용자 지정 2026-12-04, 여러 개 담기 · 마이커리어 추가 창 없앰)
 function renderDash(syncLp = true) {
   const el = document.getElementById('dash'), body = document.body, desk = wide();
   const mode = !S.auth ? 'none' : current[0] === 'dashboard' && vp() !== 'mo' ? 'full' : desk ? (S.panel !== 'dash' ? 'open' : 'closed') : 'drawer';   // 67차: 옆 칸 마이 대시보드는 쓰지 않음 — PC 옆 칸은 알림 · 설정 패널을 열 때만, 마이 대시보드는 #dashboard 화면(PC · 태블릿)
@@ -1398,10 +1361,10 @@ function renderDash(syncLp = true) {
      서랍 = 한 줄 배치(위 상자 → 마이 스킬 → 학습 현황), 머리에 '마이클래스' + 닫기, 아래 강의 칸(나의 강의)은 서랍 뒤 화면(#myclass)에 있어 뺌 */
   const dr = mode !== 'full';
   const hero = `<section class="fbox fd-hero">${P.prof.replace(/<\/div>$/, notiBox() + '</div>')}<div class="lv" id="gxLv">${levelHTML()}</div></section>`;
-  const skBox = `<section class="fbox fd-sk"><div class="fd-sk-h"><h3>마이 스킬 <small>${esc(P.c.k)}</small></h3><div class="fd-sk-r"><button type="button" class="fd-sk-v" data-skview${dr ? ` aria-label="${S.skView === 'radar' ? '목록으로 보기' : '스파이더 차트로 보기'}" title="${S.skView === 'radar' ? '목록으로 보기' : '스파이더 차트로 보기'}"` : ''}>${S.skView === 'radar' ? `${ic('<path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-width="2.6"/>', 16)}<span class="fd-sk-vt">목록으로 보기</span>` : `${ic('<path d="M12 3 20.5 9.2 17.3 19.2H6.7L3.5 9.2Z"/><path d="M12 8 15.6 10.6 14.2 15H9.8L8.4 10.6Z"/>', 16)}<span class="fd-sk-vt">스파이더 차트로 보기</span>`}</button><a class="fd-sk-all" href="#myskills">전체보기<span aria-hidden="true">${I.right}</span></a></div></div><div class="bd">${S.skView === 'radar' ? (dr ? P.radarC : P.radar) : P.skills}</div></section>`;
+  const skBox = `<section class="fbox fd-sk"><div class="fd-sk-h"><h3>마이 스킬 <small>${esc(P.c.k)}</small></h3><div class="fd-sk-r"><button type="button" class="fd-sk-v" data-skview${dr ? ` aria-label="${S.skView === 'radar' ? '목록으로 보기' : '스파이더 차트로 보기'}" title="${S.skView === 'radar' ? '목록으로 보기' : '스파이더 차트로 보기'}"` : ''}>${S.skView === 'radar' ? `${ic('<path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-width="2.6"/>', 16)}<span class="fd-sk-vt">목록으로 보기</span>` : `${ic('<path d="M12 3 20.5 9.2 17.3 19.2H6.7L3.5 9.2Z"/><path d="M12 8 15.6 10.6 14.2 15H9.8L8.4 10.6Z"/>', 16)}<span class="fd-sk-vt">스파이더 차트로 보기</span>`}</button><a class="fd-sk-all" href="#myskills">전체보기<span aria-hidden="true">${I.right}</span></a></div></div>${P.tabs}<div class="bd">${S.skView === 'radar' ? (dr ? P.radarC : P.radar) : P.skills}</div></section>`;
   const stBox = `<section class="fbox fd-st"><div class="lbl">학습 현황</div>${pills(['이번 주', '이번 달', '올해'], S.period, 'data-period')}${P.tiles}
         <div class="fd-hist">${P.hist}</div></section>`;
-  const rdCls = S.skView === 'radar' || S.mskOpen ? ' sk-rd' : '';
+  const rdCls = S.skView === 'radar' || (S.mskOpen && S.skT !== 'etc') ? ' sk-rd' : '';
   if (!dr) {
     el.innerHTML = `<div class="fd fd2${rdCls}"${S.stH ? ` style="--st-h:${S.stH}px"` : ''}>${''/* 106차: 학습 현황을 오른쪽 따로 된 정사각형 상자로(학습 시간 분포 포함), 왼쪽은 프로필 · 목표 커리어 상자와 마이 스킬 */}
       <div class="fd-main">${hero}
@@ -1427,7 +1390,7 @@ function renderDash(syncLp = true) {
   el.querySelectorAll('[data-dclose]').forEach(b => b.onclick = () => dovSet(false));
   el.querySelectorAll('[data-dpanel]').forEach(b => b.onclick = () => openPanel(b.dataset.dpanel, true));   // 모바일: 설정은 서랍 머리에서
   nudgeRun();
-  crPopBind(el); rdBind(el); fdFit(); pkOnSync(); el.querySelectorAll('.msk-l').forEach(scrollFade);   // 마이 스킬이 길면 목록 안 스크롤 + 위아래 흐림
+  rdBind(el); fdFit(); pkOnSync(); el.querySelectorAll('.msk-l').forEach(scrollFade);   // 마이 스킬이 길면 목록 안 스크롤 + 위아래 흐림
   if (S.lvCount) { S.lvCount = false; lvCount(el); }
   if (S.dashRise) { S.dashRise = false; [...el.children].filter(x => !x.classList.contains('dh')).forEach((x, i) => { x.style.animationDelay = `${i * 55}ms`; x.classList.add('rise'); }); }   // 커리어를 바꾸면 아래 내용이 한 줄씩 차례로 올라옴
   el.querySelectorAll('[data-logout]').forEach(b => b.onclick = () => { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; S.later = false; S.joined = false; toast('로그아웃했어요'); go('guest'); });
@@ -1969,16 +1932,32 @@ function fltPass(x, F = S.flt) {
 const fltCount = F => F.type.size + F.pay.size + F.time.size + F.price.size + F.level.size + (F.rate ? 1 : 0) + (F.job ? 1 : 0);   // 필터 버튼 숫자(유형 포함)
 const baseList = () => { const q = S.lq.trim(); return ALL.filter(c => (S.cat === '전체' || c.cat === S.cat) && (S.cat2 === '전체' || c.sub === S.cat2) && (!q || c.name.includes(q))); };
 const typeLabel = () => { const t = [...S.flt.type]; return !t.length ? '콘텐츠 유형' : t.length === 1 ? t[0] : `${t[0]} 외 ${t.length - 1}`; };
+/* V5 4차(추가 제안): 이번 주 인기 콘텐츠 닫기 — X = 이번 방문 동안 숨김(새로 고치면 다시), 오늘 하루 안 보기 = 오늘 날짜를 기억해 오늘은 숨김(내일 다시) */
+const POP_OFF_K = 'hu-v5-pop-off', dayKey = () => new Date().toLocaleDateString('sv');
+const popOff = () => { if (S.popOff) return true; try { return localStorage.getItem(POP_OFF_K) === dayKey(); } catch (e) { return false; } };
+function popClose(day) {
+  S.popOff = true; if (day) { try { localStorage.setItem(POP_OFF_K, dayKey()); } catch (e) {} }
+  const sec = view.querySelector('.sec.pop'); if (!sec) return;
+  if (PK && PK.sec === sec) closePeek(sec);
+  const cs = getComputedStyle(sec); sec.style.overflow = 'hidden'; sec.style.pointerEvents = 'none';
+  sec.animate([{ height: sec.offsetHeight + 'px', opacity: 1, marginBottom: cs.marginBottom, paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom }, { height: '0px', opacity: 0, marginBottom: '0px', paddingTop: '0px', paddingBottom: '0px' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = () => { sec.remove(); lheadSync(); };
+  if (day) toast('인기 콘텐츠는 내일 다시 보여 드릴게요');
+}
 function renderContents() {
   const pop = courses(...POP_PICKS);
-  view.innerHTML = `${mh(`<b id="cntN"></b> 콘텐츠`, '', `<label class="tsearch" style="width:260px;background:var(--bg-surface)">${I.search}<input id="lq" placeholder="이 목록에서 검색" value="${esc(S.lq)}"></label>`)}
-    <section class="sec forme pop"><div class="fm-box"><div class="sec-h"><div class="fm-h"><div><h2>이번 주 <b>인기 콘텐츠</b></h2><p>HU가 직접 고른 이번 주 가장 많이 보는 콘텐츠예요</p></div></div>
-      <div class="sec-r"><span class="rail-nav"><button data-rail="-1" aria-label="이전">${I.left}</button><button data-rail="1" aria-label="다음">${I.right}</button></span></div></div>
-      ${rail(pop.map((c, i) => card(c, { rank: i + 1, sub: `학습자 ${info(c.cd).users.toLocaleString()}명 · ${esc(c.cat2)}` })))}</div></section>
+  view.innerHTML = `${mh(`<b id="cntN"></b> 콘텐츠`, '', `<label class="tsearch lq-s ${S.lq ? 'has-v' : ''}" style="width:260px;background:var(--bg-surface)">${I.search}<input id="lq" placeholder="이 목록에서 검색" value="${esc(S.lq)}" autocomplete="off"><button type="button" class="tclr" data-lclr aria-label="검색어 지우기" title="검색어 지우기">${LG_CLR}</button></label>`)}
+    ${popOff() ? '' : `<section class="sec forme pop"><div class="fm-box"><div class="sec-h"><div class="fm-h"><div><h2>이번 주 <b>인기 콘텐츠</b></h2><p>HU가 직접 고른 이번 주 가장 많이 보는 콘텐츠예요</p></div></div>
+      <div class="sec-r"><span class="rail-nav"><button data-rail="-1" aria-label="이전">${I.left}</button><button data-rail="1" aria-label="다음">${I.right}</button></span><span class="pop-x"><button type="button" class="pop-day" data-popday>오늘 하루 안 보기</button><button type="button" class="pop-cls" data-popx aria-label="닫기" title="닫기">${I.x}</button></span></div></div>
+      ${rail(pop.map((c, i) => card(c, { rank: i + 1, sub: `학습자 ${info(c.cd).users.toLocaleString()}명 · ${esc(c.cat2)}` })))}</div></section>`}
     <section class="sec list"><div class="lhead" id="lhead"><div class="bar-f">${pills(CATS, S.cat, 'data-cat')}<div class="pills flt-bar" id="fltBar"></div></div><div class="cat2" id="cat2" hidden></div></div><div class="flt-on" id="fltOn"></div>
     <div id="clist"></div></section>`;
   view.querySelectorAll('[data-cat]').forEach(a => a.onclick = () => { const ch = S.cat !== a.dataset.cat; S.cat = a.dataset.cat; if (ch) S.cat2 = '전체'; S.shown = 24; view.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('on', b === a)); if (ch) cat2Part(true); listPart(); barTop(); });
-  const lq = document.getElementById('lq'); lq.oninput = () => { S.lq = lq.value; S.shown = 24; listPart(); };
+  const lq = document.getElementById('lq'), lqBox = lq.closest('.tsearch'), lqV = () => lqBox.classList.toggle('has-v', !!lq.value);   // V5 4차: 위 통합검색과 같은 지우기 X(포커스 + 글자가 있을 때만) · 검색어는 S.lq에 남아 목록에 다시 와도 그대로
+  lq.oninput = () => { S.lq = lq.value; lqV(); S.shown = 24; listPart(); };
+  const lqX = lqBox.querySelector('[data-lclr]'); lqX.onmousedown = e => e.preventDefault();
+  lqX.onclick = e => { e.preventDefault(); e.stopPropagation(); lq.value = ''; S.lq = ''; lqV(); S.shown = 24; listPart(); lq.focus(); };
+  view.querySelector('[data-popday]')?.addEventListener('click', () => popClose(true));
+  view.querySelector('[data-popx]')?.addEventListener('click', () => popClose(false));
   railsSync(); cat2Part(); listPart(); lheadSync();
 }
 /* 45차: 콘텐츠 목록을 내리면 카테고리 · 2뎁스 · 필터 줄(.lhead)이 위에 붙어 따라옴(sticky). 붙은 동안은 흐린 반투명 바탕 + 옅은 그림자로 떠 있게(.stuck) */
@@ -2035,9 +2014,8 @@ function listPart() {
   list.sort(by);
   document.getElementById('cntN').textContent = `${list.length.toLocaleString()}개`;
   fltBar(); fltOn();
-  const any = fltCount(S.flt) || S.lq.trim();
   document.getElementById('clist').innerHTML = list.length ? `<div class="cards">${list.slice(0, S.shown).map(x => card(course(x.cd))).join('')}</div>${list.length > S.shown ? `<div class="more"><button class="btn line" id="more">더 보기 (${S.shown}/${list.length.toLocaleString()})</button></div>` : ''}`
-    : `<div class="nores">${any ? '조건에 맞는 콘텐츠가 없어요. 필터를 줄여 보세요.' : '콘텐츠가 없어요.'}</div>`;
+    : NORES();
   const m = document.getElementById('more'); if (m) m.onclick = () => { S.shown += 24; listPart(); };
   lheadSync();   // 목록 길이가 바뀌면 따라붙는 줄 상태도 다시
 }
@@ -2146,6 +2124,27 @@ function renderSkills(sel) {
   view.querySelectorAll('[data-dom]').forEach(a => a.onclick = () => { S.skDom = a.dataset.dom; S.skShown = 60; renderSkills(); });
   const more = document.getElementById('skMore'); if (more) more.onclick = () => { const y = mainEl.scrollTop; S.skShown = n + 60; renderSkills(); mainEl.scrollTop = y; };
 }
+function crSet(k) {   // 마이커리어 정하기 · 바꾸기(늘 한 개, 사용자 지정 2026-12-04) — 새 커리어는 학습 기록이 없어 목표 커리어 구역 · 학습 현황 · 마이 스킬이 0부터
+  const had = S.careers.length; if (!S.crNew) S.crNew = new Set(); if (had) S.crNew.add(k);
+  S.careers = [k]; S.lvCount = !!had; S.dashRise = true;
+  toast(had ? `마이커리어를 ${k}${josa(k, '으로', '로')} 바꿨어요` : `${k}${josa(k, '을', '를')} 마이커리어로 정했어요`);
+}
+function crAsk(k, opener, after) {   // 마이커리어 정하기 · 바꾸기 — 이미 있으면 되물음(정책 마이커리어: 하나, 바꿀 때는 되물음)
+  const cur = S.careers[0];
+  const done = () => { crSet(k); if (PK && PK.sec.isConnected) peekDraw(); renderDash(); const y = mainEl.scrollTop; if (current[0] === 'myskills') renderMySkills(); else if (current[0] === 'home') ROUTES.home(); mainEl.scrollTop = y; if (after) after(); };
+  if (!cur) return done();
+  const o = document.createElement('div'); o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt rs-nf" role="alertdialog" aria-modal="true" aria-labelledby="crxT" aria-describedby="crxD">
+    <div class="rs-nf-b"><h2 id="crxT">마이커리어를 바꿀까요?</h2><p id="crxD">마이커리어는 하나만 정할 수 있어요. <b>${esc(cur)}</b>에서 <b>${esc(k)}</b>${josa(k, '으로', '로')} 바꾸면 목표 커리어 · 마이 스킬 · 맞춤 추천이 ${esc(k)} 기준으로 바뀌어요.</p></div>
+    <footer class="flt-f"><button type="button" class="btn line" data-crxno>취소</button><button type="button" class="btn ink" data-crxok>바꾸기</button></footer></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock');
+  const key = e => { if (e.key === 'Escape') { e.stopPropagation(); close(false); } };   // Esc = 이 창만 닫힘(뒤 정보 패널은 그대로)
+  const close = ok => { o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key); if (ok) done(); else if (opener && opener.isConnected) opener.focus(); };
+  o.onclick = e => { if (e.target === o) close(false); };
+  o.querySelector('[data-crxno]').onclick = () => close(false);
+  o.querySelector('[data-crxok]').onclick = () => close(true);
+  document.addEventListener('keydown', key); requestAnimationFrame(() => o.querySelector('[data-crxno]').focus());
+}
 function renderCareers(sel) {
   const c = sel && careerOf(sel);
   if (c) {
@@ -2155,10 +2154,10 @@ function renderCareers(sel) {
         <div class="chips"><span class="chip dom d-career">${domIco('career', 16)}커리어</span><span class="chip">${esc(c.fam)}</span></div><h1>${esc(c.k)}</h1>
         <p class="desc">${c.pool.slice(0, 3).map(esc).join(', ')} 같은 스킬로 ${esc(c.fam)} 업무를 이끄는 커리어예요.</p>
         <div class="kv"><div>필요 스킬<b>${c.pool.length}개</b></div><div>보유자<b>${(hash(c.k) % 5000 + 800).toLocaleString()}명</b></div><div>콘텐츠<b>${(countFor(c.pool[0]) + countFor(c.pool[1])).toLocaleString()}개</b></div><div>직무군<b>${esc(c.fam)}</b></div></div>
-        <div class="act"><button class="btn ${mine ? 'line' : 'ink'}" id="myc">${mine ? '마이커리어에 담겨 있어요' : '마이커리어로 담기'}</button></div></div></section>
+        <div class="act"><button class="btn ${mine ? 'line' : 'ink'}" id="myc"${mine ? ' disabled' : ''}>${mine ? '나의 마이커리어예요' : S.auth && S.careers.length ? '마이커리어로 바꾸기' : '마이커리어로 정하기'}</button></div></div></section>
       <section class="box"><h2>필요 스킬</h2><div class="msk-l pk-msk dt-msk">${c.pool.map(k => skLink(k)).join('')}</div></section>
       <section class="sec">${secH('이 커리어에서 많이 학습하는 콘텐츠', '', 'contents')}<div class="cards">${cs.map(x => card(x)).join('')}</div></section>`;
-    document.getElementById('myc').onclick = () => { if (!S.auth) return go('login'); if (!mine && S.careers.length < 3) { S.careers.push(c.k); toast(`${c.k}${josa(c.k, '을', '를')} 마이커리어에 담았어요`); } renderAll(); };
+    document.getElementById('myc').onclick = e => { if (!S.auth) return go('login'); if (!mine) crAsk(c.k, e.currentTarget, renderAll); };
     return;
   }
   const list = CAREERS.filter(x => S.fam === '전체' || x.fam === S.fam);
@@ -2171,24 +2170,105 @@ function renderCareers(sel) {
 /* ---------- 오른쪽: 프리미엄 · 검색 · 마이클래스 ---------- */
 function renderPremium() {
   const ST = ['전체', '모집중', '마감임박 D-2', '모집예정'], list = PREM.filter(cd => S.pFilter === '전체' || premInfo(cd).st === S.pFilter);
-  view.innerHTML = `${mh(`${list.length}개 프리미엄 과정`, '리더십, MBA, AI, 직무 전문성까지 휴넷이 대표하는 심화 교육과정이에요', `<button class="btn line" id="rst">${I.reset}초기화</button>`)}
+  view.innerHTML = `${mh(`${list.length}개 프리미엄 과정`, '리더십, MBA, AI, 직무 전문성까지 휴넷이 대표하는 심화 교육과정이에요')}   <!-- 2026-12-04: 오른쪽 위 [초기화] 없앰(사용자 지정) -->
     <section class="sec list"><div class="bar-f">${pills(ST, S.pFilter, 'data-st')}<div class="pills"><button class="pill sm">가격대 ${I.down}</button><button class="pill sm">학습 기간 ${I.down}</button><button class="pill sm">개강 임박순 ${I.down}</button></div></div>
-    <div class="cards">${list.map(premCard).join('')}</div></section>`;
+    ${list.length ? `<div class="cards">${list.map(premCard).join('')}</div>` : NORES()}</section>`;
   view.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { S.pFilter = b.dataset.st; renderPremium(); });
-  document.getElementById('rst').onclick = () => { S.pFilter = '전체'; renderPremium(); };
 }
+/* V5 4차(사용자 지정 2026-12-04): 통합검색 스킬 · 커리어 = 마이클래스 '마이 스킬 전체'(#myskills) 목록과 같은 부품(.msa-l · .msa-it .msk — 3 · 2 · 1열, 줄 48, 아이콘 24, 오른쪽 44 여백).
+   스킬 줄 = 가진 여부와 상관없이 모두 색 · 검정 이름(사용자 지정) + 나의 스킬 포인트(msaData — 마이 스킬 전체 · 관심 스킬과 같은 계산), 포인트 높은 순(가진 스킬이 앞).
+   로그인 전 = 그 스킬로 쌓을 수 있는 포인트(회색 '+Npt' — 연관 콘텐츠 수 × 콘텐츠 하나가 주는 +pt, 사용자 지정 2026-12-04). 커리어 줄 = 커리어 아이콘 · 이름 + 아래 필요 스킬 태그(넘치면 +N) — 스킬 줄보다 조금 큼. 누르면 오른쪽 정보 패널 */
+const skGain = k => countFor(k) * (hash(k) % 12 + 16);   // 그 스킬로 쌓을 수 있는 포인트 = 연관 콘텐츠 수(정보 패널 '연관 콘텐츠'와 같은 값) × 콘텐츠 하나가 주는 +pt
+const srPt = (k, D) => D ? (D.all.includes(k) ? D.pt(k) : skPt(k, false)) : skGain(k);
+const srSkills = (q, D) => { const sk = SKILLS.filter(s => s.k.includes(q) || s.fam.includes(q)); sk.sort((a, b) => (D ? D.own.has(b.k) - D.own.has(a.k) : 0) || srPt(b.k, D) - srPt(a.k, D)); return sk; };
+const srSkRow = (s, D) => { const pt = srPt(s.k, D), own = D && D.own.has(s.k);
+  return `<div class="msa-it"><button type="button" class="msk on" data-pkey="skills/${encodeURIComponent(s.k)}" aria-label="${esc(s.k)}${own ? ' · 가진 스킬' : ''}">${FI(s.g, 22)}<span>${esc(s.k)}</span>${D ? `<b class="msk-pt num">${pt.toLocaleString()}pt</b>` : `<b class="msk-pt num gain" title="이 스킬로 쌓을 수 있는 포인트">+${pt.toLocaleString()}pt</b>`}</button>${srLkBtn(s.k)}</div>`; };
+/* 관심 스킬 핀(사용자 지정 2026-12-04): 마이 스킬 전체 '숨기기' 자리(줄 오른쪽 끝, 마우스 오버 때 보임) — 담긴 스킬은 늘 켜진 핀. 로그인 전에 누르면 로그인 안내 */
+const srLkBtn = k => { const on = S.auth && S.liked.has(k); return `<button type="button" class="msa-x sr-lk${on ? ' on' : ''}" data-save="s:${esc(k)}" aria-pressed="${on}" aria-label="${esc(k)} ${on ? '관심 스킬에서 빼기' : '관심 스킬로 담기'}" title="${on ? '관심 스킬에서 빼기' : '관심 스킬로 담기'}">${I.heart}</button>`; };
+/* '관심 스킬만' = 요약 줄 오른쪽 글자형 고스트 버튼(사용자 지정 2026-12-04 — 캡슐 필터가 아니라) · 로그인했을 때만 */
+const srLkF = n => `<button type="button" class="sr-lkf${S.srLk ? ' on' : ''}" data-srlkf aria-pressed="${!!S.srLk}">${I.heart}<span>관심 스킬만</span><b class="num">${n}</b></button>`;
+const srLkReset = q => { if (S.srLkQ !== q) { S.srLk = false; S.srLkQ = q; } };   // 다른 검색어면 '관심 스킬만' 끔
+/* 커리어 = 박스(사용자 지정 2026-12-04 — 이름 · 직군 · 필요 스킬이 흩어져 보이던 것): 머리 = 아이콘 24 + 이름(스킬 이름과 같은 16 볼드) + 오른쪽 '필요 스킬 N', 아래 = 필요 스킬 태그 한 줄(넘치면 +N) */
+// 2026-12-04: 커리어 = B-2 스킬 목록형 타일(사용자 지정 — 아티팩트 시안 A~D · B-1~3 중 고름): 아이콘 상자 56 · 이름 20 볼드 · 직군 · 목표 인원 / 선 아래 '필요 스킬 N · 외 N개' + 필요 스킬 3줄(통합검색 스킬 줄과 같은 아이콘 · 이름 · 포인트 — 로그인 전 = 쌓을 수 있는 포인트 회색). 스크랩(핀) 없음, 누르면 오른쪽 정보 패널
+const srCrRow = c => { const n = c.pool.length, SHOW = 4, sk = c.pool.slice(0, SHOW);   // 2026-12-04: B-1 스킬 태그형(사용자 지정) — 필요 스킬 앞 4개를 분야 색 태그로 + 나머지 +N
+  return `<div class="msa-it"><button type="button" class="crl" data-pkey="careers/${encodeURIComponent(c.k)}"><span class="crl-ic" style="--c:${DOMC.career}">${CI(c.tags[0], 32)}</span><b class="crl-n">${esc(c.k)}</b><span class="crl-m">${esc(c.fam)} 직군 · <b class="num">${(hash(c.k) % 5000 + 800).toLocaleString()}</b>명이 목표</span><span class="crl-sh">필요 스킬 <b class="num">${n}</b></span><span class="crl-tg">${sk.map(skTag).join('')}${n > SHOW ? `<span class="crl-more num">+${n - SHOW}</span>` : ''}</span></button></div>`; };
+// 2026-12-04: 통합검색 스킬 · 커리어 = 콘텐츠 카드처럼 마우스를 올려도 브라우저 말풍선 없음 — 이름이 잘렸을 때만 전체 이름을 말풍선으로
+document.addEventListener('mouseover', e => { const m = e.target.closest && e.target.closest('.sr-l .msk, .sr-l .crl'); if (!m) return; const n = m.querySelector(':scope > span, .crl-n'); if (n) m.title = n.scrollWidth > n.clientWidth + 1 ? n.textContent : ''; });
+const srCareers = q => CAREERS.filter(c => c.k.includes(q) || c.fam.includes(q) || c.pool.some(k => k.includes(q)));
+const srHead = (t, n, more, href) => `<div class="msa-hd"><h2 class="msa-ct"><span>${t}</span></h2><p class="msa-sum sr-n"><b class="num">${n.toLocaleString()}</b>개</p>${!more ? '' : href ? `<a class="sr-more" href="${href}" data-srall>전체보기 ${I.right}</a>` : `<button type="button" class="sr-more" data-tab="${t}">전체보기 ${I.right}</button>`}</div>`;   // 마이 스킬 전체의 목록 제목 줄(.msa-hd)과 같은 줄 — 스킬 · 커리어 = 전체보기 화면(href, 뒤로 = 검색 결과), 콘텐츠 = 그 탭
+const srSum = (t, n, own, x = '') => `<div class="msa-hd"><p class="msa-sum">${own != null ? `보유 스킬 <b class="num">${own}</b><span class="num msa-of"><i>/</i>${n.toLocaleString()}</span>` : `${t} <b class="num">${n.toLocaleString()}</b>`}</p>${x}</div>`;   // 탭 하나만 볼 때 = 마이 스킬 전체 요약 줄
 function renderSearch(q) {
   S.q = q;
-  const ct = ALL.filter(c => c.name.includes(q)).sort((a, b) => a.h - b.h), sk = SKILLS.filter(s => s.k.includes(q) || s.fam.includes(q)), cr = CAREERS.filter(c => c.k.includes(q) || c.fam.includes(q) || c.pool.some(k => k.includes(q)));
+  { const g = document.getElementById('gq'); if (g && document.activeElement !== g) { g.value = q; g.closest('.tsearch')?.classList.toggle('has-v', !!q); } }   // V5 4차(사용자 지정 2026-12-04): 결과 화면 검색창에 검색어를 남김 — 위쪽 바를 먼저 그려서 비어 있던 것
+  const D = S.auth ? msaData('전체') : null; srLkReset(q);   // 스킬 줄 포인트 = 마이 스킬 전체와 같은 계산
+  const ct = ALL.filter(c => c.name.includes(q)).sort((a, b) => a.h - b.h), sk = srSkills(q, D), cr = srCareers(q);
   const T = S.srTab, tabs = [['전체', ct.length + sk.length + cr.length], ['콘텐츠', ct.length], ['스킬', sk.length], ['커리어', cr.length]];
-  view.innerHTML = `${mh(`‘${esc(q)}’ 검색 결과 ${tabs[0][1].toLocaleString()}개`)}
-    <div class="bar-f"><div class="pills">${tabs.map(([t, n]) => `<button class="pill ${T === t ? 'on' : ''}" data-tab="${t}">${PT(`${t} ${n.toLocaleString()}`)}</button>`).join('')}</div></div>
-    ${(T === '전체' || T === '콘텐츠') && ct.length ? `<section class="sec">${T === '전체' ? secH('콘텐츠', `${ct.length.toLocaleString()}개`) : ''}<div class="cards">${ct.slice(0, T === '전체' ? 6 : 36).map(x => card(course(x.cd))).join('')}</div></section>` : ''}
-    ${(T === '전체' || T === '스킬') && sk.length ? `<section class="sec">${T === '전체' ? `${secR('스킬', `${sk.length}개`)}${skillRail(sk.slice(0, 12))}` : `<div class="cards skc-g">${sk.slice(0, 60).map(x => skillCard(x)).join('')}</div>`}</section>` : ''}
-    ${(T === '전체' || T === '커리어') && cr.length ? `<section class="sec">${T === '전체' ? `${secR('커리어', `${cr.length}개`)}${careerRail(cr.slice(0, 12))}` : `<div class="cards crc-g">${cr.slice(0, 60).map(x => careerCard(x)).join('')}</div>`}</section>` : ''}
-    ${tabs[0][1] ? '' : `<div class="nores">‘${esc(q)}’에 맞는 결과가 없어요.</div>`}`;
-  view.querySelectorAll('[data-tab]').forEach(a => a.onclick = () => { S.srTab = a.dataset.tab; renderSearch(q); });
-  railsSync();
+  const skL = T === '스킬' && D && S.srLk ? sk.filter(x => S.liked.has(x.k)) : sk;   // 스킬 탭 '관심 스킬만'
+  const n = tabs.find(([t]) => t === T)?.[1] || 0, cardPk = x => card(course(x.cd)).replace(`data-go="c/${x.cd}"`, `data-pkey="c/${x.cd}" data-go="c/${x.cd}"`);   // 콘텐츠 카드도 같은 정보 패널(dock)로
+  /* V5 4차(사용자 지정 2026-12-04): 통합검색 화면 전체 = 마이클래스 '마이 스킬 전체'(#myskills)와 같은 화면 부품 · 간격 · 크기(.msg.msa — 가운데 960 · 제목 · 설명 · 필터 줄 · 목록 제목 줄 · 목록).
+     뒤로 링크는 없음(맨 위 화면). 탭 = 마이 스킬 전체 필터 칩, '전체' 탭의 구역 제목 = 목록 제목 줄(이름 20 볼드 · 개수 · 오른쪽 전체보기 ›), 탭 하나 = 요약 줄 */
+  view.innerHTML = `<article class="msg msa srpg"><h1>‘${esc(q)}’ 검색 결과</h1><p class="mbq-d">‘${esc(q)}’${josa(q, '으로', '로')} 찾은 콘텐츠 · 스킬 · 커리어예요.</p>
+    <div class="msa-f"><div class="pills">${tabs.map(([t, c]) => `<button class="pill ${T === t ? 'on' : ''}" data-tab="${t}">${PT(`${t} ${c.toLocaleString()}`)}</button>`).join('')}</div></div>
+    ${(T === '전체' || T === '콘텐츠') && ct.length ? `<section class="srpg-s">${T === '전체' ? srHead('콘텐츠', ct.length, ct.length > 6) : srSum('콘텐츠', ct.length)}<div class="cards">${ct.slice(0, T === '전체' ? 6 : 36).map(cardPk).join('')}</div></section>` : ''}
+    ${(T === '전체' || T === '스킬') && sk.length ? `<section class="srpg-s">${T === '전체' ? srHead('스킬', sk.length, sk.length > 9, `#srskills/${encodeURIComponent(q)}`) : srSum('스킬', skL.length, D ? skL.filter(x => D.own.has(x.k)).length : null, D ? srLkF(sk.filter(x => S.liked.has(x.k)).length) : '')}${skL.length ? `<div class="msa-l sr-l">${skL.slice(0, T === '전체' ? 9 : 60).map(x => srSkRow(x, D)).join('')}</div>` : NORES()}</section>` : ''}
+    ${(T === '전체' || T === '커리어') && cr.length ? `<section class="srpg-s">${T === '전체' ? srHead('커리어', cr.length, cr.length > 6, `#srcareers/${encodeURIComponent(q)}`) : srSum('커리어', cr.length)}<div class="msa-l sr-l sr-cl">${cr.slice(0, T === '전체' ? 6 : 60).map(c => srCrRow(c)).join('')}</div></section>` : ''}
+    ${n ? '' : NORES()}</article>`;   // 고른 탭에 결과가 없으면(전에는 빈 화면) 같은 안내
+  view.querySelectorAll('[data-tab]').forEach(a => a.onclick = () => { const top = a.classList.contains('sr-more'); S.srTab = a.dataset.tab; renderSearch(q); if (top) mainEl.scrollTo({ top: 0 }); });   // 전체보기 › = 그 탭으로 + 맨 위로
+  view.querySelectorAll('[data-srall]').forEach(a => a.addEventListener('click', () => { S.srY = mainEl.scrollTop; S.srOwn = false; S.srCr = ''; S.srLk = false; }));
+  view.querySelector('[data-srlkf]')?.addEventListener('click', () => { S.srLk = !S.srLk; const y = mainEl.scrollTop; renderSearch(q); mainEl.scrollTop = y; view.querySelector('[data-srlkf]')?.focus(); });   // 스킬 · 커리어 전체보기 → 돌아오면 보던 자리
+  if (S.srRet === q) { const y = S.srY || 0; requestAnimationFrame(() => { mainEl.scrollTop = y; }); }   // 스킬 전체보기에서 '검색 결과'(또는 브라우저 뒤로)로 오면 보던 자리로
+  S.srRet = null;
+  railsSync(); pkOnSync();
+}
+/* 통합검색 스킬 전체보기(#srskills/검색어 — 추가 제안 · 사용자 지정 2026-12-04): 마이클래스 '마이 스킬 전체'와 같은 화면 부품 · 간격 · 크기(.msg.msa — 가운데 960 · 뒤로 · 제목 · 설명 · 필터 줄 · 요약 줄 · 3열 목록).
+   ‹ 검색 결과 = 그 검색 결과의 보던 자리로. 로그인하면 필터 [전체] [보유 스킬](= 내가 가진 스킬만, 없으면 결과 없음 안내) + '보유 스킬 N / 전체'. 줄 = 통합검색과 같음(모두 색 + 나의 스킬 포인트). 누르면 오른쪽 정보 패널 */
+function renderSrSkills(q) {
+  S.q = q; S.srRet = q;
+  { const g = document.getElementById('gq'); if (g && document.activeElement !== g) { g.value = q; g.closest('.tsearch')?.classList.toggle('has-v', !!q); } }
+  srLkReset(q); const D = S.auth ? msaData('전체') : null, all = srSkills(q, D), crs = srSkCareers(all), cK = crs.some(([k]) => k === S.srCr) ? S.srCr : '', pool = cK ? new Set(careerOf(cK).pool) : null;
+  const byCr = pool ? all.filter(s => pool.has(s.k)) : all, lkN = byCr.filter(s => S.liked.has(s.k)).length, base = D && S.srLk ? byCr.filter(s => S.liked.has(s.k)) : byCr, mine = D ? base.filter(s => D.own.has(s.k)) : [], own = !!(D && S.srOwn), list = own ? mine : base;
+  const sel = `<div class="srs-cr"><button type="button" class="srs-cb" data-srcr aria-haspopup="listbox" aria-expanded="false" aria-controls="srcrL" aria-label="커리어로 나눠 보기: ${cK ? esc(cK) : '모든 커리어'}">${srCrIc(cK)}<span class="srs-cl">${cK ? esc(cK) : '모든 커리어'}</span>${I.down}</button><ul class="srs-m" id="srcrL" role="listbox" aria-label="커리어로 나눠 보기" hidden>${[['', all.length], ...crs].map(([k, n]) => `<li role="option" class="srs-o${k === cK ? ' on' : ''}" data-srco="${esc(k)}" aria-selected="${k === cK}" tabindex="-1">${srCrIc(k)}<span class="srs-on">${k ? esc(k) : '모든 커리어'}</span><b class="srs-oc num">${n}</b><i class="srs-ock" aria-hidden="true">${I.check}</i></li>`).join('')}</ul></div>`;   // 나열된 스킬을 커리어로 나눠 보기(사용자 지정 2026-12-04) — 브라우저 기본 셀렉트 대신 디자인된 드롭다운(같은 날 사용자 지정): 커리어 아이콘 · 이름 · 스킬 수 · 고른 것 체크
+  view.innerHTML = `<article class="msg msa srs"><a class="msg-back" href="#search/${encodeURIComponent(q)}">${I.left}<span>검색 결과</span></a>
+    <h1>‘${esc(q)}’ 스킬</h1><p class="mbq-d">${D ? `‘${esc(q)}’${josa(q, '으로', '로')} 찾은 스킬과 내가 쌓은 포인트예요. 보유 스킬만 골라 볼 수 있어요.` : `‘${esc(q)}’${josa(q, '으로', '로')} 찾은 스킬과 학습으로 쌓을 수 있는 포인트예요.`}</p>
+    <div class="msa-f">${D ? `<div class="pills">${[['전체', false], ['보유 스킬', true]].map(([t, v]) => `<button class="pill ${own === v ? 'on' : ''}" data-srf="${v ? 1 : 0}">${PT(t)}</button>`).join('')}</div>` : ''}${sel}</div>
+    <div class="msa-hd"><p class="msa-sum">${cK ? `<span class="srs-ck">${esc(cK)}</span>` : ''}${D ? `보유 스킬 <b class="num">${mine.length}</b><span class="num msa-of"><i>/</i>${base.length}</span>` : `스킬 <b class="num">${base.length}</b>`}</p>${D ? srLkF(lkN) : ''}</div>
+    ${list.length ? `<div class="msa-l sr-l">${list.map(s => srSkRow(s, D)).join('')}</div>` : NORES()}</article>`;
+  view.querySelectorAll('[data-srf]').forEach(b => b.onclick = () => { S.srOwn = b.dataset.srf === '1'; const y = mainEl.scrollTop; renderSrSkills(q); mainEl.scrollTop = y; view.querySelector(`[data-srf="${b.dataset.srf}"]`)?.focus(); });
+  view.querySelector('[data-srlkf]')?.addEventListener('click', () => { S.srLk = !S.srLk; const y = mainEl.scrollTop; renderSrSkills(q); mainEl.scrollTop = y; view.querySelector('[data-srlkf]')?.focus(); });
+  srCrDd(view.querySelector('.srs-cr'), k => { S.srCr = k; const y = mainEl.scrollTop; renderSrSkills(q); mainEl.scrollTop = y; view.querySelector('[data-srcr]')?.focus(); });
+  pkOnSync();
+}
+/* 커리어 고르기 드롭다운(사용자 지정 2026-12-04 — 브라우저 기본 셀렉트 대신): 버튼(아이콘 · 고른 커리어 · ⌄) + 목록(커리어 아이콘 · 이름 · 스킬 수 · 고른 것 체크).
+   열면 고른 줄로 포커스 · ↑↓ Home End 옮김 · Enter Space 고름 · Esc 닫고 버튼으로(뒤 정보 패널은 그대로) · Tab · 바깥 누름 닫음 */
+const srCrIc = k => k ? `<span class="srs-oi">${CI(k, 18)}</span>` : `<span class="srs-oi all">${I.grid}</span>`;
+const srCrDd = (w, pick) => { const b = w.querySelector('[data-srcr]'), m = w.querySelector('.srs-m'), os = [...m.querySelectorAll('[role="option"]')];
+  const out = e => { if (!w.contains(e.target)) set(false); };
+  const set = (open, foc) => { m.hidden = !open; w.classList.toggle('on', open); b.setAttribute('aria-expanded', open);
+    if (open) { const o = os.find(x => x.classList.contains('on')) || os[0]; o.focus({ preventScroll: true }); o.scrollIntoView({ block: 'nearest' }); document.addEventListener('pointerdown', out, true); }
+    else { document.removeEventListener('pointerdown', out, true); if (foc) b.focus(); } };
+  b.onclick = () => set(m.hidden);
+  b.onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); set(true); } };
+  m.onclick = e => { const o = e.target.closest('[role="option"]'); if (!o) return; set(false, true); if (!o.classList.contains('on')) pick(o.dataset.srco); };
+  m.onkeydown = e => { const i = os.indexOf(document.activeElement), go = j => { e.preventDefault(); os[(j + os.length) % os.length].focus(); };
+    if (e.key === 'ArrowDown') go(i + 1); else if (e.key === 'ArrowUp') go(i - 1); else if (e.key === 'Home') go(0); else if (e.key === 'End') go(os.length - 1);
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); os[i]?.click(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); set(false, true); }
+    else if (e.key === 'Tab') set(false); };
+};
+/* 셀렉트 고르기 = 나열된 스킬이 필요한 커리어(마이커리어 먼저, 그다음 겹치는 스킬 많은 순) · (N) = 그 커리어에 드는 스킬 수 */
+const srSkCareers = all => { const ks = new Set(all.map(s => s.k)), mine = new Set(S.auth ? S.careers : []);
+  return CAREERS.map(c => [c.k, c.pool.filter(k => ks.has(k)).length]).filter(([, n]) => n).sort((a, b) => (mine.has(b[0]) - mine.has(a[0])) || b[1] - a[1] || a[0].localeCompare(b[0], 'ko')); };
+/* 통합검색 커리어 전체보기(#srcareers/검색어 — 사용자 지정 2026-12-04): 스킬 전체보기와 같은 화면 부품(.msg.msa — 가운데 960 · ‹ 검색 결과 · 제목 · 설명 · 요약 줄 · 커리어 박스 3 · 2 · 1열).
+   ‹ 검색 결과 = 그 검색 결과의 보던 자리로(브라우저 뒤로도 같음). 박스를 누르면 오른쪽 정보 패널 */
+function renderSrCareers(q) {
+  S.q = q; S.srRet = q;
+  { const g = document.getElementById('gq'); if (g && document.activeElement !== g) { g.value = q; g.closest('.tsearch')?.classList.toggle('has-v', !!q); } }
+  const cr = srCareers(q), mine = new Set(S.auth ? S.careers : []); cr.sort((a, b) => mine.has(b.k) - mine.has(a.k));
+  view.innerHTML = `<article class="msg msa srs src"><a class="msg-back" href="#search/${encodeURIComponent(q)}">${I.left}<span>검색 결과</span></a>
+    <h1>‘${esc(q)}’ 커리어</h1><p class="mbq-d">‘${esc(q)}’${josa(q, '으로', '로')} 찾은 커리어와 필요한 스킬이에요.</p>
+    <div class="msa-hd"><p class="msa-sum">커리어 <b class="num">${cr.length.toLocaleString()}</b></p></div>
+    ${cr.length ? `<div class="msa-l sr-l sr-cl">${cr.map(c => srCrRow(c)).join('')}</div>` : NORES()}</article>`;
+  pkOnSync();
 }
 const MC_TABS = ['학습 중', '학습 완료', '관심 목록', '증명서'];
 const mcData = (T, fresh) => ({ '학습 중': fresh ? [] : [['HLSP91107', 45], ['HLAP21002', 12], ['HLAP01419', 27], ['HLSP28153', 61]], '학습 완료': fresh ? [] : [['HLSP78181', 100], ['HLSP38380', 100], ['HLAP08209', 100]], '관심 목록': [...S.saved].map(cd => [cd, 0]), '증명서': fresh ? [] : [['HLSP78181', 100], ['HLSP38380', 100]] }[T]);
@@ -2559,14 +2639,14 @@ const rsGo = () => { const L = S.lg; return L.step === 'cv1' && L.cv.pick === 'o
 const cvMail = () => { const C = S.lg.cv; return C.pick === 'old' ? C.mail : C.email.trim(); };
 const cvCan = () => { const C = S.lg.cv; return !!C && (C.pick === 'old' ? C.avail : rsMailOk(C.email) && C.email.trim().toLowerCase() !== C.dup); };
 const cvStep = n => `<p class="cv-step">이메일 계정으로 전환<span>${n} / 3</span></p>`;   // ① 이메일(고르기 · 인증) ② 비밀번호 ③ 약관
-function rsSend(R = S.lg.rs) { R.code = ''; R.tries = 0; R.exp = Date.now() + 180000; R.cool = Date.now() + 60000; }   // 보내기 · 다시 보내기
+function rsSend(R = S.lg.rs) { R.code = ''; R.tries = 0; R.lock = null; R.exp = Date.now() + 180000; R.cool = Date.now() + 60000; }   // 보내기 · 다시 보내기
 const rsPwField = (k, lab, ph, extra) => `<div class="lg-f cur lg-pw"><small id="rsLab-${k}">${lab}</small><div class="lg-nrow"><input data-rs="${k}" type="password" maxlength="32" autocomplete="new-password" aria-labelledby="rsLab-${k}" placeholder="${ph}" value="${esc(S.lg.rs[k])}"><button type="button" class="lg-eye" data-lgeye aria-label="비밀번호 보기" aria-pressed="false">${LG_EYE[0]}</button><button type="button" class="lg-clr" data-lgclr aria-label="${lab} 지우기" ${S.lg.rs[k] ? '' : 'hidden'}>${LG_CLR}</button></div>${extra}</div>`;
 function rsDraw(el, focus) {
   const L = S.lg; if (!L.rs) L.rs = rsFreshR(L); if (!L.fd) L.fd = fdFresh();
   const R = L.rs, F = L.fd, C = L.cv, O = L.step === 'verify' ? L.jv : L.step === 'cv2' ? C : R, st = RS_STEP[L.step];   // O = 인증번호 상태(가입 인증 · 재설정 · 전환)
   const otp = (mail, to, login) => `<div class="lg-fs"><div class="lg-f cur rs-code"><small id="rsCodeLab">인증번호</small>
         <div class="rs-otp" role="group" aria-labelledby="rsCodeLab">${[0, 1, 2, 3, 4, 5].map(i => `<input class="rs-c" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="${i ? 'off' : 'one-time-code'}" aria-label="인증번호 ${i + 1}번째 자리">`).join('')}</div>
-        <div class="rs-meta"><span class="rs-time" id="rsTime" aria-live="off"></span><button type="button" class="rs-resend" id="rsResend"></button></div>
+        <div class="rs-meta"><span class="rs-tl"><span class="rs-time" id="rsTime" aria-live="off"></span><button type="button" class="rs-again" id="rsAgain" hidden>${I.reset}인증번호 다시 받기</button></span><button type="button" class="rs-resend" id="rsResend"></button></div>
         <p class="lg-err" id="rsErr" role="alert" hidden></p></div>
       <label class="lg-f prev" data-rsto="${to}"><small>이메일</small><input readonly tabindex="-1" type="text" value="${esc(mail)}"></label></div>
       ${login ? '<div class="lg-sub"><button type="button" class="lg-lnk" data-rslogin>로그인으로</button></div>' : ''}`;
@@ -2659,12 +2739,16 @@ function rsDraw(el, focus) {
   if (L.step === 'rs2' || L.step === 'verify' || L.step === 'cv2') {
     const cs = [...el.querySelectorAll('.rs-c')], tm = document.getElementById('rsTime'), rb = document.getElementById('rsResend');
     const fill = (from, digits) => { digits.split('').slice(0, 6 - from).forEach((d, j) => { cs[from + j].value = d; }); const n = Math.min(from + digits.length, 5); cs[n].focus(); check(); };
-    const lock = (t) => { cs.forEach(c => { c.disabled = true; }); showErr(true, t); };
+    // 2026-12-04: 시간이 지나거나 5번 틀리면 = 칸 잠금 + 빨간 안내 한 줄 + 시간(00:00) 옆 고스트 버튼 [인증번호 다시 받기](재발송 대기 없이 바로 — 지금 인증번호는 더 쓸 수 없음). 큰 안내 상자는 과해서 뺌(사용자 지정)
+    const ag = document.getElementById('rsAgain');
+    const LOCK = { time: '인증 시간이 지났어요. 인증번호를 다시 받아 주세요.', tries: '인증번호를 5번 틀렸어요. 인증번호를 다시 받아 주세요.' };
+    const lock = (k, move) => { const had = cs.includes(document.activeElement); O.lock = k; cs.forEach(c => { c.value = ''; c.disabled = true; }); showErr(true, LOCK[k]); tm.textContent = '00:00'; tm.classList.add('low'); rb.hidden = true; ag.hidden = false; if (move !== false && had) ag.focus(); };
+    ag.onclick = () => { rsSend(O); cs.forEach(c => { c.value = ''; c.disabled = false; }); ag.hidden = true; rb.hidden = false; showErr(false); toast('인증번호를 다시 보냈어요.'); tick(); cs[0].focus(); };
     const check = () => {
       const v = cs.map(c => c.value).join(''); if (v.length < 6) return;
       if (v !== '000000') { clearInterval(RS_T); if (L.step === 'verify') { L.jvMail = L.email.trim().toLowerCase(); L.step = 'newpw'; L.pw = ''; } else if (L.step === 'cv2') { C.ok = C.sent; R.np = R.np2 = ''; L.step = 'cv3'; } else L.step = 'rs3'; return lgDraw(); }
       O.tries++; cs.forEach(c => { c.value = ''; });
-      if (O.tries >= 5) return lock('인증 시도를 5회 초과했어요. 인증번호를 다시 받아 주세요.');
+      if (O.tries >= 5) return lock('tries');
       showErr(true, `인증번호가 올바르지 않아요. (${O.tries}/5)`); cs[0].focus();
     };
     cs.forEach((c, i) => {
@@ -2679,13 +2763,15 @@ function rsDraw(el, focus) {
     });
     const tick = () => {
       if (!document.body.contains(tm)) return clearInterval(RS_T);
+      if (O.lock) return;
       const left = Math.max(0, Math.ceil((O.exp - Date.now()) / 1000)), cool = Math.max(0, Math.ceil((O.cool - Date.now()) / 1000));
       tm.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`; tm.classList.toggle('low', left <= 30);
       rb.disabled = cool > 0; rb.textContent = cool > 0 ? `재발송 대기(${cool}초)` : '재발송';
-      if (!left && !cs[0].disabled) lock('인증 시간이 지났어요. 인증번호를 다시 받아 주세요.');
+      if (!left) lock('time');
     };
     rb.onclick = () => { if (rb.disabled) return; rsSend(O); cs.forEach(c => { c.value = ''; c.disabled = false; }); showErr(false); toast('인증번호를 다시 보냈어요.'); tick(); cs[0].focus(); };
-    tick(); RS_T = setInterval(tick, 1000);
+    if (O.lock || O.tries >= 5) lock(O.lock || 'tries', false); else tick();
+    RS_T = setInterval(tick, 1000);
   }
   el.onclick = e => {
     if (e.target.closest('[data-lgback]')) { clearInterval(RS_T); if (L.step === 'cv1') return cvExit(); L.step = st.tab ? (L.rsFrom || 'pw') : st.back; if (L.step === 'pw') L.pw = ''; return lgDraw(); }
@@ -2699,7 +2785,7 @@ function rsDraw(el, focus) {
     if (e.target.closest('[data-rslogin]')) { clearInterval(RS_T); L.step = 'pw'; L.pw = ''; return lgDraw(); }
   };
   relock();
-  if (focus !== false) requestAnimationFrame(() => { const f = el.querySelector('.rs-c, [data-rs], [data-fd], [data-cv]'); if (f) { f.focus(); if (f.dataset.rs || f.dataset.fd || f.dataset.cv) { const n = f.value.length; try { f.setSelectionRange(n, n); } catch (x) {} } } else if (nb) nb.focus(); });
+  if (focus !== false) requestAnimationFrame(() => { const f = el.querySelector('.rs-c:not(:disabled), [data-rs], [data-fd], [data-cv]') || el.querySelector('#rsAgain:not([hidden])'); if (f) { f.focus(); if (f.dataset.rs || f.dataset.fd || f.dataset.cv) { const n = f.value.length; try { f.setSelectionRange(n, n); } catch (x) {} } } else if (nb) nb.focus(); });
 }
 // 버튼을 누르면 잠깐 잠금(로딩 · 연타 방지) → 끝나면 되돌림
 function rsBusy(on, label) {
@@ -2809,21 +2895,21 @@ const SUGGEST = ['팀장', '데이터 분석가', '서비스 기획자', '퍼포
 function renderMyCareer() {   // V5 4차: 마이커리어는 하나만 고름(사용자 지정, 전에는 최대 3개 + 1·2·3 자리 표시)
   if (S.careers.length > 1) S.careers = S.careers.slice(0, 1);
   view.innerHTML = authShell(2, `<h1>목표로 할<br>마이커리어를 골라 주세요</h1><p class="sub">고른 커리어에 맞춰 스킬 갤럭시와 추천이 만들어져요.</p>
-    <label class="srch">${I.search}<input id="cq" placeholder="커리어·직무·스킬로 검색" value="${esc(S.lq)}" autocomplete="off"></label><div id="sugg"></div>
+    <label class="srch">${I.search}<input id="cq" placeholder="커리어·직무·스킬로 검색" value="${esc(S.cq || '')}" autocomplete="off"></label><div id="sugg"></div>
     <div class="au-row"><a class="btn au-sub" href="#onboard">이전</a><button class="btn au-go" id="cGo">내 갤럭시 만들기</button></div>`);
   const inp = document.getElementById('cq');
-  inp.oninput = () => { S.lq = inp.value; careerParts(); };
+  inp.oninput = () => { S.cq = inp.value; careerParts(); };   // V5 4차: 콘텐츠 목록 검색어(S.lq)와 따로 — 목록 검색어를 남기면서 커리어 고르기 검색칸에 넘어가던 것 막음
   document.getElementById('cGo').onclick = () => { S.fresh = true; S.later = false; S.joined = false; go('building'); };
   careerParts();
 }
 /* 목록이 길면 커리어 구역 안에서만 스크롤 — 위 · 아래로 더 있을 때만 그쪽 끝을 그라데이션으로 흐리게(.ft · .fb), 스크롤 막대는 마우스를 올릴 때만 */
 const scrollFade = el => { const f = () => { el.classList.toggle('sf-t', el.scrollTop > 2); el.classList.toggle('sf-b', el.scrollTop + el.clientHeight < el.scrollHeight - 2); }; el.onscroll = f; f(); };   // 클래스 이름 .ft · .fb → .sf-t · .sf-b(푸터 .ft 스타일 — 위 여백 64 · 윗선 — 이 함께 붙어 스크롤하면 목록이 밀리던 버그, 2026-12-04)
 function careerParts() {
-  const q = S.lq.trim(), pick = S.careers[0] || '';
+  const q = (S.cq || '').trim(), pick = S.careers[0] || '';
   let list = q ? CAREERS.filter(c => c.k.includes(q) || c.fam.includes(q) || c.pool.some(k => k.includes(q))) : SUGGEST.map(careerOf).filter(Boolean);
   if (pick && !list.some(c => c.k === pick)) { const c = careerOf(pick); if (c) list = [c, ...list]; }   // 고른 커리어는 검색 결과에 없어도 맨 앞에 보여 줌
   const box = document.getElementById('sugg'), go = document.getElementById('cGo');
-  box.innerHTML = list.length ? `<div class="sugg" role="group" aria-label="마이커리어">${list.map(c => { const on = pick === c.k; return `<button type="button" class="${on ? 'on' : ''}" data-k="${esc(c.k)}" aria-pressed="${on}">${CI(c.tags[0], 18)}${esc(c.k)}<i>${esc(c.fam)}</i></button>`; }).join('')}</div>` : `<div class="empty">'${esc(q)}'에 맞는 커리어가 없어요.</div>`;
+  box.innerHTML = list.length ? `<div class="sugg" role="group" aria-label="마이커리어">${list.map(c => { const on = pick === c.k; return `<button type="button" class="${on ? 'on' : ''}" data-k="${esc(c.k)}" aria-pressed="${on}">${CI(c.tags[0], 18)}${esc(c.k)}<i>${esc(c.fam)}</i></button>`; }).join('')}</div>` : NORES('sm');
   go.disabled = !pick;
   const sg = box.querySelector('.sugg'); if (!sg) return;
   scrollFade(sg);
@@ -2886,13 +2972,13 @@ function peekContent(cd) {   // 108차: 크게 보기(상세 화면)의 내용�
     <div class="pk-act"><button class="btn line hb ${S.saved.has(cd) ? 'on' : ''}" data-save="${cd}" aria-label="관심 목록">${I.heart}</button><button class="btn ink" data-apply>${S.auth ? '수강 신청하기' : '로그인하고 신청하기'}</button></div>`;
 }
 /* 101차: 정보 패널(스킬 · 커리어) 윗부분 = 갤럭시 오른쪽 패널 윗부분과 같은 모양의 라이트 버전 — 아이콘 상자 56 + 이름 24 + 보조 글 / 하트 · 설명 한 문단 · 큰 숫자 칸 두 개 */
-const pkTop = ({ ico, name, sub, save, on, lab, desc, stats }) => `<div class="pk-top"><div class="pk-hd"><div class="pk-ico">${ico}</div><div class="pk-nm"><h3 class="pk-t">${esc(name)}</h3><div class="pk-sub">${esc(sub)}</div></div>
-    <button class="pk-heart ${on ? 'on' : ''}" data-save="${esc(save)}" aria-pressed="${on}" aria-label="${lab}${on ? '에서 빼기' : '로 담기'}">${I.heart}</button></div>
+const pkTop = ({ ico, c, name, sub, save, on, lab, desc, stats }) => `<div class="pk-top"><div class="pk-hd"><div class="pk-ico"${c ? ` style="--c:${c}"` : ''}>${ico}</div><div class="pk-nm"><h3 class="pk-t">${esc(name)}</h3><div class="pk-sub">${esc(sub)}</div></div>
+    ${save ? `<button class="pk-heart ${on ? 'on' : ''}" data-save="${esc(save)}" aria-pressed="${on}" aria-label="${lab}${on ? '에서 빼기' : '로 담기'}">${I.heart}</button>` : ''}</div>
     <p class="pk-desc">${esc(desc)}</p><dl class="pk-stats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`;
 function peekSkill(k) {
   const s = skillOf(k); if (!s) return '';
   const crs = CAREERS.filter(c => c.pool.includes(s.k)), cs = skillContents(s.k, 3);
-  return `${pkTop({ ico: FI(s.g, 34), name: s.k, sub: `스킬 · ${s.fam}`, save: 's:' + s.k, on: S.liked.has(s.k), lab: '관심 스킬',
+  return `${pkTop({ ico: FI(s.g, 34), c: FAM_COLOR[s.g] || '#6B7280', name: s.k, sub: `스킬 · ${s.fam}`, save: 's:' + s.k, on: S.liked.has(s.k), lab: '관심 스킬',
       desc: `${s.k}${josa(s.k, '은', '는')} ${s.fam} 영역의 스킬이에요. 업무에서 쓰면 판단이 빨라지고, 팀과 결과를 맞추기 쉬워져요.`,
       stats: [['스킬 보유자', `${(hash(s.k) % 900 + 120).toLocaleString()}명`], ['연관 콘텐츠', `${countFor(s.k).toLocaleString()}개`]] })}
     ${crs.length ? `<div class="pk-s"><div class="lbl">이 스킬을 쓰는 커리어</div><div class="chips">${crs.slice(0, 6).map(c => `<button class="pill sm" data-peek="careers/${encodeURIComponent(c.k)}">${esc(c.k)}</button>`).join('')}</div></div>` : ''}
@@ -2902,17 +2988,17 @@ function peekSkill(k) {
 function peekCareer(k) {
   const c = careerOf(k); if (!c) return '';
   const cs = match([c.k, ...c.pool.slice(0, 4)], 3), mine = S.careers.includes(c.k);
-  return `${pkTop({ ico: CIM(34), name: c.k, sub: `커리어 · ${c.fam}`, save: 'k:' + c.k, on: mine, lab: '마이커리어',
+  return `${pkTop({ ico: CIM(34), c: DOMC.career, name: c.k, sub: `커리어 · ${c.fam}`,   // 2026-12-04: 커리어 패널은 머리 오른쪽 핀(즐겨찾기) 없음 — 담기는 아래 [마이커리어로 담기]만(사용자 지정)
       desc: `${c.pool.slice(0, 3).join(', ')} 같은 스킬로 ${c.fam} 업무를 이끄는 커리어예요.`,
       stats: [['커리어 보유자', `${(hash(c.k) % 5000 + 800).toLocaleString()}명`], ['필요 스킬', `${c.pool.length}개`]] })}
     <div class="pk-s"><div class="lbl">필요 스킬</div><div class="pk-tags">${c.pool.map(x => skTagBtn(x)).join('')}</div></div>
     <div class="pk-s"><div class="lbl">이 커리어에서 많이 학습하는 콘텐츠</div>${cs.map(pkMini).join('')}</div>
-    <div class="pk-act"><button class="btn ${mine ? 'line' : 'ink'}" data-save="k:${esc(c.k)}">${mine ? '마이커리어에 담겨 있어요' : '마이커리어로 담기'}</button></div>`;
+    <div class="pk-act">${mine ? '<button class="btn line" disabled>나의 마이커리어예요</button>' : `<button class="btn ink" data-save="k:${esc(c.k)}">${S.auth && S.careers.length ? '마이커리어로 바꾸기' : '마이커리어로 정하기'}</button>`}</div>`;   // 2026-12-04: 마이커리어는 늘 한 개(사용자 지정) — 담기(최대 3 · 빼기) 대신 정하기 / 바꾸기, 지금 커리어는 빼지 않음
 }
 /* 47차: 정보 패널의 스킬 목록 — 마이 대시보드 '마이 스킬'과 같은 모양(분야 입체 아이콘 + 이름, 2열, 상자 없음), 글자는 15px로 조금 크게. 누르면 그 스킬 패널로 */
 const skLink = (k, tail = '') => { const s = skillOf(k), g = s ? s.g : 'plus'; return `<a class="msk on" title="${esc(k)}" href="#skills/${encodeURIComponent(k)}">${FI(g, 20)}<span>${esc(k)}</span>${tail}</a>`; };   // 48차: 상세 페이지용(누르면 스킬 상세로)
 const skTagBtn = (k, pt) => { const s = skillOf(k), g = s ? s.g : 'plus'; return `<button type="button" class="sk-tag" style="--c:${FAM_COLOR[g] || '#6B7280'}" ${s ? `data-peek="skills/${encodeURIComponent(k)}"` : ''}>${FI(g, 14)}${esc(k)}${pt ? `<small>+${pt}pt</small>` : ''}</button>`; };   // 49차: 콘텐츠 정보 패널의 스킬 = 커리어 카드 연관 스킬 태그와 같은 모양(누르면 그 스킬 패널로)
-const skTagLink = (k, pt) => { const s = skillOf(k), g = s ? s.g : 'plus'; return `<a class="sk-tag lg" style="--c:${FAM_COLOR[g] || '#6B7280'}" href="#skills/${encodeURIComponent(k)}">${FI(g, 22)}${esc(k)}${pt ? `<small>+${pt}pt</small>` : ''}</a>`; };   // 108차: 상세 화면용 — 정보 패널 스킬 태그(skTagBtn)의 큰 버전
+const skTagLink = (k, pt) => { const s = skillOf(k), g = s ? s.g : 'plus'; return `<button type="button" class="sk-tag lg" style="--c:${FAM_COLOR[g] || '#6B7280'}" ${s ? `data-pkey="skills/${encodeURIComponent(k)}"` : ''}>${FI(g, 22)}${esc(k)}${pt ? `<small>+${pt}pt</small>` : ''}</button>`; };   // V5 4차: 누르면 스킬 상세(쓰지 않음) 대신 오른쪽 정보 패널(마이 스킬과 같은 data-pkey)   // 108차: 상세 화면용 — 정보 패널 스킬 태그(skTagBtn)의 큰 버전
 const pkSk = (k, tail = '') => { const s = skillOf(k), g = s ? s.g : 'plus'; return `<button type="button" class="msk on" title="${esc(k)}" ${s ? `data-peek="skills/${encodeURIComponent(k)}"` : ''}>${FI(g, 20)}<span>${esc(k)}</span>${tail}</button>`; };
 function peekBody(key) {
   const [t, ...r] = key.split('/'), a = decodeURIComponent(r.join('/'));
@@ -2920,7 +3006,7 @@ function peekBody(key) {
 }
 function peekDraw() {
   const { sec, keys, i, key } = PK, pk = sec.querySelector(':scope > .peek');
-  pk.innerHTML = `<div class="pk-h">${PK.hist && PK.hist.length ? `<button class="pk-nav pk-back" data-pk="back" title="이전 정보로" aria-label="이전 정보로 돌아가기">${I.left}</button>` : ''}<button class="pk-gx" data-pk="gx" aria-label="갤럭시에서 이 항목을 가운데에 두고 보기">${I.galaxy}<span>갤럭시에서 보기</span></button><span class="sp"></span><button class="pk-nav" data-pk="full" title="상세 페이지로 크게 보기" aria-label="상세 페이지로 크게 보기">${I.expand}</button><button class="pk-nav" data-pk="x" aria-label="닫기">${I.close}</button></div><div class="pk-b">${peekBody(key)}</div>`;
+  pk.innerHTML = `<div class="pk-h">${PK.hist && PK.hist.length ? `<button class="pk-nav pk-back" data-pk="back" title="이전 정보로" aria-label="이전 정보로 돌아가기">${I.left}</button>` : ''}<button class="pk-gx" data-pk="gx" aria-label="갤럭시에서 이 항목을 가운데에 두고 보기">${I.galaxy}<span>갤럭시에서 보기</span></button><span class="sp"></span>${key.startsWith('c/') ? `<button class="pk-nav" data-pk="full" title="상세 페이지로 크게 보기" aria-label="상세 페이지로 크게 보기">${I.expand}</button>` : ''}<button class="pk-nav" data-pk="x" aria-label="닫기">${I.close}</button></div><div class="pk-b">${peekBody(key)}</div>`;
   const act = pk.querySelector('.pk-b .pk-act'); if (act) { const f = act.cloneNode(true); f.classList.add('pk-foot'); pk.appendChild(f); }   // 하트·수강 신청은 패널 아래에 고정
   pk.scrollTop = 0;
   const pb = pk.querySelector('.pk-b'); if (pb) pb.onscroll = () => pk.classList.toggle('scrolled', pb.scrollTop > 4);
@@ -2931,7 +3017,8 @@ function peekDraw() {
   if (cur) { cur.classList.add('on'); const tr = cur.closest('.rail-track'); if (tr) { railFit(tr); tr.parentElement.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } else cur.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); }   // 레일 안 카드 = 가로는 카드 시작에 바로 맞추고 위아래만 레일 묶음 기준으로 부드럽게(카드의 부드러운 스크롤이 움직이는 중 위치로 가로 목표를 잡아 잘린 카드가 보이던 것)
 }
 const onHome = () => ['home', 'guest'].includes(current[0]) || ['home', 'guest'].includes((location.hash.slice(1) || 'guest').split('/')[0]);   // 32차: 홈(로그인 전·후)에서는 정보 패널을 쓰지 않음 — 카드는 무조건 상세로
-const PK_RZ = ['contents', 'skills', 'careers', 'dashboard', 'myskills'];   // 61차: 정보 패널 너비 조절 손잡이가 나오는 목록 — 마이클래스 · 마이 스킬 전체도(V5 정보 패널은 어디서든 같은 방식, 2026-12-04)
+const PK_RZ = ['contents', 'skills', 'careers', 'dashboard', 'myskills', 'search', 'srskills', 'srcareers'];   // V5 4차: 통합검색 결과도(사용자 지정 2026-12-04) — 이 손잡이(.pk-rz)를 '리사이즈 핸들'이라 부름
+   // 61차: 정보 패널 너비 조절 손잡이가 나오는 목록 — 마이클래스 · 마이 스킬 전체도(V5 정보 패널은 어디서든 같은 방식, 2026-12-04)
 /* 마이클래스 · 마이 스킬 전체의 스킬(사용자 지정 2026-12-04) = 목록 화면과 같은 오른쪽 정보 패널. 이 화면들은 카드 목록(.sec)이 아니라서
    body 아래 따로 둔 자리(#pkDock)에 패널을 열고, 동작 · 모양은 콘텐츠 목록과 똑같이 — PC = 오른쪽 둥근 상자가 밀고 들어오고 본문은 그 왼쪽으로 다시 배치
    (마이 스킬 전체 = 목록 칸 수가 줄고, 마이클래스 = 폭이 모자라면 학습 현황이 아래로 내려가는 한 줄 배치) + 너비 조절 손잡이 · 태블릿 = 오른쪽 서랍 · 모바일 = 아래 시트(사용자 지정 2026-12-04 — 덮는 방식 쓰지 않음).
@@ -2941,16 +3028,16 @@ const pkKeys = () => [...document.querySelectorAll('[data-pkey]')].filter(x => x
 function pkOnSync() {
   const on = PK && PK.sec.id === 'pkDock' ? PK.key : null;
   if (on) { PK.keys = pkKeys(); PK.i = PK.keys.indexOf(on); }
-  document.querySelectorAll('[data-pkey]').forEach(x => x.classList.toggle('pk-on', x.dataset.pkey === on));
+  document.querySelectorAll('[data-pkey]').forEach(x => { x.classList.toggle('pk-on', x.dataset.pkey === on); if (x.classList.contains('card')) x.classList.toggle('on', x.dataset.pkey === on); });   // 카드는 목록 카드의 고른 표시(.on)와 같게
 }
 function pkOpenKey(k) {
-  if (vp() === 'mo' && S.dov) { go(k); return; }   // 모바일 서랍 속 마이클래스 = 바로 상세
+  if (vp() === 'mo' && S.dov) dovSet(false);   // 모바일 서랍 속 마이클래스 = 서랍을 닫고 아래 시트(V5 4차 — 전에는 스킬 상세 화면으로 갔음, 상세는 쓰지 않음)
   const d = pkDock();
   if (PK && PK.sec === d && PK.key === k && d.classList.contains('peeking')) { closePeek(d); return; }   // 같은 스킬 다시 누르면 닫힘(목록 카드와 같음)
   openPeek(d, k);
 }
 function openPeek(sec, key) {
-  if (onHome()) { go(key); return; }
+  if (onHome() && sec.id !== 'pkDock') { go(key); return; }   // 홈 카드 목록은 상세로 — 자리가 따로인 패널(#pkDock: 검색 자동완성 스킬 · 커리어 등)은 홈에서도 패널
   const dock = sec.id === 'pkDock';
   document.querySelectorAll('.sec.peeking').forEach(x => { if (x !== sec) closePeek(x); });
   if (!sec.querySelector(':scope > .sec-main')) {
@@ -2958,12 +3045,13 @@ function openPeek(sec, key) {
     while (sec.firstChild) m.appendChild(sec.firstChild);
     const pk = document.createElement('aside'); pk.className = 'peek'; pk.setAttribute('aria-label', '선택한 항목 정보');
     sec.append(m, pk); sec.classList.add('pk-ready');
-    if (PK_RZ.includes(current[0])) {   // 58차: 목록 · 패널 너비 조절 손잡이는 콘텐츠 목록에서만 → 61차: 스킬 · 커리어 목록에도(조절한 너비는 세 목록이 함께 씀, 다른 화면은 기본 너비)
+    if (dock || PK_RZ.includes(current[0])) {   // 58차: 목록 · 패널 너비 조절 손잡이는 콘텐츠 목록에서만 → 61차: 스킬 · 커리어 목록에도(조절한 너비는 세 목록이 함께 씀, 다른 화면은 기본 너비)
       const rz = document.createElement('div'); rz.className = 'pk-rz'; rz.title = '끌어서 목록·패널 너비 조절'; rz.innerHTML = '<i></i>';
       sec.append(rz); if (S.pkw) { sec.style.setProperty('--pkw', S.pkw + 'px'); document.documentElement.style.setProperty('--pkw', S.pkw + 'px'); } pkResize(sec, rz);
     }
     void sec.offsetWidth;
   }
+  if (dock) sec.classList.toggle('no-rz', !PK_RZ.includes(current[0]));   // 패널 자리(#pkDock)는 화면을 옮겨도 남음 — 손잡이는 늘 만들어 두고 PK_RZ 화면에서만 보임(홈 · 콘텐츠 상세의 패널은 손잡이 없음)
   const keys = dock ? pkKeys() : [...sec.querySelectorAll('.sec-main .card[data-go]')].map(c => c.dataset.go).filter((k, j, a) => a.indexOf(k) === j);
   PK = { sec, keys, key, i: keys.indexOf(key), hist: [] };   // hist: 패널 안에서 옮겨 다닌 기록(뒤로 가기용) — 목록에서 새로 고르면 비움
   peekDraw(); pkMode(); gxWarmSoon();
@@ -3021,16 +3109,21 @@ function reflowCards(sec, change, key) {
   // 91차: 화면에 보이는 카드의 자리를 먼저 재 두고 → 여백 · 칸 수를 한 번에 바꾼 뒤 → 이전 자리에서 새 자리로 미끄러지게(FLIP). 툭툭 끊기며 다시 놓이던 것 없앰
   const vh = innerHeight, cards = wide() ? [...view.querySelectorAll('.card')].filter(c => { if (c.closest('.rail-track')) return false; const r = c.getBoundingClientRect(); return r.width && r.bottom > -40 && r.top < vh + 40; }) : [];   // 가로 레일 카드는 움직임에서 뺌 — 움직이는 중 위치로 브라우저가 자석 정렬을 다시 해 잘린 카드가 보이던 것
   const boxes = wide() && dock ? [...document.querySelectorAll('.msa-it, #dash .fd-main > *, #dash .fd2 > :not(.fd-main)')].filter(c => { const r = c.getBoundingClientRect(); return r.width && r.bottom > -40 && r.top < vh + 40; }) : [];   // 마이 스킬 전체 줄 · 마이클래스 상자 = 자리만 미끄러짐(상자는 크기 늘이기 없이)
-  const first = new Map([...cards, ...boxes].map(c => [c, c.getBoundingClientRect()]));
+  const conts = wide() && dock ? [...view.children, ...(dashEl ? dashEl.children : [])].filter(c => { const r = c.getBoundingClientRect(); return r.width && r.bottom > -40 && r.top < vh + 40; }) : [];   // 2026-12-04: 오른쪽 자리(#pkDock) 패널 = 본문 묶음(#view · 마이클래스 바로 아래 덩어리)째 미끄러짐 — 제목 · 요약 같은 목록 밖 줄이 먼저 툭 옮겨지고 목록만 뒤따라오던 어긋남 막음(#view가 가운데 정렬이든, 안의 .msg가 가운데 정렬이든)
+  const first = new Map([...cards, ...boxes, ...conts].map(c => [c, c.getBoundingClientRect()]));
   sec.classList.add('pk-snap'); mainEl.style.transition = 'none'; if (dashEl) dashEl.style.transition = 'none'; change(); fdFit(); void sec.offsetWidth;
   sec.querySelectorAll('.rail-track').forEach(railFit);   // 레일 폭이 바뀐 직후 카드 시작에 맞춤(움직임 계산 전에)
   const b = pick();
   if (b && y0 !== null) { const d = b.getBoundingClientRect().top - y0, sc = dock && document.body.classList.contains('dash-full') ? dashEl : mainEl; if (Math.abs(d) > 1) { if (sc.scrollHeight > sc.clientHeight + 1) sc.scrollTop += d; else window.scrollBy(0, d); } }
-  cards.forEach(c => { const p = first.get(c), q = c.getBoundingClientRect(); if (!q.width) return;
-    const dx = p.left - q.left, dy = p.top - q.top, sx = p.width / q.width, sy = p.height / q.height;
+  const EZ = 'cubic-bezier(.22,.9,.25,1)', off = new Map(), last = new Map([...cards, ...boxes, ...conts].map(c => [c, c.getBoundingClientRect()]));   // 새 자리는 움직임을 걸기 전에 한꺼번에 잼(묶음에 움직임을 먼저 걸면 안쪽 자리가 그만큼 틀려 보임)
+  conts.forEach(c => { const p = first.get(c), q = last.get(c), dx = p.left - q.left, dy = p.top - q.top; if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+    off.set(c, [dx, dy]); c.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 380, easing: EZ }); });
+  const rel = c => { for (const [k, v] of off) if (k.contains(c)) return v; return [0, 0]; };   // 묶음이 이미 옮겨 주는 만큼은 빼고, 안에서 다시 놓이는 만큼만 따로
+  cards.forEach(c => { const p = first.get(c), q = last.get(c); if (!q.width) return; const [ox, oy] = rel(c);
+    const dx = p.left - q.left - ox, dy = p.top - q.top - oy, sx = p.width / q.width, sy = p.height / q.height;
     if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < .01) return;
     c.animate([{ transformOrigin: '0 0', transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22,.9,.25,1)' }); });
-  boxes.forEach(c => { const p = first.get(c), q = c.getBoundingClientRect(); if (!q.width) return; const dx = p.left - q.left, dy = p.top - q.top; if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+  boxes.forEach(c => { const p = first.get(c), q = last.get(c); if (!q.width) return; const [ox, oy] = rel(c), dx = p.left - q.left - ox, dy = p.top - q.top - oy; if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
     c.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22,.9,.25,1)' }); });
   requestAnimationFrame(() => requestAnimationFrame(() => { if (dashEl) dashEl.style.transition = ''; sec.classList.remove('pk-snap'); mainEl.style.transition = ''; }));
 }
@@ -3045,7 +3138,7 @@ function closePeek(sec) {
 }
 function stepPeek(d) { if (!PK || PK.i < 0) return; const j = PK.i + d; if (j < 0 || j >= PK.keys.length) return; PK.i = j; PK.key = PK.keys[j]; peekDraw(); }
 addEventListener('keydown', e => {
-  if (!PK || !PK.sec.isConnected || e.target.closest('input,textarea')) return;
+  if (!PK || !PK.sec.isConnected || e.target.closest('input,textarea') || document.body.classList.contains('flt-lock')) return;   // 창(모달)이 떠 있으면 뒤 패널은 방향키 · Esc에 반응하지 않음
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); stepPeek(1); }
   else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); stepPeek(-1); }
   else if (e.key === 'Escape') closePeek(PK.sec);
@@ -3059,7 +3152,7 @@ function renderAll() { const [page, arg] = current; document.body.classList.togg
 function renderGalaxyPage() { view.innerHTML = ''; }
 /* 66차: 마이 대시보드 화면(#dashboard, 왼쪽 맨 위 프로필) — 마이 대시보드를 콘텐츠 칸까지 크게 펼친 모양(크게 보기와 같은 화면). 다른 메뉴로 가면 원래 대시보드로 돌아감.
    태블릿 · 모바일에는 크게 보기가 없어 마이클래스로 옮기고 대시보드 서랍을 엶 */
-function renderDashPage() { view.innerHTML = ''; if (S.craAsk) { S.craAsk = false; setTimeout(crAddOpen, 80); }   // 다이렉트 네비 '마이커리어 추가'
+function renderDashPage() { view.innerHTML = '';
   if (vp() === 'mo') { location.replace('#myclass'); setTimeout(() => { S.panel = 'dash'; renderDash(); dovSet(true); }, 0); } }   // 67차: 태블릿도 화면으로, 모바일만 마이클래스 + 서랍
 /* V5 2차: 바닥 푸터 — hu.dev.hunet.com 푸터 정보(휴넷 서비스 · 휴넷 패밀리 · 약관 · 고객행복센터 · 회사 정보 · SNS · 인증)를 V5 톤으로.
    콘텐츠 칸(.main) 맨 아래에 붙어 함께 스크롤. 갤럭시 화면 · 로그인 흐름(bare: 로그인 · 온보딩 · 마이커리어 · 준비 중)에는 없음 */
@@ -3108,7 +3201,7 @@ function ftShow(page) {
   }
 }
 
-const ROUTES = { dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, onboard: renderOnboard, mycareer: renderMyCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile, settings: renderSettings, bye: renderBye, myskills: renderMySkills };
+const ROUTES = { dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, onboard: renderOnboard, mycareer: renderMyCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), srskills: a => renderSrSkills(a || '기획'), srcareers: a => renderSrCareers(a || '기획'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile, settings: renderSettings, bye: renderBye, myskills: renderMySkills };
 /* 55차(추가 제안): 회원정보 — 마이 대시보드 '편집'에서 옴(#profile). 위 = 프로필 사진 바꾸기, 아래 = 개인정보(알림 글처럼 가운데 콘텐츠 칸).
    알림 · 보안 같은 설정은 왼쪽 메뉴 '설정'에 이미 있으니 여기서는 안내만. 값은 시안용 예시(저장하면 이 화면 · 대시보드에 반영) */
 I.camera = ic('<path d="M4 8.5h3.2l1.8-2.5h6l1.8 2.5H20V19H4z"/><circle cx="12" cy="13" r="3.4"/>', 16);
@@ -3278,7 +3371,7 @@ function renderLeave() {
     <div class="mb-fs mbq-fs"><p class="mb-l" id="lvWhyT">탈퇴 사유</p><div class="mb-whys" role="radiogroup" aria-labelledby="lvWhyT">${LV_WHY.map((t, i) => `<button type="button" class="mb-ro${L.why === i ? ' on' : ''}" role="radio" aria-checked="${L.why === i}" data-lvwhy="${i}"><i class="mb-rd" aria-hidden="true"></i>${t}</button>`).join('')}</div></div>
     <label class="mb-fs mbq-fs"><span class="mb-l">상세 의견 <small>선택</small></span><span class="lvq-ta"><textarea class="mb-ta" data-lvopn maxlength="500" rows="4" placeholder="서비스를 더 낫게 만드는 데 참고할게요" aria-describedby="lvCnt">${esc(L.opn)}</textarea><small class="lvq-cnt" id="lvCnt">${L.opn.length}/500</small></span></label>
     ${id}
-    <div class="mbq-act"><a class="btn line" href="#profile">탈퇴 안 함</a><button type="button" class="btn ink" data-lvgo${lvReady(L) ? '' : ' disabled'}>탈퇴하기</button></div></article>`;
+    <div class="mbq-act"><a class="btn line" href="#profile">취소</a><button type="button" class="btn ink" data-lvgo${lvReady(L) ? '' : ' disabled'}>탈퇴하기</button></div></article>`;
   if (L.ask) { L.ask = false; requestAnimationFrame(lvConfirm); }   // 다이렉트 네비 '최종 확인' = 그린 뒤 모달까지
 }
 const lvSync = () => { const g = document.querySelector('[data-lvgo]'); if (g) g.disabled = !lvReady(S.lv); };
@@ -3665,7 +3758,7 @@ function pfAddrModal(q = '') {
     out.innerHTML = R === null
       ? `<div class="pc-tip"><b>tip</b><p>아래와 같은 조합으로 검색하면 더 정확한 결과를 찾을 수 있어요.</p><dl><dt>도로명 + 건물번호</dt><dd>예) 디지털로 300, 판교역로 235</dd><dt>지역명(동 · 리) + 번지</dt><dd>예) 구로동 123-4, 삼평동 681</dd></dl></div>`
       : R.length ? `<p class="pc-n">검색 결과 <b>${R.length}</b>건</p><ul class="pc-l">${R.map((r, i) => `<li><button type="button" data-pcpick="${i}"><span class="pc-zip">${r[0]}</span><span class="pc-a"><em>도로명</em>${esc(r[1])}</span><span class="pc-a j"><em>지번</em>${esc(r[2])}</span></button></li>`).join('')}</ul>`
-      : `<p class="pc-none">${pfNorm(PC.q).length < 2 ? '검색어를 2자 이상 입력해 주세요.' : `‘${esc(PC.q)}’ 검색 결과가 없어요.<br>도로명, 건물번호, 동 이름을 다시 확인해 주세요.`}</p>`;
+      : pfNorm(PC.q).length < 2 ? '<p class="pc-none">검색어를 2자 이상 입력해 주세요.</p>' : NORES('sm');   // 결과 없음 = 어디서나 같은 안내(V5 4차)
   };
   const run = () => { PC.q = inp.value.trim(); PC.res = PC.q ? pfFind(PC.q) : null; draw(); };
   const key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
@@ -3967,9 +4060,11 @@ function render() {
   const wasAuth = S.auth;
   if (page === 'guest' || page === 'login') S.auth = false;
   if ((wasAuth && !S.auth) || (page === 'galaxy' && !S.auth && current[0] !== 'galaxy' && !S.gxFocus)) { S.gxIntroDone = false; S.gxGoal = null; try { localStorage.removeItem(GX_LAST_K); } catch (e) {} }   // 110차: 로그아웃하거나 로그인 전 상태로 갤럭시 화면에 들어오면 늘 이용 안내(온보딩)부터('갤럭시에서 보기'로 온 경우만 빼고)
-  if (['home', 'myclass', 'dashboard', 'myskills', 'profile', 'settings', 'noti'].includes(page) && S.auth && !S.careers.length && !S.later) S.careers = [...CR_DEF];   // 최초 로그인 = 마이커리어 2개(서비스 기획자 · UX 디자이너)가 미리 담긴 상태(사용자 지정 2026-12-04) — 온보딩에서 고르면 그 커리어, '커리어 없이 시작'이면 빈 채로
+  if (['home', 'myclass', 'dashboard', 'myskills', 'profile', 'settings', 'noti'].includes(page) && S.auth && !S.careers.length && !S.later) S.careers = [...CR_DEF];   // 최초 로그인 = 마이커리어(서비스 기획자) — 마이커리어는 늘 한 개(사용자 지정 2026-12-04)
   document.body.classList.toggle('bare', ['login', 'onboard', 'mycareer', 'building'].includes(page));
   if (S.dash === 'full' && current[0] && (current[0] !== page || current[1] !== arg)) S.dash = 'open';   // 다른 화면으로 가면 크게 보기는 풀린다
+  if (page !== 'search' && page !== 'srskills' && page !== 'srcareers') S.srRet = null;
+  if (page === 'dashboard' && current[0] !== 'dashboard') S.skView = 'list';   // V5 4차(사용자 지정 2026-12-04): 마이클래스 마이 스킬은 들어올 때마다 늘 목록 보기가 기본(스파이더로 바꿔도 다음에 들어오면 목록)   // 통합검색 ↔ 스킬 전체보기 사이에서만 보던 자리로
   current = [page, arg];
   if (page !== 'galaxy') S.gxFrom = null;   // 103차: 갤럭시 패널 '← 목록' 버튼은 정보 패널에서 갤럭시로 들어온 동안만
   { const dk = document.getElementById('pkDock'); if (dk && dk.classList.contains('peeking')) { dk.classList.remove('peeking'); if (PK && PK.sec === dk) PK = null; } }   // 마이클래스 · 마이 스킬 전체의 정보 패널은 화면을 떠나면 닫힘
@@ -3984,14 +4079,15 @@ function render() {
 }
 document.addEventListener('click', e => {
   const sv = e.target.closest('[data-save]');
-  if (sv) { e.stopPropagation(); const k = sv.dataset.save; if (!S.auth) { toast('로그인하면 관심 목록에 담을 수 있어요'); return; }
+  if (sv) { e.stopPropagation(); const k = sv.dataset.save; if (!S.auth) { toast(k.startsWith('s:') ? '로그인하면 관심 스킬로 담을 수 있어요' : '로그인하면 관심 목록에 담을 수 있어요'); return; }
     if (k.startsWith('s:')) { const s = k.slice(2); S.liked.has(s) ? S.liked.delete(s) : S.liked.add(s); }
-    else if (k.startsWith('k:')) { const c = k.slice(2); if (S.careers.includes(c)) S.careers = S.careers.filter(x => x !== c); else if (S.careers.length < 3) S.careers.push(c); else toast('마이커리어는 3개까지 담을 수 있어요'); }
+    else if (k.startsWith('k:')) { const c = k.slice(2); if (!S.careers.includes(c)) crAsk(c, sv); return; }   // 마이커리어는 늘 한 개 — 정하기 · 바꾸기만(빼기 없음), 바꿀 때는 되물음
     else { S.saved.has(k) ? S.saved.delete(k) : S.saved.add(k); }
-    if (sv.closest('.sec, .peek')) {   // 목록·패널 안에서는 그 자리만 바꾼다(패널이 닫히지 않게)
+    if (sv.closest('.sec, .peek, .sr-l')) {   // 목록·패널 안에서는 그 자리만 바꾼다(패널이 닫히지 않게)
       document.querySelectorAll('.card [data-save]').forEach(b => b.classList.toggle('on', savedOn(b.dataset.save)));
       if (PK && PK.sec.isConnected) peekDraw();
       renderDash(); if (current[0] === 'myskills') { const y = mainEl.scrollTop; renderMySkills(); mainEl.scrollTop = y; }
+      if (current[0] === 'search' || current[0] === 'srskills') { const y = mainEl.scrollTop, f = sv.closest('.sr-l') ? k : null; (current[0] === 'search' ? renderSearch : renderSrSkills)(S.q); mainEl.scrollTop = y; if (f) (view.querySelector(`.sr-l [data-save="${CSS.escape(f)}"]`) || view.querySelector('[data-srlkf]'))?.focus(); }   // 통합검색 줄 핀 = 그 자리에서 켜고 끔
     } else renderAll();
     return; }
   const gg = e.target.closest('[data-gxgo]');
@@ -4000,7 +4096,7 @@ document.addEventListener('click', e => {
   const mt = e.target.closest('[data-mctab]'); if (mt) { S.mcTab = mt.dataset.mctab; if (current[0] === 'myclass') renderMyclass(); else go('myclass'); return; }
   const rb = e.target.closest('[data-rail]');
   if (rb) { const tr = rb.closest('.sec').querySelector('.rail-track'); if (tr) railGo(tr, +rb.dataset.rail); return; }
-  const pkb = e.target.closest('[data-pkey]'); if (pkb) { pkOpenKey(pkb.dataset.pkey); return; }   // 마이클래스 · 마이 스킬 전체 스킬 → 오른쪽 정보 패널
+  const pkb = e.target.closest('[data-pkey]'), ib = e.target.closest('a,button'); if (pkb && (!ib || ib === pkb || !pkb.contains(ib))) { pkOpenKey(pkb.dataset.pkey); return; }   // 카드 안 버튼(담기 등)은 패널을 열지 않음   // 마이클래스 · 마이 스킬 전체 스킬 → 오른쪽 정보 패널
   const pn = e.target.closest('[data-pk]');
   if (pn) { const v = pn.dataset.pk; if (v === 'x') closePeek(PK.sec); else if (v === 'back') { if (PK.hist && PK.hist.length) { PK.key = PK.hist.pop(); PK.i = PK.keys.indexOf(PK.key); peekDraw(); } } else if (v === 'gx') gxWarp(PK.key); else if (v === 'full') { S.fromPeek = { from: location.hash.slice(1) || 'contents', key: PK.key, top: mainEl.scrollTop }; go(PK.key); } else stepPeek(+v); return; }
   if (e.target.closest('[data-shrink]')) { const f = S.fromPeek; S.fromPeek = null; S.reopen = f; go(f.from); return; }
@@ -4028,15 +4124,17 @@ const dnCv = (id = 'hunet1234', o = {}) => L => { L.conv = true; L.email = id; c
 const lvDn = (k, o = {}) => () => { pfDn('info'); const { mb, ...lv } = o; S.mb = mbFresh(k, mb || {}); S.lv = lvFresh(Object.assign({ sns: false }, lv)); };   // 회원 탈퇴: 멤버십 상태 + 탈퇴 화면 값
 const lvAt = b => current[0] === 'profile' && current[1] === 'leave' && !!S.lv && lvBlock() === b;
 const DN = [
-  ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); }, null, () => !homeLater()], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater], ['콘텐츠', '#contents'], ['콘텐츠 상세', '#c/HLSP91107'], ['스킬', '#skills'], ['커리어', '#careers'], ['프리미엄', '#premium'], ['통합검색 · 결과 많음', `#search/${encodeURIComponent('기획')}`], ['통합검색 · 결과 적음', `#search/${encodeURIComponent('예산')}`]]],
+  ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); }, null, () => !homeLater()], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater], ['콘텐츠', '#contents', () => { S.popOff = false; try { localStorage.removeItem(POP_OFF_K); } catch (e) {} }, null, () => !popOff()], ['콘텐츠 · 인기 콘텐츠 닫음', '#contents', () => { S.popOff = true; }, null, popOff], ['콘텐츠 상세', '#c/HLSP91107'], ['스킬', '#skills'], ['커리어', '#careers'], ['프리미엄', '#premium'], ['통합검색 · 결과 많음', `#search/${encodeURIComponent('기획')}`], ['통합검색 · 결과 적음', `#search/${encodeURIComponent('예산')}`], ['통합검색 · 스킬 전체보기', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !S.srOwn && !S.srCr && !S.srLk], ['통합검색 · 스킬 전체보기 · 보유 스킬', `#srskills/${encodeURIComponent('디자인')}`, () => { S.auth = true; S.srOwn = true; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !!S.srOwn && !S.srCr], ['통합검색 · 스킬 전체보기 · 커리어 고름', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = 'UX 디자이너'; S.srLk = false; S.srY = 0; }, null, () => !!S.srCr], ['통합검색 · 커리어 전체보기', `#srcareers/${encodeURIComponent('기획')}`, () => { S.srY = 0; }], ['통합검색 · 스킬 전체보기 · 관심 스킬만', `#srskills/${encodeURIComponent('데이터')}`, () => { S.auth = true; S.srOwn = false; S.srCr = ''; S.srLk = true; S.srLkQ = '데이터'; S.srY = 0; }, null, () => !!S.srLk]]],
   ['마이클래스', [   // 마이클래스 화면 묶음(사용자 지정 2026-12-04 — 전에는 '주요 화면' 안에 섞여 있었음)   // 왼쪽 메뉴 프로필 '마이클래스'와 같은 화면(학습 현황 · 마이 스킬 · 나의 강의 — 전에는 모바일 아래 메뉴용 강의 목록 #myclass로 감, 2026-12-04 바로잡음. 모바일은 #dashboard가 #myclass + 서랍으로 넘어감)
-    ['마이클래스', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = false; S.skView = 'list'; }, null, () => !document.getElementById('craT') && !S.mskOpen && S.skView !== 'radar'],
-    ['마이클래스 · 마이 스킬 펼침', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = true; S.skView = 'list'; }, null, () => !document.getElementById('craT') && !!S.mskOpen && S.skView !== 'radar'],
-    ['마이클래스 · 마이 스킬 스파이더', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.skView = 'radar'; }, null, () => !document.getElementById('craT') && S.skView === 'radar'],
-    ['마이 스킬 전체', '#myskills', () => { if (S.careers.length < 2) { S.careers = [...CR_DEF]; S.crNew = new Set(); } S.mskF = '전체'; S.skHide = new Set(); S.mskHidOpen = false; }, null, () => current[0] === 'myskills' && S.mskF !== MSA_LK && !(S.skHide && S.skHide.size)],
-    ['마이 스킬 전체 · 관심 스킬', '#myskills', () => { if (S.careers.length < 2) { S.careers = [...CR_DEF]; S.crNew = new Set(); } S.mskF = MSA_LK; S.skHide = new Set(); S.mskHidOpen = false; if (!S.liked.size) S.liked = new Set(['코칭', '데이터 시각화']); }, null, () => current[0] === 'myskills' && S.mskF === MSA_LK],
-    ['마이 스킬 전체 · 숨긴 스킬', '#myskills', () => { if (S.careers.length < 2) { S.careers = [...CR_DEF]; S.crNew = new Set(); } S.mskF = '전체'; S.skHide = new Set(['비즈니스 커뮤니케이션', '협상']); S.mskHidOpen = true; }, null, () => current[0] === 'myskills' && !!(S.skHide && S.skHide.size)],
-    ['마이클래스 · 마이커리어 추가', '#dashboard', () => { S.panel = 'dash'; S.careers = [CR_DEF[0]]; S.crNew = new Set(); S.mskOpen = false; S.skView = 'list'; S.craAsk = true; }, null, () => !!document.getElementById('craT')]]],
+    ['마이클래스', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = false; S.skView = 'list'; S.skT = ''; }, null, () => !S.mskOpen && S.skView !== 'radar' && S.skT !== 'etc'],
+    ['마이클래스 · 마이 스킬 펼침', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = true; S.skView = 'list'; S.skT = ''; }, null, () => !!S.mskOpen && S.skView !== 'radar' && S.skT !== 'etc'],
+    ['마이클래스 · 마이 스킬 그 외 스킬', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = false; S.skView = 'list'; S.skT = 'etc'; }, null, () => S.skView !== 'radar' && S.skT === 'etc'],
+    ['마이클래스 · 마이 스킬 스파이더', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.skView = 'radar'; S.skT = ''; S.rdMine = false; }, null, () => S.skView === 'radar' && S.skT !== 'etc' && !S.rdMine],
+    ['마이클래스 · 마이 스킬 스파이더 · 내 것만', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.skView = 'radar'; S.skT = ''; S.rdMine = true; }, null, () => S.skView === 'radar' && S.skT !== 'etc' && !!S.rdMine],
+    ['마이 스킬 전체', '#myskills', () => { S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskF = '전체'; S.skT = ''; S.skHide = new Set(); S.mskHidOpen = false; }, null, () => current[0] === 'myskills' && S.mskF !== MSA_LK && S.skT !== 'etc' && !(S.skHide && S.skHide.size)],
+    ['마이 스킬 전체 · 그 외 스킬', '#myskills', () => { S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskF = '전체'; S.skT = 'etc'; S.skHide = new Set(); S.mskHidOpen = false; }, null, () => current[0] === 'myskills' && S.mskF !== MSA_LK && S.skT === 'etc'],
+    ['마이 스킬 전체 · 관심 스킬', '#myskills', () => { S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskF = MSA_LK; S.skHide = new Set(); S.mskHidOpen = false; if (!S.liked.size) S.liked = new Set(['코칭', '데이터 시각화']); }, null, () => current[0] === 'myskills' && S.mskF === MSA_LK],
+    ['마이 스킬 전체 · 숨긴 스킬', '#myskills', () => { S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskF = '전체'; S.skT = ''; S.skHide = new Set(['비즈니스 커뮤니케이션', '협상']); S.mskHidOpen = true; }, null, () => current[0] === 'myskills' && !!(S.skHide && S.skHide.size)]]],
   ['회원정보 · 설정', [
     ['기본 정보', '#profile', () => pfDn('info'), null, () => current[1] !== 'pw' && S.pfTab !== 'ms' && !S.pfEdit && !pfSns()],
     ['기본 정보(소셜 계정)', '#profile', () => pfDn('info', null, { sns: true }), null, () => current[1] !== 'pw' && S.pfTab !== 'ms' && !S.pfEdit && pfSns()],
@@ -4102,7 +4200,9 @@ const DN = [
     ['다른 이메일 입력', 'cv1', dnCv('hunet1234', { pick: 'new' }), null, () => !!S.lg.cv && S.lg.cv.avail && S.lg.cv.pick === 'new'],
     ['쓸 수 없는 이메일', 'cv1', dnCv('hunet5678'), null, () => !!S.lg.cv && !S.lg.cv.avail],
     ['나가기 확인', 'cv1', dnCv(), () => cvExit()],
-    ['인증번호(다른 이메일)', 'cv2', dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW })],
+    ['인증번호(다른 이메일)', 'cv2', dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW }), null, () => !!S.lg.cv && !S.lg.cv.lock],
+    ['인증번호 · 시간 지남', 'cv2', L => { dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW })(L); L.cv.exp = Date.now() - 1000; L.cv.lock = 'time'; }, null, () => !!S.lg.cv && S.lg.cv.lock === 'time'],   // 2026-12-04: 시간이 지나거나 5번 틀리면 [인증번호 다시 받기]
+    ['인증번호 · 5번 틀림', 'cv2', L => { dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW })(L); L.cv.tries = 5; L.cv.lock = 'tries'; }, null, () => !!S.lg.cv && S.lg.cv.lock === 'tries'],
     ['비밀번호 만들기', 'cv3', dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM })],
     ['약관 동의', 'agree', dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM }), null, () => !!S.lg.conv],
     ['전환 완료', 'cvdone', dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM })]]],
