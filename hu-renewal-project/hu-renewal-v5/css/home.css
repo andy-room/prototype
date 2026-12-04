@@ -94,7 +94,7 @@ body.dash-full .main{visibility:hidden;padding:0}
 .hist .rng{position:absolute;bottom:-1px;height:2px;background:var(--ink)}
 .hist .h{position:absolute;bottom:-8px;width:16px;height:16px;margin-left:-8px;border-radius:var(--radius-full);background:#fff;box-shadow:0 0 0 2px var(--ink)}
 .fromto{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-2);margin-top:var(--spacing-5)}
-.fromto div,.tiles div{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 var(--spacing-4);border-radius:10px;background:var(--fill);font-size:var(--fs-s);color:var(--typography-black-60)}
+.fromto div,.tiles>*{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 var(--spacing-4);border-radius:10px;background:var(--fill);font-size:var(--fs-s);color:var(--typography-black-60)}
 .fromto b,.tiles b{font-family:var(--font-number);font-size:var(--fs-m);color:var(--ink)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-2);margin-top:var(--spacing-4)}
 .tiles b small{font-family:var(--font-default);font-size:var(--fs-s);color:var(--typography-black-60);margin-left:2px;font-weight:var(--font-regular)}
@@ -500,7 +500,7 @@ body.dash-full .dh h2{font-size:var(--fs-xl)}
 .lnb{background:var(--side);border-right:var(--border-1) solid var(--line)}
 .lnb a:hover{background:rgba(255,255,255,.75)}
 .dash{background:var(--side)}
-.lv,.tiles div,.fromto div,.gx-now .gi{background:var(--bg-surface)}
+.lv,.tiles>*,.fromto div,.gx-now .gi{background:var(--bg-surface)}
 .gx-now.d-skill .gi{background:#FFF1DF}.gx-now.d-career .gi{background:#E6EFFF}.gx-now.d-content .gi{background:#E3F6EC}
 .dash .pill{background:var(--bg-surface)}
 .main{background:var(--bg-surface)}
@@ -747,7 +747,7 @@ body.gx-big #view{padding:0 var(--spacing-8) var(--spacing-20)}
 .pback:hover{background:var(--bg-surface);color:var(--ink)}
 
 /* 왼쪽 메뉴 프로필 = 마이 대시보드 메뉴(항상 보임). 대시보드가 열려 있으면 선택 표시 */
-.lp.cur .lp-av{box-shadow:0 0 0 2px var(--side,#F3F3F5),0 0 0 4px var(--ink)}
+.lp.cur .lp-av{box-shadow:0 0 0 2px var(--side,#F3F3F5),0 0 0 3.5px var(--ink)}   /* 선택 링 2 → 1.5(사용자 지정 2026-12-04, 너무 굵어서) */
 .lp.cur .lp-btn span{font-weight:var(--font-bold);color:var(--ink)}
 .lp:not(.cur) .lp-av{box-shadow:0 0 0 2px var(--side,#F3F3F5),0 0 0 3px var(--line-strong)}
 
@@ -762,7 +762,7 @@ html[data-ac=violet]{--ac:#6541F2;--ac-dark:#4F2FD0;--ac-tint:#F2EEFF;--ac-text:
 .pill.on{box-shadow:inset 0 0 0 1.5px var(--ac);color:var(--ac-text)}
 .lnb a.on:not([data-dom]){color:var(--ac-text)}
 .lnb a.on:not([data-dom])::before{background:var(--ac)}
-.lp.cur .lp-av{box-shadow:0 0 0 2px var(--side,#F3F3F5),0 0 0 4px var(--ac)}
+.lp.cur .lp-av{box-shadow:0 0 0 2px var(--side,#F3F3F5),0 0 0 3.5px var(--ac)}
 .lv-n,.chip.ink{background:var(--ac)}
 .lv-bar i,.prog i{background:var(--ac)}
 .sw.on,.ck.on i{background:var(--ac)}
@@ -851,7 +851,7 @@ html:not([data-ac]) .nn-b b{color:#D41E33}
 /* ---------- 19차 ---------- */
 /* 마이 대시보드 바탕은 흰색(왼쪽 메뉴만 회색), 안쪽 타일은 옅은 회색 */
 .dash{background:var(--bg-surface);border-right:var(--border-1) solid var(--line)}
-.lv,.tiles div,.fromto div,.kvl div{background:var(--fill)}
+.lv,.tiles>*,.fromto div,.kvl div{background:var(--fill)}
 .pback:hover,.nt:hover{background:var(--fill)}
 .nt.on{background:var(--fill);box-shadow:none}
 .nt-ic{background:var(--fill)}
@@ -877,7 +877,7 @@ html[data-ac] .nn-ic{background:var(--ac-tint);color:var(--ac-text);box-shadow:n
 
 /* 마이 대시보드 바탕: 왼쪽 메뉴(#F3F3F5)보다 흰색에 가까운 회색, 안쪽 칸은 흰색 */
 .dash{background:var(--side)}
-.lv,.tiles div,.fromto div,.kvl div,.nudge-n button,.nt.on,.nt-ic,.nn-ic{background:var(--bg-surface)}
+.lv,.tiles>*,.fromto div,.kvl div,.nudge-n button,.nt.on,.nt-ic,.nn-ic{background:var(--bg-surface)}
 .nudge-n button:hover,.gx-li:hover,.pback:hover,.nt:hover{background:#F1F1F3}
 
 /* ---------- 20차: 로그인 흐름 — 왼쪽 갤럭시 그림 / 오른쪽 입력 ---------- */
@@ -1036,7 +1036,7 @@ a.au-brand:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .dash .ds .bd{margin-top:var(--spacing-2)}
 .dash .lbl{line-height:1.4}
 .dash .tiles{gap:6px;margin-top:var(--spacing-2)}
-.dash .tiles div{height:44px}
+.dash .tiles>*{height:44px}
 .dash .lv{padding:var(--spacing-4)}
 .dash .nudge-n.show{margin-top:var(--spacing-3)}
 /* 학습 현황 기간: 글자 버튼 */
@@ -1683,10 +1683,10 @@ html[data-ac] .c2.on{color:var(--ac-text)}
 
 /* 43차: 학습 현황 4칸을 '나의 스킬 포인트'처럼 흰 상자 하나로 — 칸마다 따로 있던 흰 면을 없애고 한 상자 안에 2×2, 칸 사이는 옅은 선 */
 .dash .tiles{gap:0;padding:4px var(--spacing-4);border-radius:14px;background:var(--bg-surface)}
-.dash .tiles div{height:46px;padding:0;border-radius:0;background:none}
-.dash .tiles div:nth-child(odd){padding-right:var(--spacing-4);border-right:var(--border-1) solid rgba(17,17,26,.07)}
-.dash .tiles div:nth-child(even){padding-left:var(--spacing-4)}
-.dash .tiles div:nth-child(-n+2){border-bottom:var(--border-1) solid rgba(17,17,26,.07)}
+.dash .tiles>*{height:46px;padding:0;border-radius:0;background:none}
+.dash .tiles>:nth-child(odd){padding-right:var(--spacing-4);border-right:var(--border-1) solid rgba(17,17,26,.07)}
+.dash .tiles>:nth-child(even){padding-left:var(--spacing-4)}
+.dash .tiles>:nth-child(-n+2){border-bottom:var(--border-1) solid rgba(17,17,26,.07)}
 
 /* 44차(추가 제안): AI 튜터 아이런(iLearn) — GNB 오른쪽 끝 버튼 + 화면을 갈라 오른쪽에 여는 창(참고: showcaseall.labs.hunet.com)
    버튼 마우스 효과는 showcase와 같게: 올리면 2px 떠오르고(살짝 튕김) 흐르는 그라데이션 테두리 + 뒤 빛(50%), 누르면 98%로 눌리며 안쪽에 빛 */
@@ -1885,11 +1885,15 @@ body.il-on .app{margin-right:var(--il)}
 .mb-rows div{display:flex;align-items:baseline;gap:12px}
 .mb-rows dt{font-size:var(--fs-s);color:var(--typography-black-60)}
 .mb-rows dd{margin:0;font-size:var(--fs-m);font-weight:var(--font-medium)}
+/* 현재 플랜 정보 재배치(사용자 지정 2026-12-04 — 오른쪽 빈 공간 활용): 다음 결제일 · 이용 가능일 · 만료일 = 위 줄 오른쪽 끝(이름 14 회색 / 날짜 20 볼드, 오른쪽 맞춤), 버튼 줄은 그대로 아래 */
+.mb-top>.mb-rows{flex:none;align-self:center;flex-direction:column;align-items:flex-end;gap:4px;margin-left:auto;text-align:right}
+.mb-top>.mb-rows div{flex-direction:column;align-items:flex-end;gap:4px}
+.mb-top>.mb-rows dd{font-size:var(--fs-l);font-weight:var(--font-bold)}
 .mb-note{display:flex;align-items:center;gap:var(--spacing-4);padding:16px 20px;border-radius:12px;background:var(--bg-surface)}
 .mb-note p{flex:1;min-width:0;font-size:var(--fs-m);line-height:1.5}
 .mb-note small{display:block;margin-top:2px;font-size:var(--fs-s);color:var(--typography-black-60)}
-.mb-note.warn{background:#FFF1F2}   /* 결제 확인 필요 안내 = 붉은 톤(사용자 지정 2026-12-03 — 전에는 노란 톤). 결제 실패 안내(.mb-fail)와 같은 색 */
-.mb-note.warn small{color:#D41E33}
+.mb-note.warn{background:#FFF8E6}   /* 결제 확인 필요 안내 = 노란 톤(사용자 지정 2026-12-03 — 붉은 톤에서 다시 노란 톤으로, 회원 탈퇴 확인 상자 · '결제 확인 필요' 배지와 같은 결) */
+.mb-note.warn small{color:#8A5A00}
 .mb-note.ask{box-shadow:inset 0 0 0 1px var(--ink);animation:pfLift .22s cubic-bezier(.2,.8,.2,1)}
 .mb-nb{display:flex;flex:none;gap:8px}
 .mb-card .btn.sm,.mb-pm .btn.sm,.mb-ot .btn.sm,.mb-done .btn.sm{height:40px;padding:0 var(--spacing-4);border-radius:8px}
@@ -2038,6 +2042,9 @@ body.il-on .app{margin-right:var(--il)}
   .mb-pane{padding:var(--spacing-4)}
   .mbq-act .btn{flex:1;min-width:0}
   .mb-top>.btn{flex:1 0 100%}
+  .mb-top>.mb-rows{flex:1 0 100%;align-items:flex-start;margin-left:0;text-align:left}
+  .mb-top>.mb-rows div{flex-direction:row;align-items:baseline;gap:12px}
+  .mb-top>.mb-rows dd{font-size:var(--fs-m);font-weight:var(--font-medium)}
   .mb-note{flex-direction:column;align-items:stretch}
   .mb-note .mb-nb{justify-content:flex-end}
   .mb-sum>div{grid-template-columns:84px minmax(0,1fr)}
@@ -2137,9 +2144,9 @@ html[data-ac] .hist{--hist-hi:var(--ac-dark);--hist-lo:var(--ac-tint)}
 .hist i.in{background:color-mix(in oklab,var(--hist-hi) var(--p,100%),var(--hist-lo))}
 /* 60차: 이름표(학습 시간 · 스킬 포인트)가 두 줄로 꺾이던 것 — 한 줄 고정, 상자 좌우 여백 16 → 14 · 가운데 선 양옆 16 → 12 */
 .dash .tiles{padding-left:14px;padding-right:14px}
-.dash .tiles div{gap:6px;white-space:nowrap}
-.dash .tiles div:nth-child(odd){padding-right:12px}
-.dash .tiles div:nth-child(even){padding-left:12px}
+.dash .tiles>*{gap:6px;white-space:nowrap}
+.dash .tiles>:nth-child(odd){padding-right:12px}
+.dash .tiles>:nth-child(even){padding-left:12px}
 
 /* 64차: 갤럭시 화면(#galaxy, 왼쪽 메뉴 '갤럭시') — 홈 맨 위와 같은 스킬 갤럭시를 콘텐츠 칸 높이만큼 채움(위 여백 32 · 머리 줄 36+12 · 아래 여백 32를 뺀 높이).
    높이 조절 손잡이 · 크게 보기는 숨기고 전체 화면만. 페이지가 스크롤되지 않게 아래 여백을 줄임 */
@@ -2504,7 +2511,7 @@ body[data-page="dashboard"].dash-full .dash>*{max-width:1800px}
 /* 100차: 좁은 카드에서 할인가일 때 왼쪽을 두 줄(시간·차시 / ★평점)로 나누던 것 → 102차: 가격이 한 줄이 되어 왼쪽도 늘 한 줄 */
 /* 100차: 카드 아래 정보(시간·차시·평점 | 가격)를 아랫 줄 글자 기준선에 맞춤 */
 .card .cf{align-items:last baseline}
-.card .cf .mt{align-self:last baseline}
+.card .cf .mt{align-self:last baseline;font-family:var(--font-number)}   /* 숫자 = SUIT(사용자 확인 2026-12-04): 카드 시간 · 차시 · 별점도(모든 화면 카드 같음) */
 /* 101차: 정보 패널 · 갤럭시 패널 오른쪽 여백 = 위 · 아래 여백(12px). 콘텐츠 목록은 오른쪽 끝 스크롤바가 여백 안에 겹쳐 좁아 보이던 것 → 스크롤바 너비(--sbw)만큼 더 띄움 */
 @media (min-width:1200px){
   .peek{right:calc(12px + var(--sbw,0px))}
@@ -2631,6 +2638,26 @@ body.pk-instant .peek,body.pk-instant .pk-rz{transition:none!important}
 .lv-g.lv-g1{margin-top:0;padding-top:0;border-top:0}   /* 107차: 클래스 이름 top → lv-g1(위쪽 바 .top 스타일 — 좌우 여백 · 아래 선 · 격자 — 이 겹쳐 들여쓰기 · 중복 선이 생겼음) */
 .lv-g.lv-g1>div:last-child{text-align:right}   /* 107차: '목표까지'는 오른쪽 끝(아래 스킬 포인트 숫자와 같은 선) */
 .lv-pt-box{margin-top:var(--spacing-5)}   /* 107차: 막대 아래 구분선 뺌(막대가 이미 나눔 — 선이 겹쳐 보였음) */
+/* 마이클래스 목표 커리어 · 나의 스킬 포인트 정리(사용자 지정 2026-12-04): 두 줄 모두 같은 틀 — 위 = 이름(14 회색), 아래 = 값(20 볼드), 왼쪽 칸 · 오른쪽 칸 끝 맞춤.
+   가진 스킬 · 목표까지(같은 숫자 두 번)를 '보유 스킬 3/13' 하나로, '같은 커리어 학습자 중 상위 18%'는 스킬 포인트 오른쪽 칸 */
+.lv2{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--spacing-4);margin:0}
+.lv2>div{min-width:0}
+.lv2>.r{flex:none;text-align:right}
+.lv2 dt{font-size:var(--fs-s);line-height:1.4;color:var(--typography-black-60)}
+.lv2 dd{margin:4px 0 0;font-size:20px;font-weight:var(--font-bold);line-height:1.3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv2 dd small{margin-left:1px;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--typography-black-45)}
+.lv2+.lv-bar.thin{height:6px;margin-top:var(--spacing-2)}   /* 커리어 이름 ↔ 막대 16 → 8(사용자 지정 2026-12-04) */
+.lv-bar.thin+.lv-pt-box{margin-top:var(--spacing-6)}
+.lv-pt-box>.lv2{margin-bottom:var(--spacing-8)}   /* 받은 증명서와 간격 16 → 32(사용자 지정 2026-12-04) */
+/* 목표 커리어 앞 커리어 아이콘 · 보유 스킬 '3 / 13' 빗금 양옆 간격 · 상위 % 한 단계 작게(20 → 18)(사용자 지정 2026-12-04) */
+.lv2 dd.lv2-cr{display:flex;align-items:center;gap:6px}
+.lv2-cr .cr-ic{display:flex;flex:none}
+.lv2-cr .cr-ic svg{width:20px;height:20px}
+.lv2-cr .t{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.lv2 dd small.lv2-of{margin-left:0}
+.lv2-of i{margin:0 4px;font-style:normal}
+.lv2 dd.lv2-rk{font-size:18px;line-height:26px}   /* 줄 높이 = 왼쪽 20 값(20 × 1.3)과 같게 — 위 이름 줄 높이가 맞음 */
+.lv-pt-box>.lv2+.lv-note{margin-top:calc(var(--spacing-2) * -1)}
 /* 106차: 나의 강의 = 콘텐츠 카드(학습 중 · 학습 완료는 아래 진행 막대 유지) */
 .mc-cards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .mc-cards .card>.mc-cert{align-self:flex-start;margin-top:var(--spacing-3)}
@@ -2705,9 +2732,11 @@ body.pk-instant .peek,body.pk-instant .pk-rz{transition:none!important}
 .prof-row{align-items:center;gap:16px}
 .prof-av{width:88px;height:88px}
 .prof-id{gap:6px}
-.prof-ms{height:24px;gap:5px;padding:0 6px 0 9px;font-size:13px}
+.prof-ms{height:22px;gap:2px;padding:0 4px 0 8px;font-size:13px}   /* 2026-12-04: 멤버십 가입하기 · HU 멤버십 칩을 한 단계 작게(사용자 지정) */
 .prof-ms .dot{width:5px;height:5px}
 .prof-ms svg{width:12px;height:12px}
+.prof-ms.off{background:none;box-shadow:inset 0 0 0 1px var(--line)}   /* 미가입 = 바탕 없이 옅은 선만(구독중 칩보다 가볍게) */
+.prof-ms.off:hover{background:var(--fill)}
 .prof-id>.cr-sel{gap:5px;margin-top:2px;padding:0}
 .prof .cr-sel b{display:inline;font-size:var(--fs-s);font-weight:var(--font-medium)}
 .prof .cr-sel small{font-size:13px}
@@ -2716,11 +2745,94 @@ body.pk-instant .peek,body.pk-instant .pk-rz{transition:none!important}
 body[data-page="settings"] #view{max-width:1800px}
 .st-intro{margin-top:var(--spacing-3);font-size:var(--fs-s);color:var(--typography-black-60)}
 .st-intro .pf-txt{color:var(--ink);font-weight:var(--font-medium)}
+/* 설정 › 알림 받기(사용자 지정 2026-12-04): 받는 곳 표(알림함 = 항상 · 이메일로도 = 스위치) + 메일 받지 않는 시간(시작 · 끝 시각) + 항상 받는 알림 안내 */
+.st-lead{margin:calc(var(--spacing-1) * -1) 0 var(--spacing-3);font-size:var(--fs-s);color:var(--typography-black-60)}
+.st-nt{padding:6px;border-radius:16px;background:var(--fill)}
+.st-nt+.st-nt{margin-top:8px}
+.st-nh,.st-nr{display:grid;grid-template-columns:minmax(0,1fr) 96px 96px;align-items:center;column-gap:8px}
+.st-nh{padding:10px 18px 2px;font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-60);text-align:center}
+.st-nr{min-height:76px;padding:12px 18px;border-radius:12px;transition:background .15s}
+.st-nr:hover{background:var(--bg-surface)}
+.st-nr b,.st-qr b{display:block;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink)}
+.st-nr small,.st-qr small{display:block;margin-top:2px;font-size:var(--fs-s);color:var(--typography-black-45)}
+.st-c{display:flex;justify-content:center}
+.st-al{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-s);color:var(--typography-black-60)}
+.st-sw{display:inline-flex;padding:6px;border:0;border-radius:var(--radius-full);background:none;cursor:pointer}
+.st-sw .sw{width:40px;height:22px}
+.st-sw .sw::after{top:3px;left:3px;width:16px;height:16px}
+.st-sw .sw.on::after{left:21px}
+.st-sw .sw:not(.on){background:#D5D6DC}
+.st-sw:disabled{cursor:default;opacity:.4}
+.st-sw:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.st-qr{display:grid;grid-template-columns:minmax(0,1fr) 96px 96px;align-items:center;column-gap:8px;min-height:76px;padding:12px 18px}   /* 위 알림 표와 같은 칸 — 스위치 = '이메일' 칸 가운데(사용자 지정 2026-12-04) */
+.st-qr>div{grid-column:1}
+.st-qr>.st-sw{grid-column:3;justify-self:center}
+.st-qt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 18px 14px}
+.st-qt span{font-size:var(--fs-m);color:var(--typography-black-60)}
+.st-qt select{height:40px;padding:0 36px 0 14px;border:0;border-radius:10px;background:var(--bg-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171719' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;box-shadow:inset 0 0 0 var(--border-1) var(--line);font:inherit;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);-webkit-appearance:none;appearance:none;cursor:pointer}
+.st-qt select:hover{box-shadow:inset 0 0 0 var(--border-1) var(--line-strong)}
+.st-qt select:focus-visible{outline:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.st-note{display:flex;gap:6px;margin-top:var(--spacing-3);font-size:var(--fs-s);color:var(--typography-black-60)}
+.st-note .ic{flex:none;margin-top:3px}
+.pf-grid.st-one{grid-template-columns:minmax(0,1fr)}
+@media(max-width:640px){.st-nh,.st-nr,.st-qr{grid-template-columns:minmax(0,1fr) 64px 72px}}
 .st .pf-sub:first-of-type{margin-top:var(--spacing-6)}
 
 /* 110차: 마이클래스 학습 현황 상자 — 학습 시간 분포 그래프가 남는 높이를 채우게(전에는 96px 고정이라 위가 비었음) */
 .fd2 .fd-hist{flex:1;display:flex;flex-direction:column;min-height:0}
 .fd2 .fd-hist .hist{flex:1;height:auto;min-height:150px}
+/* 학습 시간 분포 — 기간별 막대 + ‹ › 앞뒤 기간(사용자 지정 2026-12-04) */
+.fd2 .fd-hist .hsd{flex:1}
+.hs-nav{display:flex;align-items:center;gap:4px;margin-bottom:var(--spacing-4)}
+.hs-arw{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:var(--radius-full);background:none;color:var(--ink);cursor:pointer;transition:background .15s}
+.hs-arw:hover:not(:disabled){background:var(--fill)}
+.hs-arw:disabled{color:var(--typography-black-25,#C4C6CB);cursor:default}
+.hs-arw svg{width:18px;height:18px}
+.hs-lb{min-width:0;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);font-family:var(--font-number);white-space:nowrap}
+.hs-sum{margin-left:auto;font-family:var(--font-number);font-size:var(--fs-l);font-weight:var(--font-bold);color:var(--ink)}
+.hs-sum small{margin-left:2px;font-family:var(--font-sans,inherit);font-size:var(--fs-s);font-weight:var(--font-regular);color:var(--typography-black-60)}
+/* 그래프 모양(사용자 지정 2026-12-04, 4안 비교에서 고름): 이번 주 · 이번 달 = 캡슐 트랙, 올해 = 라인 · 영역 */
+.hsd{--hs-c:#0066FF;--hs-soft:#B3D1FF;--hs-tr:#F1F2F4;position:relative;display:flex;flex-direction:column;min-height:0}
+html[data-ac] .hsd{--hs-c:var(--ac);--hs-soft:color-mix(in oklab,var(--ac) 32%,#fff)}
+.hs-pl{position:relative;height:190px}
+.fd2 .fd-hist .hs-pl{flex:1;height:auto;min-height:170px}
+.hs-in2{position:absolute;inset:40px 0 0}
+.hsd-y .hs-in2{inset:28px 48px 0 0}
+.hs-cols{position:absolute;inset:0;display:flex}
+.hs-col{position:relative;flex:1;display:flex;justify-content:center;align-items:flex-end;height:100%}
+.hs-tr{position:relative;display:flex;align-items:flex-end;width:28px;height:100%;border-radius:var(--radius-full);background:var(--hs-tr)}
+.hsd-m .hs-tr{width:min(10px,58%)}
+.hs-tr.na{background:none;border:1px dashed var(--line)}
+.hs-fl{width:100%;min-height:28px;border-radius:var(--radius-full);background:var(--hs-soft);transition:opacity .15s,background .15s}
+.hsd-m .hs-fl{min-height:8px}
+.hs-fl.now,.hs-col.on .hs-fl{background:var(--hs-c)}
+.hsd.hv .hs-col:not(.on) .hs-fl{opacity:.3}
+.hs-bub{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);padding:3px 9px;border-radius:8px;background:var(--hs-c);color:#fff;font-size:var(--fs-s);font-weight:var(--font-bold);font-family:var(--font-number);line-height:1.45;white-space:nowrap;pointer-events:none;transition:opacity .12s}
+.hs-bub::after{content:'';position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--hs-c)}
+.hsd.hv .hs-bub{opacity:0}
+.hs-gl{position:absolute;left:0;right:0;border-top:1px dashed var(--line)}
+.hs-gl.base{border-top-style:solid}
+.hs-gl span{position:absolute;right:-48px;width:44px;transform:translateY(-50%);text-align:right;font-size:var(--fs-s);line-height:1;font-family:var(--font-number);color:var(--typography-black-45);white-space:nowrap}
+.hsd-y.hsm-p .hs-in2{right:64px}   /* 획득 스킬포인트 눈금 글자(3,000pt)가 길어 오른쪽 자리를 넓힘 */
+.hsd-y.hsm-p .hs-gl span{right:-64px;width:60px}
+.hsd-y.hsm-p .hs-ax{margin-right:64px}
+.hs-lc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hs-lc stop{stop-color:var(--hs-c)}
+.hs-lc .ln{fill:none;stroke:var(--hs-c);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hs-pt,.hs-dt{position:absolute;border-radius:50%;transform:translate(-50%,50%);pointer-events:none}
+.hs-pt{width:9px;height:9px;background:var(--bg-surface);box-shadow:inset 0 0 0 2px var(--hs-c)}
+.hs-dt{width:12px;height:12px;background:var(--hs-c);box-shadow:0 0 0 3px var(--bg-surface)}
+.hsd-y .hs-bub{bottom:auto;transform:translate(-50%,calc(-100% - 14px))}
+.hsd-y .hs-mk{display:none;position:absolute;left:50%;width:12px;height:12px;border-radius:50%;background:var(--bg-surface);box-shadow:inset 0 0 0 3px var(--hs-c);transform:translate(-50%,50%)}
+.hsd-y .hs-col.on::before{content:'';position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed var(--typography-black-45)}
+.hsd-y .hs-col.on .hs-mk{display:block}
+.hs-ax{display:flex;margin-top:var(--spacing-3)}
+.hsd-y .hs-ax{margin-right:48px}
+.hs-tip{position:absolute;z-index:5;top:0;left:0;padding:6px 10px;border-radius:8px;background:var(--ink);color:#fff;font-size:var(--fs-s);line-height:1.4;white-space:nowrap;pointer-events:none;transform:translate(-50%,calc(-100% - 8px));opacity:0;transition:opacity .12s}
+.hs-tip.show{opacity:1}
+.hs-tip b{margin-left:6px;font-family:var(--font-number)}
+.hs-ax span{flex:1;min-width:0;display:flex;justify-content:center;font-family:var(--font-number);font-size:var(--fs-s);color:var(--typography-black-45);white-space:nowrap}
+.hs-ax span.on{color:var(--ink);font-weight:var(--font-medium)}
 /* 110차: 로그인 후 홈 — 맞춤 추천 상자 위 빈 공간 줄이기(배너 아래 40 + 구역 위 32 → 40), 상자 아래 구분선 없앰 */
 body[data-page="home"] #view>.sec.forme:first-child{padding-top:0;border-bottom:0}
 /* 110차: 갤럭시 라이트 보기 — 갤럭시 칸 뒤 별 바탕 대신 밝은 바탕(위쪽 바 · 왼쪽 메뉴는 그대로) */
@@ -3020,7 +3132,7 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 
 /* ---------- 프로토타입 도구: 다이렉트 네비(V5 4차 — 예전 버전 전환 막대 대신) ----------
    마우스를 아래 끝 80px 안으로 내리면 바로 → 아래에서 올라옴(2026-12-03 사용자 지정). 위 줄 = ‹ › · 순번 · 묶음 · 사이트 톤 · 닫기, 아래 줄 = 그 묶음의 화면(순서 번호) */
-.dn{position:fixed;left:50%;bottom:var(--spacing-5);z-index:200;width:max-content;max-width:min(1040px,calc(100vw - 24px));padding:8px;border-radius:20px;background:rgba(23,23,25,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 16px 48px rgba(0,0,0,.28);color:#fff;transform:translate(-50%,calc(100% + 40px));opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.9,.25,1),opacity .3s}
+.dn{position:fixed;left:50%;bottom:var(--spacing-5);z-index:200;width:max-content;max-width:min(1120px,calc(100vw - 24px));padding:8px;border-radius:20px;background:rgba(23,23,25,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 16px 48px rgba(0,0,0,.28);color:#fff;transform:translate(-50%,calc(100% + 40px));opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.9,.25,1),opacity .3s}
 .dn.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .dn button{font-family:inherit;cursor:pointer}
 .dn-h{display:flex;align-items:center;gap:4px}
@@ -3029,7 +3141,7 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .dn-ar svg,.dn-x svg{width:18px;height:18px}
 .dn-x{background:none;margin-left:2px}
 .dn-n{flex:none;min-width:52px;padding:0 6px;font-family:var(--font-number);font-size:var(--fs-s);font-variant-numeric:tabular-nums;color:rgba(255,255,255,.55);text-align:center}
-.dn-g{display:flex;gap:2px;flex:1;min-width:0;padding:3px;border-radius:var(--radius-full);background:rgba(255,255,255,.08);overflow-x:auto;scrollbar-width:none}
+.dn-g{display:flex;flex-wrap:wrap;gap:2px;flex:1;min-width:0;padding:3px;border-radius:18px;background:rgba(255,255,255,.08)}   /* 묶음이 늘어 폭을 넘으면 다음 줄로(잘리지 않게, 사용자 지정 2026-12-04) */
 .dn-g::-webkit-scrollbar{display:none}
 .dn-g button{flex:none;height:30px;padding:0 14px;border:0;border-radius:var(--radius-full);background:none;font-size:var(--fs-s);font-weight:var(--font-medium);color:rgba(255,255,255,.65);white-space:nowrap;transition:background .15s,color .15s}
 .dn-g button:hover{color:#fff}
@@ -3165,12 +3277,14 @@ a.pf-cr.none:hover{color:var(--ink)}
 .pn-ic{position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--bg-surface);color:var(--ink)}
 .pn-ic svg{width:18px;height:18px}
 .pn-ic i{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#FA2E43;box-shadow:0 0 0 2px var(--bg-surface)}
-.pn-b{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pn-b{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.45}   /* 제목 · 아래 줄 사이 공백 줄임(사용자 지정 2026-12-04 — 물려받은 줄 높이 25.6 → 20) */
 .pn-b b{font-size:var(--fs-s);font-weight:var(--font-medium)}
-.pn-b b em{margin-left:2px;font-style:normal;font-weight:var(--font-bold);color:#FA2E43}
+.pn-b b em{margin-left:2px;font-family:var(--font-number);font-style:normal;font-weight:var(--font-bold);color:#FA2E43}
 .pn-b small{font-size:var(--fs-s);color:var(--typography-black-60);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pn>svg{width:16px;height:16px;color:var(--typography-black-45)}
 .pn.none .pn-ic{color:var(--typography-black-45)}
+.pn.none{grid-template-columns:36px minmax(0,1fr) auto 16px}
+.pn-go{margin-right:-6px;font-size:var(--fs-s);color:var(--typography-black-60)}
 
 /* 스킬 기본 카드(2026-12-03 사용자 지정 — 「HU 검색 결과 개선안」 B안 가로 레일 스킬 카드). 정방형, '+Npt'는 오른쪽 아래 볼드.
    선 · 마우스 오버 = 회원정보 멤버십 고르기 칸(.mb-plan)과 같게: 1px 선(line-outline) → 오버 때 선만 진하게(black-45) · 고른 카드(정보 패널) = 1.5px 강조색 선 */
@@ -3222,11 +3336,11 @@ a.pf-cr.none:hover{color:var(--ink)}
   .fd-hero .lv-cert{margin-top:auto}
 }
 
-/* 커리어 기본 카드(2026-12-03 사용자 지정 — 「HU 검색 결과 개선안」 B안 커리어 카드). 선 · 마우스 오버는 스킬 카드와 같음(위 .card.skc,.card.crc), 머리 = 아이콘 + 커리어명 옅은 파랑 상자 */
+/* 커리어 기본 카드(2026-12-03 사용자 지정 — 「HU 검색 결과 개선안」 B안 커리어 카드). 선 · 마우스 오버는 스킬 카드와 같음(위 .card.skc,.card.crc), 아이콘 칸은 옅은 파랑 */
 .card.crc{align-items:flex-start;gap:0;padding:var(--spacing-5);border-radius:var(--radius-lg)}
-.crc-hd{display:flex;align-items:center;gap:var(--spacing-2);align-self:stretch;min-width:0;height:48px;margin-bottom:var(--spacing-3);padding:0 var(--spacing-4) 0 10px;border-radius:var(--radius-md);background:#EAF2FF}   /* 커리어 아이콘 + 커리어명 = 옅은 파랑 상자 하나(사용자 지정 2026-12-03) */
-.crc-hd .fi{flex:none;width:28px;height:28px}
-.crc-hd b{min-width:0;font-size:16px;font-weight:var(--font-bold);line-height:1.45;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 커리어명 = 한 줄 말줄임 · 16 볼드(스킬명과 같음) */
+.crc-ic{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;margin-bottom:var(--spacing-3);border-radius:var(--radius-md);background:#EAF2FF}   /* 커리어 아이콘 칸 = 옅은 파랑(사용자 지정 2026-12-03), 커리어명은 아래 줄(스킬 카드와 같은 배치) */
+.crc-ic .fi{width:28px;height:28px}
+.card.crc>b{max-width:100%;margin-bottom:var(--spacing-0-5);font-size:16px;font-weight:var(--font-bold);line-height:1.45;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 커리어명 = 한 줄 말줄임 · 16 볼드(스킬명과 같음) */
 .crc-n{max-width:100%;font-size:14px;line-height:1.5;color:var(--typography-black-60);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 부가정보 = 스킬 카드 '콘텐츠 N개'와 같은 글자 */
 .crc-sk{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--spacing-2);width:100%;min-width:0;margin-top:auto;padding-top:14px;overflow:hidden}   /* 태그는 늘 한 줄(넘치면 +N) — 카드 높이가 같아 아래 빈 여백 없음 */
 .crc-sk .sk-tag{flex:none}
@@ -3250,3 +3364,75 @@ a.pf-cr.none:hover{color:var(--ink)}
 .lvq-ta .mb-ta{display:block;padding-bottom:36px}
 .lvq-cnt{position:absolute;left:14px;bottom:10px;font-family:var(--font-number);font-size:var(--fs-s);color:var(--typography-black-45);pointer-events:none}
 .mbq-act a.btn{display:inline-flex;align-items:center;justify-content:center}
+/* 회원 탈퇴 — 정책서 단계 채움(2026-12-04): 차단 안내 · 본인 확인 · 완료 */
+.lvq-sum dd{flex-direction:row}
+.lvq-ms{display:inline-flex;align-items:center;gap:8px}
+.lvq-ms .ms-st{height:24px;padding:0 8px}
+.lvq-idd{margin-top:4px;font-size:var(--fs-s);line-height:1.5;color:var(--typography-black-60)}
+.lvq-pw{margin-top:var(--spacing-4)}
+.lvq-done{text-align:center}
+.lvq-done .mbq-act{justify-content:center}
+.lvq-ic{display:grid;place-items:center;width:56px;height:56px;margin:0 auto var(--spacing-5);border-radius:50%;background:var(--fill);color:var(--ink)}
+/* 비밀번호 변경(사용자 지정 2026-12-04): 기본 정보 아이디 줄 오른쪽 [비밀번호 변경] → 따로 페이지 #profile/pw(.mbq 틀 · 로그인 칸 양식) */
+.pf-tile.pf-id{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-auto-rows:auto;align-content:center;align-items:center;column-gap:12px;row-gap:4px;padding-right:14px}
+.pf-id>.pf-l,.pf-id>.pf-val,.pf-id>.pf-nopw{grid-column:1}
+.pf-id .pf-pwb{grid-column:2;grid-row:1 / span 2;display:inline-flex;align-items:center;height:30px;padding:0 8px;border-radius:8px;background:var(--bg-surface);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--ink);white-space:nowrap;transition:box-shadow .15s}   /* 프로필 멤버십 버튼(.pf-mb)과 같은 흰 버튼, 크기는 작게(높이 30) — 사용자 지정 2026-12-04 */
+.pf-id .pf-pwb:hover{box-shadow:inset 0 0 0 1px #D5D7DB}
+.pf-id .pf-pwb:focus-visible{outline:2px solid var(--ac,#0066FF);outline-offset:0}
+.pf-nopw{font-size:var(--fs-s);line-height:1.5;color:var(--typography-black-60)}
+.pwc-at{margin-top:4px;font-size:var(--fs-s);color:var(--typography-black-45)}
+.pwc .lg-fs+.lg-fs{margin-top:var(--spacing-8)}
+.pwc .lg-rule{margin-top:var(--spacing-2)}
+/* 학습 현황 네 칸 = 그래프 항목 고르기(사용자 지정 2026-12-04): 학습일 · 학습 시간 · 획득 스킬포인트 · 완료 콘텐츠 — 고른 칸 = 옅은 파랑 바탕 + 파란 값 */
+/* 네 칸 = 기본 상자(옅은 회색 바탕) · 고른 칸 = 포커스(파란 1.5px 선 + 옅은 파랑 바탕 + 파란 값)(사용자 지정 2026-12-04) */
+.dash .tiles.hs-tl{gap:8px;padding:0;border-radius:0;background:none}
+.dash .tiles.hs-tl>button{height:52px;padding:0 16px;border:0;border-radius:12px;background:var(--fill);font-family:inherit;font-size:var(--fs-s);text-align:left;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.dash .tiles.hs-tl>button:hover{box-shadow:inset 0 0 0 1px #D5D7DB}
+.dash .tiles.hs-tl>button.on{background:#EEF4FF;box-shadow:inset 0 0 0 1.5px #0066FF;color:var(--ink);font-weight:var(--font-medium)}
+.dash .tiles.hs-tl>button.on b{color:#0066FF}
+html[data-ac] .dash .tiles.hs-tl>button.on{background:color-mix(in srgb,var(--ac) 9%,#fff);box-shadow:inset 0 0 0 1.5px var(--ac)}
+html[data-ac] .dash .tiles.hs-tl>button.on b{color:var(--ac)}
+.dash .tiles.hs-tl>button:focus-visible{outline:2px solid var(--ac,#0066FF);outline-offset:-2px}
+/* 학습일 달력(이번 주 · 이번 달, 사용자 지정 2026-12-04) — 월요일 시작. 학습한 날 = 옅은 파랑 원, 오늘 = 진한 파랑 원, 이번 주 = 그 주 한 줄 옅은 띠 + 나머지 흐리게 */
+/* 그래프 몸통 = 같은 높이 상자(사용자 지정 2026-12-04 — 달력이 나올 때 카드 높이가 바뀌어 화면이 튀던 것 막음): 그래프 ↔ 달력 · 기간 · 앞뒤 달이 바뀌어도 높이 그대로.
+   달력은 상자 안에 떠 있어(absolute) 내용이 높이를 밀지 않고, 늘 6줄 · 줄 높이는 상자에 맞춰 나눔(원 최대 32) */
+.hs-bd{position:relative;flex:1;display:flex;flex-direction:column;min-height:256px}
+.hs-bd .hs-pl,.fd2 .fd-hist .hs-bd .hs-pl{flex:1;height:auto;min-height:0}
+.hs-cw{position:absolute;inset:0;display:flex;flex-direction:column}
+.hs-cal{flex:1;min-height:0;display:flex;flex-direction:column}
+.hs-cwd,.hs-cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.hs-cwd span{padding-bottom:6px;text-align:center;font-size:var(--fs-s);color:var(--typography-black-45)}
+.hs-cg{flex:1;min-height:0;grid-template-rows:repeat(6,minmax(0,1fr));row-gap:2px}
+.hs-cal .hs-col{flex:none;height:auto;min-height:0;align-items:center;justify-content:center}
+.hs-cd .hs-mk{display:grid;place-items:center;width:auto;height:min(32px,calc(100% - 4px));aspect-ratio:1;border-radius:50%;font-family:var(--font-number);font-size:var(--fs-s);color:var(--typography-black-80);transition:box-shadow .12s,background .12s}
+.hs-cd.y .hs-mk{background:var(--hs-soft);color:var(--ink);font-weight:var(--font-medium)}
+.hs-cd.now .hs-mk{box-shadow:inset 0 0 0 1.5px var(--hs-c);color:var(--hs-c);font-weight:var(--font-bold)}
+.hs-cd.y.now .hs-mk{background:var(--hs-c);box-shadow:none;color:#fff}
+.hs-cd.na .hs-mk{color:var(--typography-black-25,#C5C6CA)}
+.hs-cd.off .hs-mk{color:var(--typography-black-25,#C5C6CA);opacity:.7}
+.hs-cd.wk{background:var(--fill)}
+.hs-cd.ws{border-radius:999px 0 0 999px}
+.hs-cd.we{border-radius:0 999px 999px 0}
+.hs-cal .hs-col.on .hs-mk{box-shadow:0 0 0 2px var(--bg-surface),0 0 0 3.5px var(--hs-c)}
+.hs-lg{flex:none;display:flex;justify-content:flex-end;gap:var(--spacing-4);margin-top:var(--spacing-2);font-size:var(--fs-s);color:var(--typography-black-60)}
+.hs-lg span{display:inline-flex;align-items:center;gap:6px}
+.hs-lg i{width:10px;height:10px;border-radius:50%;background:var(--hs-soft)}
+.hs-lg i.now{background:var(--hs-c)}
+/* 왼쪽 메뉴(사용자 지정 2026-12-04): 알림 = 프로필 사진 오른쪽 아래 안 읽은 알림 수만(빨간 숫자 배지, 누르면 알림함 · 0이면 숨김 — 아이콘 없이), 설정 = 맨 아래 고객행복센터 바로 위 */
+.lp{position:relative}
+.lp .lp-nt.nbadge{top:30px;left:calc(50% + 10px);min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-family:var(--font-number);font-size:12px;line-height:20px;box-shadow:0 0 0 2px var(--side,#F3F3F5);cursor:pointer;transition:transform .2s}
+.lp .lp-nt.nbadge:hover{transform:scale(1.1)}
+.lp .lp-nt.nbadge:focus-visible{outline:2px solid var(--ac,#0066FF);outline-offset:2px}
+.lp:not(.on) .lp-nt{opacity:0;pointer-events:none}
+.lnb .lnb-set{margin-top:auto}
+.lnb .lnb-set+.lnb-cs{margin-top:0}
+body.gx-page .lp .lp-nt.nbadge{box-shadow:0 0 0 2px #17171A}
+/* 꺼진 검정 버튼(.btn.ink:disabled)에 마우스를 올려도 그대로(사용자 지정 2026-12-04 — 강조색 오버 규칙이 뒤에 있어 바탕만 검게 바뀌고 글자가 안 보이던 것) */
+.btn.ink:disabled,.btn.ink:disabled:hover{background:var(--bg-muted);color:var(--typography-black-45);cursor:default}
+/* 설정 › 화면 › 테마 = 아이콘 + 글자 버튼(시스템은 글자만, 사용자 지정 2026-12-04) — 흰 버튼, 고른 것 = 강조색 선 */
+.st-thm{display:flex;flex-wrap:wrap;gap:8px}
+.st-thm button{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:10px;background:var(--bg-surface);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-80);cursor:pointer;transition:box-shadow .15s,color .15s}
+.st-thm button svg{width:18px;height:18px;flex:none}
+.st-thm button:hover{box-shadow:inset 0 0 0 1px #D5D7DB}
+.st-thm button.on{box-shadow:inset 0 0 0 1.5px var(--ac);color:var(--ac-text)}
+.st-thm button:focus-visible{outline:2px solid var(--ac,#0066FF);outline-offset:2px}
