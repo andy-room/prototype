@@ -706,7 +706,7 @@ let gxWarmT; const gxWarmSoon = () => { clearTimeout(gxWarmT); gxWarmT = setTime
 document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest('.pk-gx')) gxWarm(); }, { passive: true });   // 버튼에 마우스를 올리면 바로
 /* V5 4차(사용자 지정 2026-12-04): 갤럭시 패널 왼쪽 위 돌아가기 버튼 글자 = 어디서 왔든 '보던 화면으로'(전에는 들어온 곳 이름 — 홈 · 마이클래스에서 와도 '콘텐츠 목록'으로 보여 콘텐츠에서만 오는 것처럼 보였음).
    갤럭시 안에서 아래 탭 · 다른 항목을 눌러 정보가 바뀌어도 늘 처음 들어온 화면 · 항목으로 돌아감(S.gxFrom). 실제로 돌아갈 곳은 마우스 오버 툴팁('검색 결과로 돌아가기' 등) */
-const GXW_FROM = { c: '콘텐츠 상세', contents: '콘텐츠 목록', search: '검색 결과', premium: '프리미엄 목록', myskills: '마이 스킬', mycourses: '나의 강의', srskills: '스킬 전체보기', srcareers: '커리어 전체보기', dashboard: '마이클래스', myclass: '마이클래스', home: '홈', guest: '홈', skills: '스킬 목록', careers: '커리어 목록' };
+const GXW_FROM = { c: '콘텐츠 상세', contents: '콘텐츠 목록', search: '검색 결과', premium: '프리미엄 목록', myskills: '마이 스킬', mycourses: '나의 학습', srskills: '스킬 전체보기', srcareers: '커리어 전체보기', dashboard: '마이클래스', myclass: '마이클래스', home: '홈', guest: '홈', skills: '스킬 목록', careers: '커리어 목록' };
 const gxwFromLabel = h => GXW_FROM[(h || '').split('/')[0]] || '보던 화면';
 function gxWarp(key, peek = true) {   // peek: 정보 패널에서 눌렀는지(107차: 상세 화면에서 누르면 false)
   S.gxFrom = { hash: location.hash.slice(1) || current[0], key, top: mainEl.scrollTop, peek };   // 갤럭시 패널의 '목록' 버튼으로 돌아올 곳
@@ -894,7 +894,7 @@ function levelHTML() {   // 레벨은 없애고 '나의 스킬 포인트' + 같�
   return `<dl class="lv2"><div><dt>목표 커리어</dt><dd class="lv2-cr"><span class="cr-ic" aria-hidden="true">${CI((c || { tags: ['pm'] }).tags[0], 20)}</span><span class="t">${esc(k)}</span></dd></div><div class="r"><dt>보유 스킬</dt><dd class="num"><span data-cnt="${own}">${own}</span><small class="lv2-of"><i>/</i>${n}</small></dd></div></dl>
     <div class="lv-bar thin"><i style="width:${n ? Math.round(own / n * 100) : 0}%"></i></div>
     <div class="lv-pt-box"><dl class="lv2"><div><dt>나의 스킬 포인트</dt><dd class="num"><span data-cnt="${pt}">${pt.toLocaleString()}</span><small>pt</small></dd></div>${fresh ? '' : `<div class="r"><dt>같은 커리어 학습자 중</dt><dd class="lv2-rk">상위 <span class="num">${rk}%</span></dd></div>`}</dl>${fresh ? '<p class="lv-note">첫 학습을 마치면 포인트가 쌓이기 시작해요</p>' : ''}
-    <button type="button" class="lv-cert" data-certgo>${ic('<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6"/>', 18)}<span>받은 증명서</span><b class="num">${mcData('증명서', false).length}개</b>${I.right}</button></div>`;   // 2026-12-04 정리(사용자 지정): 두 줄 같은 틀(위 이름 14 회색 · 아래 값 20 볼드, 왼쪽 · 오른쪽 끝) — 가진 스킬 · 목표까지(같은 숫자)를 '보유 스킬 3/13' 하나로, 상위 %는 오른쪽 칸   // 106차: 목표 커리어 구역 ↔ 나의 스킬 포인트 위아래 바꿈 · 108차: 그 아래 증명서 개수(누르면 나의 강의 '증명서' 탭)
+    <button type="button" class="lv-cert" data-certgo>${ic('<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6"/>', 18)}<span>받은 증명서</span><b class="num">${mcData('증명서', false).length}개</b>${I.right}</button></div>`;   // 2026-12-04 정리(사용자 지정): 두 줄 같은 틀(위 이름 14 회색 · 아래 값 20 볼드, 왼쪽 · 오른쪽 끝) — 가진 스킬 · 목표까지(같은 숫자)를 '보유 스킬 3/13' 하나로, 상위 %는 오른쪽 칸   // 106차: 목표 커리어 구역 ↔ 나의 스킬 포인트 위아래 바꿈 · 108차: 그 아래 증명서 개수(누르면 나의 학습 '증명서' 탭)
 }
 function lvCount(root) {
   const D = 1000, WAIT = 160, t0 = performance.now() + WAIT, ease = p => 1 - Math.pow(1 - p, 3);   // 프로필에서 커리어를 바꾸면 목표 커리어 구역 = 보유 스킬 · 막대 · 나의 스킬 포인트가 0으로 돌아갔다가 다시 올라감(사용자 지정 2026-12-04)
@@ -1016,13 +1016,13 @@ function renderNotiList() {   // 104차: 알림 목록 = 가운데 콘텐츠 구
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-dtgx]'); if (b) gxWarp(b.dataset.dtgx, false); });
 document.addEventListener('click', e => { if (e.target.closest('[data-cs]')) { e.preventDefault(); toast('고객행복센터는 시안에서 열지 않아요'); } });   // 108차
-document.addEventListener('click', e => {   // 108차: 마이 스킬 목록 ↔ 스파이더 차트, 증명서 개수 → 나의 강의 '증명서' 탭
+document.addEventListener('click', e => {   // 108차: 마이 스킬 목록 ↔ 스파이더 차트, 증명서 개수 → 나의 학습 '증명서' 탭
   const stKeep = () => { const st = document.querySelector('.fd2:not(.sk-rd) .fd-st'); if (st) S.stH = Math.round(st.getBoundingClientRect().height); };
   if (e.target.closest('[data-skview]')) { stKeep(); S.skView = S.skView === 'radar' ? 'list' : 'radar'; renderDash(); return; }
   { const tb = e.target.closest('[data-skt]'); if (tb) { stKeep(); S.skT = tb.dataset.skt === 'etc' ? 'etc' : ''; renderDash(); if (!e.detail) document.querySelector(`[data-skt="${tb.dataset.skt}"]`)?.focus(); return; } }   // 내 커리어 · 그 외 스킬 — 펼쳐보기는 탭을 옮겨도 그대로(사용자 지정 2026-12-04), 포커스 되돌림은 키보드로 누를 때만(마우스로 누르면 검정 포커스 링이 남아 선택이 세 보였음)
   if (e.target.closest('[data-mskopen]')) { stKeep(); S.mskOpen = !S.mskOpen; renderDash(); document.querySelector('[data-mskopen]')?.focus(); return; }   // 마이 스킬 펼쳐보기 · 접기   // 스파이더로 볼 때 학습 현황은 목록일 때 높이 그대로(그 높이를 재 둠)
   if (!e.target.closest('[data-certgo]')) return;
-  S.mcTab = '증명서'; S.cvT = 'pdf'; S.cvPg = 1; S.dov = false; go('mycourses');   // 2026-12-04(사용자 지정): 받은 증명서 → 나의 강의 전체 증명서 목록(수강확인서)
+  S.mcTab = '증명서'; S.cvT = 'pdf'; S.cvPg = 1; S.dov = false; go('mycourses');   // 2026-12-04(사용자 지정): 받은 증명서 → 나의 학습 전체 증명서 목록(수강확인서)
 });   // 107차: 상세 화면 오른쪽 위 '갤럭시에서 보기'
 document.addEventListener('click', e => {   // 프로필 줄 오른쪽 아이콘: 기본 정보 = 회원정보 '기본 정보' 탭, 설정 = 설정 화면
   if (e.target.closest('[data-goinfo]')) { S.pfTab = 'info'; S.pfEdit = null; S.dov = false; return go('profile'); }
@@ -1312,10 +1312,10 @@ function mcBoxHTML() {
   const T = MC_TABS.includes(S.mcTab) ? S.mcTab : '학습 중', data = mcData(T, false);
   const row = ([cd, p]) => { const x = course(cd); if (!x) return '';   // 106차: 콘텐츠 카드와 같은 카드 + 아래 진행 막대(학습 중 · 학습 완료)
     return T === '학습 완료' ? mcDoneCard(x, p) : card(x, T === '관심 목록' ? {} : { prog: p }); };
-  return `<div class="fd-sk-h mc-h"><h3>나의 강의</h3><div class="pills fd-sk-t" role="group" aria-label="나의 강의 나눠 보기">${MC_T3.map(t => `<button type="button" class="pill sm${t === T ? ' on' : ''}" data-mct="${t}" aria-pressed="${t === T}">${PT(t === '증명서' ? t : `${t} ${mcData(t, false).length}`)}</button>`).join('')}</div><div class="fd-sk-r">${mcLkBtn(T, 'data-mct', true)}<a class="fd-sk-all" href="#mycourses">전체보기<span aria-hidden="true">${I.right}</span></a></div></div>
+  return `<div class="fd-sk-h mc-h"><h3>나의 학습</h3><div class="pills fd-sk-t" role="group" aria-label="나의 학습 나눠 보기">${MC_T3.map(t => `<button type="button" class="pill sm${t === T ? ' on' : ''}" data-mct="${t}" aria-pressed="${t === T}">${PT(t === '증명서' ? t : `${t} ${mcData(t, false).length}`)}</button>`).join('')}</div><div class="fd-sk-r">${mcLkBtn(T, 'data-mct', true)}<a class="fd-sk-all" href="#mycourses">전체보기<span aria-hidden="true">${I.right}</span></a></div></div>
     <div class="bd">${T === '증명서' ? mcCvList() : data.length ? `<div class="cards mc-cards">${data.slice(0, 14).map(row).join('')}</div>` : `<p class="note">아직 ${T} 항목이 없어요.</p>`}</div>`;
 }
-const mcClamp = () => { const g = document.querySelector('#mcBox .mc-cards'); if (!g) return; if (!g._ro && window.ResizeObserver) { g._ro = new ResizeObserver(() => requestAnimationFrame(mcClamp)); g._ro.observe(g); } const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 1; [...g.children].forEach((c, i) => { c.style.display = i < cols * 2 ? '' : 'none'; }); };   // 마이클래스 나의 강의 = 최대 2줄 · 14개(사용자 지정 2026-12-04 — 넓은 화면 7열 × 2), 좁아 열이 줄면 2줄에 드는 만큼만. 나머지는 전체보기에서
+const mcClamp = () => { const g = document.querySelector('#mcBox .mc-cards'); if (!g) return; if (!g._ro && window.ResizeObserver) { g._ro = new ResizeObserver(() => requestAnimationFrame(mcClamp)); g._ro.observe(g); } const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 1; [...g.children].forEach((c, i) => { c.style.display = i < cols * 2 ? '' : 'none'; }); };   // 마이클래스 나의 학습 = 최대 2줄 · 14개(사용자 지정 2026-12-04 — 넓은 화면 7열 × 2), 좁아 열이 줄면 2줄에 드는 만큼만. 나머지는 전체보기에서
 window.addEventListener('resize', () => requestAnimationFrame(mcClamp));
 function mcBoxBind(box) {
   mcClamp();
@@ -1365,7 +1365,7 @@ document.addEventListener('click', e => {
   const sb = e.target.closest('[data-msashow]'); if (sb) { const k = sb.dataset.msashow; S.skHide.delete(k); if (!S.skHide.size) S.mskHidOpen = false; keepY(); (document.querySelector('.msa-hs .msa-x') || document.querySelector('[data-msahid]') || document.querySelector('.msa-l .msa-x'))?.focus(); toast(`${k} 스킬을 다시 보여 줘요`); return; }
   if (e.target.closest('[data-msahid]')) { S.mskHidOpen = !S.mskHidOpen; keepY(); document.querySelector('[data-msahid]')?.focus(); }
 });
-/* 나의 강의 전체(#mycourses — 추가 제안 · 사용자 지정 2026-12-04): 마이클래스 '나의 강의' 전체보기로 들어옴. 마이 스킬 전체(#myskills)와 같은 화면 틀(가운데 960 · 뒤로 · 제목 · 알약 탭 · 요약 줄).
+/* 나의 학습 전체(#mycourses — 추가 제안 · 사용자 지정 2026-12-04): 마이클래스 '나의 학습' 전체보기로 들어옴. 마이 스킬 전체(#myskills)와 같은 화면 틀(가운데 960 · 뒤로 · 제목 · 알약 탭 · 요약 줄).
    학습 중 · 학습 완료 · 관심 목록 = 통합검색 콘텐츠와 같은 강의 카드(card(), 누르면 오른쪽 콘텐츠 정보 패널 — 학습 중 · 학습 완료는 마이클래스 상자처럼 진도 막대).
    증명서 = 정책서 「(완) 증명서 관리」(HU1 5308023373) 데이터 기준 · 알림 목록과 같은 줄 목록. 탭 둘(수강확인서 · 오픈배지, 탭마다 개수 — 전체 합산은 두지 않음 §3) + 발행일 정렬(§4)
    - 수강확인서 줄 = 과정명 · 완료일(§4 발행일 = 완료일) · [열람하기] → 성명 확인 창(§9) → 수강확인서 보기(#mycourses/<과정코드>, 알림 글 보기와 같은 틀 · 양식 §8)
@@ -1392,7 +1392,7 @@ const CERT_BADGE = [   // 오픈배지 — 오픈배지를 발행하는 프리�
   { cd: 'HLSP87152', b: '팀장 리더십 핵심역량 오픈배지', nm: '터닝포인트 팀장리더십스쿨', at: '2025.06.20', st: '만료', exp: '2026.06.20' }];
 const CV_ST = { '발행완료': 'iss', '수령완료': 'got', '만료': 'exp' };
 const cvToday = () => { const d = new Date(2026, 11, 4); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`; };   // PDF 발급일 = 열람(생성) 시점(§2 · §8)
-/* 증명서 줄(알림 목록 줄) · 수강확인서/오픈배지 고스트 탭 — 나의 강의 전체 · 마이클래스 상자 '증명서' 탭이 같이 씀(2026-12-04) */
+/* 증명서 줄(알림 목록 줄) · 수강확인서/오픈배지 고스트 탭 — 나의 학습 전체 · 마이클래스 상자 '증명서' 탭이 같이 씀(2026-12-04) */
 const cvSubTabs = B => `<div class="pills fd-sk-t cv-t" role="group" aria-label="증명서 종류">${[['pdf', '수강확인서', CERT_PDF.length], ['badge', '오픈배지', CERT_BADGE.length]].map(([v, t, n]) => `<button type="button" class="pill sm${(v === 'badge') === B ? ' on' : ''}" data-cvt="${v}" aria-pressed="${(v === 'badge') === B}">${PT(`${t} ${n}`)}</button>`).join('')}</div>`;
 const cvPdfRow = x => { const c = course(x.cd); return `<button type="button" class="nl-it cv-it cv-pdf" data-cvgo="${x.cd}">${c ? thumb(c, 'cv-th') : ''}<span class="nl-b"><b><span class="cv-n">${esc(c ? c.title : x.cd)}</span></b><small>완료일 <span class="num">${x.to}</span></small></span><span class="cv-go">열람하기</span>${I.right}</button>`; };
 const cvBdRow = x => `<a class="nl-it cv-it" href="https://openbadge.hunet.co.kr" target="_blank" rel="noopener" aria-label="${esc(x.b)} 상세보기(새 창)"><span class="cv-bd ${CV_ST[x.st]}" aria-hidden="true">${ic('<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6"/>', 20)}</span><span class="nl-b"><b><span class="cv-n">${esc(x.b)}</span><em class="cv-st ${CV_ST[x.st]}">${x.st}</em></b><small>${esc(x.nm)} · 발행일 <span class="num">${x.at}</span>${x.exp ? ` · 유효기간 <span class="num">${x.exp}</span>까지` : ''}</small></span><span class="cv-go">상세보기</span>${ic('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>', 16)}</a>`;
@@ -1419,8 +1419,8 @@ function renderMyCourses(arg) {
       <p class="cv-note">${B ? '오픈배지는 상세보기에서 배지를 확인하고 받을 수 있어요. 발행 후 24시간이 지나면 수령완료로 바뀌어요.' : '수강확인서는 열람할 때마다 새로 만들어져 발급일이 열람한 날로 표시돼요.'}</p>`;
   }
   view.innerHTML = `<article class="msg msa mcl"><a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a>
-    <h1>나의 강의</h1>
-    <div class="msa-f"><div class="pills" role="group" aria-label="나의 강의 나눠 보기">${MC_T3.map(t => `<button type="button" class="pill${t === T ? ' on' : ''}" data-mclt="${t}" aria-pressed="${t === T}">${PT(`${t}${tabN(t)}`)}</button>`).join('')}</div>${mcLkBtn(T, 'data-mclt')}</div>
+    <h1>나의 학습</h1>
+    <div class="msa-f"><div class="pills" role="group" aria-label="나의 학습 나눠 보기">${MC_T3.map(t => `<button type="button" class="pill${t === T ? ' on' : ''}" data-mclt="${t}" aria-pressed="${t === T}">${PT(`${t}${tabN(t)}`)}</button>`).join('')}</div>${mcLkBtn(T, 'data-mclt')}</div>
     ${body}</article>`;
   pkOnSync();
 }
@@ -1430,7 +1430,7 @@ function renderCertView(cd) {
   if (!x || !c) return go('mycourses');
   const ask = S.cvAsk || !S.me.name; S.cvAsk = false;   // 2026-12-04(사용자 지정): 목록 · 학습 완료 문서 아이콘에서는 먼저 이 화면으로 들어오고, 여기서 성명 확인 창(이름이 없으면 늘)
   const back = S.cvFrom && /^#(dashboard|mycourses)/.test(S.cvFrom) && !S.cvFrom.startsWith('#mycourses/') ? S.cvFrom : '#mycourses';
-  view.innerHTML = `<article class="msg cv-v"><a class="msg-back" href="${back}">${I.left}<span>${back === '#dashboard' ? '마이클래스' : '나의 강의'}</span></a><div class="msg-h"><span class="chip">수강확인서</span><span class="msg-t">완료일 ${x.to}</span></div>
+  view.innerHTML = `<article class="msg cv-v"><a class="msg-back" href="${back}">${I.left}<span>${back === '#dashboard' ? '마이클래스' : '나의 학습'}</span></a><div class="msg-h"><span class="chip">수강확인서</span><span class="msg-t">완료일 ${x.to}</span></div>
     <h1>${esc(c.title)}</h1>
     <div class="msg-body"><div class="cv-doc" role="document" aria-label="수강확인서">
       <p class="cv-no">제 <span class="num">${x.no}</span> 호</p>
@@ -1492,7 +1492,7 @@ function renderDash(syncLp = true) {
   if (S.panel !== 'dash' && mode !== 'full') { el.innerHTML = S.panel === 'noti' ? notiPanel() : setPanel(); bindPanel(el); el.querySelectorAll('[data-dclose]').forEach(b => b.onclick = () => dovSet(false)); el.querySelectorAll('[data-dmode]').forEach(b => b.onclick = () => setDash(b.dataset.dmode)); el.querySelectorAll('[data-logout]').forEach(b => b.onclick = () => { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; S.later = false; S.joined = false; toast('로그아웃했어요'); go('guest'); }); el.scrollTop = keepY; return; }
   const P = dashParts();
   /* 마이클래스 = PC · 태블릿 화면(#dashboard)과 모바일 서랍이 같은 부품 · 배치(사용자 지정 2026-12-04 — 모바일 서랍은 예전 대시보드 모양(프로필 줄 · 회색 레벨 상자 · 알림 말풍선 · 접는 마이 스킬)을 쓰고 있었음).
-     서랍 = 한 줄 배치(위 상자 → 마이 스킬 → 학습 현황), 머리에 '마이클래스' + 닫기, 아래 강의 칸(나의 강의)은 서랍 뒤 화면(#myclass)에 있어 뺌 */
+     서랍 = 한 줄 배치(위 상자 → 마이 스킬 → 학습 현황), 머리에 '마이클래스' + 닫기, 아래 강의 칸(나의 학습)은 서랍 뒤 화면(#myclass)에 있어 뺌 */
   const dr = mode !== 'full';
   const hero = `<section class="fbox fd-hero">${P.prof.replace(/<\/div>$/, notiBox() + '</div>')}<div class="lv" id="gxLv">${levelHTML()}</div></section>`;
   const skBox = `<section class="fbox fd-sk"><div class="fd-sk-h"><h3>마이 스킬</h3>${P.tabs}<div class="fd-sk-r"><button type="button" class="fd-sk-v" data-skview${dr ? ` aria-label="${S.skView === 'radar' ? '목록으로 보기' : '스파이더 차트로 보기'}" title="${S.skView === 'radar' ? '목록으로 보기' : '스파이더 차트로 보기'}"` : ''}>${S.skView === 'radar' ? `${ic('<path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-width="2.6"/>', 16)}<span class="fd-sk-vt">목록으로 보기</span>` : `${ic('<path d="M12 3 20.5 9.2 17.3 19.2H6.7L3.5 9.2Z"/><path d="M12 8 15.6 10.6 14.2 15H9.8L8.4 10.6Z"/>', 16)}<span class="fd-sk-vt">스파이더 차트로 보기</span>`}</button><a class="fd-sk-all" href="#myskills">전체보기<span aria-hidden="true">${I.right}</span></a></div></div><div class="bd">${S.skView === 'radar' ? (dr ? P.radarC : P.radar) : P.skills}</div></section>`;
@@ -1541,7 +1541,7 @@ function setDash(mode) {
 }
 let wasWide = wide();
 let wasVp = vp();
-addEventListener('resize', () => { if (vp() !== wasVp) { wasVp = vp(); wasWide = wide(); S.dov = false; document.body.classList.remove('m-search'); if (!document.body.classList.contains('bare')) { renderChrome(current[0]); renderDash(); } if (PK && PK.sec.isConnected) closePeek(PK.sec); gxSync(); if (current[0] === 'dashboard' && vp() === 'mo') renderDashPage(); } });   // 66차: 마이 대시보드 화면에서 태블릿 폭으로 줄면 마이클래스 + 서랍
+addEventListener('resize', () => { if (vp() !== wasVp) { wasVp = vp(); wasWide = wide(); S.dov = false; document.body.classList.remove('m-search'); if (!document.body.classList.contains('bare')) { renderChrome(current[0]); renderDash(); } if (PK && PK.sec.isConnected) closePeek(PK.sec); gxSync(); if (current[0] === 'dashboard' && vp() === 'mo') renderDashPage(); if (current[0] === 'myclass' && vp() !== 'mo' && S.auth) location.replace('#dashboard'); } });   // 2026-12-04: 모바일에서 #myclass(옛 강의 목록 + 서랍)로 바뀐 뒤 다시 넓히면 마이클래스 화면으로(옛 화면이 남던 것 고침)   // 66차: 마이 대시보드 화면에서 태블릿 폭으로 줄면 마이클래스 + 서랍
 
 /* ---------- 스킬 갤럭시(iframe) — skill-galaxy-v2/index.html#me 를 그대로 넣고, 갤럭시 패널의 변화를 대시보드로 받아 온다 ---------- */
 const GX_SRC = '../../skill-galaxy-v2/index.html#me', GX_SKEY = 'skill-galaxy-settings-v1';
@@ -2418,6 +2418,7 @@ const mcLkBtn = (T, attr, sm) => { const on = T === '관심 목록', n = mcData(
 const mcData = (T, fresh) => ({ '학습 중': fresh ? [] : [['HLSP91107', 45], ['HLAP21002', 12], ['HLAP01419', 27], ['HLSP28153', 61], ['HLAP11549', 83], ['HLSP87929', 8], ['HLSP66712', 52], ['HLAP12798', 33], ['HLSP91572', 70], ['HLSP81072', 19], ['HLSP24776', 4], ['HLSP52740', 91], ['HLSP58051', 38], ['HLSP57835', 15], ['HLSP60224', 66], ['HLSP51266', 24]], '학습 완료': fresh ? [] : CERT_PDF.map(x => [x.cd, 100]), '관심 목록': [...S.saved].map(cd => [cd, 0]), '증명서': fresh ? [] : CERT_PDF.map(x => [x.cd, 100]) }[T]);   // 학습 완료 = 수강확인서가 나온 과정(과정 완료 때 발급 — 정책서 「(완) 증명서 관리」 §2, 프리미엄 과정 포함)
 const MC_DATE = Object.fromEntries(CERT_PDF.map(x => [x.cd, x.to]));   // 완료일 = 수강확인서 교육기간 끝   // 69차: 수료일(시안용 예시)
 function renderMyclass() {
+  if (vp() !== 'mo' && S.auth) { location.replace('#dashboard'); return; }   // PC · 태블릿에서는 #myclass(옛 목록 화면)를 쓰지 않고 마이클래스(#dashboard)로 — 모바일만 서랍 뒤 화면으로 남김(2026-12-04)
   const tabs = MC_TABS;
   const T = S.mcTab || '학습 중';
   const data = mcData(T, S.fresh);
@@ -4306,14 +4307,14 @@ document.addEventListener('click', e => {
       document.querySelectorAll('.card [data-save]').forEach(b => b.classList.toggle('on', savedOn(b.dataset.save)));
       if (PK && PK.sec.isConnected) peekDraw();
       renderDash(); if (current[0] === 'myskills') { const y = mainEl.scrollTop; renderMySkills(); mainEl.scrollTop = y; }
-      if (current[0] === 'mycourses') { const y = mainEl.scrollTop; renderMyCourses(); mainEl.scrollTop = y; }   // 정보 패널에서 관심 목록을 켜고 끄면 나의 강의 전체도 바로
+      if (current[0] === 'mycourses') { const y = mainEl.scrollTop; renderMyCourses(); mainEl.scrollTop = y; }   // 정보 패널에서 관심 목록을 켜고 끄면 나의 학습 전체도 바로
       if (current[0] === 'search' || current[0] === 'srskills') { const y = mainEl.scrollTop, f = sv.closest('.sr-l') ? k : null; (current[0] === 'search' ? renderSearch : renderSrSkills)(S.q); mainEl.scrollTop = y; if (f) (view.querySelector(`.sr-l [data-save="${CSS.escape(f)}"]`) || view.querySelector('[data-srlkf]'))?.focus(); }   // 통합검색 줄 핀 = 그 자리에서 켜고 끔
     } else renderAll();
     return; }
   const gg = e.target.closest('[data-gxgo]');
   if (gg) { const id = gg.dataset.gxgo; if (gg.hasAttribute('data-gxhome') || !GX.doc) { go(S.auth ? 'home' : 'guest'); return; }   // 대시보드에서 고르면 갤럭시가 그 노드로 이동
     const it = GX.doc.querySelector(`#list .item[data-id="${CSS.escape(id)}"]`); if (it) it.click(); const fr = document.getElementById('gxF'); if (fr && document.getElementById('gx').classList.contains('gx-mini')) gxOpen(); if (S.dov) dovSet(false); mainEl.scrollTo({ top: 0, behavior: 'smooth' }); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-  const mt = e.target.closest('[data-mctab]'); if (mt) { S.mcTab = mt.dataset.mctab; if (current[0] === 'myclass') renderMyclass(); else go('myclass'); return; }
+  const mt = e.target.closest('[data-mctab]'); if (mt) { S.mcTab = mt.dataset.mctab; go('mycourses'); return; }   // 2026-12-04: 옛 '전체 보기'도 나의 학습 전체로
   const rb = e.target.closest('[data-rail]');
   if (rb) { const tr = rb.closest('.sec').querySelector('.rail-track'); if (tr) railGo(tr, +rb.dataset.rail); return; }
   const pkb = e.target.closest('[data-pkey]'), ib = e.target.closest('a,button'); if (pkb && (!ib || ib === pkb || !pkb.contains(ib))) { pkOpenKey(pkb.dataset.pkey); return; }   // 카드 안 버튼(담기 등)은 패널을 열지 않음   // 마이클래스 · 마이 스킬 전체 스킬 → 오른쪽 정보 패널
@@ -4345,7 +4346,7 @@ const lvDn = (k, o = {}) => () => { pfDn('info'); const { mb, ...lv } = o; S.mb 
 const lvAt = b => current[0] === 'profile' && current[1] === 'leave' && !!S.lv && lvBlock() === b;
 const DN = [
   ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); }, null, () => !homeLater() && !document.querySelector('.evp-ov')], ['로그인 홈 · 이벤트 팝업', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.evSeen = false; document.querySelector('.evp-ov [data-evx]')?.click(); try { localStorage.removeItem(EVP_KEY); } catch (e) {} }, null, () => !!document.querySelector('.evp-ov')], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater], ['콘텐츠', '#contents', () => { S.popOff = false; try { localStorage.removeItem(POP_OFF_K); } catch (e) {} }, null, () => !popOff()], ['콘텐츠 · 인기 콘텐츠 닫음', '#contents', () => { S.popOff = true; }, null, popOff], ['콘텐츠 상세', '#c/HLSP91107'], ['프리미엄', '#premium'], ['통합검색 · 결과 많음', `#search/${encodeURIComponent('기획')}`], ['통합검색 · 결과 적음', `#search/${encodeURIComponent('예산')}`], ['통합검색 · 스킬 전체보기', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !S.srOwn && !S.srCr && !S.srLk], ['통합검색 · 스킬 전체보기 · 보유 스킬', `#srskills/${encodeURIComponent('디자인')}`, () => { S.auth = true; S.srOwn = true; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !!S.srOwn && !S.srCr], ['통합검색 · 스킬 전체보기 · 커리어 고름', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = 'UX 디자이너'; S.srLk = false; S.srY = 0; }, null, () => !!S.srCr], ['통합검색 · 커리어 전체보기', `#srcareers/${encodeURIComponent('기획')}`, () => { S.srY = 0; }], ['통합검색 · 스킬 전체보기 · 관심 스킬만', `#srskills/${encodeURIComponent('데이터')}`, () => { S.auth = true; S.srOwn = false; S.srCr = ''; S.srLk = true; S.srLkQ = '데이터'; S.srY = 0; }, null, () => !!S.srLk]]],
-  ['마이클래스', [   // 마이클래스 화면 묶음(사용자 지정 2026-12-04 — 전에는 '주요 화면' 안에 섞여 있었음)   // 왼쪽 메뉴 프로필 '마이클래스'와 같은 화면(학습 현황 · 마이 스킬 · 나의 강의 — 전에는 모바일 아래 메뉴용 강의 목록 #myclass로 감, 2026-12-04 바로잡음. 모바일은 #dashboard가 #myclass + 서랍으로 넘어감)
+  ['마이클래스', [   // 마이클래스 화면 묶음(사용자 지정 2026-12-04 — 전에는 '주요 화면' 안에 섞여 있었음)   // 왼쪽 메뉴 프로필 '마이클래스'와 같은 화면(학습 현황 · 마이 스킬 · 나의 학습 — 전에는 모바일 아래 메뉴용 강의 목록 #myclass로 감, 2026-12-04 바로잡음. 모바일은 #dashboard가 #myclass + 서랍으로 넘어감)
     ['마이클래스', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = false; S.skView = 'list'; S.skT = ''; }, null, () => !S.mskOpen && S.skView !== 'radar' && S.skT !== 'etc'],
     ['마이클래스 · 마이 스킬 펼침', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = true; S.skView = 'list'; S.skT = ''; }, null, () => !!S.mskOpen && S.skView !== 'radar' && S.skT !== 'etc'],
     ['마이클래스 · 마이 스킬 그 외 스킬', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = false; S.skView = 'list'; S.skT = 'etc'; }, null, () => S.skView !== 'radar' && S.skT === 'etc'],
@@ -4354,10 +4355,10 @@ const DN = [
     ['마이 스킬 전체 · 그 외 스킬', '#myskills', () => { S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskF = '전체'; S.skT = 'etc'; S.skHide = new Set(); S.mskHidOpen = false; }, null, () => current[0] === 'myskills' && S.mskF !== MSA_LK && S.skT === 'etc'],
     ['마이 스킬 전체 · 관심 스킬', '#myskills', () => { S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskF = MSA_LK; S.skHide = new Set(); S.mskHidOpen = false; if (!S.liked.size) S.liked = new Set(['코칭', '데이터 시각화']); }, null, () => current[0] === 'myskills' && S.mskF === MSA_LK],
     ['마이 스킬 전체 · 숨긴 스킬', '#myskills', () => { S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskF = '전체'; S.skT = ''; S.skHide = new Set(['비즈니스 커뮤니케이션', '협상']); S.mskHidOpen = true; }, null, () => current[0] === 'myskills' && !!(S.skHide && S.skHide.size)],
-    ['나의 강의 전체', '#mycourses', () => { S.careers = [...CR_DEF]; S.mcTab = '학습 중'; }, null, () => current[0] === 'mycourses' && !current[1] && !['관심 목록', '증명서'].includes(S.mcTab)],   // 추가 제안(사용자 지정 2026-12-04) — 마이클래스 '나의 강의' 전체보기
-    ['나의 강의 전체 · 관심 목록', '#mycourses', () => { S.careers = [...CR_DEF]; S.mcTab = '관심 목록'; if (S.saved.size < 3) S.saved = new Set(['HLAP21002', 'HLSP91107', 'HLAP01419']); }, null, () => current[0] === 'mycourses' && !current[1] && S.mcTab === '관심 목록'],
-    ['나의 강의 전체 · 증명서(수강확인서)', '#mycourses', () => { S.careers = [...CR_DEF]; S.mcTab = '증명서'; S.cvT = 'pdf'; }, null, () => current[0] === 'mycourses' && !current[1] && S.mcTab === '증명서' && S.cvT !== 'badge'],   // 정책서 「(완) 증명서 관리」 기준(2026-12-04)
-    ['나의 강의 전체 · 증명서(오픈배지)', '#mycourses', () => { S.careers = [...CR_DEF]; S.mcTab = '증명서'; S.cvT = 'badge'; }, null, () => current[0] === 'mycourses' && !current[1] && S.mcTab === '증명서' && S.cvT === 'badge'],
+    ['나의 학습 전체', '#mycourses', () => { S.careers = [...CR_DEF]; S.mcTab = '학습 중'; }, null, () => current[0] === 'mycourses' && !current[1] && !['관심 목록', '증명서'].includes(S.mcTab)],   // 추가 제안(사용자 지정 2026-12-04) — 마이클래스 '나의 학습' 전체보기
+    ['나의 학습 전체 · 관심 목록', '#mycourses', () => { S.careers = [...CR_DEF]; S.mcTab = '관심 목록'; if (S.saved.size < 3) S.saved = new Set(['HLAP21002', 'HLSP91107', 'HLAP01419']); }, null, () => current[0] === 'mycourses' && !current[1] && S.mcTab === '관심 목록'],
+    ['나의 학습 전체 · 증명서(수강확인서)', '#mycourses', () => { S.careers = [...CR_DEF]; S.mcTab = '증명서'; S.cvT = 'pdf'; }, null, () => current[0] === 'mycourses' && !current[1] && S.mcTab === '증명서' && S.cvT !== 'badge'],   // 정책서 「(완) 증명서 관리」 기준(2026-12-04)
+    ['나의 학습 전체 · 증명서(오픈배지)', '#mycourses', () => { S.careers = [...CR_DEF]; S.mcTab = '증명서'; S.cvT = 'badge'; }, null, () => current[0] === 'mycourses' && !current[1] && S.mcTab === '증명서' && S.cvT === 'badge'],
     ['수강확인서 보기', '#mycourses/HLSP78181', () => { S.careers = [...CR_DEF]; S.mcTab = '증명서'; S.cvT = 'pdf'; S.cvAsk = false; S.cvFrom = '#mycourses'; if (!S.me.name) S.me.name = '김휴넷'; }, null, () => current[0] === 'mycourses' && !!current[1] && !!S.me.name],
     ['수강확인서 보기 · 이름 입력', '#mycourses/HLSP78181', () => { S.careers = [...CR_DEF]; S.mcTab = '증명서'; S.cvT = 'pdf'; S.cvFrom = '#mycourses'; S.me.name = ''; }, null, () => current[0] === 'mycourses' && !!current[1] && !S.me.name]]],
   ['회원정보 · 설정', [
