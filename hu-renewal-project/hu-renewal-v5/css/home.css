@@ -2716,25 +2716,46 @@ button.sk-tag.lg{border:0;font-family:inherit;cursor:pointer}
 .fd-sk-all svg{width:16px;height:16px}
 .rd-note{margin-top:var(--spacing-2);text-align:center}
 /* 마이 스킬 커리어 스킬 · 그 외 스킬 나눠 보기 + 같은 커리어 평균(사용자 지정 2026-12-04) — 줄 오른쪽 = 내 포인트(굵게) 위 · '평균 N' 아래, 스파이더 = 평균 회색 점선 + 범례 + 내 것만 보기 */
-.fd-sk-t{margin-top:var(--spacing-3)}
-.fd-sk-t .pill small,.msa-f .pill small{font-family:var(--font-number);font-size:var(--fs-s);font-weight:var(--font-regular);color:var(--typography-black-45)}
-.msk-v{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;margin-left:auto;padding-left:8px;line-height:1.25;overflow:visible}
+.fd-sk-h{justify-content:flex-start;flex-wrap:wrap;row-gap:var(--spacing-2)}   /* 제목 '마이 스킬' 옆 = 내 커리어 · 그 외 스킬 작은 알약, 오른쪽 끝 = 보기 바꾸기 · 전체보기 */
+.fd-sk-h .fd-sk-r{margin-left:auto}
+.fd-sk-t{gap:6px}
+.fd-sk-t .pill.sm{height:30px;padding:0 10px;gap:5px;border-radius:8px}
+.fd-sk-t .pill.sm{background:transparent;box-shadow:none;color:var(--typography-black-60);transition:background .15s,color .15s}
+.fd-sk-t .pill.sm:hover{background:var(--fill);box-shadow:none;color:var(--ink)}
+.fd-sk-t .pill.sm.on,.fd-sk-t .pill.sm.on:hover{background:#EEEFF1;box-shadow:none;color:var(--ink);font-weight:var(--font-medium)}   /* 고른 알약 = 회색 면 + 검정 글자, 안 고른 것 = 면 · 선 없이 회색 글자(사용자 지정 2026-12-04 — 1.5px 검정 테두리는 선택 임팩트가 너무 셈) */
+.fd-sk-t .pill.sm:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.fd-sk-t .pill.sm .ci{flex:none;width:16px;height:16px;margin-left:-2px}
+.msa-f .pill .ci{flex:none;width:18px;height:18px;margin-left:-2px}
+.fd-dr .fd-sk-h .fd-sk-t{order:3;width:100%}   /* 서랍(좁은 칸) = 알약은 제목 줄 아래 한 줄 */
+.msk-v{flex:none;display:inline-flex;align-items:baseline;margin-left:auto;padding-left:8px;white-space:nowrap}   /* '744 / 524pt' 한 줄 — 내 것 굵게 · 빗금 + 평균 회색 보통 */
 .msk-v .msk-pt{margin-left:0;padding-left:0}
-.msk .msk-av{overflow:visible;font-size:var(--fs-s);font-weight:var(--font-regular);color:var(--typography-black-45);white-space:nowrap}
-.msk .msk-av .num{overflow:visible;font-weight:var(--font-medium)}
+.msk .msk-of{overflow:visible;margin-left:4px;font-size:var(--fs-s);font-weight:var(--font-regular);color:var(--typography-black-45)}
+.msk-of i{margin-right:4px;font-style:normal}
+/* 스킬 정보 패널 '나의 스킬 포인트' — 흰 상자(패널 통계 상자와 같은 면) 안 두 값(이름 16 · 값 20 볼드) + 값마다 설명 14 회색 + 막대 8(내 것 파랑 · 평균 눈금 회색) + 차이 한 줄 */
+.pk-gb{padding:16px;border-radius:12px;background:#fff}
+.pk-gr{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.pk-gr+.pk-gr{margin-top:10px}
+.pk-gl{display:inline-flex;align-items:center;gap:8px;min-width:0;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink)}
+.pk-gl.pk-me,.pk-gr:has(.pk-me) b{color:var(--ac-text)}
+.pk-gl.pk-me{font-weight:var(--font-bold)}   /* '나의 포인트' 제목 · 내 포인트 값 = 프라이머리 색(사이트 톤을 따라감 — 기본 흑백 · 레드 · 블루 · 보라, 사용자 지정 2026-12-04 — 전에는 #2F6BFF로 고정돼 톤을 바꿔도 안 바뀌었음) */
+.pk-gl em{padding:1px 6px;border-radius:5px;background:var(--ac-tint);font-size:var(--fs-s);font-style:normal;font-weight:var(--font-medium);color:var(--ac-text)}
+.pk-gr b{flex:none;font-family:var(--font-number);font-size:20px;font-weight:var(--font-bold);color:var(--ink)}
+.pk-gr b small{font-size:inherit;font-weight:inherit;color:inherit}   /* 'pt' = 숫자와 같은 색 · 크기 · 굵기(사용자 지정 2026-12-04 — 위 통계 '599명'처럼) */
+.pk-gd{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:var(--fs-s);line-height:1.5;color:var(--typography-black-60)}   /* 그 외 스킬 = 평균 없는 까닭 한 줄 */
+.pk-crc .ci{flex:none;margin-left:-2px}   /* 이 스킬을 쓰는 커리어 칩 = 커리어 아이콘 16 + 이름 */
+.pk-gbar{position:relative;height:8px;margin-top:18px;border-radius:4px;background:#EEEFF1}
+.pk-gbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ac)}
+.pk-gbar em{position:absolute;top:-4px;width:2px;height:16px;margin-left:-1px;border-radius:1px;background:#5F636B}
+.pk-gm{margin:10px 0 0;font-size:var(--fs-s);color:var(--typography-black-60)}
+.pk-gm b{color:var(--ink)}
 .msa-avn{color:var(--typography-black-45)}
-.msa-ct-et svg{color:var(--ink)}
 .msk-none{padding:var(--spacing-4) 0}
 .rd-few{padding:var(--spacing-8) 0;text-align:center}
 .rd-avg{fill:rgba(17,17,26,.035);stroke:#8B8F97;stroke-width:1.5;stroke-dasharray:5 4;stroke-linejoin:round}
-.rd-lg{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;min-height:32px;margin-bottom:var(--spacing-2);font-size:var(--fs-s);color:var(--typography-black-60)}
+.rd-lg{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;min-height:24px;margin-bottom:var(--spacing-2);font-size:var(--fs-s);line-height:24px;color:var(--typography-black-60)}
 .rd-li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .rd-li i{width:18px;height:0;border-top:2px solid #2F6BFF}
 .rd-li.av i{border-top:2px dashed #8B8F97}
-.rd-only{display:inline-flex;align-items:center;gap:6px;height:32px;margin-left:auto;padding:0 8px;border-radius:8px;font-size:var(--fs-s);color:var(--typography-black-60);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
-.rd-only:hover{background:var(--fill);color:var(--ink)}
-.rd-only.on{color:var(--ink);font-weight:var(--font-medium)}
-.rd-only.on .tck{background:var(--ink);box-shadow:none;color:#fff}
 /* 마이 스킬 전체(#myskills, 추가 제안 2026-12-04) */
 .msa .mbq-d{margin-top:8px}
 .msa-f{margin-top:var(--spacing-8)}   /* 위계별 간격(사용자 지정 2026-12-04): 머리(뒤로 · 제목 · 설명) → 필터 32 · 필터 → 목록 제목 줄 48 · 제목 줄 → 목록 20(글자 사이 38 — 목록 줄 사이 33보다 넓게, 제목이 목록 한 줄처럼 붙어 보이지 않게) · 목록 → 숨긴 스킬 구역 40(선) → 24 */
@@ -3555,6 +3576,7 @@ html:has(.pk-dock.rz){user-select:none;cursor:col-resize}
 .rd-c{min-width:0}
 .rd-wrap .sk-radar{max-width:480px}
 .rd-side{min-width:0;padding-top:var(--spacing-3)}
+.rd-wrap:has(.rd-lg) .rd-side{padding-top:0}   /* 범례가 있으면 범례 줄 윗선 = 오른쪽 목록 머리 윗선(사용자 지정 2026-12-04) */
 .rd-sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .rd-sh b{font-size:var(--fs-m);font-weight:var(--font-bold);color:var(--ink)}
 .rd-sh>span{font-size:var(--fs-s);color:var(--typography-black-45);white-space:nowrap}
@@ -3570,6 +3592,12 @@ html:has(.pk-dock.rz){user-select:none;cursor:col-resize}
 .fd-sk-all{margin-right:-6px}
 .msk-more{margin-right:-8px}   /* '펼쳐보기' 화살표도 상자 안쪽 끝 줄에 */
 @container (max-width:719px){ .rd-wrap{grid-template-columns:1fr} .rd-wrap .sk-radar{margin:0 auto} .fd-sk .rd-sl{max-height:none} }
+@container (min-width:720px){   /* 스파이더 오른쪽 스킬 목록 = 넘칠 때만 차트 칸 아래 끝까지 쓰고 그 안에서 스크롤(사용자 지정 2026-12-04 — 전에는 높이 292로 끊겨 아래가 비었음). 스킬이 적어 넘치지 않으면 늘이지 않고 이전처럼 위에서부터 붙여 둠(줄 사이가 벌어지지 않게). 오른쪽 칸은 줄 높이를 늘리지 않고(높이 0 + 최소 100%) 차트 칸 높이를 따름 */
+  .rd-wrap{align-items:stretch}
+  .rd-side{height:0;min-height:100%;display:flex;flex-direction:column}
+  .rd-side>.rd-sd:not([hidden]){flex:1;min-height:0;display:flex;flex-direction:column}
+  .fd-sk .rd-side .rd-sl{flex:0 1 auto;min-height:0;max-height:none;align-content:start}
+}
 
 /* ---------- 모바일 · 태블릿 서랍 마이클래스 = PC 마이클래스와 같은 부품 · 한 줄 배치(사용자 지정 2026-12-04) ---------- */
 .fd-dh{margin-bottom:var(--spacing-3)}
