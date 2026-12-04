@@ -836,11 +836,12 @@ function renderChrome(page) {
   document.getElementById('lpBtn').onclick = () => { if (!S.auth) return go('login'); S.panel = 'dash'; go('dashboard'); };   // 67차: 펼치는 동작 없이 마이 대시보드 화면으로 이동(PC · 태블릿)   // 66차: 왼쪽 맨 위 프로필 = 마이 대시보드를 크게 펼친 화면(#dashboard, 태블릿은 대시보드 서랍). 회원정보는 대시보드 이름 옆 연필
   const gq = document.getElementById('gq'), box = document.getElementById('acBox');
   const mark = (t, q) => { const i = t.indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(q) + '</mark>' + esc(t.slice(i + q.length)); };
-  /* 32차: 검색창을 누르면(비어 있을 때) 최근 검색어(지우기·전체 삭제) + 인기 검색어 1~8. 글자를 치면 기존 자동완성 */
+  /* 32차: 검색창을 누르면(비어 있을 때) 최근 검색어(지우기·전체 삭제) + (V5 4차) 추천 검색어 + 인기 검색어 1~8. 글자를 치면 기존 자동완성 */
   const ts = gq.closest('.tsearch'), saveRecent = () => { try { localStorage.setItem('hu-v5-recent', JSON.stringify(S.recent)); } catch (e) {} };
-  const doSearch = q => { q = (q || '').trim(); if (!q) return; S.recent = [q, ...S.recent.filter(x => x !== q)].slice(0, 10); saveRecent(); gq.blur(); go('search/' + encodeURIComponent(q)); };
+  const doSearch = (q, tab = '전체', pk = null) => { q = (q || '').trim(); if (!q) return; S.recent = [q, ...S.recent.filter(x => x !== q)].slice(0, 10); saveRecent(); S.srTab = tab; S.srPk = pk; gq.blur(); go('search/' + encodeURIComponent(q)); };   // 새로 검색하면 전체 탭부터(정책서 §4-13) · 추천 검색어는 그 탭 + 정보 패널(pk)
   const focusPanel = () => {
     box.innerHTML = `<div class="sp-sec"><div class="sp-h"><b>최근 검색어</b>${S.recent.length ? '<button type="button" data-rclear>전체 삭제</button>' : ''}</div>${S.recent.length ? `<div class="sp-chips">${S.recent.map(q => `<span class="sp-chip"><button type="button" data-q="${esc(q)}">${esc(q)}</button><button type="button" class="x" data-rdel="${esc(q)}" aria-label="${esc(q)} 지우기">${I.x}</button></span>`).join('')}</div>` : '<p class="sp-empty">최근 검색어가 없어요</p>'}</div>
+      ${(R => `<div class="sp-sec sp-rc"><div class="sp-h"><b>${R.mine ? '추천 검색어' : '요즘 많이 보는'}</b>${R.mine ? `<span>${esc(R.mine.k)} 커리어 기준</span>` : ''}</div><div class="sp-chips">${R.items.map(x => `<button type="button" class="sp-rq" data-rq="${esc(x.q)}" data-rk="${esc(x.k)}" data-rt="${x.t}" title="${esc(x.q)}">${SYM(x.d)}<span>${esc(x.q)}</span></button>`).join('')}</div></div>`)(recoQ())}
       <div class="sp-sec"><div class="sp-h"><b>인기 검색어</b></div><ol class="sp-pop">${POP_Q.map((q, i) => `<li><button type="button" data-q="${esc(q)}"><em class="${i < 4 ? 'hot' : ''}">${i + 1}</em>${esc(q)}</button></li>`).join('')}</ol></div>`;
     box.classList.add('on', 'focus'); ts.classList.add('open');
   };
@@ -853,6 +854,7 @@ function renderChrome(page) {
   box.onclick = e => {
     const del = e.target.closest('[data-rdel]'); if (del) { S.recent = S.recent.filter(x => x !== del.dataset.rdel); saveRecent(); focusPanel(); return; }
     if (e.target.closest('[data-rclear]')) { S.recent = []; saveRecent(); focusPanel(); return; }
+    const rq = e.target.closest('[data-rq]'); if (rq) { doSearch(rq.dataset.rq, rq.dataset.rt, rq.dataset.rk); return; }   // 추천 검색어 = 검색 + 결과 화면에서 그 항목 정보 패널
     const q = e.target.closest('[data-q]'); if (q) { doSearch(q.dataset.q); return; }
     const ap = e.target.closest('[data-acpk]'); if (ap) { const k = ap.dataset.acpk, d = pkDock(); box.classList.remove('on'); document.body.classList.remove('m-search'); gq.blur(); if (!(PK && PK.sec === d && PK.key === k && d.classList.contains('peeking'))) openPeek(d, k); return; }   // 스킬 · 커리어 → 그 자리 오른쪽 정보 패널(이미 열린 것이면 그대로)
     const all = e.target.closest('a[href^="#search/"]'); if (all) { e.preventDefault(); doSearch(decodeURIComponent(all.getAttribute('href').slice(8))); }
@@ -1046,16 +1048,16 @@ function renderNoti(id) {   // 고른 알림 글(이전과 같은 모양) — 10
   view.innerHTML = `<article class="msg"><a class="msg-back" href="#noti">${I.left}<span>알림 목록</span></a><div class="msg-h"><span class="chip">${n.type}</span><span class="msg-t">${n.time}</span></div>
     <h1>${esc(n.title)}</h1><div class="msg-body">${n.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>
     ${c ? `<div class="msg-c">${card(c)}</div>` : ''}
-    <div class="msg-act">${c ? `<a class="btn ink" href="#c/${n.cd}">강의 보러 가기</a>` : n.type === '스킬' ? '<a class="btn ink" href="#home">스킬 갤럭시에서 보기</a>' : n.type === '커리어' ? '<a class="btn ink" href="#careers/프로덕트 오너">커리어 보기</a>' : n.type === '계정' ? '<a class="btn ink" href="#settings">설정 보기</a>' : ''}<a class="btn line" href="#home">홈으로</a></div></article>`;
+    <div class="msg-act">${c ? `<a class="btn ink" href="#c/${n.cd}">강의 보러 가기</a>` : n.type === '스킬' ? '<a class="btn ink" href="#home">스킬갤럭시에서 보기</a>' : n.type === '커리어' ? '<a class="btn ink" href="#careers/프로덕트 오너">커리어 보기</a>' : n.type === '계정' ? '<a class="btn ink" href="#settings">설정 보기</a>' : ''}<a class="btn line" href="#home">홈으로</a></div></article>`;
 }
 /* 안 읽은 알림이 있으면, 로그인 직후가 아니라 잠시 뒤 레벨 아래에서 펼쳐지며 눈길을 끈다 — 누르면 알림 패널로 */
 let nudgeT;
-/* 마이클래스 화면 프로필 아래 '읽지 않은 알림' 칸(사용자 지정 2026-12-03) — 안 읽은 개수 + 가장 최근 안 읽은 알림 제목, 누르면 그 알림(읽음 처리). 없으면 '읽지 않은 알림이 없어요' → 알림함 */
+/* 마이클래스 화면 프로필 아래 '읽지 않은 알림' 칸(사용자 지정 2026-12-03) — 안 읽은 개수 + 가장 최근 안 읽은 알림 제목, 누르면 알림 목록(#noti — 2026-12-04 사용자 지정, 전에는 그 알림 글). 없으면 '읽지 않은 알림이 없어요' → 알림함 */
 function notiBox() {
   const n = unread(), last = NOTI.find(x => !x.read);
   // 다 읽었으면 한 줄(사용자 지정 2026-12-04 — '지난 알림은 알림함에서 …'은 정보 중복): 종 · '읽지 않은 알림이 없어요' · 오른쪽 '알림함 ›'(누르면 알림함)
   if (!n) return `<a class="pn none" href="#noti"><span class="pn-ic">${I.bell}</span><span class="pn-b"><b>읽지 않은 알림이 없어요</b></span><span class="pn-go">알림함</span>${I.right}</a>`;
-  return `<a class="pn" href="#noti/${last.id}"><span class="pn-ic">${I.bell}<i></i></span><span class="pn-b"><b>읽지 않은 알림 <em>${n}</em></b><small>${esc(last.title)}</small></span>${I.right}</a>`;
+  return `<a class="pn" href="#noti"><span class="pn-ic">${I.bell}<i></i></span><span class="pn-b"><b>읽지 않은 알림 <em>${n}</em></b><small>${esc(last.title)}</small></span>${I.right}</a>`;
 }
 function nudgeHTML() {
   const n = unread(); if (!n) return '';
@@ -1350,7 +1352,7 @@ function renderMySkills() {
     <div class="msa-f"><div class="pills" role="group" aria-label="마이 스킬 나눠 보기">${[['cr', cs[0], nCr], ['etc', '그 외 스킬', nEt]].map(([v, t, n]) => { const on = !lk && (v === 'etc') === et; return `<button type="button" class="pill${on ? ' on' : ''}" data-mskt="${v}" aria-pressed="${on}" title="${v === 'etc' ? '마이커리어와 상관없이 학습해 쌓은 스킬' : `마이커리어 ${esc(cs[0])}의 스킬`}">${v === 'cr' ? CI((careerOf(cs[0]) || { tags: ['pm'] }).tags[0], 18) : ''}${PT(`${esc(t)} ${n}`)}</button>`; }).join('')}</div></div>
     ${(() => { const sum = `<p class="msa-sum">보유 스킬 <b class="num">${own}</b><span class="num msa-of"><i>/</i>${vis.length}</span>${off.length ? `<i aria-hidden="true">·</i>숨긴 스킬 <b class="num">${off.length}</b>` : ''}${!lk && !et ? `<i aria-hidden="true">·</i><span class="msa-avn">포인트 = 나 / ${esc(cs[0])} 학습자 평균</span>` : ''}</p>`;   /* 2026-12-04: 마이커리어는 늘 한 개(사용자 지정) — 커리어 필터 칩 없앰. 제목 줄 = 내 커리어(아이콘 + 이름) · 요약 · 오른쪽 [갤럭시에서 보기] + 관심 스킬 버튼(핀 + 숫자, 누르면 그 스킬만 — 제목이 '관심 스킬'로) */
       const lkb = `<button type="button" class="pill msa-lk${lk ? ' on' : ''}" data-msaf="${lk ? '전체' : MSA_LK}" aria-pressed="${lk}" aria-label="관심 스킬 ${S.liked.size}개" title="관심 스킬(커리어와 상관없이 담은 스킬)">${I.heart}<b class="num">${S.liked.size}</b></button>`;
-      return `<div class="msa-hd${lk ? '' : ' no-t'}">${lk ? `<h2 class="msa-ct msa-ct-lk">${I.heart}<span>관심 스킬</span></h2>` : ''}${sum}<span class="msa-hr">${lk || et ? '' : `<button type="button" class="pk-gx msa-gx" data-msagx="careers/${encodeURIComponent(cs[0])}" aria-label="갤럭시에서 ${esc(cs[0])} 커리어를 가운데에 두고 보기">${I.galaxy}<span>갤럭시에서 보기</span></button>`}${lkb}</span></div>`; })()}
+      return `<div class="msa-hd${lk ? '' : ' no-t'}">${lk ? `<h2 class="msa-ct msa-ct-lk">${I.heart}<span>관심 스킬</span></h2>` : ''}${sum}<span class="msa-hr">${lk || et ? '' : `<button type="button" class="pk-gx msa-gx" data-msagx="careers/${encodeURIComponent(cs[0])}" aria-label="갤럭시에서 ${esc(cs[0])} 커리어를 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button>`}${lkb}</span></div>`; })()}
     ${vis.length ? `<div class="msa-l">${vis.map(k => row(k)).join('')}</div>` : (lk && !off.length ? NORES() : et && !off.length ? '<div class="msa-empty">아직 마이커리어 밖에서 쌓은 스킬이 없어요.</div>' : `<div class="msa-empty">모든 스킬을 숨겼어요. 아래 '숨긴 스킬'에서 다시 볼 수 있어요.</div>`)}
     ${off.length ? `<section class="msa-hs"><button type="button" class="msa-ht" data-msahid aria-expanded="${!!S.mskHidOpen}">숨긴 스킬 <b class="num">${off.length}</b>${I.down}</button>${S.mskHidOpen ? `<div class="msa-l">${off.map(k => row(k, true)).join('')}</div>` : ''}</section>` : ''}</article>`;
   pkOnSync();
@@ -2051,6 +2053,25 @@ const fltNew = () => ({ type: new Set(), pay: new Set(), time: new Set(), price:
 const fltCopy = F => ({ ...F, type: new Set(F.type), pay: new Set(F.pay), time: new Set(F.time), price: new Set(F.price), level: new Set(F.level), sk: new Set(F.sk) });
 S.flt = fltNew(); S.sort = '인기순';
 const POP_Q = ['리더십', '보고서 작성', '엑셀', '커뮤니케이션', '데이터 분석', 'AI 활용', '기획', '마케팅'];   // 인기 검색어(운영에서 바꾸는 값이라고 가정)
+/* V5 4차(사용자 지정 2026-12-04, 정책서 통합검색 §4-10): 추천 검색어 — 검색창을 열고 입력이 없을 때 최근 · 인기 검색어 사이에 커리어 3 · 스킬 3 · 콘텐츠 3(앞 = 갤럭시 기호 SYM 회색, 마우스를 올리면 그 색 — 사용자 지정 2026-12-04).
+   로그인 + 마이커리어 있음 = 개인화 「추천 검색어」(마이커리어와 같은 직군 커리어 · 그 커리어의 아직 없는 필요 스킬 · 그 스킬 콘텐츠),
+   그 외 = 공통 디폴트 「요즘 많이 보는」(커리어 · 스킬 보유자 수, 콘텐츠 학습자 수 순). 누르면 그 이름으로 검색 + 결과 화면에서 정보 패널(콘텐츠 = 전체 탭, 스킬 · 커리어 = 각 탭) */
+const crHold = c => hash(c.k) % 5000 + 800, skHold = s => hash(s.k) % 900 + 120;
+function recoQ() {
+  const mine = S.auth && S.careers.length ? careerOf(S.careers[0]) : null;
+  let cr, sk, ct;
+  if (mine) {
+    const share = c => c.pool.filter(k => mine.pool.includes(k)).length;
+    cr = CAREERS.filter(c => c.k !== mine.k).sort((a, b) => (b.fam === mine.fam) - (a.fam === mine.fam) || share(b) - share(a) || crHold(b) - crHold(a)).slice(0, 3);
+    sk = mine.pool.slice(crNew(mine.k) ? 0 : 3).map(skillOf).filter(Boolean).slice(0, 3);   // 마이 스킬에 이미 있는 앞 3개는 빼고(새로 담은 커리어는 처음부터)
+    const seen = new Set(); ct = [...sk.flatMap(s => skillContents(s.k, 4)), ...match(mine.pool, 8)].filter(c => !/안전|보건|법정|필수|성희롱|장애인|괴롭힘/.test(c.title || c.name) && !seen.has(c.cd) && seen.add(c.cd)).slice(0, 3);   // 법정 · 필수 교육은 빼고
+  } else {
+    cr = CAREERS.slice().sort((a, b) => crHold(b) - crHold(a)).slice(0, 3);
+    sk = SKILLS_BASE.slice().sort((a, b) => skHold(b) - skHold(a)).slice(0, 3);
+    ct = POOL.filter(c => !/안전|보건|법정|필수|성희롱|장애인|괴롭힘/.test(c.name)).sort((a, b) => a.h - b.h).slice(0, 3);   // 학습자 수 대신 예시 값(휴넷 강의 · 법정 · 필수 교육 뺌)
+  }
+  return { mine, items: [...cr.map(c => ({ q: c.k, k: 'careers/' + encodeURIComponent(c.k), t: '커리어', d: 'career' })), ...sk.map(s => ({ q: s.k, k: 'skills/' + encodeURIComponent(s.k), t: '스킬', d: 'skill' })), ...ct.map(c => ({ q: c.name || c.title, k: 'c/' + c.cd, t: '전체', d: 'content' }))] };
+}
 S.recent = (() => { try { const v = JSON.parse(localStorage.getItem('hu-v5-recent')); if (Array.isArray(v)) return v; } catch (e) {} return ['리더십', '보고서 작성']; })();
 const SKSET = new Map();
 function jobSet(job, sk) {   // 직무만 고르면 그 직무 스킬 전체, 스킬을 고르면 고른 스킬에 맞는 강의(skillRank)
@@ -2218,7 +2239,7 @@ function renderContent(cd) {
   gxWarmSoon();   // 107차: '갤럭시에서 보기'를 누르면 바로 보이게 미리 불러 둠
   const f = info(cd), h = META.get(cd).h, rel = match([c.cat3, ...f.sks], 3, new Set([cd]));
   const chapters = [['오리엔테이션', 1], ['핵심 개념 이해하기', Math.max(2, Math.round(f.chap * .35))], ['현업 사례로 적용하기', Math.max(2, Math.round(f.chap * .4))], ['정리와 실천 계획', 1]];
-  view.innerHTML = `<div class="dt-top"><a class="back" href="#contents">${I.left}콘텐츠 목록</a><span class="dt-r"><button class="pk-gx" data-dtgx="c/${cd}" aria-label="갤럭시에서 이 콘텐츠를 가운데에 두고 보기">${I.galaxy}<span>갤럭시에서 보기</span></button></span></div>${''/* 107차: 상세 화면도 오른쪽 위에 갤럭시로 가는 버튼(정보 패널과 같은 버튼) */}
+  view.innerHTML = `<div class="dt-top"><a class="back" href="#contents">${I.left}콘텐츠 목록</a><span class="dt-r"><button class="pk-gx" data-dtgx="c/${cd}" aria-label="갤럭시에서 이 콘텐츠를 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button></span></div>${''/* 107차: 상세 화면도 오른쪽 위에 갤럭시로 가는 버튼(정보 패널과 같은 버튼) */}
     <section class="dt">${thumb(c)}<div>
       <div class="chips"><span class="chip dom d-content">${domIco('content', 16)}콘텐츠</span><span class="chip">${esc(f.cat)}</span><span class="chip">${esc(c.cat3)}</span></div>
       <h1>${esc(c.title)}</h1>
@@ -2354,6 +2375,7 @@ function renderSearch(q) {
   if (S.srRet === q) { const y = S.srY || 0; requestAnimationFrame(() => { mainEl.scrollTop = y; }); }   // 스킬 전체보기에서 '검색 결과'(또는 브라우저 뒤로)로 오면 보던 자리로
   S.srRet = null;
   railsSync(); pkOnSync();
+  if (S.srPk) { const k = S.srPk; S.srPk = null; requestAnimationFrame(() => openPeek(pkDock(), k)); }   // 추천 검색어로 왔으면 그 항목 정보 패널
 }
 /* 통합검색 스킬 전체보기(#srskills/검색어 — 추가 제안 · 사용자 지정 2026-12-04): 마이클래스 '마이 스킬 전체'와 같은 화면 부품 · 간격 · 크기(.msg.msa — 가운데 960 · 뒤로 · 제목 · 설명 · 필터 줄 · 요약 줄 · 3열 목록).
    ‹ 검색 결과 = 그 검색 결과의 보던 자리로. 로그인하면 필터 [전체] [보유 스킬](= 내가 가진 스킬만, 없으면 결과 없음 안내) + '보유 스킬 N / 전체'. 줄 = 통합검색과 같음(모두 색 + 나의 스킬 포인트). 누르면 오른쪽 정보 패널 */
@@ -3173,7 +3195,7 @@ function peekBody(key) {
 }
 function peekDraw() {
   const { sec, keys, i, key } = PK, pk = sec.querySelector(':scope > .peek');
-  pk.innerHTML = `<div class="pk-h">${PK.hist && PK.hist.length ? `<button class="pk-nav pk-back" data-pk="back" title="이전 정보로" aria-label="이전 정보로 돌아가기">${I.left}</button>` : ''}<button class="pk-gx" data-pk="gx" aria-label="갤럭시에서 이 항목을 가운데에 두고 보기">${I.galaxy}<span>갤럭시에서 보기</span></button><span class="sp"></span>${key.startsWith('c/') ? `<button class="pk-nav" data-pk="full" title="상세 페이지로 크게 보기" aria-label="상세 페이지로 크게 보기">${I.expand}</button>` : ''}<button class="pk-nav" data-pk="x" aria-label="닫기">${I.close}</button></div><div class="pk-b">${peekBody(key)}</div>`;
+  pk.innerHTML = `<div class="pk-h">${PK.hist && PK.hist.length ? `<button class="pk-nav pk-back" data-pk="back" title="이전 정보로" aria-label="이전 정보로 돌아가기">${I.left}</button>` : ''}<button class="pk-gx" data-pk="gx" aria-label="갤럭시에서 이 항목을 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button><span class="sp"></span>${key.startsWith('c/') ? `<button class="pk-nav" data-pk="full" title="상세 페이지로 크게 보기" aria-label="상세 페이지로 크게 보기">${I.expand}</button>` : ''}<button class="pk-nav" data-pk="x" aria-label="닫기">${I.close}</button></div><div class="pk-b">${peekBody(key)}</div>`;
   const act = pk.querySelector('.pk-b .pk-act'); if (act) { const f = act.cloneNode(true); f.classList.add('pk-foot'); pk.appendChild(f); }   // 하트·수강 신청은 패널 아래에 고정
   pk.scrollTop = 0;
   const pb = pk.querySelector('.pk-b'); if (pb) pb.onscroll = () => pk.classList.toggle('scrolled', pb.scrollTop > 4);

@@ -1459,6 +1459,11 @@ html[data-ac] .bar-f>.pills:first-child .pill.on{background:var(--ac-tint);color
 .sp-chip .x{display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:2px;border-radius:50%;color:var(--typography-black-45)}
 .sp-chip .x:hover{background:var(--fill)}
 .sp-chip .x svg{width:14px;height:14px}
+.sp-h span{margin-left:var(--spacing-2);margin-right:auto;font-size:var(--fs-s);color:var(--typography-black-45)}   /* 추천 검색어 옆 '○○ 커리어 기준' */
+.sp-rq{display:inline-flex;align-items:center;gap:6px;max-width:100%;height:36px;padding:0 14px 0 10px;border-radius:var(--radius-full);box-shadow:inset 0 0 0 var(--border-1) var(--line-outline);background:var(--bg-surface);font-size:var(--fs-s);color:var(--typography-black-80);cursor:pointer}   /* V5 4차: 추천 검색어 — 도메인 아이콘 + 이름(넘치면 말줄임) */
+.sp-rq:hover{background:var(--fill);color:var(--ink)}
+.sp-rq svg{flex:none;width:16px;height:16px;color:var(--typography-black-60)}
+.sp-rq span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sp-empty{padding:0!important;font-size:var(--fs-s);color:var(--typography-black-45)!important}
 .sp-pop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:2px var(--spacing-6);margin:0;padding:0;list-style:none}   /* 1~4 왼쪽 열, 5~8 오른쪽 열 */
 .sp-pop button{display:flex;align-items:center;gap:var(--spacing-3);width:100%;height:40px;padding:0 var(--spacing-2);margin-left:calc(var(--spacing-2) * -1);border-radius:10px;font-size:var(--fs-m);color:var(--ink);text-align:left;cursor:pointer}
@@ -3979,3 +3984,17 @@ html[data-ac]{--key:var(--ac);--key-text:var(--ac-text)}
 .evp-ar{color:#16171A;box-shadow:0 4px 14px -4px rgba(0,0,0,.35)}
 .evp-wrap:hover .evp-ar,.evp-ar:focus-visible{background:#fff}
 .evp-wrap:hover .evp-ar:hover{background:#F1F2F4}
+/* 스킬 줄 스크랩 핀 — 왼쪽에서 밀려 나오지 않고 그 자리에서 페이드 인 · 크기 줄임(사용자 지정 2026-12-04, 전체 적용).
+   핀 자리(20px)는 늘 잡아 두고 투명도만 바뀜. 마이 스킬 전체(24px) · 마이클래스(26px) 스킬 아이콘 크기 규칙이 핀까지 키우던 것 → 핀 아이콘은 어디서나 14px */
+.lk-ic,.lkh:hover .lk-ic,.lkh:has(:focus-visible) .lk-ic,.lkh.lk-on .lk-ic{width:20px;height:20px;margin-left:-4px;border-radius:5px;transition:opacity .2s ease,color .15s,background .15s}
+.lkh:hover .lk-ic{transition-delay:.7s,0s,0s}
+.lkh:has(:focus-visible) .lk-ic,.lkh.lk-on .lk-ic{transition-delay:0s}
+.lkh .msk .lk-ic svg{width:14px;height:14px}
+@media (hover:none){ .lkh:not(.lk-on):hover .lk-ic{width:20px;margin-left:-4px} }
+/* 검색창 아래 칩(최근 검색어 · 추천 검색어) 테두리 더 옅게 · 추천 검색어 아이콘 없앰(사용자 지정 2026-12-04) */
+.sp-chip,.sp-rq{box-shadow:inset 0 0 0 var(--border-1) var(--line-layout)}
+.sp-rq{padding:0 14px}
+/* 추천 검색어 칩 앞 = 갤럭시 기호(스킬 · 커리어 · 콘텐츠, SYM) — 평소 회색, 마우스를 올리면 그 도메인 색(사용자 지정 2026-12-04) */
+.sp-rq{padding:0 14px 0 10px}
+.sp-rq .sym{flex:none;width:16px;height:16px;filter:grayscale(1);opacity:.6;transition:filter .15s,opacity .15s}
+.sp-rq:hover .sym,.sp-rq:focus-visible .sym{filter:none;opacity:1}
