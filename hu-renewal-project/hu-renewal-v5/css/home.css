@@ -2718,15 +2718,16 @@ button.sk-tag.lg{border:0;font-family:inherit;cursor:pointer}
 /* 마이 스킬 커리어 스킬 · 그 외 스킬 나눠 보기 + 같은 커리어 평균(사용자 지정 2026-12-04) — 줄 오른쪽 = 내 포인트(굵게) 위 · '평균 N' 아래, 스파이더 = 평균 회색 점선 + 범례 + 내 것만 보기 */
 .fd-sk-h{justify-content:flex-start;flex-wrap:wrap;row-gap:var(--spacing-2)}   /* 제목 '마이 스킬' 옆 = 내 커리어 · 그 외 스킬 작은 알약, 오른쪽 끝 = 보기 바꾸기 · 전체보기 */
 .fd-sk-h .fd-sk-r{margin-left:auto}
-.fd-sk-t{gap:6px}
-.fd-sk-t .pill.sm{height:30px;padding:0 10px;gap:5px;border-radius:8px}
+.fd-sk-t{gap:2px}   /* 고른 표시 = 글자 색만이라 알약 사이를 좁힘(사용자 지정 2026-12-04, 6 → 2 · 안쪽 10 → 8) */
+.fd-sk-t .pill.sm{height:30px;padding:0 8px;gap:5px;border-radius:8px}
 .fd-sk-t .pill.sm{background:transparent;box-shadow:none;color:var(--typography-black-60);transition:background .15s,color .15s}
 .fd-sk-t .pill.sm:hover{background:var(--fill);box-shadow:none;color:var(--ink)}
-.fd-sk-t .pill.sm.on,.fd-sk-t .pill.sm.on:hover{background:#EEEFF1;box-shadow:none;color:var(--ink);font-weight:var(--font-medium)}   /* 고른 알약 = 회색 면 + 검정 글자, 안 고른 것 = 면 · 선 없이 회색 글자(사용자 지정 2026-12-04 — 1.5px 검정 테두리는 선택 임팩트가 너무 셈) */
+.fd-sk-t .pill.sm.on{background:transparent;box-shadow:none;color:var(--ink);font-weight:var(--font-medium)}   /* 고른 알약 = 면 없이 검정 글자만, 안 고른 것 = 회색 글자 · 마우스 오버 면은 둘 다 같음(사용자 지정 2026-12-04 — 회색 면 → 글자 색만) */
+.fd-sk-t .pill.sm.on:hover{background:var(--fill)}
 .fd-sk-t .pill.sm:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 .fd-sk-t .pill.sm .ci{flex:none;width:16px;height:16px;margin-left:-2px}
 .msa-f .pill .ci{flex:none;width:18px;height:18px;margin-left:-2px}
-.fd-dr .fd-sk-h .fd-sk-t{order:3;width:100%}   /* 서랍(좁은 칸) = 알약은 제목 줄 아래 한 줄 */
+.fd-dr .fd-sk-h .fd-sk-t{order:3;width:calc(100% + 6px);margin-left:-6px}   /* 서랍(좁은 칸) = 알약은 제목 줄 아래 한 줄 · 면이 없으니 아이콘을 제목 왼쪽 끝에 맞춤 */
 .msk-v{flex:none;display:inline-flex;align-items:baseline;margin-left:auto;padding-left:8px;white-space:nowrap}   /* '744 / 524pt' 한 줄 — 내 것 굵게 · 빗금 + 평균 회색 보통 */
 .msk-v .msk-pt{margin-left:0;padding-left:0}
 .msk .msk-of{overflow:visible;margin-left:4px;font-size:var(--fs-s);font-weight:var(--font-regular);color:var(--typography-black-45)}
