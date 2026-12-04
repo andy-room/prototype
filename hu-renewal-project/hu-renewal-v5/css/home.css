@@ -3998,3 +3998,14 @@ html[data-ac]{--key:var(--ac);--key-text:var(--ac-text)}
 .sp-rq{padding:0 14px 0 10px}
 .sp-rq .sym{flex:none;width:16px;height:16px;filter:grayscale(1);opacity:.6;transition:filter .15s,opacity .15s}
 .sp-rq:hover .sym,.sp-rq:focus-visible .sym{filter:none;opacity:1}
+/* 화면 맨 위 간격 통일(사용자 지정 2026-12-05) — 기준 = 마이클래스(위쪽 바 아래 52px = 본문 여백 32 + 20).
+   콘텐츠 · 프리미엄(제목 줄 · 검색창 32 → 52), 마이 스킬 전체 · 나의 학습 전체 · 수강확인서 보기 · 알림 글(뒤로 링크 72 → 52), 알림 목록(제목 68 → 52), 설정 · 회원정보 · 통합검색(제목 48 → 52) */
+@media (min-width:768px){
+  body:is([data-page="contents"],[data-page="premium"]) #view>.mh:first-child{margin-top:20px}
+  .msg,.msg:has(> .msg-back){padding-top:20px}
+  .msg>.nl-h:first-child{margin-top:0}
+}
+/* 프리미엄 화면 목록 = 홈 '프리미엄 과정' 세로 카드(.pv)를 격자로(사용자 지정 2026-12-05) — 넓은 화면 6열, 좁으면 칸 폭 180 이상으로 줄여 감 */
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--spacing-8) 12px;margin-top:var(--spacing-5)}
+@media (max-width:767px){ .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.pv.on .pv-th{box-shadow:0 0 0 2px var(--ink)}   /* 프리미엄 화면: 정보 패널로 연 카드 */

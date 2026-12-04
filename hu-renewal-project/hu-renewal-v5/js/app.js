@@ -1247,12 +1247,14 @@ function skRadar(items, grp = 0, cur = 0, sm = false, avLab = '') {   // avLab =
   const side0 = grp ? items.map((o, i) => `<div class="rd-sd" data-rdg="${i}"${i === cur ? '' : ' hidden'}><p class="rd-sh"><b>${esc(o.k)}</b><span>스킬 <span class="num">${o.ks.length}</span>개 · <span class="num">${o.pt.toLocaleString()}</span>pt</span></p><div class="msk-l rd-sl">${o.ks.map(row).join('')}</div></div>`).join('')
     : `<div class="rd-sd"><p class="rd-sh"><b>스킬별 포인트</b><span>스킬 <span class="num">${n}</span>개</span></p><div class="msk-l rd-sl">${items.map(o => [o.k, o.pt, o.on, o.av]).sort((x, y) => y[2] - x[2] || y[1] - x[1]).map(row).join('')}</div></div>`;
   const side = lkRows(side0);
-  return `<div class="rd-wrap"><div class="rd-c">${lg}<svg class="sk-radar${sm ? ' sm' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="마이 스킬 포인트 스파이더 차트${grp ? ` — 스킬 ${grp}개를 분야 ${n}개로 묶음` : ''}${showAv ? ` · 파란 선 = 나, 회색 점선 = ${esc(avLab)} 학습자 평균` : ''}">${rings}${axes}${avPoly}${poly}${dots}${labs}</svg>${grp ? `<p class="note rd-note">스킬 <span class="num">${grp}</span>개를 분야 <span class="num">${n}</span>개로 묶었어요 · 분야 이름${sm ? '을 눌러' : '에 마우스를 올려'} 보세요</p>` : ''}</div><div class="rd-side">${side}</div></div>`;
+  return `<div class="rd-wrap"><div class="rd-c">${lg}<svg class="sk-radar${sm ? ' sm' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="마이 스킬 포인트 스파이더 차트${grp ? ` — 스킬 ${grp}개를 분야 ${n}개로 묶음` : ''}${showAv ? ` · 파란 선 = 나, 회색 점선 = ${esc(avLab)} 학습자 평균` : ''}">${rings}${axes}${avPoly}${poly}${dots}${labs}</svg>${grp ? `<p class="note rd-note">스킬 <span class="num">${grp}</span>개를 분야 <span class="num">${n}</span>개로 묶었어요 · 분야 이름을 눌러 보세요</p>` : ''}</div><div class="rd-side">${side}</div></div>`;
 }
 /* 마이 스킬 스파이더(사용자 지정 2026-12-04): 스킬이 12개 이하 = 스킬마다 축 · 그보다 많으면(서비스 기획자 33개) 분야(갈래)마다 축 — 축 값 = 그 분야 스킬 포인트 합, 축 길이 = 평균(1,000 기준).
-   스킬을 버리지 않고 전부 차트에 넣음. 차트 오른쪽 = 고른 분야의 스킬 1열 목록(분야 이름에 마우스 · 누름 · 키보드 초점으로 바뀜, 고른 분야는 S.rdG로 기억) → 스킬을 누르면 오른쪽 정보 패널.
+   스킬을 버리지 않고 전부 차트에 넣음. 차트 오른쪽 = 고른 분야의 스킬 1열 목록(분야 이름을 누를 때만 바뀜 — 2026-12-05, 고른 분야는 S.rdG로 기억) → 스킬을 누르면 오른쪽 정보 패널.
    스킬마다 축일 때는 오른쪽 = 전체 스킬 목록, 축 이름을 누르면 바로 정보 패널. 숨긴 스킬은 빠짐 */
+const RD_MANY = ['제품 전략', '제품 로드맵 관리', '최소 기능 제품 (MVP)', '제품 요구사항 문서', '요구 사항 우선순위 지정', '제품 지표'];
 function skRadarFor(pool, owned, z, sm = false, avLab = '') {   // avLab = 마이커리어 이름 → 같은 커리어 평균을 함께(그 외 스킬은 없음)
+  if (S.rdMany && avLab) pool = [...pool, ...RD_MANY.filter(k => skillOf(k) && !pool.includes(k))];   // 다이렉트 네비 '스파이더 · 스킬 많은 분야' 씬만: PM 분야에 아직 없는 스킬 6개를 더해 오른쪽 목록이 넘치게(스크롤 확인용)
   const P = k => z ? 0 : skPt(k, owned.has(k)), A = k => avLab ? skAvg(k) : null;
   if (pool.length < 3) return `<p class="note rd-few">${pool.length ? '스파이더 차트는 스킬이 3개 이상일 때 볼 수 있어요. 목록으로 보기에서 확인해 보세요.' : '아직 이 구분에 쌓은 스킬이 없어요.'}</p>`;
   if (pool.length <= 12) return skRadar(pool.map(k => ({ k, pt: P(k), v: P(k) / 1000, on: owned.has(k), av: A(k), va: avLab ? A(k) / 1000 : 0 })), 0, 0, sm, avLab);
@@ -1260,19 +1262,17 @@ function skRadarFor(pool, owned, z, sm = false, avLab = '') {   // avLab = 마�
   const items = [...G].map(([g, ks]) => { const sum = ks.reduce((a, k) => a + P(k), 0), av = avLab ? ks.reduce((a, k) => a + skAvg(k), 0) : null; return { k: TAG[g] || g, g, pt: sum, v: sum / ks.length / 1000, av, va: avLab ? av / ks.length / 1000 : 0, on: ks.some(k => owned.has(k)), ks: ks.map(k => [k, P(k), owned.has(k), A(k)]).sort((x, y) => y[2] - x[2] || y[1] - x[1]) }; });   // 분야 평균 = 그 분야 스킬 평균의 합(축 길이는 내 것과 같은 셈)
   return skRadar(items, pool.length, Math.max(0, items.findIndex(o => o.g === S.rdG)), sm, avLab);
 }
-/* 스파이더 분야 고르기: 마우스는 잠깐(0.14초) 머물러야 바뀜 — 목록으로 가는 길에 다른 분야 이름을 스쳐도 그대로. 누름 · 키보드 초점은 바로 */
+/* 스파이더 분야 고르기: 누를 때만(마우스 · 엔터 · 스페이스) 오른쪽 목록이 바뀜(2026-12-05 사용자 지정 — 전에는 마우스를 0.14초 올리면 · 키보드 초점만 와도 바뀜) */
 function rdBind(root) {
   root.querySelectorAll('.rd-wrap').forEach(w => {
     const sds = w.querySelectorAll('.rd-sd[data-rdg]');
     const pick = i => { w.querySelectorAll('.rd-g').forEach(g => g.classList.toggle('cur', +g.dataset.rdi === i)); w.querySelectorAll('.rd-dot').forEach((d, j) => d.classList.toggle('cur', j === i));
       sds.forEach(d => d.hidden = +d.dataset.rdg !== i); const g = w.querySelector(`.rd-g[data-rdi="${i}"]`); S.rdG = g && g.dataset.g; const l = w.querySelector(`.rd-sd[data-rdg="${i}"] .rd-sl`); if (l) { l.scrollTop = 0; scrollFade(l); } };
     const hl = (g, on) => { const it = g.dataset.pkey && w.querySelector(`.rd-sl [data-pkey="${CSS.escape(g.dataset.pkey)}"]`); if (!it) return; it.classList.toggle('hl', on); if (on) { const l = it.parentElement, t = it.offsetTop - l.offsetTop; if (t < l.scrollTop || t + it.offsetHeight > l.scrollTop + l.clientHeight) l.scrollTo({ top: t - l.clientHeight / 2 + it.offsetHeight / 2, behavior: 'smooth' }); } };   // 스킬마다 축: 이름에 마우스 = 오른쪽 목록의 그 스킬 표시
-    let t;
     w.querySelectorAll('.rd-g').forEach(g => { const i = +g.dataset.rdi;
-      g.addEventListener('mouseenter', () => { clearTimeout(t); if (sds.length) t = setTimeout(() => pick(i), 140); else hl(g, true); });
-      g.addEventListener('mouseleave', () => { clearTimeout(t); if (!sds.length) hl(g, false); });
-      g.addEventListener('focus', () => { if (sds.length) pick(i); });
-      g.addEventListener('click', () => { clearTimeout(t); if (sds.length) pick(i); });
+      g.addEventListener('mouseenter', () => { if (!sds.length) hl(g, true); });   // 2026-12-05(사용자 지정): 분야 목록은 마우스 오버로 바뀌지 않고 누를 때만
+      g.addEventListener('mouseleave', () => { if (!sds.length) hl(g, false); });
+      g.addEventListener('click', () => { if (sds.length) pick(i); });
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
     });
     w.querySelectorAll('.rd-sl').forEach(scrollFade);
@@ -1315,9 +1315,9 @@ function mcBoxHTML() {
   const row = ([cd, p]) => { const x = course(cd); if (!x) return '';   // 106차: 콘텐츠 카드와 같은 카드 + 아래 진행 막대(학습 중 · 학습 완료)
     return T === '학습 완료' ? mcDoneCard(x, p) : card(x, T === '관심 목록' ? {} : { prog: p }); };
   return `<div class="fd-sk-h mc-h"><h3>나의 학습</h3><div class="pills fd-sk-t" role="group" aria-label="나의 학습 나눠 보기">${MC_T3.map(t => `<button type="button" class="pill sm${t === T ? ' on' : ''}" data-mct="${t}" aria-pressed="${t === T}">${PT(t === '증명서' ? t : `${t} ${mcData(t, false).length}`)}</button>`).join('')}</div><div class="fd-sk-r">${mcLkBtn(T, 'data-mct', true)}<a class="fd-sk-all" href="#mycourses">전체보기<span aria-hidden="true">${I.right}</span></a></div></div>
-    <div class="bd">${T === '증명서' ? mcCvList() : data.length ? `<div class="cards mc-cards">${data.slice(0, 14).map(row).join('')}</div>` : `<p class="note">아직 ${T} 항목이 없어요.</p>`}</div>`;
+    <div class="bd">${T === '증명서' ? mcCvList() : data.length ? `<div class="cards mc-cards">${data.slice(0, 7).map(row).join('')}</div>` : `<p class="note">아직 ${T} 항목이 없어요.</p>`}</div>`;
 }
-const mcClamp = () => { const g = document.querySelector('#mcBox .mc-cards'); if (!g) return; if (!g._ro && window.ResizeObserver) { g._ro = new ResizeObserver(() => requestAnimationFrame(mcClamp)); g._ro.observe(g); } const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 1; [...g.children].forEach((c, i) => { c.style.display = i < cols * 2 ? '' : 'none'; }); };   // 마이클래스 나의 학습 = 최대 2줄 · 14개(사용자 지정 2026-12-04 — 넓은 화면 7열 × 2), 좁아 열이 줄면 2줄에 드는 만큼만. 나머지는 전체보기에서
+const mcClamp = () => { const g = document.querySelector('#mcBox .mc-cards'); if (!g) return; if (!g._ro && window.ResizeObserver) { g._ro = new ResizeObserver(() => requestAnimationFrame(mcClamp)); g._ro.observe(g); } const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 1; [...g.children].forEach((c, i) => { c.style.display = i < cols ? '' : 'none'; }); };   // 2026-12-05(사용자 지정): 마이클래스 나의 학습 = 1줄 · 최대 7개(넓은 화면 7열), 좁아 열이 줄면 1줄에 드는 만큼 · 나머지는 전체보기에서 — 전에는 2줄 · 14개(사용자 지정 2026-12-04 — 넓은 화면 7열 × 2), 좁아 열이 줄면 2줄에 드는 만큼만. 나머지는 전체보기에서
 window.addEventListener('resize', () => requestAnimationFrame(mcClamp));
 function mcBoxBind(box) {
   mcClamp();
@@ -1938,15 +1938,16 @@ const PREM_HOME = [   // 홈 프리미엄 과정(개강이 가까운 순) 6개 �
   { cd: 'HLAP01992', nm: '휴넷 AX 칼리지', lt: 1, eb: 'AX 시대의 인재 육성 솔루션', tt: '휴넷<br>AX 칼리지', ds: 'AI를 아는 데서 그치지 않고 AI로 비즈니스를 키우는 힘을 기르는, 우리 기업에 꼭 맞춘 하이브리드 러닝 AX 인재 육성 과정이에요.', type: '온·오프', cat: 'AX', months: 3, lect: 24, rec: ['2026.12.01', '12.21'], open: '12.28', st: 'open', was: 1500000, now: 1050000 },
 ];
 const pmOff = p => p.was > p.now ? Math.floor((p.was - p.now) * 100 / p.was) : 0;   // 할인율은 정수로 내림
-function premSec() {   // V5 4차: 쇼츠 비율(9:16) 세로 썸네일 가로 목록(위 큐레이션과 같은 넘김) — 제목은 썸네일 안에만, 아래엔 개강일 · 0.00까지 모집 / 분류 · 학습 기간 · 총 강수 / 할인율 · 판매가, 마우스 오버 때는 딤 위에 시리즈명 · 강의명 · 간략 소개(ds)
-  const card = p => { const full = p.st === 'full', off = pmOff(p);
+/* 홈 프리미엄 과정 카드(세로 9:16) — 홈 가로 목록 · 프리미엄 화면 목록이 같이 씀(2026-12-05) */
+const pvCard = p => { const full = p.st === 'full', off = pmOff(p);
     return `<article class="pv${full ? ' full' : ''}${p.lt ? ' lt' : ''}" data-go="c/${p.cd}" aria-label="${esc(p.nm)}">
       <div class="pv-th"><img src="img/premium/${p.cd}.webp" alt="" loading="lazy" decoding="async"><div class="pv-tt" aria-hidden="true"><span>${p.eb}</span><strong>${p.tt}</strong></div>
         <span class="pv-bd"><span>${p.type}</span>${p.st === 'soon' ? `<span class="hot">마감 임박 D-${p.dday}</span>` : ''}${full ? '<span class="end">정원 마감</span>' : ''}</span>
         <div class="pv-ov"><span class="pv-eb">${p.eb}</span><strong class="pv-ot">${p.tt}</strong><p class="pv-ds">${p.ds}</p></div></div>
       <p class="pv-sub"><span class="pv-row"><span><b>${p.open} 개강</b></span><span>${p.rec[1]}까지 모집</span></span></p><p class="pv-sub2"><span class="pv-row"><span>${p.cat}</span><span>${p.months}개월</span><span>총 ${p.lect}강</span></span></p><p class="pv-price">${off ? `<em>${off}%</em>` : ''}<b>${p.now.toLocaleString()}<small>원</small></b></p></article>`; };
+function premSec() {   // V5 4차: 쇼츠 비율(9:16) 세로 썸네일 가로 목록(위 큐레이션과 같은 넘김) — 제목은 썸네일 안에만, 아래엔 개강일 · 0.00까지 모집 / 분류 · 학습 기간 · 총 강수 / 할인율 · 판매가, 마우스 오버 때는 딤 위에 시리즈명 · 강의명 · 간략 소개(ds)
   const ord = [...PREM_HOME.filter(p => p.st !== 'full'), ...PREM_HOME.filter(p => p.st === 'full')];   // 모집중(마감 임박 포함) → 정원 마감 순, 같은 상태 안에서는 개강이 가까운 순(사용자 지정 2026-12-03)
-  return `<section class="sec pm">${secR('프리미엄 과정', '기수제로 모집하는 휴넷 대표 종합과정', 'premium')}${rail(ord.map(card))}</section>`;
+  return `<section class="sec pm">${secR('프리미엄 과정', '기수제로 모집하는 휴넷 대표 종합과정', 'premium')}${rail(ord.map(pvCard))}</section>`;
 }
 function renderGuest() {
   view.innerHTML = `${''/* 70차: 로그인 전 홈 — '7,368개 콘텐츠로 시작하는 HU' 머리말과 세 가지 안내(스킬 · 콘텐츠 · 커리어) 칸을 없앰. 이 안내는 왼쪽 메뉴 '갤럭시' 화면에 들어갈 때 이용 안내로(gxIntro) */}${homeBase(new Set())}`;
@@ -2325,10 +2326,11 @@ function renderCareers(sel) {
 
 /* ---------- 오른쪽: 프리미엄 · 검색 · 마이클래스 ---------- */
 function renderPremium() {
-  const ST = ['전체', '모집중', '마감임박 D-2', '모집예정'], list = PREM.filter(cd => S.pFilter === '전체' || premInfo(cd).st === S.pFilter);
+  const ST = ['전체', '모집중', '마감임박 D-2', '모집예정'], PF = { '모집중': p => p.st !== 'full', '마감임박 D-2': p => p.st === 'soon', '모집예정': () => false };   // 2026-12-05(사용자 지정): 목록 = 홈 '프리미엄 과정'과 같은 세로 카드(pvCard · PREM_HOME, 모집중 → 정원 마감 순)
+  const list = [...PREM_HOME.filter(p => p.st !== 'full'), ...PREM_HOME.filter(p => p.st === 'full')].filter(p => S.pFilter === '전체' || (PF[S.pFilter] || (() => true))(p));
   view.innerHTML = `${mh(`${list.length}개 프리미엄 과정`, '리더십, MBA, AI, 직무 전문성까지 휴넷이 대표하는 심화 교육과정이에요')}   <!-- 2026-12-04: 오른쪽 위 [초기화] 없앰(사용자 지정) -->
     <section class="sec list"><div class="bar-f">${pills(ST, S.pFilter, 'data-st')}<div class="pills"><button class="pill sm">가격대 ${I.down}</button><button class="pill sm">학습 기간 ${I.down}</button><button class="pill sm">개강 임박순 ${I.down}</button></div></div>
-    ${list.length ? `<div class="cards">${list.map(premCard).join('')}</div>` : NORES()}</section>`;
+    ${list.length ? `<div class="pv-grid">${list.map(pvCard).join('')}</div>` : NORES()}</section>`;
   view.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { S.pFilter = b.dataset.st; renderPremium(); });
 }
 /* V5 4차(사용자 지정 2026-12-04): 통합검색 스킬 · 커리어 = 마이클래스 '마이 스킬 전체'(#myskills) 목록과 같은 부품(.msa-l · .msa-it .msk — 3 · 2 · 1열, 줄 48, 아이콘 24, 오른쪽 44 여백).
@@ -3200,8 +3202,8 @@ function peekDraw() {
   pk.scrollTop = 0;
   const pb = pk.querySelector('.pk-b'); if (pb) pb.onscroll = () => pk.classList.toggle('scrolled', pb.scrollTop > 4);
   pkSwipe(pk);
-  sec.querySelectorAll('.card.on').forEach(c => c.classList.remove('on'));
-  const cur = i >= 0 ? sec.querySelector(`.sec-main .card[data-go="${CSS.escape(keys[i])}"]`) : null;
+  sec.querySelectorAll(':is(.card,.pv).on').forEach(c => c.classList.remove('on'));
+  const cur = i >= 0 ? sec.querySelector(`.sec-main :is(.card,.pv)[data-go="${CSS.escape(keys[i])}"]`) : null;
   if (sec.id === 'pkDock') { pkOnSync(); const o = document.querySelector('.pk-on:not(.rd-g)'); if (o) o.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   if (cur) { cur.classList.add('on'); const tr = cur.closest('.rail-track'); if (tr) { railFit(tr); tr.parentElement.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } else cur.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); }   // 레일 안 카드 = 가로는 카드 시작에 바로 맞추고 위아래만 레일 묶음 기준으로 부드럽게(카드의 부드러운 스크롤이 움직이는 중 위치로 가로 목표를 잡아 잘린 카드가 보이던 것)
 }
@@ -3241,7 +3243,7 @@ function openPeek(sec, key) {
     void sec.offsetWidth;
   }
   if (dock) sec.classList.toggle('no-rz', !PK_RZ.includes(current[0]));   // 패널 자리(#pkDock)는 화면을 옮겨도 남음 — 손잡이는 늘 만들어 두고 PK_RZ 화면에서만 보임(홈 · 콘텐츠 상세의 패널은 손잡이 없음)
-  const keys = dock ? pkKeys() : [...sec.querySelectorAll('.sec-main .card[data-go]')].map(c => c.dataset.go).filter((k, j, a) => a.indexOf(k) === j);
+  const keys = dock ? pkKeys() : [...sec.querySelectorAll('.sec-main :is(.card,.pv)[data-go]')].map(c => c.dataset.go).filter((k, j, a) => a.indexOf(k) === j);
   PK = { sec, keys, key, i: keys.indexOf(key), hist: [] };   // hist: 패널 안에서 옮겨 다닌 기록(뒤로 가기용) — 목록에서 새로 고르면 비움
   peekDraw(); pkMode(); gxWarmSoon();
   if (!sec.classList.contains('peeking') || !document.body.classList.contains('pk-open')) reflowCards(sec, () => { sec.classList.add('peeking'); document.body.classList.add('pk-open'); }, key); lockSync(); pkFit();   // 91차: 목록 여백(pk-open)도 같은 순간에 바꿔 카드가 한 번에 미끄러지게
@@ -3293,7 +3295,7 @@ function pkSwipe(pk) {
    대신 누른(보던) 카드가 화면에서 같은 높이에 남도록 스크롤을 맞춰, 재배치가 일어나도 보던 자리를 잃지 않게 */
 function reflowCards(sec, change, key) {
   const dock = sec.id === 'pkDock', dashEl = document.getElementById('dash');
-  const pick = () => key && (sec.querySelector(`.sec-main .card[data-go="${CSS.escape(key)}"]`) || (dock ? document.querySelector(`[data-pkey="${CSS.escape(key)}"]:not(.rd-g)`) : null));
+  const pick = () => key && (sec.querySelector(`.sec-main :is(.card,.pv)[data-go="${CSS.escape(key)}"]`) || (dock ? document.querySelector(`[data-pkey="${CSS.escape(key)}"]:not(.rd-g)`) : null));
   const a = pick(), y0 = a ? a.getBoundingClientRect().top : null;
   // 91차: 화면에 보이는 카드의 자리를 먼저 재 두고 → 여백 · 칸 수를 한 번에 바꾼 뒤 → 이전 자리에서 새 자리로 미끄러지게(FLIP). 툭툭 끊기며 다시 놓이던 것 없앰
   const vh = innerHeight, cards = wide() ? [...view.querySelectorAll('.card')].filter(c => { if (c.closest('.rail-track')) return false; const r = c.getBoundingClientRect(); return r.width && r.bottom > -40 && r.top < vh + 40; }) : [];   // 가로 레일 카드는 움직임에서 뺌 — 움직이는 중 위치로 브라우저가 자석 정렬을 다시 해 잘린 카드가 보이던 것
@@ -3321,7 +3323,7 @@ function fdFit() { const f = document.querySelector('#dash .fd2'); if (f) f.clas
 new ResizeObserver(fdFit).observe(document.getElementById('dash'));
 function closePeek(sec) {
   if (sec.classList.contains('peeking')) reflowCards(sec, () => { sec.classList.remove('peeking'); document.body.classList.remove('pk-open'); }, PK && PK.sec === sec ? PK.key : null);
-  sec.classList.remove('peeking'); document.body.classList.remove('pk-open'); lockSync(); sec.querySelectorAll('.card.on').forEach(c => c.classList.remove('on'));
+  sec.classList.remove('peeking'); document.body.classList.remove('pk-open'); lockSync(); sec.querySelectorAll(':is(.card,.pv).on').forEach(c => c.classList.remove('on'));
   if (PK && PK.sec === sec) PK = null;
   if (sec.id === 'pkDock') pkOnSync();
 }
@@ -4306,6 +4308,7 @@ function render() {
   document.body.classList.toggle('bare', ['login', 'onboard', 'mycareer', 'building'].includes(page));
   if (S.dash === 'full' && current[0] && (current[0] !== page || current[1] !== arg)) S.dash = 'open';   // 다른 화면으로 가면 크게 보기는 풀린다
   if (page !== 'search' && page !== 'srskills' && page !== 'srcareers') S.srRet = null;
+  if (page !== 'dashboard') S.rdMany = false;   // 스파이더 '스킬 많은 분야' 예시 스킬은 마이클래스를 떠나면 없앰
   if (page === 'dashboard' && current[0] !== 'dashboard') S.skView = 'list';   // V5 4차(사용자 지정 2026-12-04): 마이클래스 마이 스킬은 들어올 때마다 늘 목록 보기가 기본(스파이더로 바꿔도 다음에 들어오면 목록)   // 통합검색 ↔ 스킬 전체보기 사이에서만 보던 자리로
   current = [page, arg];
   if (page !== 'galaxy') S.gxFrom = null;   // 103차: 갤럭시 패널 '← 목록' 버튼은 정보 패널에서 갤럭시로 들어온 동안만
@@ -4347,7 +4350,7 @@ document.addEventListener('click', e => {
   if (pp && PK) { const key = pp.dataset.peek; if (key === PK.key) return; (PK.hist = PK.hist || []).push(PK.key); PK.key = key; PK.i = PK.keys.indexOf(key); peekDraw(); return; }
   if (e.target.closest('[data-apply]')) { S.auth ? toast('수강 신청 화면으로 이어져요 (시안)') : go('login'); return; }
   const t = e.target.closest('[data-go]'); if (!t || e.target.closest('a,button')) return;
-  const sec = t.classList.contains('card') && t.closest('.sec');   // 87차: 이번 주 인기 콘텐츠 카드도 오른쪽 정보 패널로(바로 상세로 가던 것 바꿈)
+  const sec = (t.classList.contains('card') || t.classList.contains('pv')) && t.closest('.sec');   // 2026-12-05: 프리미엄 화면 세로 카드(.pv)도 정보 패널로(홈에서는 상세)   // 87차: 이번 주 인기 콘텐츠 카드도 오른쪽 정보 패널로(바로 상세로 가던 것 바꿈)
   if (sec && !onHome()) { if (PK && PK.sec === sec && PK.key === t.dataset.go && sec.classList.contains('peeking')) closePeek(sec); else openPeek(sec, t.dataset.go); return; }
   go(t.dataset.go);
 });
@@ -4369,10 +4372,12 @@ const lvAt = b => current[0] === 'profile' && current[1] === 'leave' && !!S.lv &
 const DN = [
   ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); }, null, () => !homeLater() && !document.querySelector('.evp-ov')], ['로그인 홈 · 이벤트 팝업', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.evSeen = false; document.querySelector('.evp-ov [data-evx]')?.click(); try { localStorage.removeItem(EVP_KEY); } catch (e) {} }, null, () => !!document.querySelector('.evp-ov')], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater], ['콘텐츠', '#contents', () => { S.popOff = false; try { localStorage.removeItem(POP_OFF_K); } catch (e) {} }, null, () => !popOff()], ['콘텐츠 · 인기 콘텐츠 닫음', '#contents', () => { S.popOff = true; }, null, popOff], ['콘텐츠 상세', '#c/HLSP91107'], ['프리미엄', '#premium'], ['통합검색 · 결과 많음', `#search/${encodeURIComponent('기획')}`], ['통합검색 · 결과 적음', `#search/${encodeURIComponent('예산')}`], ['통합검색 · 스킬 전체보기', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !S.srOwn && !S.srCr && !S.srLk], ['통합검색 · 스킬 전체보기 · 보유 스킬', `#srskills/${encodeURIComponent('디자인')}`, () => { S.auth = true; S.srOwn = true; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !!S.srOwn && !S.srCr], ['통합검색 · 스킬 전체보기 · 커리어 고름', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = 'UX 디자이너'; S.srLk = false; S.srY = 0; }, null, () => !!S.srCr], ['통합검색 · 커리어 전체보기', `#srcareers/${encodeURIComponent('기획')}`, () => { S.srY = 0; }], ['통합검색 · 스킬 전체보기 · 관심 스킬만', `#srskills/${encodeURIComponent('데이터')}`, () => { S.auth = true; S.srOwn = false; S.srCr = ''; S.srLk = true; S.srLkQ = '데이터'; S.srY = 0; }, null, () => !!S.srLk]]],
   ['마이클래스', [   // 마이클래스 화면 묶음(사용자 지정 2026-12-04 — 전에는 '주요 화면' 안에 섞여 있었음)   // 왼쪽 메뉴 프로필 '마이클래스'와 같은 화면(학습 현황 · 마이 스킬 · 나의 학습 — 전에는 모바일 아래 메뉴용 강의 목록 #myclass로 감, 2026-12-04 바로잡음. 모바일은 #dashboard가 #myclass + 서랍으로 넘어감)
-    ['마이클래스', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = false; S.skView = 'list'; S.skT = ''; }, null, () => !S.mskOpen && S.skView !== 'radar' && S.skT !== 'etc'],
-    ['마이클래스 · 마이 스킬 펼침', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = true; S.skView = 'list'; S.skT = ''; }, null, () => !!S.mskOpen && S.skView !== 'radar' && S.skT !== 'etc'],
-    ['마이클래스 · 마이 스킬 그 외 스킬', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = false; S.skView = 'list'; S.skT = 'etc'; }, null, () => S.skView !== 'radar' && S.skT === 'etc'],
-    ['마이클래스 · 마이 스킬 스파이더', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.skView = 'radar'; S.skT = ''; }, null, () => S.skView === 'radar' && S.skT !== 'etc'],
+    ['마이클래스', '#dashboard', () => { S.panel = 'dash'; S.rdMany = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = false; S.skView = 'list'; S.skT = ''; }, null, () => !S.mskOpen && S.skView !== 'radar' && S.skT !== 'etc'],
+    ['마이클래스 · 마이 스킬 펼침', '#dashboard', () => { S.panel = 'dash'; S.rdMany = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = true; S.skView = 'list'; S.skT = ''; }, null, () => !!S.mskOpen && S.skView !== 'radar' && S.skT !== 'etc'],
+    ['마이클래스 · 마이 스킬 그 외 스킬', '#dashboard', () => { S.panel = 'dash'; S.rdMany = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = false; S.skView = 'list'; S.skT = 'etc'; }, null, () => S.skView !== 'radar' && S.skT === 'etc'],
+    ['마이클래스 · 마이 스킬 스파이더', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.skView = 'radar'; S.skT = ''; S.rdG = null; S.rdMany = false; }, null, () => S.skView === 'radar' && S.skT !== 'etc' && !S.rdMany && (!S.rdG || S.rdG === 'pm')],
+    ['마이클래스 · 마이 스킬 스파이더 · 분야 누름', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.skView = 'radar'; S.skT = ''; S.rdG = 'data'; S.rdMany = false; }, null, () => S.skView === 'radar' && S.skT !== 'etc' && !S.rdMany && !!S.rdG && S.rdG !== 'pm'],   // 2026-12-05(사용자 지정): 분야 이름을 누른 뒤(데이터) — 오른쪽 목록이 그 분야로
+    ['마이클래스 · 마이 스킬 스파이더 · 스킬 많은 분야(스크롤)', '#dashboard', () => { S.panel = 'dash'; S.careers = [...CR_DEF]; S.crNew = new Set(); S.skView = 'radar'; S.skT = ''; S.rdG = 'pm'; S.rdMany = true; }, null, () => S.skView === 'radar' && !!S.rdMany],   // 2026-12-05(사용자 지정): 오른쪽 목록이 넘쳐 스크롤이 생기는 경우(PM 13개 — 예시 스킬 6개를 더함)
     ['마이 스킬 전체', '#myskills', () => { S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskF = '전체'; S.skT = ''; S.skHide = new Set(); S.mskHidOpen = false; }, null, () => current[0] === 'myskills' && S.mskF !== MSA_LK && S.skT !== 'etc' && !(S.skHide && S.skHide.size)],
     ['마이 스킬 전체 · 그 외 스킬', '#myskills', () => { S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskF = '전체'; S.skT = 'etc'; S.skHide = new Set(); S.mskHidOpen = false; }, null, () => current[0] === 'myskills' && S.mskF !== MSA_LK && S.skT === 'etc'],
     ['마이 스킬 전체 · 관심 스킬', '#myskills', () => { S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskF = MSA_LK; S.skHide = new Set(); S.mskHidOpen = false; if (!S.liked.size) S.liked = new Set(['코칭', '데이터 시각화']); }, null, () => current[0] === 'myskills' && S.mskF === MSA_LK],
