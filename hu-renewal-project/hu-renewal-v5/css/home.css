@@ -4586,3 +4586,63 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .rv-min{margin:6px 0 0;font-size:14px;color:var(--heart,#E5483D)}
 .rv-min[hidden]{display:none}
 .dtp .rv-lab,.dtp .rv-min{font-size:16px}
+/* 크게 보기 커리큘럼 = 머리 상자와 같은 테두리 상자 하나(배경 없이 테두리만) 안에서 장마다 선으로 나눔(사용자 지정 2026-12-05 — 장마다 회색 상자라 복잡해 보였음) */
+.dtp .pk-cur2{gap:0;border-radius:18px;background:none;box-shadow:0 0 0 var(--border-1) var(--soft);overflow:hidden}
+.dtp .pk-ch{border-radius:0;background:none}
+.dtp .pk-ch+.pk-ch{border-top:1px solid var(--line-board,#EEEFF1)}
+.dtp .pk-ch summary{padding:0 24px}
+.dtp .pk-ch ul{padding:0 24px 14px}
+/* 크게 보기 커리큘럼 다시(사용자 지정 2026-12-05): 테두리 상자 + 선은 구분이 약해서 → 바깥 = 핵심 요약 카드와 같은 회색 상자, 안 = 정보 패널처럼 장마다 흰 상자(덩어리감) */
+.dtp .pk-cur2{gap:8px;padding:12px;border-radius:16px;background:#F6F6F7;box-shadow:none;overflow:visible}
+.dtp .pk-ch{border-radius:12px;background:#fff}
+.dtp .pk-ch+.pk-ch{border-top:0}
+.dtp .pk-ch summary{padding:0 20px}
+.dtp .pk-ch ul{padding:0 20px 12px}
+/* 스킬 · 커리어 태그 3줄 + 마지막 태그 옆 '더 보기 N'(콘텐츠 상세 필터 스킬 줄 .ft-more와 같은 모양, 2026-12-05) */
+.pk-tags>[hidden]{display:none!important}
+.pk-tags .pk-tmore{min-height:30px;height:30px;padding:0 10px;font-size:14px}
+.dtp .pk-tags .pk-tmore{height:40px;font-size:16px}
+/* 카드 시간 아이콘 = 늘 보임(사용자 지정 2026-12-05 — 좁은 카드에서 아이콘을 빼던 규칙 때문에 어디는 있고 어디는 없었음). 좁으면 대신 '· N차시'를 뺌 */
+.card .cf .mt>.ic:first-child{display:inline-block!important}
+@container (max-width:270px){ .card .cf .mt .mt-ch{display:none} }
+/* 크게 보기 시리즈 콘텐츠 = 커리큘럼과 같은 상자(바깥 회색 · 회차마다 흰 상자, 사용자 지정 2026-12-05) */
+.dtp .pk-eps{gap:8px;padding:12px;border-radius:16px;background:#F6F6F7}
+.dtp .pk-ep-r{border-bottom:0;border-radius:12px;background:#fff;padding:8px 20px}
+.dtp .pk-eps.lng{max-height:calc(68px * 10.5 + 12px)}
+/* 커리큘럼 진도 칩(정책서 「(완)콘텐츠 상세」 §3-3 진도 — 사용자 지정 2026-12-05): 강의 시간 왼쪽, 완료 = 키 컬러 옅은 바탕 · 학습 중 = 주황 옅은 바탕, 학습 전 표시 없음 */
+.cur-st{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;font-size:14px;font-weight:var(--font-medium);font-style:normal}
+.cur-st.done{background:color-mix(in srgb,var(--key-text,var(--ink)) 11%,#fff);color:var(--key-text,var(--ink))}
+.cur-st.ing{background:#FFF1E0;color:#C2610C}
+.pk-cur-sum b{font-weight:var(--font-bold);color:var(--ink)}
+/* 핵심 요약 제목 앞 아이콘(사용자 지정 2026-12-05) — 스킬 태그 아이콘과 같은 선 아이콘, 키 컬러 */
+.pk-core b{display:flex;align-items:center;gap:6px}
+.pk-core b svg{flex:none;width:18px;height:18px}
+.dtp .pk-core b svg{width:20px;height:20px}
+/* 커리큘럼 콘텐츠 줄(2026-12-05): 왼쪽 유형 아이콘 · 이름 · (학습 중) '이어서 학습하기' 칩 · 오른쪽 묶음(미리보기 · 완료 · 자물쇠 · 시간) */
+.pk-ch li .cur-r{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.pk-ch li>span:nth-child(2){flex:0 1 auto}
+.pk-ci svg{width:15px;height:15px}
+.cur-st.cur-go{flex:none;background:var(--key-text,var(--ink));color:#fff}
+.cur-lk{display:inline-flex;color:var(--typography-black-45)}
+.cur-lk svg{width:14px;height:14px}
+.pk-ch li small:empty{display:none}
+/* 커리큘럼 진도(사용자 지정 2026-12-05): 완료 = 초록 옅은 칩, 이어서 학습하기 = 칩 없이 글자만(키 컬러 · 굵게) */
+.cur-st.done{background:#E6F6EE;color:#12804F}
+.cur-st.cur-go{height:auto;padding:0;border-radius:0;background:none;color:var(--key-text,var(--ink));font-weight:var(--font-bold)}
+.cur-st.cur-go{color:#12804F;font-weight:var(--font-regular)}   /* 이어서 학습하기 = 완료 칩과 같은 초록 · 보통 굵기(사용자 지정 2026-12-05) */
+/* 목록 아래 '더 보기 (N/전체)' = 고스트 버튼(사용자 지정 2026-12-05 — 테두리 · 면 없음, 오버 = 옅은 면) · 모든 목록 공통(.more) */
+.more .btn,.more .btn.line{box-shadow:none;border:0;background:none;color:var(--typography-black-60);font-weight:var(--font-medium)}
+.more .btn:hover,.more .btn.line:hover{background:var(--fill);color:var(--ink)}
+/* 마이 스킬 줄 숨기기(사용자 지정 2026-12-05) — 핀(.lk-ic) 옆, 같은 0.7초 오버로 나타남 · 마이클래스 마이 스킬 · 마이 스킬 전체만 */
+.lk-hd{flex:none;display:inline-flex;align-items:center;justify-content:center;width:0;height:22px;margin-left:-10px;border-radius:6px;overflow:hidden;color:var(--typography-black-45);opacity:0;pointer-events:none;cursor:pointer;transition:width .2s cubic-bezier(.22,.9,.25,1),margin .2s cubic-bezier(.22,.9,.25,1),opacity .15s,color .15s,background .15s}
+.lk-hd svg{flex:none;width:14px;height:14px}
+.lkh:hover .lk-hd{width:22px;margin-left:-4px;opacity:1;pointer-events:auto;transition-delay:.7s,.7s,.7s,0s,0s}
+.lkh:has(:focus-visible) .lk-hd{width:22px;margin-left:-4px;opacity:1;pointer-events:auto;transition-delay:0s}
+.lk-hd:hover{background:var(--fill);color:var(--ink)}
+@media (hover:none){ .lkh:hover .lk-hd{width:0;margin-left:-10px;opacity:0;pointer-events:none} }
+.lkh .msk .lk-hd svg{filter:none;opacity:1}
+/* 정보 패널 '숨긴 스킬' 표시 — 기능 없음, 오버 · 포커스 = 툴팁 */
+.pk-hidmark{position:relative;cursor:default}
+.pk-hidmark:hover{background:none!important;color:var(--typography-black-60)!important}
+.pk-hidmark::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:0;z-index:5;padding:6px 10px;border-radius:8px;background:#1B1C20;color:#fff;font-size:14px;line-height:1.4;white-space:nowrap;opacity:0;pointer-events:none;transform:translateY(-2px);transition:opacity .15s,transform .15s}
+.pk-hidmark:hover::after,.pk-hidmark:focus-visible::after{opacity:1;transform:none}
