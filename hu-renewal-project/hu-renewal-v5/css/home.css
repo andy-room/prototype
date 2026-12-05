@@ -3509,8 +3509,11 @@ a.pf-cr.none:hover{color:var(--ink)}
 .pf-id .pf-pwb:hover{box-shadow:inset 0 0 0 1px #D5D7DB}
 .pf-id .pf-pwb:focus-visible{outline:2px solid var(--ac,#0066FF);outline-offset:0}
 .pf-nopw{font-size:var(--fs-s);line-height:1.5;color:var(--typography-black-60)}
-.pwc-at{margin-top:4px;font-size:var(--fs-s);color:var(--typography-black-45)}
-.pwc .lg-fs+.lg-fs{margin-top:var(--spacing-8);padding-top:var(--spacing-8);border-top:1px solid var(--line)}   /* 현재 비밀번호 | 새 비밀번호 사이 구분선(기존안, 2026-12-04) */
+/* 머리(2026-12-05 사용자 지정 — 이름 · 설명 · 마지막 변경이 붙어 보였음): 제목 → 설명 12 · 설명 줄 간격 1.7 · 설명 → 마지막 변경 12 · 머리 → 첫 칸 40 */
+.pwc>h1+.mbq-d{margin-top:var(--spacing-3);line-height:1.7}
+.pwc-at{margin-top:var(--spacing-3);font-size:var(--fs-s);color:var(--typography-black-45)}
+.pwc-at+.lg-fs{margin-top:var(--spacing-10)}
+.pwc .lg-fs+.lg-fs{margin-top:var(--spacing-6);padding-top:0;border-top:0}   /* 현재 비밀번호 | 새 비밀번호 = 선 없이 칸 사이와 같은 24(2026-12-05 사용자 지정) */
 .pwc .mbq-d b{font-weight:var(--font-bold);color:var(--ink)}
 .pwc-rules{display:flex;flex-direction:column;gap:4px;margin:calc(var(--spacing-3) - var(--spacing-6)) 0 0;padding:0;list-style:none}   /* 묶음 간격(24)을 빼서 확인 칸 바로 아래 12 */
 .pwc .pwc-rules .lg-rule{margin-top:0}
@@ -4647,3 +4650,30 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .pk-hidmark::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:0;z-index:5;padding:6px 10px;border-radius:8px;background:#1B1C20;color:#fff;font-size:14px;line-height:1.4;white-space:nowrap;opacity:0;pointer-events:none;transform:translateY(-2px);transition:opacity .15s,transform .15s}
 .pk-hidmark:hover::after,.pk-hidmark:focus-visible::after{opacity:1;transform:none}
 .lkh .msk .lk-hd svg,.fd-sk .lkh .msk .lk-hd svg,.msa-it .msk .lk-hd svg{width:14px;height:14px;filter:none;opacity:1}   /* 숨기기 아이콘 = 핀과 같은 14(줄 아이콘 크기 규칙 18 · 24 · 26이 덮어쓰던 것) */
+/* 알림 목록 분류 + 오른쪽 끝 '안 읽음' 토글(2026-12-05 사용자 지정) */
+.nl-f{display:flex;align-items:center;gap:var(--spacing-3)}
+.nl-f>.pills{flex:1;min-width:0}
+.nl-ur{flex:none;margin-left:auto;align-items:center;gap:8px;padding:4px 0 4px 8px;font-family:inherit;font-size:14px;color:var(--typography-black-80);letter-spacing:-.3px;white-space:nowrap}
+/* 알림 목록 머리(2026-12-05 사용자 지정) = 왼쪽 '알림 N' 바로 옆 [모두 읽음] · 오른쪽 끝 [톱니바퀴 설정] — 둘 다 고스트 버튼(테두리 · 면 없음, 회색 글자, 오버 = 옅은 면 · 검정 글자 — '더 보기' · '관심 스킬만'과 같은 결) */
+.nl-hl{display:inline-flex;align-items:center;gap:var(--spacing-2);min-width:0}
+.nl-gb{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 var(--spacing-2);border:0;border-radius:8px;background:none;font:inherit;font-size:14px;font-weight:var(--font-medium);color:var(--typography-black-60);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .12s,color .12s}
+.nl-gb:hover{background:var(--fill);color:var(--ink)}
+.nl-gb:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.nl-gb svg{width:16px;height:16px;flex:none}
+.nl-none{margin-top:var(--spacing-6)}
+/* 통합검색 콘텐츠 탭 유형(2026-12-05 사용자 지정) = 콘텐츠 목록 2뎁스(세부 분류) 줄과 같은 부품(.cat2 · .c2 — 위 선 + 글자 버튼 · 고른 것 검정 볼드 · 숫자) — 탭 줄 바로 아래 */
+.sr-c2{margin:12px 0 0}
+.sr-c2 .cat2-in{display:flex;flex-wrap:wrap}
+.sr-pv{margin-top:var(--spacing-6)}
+.sr-pvh{margin-top:var(--spacing-8)}
+.sr-pvh + .sr-pv{margin-top:var(--spacing-4)}
+/* 통합검색 탭 하나(콘텐츠 · 스킬 · 커리어)만 볼 때 = 요약 줄('콘텐츠 125' 등) 없음 — 탭에 개수가 이미 있음(2026-12-05 사용자 지정). 목록이 탭(또는 유형 줄) 바로 아래 24 */
+.srpg-s.sr-one{margin-top:var(--spacing-6)}
+.srpg .msa-f{display:flex;align-items:center;gap:var(--spacing-4)}
+.srpg .msa-f>.sr-lkp{margin-left:auto;flex:none}   /* 스킬 탭 '관심 스킬(핀 + 수)' = 탭 줄 오른쪽 끝 */
+/* 통합검색 프리미엄 세로 카드 = 가로 3개(2026-12-05 사용자 지정 — 콘텐츠 카드 격자와 같은 3열). 4열(207px)이면 '리더십 · 3개월 · 총 24강'과 가격이 한 줄에 안 들어가 가격만 아래 줄 오른쪽으로 떨어져 깨져 보였음 */
+.srpg .pv-grid.sr-pv{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:767px){ .srpg .pv-grid.sr-pv{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* 비밀번호 변경 새 비밀번호 = 칸 아래 회색 안내 한 줄(A안, 2026-12-05 사용자 지정) — 오류가 나면 그 자리를 빨간 오류 문구가 대신함 */
+.pwc-hint{margin:8px 0 0;font-size:var(--fs-s);line-height:1.5;color:var(--typography-black-45)}
+.lg-f.err .pwc-hint{display:none}   /* 가입 · 재설정 · 전환 · 변경 공통 */

@@ -616,7 +616,7 @@ const artContent = f => artBase('content', sat('content', [[124, 50], [116, 114]
 const artCareer = f => artBase('career', `<path d="M70 140L118 118 160 104 200 80" fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="3 5"/>${[[70, 140], [118, 118], [160, 104]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="${DOMC.career}"/><circle cx="${x}" cy="${y}" r="9" fill="${DOMC.career}" fill-opacity=".18"/>`).join('')}` + sat('career', [[290, 42], [300, 114]], 7) + glowSym('career', 24), f);
 const introItems = () => [['skill', '스킬', INTRO_IMG.skill ? `<img src="${INTRO_IMG.skill}" alt="">` : artSkill(), '스킬로 성장을 확인해요', '배운 만큼 스킬 포인트가 쌓여요. 스킬 갤럭시에서 스킬·콘텐츠·커리어가 어떻게 이어지는지 볼 수 있어요.', 'skills', '스킬 둘러보기'],
     ['content', '콘텐츠', INTRO_IMG.content ? `<img src="${INTRO_IMG.content}" alt="">` : artContent(), `${TOTAL.toLocaleString()}개 콘텐츠로 배워요`, '강의마다 키워 주는 스킬이 붙어 있어요. 필요한 스킬부터 골라 들을 수 있어요.', 'contents', '콘텐츠 보기'],
-    ['career', '커리어', INTRO_IMG.career ? `<img src="${INTRO_IMG.career}" alt="">` : artCareer(), '커리어를 목표로 정해요', '마이커리어를 정하면 필요한 스킬과 같은 목표의 학습자가 많이 듣는 콘텐츠를 추천해요.', 'careers', '커리어 찾기']];
+    ['career', '커리어', INTRO_IMG.career ? `<img src="${INTRO_IMG.career}" alt="">` : artCareer(), '커리어를 목표로 정해요', '마이커리어를 정하면 필요한 스킬과 같은 목표의 학습자가 많이 듣는 콘텐츠를 추천해요', 'careers', '커리어 찾기']];
 function introSec() {
   if (S.introOff) return '';
   const items = introItems();
@@ -804,7 +804,7 @@ function gxGoalPick(show) {
   if (!show) { if (el) { el.classList.add('out'); setTimeout(() => el.remove(), 260); } return; }
   if (el) return;
   box.insertAdjacentHTML('beforeend', `<div class="gx-goal" id="gxGoal" role="dialog" aria-label="목표 커리어 고르기"><div class="gg-card">
-    <span class="gg-eb">시작하기 · 1단계</span><h2>목표로 할 커리어를<br>하나 골라 주세요</h2><p class="gg-sub">고른 커리어를 갤럭시 가운데에 두고, 필요한 스킬부터 뻗어 나가요.</p>
+    <span class="gg-eb">시작하기 · 1단계</span><h2>목표로 할 커리어를<br>하나 골라 주세요</h2><p class="gg-sub">고른 커리어를 갤럭시 가운데에 두고, 필요한 스킬부터 뻗어 나가요</p>
     <label class="gg-srch">${I.search}<input id="ggq" placeholder="커리어·직무·스킬로 검색" autocomplete="off" value="${esc(gxGq)}"></label><div class="gg-list" id="ggList"></div>
     <div class="gg-row"><button class="gg-later" data-gg="later">나중에 고를게요</button><button class="btn gg-go" data-gg="go" disabled>이 커리어로 시작하기 ${I.right}</button></div></div></div>`);
   el = document.getElementById('gxGoal'); let pick = '';
@@ -896,7 +896,7 @@ function renderChrome(page) {
   const mark = (t, q) => { const i = t.indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(q) + '</mark>' + esc(t.slice(i + q.length)); };
   /* 32차: 검색창을 누르면(비어 있을 때) 최근 검색어(지우기·전체 삭제) + (V5 4차) 추천 검색어 + 인기 검색어 1~8. 글자를 치면 기존 자동완성 */
   const ts = gq.closest('.tsearch'), saveRecent = () => { try { localStorage.setItem('hu-v5-recent', JSON.stringify(S.recent)); } catch (e) {} };
-  const doSearch = (q, tab = '전체', pk = null) => { q = (q || '').trim(); if (!q) return; S.recent = [q, ...S.recent.filter(x => x !== q)].slice(0, 10); saveRecent(); S.srTab = tab; S.srPk = pk; gq.blur(); go('search/' + encodeURIComponent(q)); };   // 새로 검색하면 전체 탭부터(정책서 §4-13) · 추천 검색어는 그 탭 + 정보 패널(pk)
+  const doSearch = (q, tab = '전체', pk = null) => { q = (q || '').trim(); if (!q) return; S.recent = [q, ...S.recent.filter(x => x !== q)].slice(0, 10); saveRecent(); S.srTab = tab; S.srTy = '전체'; S.srPk = pk; gq.blur(); go('search/' + encodeURIComponent(q)); };   // 새로 검색하면 전체 탭부터(정책서 §4-13) · 추천 검색어는 그 탭 + 정보 패널(pk)
   const focusPanel = () => {
     box.innerHTML = `<div class="sp-sec"><div class="sp-h"><b>최근 검색어</b>${S.recent.length ? '<button type="button" data-rclear>전체 삭제</button>' : ''}</div>${S.recent.length ? `<div class="sp-chips">${S.recent.map(q => `<span class="sp-chip"><button type="button" data-q="${esc(q)}">${esc(q)}</button><button type="button" class="x" data-rdel="${esc(q)}" aria-label="${esc(q)} 지우기">${I.x}</button></span>`).join('')}</div>` : '<p class="sp-empty">최근 검색어가 없어요</p>'}</div>
       ${(R => `<div class="sp-sec sp-rc"><div class="sp-h"><b>${R.mine ? '추천 검색어' : '요즘 많이 보는'}</b>${R.mine ? `<span>${esc(R.mine.k)} 커리어 기준</span>` : ''}</div><div class="sp-chips">${R.items.map(x => `<button type="button" class="sp-rq" data-rq="${esc(x.q)}" data-rk="${esc(x.k)}" data-rt="${x.t}" title="${esc(x.q)}">${SYM(x.d)}<span>${esc(x.q)}</span></button>`).join('')}</div></div>`)(recoQ())}
@@ -978,7 +978,7 @@ const domIco = (dom, sz = 20) => { const k = dom === 'me' ? 'career' : dom; if (
 function gxNowHTML() {
   const c = GX.cur, live = (current[0] === 'home' || current[0] === 'guest') && !!document.querySelector('#gx iframe');
   const head = `<div class="lbl">스킬 갤럭시${live ? '<em class="live">연동 중</em>' : `<a class="lk" href="#${S.auth ? 'home' : 'guest'}">홈에서 열기 ›</a>`}</div>`;
-  if (!c || (!S.auth && c.dom === 'me')) return `${head}<div class="bd"><p class="note">홈의 스킬 갤럭시에서 노드를 고르면 여기에 그 정보가 나와요.</p></div>`;
+  if (!c || (!S.auth && c.dom === 'me')) return `${head}<div class="bd"><p class="note">홈의 스킬 갤럭시에서 노드를 고르면 여기에 그 정보가 나와요</p></div>`;
   const list = (c.list || []).slice(0, 4);
   return `${head}<div class="bd"><div class="gx-now d-${c.dom}"><span class="gi">${domIco(c.dom, 22)}</span>
     <div><small>${live ? '지금 보는 곳' : '마지막으로 본 곳'} · ${GX_DOM[c.dom]}</small><b>${esc(c.name)}</b>${c.sub ? `<p>${esc(c.sub)}</p>` : ''}</div></div>
@@ -1004,12 +1004,15 @@ const NOTI = [
     body: ['신청한 강의를 마이클래스 > 학습 중에서 바로 시작할 수 있어요.', '학습 기간은 신청일부터 90일이에요.'] },
   { id: 'n5', type: '커리어', title: '프로덕트 오너 커리어와 스킬 6개가 겹쳐요', time: '11.24', read: true,
     body: ['지금 가진 스킬로 프로덕트 오너 커리어의 필요 스킬 중 6개를 채우고 있어요.', '마이커리어에 담으면 맞춤 추천에 함께 반영돼요.'] },
-  { id: 'n6', type: '공지', title: '12월 HU 정기 점검 안내', time: '11.20', read: true,
-    body: ['12월 3일(수) 02:00~05:00에 서비스 점검이 있어요. 점검 중에는 학습과 수강 신청을 이용할 수 없어요.', '점검이 끝나면 학습 기록은 그대로 이어져요.'] },
-  { id: 'n7', type: '이벤트', title: '연말 학습 챌린지 — 30일 연속 학습하면 배지를 드려요', time: '11.18', read: true,
-    body: ['12월 한 달 동안 매일 10분 이상 학습하면 「꾸준함」 스킬 배지를 드려요.', '참여는 자동이에요. 마이클래스의 연속 학습 일수로 확인할 수 있어요.'] },
+  { id: 'n6', type: '결제', title: 'HU 연간 멤버십 결제가 완료됐어요', time: '11.20', read: true,
+    body: ['등록한 카드로 HU 연간 멤버십 결제를 마쳤어요. 오늘부터 1년 동안 멤버십 콘텐츠를 모두 볼 수 있어요.', '결제 금액과 영수증은 회원정보 > 멤버십 · 구독의 결제내역에서 확인할 수 있어요.'] },
+  { id: 'n7', type: '멤버십', title: '멤버십 무료체험이 3일 뒤 끝나요', time: '11.18', read: true,
+    body: ['무료체험이 끝나면 고른 멤버십으로 정기결제가 시작돼요.', '결제를 원하지 않으면 회원정보 > 멤버십 · 구독에서 끝나기 전에 해지할 수 있어요.'] },
 ];
-const NOTI_IC = { 학습: 'time', 추천: 'star', 스킬: 'skill', 수강: 'myclass', 커리어: 'career', 공지: 'bell', 이벤트: 'premium' };
+const NOTI_IC = { 학습: 'time', 추천: 'star', 스킬: 'skill', 수강: 'myclass', 커리어: 'career', 결제: 'bell', 멤버십: 'premium', 계정: 'bell' };
+/* 알림 분류(2026-12-05 사용자 지정): 전체 · 학습 · 스킬 · 결제 · 멤버십 · 계정 + 오른쪽 끝 '안 읽음' 토글(분류와 함께 걸림). 글 종류(type) → 분류 */
+const NOTI_CAT = { 학습: '학습', 수강: '학습', 추천: '학습', 스킬: '스킬', 커리어: '스킬', 결제: '결제', 멤버십: '멤버십', 계정: '계정' };   // 2026-12-05: 멤버십 · 계정 나눔(정책서 6탭). 예시 알림에 계정은 없음 = 빈 분류 보기
+const notiCat = n => NOTI_CAT[n.type] || '학습';
 /* 105차: 알림 목록 페이지네이션을 보여 주려고 지난 알림(모두 읽음) 16개를 더함 — 예시 데이터, 11.16부터 이틀씩 거슬러 감 */
 (() => {
   const OLD = [
@@ -1017,9 +1020,9 @@ const NOTI_IC = { 학습: 'time', 추천: 'star', 스킬: 'skill', 수강: 'mycl
     ['추천', '요즘 많이 보는 AI 강의를 모아 봤어요', ['이번 주 학습자가 가장 많이 늘어난 AI 강의예요.', '관심 목록에 담아 두면 나중에 이어서 볼 수 있어요.'], 'HLAP01419'],
     ['스킬', '「데이터 시각화」 스킬이 Lv.3이 됐어요', ['「데이터 시각화」 스킬 포인트가 600pt를 넘었어요.', '스킬 갤럭시에서 이 스킬과 이어진 커리어를 확인해 보세요.']],
     ['수강', '수강 기간이 7일 남은 강의가 있어요', ['학습 기간이 끝나기 전에 남은 차시를 들어 보세요.', '기간이 끝나도 학습 기록은 남아요.'], 'HLSP88622'],
-    ['공지', 'HU 이용약관 개정 안내', ['12월 1일부터 개정된 이용약관이 적용돼요.', '주요 변경 내용은 공지사항에서 확인할 수 있어요.']],
+    ['멤버십', '멤버십 다음 결제일이 7일 남았어요', ['다음 결제일에 등록한 카드로 멤버십 요금이 결제돼요.', '결제 수단과 결제일은 회원정보 > 멤버십 · 구독에서 확인할 수 있어요.']],
     ['커리어', '서비스 기획자 커리어에 새 필요 스킬이 추가됐어요', ['서비스 기획자 커리어에 「프롬프트 엔지니어링」이 필요 스킬로 추가됐어요.', '마이커리어에서 바뀐 목표 스킬을 확인해 보세요.']],
-    ['이벤트', '11월 학습 인증 이벤트 당첨자 발표', ['11월 학습 인증 이벤트에 참여해 주셔서 고마워요.', '당첨자는 이벤트 페이지에서 확인할 수 있어요.']],
+    ['결제', '환불이 완료됐어요', ['신청한 환불을 마쳤어요. 카드사에 따라 3~5영업일 안에 결제 취소가 반영돼요.', '자세한 내용은 회원정보 > 멤버십 · 구독의 결제내역에서 확인할 수 있어요.']],
     ['학습', '어제 학습한 강의를 이어서 들어 보세요', ['어제 4차시까지 학습했어요. 오늘 5차시부터 이어서 들을 수 있어요.', '하루 10분이면 이번 주 안에 마칠 수 있어요.'], 'HLAP00417'],
   ];
   const d0 = new Date(2026, 10, 16);
@@ -1038,11 +1041,11 @@ function openPanel(p) {   // 104차: 알림 · 설정은 옆 칸(목록을 밀�
 function syncLnbPanel() { const lp = document.querySelector('.lp'); if (lp) lp.classList.toggle('cur', lpCur()); document.querySelectorAll('.lnb [data-panel]').forEach(a => a.classList.toggle('on', S.auth && current[0] === (a.dataset.panel === 'noti' ? 'noti' : 'settings'))); const b = document.querySelector('.lnb .nbadge'); if (b) { const n = unread(); b.textContent = n; b.hidden = !n || !S.auth; } }
 const panelHead = (t, right = '') => `${S.pfrom ? `<button class="pback" data-panel-go="dash">${I.left}<span>마이클래스</span></button>` : ''}<div class="dh"><div class="dh-l"><h2>${t}</h2></div><span class="dh-r">${right}${wide() ? `<button class="dtog" data-dmode="closed" title="접기" aria-label="패널 접기">${I.left}</button>` : dclose}</span></div>`;
 function notiPanel() {
-  const F = ['전체', '안 읽음', '학습', '추천', '공지'], cur = current[0] === 'noti' ? (current[1] || NOTI[0].id) : '';
-  const list = NOTI.filter(n => S.nf === '전체' || (S.nf === '안 읽음' ? !n.read : S.nf === '공지' ? ['공지', '이벤트'].includes(n.type) : S.nf === '학습' ? ['학습', '수강', '스킬'].includes(n.type) : ['추천', '커리어'].includes(n.type)));
+  const F = NL_F, cur = current[0] === 'noti' ? (current[1] || NOTI[0].id) : '';
+  const list = notiOf(S.nf);
   return `${panelHead(`알림 <em class="cnt-b">${unread() || ''}</em>`, unread() ? '<button class="lk" data-readall>모두 읽음</button>' : '')}
     <div class="nfilter">${pills(F, S.nf, 'data-nf')}</div>
-    <div class="nlist">${list.map(n => `<button class="nt ${n.read ? '' : 'unread'} ${n.id === cur ? 'on' : ''}" data-noti="${n.id}"><span class="nt-b"><b>${esc(n.title)}</b><small>${n.type} · ${n.time}</small></span>${n.read ? '' : '<i class="dot"></i>'}</button>`).join('') || NORES('sm')}</div>`;
+    <div class="nlist">${list.map(n => `<button class="nt ${n.read ? '' : 'unread'} ${n.id === cur ? 'on' : ''}" data-noti="${n.id}"><span class="nt-b"><b>${esc(n.title)}</b><small>${notiCat(n)} · ${n.time}</small></span>${n.read ? '' : '<i class="dot"></i>'}</button>`).join('') || NORES('sm')}</div>`;
 }
 const srow = (k, t, d = '') => `<div class="srow"><span>${t}${d ? `<small>${d}</small>` : ''}</span><span class="sw ${S.set[k] ? 'on' : ''}" role="switch" aria-checked="${!!S.set[k]}" data-set="${k}"></span></div>`;
 function setPanel() {
@@ -1063,19 +1066,19 @@ function bindPanel(el) {
   el.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { const k = b.dataset.set; S.set[k] = !S.set[k]; renderDash(); });
   [['daily', 'data-daily'], ['theme', 'data-theme'], ['font', 'data-font']].forEach(([k, a]) => el.querySelectorAll(`[${a}]`).forEach(b => b.onclick = () => { S.set[k] = b.getAttribute(a); renderDash(); toast('설정을 바꿨어요'); }));
 }
-const NL_F = ['전체', '안 읽음', '학습', '추천', '공지'];
-const notiOf = f => NOTI.filter(n => f === '전체' || (f === '안 읽음' ? !n.read : f === '공지' ? ['공지', '이벤트'].includes(n.type) : f === '학습' ? ['학습', '수강', '스킬'].includes(n.type) : ['추천', '커리어'].includes(n.type)));
+const NL_F = ['전체', '학습', '스킬', '결제', '멤버십', '계정'];
+const notiOf = f => NOTI.filter(n => (!NL_F.includes(f) || f === '전체' || notiCat(n) === f) && (!S.nUr || !n.read));   // S.nUr = 안 읽음만(분류와 함께)
 const NL_N = 10;   // 105차: 한 페이지에 알림 10개
 function renderNotiList() {   // 104차: 알림 목록 = 가운데 콘텐츠 구역(옆 칸 패널 대신). 항목을 누르면 그 글로. 105차: 줄로 나뉜 목록 + 아래 페이지네이션
   const all = notiOf(S.nf), k = unread(), pages = Math.max(1, Math.ceil(all.length / NL_N)), p = S.nlPage = Math.min(Math.max(1, S.nlPage || 1), pages);
   const list = all.slice((p - 1) * NL_N, p * NL_N);
   const pager = `<nav class="nl-pg" aria-label="알림 페이지"><button data-nlpg="${p - 1}" ${p === 1 ? 'disabled' : ''} aria-label="이전 페이지">${I.left}</button>${Array.from({ length: pages }, (_, i) => i + 1).map(i => `<button class="${i === p ? 'on' : ''}" data-nlpg="${i}" ${i === p ? 'aria-current="page"' : ''}>${i}</button>`).join('')}<button data-nlpg="${p + 1}" ${p === pages ? 'disabled' : ''} aria-label="다음 페이지">${I.right}</button></nav>`;
-  view.innerHTML = `<article class="msg nl"><div class="nl-h"><h1>알림${k ? `<em class="nl-cnt">${k}</em>` : ''}</h1>${k ? '<button class="pf-txt" data-nlread>모두 읽음</button>' : ''}</div>
-    <div class="nl-f">${pills(NL_F, S.nf, 'data-nlf')}</div>
-    ${list.length ? `<div class="nl-box">${list.map(n => `<a class="nl-it ${n.read ? '' : 'unread'}" href="#noti/${n.id}"><span class="nl-b"><b>${esc(n.title)}</b><small>${n.type} · ${n.time}</small></span>${n.read ? '' : '<i class="dot" aria-label="안 읽음"></i>'}${I.right}</a>`).join('')}</div>${pager}` : NORES()}</article>`;
+  view.innerHTML = `<article class="msg nl"><div class="nl-h"><span class="nl-hl"><h1>알림${k ? `<em class="nl-cnt">${k}</em>` : ''}</h1>${k ? '<button type="button" class="nl-gb" data-nlread>모두 읽음</button>' : ''}</span><a class="nl-gb nl-set" href="#settings" aria-label="알림 설정">${I.gear}<span>설정</span></a></div>
+    <div class="nl-f">${pills(NL_F, S.nf, 'data-nlf')}<button type="button" class="nl-ur st-sw" data-nlur role="switch" aria-checked="${!!S.nUr}"><span>안 읽음</span><span class="sw ${S.nUr ? 'on' : ''}" aria-hidden="true"></span></button></div>
+    ${list.length ? `<div class="nl-box">${list.map(n => `<a class="nl-it ${n.read ? '' : 'unread'}" href="#noti/${n.id}"><span class="nl-b"><b>${esc(n.title)}</b><small>${notiCat(n)} · ${n.time}</small></span>${n.read ? '' : '<i class="dot" aria-label="안 읽음"></i>'}${I.right}</a>`).join('')}</div>${pager}` : `<div class="nores nl-none" role="status"><span class="nores-ic">${I.bell}</span><b>알림이 없어요</b><p>새 알림이 오면 여기에 보여 드릴게요</p></div>`}</article>`;   // 비었을 때 = 분류 · 안 읽음 관계없이 같은 안내 하나
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-dtgx]'); if (b) gxWarp(b.dataset.dtgx, false); });
-document.addEventListener('click', e => { if (e.target.closest('[data-cs]')) { e.preventDefault(); toast('고객행복센터는 시안에서 열지 않아요'); } });   // 108차
+document.addEventListener('click', e => { if (e.target.closest('[data-cs]')) { e.preventDefault(); toast('고객행복센터는 준비 중이에요'); } });   // 108차
 document.addEventListener('click', e => {   // 108차: 마이 스킬 목록 ↔ 스파이더 차트, 증명서 개수 → 나의 학습 '증명서' 탭
   const stKeep = () => { const st = document.querySelector('.fd2:not(.sk-rd) .fd-st'); if (st) S.stH = Math.round(st.getBoundingClientRect().height); };
   if (e.target.closest('[data-skview]')) { stKeep(); S.skView = S.skView === 'radar' ? 'list' : 'radar'; renderDash(); return; }
@@ -1095,6 +1098,7 @@ document.addEventListener('click', e => {   // 106차: 마이클래스 이름 �
 document.addEventListener('click', e => {
   if (current[0] !== 'noti' || current[1]) return;
   const f = e.target.closest('[data-nlf]'); if (f) { S.nf = f.dataset.nlf; S.nlPage = 1; renderNotiList(); return; }
+  if (e.target.closest('[data-nlur]')) { S.nUr = !S.nUr; S.nlPage = 1; renderNotiList(); document.querySelector('[data-nlur]')?.focus(); return; }
   const g = e.target.closest('[data-nlpg]'); if (g && !g.disabled) { S.nlPage = +g.dataset.nlpg; renderNotiList(); mainEl.scrollTop = 0; window.scrollTo(0, 0); return; }
   if (e.target.closest('[data-nlread]')) { NOTI.forEach(n => n.read = true); renderNotiList(); syncLnbPanel(); syncTopM(); toast('알림을 모두 읽음으로 표시했어요'); }
 });
@@ -1103,10 +1107,10 @@ function renderNoti(id) {   // 고른 알림 글(이전과 같은 모양) — 10
   if (!id) return renderNotiList();
   const n = NOTI.find(x => x.id === id) || NOTI[0]; n.read = true; syncLnbPanel();
   const c = n.cd && course(n.cd);
-  view.innerHTML = `<article class="msg"><a class="msg-back" href="#noti">${I.left}<span>알림 목록</span></a><div class="msg-h"><span class="chip">${n.type}</span><span class="msg-t">${n.time}</span></div>
+  view.innerHTML = `<article class="msg"><a class="msg-back" href="#noti">${I.left}<span>알림 목록</span></a><div class="msg-h"><span class="chip">${notiCat(n)}</span><span class="msg-t">${n.time}</span></div>
     <h1>${esc(n.title)}</h1><div class="msg-body">${n.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>
     ${c ? `<div class="msg-c">${card(c)}</div>` : ''}
-    <div class="msg-act">${c ? `<a class="btn ink" href="#c/${n.cd}">강의 보러 가기</a>` : n.type === '스킬' ? '<a class="btn ink" href="#home">스킬갤럭시에서 보기</a>' : n.type === '커리어' ? '<a class="btn ink" href="#careers/프로덕트 오너">커리어 보기</a>' : n.type === '계정' ? '<a class="btn ink" href="#settings">설정 보기</a>' : ''}<a class="btn line" href="#home">홈으로</a></div></article>`;
+    <div class="msg-act">${c ? `<a class="btn ink" href="#c/${n.cd}">강의 보러 가기</a>` : n.type === '스킬' ? '<a class="btn ink" href="#home">스킬갤럭시에서 보기</a>' : n.type === '커리어' ? '<a class="btn ink" href="#careers/프로덕트 오너">커리어 보기</a>' : n.type === '계정' ? '<a class="btn ink" href="#profile" data-goinfo>회원정보 보기</a>' : n.type === '결제' || n.type === '멤버십' ? '<a class="btn ink" href="#profile" data-goms>멤버십 · 구독 보기</a>' : ''}<a class="btn line" href="#home">홈으로</a></div></article>`;
 }
 /* 안 읽은 알림이 있으면, 로그인 직후가 아니라 잠시 뒤 레벨 아래에서 펼쳐지며 눈길을 끈다 — 누르면 알림 패널로 */
 let nudgeT;
@@ -1314,7 +1318,7 @@ const RD_MANY = ['제품 전략', '제품 로드맵 관리', '최소 기능 제�
 function skRadarFor(pool, owned, z, sm = false, avLab = '') {   // avLab = '전체' → 전체 평균 점선 · 범례 '전체 평균'(2026-12-05 정책서대로 — 마이커리어 스킬 · 그 외 스킬 모두)
   if (S.rdMany && avLab && S.skT !== 'etc') pool = [...pool, ...RD_MANY.filter(k => skillOf(k) && !pool.includes(k))];   // 다이렉트 네비 '스파이더 · 스킬 많은 분야' 씬만: PM 분야에 아직 없는 스킬 6개를 더해 오른쪽 목록이 넘치게(스크롤 확인용)
   const P = k => z ? 0 : skPt(k, owned.has(k)), A = k => avLab ? skAvg(k) : null;
-  if (pool.length < 3) return `<p class="note rd-few">${pool.length ? '스파이더 차트는 스킬이 3개 이상일 때 볼 수 있어요. 목록으로 보기에서 확인해 보세요.' : '아직 이 구분에 쌓은 스킬이 없어요.'}</p>`;
+  if (pool.length < 3) return `<p class="note rd-few">${pool.length ? '스파이더 차트는 스킬이 3개 이상일 때 볼 수 있어요. 목록으로 보기에서 확인해 보세요.' : '아직 이 구분에 쌓은 스킬이 없어요'}</p>`;
   if (pool.length <= 12) return skRadar(pool.map(k => ({ k, pt: P(k), v: P(k) / 1000, on: owned.has(k), av: A(k), va: avLab ? A(k) / 1000 : 0 })), 0, 0, sm, avLab);
   const G = new Map(); pool.forEach(k => { const g = (skillOf(k) || {}).g || 'etc'; if (!G.has(g)) G.set(g, []); G.get(g).push(k); });
   const items = [...G].map(([g, ks]) => { const sum = ks.reduce((a, k) => a + P(k), 0), av = avLab ? ks.reduce((a, k) => a + (skAvg(k) || 0), 0) : null; return { k: TAG[g] || g, g, pt: sum, v: sum / ks.length / 1000, av, va: avLab ? av / ks.length / 1000 : 0, on: ks.some(k => owned.has(k)), ks: ks.map(k => [k, P(k), owned.has(k), A(k)]).sort((x, y) => y[2] - x[2] || y[1] - x[1]) }; });   // 분야 평균 = 그 분야 스킬 평균의 합(축 길이는 내 것과 같은 셈)
@@ -1358,25 +1362,25 @@ function dashParts() {   // 33차: 처음 시작한 상태(S.fresh)여도 대시
     alarm: `<div class="tog"><span class="lbl" style="flex:1">오늘의 학습 알림</span><span class="sw ${S.alarm ? 'on' : ''}" id="sw" role="switch" aria-checked="${S.alarm}"></span></div>`,
     hist: histBlock(),   // 기간 탭 · ‹ › 앞뒤 기간(사용자 지정 2026-12-04, 전에는 기간과 상관없이 최근 26일)
     tabs: `<div class="pills fd-sk-t" role="group" aria-label="마이 스킬 나눠 보기">${[['cr', c.k, vis.length], ['etc', '그 외 스킬', etc.length]].map(([v, t, n]) => `<button type="button" class="pill sm${(v === 'etc') === ET ? ' on' : ''}" data-skt="${v}" aria-pressed="${(v === 'etc') === ET}" title="${v === 'etc' ? '마이커리어와 상관없이 학습해 쌓은 스킬' : `마이커리어 ${esc(c.k)}의 스킬`}">${v === 'cr' ? CI(c.tags[0], 16) : ''}${PT(`${esc(t)} ${n}`)}</button>`).join('')}</div>`,   // 2026-12-04: '커리어 스킬' → 내 커리어 이름 + 커리어 아이콘, 자리 = 제목 '마이 스킬' 옆 작은 알약(사용자 지정)   // 커리어 스킬 · 그 외 스킬 나눠 보기 — 이름 · 숫자 = 통합검색 탭과 같은 색 · 굵기(사용자 지정 2026-12-04)(사용자 지정 2026-12-04) — 마이 스킬 전체와 같은 구분(S.skT 함께 씀)
-    skills: lkRows_h(ET ? (etc.length ? `<div class="msk-l${S.mskOpen ? ' open' : ''}">${etc.map(k => { const on = eOwn.has(k); return `<button type="button" class="msk ${on ? 'on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI((skillOf(k) || {}).g || 'plus', 18)}<span>${esc(k)}</span>${mskV(skPt(k, on), skAvg(k))}</button>`; }).join('')}</div>` : '<p class="note msk-none">아직 마이커리어 밖에서 쌓은 스킬이 없어요.</p>') + `<div class="msk-f"><p class="note">${etc.length ? `<span class="num">${eOwn.size}/${etc.length}</span>개 스킬을 갖고 있어요 · ` : ''}마이커리어와 상관없이 학습해 쌓은 스킬이에요</p>${etc.length > 12 ? `<button type="button" class="msk-more" data-mskopen aria-expanded="${!!S.mskOpen}">${S.mskOpen ? '접기' : '펼쳐보기'}${I.down}</button>` : ''}</div>`
+    skills: lkRows_h(ET ? (etc.length ? `<div class="msk-l${S.mskOpen ? ' open' : ''}">${etc.map(k => { const on = eOwn.has(k); return `<button type="button" class="msk ${on ? 'on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI((skillOf(k) || {}).g || 'plus', 18)}<span>${esc(k)}</span>${mskV(skPt(k, on), skAvg(k))}</button>`; }).join('')}</div>` : '<p class="note msk-none">아직 마이커리어 밖에서 쌓은 스킬이 없어요</p>') + `<div class="msk-f"><p class="note">${etc.length ? `<span class="num">${eOwn.size}/${etc.length}</span>개 스킬을 갖고 있어요 · ` : ''}마이커리어와 상관없이 학습해 쌓은 스킬이에요</p>${etc.length > 12 ? `<button type="button" class="msk-more" data-mskopen aria-expanded="${!!S.mskOpen}">${S.mskOpen ? '접기' : '펼쳐보기'}${I.down}</button>` : ''}</div>`
     : `<div class="msk-l${S.mskOpen ? ' open' : ''}">${vis.map(k => { const s = skillOf(k), g = s ? s.g : 'plus', on = owned.has(k);   // 33차: 체크박스 대신 스킬 분야 아이콘 — 가진 스킬은 색, 아직 없는 스킬은 회색 · 108차: 스킬마다 포인트
       return `<button type="button" class="msk ${on ? 'on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI(g, 18)}<span>${esc(k)}</span>${mskV(z ? 0 : skPt(k, on), skAvg(k))}</button>`; }).join('')}</div><div class="msk-f"><p class="note"><span class="num">${owned.size}/${c.pool.length}</span>개 스킬을 갖고 있어요${hid.size && c.pool.some(k => hid.has(k)) ? ` · 숨긴 스킬 <span class="num">${c.pool.filter(k => hid.has(k)).length}</span>개` : ''} · 포인트 = 나 / ${esc(c.k)} 학습자 평균</p>${vis.length > 12 ? `<button type="button" class="msk-more" data-mskopen aria-expanded="${!!S.mskOpen}">${S.mskOpen ? '접기' : '펼쳐보기'}${I.down}</button>` : ''}</div>`),   // 펼쳐보기 = 목록 높이 제한을 풀고 이 상자만 아래로 늘어남(학습 현황 높이는 그대로)
     radar: ET ? skRadarFor(etc, eOwn, false, false, '전체') : skRadarFor(vis, owned, z, false, '전체'),
     radarC: ET ? skRadarFor(etc, eOwn, false, true, '전체') : skRadarFor(vis, owned, z, true, '전체'),   // 서랍(모바일 · 태블릿) = 좁은 칸용 작은 차트(글자 14 그대로, 이름 · 포인트 두 줄)
     learning: `<div class="mblock">${learning.length ? learning.map(([cd, p]) => { const x = course(cd); return `<div class="mini" data-go="c/${cd}">${thumb(x)}<div><b>${esc(x.title)}</b><small><span class="prog"><i style="width:${p}%"></i></span>${p}%</small></div></div>`; }).join('') : '<p class="note">아직 학습 중인 강의가 없어요. 오른쪽 추천에서 첫 강의를 골라 보세요.</p>'}</div>${learning.length ? '<button class="mmore" data-mctab="학습 중">전체 보기 ›</button>' : ''}`,   // 한 블록 안에 가로형 행으로 쌓는다
-    saved: `<div class="mblock">${[...S.saved].map(cd => { const x = course(cd); return x ? `<div class="mini" data-go="c/${cd}">${thumb(x)}<div><b>${esc(x.title)}</b><small>${esc(x.cat2)}</small></div></div>` : ''; }).join('') || '<p class="note">카드의 상세에서 관심 목록에 담은 강의가 여기에 모여요.</p>'}</div>${S.saved.size ? '<button class="mmore" data-mctab="관심 목록">전체 보기 ›</button>' : ''}`,
+    saved: `<div class="mblock">${[...S.saved].map(cd => { const x = course(cd); return x ? `<div class="mini" data-go="c/${cd}">${thumb(x)}<div><b>${esc(x.title)}</b><small>${esc(x.cat2)}</small></div></div>` : ''; }).join('') || '<p class="note">카드의 상세에서 관심 목록에 담은 강의가 여기에 모여요</p>'}</div>${S.saved.size ? '<button class="mmore" data-mctab="관심 목록">전체 보기 ›</button>' : ''}`,
   };
 }
 /* 69차: 마이클래스(#dashboard, 프로필로 여는 화면) 아래 강의 칸 — 예전 마이클래스 화면의 탭 네 개(학습 중 · 학습 완료 · 관심 목록 · 증명서)를 여기서 바꿔 봄 */
 const MC_CV_N = 5;   // 마이클래스 상자 증명서 줄 = 최근 5개(나머지는 전체보기)
 const mcCvList = () => { const B = S.cvT === 'badge', L = (B ? CERT_BADGE : CERT_PDF).slice().sort((a, b) => (B ? b.at : b.to).replace(/\./g, '') - (B ? a.at : a.to).replace(/\./g, '')).slice(0, MC_CV_N);   // 2026-12-04(사용자 지정): 증명서 탭 = 카드 대신 전체보기와 같은 증명서 줄 목록(수강확인서 · 오픈배지 고스트 탭)
-  return `<div class="cv-hd mc-cvhd">${cvSubTabs(B)}</div>${L.length ? `<div class="nl-box cv-box">${L.map(B ? cvBdRow : cvPdfRow).join('')}</div>` : `<p class="note">${B ? '받은 오픈배지가 없어요.' : '발급된 수강확인서가 없어요.'}</p>`}`; };
+  return `<div class="cv-hd mc-cvhd">${cvSubTabs(B)}</div>${L.length ? `<div class="nl-box cv-box">${L.map(B ? cvBdRow : cvPdfRow).join('')}</div>` : `<p class="note">${B ? '받은 오픈배지가 없어요' : '발급된 수강확인서가 없어요'}</p>`}`; };
 function mcBoxHTML() {
   const T = MC_TABS.includes(S.mcTab) ? S.mcTab : '학습 중', data = mcData(T, false);
   const row = ([cd, p]) => { const x = course(cd); if (!x) return '';   // 106차: 콘텐츠 카드와 같은 카드 + 아래 진행 막대(학습 중 · 학습 완료)
     return T === '학습 완료' ? mcDoneCard(x, p) : card(x, T === '관심 목록' ? {} : { prog: p }); };
   return `<div class="fd-sk-h mc-h"><h3>나의 학습</h3><div class="pills fd-sk-t" role="group" aria-label="나의 학습 나눠 보기">${MC_T3.map(t => `<button type="button" class="pill sm${t === T ? ' on' : ''}" data-mct="${t}" aria-pressed="${t === T}">${PT(t === '증명서' ? t : `${t} ${mcData(t, false).length}`)}</button>`).join('')}</div><div class="fd-sk-r">${mcLkBtn(T, 'data-mct', true)}<a class="fd-sk-all" href="#mycourses">전체보기<span aria-hidden="true">${I.right}</span></a></div></div>
-    <div class="bd">${T === '증명서' ? mcCvList() : data.length ? `<div class="cards mc-cards">${data.slice(0, 7).map(row).join('')}</div>` : `<p class="note">아직 ${T} 항목이 없어요.</p>`}</div>`;
+    <div class="bd">${T === '증명서' ? mcCvList() : data.length ? `<div class="cards mc-cards">${data.slice(0, 7).map(row).join('')}</div>` : `<p class="note">아직 ${T} 항목이 없어요</p>`}</div>`;
 }
 const mcClamp = () => { const g = document.querySelector('#mcBox .mc-cards'); if (!g) return; if (!g._ro && window.ResizeObserver) { g._ro = new ResizeObserver(() => requestAnimationFrame(mcClamp)); g._ro.observe(g); } const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 1; [...g.children].forEach((c, i) => { c.style.display = i < cols ? '' : 'none'; }); };   // 2026-12-05(사용자 지정): 마이클래스 나의 학습 = 1줄 · 최대 7개(넓은 화면 7열), 좁아 열이 줄면 1줄에 드는 만큼 · 나머지는 전체보기에서 — 전에는 2줄 · 14개(사용자 지정 2026-12-04 — 넓은 화면 7열 × 2), 좁아 열이 줄면 2줄에 드는 만큼만. 나머지는 전체보기에서
 window.addEventListener('resize', () => requestAnimationFrame(mcClamp));
@@ -1384,7 +1388,7 @@ function mcBoxBind(box) {
   mcClamp();
   box.querySelectorAll('[data-cvt]').forEach(b => b.onclick = e => { S.cvT = b.dataset.cvt; S.cvPg = 1; box.innerHTML = mcBoxHTML(); mcBoxBind(box); if (!e.detail) box.querySelector(`[data-cvt="${b.dataset.cvt}"]`)?.focus(); });
   box.querySelectorAll('[data-mct]').forEach(b => b.onclick = e => { mcPick(b.dataset.mct); box.innerHTML = mcBoxHTML(); mcBoxBind(box); if (!e.detail) box.querySelector(`[data-mct="${b.dataset.mct}"]`)?.focus(); });   // 2026-12-04: 탭 = 마이 스킬 탭과 같은 작은 알약(사용자 지정), 포커스 되돌림은 키보드로 누를 때만
-  box.querySelectorAll('[data-cert]').forEach(b => b.onclick = e => { e.stopPropagation(); toast('시안에서는 증명서 화면으로 이동하지 않아요'); });
+  box.querySelectorAll('[data-cert]').forEach(b => b.onclick = e => { e.stopPropagation(); toast('증명서 화면은 준비 중이에요'); });
 }
 /* 마이 스킬 전체(#myskills — 추가 제안 · 사용자 지정 2026-12-04): 마이클래스 마이 스킬 '전체보기'로 들어옴. 회원정보 · 알림처럼 가운데 960 칸.
    위 = 제목 줄(내 마이커리어 하나 — 커리어 필터는 없앰, 2026-12-04) · 요약(보유 · 숨김) → 스킬 목록 3열(보유 먼저, 포인트 큰 순) → 맨 아래 '숨긴 스킬'(접힘).
@@ -1414,7 +1418,7 @@ function renderMySkills() {
     ${(() => { const sum = `<p class="msa-sum">보유 스킬 <b class="num">${own}</b><span class="num msa-of"><i>/</i>${vis.length}</span>${off.length ? `<i aria-hidden="true">·</i>숨긴 스킬 <b class="num">${off.length}</b>` : ''}<i aria-hidden="true">·</i><span class="msa-avn">포인트 = 나 / 전체 평균</span></p>`;   /* 2026-12-04: 마이커리어는 늘 한 개(사용자 지정) — 커리어 필터 칩 없앰. 제목 줄 = 내 커리어(아이콘 + 이름) · 요약 · 오른쪽 [갤럭시에서 보기] + 관심 스킬 버튼(핀 + 숫자, 누르면 그 스킬만 — 제목이 '관심 스킬'로) */
       const lkb = `<button type="button" class="pill msa-lk${lk ? ' on' : ''}" data-msaf="${lk ? '전체' : MSA_LK}" aria-pressed="${lk}" aria-label="관심 스킬 ${S.liked.size}개" title="관심 스킬(커리어와 상관없이 담은 스킬)">${I.heart}<b class="num">${S.liked.size}</b></button>`;
       return `<div class="msa-hd${lk ? '' : ' no-t'}">${lk ? `<h2 class="msa-ct msa-ct-lk">${I.heart}<span>관심 스킬</span></h2>` : ''}${sum}<span class="msa-hr">${lk || et ? '' : `<button type="button" class="pk-gx msa-gx" data-msagx="careers/${encodeURIComponent(cs[0])}" aria-label="갤럭시에서 ${esc(cs[0])} 커리어를 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button>`}${lkb}</span></div>`; })()}
-    ${vis.length ? `<div class="msa-l">${vis.map(k => row(k)).join('')}</div>` : (lk && !off.length ? NORES() : et && !off.length ? '<div class="msa-empty">아직 마이커리어 밖에서 쌓은 스킬이 없어요.</div>' : `<div class="msa-empty">모든 스킬을 숨겼어요. 아래 '숨긴 스킬'에서 다시 볼 수 있어요.</div>`)}
+    ${vis.length ? `<div class="msa-l">${vis.map(k => row(k)).join('')}</div>` : (lk && !off.length ? NORES() : et && !off.length ? '<div class="msa-empty">아직 마이커리어 밖에서 쌓은 스킬이 없어요</div>' : `<div class="msa-empty">모든 스킬을 숨겼어요. 아래 '숨긴 스킬'에서 다시 볼 수 있어요.</div>`)}
     ${off.length ? `<section class="msa-hs"><button type="button" class="msa-ht" data-msahid aria-expanded="${!!S.mskHidOpen}">숨긴 스킬 <b class="num">${off.length}</b>${I.down}</button>${S.mskHidOpen ? `<div class="msa-l">${off.map(k => row(k, true)).join('')}</div>` : ''}</section>` : ''}</article>`;
   pkOnSync();
 }
@@ -1469,7 +1473,7 @@ function renderMyCourses(arg) {
     const data = ty === '전체' ? all : all.filter(([cd]) => info(cd).type === ty), n = T === '관심 목록' ? data.length : (S.mcShown || MC_N), avg = T === '학습 중' && data.length ? Math.round(data.reduce((s, [, p]) => s + p, 0) / data.length) : null;
     const cardOf = ([cd, p]) => (T === '학습 완료' ? mcDoneCard(course(cd), p) : card(course(cd), T === '관심 목록' ? {} : { prog: p })).replace(`data-go="c/${cd}"`, `data-pkey="c/${cd}" data-go="c/${cd}"`);   // 통합검색 콘텐츠 카드와 같음(정보 패널)
     body = `<div class="msa-hd${T === '관심 목록' ? '' : ' no-t'}">${T === '관심 목록' ? `<h2 class="msa-ct msa-ct-lk">${I.heart}<span>관심 목록</span></h2>` : ''}<p class="msa-sum">강의 <b class="num">${data.length}</b>${avg != null ? `<i aria-hidden="true">·</i><span class="mcl-nw">평균 진도율</span> <b class="num">${avg}%</b>` : ''}</p>${tys.length > 1 ? `<div class="pills mcl-ty" role="group" aria-label="콘텐츠 유형으로 나눠 보기">${['전체', ...tys].map(t => `<button type="button" class="pill sm${t === ty ? ' on' : ''}" data-mcty="${t}" aria-pressed="${t === ty}">${t}<small class="num">${t === '전체' ? all.length : all.filter(([cd]) => info(cd).type === t).length}</small></button>`).join('')}</div>` : ''}</div>
-      ${data.length ? `<div class="cards mcl-cards">${data.slice(0, n).map(cardOf).join('')}</div>${data.length > n ? `<div class="more"><button class="btn line" data-mclmore>더 보기 (${n}/${data.length})</button></div>` : ''}` : `<div class="msa-empty">${T === '관심 목록' ? '콘텐츠에서 관심 목록에 담은 강의가 여기에 모여요.' : `아직 ${T} 강의가 없어요.`}</div>`}`;
+      ${data.length ? `<div class="cards mcl-cards">${data.slice(0, n).map(cardOf).join('')}</div>${data.length > n ? `<div class="more"><button class="btn line" data-mclmore>더 보기 (${n}/${data.length})</button></div>` : ''}` : `<div class="msa-empty">${T === '관심 목록' ? '콘텐츠에서 관심 목록에 담은 강의가 여기에 모여요' : `아직 ${T} 강의가 없어요`}</div>`}`;
   } else {
     const B = S.cvT === 'badge', asc = !!S.cvAsc, key = x => (B ? x.at : x.to).replace(/\./g, '');
     const L = (B ? CERT_BADGE : CERT_PDF).slice().sort((a, b) => asc ? key(a) - key(b) : key(b) - key(a));
@@ -1479,8 +1483,8 @@ function renderMyCourses(arg) {
     const sort = `<button type="button" class="cv-sort" data-cvsort aria-label="발행일 ${asc ? '오래된순' : '최신순'} — 누르면 ${asc ? '최신순' : '오래된순'}으로">${ic('<path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/>', 16)}<span>${asc ? '오래된순' : '최신순'}</span></button>`;
     const pdfRow = cvPdfRow, bdRow = cvBdRow;
     body = `<div class="msa-hd no-t cv-hd">${sub}${L.length ? sort : ''}</div>
-      ${L.length ? `<div class="nl-box cv-box">${LP.map(B ? bdRow : pdfRow).join('')}</div>${pager}` : `<div class="msa-empty">${B ? '받은 오픈배지가 없어요.' : '발급된 수강확인서가 없어요.'}</div>`}
-      <p class="cv-note">${B ? '오픈배지는 상세보기에서 배지를 확인하고 받을 수 있어요. 발행 후 24시간이 지나면 수령완료로 바뀌어요.' : '수강확인서는 열람할 때마다 새로 만들어져 발급일이 열람한 날로 표시돼요.'}</p>`;
+      ${L.length ? `<div class="nl-box cv-box">${LP.map(B ? bdRow : pdfRow).join('')}</div>${pager}` : `<div class="msa-empty">${B ? '받은 오픈배지가 없어요' : '발급된 수강확인서가 없어요'}</div>`}
+      <p class="cv-note">${B ? '오픈배지는 상세보기에서 배지를 확인하고 받을 수 있어요. 발행 후 24시간이 지나면 수령완료로 바뀌어요.' : '수강확인서는 열람할 때마다 새로 만들어져 발급일이 열람한 날로 표시돼요'}</p>`;
   }
   view.innerHTML = `<article class="msg msa mcl"><a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a>
     <h1>나의 학습</h1>
@@ -1663,7 +1667,7 @@ function gxOpen(node) {   // 배너에서 펼치기 — 고른 갤럭시(노드)
 }
 let gxAdI = 0, gxAdT;
 function gxAdSlides() {   // 로그인 전에는 갤럭시 첫 화면(히어로)과 같은 문구 한 장
-  if (!S.auth) return [{ eb: '스킬이 쌓이는 방식', t: '배운 만큼 성장이 눈에 보이는 새로운 경험을 만듭니다.', d: '목표를 정하고, 경로를 따라 학습하고, 실습으로 확인합니다. 확인된 스킬은 나의 스킬 기록에 쌓여 성장의 진척을 보여줍니다.', cta: '나의 갤럭시 보기', login: true }];
+  if (!S.auth) return [{ eb: '스킬이 쌓이는 방식', t: '배운 만큼 성장이 눈에 보이는 새로운 경험을 만듭니다', d: '목표를 정하고, 경로를 따라 학습하고, 실습으로 확인합니다. 확인된 스킬은 나의 스킬 기록에 쌓여 성장의 진척을 보여줍니다.', cta: '나의 갤럭시 보기', login: true }];
   const m = GX.me;
   return [{ eb: '내 스킬 갤럭시', t: m && m.goal && m.goal !== '-' ? `${m.goal}까지 스킬 ${m.to}` : '나만의 스킬 갤럭시가 준비됐어요', d: m ? `가진 스킬 ${m.own} · 다음에 채울 스킬을 갤럭시에서 찾아보세요` : '목표 커리어를 정하면 필요한 스킬이 이어져요', cta: '나의 갤럭시 보기', node: 'me' },
     { eb: '이번 주 주목할 갤럭시', t: '프롬프트 엔지니어링', d: '이번 주 학습자가 가장 많이 늘어난 스킬이에요. 이어진 콘텐츠와 커리어를 따라가 보세요', cta: '이 갤럭시 보기', node: 's20' },
@@ -1831,7 +1835,7 @@ function gxPanelX(d) {
     const pn = d.getElementById('panel'); if (pn) pn.classList.remove('hu-dv'); const ob = d.getElementById('huDvBack'); if (ob) ob.remove();   // 110차: 다른 노드로 바뀌면 패널 안 상세는 닫힘
     const bk = pt.querySelector('.hu-back'); (bk || pt)[bk ? 'insertAdjacentHTML' : 'insertAdjacentHTML'](bk ? 'afterend' : 'afterbegin', `<div class="hu-x hu-c"><div class="hu-thw"><img class="hu-th" src="https://hunetdown.cdn.hunet.co.kr/cms/thumbnail/elearning/${cd}.png" alt=""><button type="button" class="hu-thb" data-hucv="c/${cd}">${I.right.replace('class="ic"', 'class="ic" style="transform:scaleX(-1)"')}콘텐츠에서 보기</button></div>
       <div class="hu-chips"><span class="hu-chip dom">콘텐츠</span><span class="hu-chip">${esc(f.cat)}</span><span class="hu-chip">${esc(c.cat3)}</span></div>
-      <h3>${esc(c.title)}</h3><p class="hu-cd">${esc(c.cat2)} 분야에서 바로 쓰는 ${esc(c.cat3)} 역량을 ${f.chap}차시로 정리한 과정이에요.</p>
+      <h3>${esc(c.title)}</h3><p class="hu-cd">${esc(c.cat2)} 분야에서 바로 쓰는 ${esc(c.cat3)} 역량을 ${f.chap}차시로 정리한 과정이에요</p>
       <dl class="hu-kv"><div><dt>차시</dt><dd>${f.chap}차시</dd></div><div><dt>학습 시간</dt><dd>약 ${f.dur}</dd></div>${f.showRate ? `<div><dt>평점</dt><dd>★ ${f.rate}</dd></div>` : ''}</dl>
       <button class="btn primary hu-go" data-hudv="${cd}">상세 보기</button></div>`);   // 110차: 상세 보기 = 패널 안에서 콘텐츠 정보 패널 내용 그대로(화면 이동 없음)
   }
@@ -1846,7 +1850,7 @@ function gxDetailHTML(cd) {
   const sec = (t, body, sm = '') => `<section class="hu-ds"><h4>${t}${sm ? `<small>${sm}</small>` : ''}</h4>${body}</section>`;
   return `<div class="hu-x hu-dvw"><div class="hu-thw"><img class="hu-th" src="https://hunetdown.cdn.hunet.co.kr/cms/thumbnail/elearning/${cd}.png" alt=""></div>
     <div class="hu-chips"><span class="hu-chip dom">콘텐츠</span><span class="hu-chip">${esc(f.cat)}</span><span class="hu-chip">${esc(c.cat3)}</span></div>
-    <h3>${esc(c.title)}</h3><p class="hu-cd">${esc(c.cat2)} 분야에서 바로 쓰는 ${esc(c.cat3)} 역량을 ${f.chap}차시로 정리한 과정이에요.</p>
+    <h3>${esc(c.title)}</h3><p class="hu-cd">${esc(c.cat2)} 분야에서 바로 쓰는 ${esc(c.cat3)} 역량을 ${f.chap}차시로 정리한 과정이에요</p>
     <dl class="hu-kv"><div><dt>차시</dt><dd>${f.chap}차시</dd></div><div><dt>학습 시간</dt><dd>약 ${f.dur}</dd></div>${f.showRate ? `<div><dt>평점</dt><dd>★ ${f.rate}</dd></div>` : ''}</dl>
     <div class="hu-price">${f.pr.t === 'free' ? '무료' : f.pr.t === 'mem' ? '멤버십 전용' : f.pr.off ? `${won(f.pr.now)}<s>${won(f.pr.was)}</s><em>${f.pr.off}%</em>` : won(f.pr.now)}</div>
     ${sec('이 과정으로 얻는 스킬', `<div class="hu-tags">${f.sks.map(tag).join('')}</div>`)}
@@ -1993,12 +1997,12 @@ function homeBase(used) {
    (마감 임박 D-N 배지 · 정원 마감 = 썸네일 딤 + '정원 마감'). 카드에 버튼 없음(카드 전체 = 상세). 강사 · 평점 · 학습자 수 · 커리큘럼 · 기수 번호 · 교재 · 찜은 넣지 않음.
    배치 = 개강이 가까운 4개(모집중 → 정원 마감 순)를 왼쪽 큰 카드 1 + 오른쪽 가로 카드 3으로. 일정 · 가격 값은 예시 */
 const PREM_HOME = [   // 홈 프리미엄 과정(개강이 가까운 순) 6개 — 사용자가 준 세로 썸네일(글자 없음, img/premium/<과정코드>.webp 540×960)과 배너 문구(2026-12-03). 과정코드 = courses.js에서 가장 가까운 과정(누르면 그 상세로). nm 과정명(읽어 주기) · eb 위 작은 글 · tt 제목(썸네일 위 코드 글자) · lt 밝은 사진(글자 검정) · ds 오버 소개. 유형 · 분류 · 학습 기간 · 총 강수 · 모집 기간 · 개강일 · 모집 상태(soon 마감 임박 · open 모집 중 · full 정원 마감) · 정가 · 판매가는 예시 값
-  { cd: 'HLSP87152', nm: '터닝포인트 팀장리더십스쿨', eb: '터닝포인트', tt: '팀장<br>리더십스쿨', ds: '수십 개의 역할을 해내야 하는 팀장을 위해 생각 · 관계 · 성과 · 조직관리 네 축으로 리더십을 단계별로 키우는 팀장 교육이에요.', type: '온라인', cat: '리더십', months: 3, lect: 24, rec: ['2026.11.10', '12.08'], open: '12.15', st: 'soon', dday: 5, was: 990000, now: 792000 },
-  { cd: 'HLAP20396', nm: '휴넷 AI 칼리지', lt: 1, eb: '야근은 줄고 연봉은 오르는', tt: '휴넷<br>AI 칼리지', ds: '챗GPT · 코파일럿 · 파이썬으로 업무 자동화부터 데이터 분석까지, 학계 · 업계 전문가가 다듬은 실무 AI 과정이에요.', type: '온라인', cat: 'AI', months: 2, lect: 16, rec: ['2026.11.17', '12.10'], open: '12.17', st: 'open', was: 590000, now: 472000 },
-  { cd: 'HLSP88916', nm: '미래역량스쿨', eb: 'AI 시대 핵심인재 양성', tt: '미래역량<br>스쿨', ds: 'AI 시대에 살아남는 인재를 위한 미래형 비즈니스 핵심인재 양성 패키지로, 문제 해결 · 데이터 · 협업 역량을 함께 키워요.', type: '온·오프', cat: '미래역량', months: 3, lect: 20, rec: ['2026.11.20', '12.12'], open: '12.19', st: 'soon', dday: 1, was: 1200000, now: 960000 },
-  { cd: 'HLSP82939', nm: 'Executive MBA', eb: '최고에게 배우다', tt: 'Executive<br>MBA', ds: '25인의 탑티어 교수진에게 전략 · 마케팅 · 인사조직 · 회계재무를 배우는, 비즈니스 성공을 위한 임원 교육의 새로운 장르예요.', type: '온·오프', cat: 'MBA', months: 6, lect: 48, rec: ['2026.11.24', '12.14'], open: '12.21', st: 'full', was: 4800000, now: 4320000 },
-  { cd: 'HLSP87575', nm: '마이리더십 플레이북', eb: 'New 리더십 학습 솔루션', tt: '마이리더십<br>플레이북', ds: '세계 최고 리더들의 리더십 철학을 Key-Question으로 따라가며 Action-Plan을 적다 보면 나만의 리더십 플레이북이 완성돼요.', type: '온라인', cat: '리더십', months: 2, lect: 12, rec: ['2026.11.24', '12.15'], open: '12.22', st: 'soon', dday: 7, was: 450000, now: 450000 },
-  { cd: 'HLAP01992', nm: '휴넷 AX 칼리지', lt: 1, eb: 'AX 시대의 인재 육성 솔루션', tt: '휴넷<br>AX 칼리지', ds: 'AI를 아는 데서 그치지 않고 AI로 비즈니스를 키우는 힘을 기르는, 우리 기업에 꼭 맞춘 하이브리드 러닝 AX 인재 육성 과정이에요.', type: '온·오프', cat: 'AX', months: 3, lect: 24, rec: ['2026.12.01', '12.21'], open: '12.28', st: 'open', was: 1500000, now: 1050000 },
+  { cd: 'HLSP87152', nm: '터닝포인트 팀장리더십스쿨', eb: '터닝포인트', tt: '팀장<br>리더십스쿨', ds: '수십 개의 역할을 해내야 하는 팀장을 위해 생각 · 관계 · 성과 · 조직관리 네 축으로 리더십을 단계별로 키우는 팀장 교육이에요', type: '온라인', cat: '리더십', months: 3, lect: 24, rec: ['2026.11.10', '12.08'], open: '12.15', st: 'soon', dday: 5, was: 990000, now: 792000 },
+  { cd: 'HLAP20396', nm: '휴넷 AI 칼리지', lt: 1, eb: '야근은 줄고 연봉은 오르는', tt: '휴넷<br>AI 칼리지', ds: '챗GPT · 코파일럿 · 파이썬으로 업무 자동화부터 데이터 분석까지, 학계 · 업계 전문가가 다듬은 실무 AI 과정이에요', type: '온라인', cat: 'AI', months: 2, lect: 16, rec: ['2026.11.17', '12.10'], open: '12.17', st: 'open', was: 590000, now: 472000 },
+  { cd: 'HLSP88916', nm: '미래역량스쿨', eb: 'AI 시대 핵심인재 양성', tt: '미래역량<br>스쿨', ds: 'AI 시대에 살아남는 인재를 위한 미래형 비즈니스 핵심인재 양성 패키지로, 문제 해결 · 데이터 · 협업 역량을 함께 키워요', type: '온·오프', cat: '미래역량', months: 3, lect: 20, rec: ['2026.11.20', '12.12'], open: '12.19', st: 'soon', dday: 1, was: 1200000, now: 960000 },
+  { cd: 'HLSP82939', nm: 'Executive MBA', eb: '최고에게 배우다', tt: 'Executive<br>MBA', ds: '25인의 탑티어 교수진에게 전략 · 마케팅 · 인사조직 · 회계재무를 배우는, 비즈니스 성공을 위한 임원 교육의 새로운 장르예요', type: '온·오프', cat: 'MBA', months: 6, lect: 48, rec: ['2026.11.24', '12.14'], open: '12.21', st: 'full', was: 4800000, now: 4320000 },
+  { cd: 'HLSP87575', nm: '마이리더십 플레이북', eb: 'New 리더십 학습 솔루션', tt: '마이리더십<br>플레이북', ds: '세계 최고 리더들의 리더십 철학을 Key-Question으로 따라가며 Action-Plan을 적다 보면 나만의 리더십 플레이북이 완성돼요', type: '온라인', cat: '리더십', months: 2, lect: 12, rec: ['2026.11.24', '12.15'], open: '12.22', st: 'soon', dday: 7, was: 450000, now: 450000 },
+  { cd: 'HLAP01992', nm: '휴넷 AX 칼리지', lt: 1, eb: 'AX 시대의 인재 육성 솔루션', tt: '휴넷<br>AX 칼리지', ds: 'AI를 아는 데서 그치지 않고 AI로 비즈니스를 키우는 힘을 기르는, 우리 기업에 꼭 맞춘 하이브리드 러닝 AX 인재 육성 과정이에요', type: '온·오프', cat: 'AX', months: 3, lect: 24, rec: ['2026.12.01', '12.21'], open: '12.28', st: 'open', was: 1500000, now: 1050000 },
 ];
 const pmOff = p => p.was > p.now ? Math.floor((p.was - p.now) * 100 / p.was) : 0;   // 할인율은 정수로 내림
 /* 홈 프리미엄 과정 카드(세로 9:16) — 홈 가로 목록 · 프리미엄 화면 목록이 같이 씀(2026-12-05) */
@@ -2249,6 +2253,8 @@ function listPart() {
   lheadSync();   // 목록 길이가 바뀌면 따라붙는 줄 상태도 다시
 }
 document.addEventListener('click', e => { if ((S.tdd || S.sdd) && !e.target.closest('.tdd')) { S.tdd = false; S.sdd = false; fltBar(); } });
+document.addEventListener('click', e => { if (S.pSdd && !e.target.closest('.tdd')) { S.pSdd = false; if (current[0] === 'premium') renderPremium(); } });   // 프리미엄 정렬 팝오버 = 바깥을 누르면 닫힘
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.pSdd) { S.pSdd = false; if (current[0] === 'premium') { renderPremium(); document.querySelector('[data-psdd]')?.focus(); } } });
 
 /* 상세 필터 — 고르는 동안은 임시 값(D)에 담고 'N개 콘텐츠 보기'로 적용. 직군 → 직무 → 그 직무 스킬(여러 개)을 차례로 연다(스킬 검색 대신)
    33차: 창(.flt)은 열 때 한 번만 만들고, 고를 때마다 본문(.flt-b)과 적용 버튼 글자만 바꾼다 — 전에는 창을 통째로 다시 만들어 열림 효과가 매번 되풀이돼 화면이 튀었다.
@@ -2397,7 +2403,7 @@ function renderCareers(sel) {
     view.innerHTML = `<a class="back" href="#careers">${I.left}커리어 목록</a>
       <section class="dt"><div class="big-ic">${CI(c.tags[0], 96)}<span>${esc(c.fam)} 커리어</span></div><div>
         <div class="chips"><span class="chip dom d-career">${domIco('career', 16)}커리어</span><span class="chip">${esc(c.fam)}</span></div><h1>${esc(c.k)}</h1>
-        <p class="desc">${c.pool.slice(0, 3).map(esc).join(', ')} 같은 스킬로 ${esc(c.fam)} 업무를 이끄는 커리어예요.</p>
+        <p class="desc">${c.pool.slice(0, 3).map(esc).join(', ')} 같은 스킬로 ${esc(c.fam)} 업무를 이끄는 커리어예요</p>
         <div class="kv"><div>필요 스킬<b>${c.pool.length}개</b></div><div>보유자<b>${(hash(c.k) % 5000 + 800).toLocaleString()}명</b></div><div>콘텐츠<b>${(countFor(c.pool[0]) + countFor(c.pool[1])).toLocaleString()}개</b></div><div>직무군<b>${esc(c.fam)}</b></div></div>
         <div class="act"><button class="btn ${mine ? 'line' : 'ink'}" id="myc"${mine ? ' disabled' : ''}>${mine ? '나의 마이커리어예요' : S.auth && S.careers.length ? '마이커리어로 바꾸기' : '마이커리어로 정하기'}</button></div></div></section>
       <section class="box"><h2>필요 스킬</h2><div class="msk-l pk-msk dt-msk">${c.pool.map(k => skLink(k)).join('')}</div></section>
@@ -2413,16 +2419,18 @@ function renderCareers(sel) {
 }
 
 /* ---------- 오른쪽: 프리미엄 · 검색 · 마이클래스 ---------- */
-function renderPremium() {   // 2026-12-05(사용자 지정): 제목 개수 없음 · 상태 칩 = 전체 · 모집 중(마감 임박 포함) · 정원 마감 · 오른쪽 = 정렬 하나(누를 때마다 개강 임박순 → 수강료 낮은순 → 수강료 높은순, 정책서 §3-1 — 모집 상태 묶음을 먼저 지키고 그 안에서)
+function renderPremium() {   // 2026-12-05(사용자 지정): 제목 개수 없음 · 상태 칩 = 전체 · 모집 중(마감 임박 포함) · 정원 마감 · 오른쪽 = 정렬 팝오버(콘텐츠 목록 정렬과 같은 부품 — 개강 임박순 · 수강료 낮은순 · 수강료 높은순, 정책서 §3-1 — 모집 상태 묶음을 먼저 지키고 그 안에서)
   const ST = ['전체', '모집 중', '정원 마감'], PF = { '모집 중': p => p.st !== 'full', '정원 마감': p => p.st === 'full' }, SO = ['개강 임박순', '수강료 낮은순', '수강료 높은순'];
   if (!ST.includes(S.pFilter)) S.pFilter = '전체'; if (!SO.includes(S.pSort)) S.pSort = SO[0];
   const by = S.pSort === '수강료 낮은순' ? (a, b) => a.now - b.now : S.pSort === '수강료 높은순' ? (a, b) => b.now - a.now : (a, b) => a.open.localeCompare(b.open);
   const list = PREM_HOME.filter(p => S.pFilter === '전체' || PF[S.pFilter](p)).sort((a, b) => (a.st === 'full') - (b.st === 'full') || by(a, b));
   view.innerHTML = `${mh('프리미엄 과정', '리더십, MBA, AI, 직무 전문성까지 휴넷이 대표하는 심화 교육과정이에요')}
-    <section class="sec list"><div class="bar-f">${pills(ST, S.pFilter, 'data-st')}<div class="pills"><button class="pill sm pv-sort" data-psort aria-label="정렬: ${S.pSort} — 누르면 다음 정렬">${ic('<path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/>', 16)}${S.pSort}</button></div></div>
+    <section class="sec list"><div class="bar-f">${pills(ST, S.pFilter, 'data-st')}<div class="pills"><div class="tdd sdd"><button class="pill sm" data-psdd aria-haspopup="true" aria-expanded="${!!S.pSdd}">${S.pSort} ${I.down}</button>
+      <div class="tdd-m sdd-m" ${S.pSdd ? '' : 'hidden'} role="menu">${SO.map(t => `<button class="tdd-i sdd-i ${S.pSort === t ? 'on' : ''}" data-pso="${t}" role="menuitemradio" aria-checked="${S.pSort === t}"><span>${t}</span>${S.pSort === t ? `<i class="sck">${I.check}</i>` : ''}</button>`).join('')}</div></div></div></div>
     ${list.length ? `<div class="pv-grid">${list.map(pvCard).join('')}</div>` : NORES()}</section>`;
   view.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { S.pFilter = b.dataset.st; renderPremium(); });
-  view.querySelector('[data-psort]').onclick = () => { S.pSort = SO[(SO.indexOf(S.pSort) + 1) % SO.length]; renderPremium(); };
+  view.querySelector('[data-psdd]').onclick = e => { e.stopPropagation(); S.pSdd = !S.pSdd; renderPremium(); };
+  view.querySelectorAll('[data-pso]').forEach(b => b.onclick = e => { e.stopPropagation(); S.pSort = b.dataset.pso; S.pSdd = false; renderPremium(); });
 }
 /* V5 4차(사용자 지정 2026-12-04): 통합검색 스킬 · 커리어 = 마이클래스 '마이 스킬 전체'(#myskills) 목록과 같은 부품(.msa-l · .msa-it .msk — 3 · 2 · 1열, 줄 48, 아이콘 24, 오른쪽 44 여백).
    스킬 줄 = 가진 여부와 상관없이 모두 색 · 검정 이름(사용자 지정) + 나의 스킬 포인트(msaData — 마이 스킬 전체 · 관심 스킬과 같은 계산), 포인트 높은 순(가진 스킬이 앞).
@@ -2446,22 +2454,31 @@ document.addEventListener('mouseover', e => { const m = e.target.closest && e.ta
 const srCareers = q => CAREERS.filter(c => c.k.includes(q) || c.fam.includes(q) || c.pool.some(k => k.includes(q)));
 const srHead = (t, n, more, href) => `<div class="msa-hd"><h2 class="msa-ct"><span>${t}</span></h2><p class="msa-sum sr-n"><b class="num">${n.toLocaleString()}</b>개</p>${!more ? '' : href ? `<a class="sr-more" href="${href}" data-srall>전체보기 ${I.right}</a>` : `<button type="button" class="sr-more" data-tab="${t}">전체보기 ${I.right}</button>`}</div>`;   // 마이 스킬 전체의 목록 제목 줄(.msa-hd)과 같은 줄 — 스킬 · 커리어 = 전체보기 화면(href, 뒤로 = 검색 결과), 콘텐츠 = 그 탭
 const srSum = (t, n, own, x = '') => `<div class="msa-hd"><p class="msa-sum">${own != null ? `보유 스킬 <b class="num">${own}</b><span class="num msa-of"><i>/</i>${n.toLocaleString()}</span>` : `${t} <b class="num">${n.toLocaleString()}</b>`}</p>${x}</div>`;   // 탭 하나만 볼 때 = 마이 스킬 전체 요약 줄
+const SR_TY = ['전체', '영상', '아티클', '카드뉴스', '시리즈', '과정', '프리미엄'];
 function renderSearch(q) {
   S.q = q;
   { const g = document.getElementById('gq'); if (g && document.activeElement !== g) { g.value = q; g.closest('.tsearch')?.classList.toggle('has-v', !!q); } }   // V5 4차(사용자 지정 2026-12-04): 결과 화면 검색창에 검색어를 남김 — 위쪽 바를 먼저 그려서 비어 있던 것
   const D = S.auth ? msaData('전체') : null; srLkReset(q);   // 스킬 줄 포인트 = 마이 스킬 전체와 같은 계산
   const ct = ALL.filter(c => c.name.includes(q)).sort((a, b) => a.h - b.h), sk = srSkills(q, D), cr = srCareers(q);
-  const T = S.srTab, tabs = [['전체', ct.length + sk.length + cr.length], ['콘텐츠', ct.length], ['스킬', sk.length], ['커리어', cr.length]];
+  const pr = PREM_HOME.filter(p => p.nm.includes(q)), ctN = ct.length + pr.length;   // 프리미엄 과정 = 과정명만 맞춤(정책서 §4-1)
+  /* 콘텐츠 탭 유형 칩(2026-12-05 사용자 지정 — 정책서 멤버십 · 과정 · 프리미엄 탭 대신 콘텐츠 탭 안에서 형태로 나눠 봄): 전체 · 영상 · 아티클 · 카드뉴스 · 시리즈 · 과정 · 프리미엄, 결과가 있는 유형만 */
+  const tyN = t => t === '전체' ? ctN : t === '프리미엄' ? pr.length : ct.filter(x => x.type === t).length;
+  const TYS = SR_TY.filter(t => tyN(t) > 0); if (!TYS.includes(S.srTy)) S.srTy = '전체';
+  const Y = S.srTy, ctY = Y === '전체' ? ct : Y === '프리미엄' ? [] : ct.filter(x => x.type === Y), prY = Y === '전체' || Y === '프리미엄' ? pr : [];
+  const T = S.srTab, tabs = [['전체', ctN + sk.length + cr.length], ['콘텐츠', ctN], ['스킬', sk.length], ['커리어', cr.length]];
   const skL = T === '스킬' && D && S.srLk ? sk.filter(x => S.liked.has(x.k)) : sk;   // 스킬 탭 '관심 스킬만'
   const n = tabs.find(([t]) => t === T)?.[1] || 0, cardPk = x => card(course(x.cd)).replace(`data-go="c/${x.cd}"`, `data-pkey="c/${x.cd}" data-go="c/${x.cd}"`);   // 콘텐츠 카드도 같은 정보 패널(dock)로
   /* V5 4차(사용자 지정 2026-12-04): 통합검색 화면 전체 = 마이클래스 '마이 스킬 전체'(#myskills)와 같은 화면 부품 · 간격 · 크기(.msg.msa — 가운데 960 · 제목 · 설명 · 필터 줄 · 목록 제목 줄 · 목록).
      뒤로 링크는 없음(맨 위 화면). 탭 = 마이 스킬 전체 필터 칩, '전체' 탭의 구역 제목 = 목록 제목 줄(이름 20 볼드 · 개수 · 오른쪽 전체보기 ›), 탭 하나 = 요약 줄 */
-  view.innerHTML = `<article class="msg msa srpg"><h1>‘${esc(q)}’ 검색 결과</h1><p class="mbq-d">‘${esc(q)}’${josa(q, '으로', '로')} 찾은 콘텐츠 · 스킬 · 커리어예요.</p>
-    <div class="msa-f"><div class="pills">${tabs.map(([t, c]) => `<button class="pill ${T === t ? 'on' : ''}" data-tab="${t}">${PT(`${t} ${c.toLocaleString()}`)}</button>`).join('')}</div></div>
-    ${(T === '전체' || T === '콘텐츠') && ct.length ? `<section class="srpg-s">${T === '전체' ? srHead('콘텐츠', ct.length, ct.length > 6) : srSum('콘텐츠', ct.length)}<div class="cards">${ct.slice(0, T === '전체' ? 6 : 36).map(cardPk).join('')}</div></section>` : ''}
-    ${(T === '전체' || T === '스킬') && sk.length ? `<section class="srpg-s">${T === '전체' ? srHead('스킬', sk.length, sk.length > 24, `#srskills/${encodeURIComponent(q)}`) : srSum('스킬', skL.length, D ? skL.filter(x => D.own.has(x.k)).length : null, D ? srLkF(sk.filter(x => S.liked.has(x.k)).length) : '')}${skL.length ? `<div class="msa-l sr-l">${skL.slice(0, T === '전체' ? 24 : 60).map(x => srSkRow(x, D)).join('')}</div>` : NORES()}</section>` : ''}
-    ${(T === '전체' || T === '커리어') && cr.length ? `<section class="srpg-s">${T === '전체' ? srHead('커리어', cr.length, cr.length > 6, `#srcareers/${encodeURIComponent(q)}`) : srSum('커리어', cr.length)}<div class="msa-l sr-l sr-cl">${cr.slice(0, T === '전체' ? 6 : 60).map(c => srCrRow(c)).join('')}</div></section>` : ''}
+  view.innerHTML = `<article class="msg msa srpg"><h1>‘${esc(q)}’ 검색 결과</h1><p class="mbq-d">‘${esc(q)}’${josa(q, '으로', '로')} 찾은 콘텐츠 · 스킬 · 커리어예요</p>
+    <div class="msa-f"><div class="pills">${tabs.map(([t, c]) => `<button class="pill ${T === t ? 'on' : ''}" data-tab="${t}">${PT(`${t} ${c.toLocaleString()}`)}</button>`).join('')}</div>${T === '스킬' && D && sk.length ? srLkF(sk.filter(x => S.liked.has(x.k)).length) : ''}</div>
+    ${T === '콘텐츠' && ctN ? `<div class="cat2 sr-c2"><div class="cat2-in" role="group" aria-label="콘텐츠 유형">${TYS.map(t => `<button type="button" class="c2 ${Y === t ? 'on' : ''}" data-srty="${t}" aria-pressed="${Y === t}">${PT(t)}<small>${tyN(t).toLocaleString()}</small></button>`).join('')}</div></div>` : ''}
+    ${T === '전체' && ctN ? `<section class="srpg-s">${srHead('콘텐츠', ctN, ctN > 6)}<div class="cards">${ct.slice(0, 6).map(cardPk).join('')}</div>${ct.length < 6 && pr.length ? `<div class="pv-grid sr-pv">${pr.slice(0, 6 - ct.length).map(pvCard).join('')}</div>` : ''}</section>` : ''}
+    ${T === '콘텐츠' && ctN ? `<section class="srpg-s sr-one">${ctY.length ? `<div class="cards">${ctY.slice(0, 36).map(cardPk).join('')}</div>` : ''}${prY.length ? `${Y === '전체' && ctY.length ? `<div class="msa-hd sr-pvh"><p class="msa-sum">프리미엄 <b class="num">${prY.length}</b></p></div>` : ''}<div class="pv-grid sr-pv">${prY.map(pvCard).join('')}</div>` : ''}</section>` : ''}
+    ${(T === '전체' || T === '스킬') && sk.length ? `<section class="srpg-s${T === '스킬' ? ' sr-one' : ''}">${T === '전체' ? srHead('스킬', sk.length, sk.length > 24, `#srskills/${encodeURIComponent(q)}`) : ''}${skL.length ? `<div class="msa-l sr-l">${skL.slice(0, T === '전체' ? 24 : 60).map(x => srSkRow(x, D)).join('')}</div>` : NORES()}</section>` : ''}
+    ${(T === '전체' || T === '커리어') && cr.length ? `<section class="srpg-s${T === '커리어' ? ' sr-one' : ''}">${T === '전체' ? srHead('커리어', cr.length, cr.length > 6, `#srcareers/${encodeURIComponent(q)}`) : ''}<div class="msa-l sr-l sr-cl">${cr.slice(0, T === '전체' ? 6 : 60).map(c => srCrRow(c)).join('')}</div></section>` : ''}
     ${n ? '' : NORES()}</article>`;   // 고른 탭에 결과가 없으면(전에는 빈 화면) 같은 안내
+  view.querySelectorAll('[data-srty]').forEach(b => b.onclick = () => { S.srTy = b.dataset.srty; renderSearch(q); });
   view.querySelectorAll('[data-tab]').forEach(a => a.onclick = () => { const top = a.classList.contains('sr-more'); S.srTab = a.dataset.tab; renderSearch(q); if (top) mainEl.scrollTo({ top: 0 }); });   // 전체보기 › = 그 탭으로 + 맨 위로
   view.querySelectorAll('[data-srall]').forEach(a => a.addEventListener('click', () => { S.srY = mainEl.scrollTop; S.srOwn = false; S.srCr = ''; S.srLk = false; }));
   view.querySelector('[data-srlkf]')?.addEventListener('click', () => { S.srLk = !S.srLk; const y = mainEl.scrollTop; renderSearch(q); mainEl.scrollTop = y; view.querySelector('[data-srlkf]')?.focus(); });   // 스킬 · 커리어 전체보기 → 돌아오면 보던 자리
@@ -2515,7 +2532,7 @@ function renderSrCareers(q) {
   { const g = document.getElementById('gq'); if (g && document.activeElement !== g) { g.value = q; g.closest('.tsearch')?.classList.toggle('has-v', !!q); } }
   const cr = srCareers(q), mine = new Set(S.auth ? S.careers : []); cr.sort((a, b) => mine.has(b.k) - mine.has(a.k));
   view.innerHTML = `<article class="msg msa srs src"><a class="msg-back" href="#search/${encodeURIComponent(q)}">${I.left}<span>검색 결과</span></a>
-    <h1>‘${esc(q)}’ 커리어</h1><p class="mbq-d">‘${esc(q)}’${josa(q, '으로', '로')} 찾은 커리어와 필요한 스킬이에요.</p>
+    <h1>‘${esc(q)}’ 커리어</h1><p class="mbq-d">‘${esc(q)}’${josa(q, '으로', '로')} 찾은 커리어와 필요한 스킬이에요</p>
     <div class="msa-hd"><p class="msa-sum">커리어 <b class="num">${cr.length.toLocaleString()}</b></p></div>
     ${cr.length ? `<div class="msa-l sr-l sr-cl">${cr.map(c => srCrRow(c)).join('')}</div>` : NORES()}</article>`;
   pkOnSync();
@@ -2593,7 +2610,7 @@ function authShell(step, inner) {
   requestAnimationFrame(skyMount);
   return `<div class="au"><aside class="au-side"><canvas class="au-sky" aria-hidden="true"></canvas>
     <div class="au-top"><a class="au-brand" href="#${S.auth ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}</a>
-      <div class="au-copy"><b>배운 만큼 성장이<br>눈에 보이는 HU</b><p>목표 커리어를 정하면 필요한 스킬과 콘텐츠가<br>하나의 지도로 이어져요.</p></div></div>
+      <div class="au-copy"><b>배운 만큼 성장이<br>눈에 보이는 HU</b><p>목표 커리어를 정하면 필요한 스킬과 콘텐츠가<br>하나의 지도로 이어져요</p></div></div>
     <div class="au-art">${gxGuestArt()}</div>
     </aside>
     <section class="au-main"><div class="au-card">${inner}</div></section></div>`;
@@ -2679,11 +2696,11 @@ const LG_MKT = LG_AGREE.findIndex(([t]) => t === 'opt');   // 약관 동의의 [
 const lgFresh = () => ({ step: 'email', email: '', nick: '', nickEd: false, pw: '', jvMail: '', agree: LG_AGREE.map(([t]) => t === 'req') });   // 아이디(이메일) 저장 없음(사용자 지정 2026-12-03) — 늘 빈 칸에서 시작
 S.lg = lgFresh();
 const LG_STEP = {   // 제목 · 열린 칸(위부터) · 도움말 · 버튼 · 이전 단계
-  email: { t: '이메일 또는 휴넷 아이디를<br>입력해 주세요', d: '휴넷 아이디로 로그인하면 이메일 계정으로 전환돼요.', f: ['email'], go: '다음', back: null },   // 기존 휴넷 아이디 회원도 여기로(첫 화면 전환 버튼 대신, 사용자 지정)
+  email: { t: '이메일 또는 휴넷 아이디를<br>입력해 주세요', d: '휴넷 아이디로 로그인하면 이메일 계정으로 전환돼요', f: ['email'], go: '다음', back: null },   // 기존 휴넷 아이디 회원도 여기로(첫 화면 전환 버튼 대신, 사용자 지정)
   pw: { t: '비밀번호를 입력해 주세요', f: ['pw', 'email'], go: '로그인', back: 'email' },
   // 처음 온 사람: 이메일 → 이메일 인증(인증번호 6자리) → 비밀번호 만들기 → 닉네임 → 동의(계정 정보 먼저, 프로필은 그다음)
   newpw: { t: '사용할 비밀번호를<br>만들어 주세요', f: ['pw', 'email'], go: '다음', back: 'email' },   // 이메일 인증(verify, rsDraw가 그림)을 마친 뒤
-  nick: { t: '닉네임을 정해 주세요', d: '휴넷 유니버시티에서 나를 나타내는 이름이에요.', f: ['nick', 'pw', 'email'], go: '다음', back: 'newpw' },
+  nick: { t: '닉네임을 정해 주세요', d: '휴넷 유니버시티에서 나를 나타내는 이름이에요', f: ['nick', 'pw', 'email'], go: '다음', back: 'newpw' },
   agree: { t: '서비스 이용에 꼭 필요한<br>동의만 추렸어요', f: [], go: '동의하고 가입하기', back: 'nick' },
   // SNS로 처음 온 사람(HU 필수 단계, 사용자 지정): 닉네임(자동 배정 · 다시 만들기 · 고칠 수 있음) + SNS 계정 이메일(불러옴 · 고칠 수 없음) + 약관 동의 한 화면 → 온보딩
   sns: { t: '닉네임과 약관만 확인하면<br>바로 시작해요', f: ['nick', 'email'], go: '동의하고 시작하기', back: null }
@@ -2698,8 +2715,14 @@ const NICK_NOUN = '판다 펭귄 수달 고래 토끼 사슴 기린 오리 사�
 const NICK_BADNUM = /1818|4989|2424|4444|69/, NICK_BAN = ['admin', '관리자', 'hu운영팀', '운영자'];
 const lgPick = a => a[Math.floor(Math.random() * a.length)];
 function lgNickGen(prev) { let n; do { let d; do d = String(1000 + Math.floor(Math.random() * 9000)); while (NICK_BADNUM.test(d)); n = lgPick(NICK_ADJ) + lgPick(NICK_NOUN) + d; } while (n === prev || n.length > 10); return n; }
-const lgNickMsg = v => /[^가-힣A-Za-z0-9]/.test(v) ? '닉네임에 사용할 수 없는 문자가 있어요. (한글·영문·숫자만)' : v.length < 2 ? '닉네임은 2자 이상이어야 해요.' : NICK_BAN.some(w => v.toLowerCase().includes(w)) ? '사용할 수 없는 닉네임이에요.' : '';
+const lgNickMsg = v => /[^가-힣A-Za-z0-9]/.test(v) ? '닉네임에 사용할 수 없는 문자가 있어요. (한글·영문·숫자만)' : v.length < 2 ? '닉네임은 2자 이상이어야 해요' : NICK_BAN.some(w => v.toLowerCase().includes(w)) ? '사용할 수 없는 닉네임이에요' : '';
 const lgPwOk = v => v.length >= 8 && /[A-Za-z]/.test(v) && /\d/.test(v);
+/* 새 비밀번호 조건 안내 = 칸 아래 회색 한 줄 + 틀릴 때만 그 자리에 빨간 오류 하나(A안 — 가입 · 비밀번호 재설정 · 전환 · 비밀번호 변경 공통, 2026-12-05 사용자 지정).
+   오류는 칸을 벗어날 때 처음 보이고, 그 뒤로는 입력할 때마다 다시 판단(맞으면 안내 줄로 돌아감). 32자는 칸에서 막음 */
+const PW_HINT_NEW = '영문과 숫자를 함께 넣어 8자 이상으로 만들어요', PW_HINT_DIFF = '영문과 숫자를 함께 넣어 8자 이상, 이전과 다른 비밀번호로 만들어요';   // 최대 32자는 안내하지 않음(칸에서 막음 — 2026-12-05 사용자 지정)
+const pwRuleMsg = v => !v ? '' : !(/[A-Za-z]/.test(v) && /\d/.test(v)) ? '영문과 숫자를 함께 넣어 주세요' : v.length < 8 ? '8자 이상 입력해 주세요' : '';
+const pwHintHTML = (id, text) => `<p class="pwc-hint" id="${id}">${text}</p><span class="lg-err" id="${id}Err" role="alert" hidden></span>`;
+const pwRuleShow = (inp, id, m) => { const e = document.getElementById(id + 'Err'), f = inp && inp.closest('.lg-f'); if (!e || !f) return; e.textContent = m || ''; e.hidden = !m; f.classList.toggle('err', !!m); };
 /* 비밀번호 보기/숨기기(로그인 정책서 §2 · §4-1): 처음엔 가림(눈에 사선) → 누르면 글자가 보임(눈) */
 const LG_EYE = [ic('<path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/>', 18),
   ic('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', 18)];
@@ -2744,13 +2767,13 @@ function lgDraw(focus) {
   clearInterval(RS_T); if (S.lg.step !== 'pw') S.lg.pwNew = false;   // 비밀번호를 바꾼 직후 안내는 비밀번호 단계에서만
   if (typeof dnSync === 'function' && document.getElementById('dn')) dnSync();
   if (/^(rs|fd|cv)/.test(S.lg.step) || S.lg.step === 'verify') return rsDraw(el, focus);   // 인증번호 · 비밀번호 재설정 · 휴넷 계정 찾기 · 휴넷 아이디 전환 단계는 따로 그림
-  const L = S.lg, cvAg = L.conv && L.cv && L.step === 'agree', st = cvAg ? { ...LG_STEP.agree, go: '동의하고 전환하기', back: 'cv3' } : L.step === 'sns' ? { ...LG_STEP.sns, d: `${esc(L.sns)} 계정으로 간편하게 시작해요.` } : LG_STEP[L.step];   // 전환 ③ 약관 동의(정책 Step 3)
+  const L = S.lg, cvAg = L.conv && L.cv && L.step === 'agree', st = cvAg ? { ...LG_STEP.agree, go: '동의하고 전환하기', back: 'cv3' } : L.step === 'sns' ? { ...LG_STEP.sns, d: `${esc(L.sns)} 계정으로 간편하게 시작해요` } : LG_STEP[L.step];   // 전환 ③ 약관 동의(정책 Step 3)
   const field = (k, i) => { const [lab0, type, ac, ph0] = LG_F[k], cur = i === 0, to = !cur && LG_FSTEP[k]; const v = k === 'pw' && !cur ? '••••••••' : L[k];
     const nw = k === 'pw' && cur && L.pwNew;   // 재설정 완료 → 새 비밀번호로 로그인
     const lab = nw ? '새 비밀번호' : lab0, ph = nw ? '새 비밀번호' : ph0;
     const clr = `<button type="button" class="lg-clr" data-lgclr aria-label="${lab} 지우기" ${v ? '' : 'hidden'}>${LG_CLR}</button>`;   // 값이 있을 때만 맨 오른쪽 X
-    if (k === 'pw' && cur) return `<div class="lg-f cur lg-pw"><small id="lgPwLab">${lab}</small><div class="lg-nrow"><input data-lgin="pw" type="password" autocomplete="${L.step === 'newpw' ? 'new-password' : ac}" aria-labelledby="lgPwLab"${L.step === 'pw' ? ' aria-describedby="lgPwErr"' : ''} placeholder="${ph}" value="${esc(v)}"><button type="button" class="lg-eye" data-lgeye aria-label="비밀번호 보기" aria-pressed="false">${LG_EYE[0]}</button>${clr}</div>${L.step === 'pw' ? '<span class="lg-err" id="lgPwErr" role="alert" hidden>이메일 또는 비밀번호가 올바르지 않아요.</span>' : ''}${L.step === 'newpw' ? `<p class="lg-rule ${lgPwOk(L.pw) ? 'ok' : ''}" id="lgRule">${ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 16)}영문과 숫자를 섞어 8자 이상</p>` : ''}</div>`;
-    if (k === 'email' && cur) return `<div class="lg-f cur lg-id"><small id="lgIdLab">${lab}</small><div class="lg-nrow"><input data-lgin="email" type="${type}" autocomplete="${ac}" autocapitalize="none" spellcheck="false" aria-labelledby="lgIdLab" aria-describedby="lgErr" placeholder="${ph}" value="${esc(v)}">${clr}</div><span class="lg-err" id="lgErr" role="alert" hidden>올바른 이메일 형식이 아니에요.</span></div>`;
+    if (k === 'pw' && cur) return `<div class="lg-f cur lg-pw"><small id="lgPwLab">${lab}</small><div class="lg-nrow"><input data-lgin="pw" type="password"${L.step === 'newpw' ? ' maxlength="32"' : ''} autocomplete="${L.step === 'newpw' ? 'new-password' : ac}" aria-labelledby="lgPwLab"${L.step === 'pw' ? ' aria-describedby="lgPwErr"' : L.step === 'newpw' ? ' aria-describedby="lgRule lgRuleErr"' : ''} placeholder="${ph}" value="${esc(v)}"><button type="button" class="lg-eye" data-lgeye aria-label="비밀번호 보기" aria-pressed="false">${LG_EYE[0]}</button>${clr}</div>${L.step === 'pw' ? '<span class="lg-err" id="lgPwErr" role="alert" hidden>이메일 또는 비밀번호가 올바르지 않아요</span>' : ''}${L.step === 'newpw' ? pwHintHTML('lgRule', PW_HINT_NEW) : ''}</div>`;
+    if (k === 'email' && cur) return `<div class="lg-f cur lg-id"><small id="lgIdLab">${lab}</small><div class="lg-nrow"><input data-lgin="email" type="${type}" autocomplete="${ac}" autocapitalize="none" spellcheck="false" aria-labelledby="lgIdLab" aria-describedby="lgErr" placeholder="${ph}" value="${esc(v)}">${clr}</div><span class="lg-err" id="lgErr" role="alert" hidden>올바른 이메일 형식이 아니에요</span></div>`;
     if (k === 'nick' && cur) return `<div class="lg-f cur lg-nick"><small id="lgNickLab">${lab}</small><div class="lg-nrow">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', 20)}<input data-lgin="nick" type="text" maxlength="10" autocomplete="${ac}" autocapitalize="none" spellcheck="false" aria-labelledby="lgNickLab" aria-describedby="lgNickMsg" placeholder="${ph}" value="${esc(v)}"><button type="button" class="lg-eye lg-regen" data-lgregen aria-label="닉네임 다시 만들기" title="다시 만들기">${LG_REGEN}</button></div>
       <div class="lg-nmeta"><span class="lg-nmsg" id="lgNickMsg" aria-live="polite"></span><span class="lg-ncnt" id="lgNickCnt">${v.length}/10</span></div></div>`;
     if (k === 'email' && L.step === 'sns') return `<div class="lg-f prev lg-fix"><small id="lgSnsLab">${esc(L.sns)} 계정 이메일</small><div class="lg-nrow"><input readonly tabindex="-1" type="text" aria-labelledby="lgSnsLab" value="${esc(v)}"><span class="lg-lock" title="소셜 계정 이메일은 바꿀 수 없어요">${I.lock}</span></div></div>`;   // SNS에서 불러온 이메일 — 고칠 수 없음
@@ -2761,25 +2784,26 @@ function lgDraw(focus) {
   const sub = L.step === 'pw' ? (L.pwNew ? '' : '<div class="lg-sub"><button type="button" class="lg-lnk" data-lgreset>비밀번호를 잊으셨나요?</button></div>')
     : L.step === 'email' ? '<div class="lg-sub"><button type="button" class="lg-lnk" data-lgfind>휴넷 아이디를 잊으셨나요?</button></div>' : '';   // 이메일 또는 휴넷 아이디 단계: 아이디를 잊은 기존 회원 → 휴넷 계정 찾기(아이디 찾기)
   el.innerHTML = `<button type="button" class="lg-back" data-lgback aria-label="이전 단계">${I.left}</button>${cvAg ? cvStep(3) : ''}
-    <h1>${L.pwNew ? '비밀번호가 변경됐어요' : st.t}</h1>${L.pwNew ? '<p class="lg-desc">새 비밀번호로 다시 로그인해 주세요.</p>' : st.d ? `<p class="lg-desc">${st.d}</p>` : ''}${L.step === 'sns' ? '' : agree}
+    <h1>${L.pwNew ? '비밀번호가 변경됐어요' : st.t}</h1>${L.pwNew ? '<p class="lg-desc">새 비밀번호로 다시 로그인해 주세요</p>' : st.d ? `<p class="lg-desc">${st.d}</p>` : ''}${L.step === 'sns' ? '' : agree}
     <div class="lg-fs">${st.f.map(field).join('')}</div>${L.step === 'sns' ? agree : ''}
     ${st.help ? `<p class="lg-help">${st.help}</p>` : ''}${sub}
     <button type="button" class="btn au-go lg-next" id="lgNext" ${lgCan() ? '' : 'disabled'}>${st.go}</button>`;
   const inp = el.querySelector('[data-lgin]');
   if (inp) {
     const errEl = document.getElementById('lgErr');
-    const showErr = on => { if (!errEl) return; if (on) { errEl.textContent = '올바른 이메일 형식이 아니에요.'; errEl.dataset.k = ''; } errEl.hidden = !on; inp.closest('.lg-f').classList.toggle('err', on); };
+    const showErr = on => { if (!errEl) return; if (on) { errEl.textContent = '올바른 이메일 형식이 아니에요'; errEl.dataset.k = ''; } errEl.hidden = !on; inp.closest('.lg-f').classList.toggle('err', on); };
     const relock = () => {   // 막힌 값 그대로면 안내를 다시 보임(버튼은 lgCan이 꺼 둠)
       if (errEl && L.step === 'email' && L.idBad && L.email.trim().toLowerCase() === L.idBad) { errEl.textContent = LG_ID_MSG; errEl.dataset.k = 'id'; errEl.hidden = false; inp.closest('.lg-f').classList.add('err'); }
       const pe = document.getElementById('lgPwErr'); if (pe && L.step === 'pw' && L.pwBad && lgPwKey(L) === L.pwBad) { pe.hidden = false; inp.closest('.lg-f').classList.add('err'); }
     };
     const clr = el.querySelector('[data-lgclr]');
-    inp.oninput = () => { L[inp.dataset.lgin] = inp.value; document.getElementById('lgNext').disabled = !lgCan(); const r = document.getElementById('lgRule'); if (r) r.classList.toggle('ok', lgPwOk(L.pw)); if (errEl && !errEl.hidden && (errEl.dataset.k === 'id' || !lgIdBad(L.email))) showErr(false); const pe = document.getElementById('lgPwErr'); if (pe && !pe.hidden) { pe.hidden = true; inp.closest('.lg-f').classList.remove('err'); } if (clr) clr.hidden = !inp.value; relock(); };
+    inp.oninput = () => { L[inp.dataset.lgin] = inp.value; document.getElementById('lgNext').disabled = !lgCan(); if (L.step === 'newpw' && !document.getElementById('lgRuleErr')?.hidden) pwRuleShow(inp, 'lgRule', pwRuleMsg(L.pw)); if (errEl && !errEl.hidden && (errEl.dataset.k === 'id' || !lgIdBad(L.email))) showErr(false); const pe = document.getElementById('lgPwErr'); if (pe && !pe.hidden) { pe.hidden = true; inp.closest('.lg-f').classList.remove('err'); } if (clr) clr.hidden = !inp.value; relock(); };
     if (clr) {   // X = 칸을 한 번에 비움(누를 때 칸에서 포커스가 빠지지 않게)
       clr.onmousedown = e => e.preventDefault();
       clr.onclick = () => { inp.value = ''; inp.oninput(); showErr(false); inp.focus(); };
     }
-    if (errEl) inp.onblur = () => { showErr(lgIdBad(L.email)); relock(); };   // 칸을 벗어날 때 형식을 알려 줌(입력 중에는 지적하지 않음)
+    if (errEl) inp.onblur = () => { showErr(lgIdBad(L.email)); relock(); };
+    if (L.step === 'newpw') inp.onblur = () => pwRuleShow(inp, 'lgRule', pwRuleMsg(L.pw));   // 가입 새 비밀번호 = 칸을 벗어날 때 조건 오류   // 칸을 벗어날 때 형식을 알려 줌(입력 중에는 지적하지 않음)
     inp.onkeydown = e => { if (e.key !== 'Enter') return; if (lgCan()) lgNext(); else if (errEl) { showErr(lgIdBad(L.email)); relock(); } };
     relock();
     const eye = el.querySelector('[data-lgeye]');
@@ -2797,11 +2821,11 @@ function lgDraw(focus) {
         if (clean !== raw) inp.value = clean;
         L.nick = clean; L.nickEd = true; cnt.textContent = `${clean.length}/10`; nb.disabled = !lgCan();
         const m = kept !== raw ? '닉네임에 사용할 수 없는 문자가 있어요. (한글·영문·숫자만)' : lgNickMsg(clean);
-        setMsg(m || '사용할 수 있는 닉네임이에요.', !m);
+        setMsg(m || '사용할 수 있는 닉네임이에요', !m);
       };
       inp.oninput = e => { if (e.isComposing) { cnt.textContent = `${Math.min(inp.value.length, 10)}/10`; return; } check(); };
       inp.addEventListener('compositionend', check);
-      if (L.nickEd) { const m = lgNickMsg(L.nick); setMsg(m || '사용할 수 있는 닉네임이에요.', !m); }
+      if (L.nickEd) { const m = lgNickMsg(L.nick); setMsg(m || '사용할 수 있는 닉네임이에요', !m); }
       regen.onclick = () => {   // 연타 방지로 잠깐 잠금, 횟수 제한 없음
         regen.disabled = true; regen.classList.remove('spin'); void regen.offsetWidth; regen.classList.add('spin'); L.nick = lgNickGen(L.nick); L.nickEd = false; inp.value = L.nick; cnt.textContent = `${L.nick.length}/10`; setMsg(''); nb.disabled = !lgCan();
         setTimeout(() => { regen.disabled = false; }, 400);
@@ -2870,17 +2894,17 @@ function lgNext() {
 var RS_T = 0;   // 인증 시간 타이머(단계를 옮기면 멈춤)
 const RS_OLD = 'hunet1234';
 const RS_STEP = {
-  verify: { t: '처음 오셨네요<br>이메일을 인증해 주세요', d: '입력하신 이메일로 인증번호 6자리를 보냈어요.', back: 'email' },   // 가입(회원가입 정책서 §4-3 이메일 인증 — 재설정과 같은 패턴)
-  rs1: { tab: 'rs1', t: '비밀번호를 재설정할<br>이메일을 입력해 주세요', d: '가입한 이메일로 인증번호를 보내 드려요.', go: '인증번호 보내기', back: 'pw' },
-  rs2: { t: '이메일로 받은<br>인증번호를 입력해 주세요', d: '입력하신 이메일로 인증번호를 보냈어요.', back: 'rs1' },
-  rs3: { t: '새 비밀번호를<br>만들어 주세요', d: '기존 비밀번호와 다른 비밀번호로 만들어 주세요.', go: '재설정 완료', back: 'rs1' },
-  fd: { tab: 'fd', t: '휴넷 계정을<br>찾아 드릴게요', d: '휴넷 아이디를 아직 이메일로 전환하지 않은 회원만 이용할 수 있어요.', go: '확인', back: 'pw' },
+  verify: { t: '처음 오셨네요<br>이메일을 인증해 주세요', d: '입력하신 이메일로 인증번호 6자리를 보냈어요', back: 'email' },   // 가입(회원가입 정책서 §4-3 이메일 인증 — 재설정과 같은 패턴)
+  rs1: { tab: 'rs1', t: '비밀번호를 재설정할<br>이메일을 입력해 주세요', d: '가입한 이메일로 인증번호를 보내 드려요', go: '인증번호 보내기', back: 'pw' },
+  rs2: { t: '이메일로 받은<br>인증번호를 입력해 주세요', d: '입력하신 이메일로 인증번호를 보냈어요', back: 'rs1' },
+  rs3: { t: '새 비밀번호를<br>만들어 주세요', d: '기존 비밀번호와 다른 비밀번호로 만들어 주세요', go: '재설정 완료', back: 'rs1' },
+  fd: { tab: 'fd', t: '휴넷 계정을<br>찾아 드릴게요', d: '휴넷 아이디를 아직 이메일로 전환하지 않은 회원만 이용할 수 있어요', go: '확인', back: 'pw' },
   fd2: { go: '로그인 하기', back: 'fd' },   // 제목 · 안내는 결과에 따라(rsDraw) · 아이디 · 임시 비밀번호 결과 모두 [로그인 하기] = 기존 휴넷 아이디 로그인(사용자 지정)
   // 휴넷 아이디 → 이메일 계정 전환(HU 회원 전환 플로우를 쉽게 다시 짬): ① 로그인할 이메일 고르기(가입 이메일 = 인증 없이 다음 · 다른 이메일 = 인증번호) → ② 비밀번호 → ③ 약관 → 전환 완료
   cv1: { cv: 1, go: '인증번호 받기' },   // 제목은 이름(가림)으로(rsDraw), 버튼은 고른 이메일에 따라(rsGo), 뒤로 = 나갈지 묻기
-  cv2: { cv: 1, t: '이메일로 받은<br>인증번호를 입력해 주세요', d: '고른 이메일로 인증번호 6자리를 보냈어요.', back: 'cv1' },
-  cv3: { cv: 2, t: '로그인할 때 쓸<br>비밀번호를 만들어 주세요', d: '이제 이메일과 이 비밀번호로 로그인해요.', go: '다음', back: 'cv1' },
-  cvdone: { t: '이메일 계정으로<br>전환을 마쳤어요', d: '앞으로는 휴넷 아이디 대신 이 이메일로 로그인해요.', go: '내 스킬 갤럭시 시작하기' }
+  cv2: { cv: 1, t: '이메일로 받은<br>인증번호를 입력해 주세요', d: '고른 이메일로 인증번호 6자리를 보냈어요', back: 'cv1' },
+  cv3: { cv: 2, t: '로그인할 때 쓸<br>비밀번호를 만들어 주세요', d: '이제 이메일과 이 비밀번호로 로그인해요', go: '다음', back: 'cv1' },
+  cvdone: { t: '이메일 계정으로<br>전환을 마쳤어요', d: '앞으로는 휴넷 아이디 대신 이 이메일로 로그인해요', go: '내 스킬 갤럭시 시작하기' }
 };
 const rsMailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 const rsPwOk = v => lgPwOk(v);   // 가입 비밀번호 만들기와 같은 조건 · 같은 단일 체크('영문과 숫자를 섞어 8자 이상')
@@ -2918,17 +2942,17 @@ function rsDraw(el, focus) {
   // 휴넷 계정 찾기 칸(밑줄 칸 · 값이 있으면 X)
   const fdF = (k, lab, type, ph, attr, after = '') => `<div class="lg-f cur fd-f"><small id="fdLab-${k}">${lab}</small><div class="lg-nrow"><input data-fd="${k}" type="${type}" ${attr} aria-labelledby="fdLab-${k}" placeholder="${ph}" value="${esc(F[k])}"><button type="button" class="lg-clr" data-lgclr aria-label="${lab} 지우기" ${F[k] ? '' : 'hidden'}>${LG_CLR}</button></div>${after}</div>`;
   // 새 비밀번호 + 확인(재설정 ③ · 전환 ②) — 조건은 가입과 같은 단일 체크
-  const pwBody = (lab, old, tail = '') => `<div class="lg-fs">${rsPwField('np', lab, lab, `<p class="lg-rule ${lgPwOk(R.np) ? 'ok' : ''}" id="rsRule">${ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 16)}영문과 숫자를 섞어 8자 이상</p>${old ? '<span class="lg-err" id="rsOld" role="alert" hidden>기존 비밀번호와 같아요. 다른 비밀번호로 만들어 주세요.</span>' : ''}`)}${rsPwField('np2', lab + ' 확인', lab + ' 확인', '<span class="lg-err" id="rsErr" role="alert" hidden>비밀번호가 일치하지 않아요.</span>')}${tail}</div>`;
+  const pwBody = (lab, old, tail = '') => `<div class="lg-fs">${rsPwField('np', lab, lab, `${pwHintHTML('rsRule', old ? PW_HINT_DIFF : PW_HINT_NEW)}${old ? '<span class="lg-err" id="rsOld" role="alert" hidden>기존 비밀번호와 같아요. 다른 비밀번호로 만들어 주세요.</span>' : ''}`)}${rsPwField('np2', lab + ' 확인', lab + ' 확인', '<span class="lg-err" id="rsErr" role="alert" hidden>비밀번호가 일치하지 않아요</span>')}${tail}</div>`;
   // 전환 ①: 로그인할 이메일 고르기 카드(라디오) — 가입 이메일(기본) · 다른 이메일 쓰기(고르면 칸이 열림)
   const cvOpt = (k, on, dis, inner, extra = '') => `<div class="cv-opt${on ? ' on' : ''}${dis ? ' dis' : ''}"><button type="button" role="radio" aria-checked="${on}" data-cvpick="${k}"${dis ? ' disabled' : ''}><i aria-hidden="true"></i>${inner}</button>${extra}</div>`;
   const body = ({
-    rs1: () => `<div class="lg-fs"><div class="lg-f cur lg-id"><small id="rsLab">이메일</small><div class="lg-nrow"><input data-rs="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" aria-labelledby="rsLab" aria-describedby="rsErr" placeholder="이메일을 입력해 주세요" value="${esc(R.email)}"><button type="button" class="lg-clr" data-lgclr aria-label="이메일 지우기" ${R.email ? '' : 'hidden'}>${LG_CLR}</button></div><span class="lg-err" id="rsErr" role="alert" hidden>올바른 이메일 형식이 아니에요.</span></div></div>`,
+    rs1: () => `<div class="lg-fs"><div class="lg-f cur lg-id"><small id="rsLab">이메일</small><div class="lg-nrow"><input data-rs="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" aria-labelledby="rsLab" aria-describedby="rsErr" placeholder="이메일을 입력해 주세요" value="${esc(R.email)}"><button type="button" class="lg-clr" data-lgclr aria-label="이메일 지우기" ${R.email ? '' : 'hidden'}>${LG_CLR}</button></div><span class="lg-err" id="rsErr" role="alert" hidden>올바른 이메일 형식이 아니에요</span></div></div>`,
     rs2: () => otp(R.email, 'rs1', true),
     verify: () => otp(L.email, 'email', false),
     rs3: () => pwBody('새 비밀번호', true),
     cv1: () => `<div class="cv-opts" role="radiogroup" aria-label="로그인할 이메일">
         ${cvOpt('old', C.pick === 'old', !C.avail, `<span class="cv-ot"><b>${esc(C.mail)}</b><small>가입할 때 등록한 이메일</small></span>${C.avail ? '' : '<em class="cv-tag">사용 불가</em>'}`, C.avail ? '' : '<p class="cv-note">이 이메일로 이미 만든 계정이 있어요. 새 이메일을 입력해 주세요.</p>')}
-        ${cvOpt('new', C.pick === 'new', false, '<span class="cv-ot"><b>다른 이메일 쓰기</b><small>인증번호로 확인해요</small></span>', C.pick === 'new' ? `<div class="lg-f cur lg-id cv-f"><div class="lg-nrow"><input data-cv="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-label="새 이메일" aria-describedby="rsErr" placeholder="이메일을 입력해 주세요" value="${esc(C.email)}"><button type="button" class="lg-clr" data-lgclr aria-label="이메일 지우기" ${C.email ? '' : 'hidden'}>${LG_CLR}</button></div><span class="lg-err" id="rsErr" role="alert" hidden>올바른 이메일 형식이 아니에요.</span></div>` : '')}</div>`,
+        ${cvOpt('new', C.pick === 'new', false, '<span class="cv-ot"><b>다른 이메일 쓰기</b><small>인증번호로 확인해요</small></span>', C.pick === 'new' ? `<div class="lg-f cur lg-id cv-f"><div class="lg-nrow"><input data-cv="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-label="새 이메일" aria-describedby="rsErr" placeholder="이메일을 입력해 주세요" value="${esc(C.email)}"><button type="button" class="lg-clr" data-lgclr aria-label="이메일 지우기" ${C.email ? '' : 'hidden'}>${LG_CLR}</button></div><span class="lg-err" id="rsErr" role="alert" hidden>올바른 이메일 형식이 아니에요</span></div>` : '')}</div>`,
     cv2: () => otp(C.sent, 'cv1', false),
     cv3: () => pwBody('비밀번호', false, `<label class="lg-f prev" data-rsto="cv1"><small>이메일</small><input readonly tabindex="-1" type="text" value="${esc(C.ok)}"></label>`),
     cvdone: () => `<div class="cv-res"><div class="cv-now"><span class="cv-ic" aria-hidden="true">${ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', 22)}</span><div><small>이제 로그인할 이메일</small><b>${esc(C.ok)}</b></div></div></div>
@@ -2937,17 +2961,17 @@ function rsDraw(el, focus) {
       <div class="fd-via" role="radiogroup" aria-label="찾는 방법">${[['mail', '이메일로'], ['tel', '휴대폰 번호로']].map(([k, n]) => `<button type="button" role="radio" aria-checked="${F.via === k}" data-fdvia="${k}"><i aria-hidden="true"></i>${n}</button>`).join('')}</div>
       <div class="lg-fs fd-fs">${F.mode === 'pw' ? fdF('id', '기존 휴넷 아이디', 'text', '영문 · 숫자 5~25자', 'maxlength="25" autocomplete="username" autocapitalize="none" spellcheck="false"') : ''}
         ${fdF('name', '이름', 'text', '이름을 입력해 주세요', 'maxlength="30" autocomplete="name"')}
-        ${F.via === 'mail' ? fdF('mail', '이메일', 'email', '이메일을 입력해 주세요', 'autocomplete="email" autocapitalize="none" spellcheck="false"', '<span class="lg-err" id="fdMailErr" role="alert" hidden>올바른 이메일 형식이 아니에요.</span>')
+        ${F.via === 'mail' ? fdF('mail', '이메일', 'email', '이메일을 입력해 주세요', 'autocomplete="email" autocapitalize="none" spellcheck="false"', '<span class="lg-err" id="fdMailErr" role="alert" hidden>올바른 이메일 형식이 아니에요</span>')
           : `<div class="lg-f cur fd-f fd-tel"><small id="fdLab-tel">휴대폰 번호</small><div class="lg-nrow"><select data-fdpre aria-label="국번">${FD_PRE.map(p => `<option${F.pre === p ? ' selected' : ''}>${p}</option>`).join('')}</select><input data-fd="tel" type="tel" inputmode="numeric" maxlength="8" autocomplete="tel-national" aria-labelledby="fdLab-tel" placeholder="'-' 없이 숫자만" value="${esc(F.tel)}"><button type="button" class="lg-clr" data-lgclr aria-label="휴대폰 번호 지우기" ${F.tel ? '' : 'hidden'}>${LG_CLR}</button></div></div>`}</div>
       <p class="lg-err fd-err" id="rsErr" role="alert" hidden></p>`,
     fd2: () => ''
   })[L.step]();
   let t = st.t, d = st.d;
   if (L.step === 'fd2') {   // 정책서 §6 결과 문구 — 임시 비밀번호 값은 보여 주지 않음
-    if (F.mode === 'id') { t = `회원님의 휴넷 아이디는<br><em class="fd-id">${esc(fdMask(F.found))}</em>예요`; d = '이 아이디로 로그인하면 이메일 계정으로 전환할 수 있어요.'; }
-    else { const sms = F.via === 'tel'; t = `임시 비밀번호를<br>${sms ? '문자' : '이메일'}로 보냈어요`; d = `${sms ? '문자를' : '메일을'} 확인해 임시 비밀번호로 로그인해 주세요.`; }
+    if (F.mode === 'id') { t = `회원님의 휴넷 아이디는<br><em class="fd-id">${esc(fdMask(F.found))}</em>예요`; d = '이 아이디로 로그인하면 이메일 계정으로 전환할 수 있어요'; }
+    else { const sms = F.via === 'tel'; t = `임시 비밀번호를<br>${sms ? '문자' : '이메일'}로 보냈어요`; d = `${sms ? '문자를' : '메일을'} 확인해 임시 비밀번호로 로그인해 주세요`; }
   }
-  if (L.step === 'cv1') { t = `${esc(cvMask(C.name))}님, 이제부터는<br>이메일로 로그인해요`; d = '휴넷 아이디 대신 로그인할 때 쓸 이메일을 골라 주세요.'; }
+  if (L.step === 'cv1') { t = `${esc(cvMask(C.name))}님, 이제부터는<br>이메일로 로그인해요`; d = '휴넷 아이디 대신 로그인할 때 쓸 이메일을 골라 주세요'; }
   const tabs = st.tab ? `<div class="rs-tabs" role="tablist" aria-label="계정 찾기">${[['rs1', '비밀번호 재설정'], ['fd', '휴넷 계정 찾기']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${st.tab === k}" data-rstab="${k}">${n}</button>`).join('')}</div>` : '';
   el.innerHTML = `${L.step === 'cvdone' ? '' : `<button type="button" class="lg-back" data-lgback aria-label="이전 단계">${I.left}</button>`}${tabs}${st.cv ? cvStep(st.cv) : ''}
     <h1>${t}</h1>${d ? `<p class="lg-desc">${d}</p>` : ''}${body}
@@ -2969,11 +2993,13 @@ function rsDraw(el, focus) {
       R[k] = inp.value; if (clr) clr.hidden = !inp.value; if (nb) nb.disabled = !rsCan();
       if (k === 'email' && err && !err.hidden && (!R.email || rsMailOk(R.email))) showErr(false);
       if (k === 'np') { const o = document.getElementById('rsOld'); if (o && !o.hidden) { o.hidden = true; f.classList.remove('err'); } }
-      if (k !== 'email') { const ru = document.getElementById('rsRule'); if (ru) ru.classList.toggle('ok', lgPwOk(R.np)); showErr(!!mism()); }
+      if (k === 'np' && !document.getElementById('rsRuleErr')?.hidden) pwRuleShow(inp, 'rsRule', pwRuleMsg(R.np));
+      if (k !== 'email') showErr(!!mism());
       relock();
     };
     if (k === 'email') inp.onblur = () => { showErr(!!R.email.trim() && !rsMailOk(R.email)); relock(); };
     if (k === 'np2') inp.onblur = () => showErr(!!mism());
+    if (k === 'np') inp.onblur = () => { if (document.getElementById('rsOld')?.hidden !== false) pwRuleShow(inp, 'rsRule', pwRuleMsg(R.np)); };   // 기존과 같음 오류가 떠 있으면 그대로
     inp.onkeydown = e => { if (e.key !== 'Enter') return; if (rsCan()) rsNext(); else if (k === 'email') { showErr(!!R.email.trim() && !rsMailOk(R.email)); relock(); } };
     if (clr) { clr.onmousedown = e => e.preventDefault(); clr.onclick = () => { inp.value = ''; inp.oninput(); if (k === 'email') showErr(false); inp.focus(); }; }
     eyeWire(inp, f.querySelector('[data-lgeye]'));
@@ -2994,7 +3020,7 @@ function rsDraw(el, focus) {
   const pre = el.querySelector('[data-fdpre]'); if (pre) pre.onchange = () => { F.pre = pre.value; showErr(false); if (nb) nb.disabled = !rsCan(); relock(); };
   // 전환 ① 다른 이메일 칸: 형식은 칸을 벗어날 때 · 이미 가입된 이메일은 [인증번호 받기]를 누를 때 알림
   el.querySelectorAll('[data-cv]').forEach(inp => {
-    const f = inp.closest('.lg-f'), clr = f.querySelector('[data-lgclr]'), bad = () => !!C.email.trim() && !rsMailOk(C.email), fmt = '올바른 이메일 형식이 아니에요.';
+    const f = inp.closest('.lg-f'), clr = f.querySelector('[data-lgclr]'), bad = () => !!C.email.trim() && !rsMailOk(C.email), fmt = '올바른 이메일 형식이 아니에요';
     inp.oninput = () => { C.email = inp.value; if (clr) clr.hidden = !inp.value; if (nb) nb.disabled = !rsCan(); if (err && !err.hidden && !bad()) showErr(false); relock(); };
     inp.onblur = () => { if (bad()) showErr(true, fmt); };
     inp.onkeydown = e => { if (e.key !== 'Enter') return; if (rsCan()) rsNext(); else if (bad()) showErr(true, fmt); };
@@ -3008,7 +3034,7 @@ function rsDraw(el, focus) {
     const ag = document.getElementById('rsAgain');
     const LOCK = { time: '인증 시간이 지났어요. 인증번호를 다시 받아 주세요.', tries: '인증번호를 5번 틀렸어요. 인증번호를 다시 받아 주세요.' };
     const lock = (k, move) => { const had = cs.includes(document.activeElement); O.lock = k; cs.forEach(c => { c.value = ''; c.disabled = true; }); showErr(true, LOCK[k]); tm.textContent = '00:00'; tm.classList.add('low'); rb.hidden = true; ag.hidden = false; if (move !== false && had) ag.focus(); };
-    ag.onclick = () => { rsSend(O); cs.forEach(c => { c.value = ''; c.disabled = false; }); ag.hidden = true; rb.hidden = false; showErr(false); toast('인증번호를 다시 보냈어요.'); tick(); cs[0].focus(); };
+    ag.onclick = () => { rsSend(O); cs.forEach(c => { c.value = ''; c.disabled = false; }); ag.hidden = true; rb.hidden = false; showErr(false); toast('인증번호를 다시 보냈어요'); tick(); cs[0].focus(); };
     const check = () => {
       const v = cs.map(c => c.value).join(''); if (v.length < 6) return;
       if (v !== '000000') { clearInterval(RS_T); if (L.step === 'verify') { L.jvMail = L.email.trim().toLowerCase(); L.step = 'newpw'; L.pw = ''; } else if (L.step === 'cv2') { C.ok = C.sent; R.np = R.np2 = ''; L.step = 'cv3'; } else L.step = 'rs3'; return lgDraw(); }
@@ -3034,7 +3060,7 @@ function rsDraw(el, focus) {
       rb.disabled = cool > 0; rb.textContent = cool > 0 ? `재발송 대기(${cool}초)` : '재발송';
       if (!left) lock('time');
     };
-    rb.onclick = () => { if (rb.disabled) return; rsSend(O); cs.forEach(c => { c.value = ''; c.disabled = false; }); showErr(false); toast('인증번호를 다시 보냈어요.'); tick(); cs[0].focus(); };
+    rb.onclick = () => { if (rb.disabled) return; rsSend(O); cs.forEach(c => { c.value = ''; c.disabled = false; }); showErr(false); toast('인증번호를 다시 보냈어요'); tick(); cs[0].focus(); };
     if (O.lock || O.tries >= 5) lock(O.lock || 'tries', false); else tick();
     RS_T = setInterval(tick, 1000);
   }
@@ -3112,7 +3138,7 @@ function rsNext() {
 function rsNoAcct(mail) {   // 정책서 §6 미가입 이메일 = 모달(탈퇴 · 소셜만 가입도 같은 안내) — 본문 · 이메일 카드 · 기존 회원 안내 한 줄
   const o = document.createElement('div'); o.className = 'flt-ov';
   o.innerHTML = `<div class="flt rs-nf" role="alertdialog" aria-modal="true" aria-labelledby="rsNfT" aria-describedby="rsNfD">
-    <div class="rs-nf-b"><h2 id="rsNfT">가입한 계정이 없어요</h2><p id="rsNfD">이 이메일로 가입한 계정이 없어요. 지금 회원가입하고 시작해요.</p><div class="rs-nf-mail">${esc(mail)}</div><p class="rs-nf-old">기존 휴넷 아이디 회원이라면 「휴넷 계정 찾기」 탭에서 아이디 · 비밀번호를 찾아 주세요.</p></div>
+    <div class="rs-nf-b"><h2 id="rsNfT">가입한 계정이 없어요</h2><p id="rsNfD">이 이메일로 가입한 계정이 없어요. 지금 회원가입하고 시작해요.</p><div class="rs-nf-mail">${esc(mail)}</div><p class="rs-nf-old">기존 휴넷 아이디 회원이라면 「휴넷 계정 찾기」 탭에서 아이디 · 비밀번호를 찾아 주세요</p></div>
     <footer class="flt-f"><button type="button" class="btn line" data-nfback>다시 확인하기</button><button type="button" class="btn ink" data-nfjoin>회원가입하기</button></footer></div>`;
   document.body.appendChild(o); document.body.classList.add('flt-lock');
   const key = e => { if (e.key === 'Escape') close(false); };
@@ -3151,7 +3177,7 @@ function cvExit() {   // HU 회원 전환 플로우 T-28 — 전환 첫 화면�
 }
 function renderOnboard() {
   const B = [['content', '맞춤 콘텐츠', '목표 커리어에 맞춘 강의를 매주 골라 드려요'], ['skill', '필요한 스킬', '목표까지 채워야 할 스킬을 보여 드려요'], ['career', '커리어 지도', '스킬 갤럭시에서 성장 경로를 따라가요']];
-  view.innerHTML = authShell(1, `${S.joined ? `<p class="au-joined" role="status">가입이 완료되었어요</p>` : ''}<h1>${NAME}님만의<br>학습을 준비할게요</h1><p class="sub">어떤 커리어를 향해 갈지 하나만 정하면 바로 시작할 수 있어요.</p>
+  view.innerHTML = authShell(1, `${S.joined ? `<p class="au-joined" role="status">가입이 완료되었어요</p>` : ''}<h1>${NAME}님만의<br>학습을 준비할게요</h1><p class="sub">어떤 커리어를 향해 갈지 하나만 정하면 바로 시작할 수 있어요</p>
     <ul class="au-ben">${B.map(([k, t, d]) => `<li><span>${auSym(k)}</span><div><b>${t}</b><small>${d}</small></div></li>`).join('')}</ul>
     <div class="au-row"><button class="btn au-sub" id="later">나중에 하기</button><a class="btn au-go" href="#mycareer">시작하기</a></div>`);
   document.getElementById('later').onclick = () => { S.careers = []; S.fresh = true; S.later = true; S.joined = false; go('building'); };
@@ -3159,7 +3185,7 @@ function renderOnboard() {
 const SUGGEST = ['팀장', '데이터 분석가', '서비스 기획자', '퍼포먼스 마케터', 'HRD 담당자', 'UX 디자이너', 'AI 기획자'];
 function renderMyCareer() {   // V5 4차: 마이커리어는 하나만 고름(사용자 지정, 전에는 최대 3개 + 1·2·3 자리 표시)
   if (S.careers.length > 1) S.careers = S.careers.slice(0, 1);
-  view.innerHTML = authShell(2, `<h1>목표로 할<br>마이커리어를 골라 주세요</h1><p class="sub">고른 커리어에 맞춰 스킬 갤럭시와 추천이 만들어져요.</p>
+  view.innerHTML = authShell(2, `<h1>목표로 할<br>마이커리어를 골라 주세요</h1><p class="sub">고른 커리어에 맞춰 스킬 갤럭시와 추천이 만들어져요</p>
     <label class="srch">${I.search}<input id="cq" placeholder="커리어·직무·스킬로 검색" value="${esc(S.cq || '')}" autocomplete="off"></label><div id="sugg"></div>
     <div class="au-row"><a class="btn au-sub" href="#onboard">이전</a><button class="btn au-go" id="cGo">내 갤럭시 만들기</button></div>`);
   const inp = document.getElementById('cq');
@@ -3338,7 +3364,7 @@ function peekContent(cd) {
   if (f.type === '시리즈') { const eps = srEps(cd), N = eps.length || f.chap;
     return `<div class="pk-media">${thumb(c)}</div>${pkChips(f, c)}<h3 class="pk-t">${esc(c.title)}</h3>
       <p class="pk-meta">총 ${N}편<i></i>${f.dur}</p>
-      <div class="pk-s"><div class="lbl">시리즈 소개</div><p class="pk-txt">${esc(c.cat2)} 업무에서 자주 만나는 장면을 ${N}편으로 나눠 차례로 익히는 시리즈예요.</p></div>
+      <div class="pk-s"><div class="lbl">시리즈 소개</div><p class="pk-txt">${esc(c.cat2)} 업무에서 자주 만나는 장면을 ${N}편으로 나눠 차례로 익히는 시리즈예요</p></div>
       ${pkCore(c)}
       <div class="pk-s"><div class="lbl">시리즈 콘텐츠 <small>${N}편</small></div><div class="pk-eps${N >= 11 ? ' lng' : ''}">${eps.map((e, i) => `<div class="pk-ep-r"><span class="num">${i + 1}편</span><button type="button" class="pk-ep-t" data-peek="c/${e.cd}" title="${esc(e.title)}">${esc(e.title)}</button>${S.auth && use && i < 2 ? `<em>${i ? '학습 중' : '완료'}</em>` : ''}<button type="button" class="pk-ep-go" data-apply>학습하기</button></div>`).join('')}</div></div>
       ${pkComments(cd)}${pkRecs(c, f, cd)}
@@ -3376,7 +3402,7 @@ function peekContent(cd) {
     <div class="pk-s"><div class="lbl">과정 소개</div><p class="pk-txt">「${esc(c.title)}」은(는) ${esc(c.cat3 || c.cat2)} 영역에서 자주 부딪히는 문제를 단계별로 풀어 보는 과정이에요. 개념을 짧게 익히고, 실제 업무 장면에 대입해 보는 실습으로 이어져요.</p></div>
     <div class="pk-s"><div class="lbl lbl-r">커리큘럼<button type="button" class="pk-all" data-curall>전체 펼침</button></div><p class="pk-cur-sum">${curN}개 콘텐츠<i></i>${f.dur}<i></i>온라인${hasExam || hasTask ? `<i></i>${hasExam && hasTask ? '시험 · 과제' : hasExam ? '시험' : '과제'} 포함` : ''}${prog ? `<i></i><b class="num">${curDone} / ${curN}</b> 완료` : ''}</p>
       <div class="pk-cur2">${chapters.map(([t, n], ci) => `<details class="pk-ch"${ci === 0 ? ' open' : ''}><summary><b>${t}</b><small>${n}개${(m => m ? ` · ${durK(m)}` : '')(curItems[ci].reduce((a, x) => a + x.m, 0))}</small>${I.down}</summary><ul>${curItems[ci].map((it, j) => { const k = chapters.slice(0, ci).reduce((a, x) => a + x[1], 0) + j, pv = ci === 0 && j === 0, st = prog ? (k < curDone ? 'done' : k === curDone ? 'ing' : '') : '';
-        return `<li><span class="pk-ci">${CUR_IC[it.ty]}</span><span>${esc(it.nm)}</span><span class="cur-r">${!use && pv ? '<em>미리보기</em>' : ''}${st === 'done' ? '<span class="cur-st done">완료</span>' : ''}${!use && !pv ? `<i class="cur-lk" aria-label="잠김">${ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', 14)}</i>` : ''}<small>${it.m ? `${it.m}분` : it.sl ? `${it.sl}장` : ''}</small></span></li>`; }).join('')}</ul></details>`).join('')}</div></div>
+        return `<li><span class="pk-ci">${CUR_IC[it.ty]}</span><span>${esc(it.nm)}</span><span class="cur-r">${!use && pv ? '<em>미리보기</em>' : ''}${st === 'done' ? '<span class="cur-st done">완료</span>' : ''}<small>${it.m ? `${it.m}분` : it.sl ? `${it.sl}장` : ''}</small></span></li>`; }).join('')}</ul></details>`).join('')}</div></div>
     ${pkTeacher(teacherOf(cd)[1], teacherOf(cd)[2])}
     ${pkBook(c, cd)}
     <div class="pk-s"><div class="lbl">이수증</div><div class="pk-cert">${ic('<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6"/>', 22)}<p><b>발급 조건</b>필수 학습 항목 모두 완료(진도율 100%)</p></div></div>
@@ -3457,7 +3483,7 @@ function peekCareer(k) {
   const c = careerOf(k); if (!c) return '';
   const cs = match([c.k, ...c.pool.slice(0, 4)], 3), mine = S.careers.includes(c.k);
   return `${pkTop({ ico: CIM(34), c: DOMC.career, name: c.k, sub: `커리어 · ${c.fam}`,   // 2026-12-04: 커리어 패널은 머리 오른쪽 핀(즐겨찾기) 없음 — 담기는 아래 [마이커리어로 담기]만(사용자 지정)
-      desc: `${c.pool.slice(0, 3).join(', ')} 같은 스킬로 ${c.fam} 업무를 이끄는 커리어예요.`,
+      desc: `${c.pool.slice(0, 3).join(', ')} 같은 스킬로 ${c.fam} 업무를 이끄는 커리어예요`,
       stats: [['커리어 보유자', `${(hash(c.k) % 5000 + 800).toLocaleString()}명`], ['필요 스킬', `${c.pool.length}개`]] })}
     <div class="pk-s"><div class="lbl">필요 스킬</div><div class="pk-tags">${c.pool.map(x => skTagBtn(x)).join('')}</div></div>
     <div class="pk-s"><div class="lbl">이 커리어에서 많이 학습하는 콘텐츠</div>${cs.map(pkMini).join('')}</div>
@@ -3738,9 +3764,9 @@ const telFmt = d => { const m = d.startsWith('010') || d.length > 10 ? 7 : 6; re
 const telOk = d => /^010\d{8}$/.test(d) || /^01[16789]\d{7,8}$/.test(d);
 /* 칸별 형식 확인(사용자 지정 2026-12-03) → [안내, 바로] — 바로 = 쓸 수 없는 글자라 입력하는 동안 바로 보임, 아니면 칸을 벗어나거나 Enter를 누를 때 보임 */
 const pfRule = (k, v) => {
-  if (k === 'name') { if (/[\p{Extended_Pictographic}\p{Cc}\u200d\ufe0f]/u.test(v)) return ['이름에 사용할 수 없는 문자가 있어요.', 1]; if (!v.trim()) return ['이름을 입력해 주세요.', 0]; }   // 회원정보 정책서 §5 · §9 · §10(사용자 지정 2026-12-04 — 전에는 한글 · 영문만 · 2자 이상): 1~40자(칸에서 40자 넘게는 안 들어감) · 허용 문자 제한 없음(하이픈 · 아포스트로피 · 마침표 · 악센트 · 한자) · 이모지 · 제어문자 · 줄바꿈만 막음 · 공백만 불가 · 중복 · 금칙어 검사 없음
-  if (k === 'phone') { const d = telDig(v); if (!d) return ['휴대폰 번호를 입력해 주세요.', 0]; if (!telOk(d)) return ['올바른 휴대폰 번호 형식이 아니에요.', 0]; }
-  if (k === 'addr' && /[^가-힣A-Za-z0-9\s\-,.#()\/~·]/.test(v)) return ['상세 주소에 사용할 수 없는 문자가 있어요.', 1];
+  if (k === 'name') { if (/[\p{Extended_Pictographic}\p{Cc}\u200d\ufe0f]/u.test(v)) return ['이름에 사용할 수 없는 문자가 있어요', 1]; if (!v.trim()) return ['이름을 입력해 주세요', 0]; }   // 회원정보 정책서 §5 · §9 · §10(사용자 지정 2026-12-04 — 전에는 한글 · 영문만 · 2자 이상): 1~40자(칸에서 40자 넘게는 안 들어감) · 허용 문자 제한 없음(하이픈 · 아포스트로피 · 마침표 · 악센트 · 한자) · 이모지 · 제어문자 · 줄바꿈만 막음 · 공백만 불가 · 중복 · 금칙어 검사 없음
+  if (k === 'phone') { const d = telDig(v); if (!d) return ['휴대폰 번호를 입력해 주세요', 0]; if (!telOk(d)) return ['올바른 휴대폰 번호 형식이 아니에요', 0]; }
+  if (k === 'addr' && /[^가-힣A-Za-z0-9\s\-,.#()\/~·]/.test(v)) return ['상세 주소에 사용할 수 없는 문자가 있어요', 1];
   return null;
 };
 const pfAddrTxt = a => a ? `(${a.zip}) ${a.base}${a.det ? ' ' + a.det : ''}` : '';
@@ -3793,11 +3819,11 @@ function mbJoin(trial = false, shut = true) {   // shut = [닫기](미구독은 
       <span class="mb-pn">${q.nm} 멤버십<small>${k === 'y' ? `<em>${MB_OFF}% 할인</em> · ` : ''}${q.cyc} 자동 결제</small></span><span class="mb-pp"><b>${won(q.won)}</b> / ${q.per}</span></button>`; };
   return `<div class="mb-pane mb-two" id="mbJoin"><div class="mb-col"><h3 class="mb-h3" id="mbPickT">멤버십 선택</h3>
       <div class="mb-plans" role="radiogroup" aria-labelledby="mbPickT">${plan('m')}${plan('y')}</div>
-      <p class="mb-info">신용·체크카드로 정기결제되고, 언제든 해지할 수 있어요.</p>
+      <p class="mb-info">신용·체크카드로 정기결제되고, 언제든 해지할 수 있어요</p>
       ${trial ? '<p class="mb-info warn">지금 가입하면 무료체험이 끝나요. 남은 체험 기간은 사라져요.</p>' : ''}</div>
     <div class="mb-col">${M.fail ? '<div class="mb-fail" role="alert"><b>결제에 실패했어요. 다시 시도해 주세요.</b><span>카드 한도가 부족해요. 다른 카드로 결제하거나 카드사에 문의해 주세요.</span></div>' : ''}
       ${mbAgree()}${MB_MINOR}
-      <div class="mb-pact">${shut ? '<button type="button" class="btn line sm" data-mb="close">닫기</button>' : ''}<button type="button" class="btn ink sm" data-mb="pay"${ok && !M.busy ? '' : ' disabled'}${M.busy ? ' aria-busy="true"' : ''}>${M.busy ? mbSpin('결제 중이에요.') : `${won(p.won)} 결제하기`}</button></div>
+      <div class="mb-pact">${shut ? '<button type="button" class="btn line sm" data-mb="close">닫기</button>' : ''}<button type="button" class="btn ink sm" data-mb="pay"${ok && !M.busy ? '' : ' disabled'}${M.busy ? ' aria-busy="true"' : ''}>${M.busy ? mbSpin('결제 중이에요') : `${won(p.won)} 결제하기`}</button></div>
       ${ok || M.busy ? '' : '<p class="mb-why r">필수 약관에 동의해야 멤버십을 시작할 수 있어요</p>'}</div></div>`;
 }
 /* 멤버십 변경(카드 안에서 펼침) — 월간 → 연간: 바로 · 차액 결제 / 연간 → 월간: 연간 만료일에 바뀜 · 지금 결제 없음(변경 예약) */
@@ -3809,7 +3835,7 @@ function mbChg() {
       <div><dt>지금 낼 금액</dt><dd><b${up ? ' class="mb-amt"' : ''}>${up ? `차액 ${won(diff)}` : '없음'}</b></dd></div></dl>
     <p class="mb-info">${up ? '지금 차액이 결제되고 바로 연간 멤버십으로 바뀌어요.<br>오늘 안에는 변경을 취소하고 월간으로 되돌릴 수 있어요.' : '만료일까지는 연간 혜택이 그대로 유지돼요.<br>만료일에 월 요금이 결제되면서 월간 멤버십으로 바뀌어요.<br>만료일 전까지 예약을 취소할 수 있어요.'}</p></div>
     <div class="mb-col">${mbAgree()}${MB_MINOR}
-    <div class="mb-pact"><button type="button" class="btn line sm" data-mb="close">닫기</button><button type="button" class="btn ink sm" data-mb="chg"${ok && !M.busy ? '' : ' disabled'}>${M.busy ? mbSpin('결제 중이에요.') : up ? `${won(diff)} 결제하기` : '변경 예약하기'}</button></div>
+    <div class="mb-pact"><button type="button" class="btn line sm" data-mb="close">닫기</button><button type="button" class="btn ink sm" data-mb="chg"${ok && !M.busy ? '' : ' disabled'}>${M.busy ? mbSpin('결제 중이에요') : up ? `${won(diff)} 결제하기` : '변경 예약하기'}</button></div>
     ${ok || M.busy ? '' : '<p class="mb-why r">필수 약관에 동의해야 멤버십을 바꿀 수 있어요</p>'}</div></div>`;
 }
 /* 정기결제 해지 = 따로 페이지(#profile/quit — 사용자 지정 2026-12-03, 전에는 카드 안에서 펼침). 폭은 알림 목록과 같은 .msg, 해지 내용만:
@@ -3820,7 +3846,7 @@ function renderMbQuit() {
     <h1>정기결제를 해지할까요?</h1>
     <p class="mbq-d">해지해도 멤버십 만료일까지 이용할 수 있어요. 학습 내역·스킬 데이터는 그대로 유지돼요.</p>
     <dl class="mb-sum mbq-sum"><div><dt>멤버십</dt><dd><b>${mbName(M.plan)}</b><span>${won(p.won)} / ${p.per}</span></dd></div><div><dt>이용 가능일</dt><dd><b>${M.end}까지</b></dd></div></dl>
-    ${M.rsv ? '<p class="mb-info warn mbq-w">해지하면 월간 멤버십 변경 예약도 함께 취소돼요.</p>' : ''}
+    ${M.rsv ? '<p class="mb-info warn mbq-w">해지하면 월간 멤버십 변경 예약도 함께 취소돼요</p>' : ''}
     <div class="mb-fs mbq-fs"><p class="mb-l" id="mbWhyT">해지 사유 <small>선택</small></p><div class="mb-whys" role="radiogroup" aria-labelledby="mbWhyT">${MB_WHY.map((t, i) => `<button type="button" class="mb-ro${M.why === i ? ' on' : ''}" role="radio" aria-checked="${M.why === i}" data-mb="why:${i}"><i class="mb-rd" aria-hidden="true"></i>${t}</button>`).join('')}</div></div>
     <label class="mb-fs mbq-fs"><span class="mb-l">상세 의견 <small>선택</small></span><textarea class="mb-ta" data-mbopn maxlength="500" rows="4" placeholder="서비스를 더 낫게 만드는 데 참고할게요">${esc(M.opn)}</textarea></label>
     <div class="mbq-act"><button type="button" class="btn line" data-mb="close">해지 안 함</button><button type="button" class="btn ink" data-mb="quit">해지하기</button></div></article>`;
@@ -3833,7 +3859,7 @@ function renderMbQuit() {
    ③ 탈퇴 완료(#bye) = 자동 로그아웃 + 완료 안내 「탈퇴를 마쳤어요」 + [홈으로 가기]
    웹 결제만 다룸(앱 스토어 결제 안내 · 버튼은 앱 화면 몫). [구매내역으로 이동] = V5에는 구매내역 화면이 없어 멤버십 탭 「결제내역」 창(이용내역 결제내역 보기와 같은 것) */
 const LV_WHY = ['자주 이용하지 않아서', '원하는 콘텐츠가 없어서', '다른 서비스를 이용할 예정이어서', '개인정보 보호를 위해', '기타'];
-const LV_CHK = ['학습이력·진도율, 스킬포인트·스킬 데이터가 삭제돼요.', '수강확인서·오픈배지, 마이클래스 데이터가 삭제돼요.', '결제·거래 기록은 관련 법령에 따라 일정 기간 보관돼요.'];
+const LV_CHK = ['학습이력·진도율, 스킬포인트·스킬 데이터가 삭제돼요', '수강확인서·오픈배지, 마이클래스 데이터가 삭제돼요', '결제·거래 기록은 관련 법령에 따라 일정 기간 보관돼요'];
 const LV_SNS = ['카카오', '네이버', '애플', '구글'];
 const lvFresh = (o = {}) => Object.assign({ why: null, opn: '', pw: '', err: '', sns: LV_SNS.includes(lgLast()), hold: '', d7: false }, o);   // sns = 소셜 전용 계정(마지막 로그인 수단으로 봄) · hold = 환불 진행 중(refund) / 결제 결과 확인 중(paying) · d7 = 연간 결제 후 7일 이내
 const lvBlock = () => {   // 정책서 §4-1 · §4-5 — 겹치면 위에서부터 먼저 걸리는 하나
@@ -3846,10 +3872,10 @@ const lvBlock = () => {   // 정책서 §4-1 · §4-5 — 겹치면 위에서부
   return '';
 };
 const LV_BLK = {   // 정책서 §6 문구 그대로 — [제목(첫 문장), 설명, 다음 행동(ms = 멤버십 구독 관리 · buy = 구매내역 · cs = 고객행복센터)]
-  sub: ['구독 중에는 탈퇴할 수 없어요', '멤버십을 해지한 뒤 다시 시도해 주세요.', 'ms'],
-  pay: ['결제 확인이 필요한 구독이에요', '결제 수단을 확인해 해지하거나, 구독이 만료된 뒤 탈퇴할 수 있어요.', 'ms'],
+  sub: ['구독 중에는 탈퇴할 수 없어요', '멤버십을 해지한 뒤 다시 시도해 주세요', 'ms'],
+  pay: ['결제 확인이 필요한 구독이에요', '결제 수단을 확인해 해지하거나, 구독이 만료된 뒤 탈퇴할 수 있어요', 'ms'],
   refund: ['진행 중인 환불이 끝난 뒤 탈퇴할 수 있어요', '', 'buy'],
-  paying: ['진행 중인 결제가 확인된 뒤 탈퇴할 수 있어요', '하루가 지나도 계속되면 고객행복센터로 문의해 주세요.', 'buy'],
+  paying: ['진행 중인 결제가 확인된 뒤 탈퇴할 수 있어요', '하루가 지나도 계속되면 고객행복센터로 문의해 주세요', 'buy'],
   mq: ['월간 멤버십 이용 중에는 탈퇴할 수 없어요', end => `${end}에 구독 기간이 끝나요. 그 뒤에 탈퇴할 수 있어요.`, 'ms'],
   yq: ['연간 멤버십 이용 중에는 탈퇴할 수 없어요', '남은 기간 환불을 신청하고 환불이 완료되면 멤버십이 끝나 탈퇴할 수 있어요. 환불할 금액이 없으면 멤버십이 끝난 뒤 탈퇴할 수 있어요.', 'buy'],
   yq7: ['연간 멤버십 이용 중에는 탈퇴할 수 없어요', '결제 후 7일 이내라 남은 기간 환불은 고객행복센터로 문의해 주세요. 환불이 완료되면 멤버십이 끝나 탈퇴할 수 있어요.', 'cs'],
@@ -3875,12 +3901,12 @@ function renderLeave() {
       <div class="mbq-act"><a class="btn line" href="#profile">취소</a>${LV_GO[nx]}</div></article>`;
     return;
   }
-  const id = L.sns ? '' : `<div class="mb-fs mbq-fs lvq-id"><p class="mb-l" id="lvIdT">본인 확인</p><p class="lvq-idd" id="lvIdD">탈퇴하려면 비밀번호를 한 번 더 입력해 주세요.</p>
+  const id = L.sns ? '' : `<div class="mb-fs mbq-fs lvq-id"><p class="mb-l" id="lvIdT">본인 확인</p><p class="lvq-idd" id="lvIdD">탈퇴하려면 비밀번호를 한 번 더 입력해 주세요</p>
       <div class="lg-f cur lg-pw lvq-pw${L.err ? ' err' : ''}"><small id="lvPwLab">비밀번호</small><div class="lg-nrow"><input data-lvpw type="password" maxlength="32" autocomplete="current-password" aria-labelledby="lvIdT lvPwLab" aria-describedby="lvIdD lvPwErr" placeholder="비밀번호" value="${esc(L.pw)}"><button type="button" class="lg-eye" data-lveye aria-label="비밀번호 보기" aria-pressed="false">${LG_EYE[0]}</button><button type="button" class="lg-clr" data-lvclr aria-label="비밀번호 지우기"${L.pw ? '' : ' hidden'}>${LG_CLR}</button></div><span class="lg-err" id="lvPwErr" role="alert"${L.err ? '' : ' hidden'}>${L.err}</span></div></div>`;
   view.innerHTML = `<article class="msg mbq lvq">${back}
     <h1>회원 탈퇴할까요?</h1>
-    <p class="mbq-d">탈퇴하면 이 계정으로 다시 로그인할 수 없어요.</p>
-    <section class="lvq-chk" aria-labelledby="lvChkT"><p class="lvq-ct" id="lvChkT">탈퇴 전 아래 내용을 꼭 확인해요.</p><ul>${LV_CHK.map(t => `<li>${t}</li>`).join('')}</ul></section>
+    <p class="mbq-d">탈퇴하면 이 계정으로 다시 로그인할 수 없어요</p>
+    <section class="lvq-chk" aria-labelledby="lvChkT"><p class="lvq-ct" id="lvChkT">탈퇴 전 아래 내용을 꼭 확인해요</p><ul>${LV_CHK.map(t => `<li>${t}</li>`).join('')}</ul></section>
     <div class="mb-fs mbq-fs"><p class="mb-l" id="lvWhyT">탈퇴 사유</p><div class="mb-whys" role="radiogroup" aria-labelledby="lvWhyT">${LV_WHY.map((t, i) => `<button type="button" class="mb-ro${L.why === i ? ' on' : ''}" role="radio" aria-checked="${L.why === i}" data-lvwhy="${i}"><i class="mb-rd" aria-hidden="true"></i>${t}</button>`).join('')}</div></div>
     <label class="mb-fs mbq-fs"><span class="mb-l">상세 의견 <small>선택</small></span><span class="lvq-ta"><textarea class="mb-ta" data-lvopn maxlength="500" rows="4" placeholder="서비스를 더 낫게 만드는 데 참고할게요" aria-describedby="lvCnt">${esc(L.opn)}</textarea><small class="lvq-cnt" id="lvCnt">${L.opn.length}/500</small></span></label>
     ${id}
@@ -3899,7 +3925,7 @@ function lvOut() {   // 탈퇴 확정 = 계정 삭제 · 자동 로그아웃(정
 function lvConfirm() {   // 최종 확인 모달(정책서 §2 · §6) — [탈퇴하기]를 누르면 처리 중(중복 차단) → 탈퇴 완료
   const o = document.createElement('div'); o.className = 'flt-ov';
   o.innerHTML = `<div class="flt rs-nf lv-x" role="alertdialog" aria-modal="true" aria-labelledby="lvXT" aria-describedby="lvXD">
-    <div class="rs-nf-b"><h2 id="lvXT">탈퇴할까요?</h2><p id="lvXD">탈퇴하면 프로필과 그동안 작성한 댓글·후기가 모두 삭제되고, 삭제된 정보는 되돌릴 수 없어요.</p></div>
+    <div class="rs-nf-b"><h2 id="lvXT">탈퇴할까요?</h2><p id="lvXD">탈퇴하면 프로필과 그동안 작성한 댓글·후기가 모두 삭제되고, 삭제된 정보는 되돌릴 수 없어요</p></div>
     <footer class="flt-f"><button type="button" class="btn line" data-lvxno>취소</button><button type="button" class="btn ink" data-lvxok>탈퇴하기</button></footer></div>`;
   document.body.appendChild(o); document.body.classList.add('flt-lock');
   let busy = false;
@@ -3918,7 +3944,7 @@ function renderBye() {   // 탈퇴 완료 안내(정책서 §6 「탈퇴를 마�
   if (!S.bye) return go('guest');
   S.auth = false;
   view.innerHTML = `<article class="msg mbq lvq lvq-done"><span class="lvq-ic" aria-hidden="true">${ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 28)}</span>
-    <h1>탈퇴를 마쳤어요</h1><p class="mbq-d">계정과 데이터를 삭제했어요.</p>
+    <h1>탈퇴를 마쳤어요</h1><p class="mbq-d">계정과 데이터를 삭제했어요</p>
     <div class="mbq-act"><button type="button" class="btn ink" data-lvhome>홈으로 가기</button></div></article>`;
 }
 document.addEventListener('input', e => {
@@ -3934,7 +3960,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-lvclr]')) { const inp = document.querySelector('[data-lvpw]'); inp.value = ''; S.lv.pw = ''; e.target.closest('[data-lvclr]').hidden = true; lvPwErr(''); lvSync(); inp.focus(); return; }
   if (e.target.closest('[data-lvgo]')) {
     const L = S.lv; if (!lvReady(L)) return;
-    if (!L.sns && !lgPwOk(L.pw)) { lvPwErr('비밀번호가 올바르지 않아요.'); const i = document.querySelector('[data-lvpw]'); if (i) i.focus(); return; }   // 동작 메모: 로그인과 같이 가입 규칙(영문 · 숫자 8자 이상)에 맞으면 맞는 비밀번호로 봄
+    if (!L.sns && !lgPwOk(L.pw)) { lvPwErr('비밀번호가 올바르지 않아요'); const i = document.querySelector('[data-lvpw]'); if (i) i.focus(); return; }   // 동작 메모: 로그인과 같이 가입 규칙(영문 · 숫자 8자 이상)에 맞으면 맞는 비밀번호로 봄
     return lvConfirm();
   }
   if (e.target.closest('[data-lvms]')) { S.lv = null; S.pfTab = 'ms'; S.pfEdit = null; return go('profile'); }
@@ -3950,18 +3976,19 @@ document.addEventListener('click', e => {
 const pfSns = () => S.pfSns ?? LV_SNS.includes(lgLast());   // 소셜 전용 계정(마지막 로그인 수단으로 봄 — 회원 탈퇴와 같은 기준)
 const pwFresh = (o = {}) => Object.assign({ cur: '', np: '', np2: '', err: {}, busy: false }, o);
 const pwReady = P => !!P.cur && lgPwOk(P.np) && P.np === P.np2;
-const PW_RULES = [['mix', '영문, 숫자를 포함해요.', P => /[A-Za-z]/.test(P.np) && /\d/.test(P.np)], ['len', '8자 이상 32자 이하로 입력해요.', P => P.np.length >= 8 && P.np.length <= 32], ['diff', '이전에 사용한 비밀번호와 다르게 설정해요.', P => !!P.np && P.np !== P.cur]];   // 기존안 문구(사용자 지정 2026-12-04) — 칸마다 따로 체크
-const pwRuleSync = () => PW_RULES.forEach(([k, , ok]) => document.querySelector(`#pwRule [data-r="${k}"]`)?.classList.toggle('ok', ok(S.pw)));
-const PW_SAME = '현재 비밀번호와 같아요. 다른 비밀번호로 만들어 주세요.', PW_BAD = '비밀번호가 올바르지 않아요.', PW_MIS = '비밀번호가 일치하지 않아요.';
+/* 새 비밀번호 조건 = 칸 아래 회색 안내 한 줄 + 틀릴 때만 빨간 오류(2026-12-05 사용자 지정 — 확인 칸 아래 체크 목록 3줄 대신, A안). 오류는 칸을 벗어날 때 처음 보이고, 그 뒤로는 입력할 때마다 다시 판단 */
+const PW_HINT = PW_HINT_DIFF;
+const pwNpMsg = P => pwRuleMsg(P.np) || (P.np && P.np === P.cur ? PW_SAME : '');
+const PW_SAME = '현재 비밀번호와 같아요. 다른 비밀번호로 만들어 주세요.', PW_BAD = '비밀번호가 올바르지 않아요', PW_MIS = '비밀번호가 일치하지 않아요';
 function renderPw() {
   const P = S.pw || (S.pw = pwFresh());
   const fld = (k, lab, ac, extra = '') => `<div class="lg-f cur lg-pw pwc-f${P.err[k] ? ' err' : ''}" data-pwf="${k}"><small id="pwLab-${k}">${lab}</small><div class="lg-nrow"><input data-pwc="${k}" type="password" maxlength="32" autocomplete="${ac}" aria-labelledby="pwLab-${k}" aria-describedby="${k === 'np' ? 'pwRule ' : ''}pwErr-${k}" placeholder="${lab}" value="${esc(P[k])}"><button type="button" class="lg-eye" data-pweye aria-label="비밀번호 보기" aria-pressed="false">${LG_EYE[0]}</button><button type="button" class="lg-clr" data-pwclr aria-label="${lab} 지우기"${P[k] ? '' : ' hidden'}>${LG_CLR}</button></div>${extra}<span class="lg-err" id="pwErr-${k}" role="alert"${P.err[k] ? '' : ' hidden'}>${P.err[k] || ''}</span></div>`;
   view.innerHTML = `<article class="msg mbq pwc"><a class="msg-back" href="#profile">${I.left}<span>회원정보</span></a>
     <h1>비밀번호 변경</h1>
-    <p class="mbq-d"><b>${esc(NAME)}</b>님, 새 비밀번호를 만들어요.<br>변경 후에는 새 비밀번호로 로그인할 수 있어요.</p>
+    <p class="mbq-d"><b>${esc(NAME)}</b> 님, 새 비밀번호를 만들어요.<br>변경 후에는 새 비밀번호로 로그인할 수 있어요.</p>
     <p class="pwc-at">마지막 변경 ${S.me.pwAt}</p>
     <div class="lg-fs">${fld('cur', '현재 비밀번호', 'current-password')}</div>
-    <div class="lg-fs pwc-new">${fld('np', '새 비밀번호', 'new-password')}${fld('np2', '새 비밀번호 확인', 'new-password')}<ul class="pwc-rules" id="pwRule">${PW_RULES.map(([k, t, ok]) => `<li class="lg-rule${ok(P) ? ' ok' : ''}" data-r="${k}">${ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 16)}${t}</li>`).join('')}</ul></div>
+    <div class="lg-fs pwc-new">${fld('np', '새 비밀번호', 'new-password', `<p class="pwc-hint" id="pwRule">${PW_HINT}</p>`)}${fld('np2', '새 비밀번호 확인', 'new-password')}</div>
     <div class="mbq-act"><a class="btn line" href="#profile">취소</a><button type="button" class="btn ink" data-pwgo${pwReady(P) && !P.busy ? '' : ' disabled'}>비밀번호 변경</button></div></article>`;
 }
 function pwErr(k, m) {   // 칸 아래 오류 — 다시 입력하면 지움
@@ -3976,12 +4003,12 @@ document.addEventListener('input', e => {
   if (/\s/.test(inp.value)) inp.value = inp.value.replace(/\s/g, '');   // 공백은 쓸 수 없음
   P[k] = inp.value; const c = inp.parentElement.querySelector('[data-pwclr]'); if (c) c.hidden = !inp.value;
   if (k === 'cur' && P.err.cur) pwErr('cur', '');
-  if (k === 'np' && P.err.np) pwErr('np', '');
-  if (k !== 'np2') pwRuleSync();
+  if (k === 'np' && P.err.np) pwErr('np', pwNpMsg(P));   // 한 번 오류가 난 뒤에는 입력하며 바로 다시 판단(맞으면 사라짐)
+  if (k === 'cur' && P.err.np === PW_SAME) pwErr('np', pwNpMsg(P));
   if (k !== 'cur') pwErr('np2', pwMis() ? PW_MIS : '');
   pwSync();
 });
-document.addEventListener('focusout', e => { if (e.target.matches?.('[data-pwc="np2"]') && S.pw) pwErr('np2', pwMis(true) ? PW_MIS : ''); });
+document.addEventListener('focusout', e => { if (e.target.matches?.('[data-pwc="np2"]') && S.pw) pwErr('np2', pwMis(true) ? PW_MIS : ''); if (e.target.matches?.('[data-pwc="np"]') && S.pw) pwErr('np', pwNpMsg(S.pw)); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-pwc]')) { e.preventDefault(); const g = document.querySelector('[data-pwgo]'); if (g && !g.disabled) g.click(); } });
 document.addEventListener('click', e => {
   if (!S.pw || !e.target.closest('.pwc')) return;
@@ -4013,16 +4040,16 @@ function mbCard() {
   let h;
   if (M.st === 'none') h = top('', '이용 중인 멤버십이 없어요', `월 ${won(MB_P.m.won)}부터 마이크로러닝을 무제한으로 학습할 수 있어요`) + mbJoin(false, false);   // 미구독 = 가입 창을 펼친 모습이 기본(사용자 지정 2026-12-03 — 버튼만 있으면 어색해서)
   else if (M.st === 'exp') h = top(mbBd('off', '구독 만료'), mbName(M.plan), '', rows([['만료일', M.end]]))
-    + (M.open === 'join' ? mbJoin() : note('이용 중인 멤버십이 없어요.<small>다시 시작하면 멈춘 곳부터 이어서 볼 수 있어요.</small>', '<button type="button" class="btn ink sm" data-mb="open:join">멤버십 다시 시작하기</button>'));
+    + (M.open === 'join' ? mbJoin() : note('이용 중인 멤버십이 없어요<small>다시 시작하면 멈춘 곳부터 이어서 볼 수 있어요</small>', '<button type="button" class="btn ink sm" data-mb="open:join">멤버십 다시 시작하기</button>'));
   else if (M.st === 'trial') h = top(mbBd('trial', '무료체험 중'), '무료체험', `${M.end}까지 이용할 수 있어요`, `<span class="mb-dd">D-${M.dday}</span>`)
     + (M.open === 'join' ? mbJoin(true) : '<div class="mb-act"><button type="button" class="btn ink sm" data-mb="open:join">멤버십 가입하기</button></div>');
   else {
     const bd = M.st === 'pay' ? mbBd('pay', '결제 확인 필요') : M.st === 'quit' ? mbBd('blue', '해지예약') : mbBd('on', '구독중') + (M.rsv ? mbBd('blue', '변경예약') : '');
     h = top(bd, mbName(M.plan), `${won(p.won)} / ${p.per}`, rows([M.st === 'pay' ? ['서비스 이용 가능일', M.end] : M.st === 'quit' ? ['이용 가능일', M.end] : ['다음 결제일', M.next]]));   // 날짜 = 위 줄 오른쪽(사용자 지정 2026-12-04 — 오른쪽 빈 공간 활용, 카드 한 줄 줄어듦)
     if (M.st === 'pay') h += note(`결제가 되지 않았어요. ${M.end}까지 이용할 수 있어요. 결제 수단을 확인해 주세요.<small>${M.tries}</small>`, '<button type="button" class="btn ink sm" data-mb="card">결제 수단 확인</button>', 'warn');
-    else if (M.st === 'quit') h += M.ask === 'unquit' ? ask('해지 예약을 취소할까요?', '아니요', '해지 예약 취소', 'unquit') : note('다음 결제일부터 결제되지 않아요.<small>이용 가능일까지 혜택은 그대로 유지돼요.</small>', '<button type="button" class="btn line sm" data-mb="ask:unquit">해지 예약 취소</button>');
-    else if (M.rsv) h += note('연간 멤버십 만료일에 월간 멤버십으로 바뀌어요.', '<button type="button" class="btn line sm" data-mb="unrsv">예약 취소</button>');
-    else if (M.up) h += M.ask === 'undo' ? ask('변경을 취소하고 월간으로 되돌릴까요?<small>결제한 차액은 환불돼요.</small>', '아니요', '월간으로 되돌리기', 'undo') : note('오늘 안에는 변경을 취소하고 월간으로 되돌릴 수 있어요.', '<button type="button" class="btn line sm" data-mb="ask:undo">변경 취소</button>');
+    else if (M.st === 'quit') h += M.ask === 'unquit' ? ask('해지 예약을 취소할까요?', '아니요', '해지 예약 취소', 'unquit') : note('다음 결제일부터 결제되지 않아요<small>이용 가능일까지 혜택은 그대로 유지돼요</small>', '<button type="button" class="btn line sm" data-mb="ask:unquit">해지 예약 취소</button>');
+    else if (M.rsv) h += note('연간 멤버십 만료일에 월간 멤버십으로 바뀌어요', '<button type="button" class="btn line sm" data-mb="unrsv">예약 취소</button>');
+    else if (M.up) h += M.ask === 'undo' ? ask('변경을 취소하고 월간으로 되돌릴까요?<small>결제한 차액은 환불돼요</small>', '아니요', '월간으로 되돌리기', 'undo') : note('오늘 안에는 변경을 취소하고 월간으로 되돌릴 수 있어요', '<button type="button" class="btn line sm" data-mb="ask:undo">변경 취소</button>');
     if (M.st !== 'quit') h += M.open === 'chg' ? mbChg()
       : `<div class="mb-act">${M.st === 'on' && !M.rsv && !M.up ? '<button type="button" class="btn line sm" data-mb="open:chg">멤버십 변경</button>' : ''}<button type="button" class="pf-txt mb-quit" data-mb="open:quit">정기결제 해지</button></div>`;
   }
@@ -4047,7 +4074,7 @@ const MB_OT = [
 const mbOt = o => S.mb.otFail.includes(o.k) ? mbOtErr(o) : `<article class="mb-ot hp-${o.k}"><header class="mb-oh"><span class="hp-logo">${HUNET_MARK}</span><b>${o.nm}</b>${o.st === 'on' ? mbBd('on', '구독중') : mbBd('off', '미구독')}</header>
   <p class="mb-ocp">${o.st === 'on' ? o.plan : o.cp}</p>${o.st === 'on' ? '<p class="mb-ol">이용 중인 혜택</p>' : ''}
   <ul class="mb-oben">${o.ben.map(t => `<li>${t}</li>`).join('')}</ul>
-  <div class="mb-ofo">${o.st === 'on' ? `<small>가입·변경·해지는 ${o.nm}에서 관리해요.</small>` : ''}<a class="btn line sm" href="${o.url}" target="_blank" rel="noopener">${o.nm} ${o.st === 'on' ? '바로가기' : '알아보기'}${I.out}</a></div></article>`;   // 버튼은 두 카드 모두 맨 아래(관리 안내는 버튼 위)
+  <div class="mb-ofo">${o.st === 'on' ? `<small>가입·변경·해지는 ${o.nm}에서 관리해요</small>` : ''}<a class="btn line sm" href="${o.url}" target="_blank" rel="noopener">${o.nm} ${o.st === 'on' ? '바로가기' : '알아보기'}${I.out}</a></div></article>`;   // 버튼은 두 카드 모두 맨 아래(관리 안내는 버튼 위)
 /* 다른 휴넷 멤버십 상태 조회 실패(정책서 §9 · §12 로딩 · 조회 실패) — 그 카드에만 「상태를 불러오지 못했어요」 + [다시 시도], 다른 카드는 그대로. 다시 시도 = 불러오는 동안 버튼 잠금 → 성공하면 원래 카드 */
 const mbOtErr = o => { const busy = S.mb.otBusy === o.k;
   return `<article class="mb-ot hp-${o.k} err"><header class="mb-oh"><span class="hp-logo">${HUNET_MARK}</span><b>${o.nm}</b></header>
@@ -4081,7 +4108,7 @@ function mbPG(mode) {
   o.innerHTML = `<div class="flt pg" role="dialog" aria-modal="true" aria-labelledby="pgT"><div class="pg-h"><b id="pgT">${join ? '카드 결제' : '카드 등록'}</b><span>신용·체크카드</span></div>
     <div class="pg-b"><dl class="pg-sum">${sum}</dl><p class="pg-l" id="pgCT">카드사 선택</p>
       <div class="pg-cards" role="radiogroup" aria-labelledby="pgCT">${PG_CARDS.map((n, i) => `<button type="button" role="radio" aria-checked="${!i}" class="${i ? '' : 'on'}" data-pgc>${n}</button>`).join('')}</div>
-      <p class="pg-note">카드사 인증을 마치면 ${join ? '결제가' : '등록이'} 끝나요.</p></div>
+      <p class="pg-note">카드사 인증을 마치면 ${join ? '결제가' : '등록이'} 끝나요</p></div>
     <footer class="flt-f"><button type="button" class="btn line" data-pgx>취소</button><button type="button" class="btn ink" data-pgok>${join ? `${won(p.won)} 결제하기` : '카드 등록하기'}</button></footer></div>`;
   document.body.appendChild(o); document.body.classList.add('flt-lock'); M.pg = mode;
   const key = e => { if (e.key !== 'Tab') return; const f = [...o.querySelectorAll('button:not([disabled])')], a = f[0], z = f[f.length - 1];
@@ -4089,7 +4116,7 @@ function mbPG(mode) {
   const close = () => { M.pg = null; o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key); };
   o.querySelector('.pg-cards').onclick = e => { const b = e.target.closest('[data-pgc]'); if (!b) return; o.querySelectorAll('[data-pgc]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); }); };
   o.querySelector('[data-pgx]').onclick = () => { close(); M.busy = false; mbRe(join ? '[data-mb="pay"]' : '[data-mb="card"]'); };
-  o.querySelector('[data-pgok]').onclick = e => { const b = e.currentTarget, cn = o.querySelector('[data-pgc].on').textContent; b.disabled = true; o.querySelector('[data-pgx]').disabled = true; b.innerHTML = mbSpin(join || mode === 'retry' ? '결제 중이에요.' : '등록 중이에요.');
+  o.querySelector('[data-pgok]').onclick = e => { const b = e.currentTarget, cn = o.querySelector('[data-pgc].on').textContent; b.disabled = true; o.querySelector('[data-pgx]').disabled = true; b.innerHTML = mbSpin(join || mode === 'retry' ? '결제 중이에요' : '등록 중이에요');
     setTimeout(() => { close(); mbPGDone(mode, cn); }, 900); };
   document.addEventListener('keydown', key);
   requestAnimationFrame(() => o.querySelector('[data-pgok]').focus());
@@ -4235,7 +4262,7 @@ function renderProfile(arg) {
       <input type="file" id="pfFile" accept="image/*" hidden>
     </section>
     <h2 class="pf-sub">기본 정보</h2>
-    <div class="pf-grid"><div class="pf-tile ro pf-id"><span class="pf-l">아이디</span><b class="pf-val">${esc(S.me.email)}</b>${pfSns() ? `<span class="pf-nopw">${esc(lgLast() || '소셜 계정')}로 가입한 계정이라 비밀번호가 없어요.</span>` : '<a class="pf-pwb" href="#profile/pw">비밀번호 변경</a>'}</div>${PF_F.map(tile).join('')}</div>
+    <div class="pf-grid"><div class="pf-tile ro pf-id"><span class="pf-l">아이디</span><b class="pf-val">${esc(S.me.email)}</b>${pfSns() ? `<span class="pf-nopw">${(w => `${esc(w)}${(w.charCodeAt(w.length - 1) - 0xAC00) % 28 === 8 ? '로' : josa(w, '으로', '로')}`)(lgLast() || '소셜 계정')} 가입한 계정이라 비밀번호가 없어요.</span>` : '<a class="pf-pwb" href="#profile/pw">비밀번호 변경</a>'}</div>${PF_F.map(tile).join('')}</div>
     <h2 class="pf-sub">계정</h2>
     <div class="pf-grid">${PF_ACC.map(([k, l, v]) => `<div class="pf-tile ro"><span class="pf-l">${l}</span>${k === 'pw' ? `<span class="pf-val sub">${v}</span>` : `<b class="pf-val">${v}</b>`}</div>`).join('')}</div>
     <div class="pf-out">${logoutBtn}<button class="pf-txt" data-pfout>회원 탈퇴</button></div>`;   // 109차: 설정 항목은 설정 화면(#settings)으로 옮김
@@ -4269,9 +4296,9 @@ function pfAddrModal(q = '') {
   const draw = () => {
     const R = PC.res;
     out.innerHTML = R === null
-      ? `<div class="pc-tip"><b>tip</b><p>아래와 같은 조합으로 검색하면 더 정확한 결과를 찾을 수 있어요.</p><dl><dt>도로명 + 건물번호</dt><dd>예) 디지털로 300, 판교역로 235</dd><dt>지역명(동 · 리) + 번지</dt><dd>예) 구로동 123-4, 삼평동 681</dd></dl></div>`
+      ? `<div class="pc-tip"><b>tip</b><p>아래와 같은 조합으로 검색하면 더 정확한 결과를 찾을 수 있어요</p><dl><dt>도로명 + 건물번호</dt><dd>예) 디지털로 300, 판교역로 235</dd><dt>지역명(동 · 리) + 번지</dt><dd>예) 구로동 123-4, 삼평동 681</dd></dl></div>`
       : R.length ? `<p class="pc-n">검색 결과 <b>${R.length}</b>건</p><ul class="pc-l">${R.map((r, i) => `<li><button type="button" data-pcpick="${i}"><span class="pc-zip">${r[0]}</span><span class="pc-a"><em>도로명</em>${esc(r[1])}</span><span class="pc-a j"><em>지번</em>${esc(r[2])}</span></button></li>`).join('')}</ul>`
-      : pfNorm(PC.q).length < 2 ? '<p class="pc-none">검색어를 2자 이상 입력해 주세요.</p>' : NORES('sm');   // 결과 없음 = 어디서나 같은 안내(V5 4차)
+      : pfNorm(PC.q).length < 2 ? '<p class="pc-none">검색어를 2자 이상 입력해 주세요</p>' : NORES('sm');   // 결과 없음 = 어디서나 같은 안내(V5 4차)
   };
   const run = () => { PC.q = inp.value.trim(); PC.res = PC.q ? pfFind(PC.q) : null; draw(); };
   const key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
@@ -4299,7 +4326,7 @@ function pfBind() {   // 그린 뒤 입력 칸 연결 · 포커스
       cnt.textContent = `${v.length}/10`;
       const m = kept !== raw ? '닉네임에 사용할 수 없는 문자가 있어요. (한글·영문·숫자만)' : lgNickMsg(v);
       sv.disabled = !!m || v === NAME;
-      if (m) set(m, 'bad'); else if (v === NAME) set(PF_NICK_RULE, ''); else set('사용할 수 있는 닉네임이에요.', 'ok');
+      if (m) set(m, 'bad'); else if (v === NAME) set(PF_NICK_RULE, ''); else set('사용할 수 있는 닉네임이에요', 'ok');
     };
     nk.oninput = e => { if (e.isComposing) { cnt.textContent = `${Math.min(nk.value.length, 10)}/10`; return; } check(); };
     nk.addEventListener('compositionend', check);
@@ -4327,7 +4354,7 @@ function pfBind() {   // 그린 뒤 입력 칸 연결 · 포커스
     if (k === 'phone') {   // 숫자만 · '-' 저절로 · 커서는 같은 숫자 뒤에
       const raw = inp.value, bad = /[^\d\s-]/.test(raw), before = raw.slice(0, inp.selectionStart).replace(/\D/g, '').length, fv = telFmt(telDig(raw));
       if (fv !== raw) { inp.value = fv; let i = 0, c = 0; while (i < fv.length && c < before) { if (/\d/.test(fv[i])) c++; i++; } try { inp.setSelectionRange(i, i); } catch (x) {} }
-      return onType(bad ? '숫자만 입력할 수 있어요.' : '');
+      return onType(bad ? '숫자만 입력할 수 있어요' : '');
     }
     if (e.isComposing) { clr.hidden = !inp.value; return; }
     onType();
@@ -4360,9 +4387,9 @@ function pfSettings() {
     <div class="st-nt"><div class="st-nh" aria-hidden="true"><span></span><span>알림함</span><span>이메일</span></div>
       ${ST_NT.map(([k, t, d]) => row(t, d, always, stSw(k, `${t} 이메일로 함께 받기`))).join('')}
       ${row('마케팅 · 혜택 알림', '새 콘텐츠 · 기획전 · 이벤트 소식 · 수신 동의(선택)', stSw('mkt', '마케팅 · 혜택 알림 받기(수신 동의)', false, 'data-set'), stSw('mailMkt', '마케팅 · 혜택 알림 이메일로 함께 받기', !Q.mkt))}</div>
-    <div class="st-nt st-q"><div class="st-qr"><div><b>메일 받지 않는 시간</b><small>${Q.quiet ? '이 시간에는 안내 메일을 보내지 않고, 끝나는 시각에 모아서 보내요. 결제 · 보안 메일은 그대로 받아요.' : '켜면 정해 둔 시간에는 안내 메일을 받지 않아요.'}</small></div>${stSw('quiet', '메일 받지 않는 시간')}</div>
+    <div class="st-nt st-q"><div class="st-qr"><div><b>메일 받지 않는 시간</b><small>${Q.quiet ? '이 시간에는 안내 메일을 보내지 않고, 끝나는 시각에 모아서 보내요. 결제 · 보안 메일은 그대로 받아요.' : '켜면 정해 둔 시간에는 안내 메일을 받지 않아요'}</small></div>${stSw('quiet', '메일 받지 않는 시간')}</div>
       ${Q.quiet ? `<div class="st-qt"><select data-qt="qFrom" aria-label="메일 받지 않는 시간 시작">${opt(ST_H.slice(0, -1), Q.qFrom)}</select><span>부터</span><select data-qt="qTo" aria-label="메일 받지 않는 시간 끝">${opt(ST_H.slice(fi + 1), Q.qTo)}</select><span>까지</span></div>` : ''}</div>
-    <p class="st-note">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', 16)}결제·환불·과정 완료·계정·보안·약관 변경·고객센터 문의 답변 알림은 항상 받아요.</p>
+    <p class="st-note">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', 16)}결제·환불·과정 완료·계정·보안·약관 변경·고객센터 문의 답변 알림은 항상 받아요</p>
     <h2 class="pf-sub">로그인</h2>
     <div class="st-nt st-q"><div class="st-qr"><div><b>이 기기에서 자동 로그인</b><small>${Q.auto ? '이 기기에서는 로그아웃하기 전까지 로그인 상태가 유지돼요. 다른 기기에는 적용되지 않아요.' : '이 기기에만 적용돼요. 켜 두면 로그아웃하기 전까지 다시 로그인하지 않아도 돼요.'}</small></div>${stSw('auto', '이 기기에서 자동 로그인', false, 'data-sta')}</div></div>
     <h2 class="pf-sub">화면</h2><div class="pf-grid st-one"><div class="pf-tile pf-pick"><span class="pf-l" id="stThmL">테마</span><div class="st-thm" role="radiogroup" aria-labelledby="stThmL">${ST_THM.map(([t, g]) => `<button type="button" class="${Q.theme === t ? 'on' : ''}" role="radio" aria-checked="${Q.theme === t}" data-thm="${t}">${g ? ic(g, 18) : ''}${t}</button>`).join('')}</div></div></div>`;
@@ -4456,7 +4483,7 @@ document.addEventListener('click', e => {
   if (d.stm) { if (t.disabled) return; S.set[d.stm] = !S.set[d.stm]; pfRe(); document.querySelector(`#view [data-stm="${d.stm}"]`)?.focus(); return; }   // 설정 › 알림 받기: 이메일로 함께 받기 · 메일 받지 않는 시간
   if (d.set) { if (d.set === 'mkt') return mktAsk(); S.set[d.set] = !S.set[d.set]; pfRe(); return; }   // 104차: 설정 항목(109차: 설정 화면에서도)
   if (d.daily || d.thm || d.font) { const k = d.daily ? 'daily' : d.thm ? 'theme' : 'font'; S.set[k] = d.daily || d.thm || d.font; pfRe(); if (d.thm) document.querySelector(`#view [data-thm="${d.thm}"]`)?.focus(); toast('설정을 바꿨어요'); return; }
-  if ('pfpriv' in d) { toast('개인정보 처리방침은 시안에서 열지 않아요'); return; }
+  if ('pfpriv' in d) { toast('개인정보 처리방침은 준비 중이에요'); return; }
   if ('logout' in d) { doLogout(); return; }
   if (d.pftab) { S.pfTab = d.pftab; S.pfEdit = null; renderProfile(); }
   else if (d.pfe === 'addr') { const a = S.me.addr; if (!a) return pfAddrModal(); S.pfEdit = 'addr'; S.pfA = { pick: { zip: a.zip, base: a.base }, det: a.det || '' }; renderProfile(); }   // 미등록 = 바로 주소 검색 창 · 등록됨 = 주소 칸(상세 주소만 고치거나 다시 검색)
@@ -4492,12 +4519,12 @@ const ilCareer = () => S.careers[0] || '서비스 기획자';
 const ilQs = () => ['내 커리어에 맞는 강의 추천해 줘', `${ilCareer()}에게 필요한 스킬은?`, '스킬 포인트는 어떻게 쌓여?', '스킬 갤럭시는 어떻게 봐?', '멤버십 혜택이 뭐야?'];
 function ilAnswer(q) {
   const k = ilCareer();
-  if (/강의 추천/.test(q)) return `<p>${esc(k)} 목표에 맞춰 같은 목표의 학습자가 많이 듣는 강의예요.</p><ul class="il-l">${POP_PICKS.slice(0, 3).map(cd => { const c = course(cd); return c ? `<li><a href="#c/${cd}">${esc(c.title)}</a></li>` : ''; }).join('')}</ul>`;
+  if (/강의 추천/.test(q)) return `<p>${esc(k)} 목표에 맞춰 같은 목표의 학습자가 많이 듣는 강의예요</p><ul class="il-l">${POP_PICKS.slice(0, 3).map(cd => { const c = course(cd); return c ? `<li><a href="#c/${cd}">${esc(c.title)}</a></li>` : ''; }).join('')}</ul>`;
   if (/필요한 스킬/.test(q)) { const c = careerOf(k); return `<p>${esc(k)}에게 많이 쓰이는 스킬이에요. 눌러서 바로 볼 수 있어요.</p><ul class="il-l">${(c ? c.pool.slice(0, 5) : []).map(x => `<li><a href="#skills/${encodeURIComponent(x)}">${esc(x)}</a></li>`).join('')}</ul>`; }
   if (/스킬 포인트/.test(q)) return '<p>강의를 마치면 그 강의에 붙은 스킬마다 포인트가 쌓여요. 지금 <b>4,740pt</b>로, 같은 커리어 학습자 중 <b>상위 18%</b>예요.</p>';
   if (/갤럭시/.test(q)) return '<p>홈 맨 위 스킬 갤럭시는 나를 가운데에 두고 스킬 · 콘텐츠 · 커리어가 이어진 모습이에요. 점을 누르면 그쪽으로 펼쳐지고, 휠로 확대 · 축소해요.</p>';
-  if (/멤버십/.test(q)) return '<p>멤버십이면 HU 멤버십 콘텐츠와 HU+ 구독서비스(휴넷CEO · 리더십저니)를 함께 볼 수 있어요.</p>';
-  return '<p>시안이라 실제 답변은 아직 준비 중이에요. 위의 추천 질문을 눌러 보세요.</p>';
+  if (/멤버십/.test(q)) return '<p>멤버십이면 HU 멤버십 콘텐츠와 HU+ 구독서비스(휴넷CEO · 리더십저니)를 함께 볼 수 있어요</p>';
+  return '<p>실제 답변은 아직 준비 중이에요. 위의 추천 질문을 눌러 보세요.</p>';
 }
 function ilRender() {
   const el = document.getElementById('il'); if (!el) return;
@@ -4505,7 +4532,7 @@ function ilRender() {
   el.innerHTML = `<header class="il-h"><span class="il-ttl">${IL_MARK}<b>AI 튜터 아이런</b></span><button class="il-x" data-ilx aria-label="아이런 닫기">${I.x}</button></header>
     <div class="il-b" id="ilB"><p class="il-note">대화 내용은 서비스 품질 개선을 위해 확인될 수 있어요. 민감한 개인정보는 입력하지 말아 주시고, 답변은 참고용으로만 써 주세요.</p>
       <p class="il-date">${date}</p>
-      <div class="il-m il-bot">${IL_MARK}<div><p>${S.auth ? `${NAME}님, ` : ''}안녕하세요!<br>AI 튜터 아이런(iLearn)이에요 😊</p><p>학습과 커리어에 대해 궁금한 것을 물어보세요.</p>
+      <div class="il-m il-bot">${IL_MARK}<div><p>${S.auth ? `${NAME}님, ` : ''}안녕하세요!<br>AI 튜터 아이런(iLearn)이에요 😊</p><p>학습과 커리어에 대해 궁금한 것을 물어보세요</p>
         <div class="il-qs">${ilQs().map(q => `<button type="button" data-ilq="${esc(q)}">"${esc(q)}"</button>`).join('')}</div></div></div>
       ${S.ilLog.map(m => m.me ? `<div class="il-m il-me"><p>${esc(m.t)}</p></div>` : `<div class="il-m il-bot">${IL_MARK}<div>${m.h}</div></div>`).join('')}</div>
     <form class="il-f" id="ilF"><textarea id="ilIn" rows="2" placeholder="학습 · 커리어에 대해 궁금한 것을 물어보세요" aria-label="아이런에게 물어보기"></textarea><button class="il-send" aria-label="보내기">${ic('<path d="M12 19V5M6 11l6-6 6 6"/>', 18)}</button></form>`;
@@ -4652,7 +4679,7 @@ const lvAt = b => current[0] === 'profile' && current[1] === 'leave' && !!S.lv &
 const dnPk = (ty, f) => { let cd = null; const pick = () => cd || (cd = (ALL.find(x => info(x.cd).type === ty && (!f || f(x.cd))) || ALL.find(x => info(x.cd).type === ty)).cd);
   return [() => { S.reopen = { key: `c/${pick()}`, top: 0 }; }, null, () => !!(PK && PK.key === `c/${pick()}` && PK.sec.classList.contains('peeking'))]; };
 const DN = [
-  ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); }, null, () => !homeLater() && !document.querySelector('.evp-ov')], ['로그인 홈 · 이벤트 팝업', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.evSeen = false; document.querySelector('.evp-ov [data-evx]')?.click(); try { localStorage.removeItem(EVP_KEY); } catch (e) {} }, null, () => !!document.querySelector('.evp-ov')], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater],   ['프리미엄', '#premium'], ['통합검색 · 결과 많음', `#search/${encodeURIComponent('기획')}`], ['통합검색 · 결과 적음', `#search/${encodeURIComponent('예산')}`], ['통합검색 · 스킬 전체보기', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !S.srOwn && !S.srCr && !S.srLk], ['통합검색 · 스킬 전체보기 · 보유 스킬', `#srskills/${encodeURIComponent('디자인')}`, () => { S.auth = true; S.srOwn = true; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !!S.srOwn && !S.srCr], ['통합검색 · 스킬 전체보기 · 커리어 고름', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = 'UX 디자이너'; S.srLk = false; S.srY = 0; }, null, () => !!S.srCr], ['통합검색 · 커리어 전체보기', `#srcareers/${encodeURIComponent('기획')}`, () => { S.srY = 0; }], ['통합검색 · 스킬 전체보기 · 관심 스킬만', `#srskills/${encodeURIComponent('데이터')}`, () => { S.auth = true; S.srOwn = false; S.srCr = ''; S.srLk = true; S.srLkQ = '데이터'; S.srY = 0; }, null, () => !!S.srLk]]],
+  ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); }, null, () => !homeLater() && !document.querySelector('.evp-ov')], ['로그인 홈 · 이벤트 팝업', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.evSeen = false; document.querySelector('.evp-ov [data-evx]')?.click(); try { localStorage.removeItem(EVP_KEY); } catch (e) {} }, null, () => !!document.querySelector('.evp-ov')], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater],   ['프리미엄', '#premium'], ['통합검색 · 결과 많음', `#search/${encodeURIComponent('기획')}`, () => { S.srTab = '전체'; }, null, () => current[0] === 'search' && S.srTab === '전체' && S.q === '기획'], ['통합검색 · 결과 적음', `#search/${encodeURIComponent('예산')}`, () => { S.srTab = '전체'; }, null, () => current[0] === 'search' && S.srTab === '전체' && S.q === '예산'], ['통합검색 · 콘텐츠 탭(유형 칩)', `#search/${encodeURIComponent('리더십')}`, () => { S.srTab = '콘텐츠'; S.srTy = '전체'; }, null, () => current[0] === 'search' && S.srTab === '콘텐츠'], ['통합검색 · 스킬 전체보기', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !S.srOwn && !S.srCr && !S.srLk], ['통합검색 · 스킬 전체보기 · 보유 스킬', `#srskills/${encodeURIComponent('디자인')}`, () => { S.auth = true; S.srOwn = true; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !!S.srOwn && !S.srCr], ['통합검색 · 스킬 전체보기 · 커리어 고름', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = 'UX 디자이너'; S.srLk = false; S.srY = 0; }, null, () => !!S.srCr], ['통합검색 · 커리어 전체보기', `#srcareers/${encodeURIComponent('기획')}`, () => { S.srY = 0; }], ['통합검색 · 스킬 전체보기 · 관심 스킬만', `#srskills/${encodeURIComponent('데이터')}`, () => { S.auth = true; S.srOwn = false; S.srCr = ''; S.srLk = true; S.srLkQ = '데이터'; S.srY = 0; }, null, () => !!S.srLk]]],
   ['콘텐츠', [['콘텐츠', '#contents', () => { S.popOff = false; try { localStorage.removeItem(POP_OFF_K); } catch (e) {} }, null, () => !popOff()], ['콘텐츠 · 인기 콘텐츠 닫음', '#contents', () => { S.popOff = true; }, null, popOff], ['콘텐츠 · 정보 패널(멤버십)', '#contents', () => { S.auth = true; S.mb = mbFresh('y'); }, null, () => S.auth && mbMem()], ['콘텐츠 · 정보 패널(멤버십 아님 · 로그아웃)', '#contents', () => { S.auth = false; S.mb = mbFresh('none'); }, null, () => !S.auth], ['콘텐츠 · 정보 패널 · 영상', '#contents', ...dnPk('영상')], ['콘텐츠 · 정보 패널 · 과정', '#contents', ...dnPk('과정', cd => info(cd).showRate && hasBook(cd))], ['콘텐츠 · 정보 패널 · 과정(교재 없음)', '#contents', ...dnPk('과정', cd => info(cd).showRate && !hasBook(cd))], ['콘텐츠 · 정보 패널 · 시리즈', '#contents', ...dnPk('시리즈')], ['콘텐츠 · 정보 패널 · 시리즈(11편 이상 · 목록 스크롤)', '#contents', ...dnPk('시리즈', cd => srEps(cd).length >= 11)], ['콘텐츠 · 정보 패널 · 아티클', '#contents', ...dnPk('아티클')], ['콘텐츠 · 정보 패널 · 카드뉴스', '#contents', ...dnPk('카드뉴스')], ['콘텐츠 상세', '#c/HLSP91107']]],   // 2026-12-05(사용자 지정): 콘텐츠 화면들 = 주요 화면에서 빼서 따로 묶음
   ['마이클래스', [   // 마이클래스 화면 묶음(사용자 지정 2026-12-04 — 전에는 '주요 화면' 안에 섞여 있었음)   // 왼쪽 메뉴 프로필 '마이클래스'와 같은 화면(학습 현황 · 마이 스킬 · 나의 학습 — 전에는 모바일 아래 메뉴용 강의 목록 #myclass로 감, 2026-12-04 바로잡음. 모바일은 #dashboard가 #myclass + 서랍으로 넘어감)
     ['마이클래스', '#dashboard', () => { S.panel = 'dash'; S.rdMany = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = false; S.skView = 'list'; S.skT = ''; }, null, () => !S.mskOpen && S.skView !== 'radar' && S.skT !== 'etc'],
@@ -4687,7 +4714,7 @@ const DN = [
     ['상세 주소 입력', '#profile', () => pfDn('info', 'addr', { pick: { zip: '08390', base: '서울 구로구 디지털로 300' } }), null, () => !PC && S.pfTab !== 'ms' && S.pfEdit === 'addr'],
     ['설정', '#settings', () => { S.auth = true; }, null, () => current[0] === 'settings' && !document.getElementById('alT')],
     ['설정 · 자동 로그인 켜기 확인', '#settings', () => { S.auth = true; S.set.auto = false; S.alAsk = true; }, null, () => !!document.getElementById('alT')],
-    ['알림', '#noti', () => { S.auth = true; }]]],
+    ['알림', '#noti', () => { S.auth = true; S.nf = '전체'; S.nUr = false; }, null, () => current[0] === 'noti' && !current[1] && !S.nUr && S.nf !== '계정'], ['알림 · 안 읽음만', '#noti', () => { S.auth = true; S.nf = '전체'; S.nUr = true; }, null, () => current[0] === 'noti' && !current[1] && !!S.nUr && S.nf !== '계정'], ['알림 · 빈 분류(계정)', '#noti', () => { S.auth = true; S.nf = '계정'; S.nUr = false; S.nlPage = 1; }, null, () => current[0] === 'noti' && !current[1] && S.nf === '계정']]],
   ['멤버십', [   // V5 4차: 정책서 「(완)멤버십」 상태 · 동작을 한 페이지에서
     ['미구독 · 가입', '#profile', mbDn('none'), null, () => S.pfTab === 'ms' && mbKey() === 'none'],
     ['구독중', '#profile', mbDn('y'), null, () => S.pfTab === 'ms' && mbKey() === 'on'],
@@ -4706,7 +4733,7 @@ const DN = [
     ...(MB_OT_ON ? [['다른 멤버십 조회 실패', '#profile', mbDn('y', { otFail: ['lj'] }), null, () => S.pfTab === 'ms' && mbKey().endsWith('-otfail')]] : [])]],
   ['회원 탈퇴', [   // 정책서 「(완)회원탈퇴」 — 차단 사유는 겹치면 먼저 걸리는 하나만
     ['탈퇴하기(이메일 계정)', '#profile/leave', lvDn('none'), null, () => lvAt('') && !S.lv.sns && !S.lv.err],
-    ['비밀번호 틀림', '#profile/leave', lvDn('none', { why: 0, pw: 'hunet12', err: '비밀번호가 올바르지 않아요.' }), null, () => lvAt('') && !!S.lv.err],
+    ['비밀번호 틀림', '#profile/leave', lvDn('none', { why: 0, pw: 'hunet12', err: '비밀번호가 올바르지 않아요' }), null, () => lvAt('') && !!S.lv.err],
     ['탈퇴하기(소셜 계정)', '#profile/leave', lvDn('none', { sns: true }), null, () => lvAt('') && S.lv.sns],
     ['최종 확인', '#profile/leave', lvDn('none', { why: 0, pw: 'hunet2026', ask: true }), null, () => !!document.querySelector('.lv-x')],
     ['탈퇴 완료', '#bye', () => lvOut()],
