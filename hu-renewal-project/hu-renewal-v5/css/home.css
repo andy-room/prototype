@@ -4646,3 +4646,4 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .pk-hidmark:hover{background:none!important;color:var(--typography-black-60)!important}
 .pk-hidmark::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:0;z-index:5;padding:6px 10px;border-radius:8px;background:#1B1C20;color:#fff;font-size:14px;line-height:1.4;white-space:nowrap;opacity:0;pointer-events:none;transform:translateY(-2px);transition:opacity .15s,transform .15s}
 .pk-hidmark:hover::after,.pk-hidmark:focus-visible::after{opacity:1;transform:none}
+.lkh .msk .lk-hd svg,.fd-sk .lkh .msk .lk-hd svg,.msa-it .msk .lk-hd svg{width:14px;height:14px;filter:none;opacity:1}   /* 숨기기 아이콘 = 핀과 같은 14(줄 아이콘 크기 규칙 18 · 24 · 26이 덮어쓰던 것) */
