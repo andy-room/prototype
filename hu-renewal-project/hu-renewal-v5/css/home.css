@@ -537,7 +537,7 @@ body.dash-full .dh h2{font-size:var(--fs-xl)}
 .rail-nav button:hover:not(:disabled){box-shadow:inset 0 0 0 var(--border-1) var(--line-strong)}
 .rail-nav button:disabled{opacity:.3;cursor:default}
 .rail-nav svg{width:16px;height:16px}
-.sec.rail-fit .rail-nav{visibility:hidden}
+.sec.rail-fit .rail-nav,.dtp-recs.rail-fit .rail-nav{visibility:hidden}
 
 @media (max-width:767px){ .lnb{border-right:0} }
 
@@ -4677,3 +4677,127 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 /* 비밀번호 변경 새 비밀번호 = 칸 아래 회색 안내 한 줄(A안, 2026-12-05 사용자 지정) — 오류가 나면 그 자리를 빨간 오류 문구가 대신함 */
 .pwc-hint{margin:8px 0 0;font-size:var(--fs-s);line-height:1.5;color:var(--typography-black-45)}
 .lg-f.err .pwc-hint{display:none}   /* 가입 · 재설정 · 전환 · 변경 공통 */
+
+/* 확인 창(.flt.rs-nf) — 여백 · 모양 · 글자 · 색은 모두 처음 값 그대로, HDS modal-message에서는 버튼 비율만(2026-12-06 사용자 지정)
+   버튼 비율: 보조(취소 등) = 글자만큼 폭(안쪽 24) · 주 버튼 = 남은 폭(HDS footer two-btn) — 처음에는 두 버튼 반반(grid 1fr 1fr)
+   로그인 유도 팝업(.lgg)만 제목 · 메시지 가운데 정렬 */
+.flt.rs-nf .flt-f{display:flex}
+.flt.rs-nf .flt-f .btn.line{flex:none;padding:0 24px}
+.flt.rs-nf .flt-f .btn.ink{flex:1 0 0;min-width:0}
+.flt.lgg .rs-nf-b{text-align:center}
+/* 판매 종료 안내 · 강사 소개 글(2026-12-06) */
+.pk-end{margin-top:var(--spacing-2);font-size:var(--fs-s);color:var(--typography-black-60)}
+.pk-tintro{margin-top:var(--spacing-3)}
+/* 칩 열 카테고리 버튼 · 영상 소속 시리즈 · 포함 과정 가격(2026-12-06) */
+.pk-cat button{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.pk-cat button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pk-vsn{font-size:var(--fs-s);color:var(--typography-black-60)}
+.pk-vsn b{color:var(--ink)}
+.pk-vst{display:flex;align-items:center;gap:6px;width:100%;margin:0 0 var(--spacing-3);padding:0;border:0;background:none;font:inherit;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);text-align:left;cursor:pointer}
+.pk-vst span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-vst svg{width:16px;height:16px;flex:none;color:var(--typography-black-60)}
+.pk-ep-r.cur{background:var(--ac-tint,var(--fill))}
+.pk-ep-r.cur .pk-ep-t{font-weight:var(--font-bold)}
+.pk-ep-r em.now{font-style:normal;font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--ac-text,var(--ink))}
+.pk-mini small.inc-pr{color:var(--ink);font-weight:var(--font-medium)}
+.pk-mini small.inc-pr s{margin-left:6px;color:var(--typography-black-45);font-weight:400}
+/* 크게 보기 구역 간격 · 구분선(2026-12-06 사용자 지정): 정보 패널처럼 구역마다 위 구분선(같은 색 --line-board) + 위아래 여백을 더 넓게(구분선 위 40 · 아래 40) */
+.dtp>.dtp-box,.dtp>.dtp-box:first-of-type,.dtp .ar-body.dtp-box,.dtp>.dtp-recs{margin-top:40px;padding-top:40px;border-top:1px solid var(--line-board,#EEEFF1)}
+.dtp>.dtp-box .pk-s{border-top:0}
+/* 2026-12-06(사용자 지정): 회차 목록 '지금 보는 편' = 제목만 굵게(바탕 · 문구 없음) · 포함 과정 할인율 · 커리큘럼 B안(과제 · 시험 묶음) */
+.pk-ep-r.cur{background:none}
+.pk-ep-r.cur .pk-ep-t{font-weight:var(--font-bold);color:var(--ink)}
+.pk-mini small.inc-pr em{margin-right:6px;font-style:normal;color:var(--heart)}
+.pk-eval{border-radius:12px;background:var(--bg-surface);padding:2px 14px 6px}
+.pk-evh{display:flex;align-items:center;gap:8px;margin:0;min-height:44px;font-size:14px;font-weight:var(--font-bold);color:var(--ink)}
+.pk-evh small{font-size:14px;font-weight:var(--font-regular);color:var(--typography-black-45)}
+.pk-evt{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;background:var(--ac-tint,var(--fill));color:var(--ac-text,var(--ink));font-size:13px;font-weight:var(--font-bold)}
+.pk-eval ul{margin:0;padding:0;list-style:none}
+.pk-eval li{display:flex;align-items:center;gap:8px;min-height:40px;border-top:1px solid var(--line-board,#EEEFF1);font-size:14px;color:var(--typography-black-80)}
+.pk-eval li>span:nth-child(2){flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-eval li .cur-r{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.pk-eval li small:empty{display:none}
+.pk-eval ul+.pk-evh{border-top:1px solid var(--line-board,#EEEFF1)}
+.dtp .pk-eval{border-radius:12px;background:#fff;padding:4px 20px 8px}
+.dtp .pk-evh{min-height:52px;font-size:16px}
+.dtp .pk-eval li{min-height:48px;font-size:16px}
+/* 구역 제목 옆 숫자(이 콘텐츠가 포함된 과정 2 · 시리즈 콘텐츠 N편 등) = 제목 바로 옆(2026-12-06 사용자 지정 — 맨 오른쪽에 따로 떨어지지 않게). 오른쪽 버튼 · 숫자가 필요한 머리는 .lbl-r */
+.pk-s>.lbl:not(.lbl-r){justify-content:flex-start}
+.dtp-inc .sec-h h2 small{margin-left:6px;font-size:16px;font-weight:var(--font-regular);color:var(--typography-black-45)}
+/* 더보기로 접힌 줄(hidden)이 display:grid 때문에 그대로 보이던 것 고침(2026-12-06) — [hidden]은 늘 숨김 */
+.pk-mini[hidden],.peek [hidden],.dtp [hidden]{display:none!important}
+/* 프리미엄 과정 정보 패널(2026-12-06, 정책서 프리미엄 §5) — 과정 패널과 같은 부품, 미디어 = 글자 없는 세로 사진을 16:9로 + 시리즈명 · 제목, 정원 · 모집 마감 = 어둡게 */
+.pm-media{position:relative;aspect-ratio:16/9;background:var(--bg-strong,#E9E9EC)}
+.pm-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.pm-tt{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:40px 16px 14px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.55));color:#fff}
+.pm-tt span{font-size:14px;color:rgba(255,255,255,.8)}
+.pm-tt strong{font-size:20px;font-weight:var(--font-bold);line-height:1.3;word-break:keep-all}
+.pm-media.dim::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.pm-dim{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);padding:4px 12px;border-radius:var(--radius-full);background:#fff;color:var(--ink);font-size:14px;font-weight:var(--font-bold)}
+.pm-bd{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:6px;background:var(--bg-surface);font-size:14px;color:var(--typography-black-80)}
+.pm-bd.hot{background:var(--brand-hunet-red,#E5483D);color:#fff;font-weight:var(--font-medium)}
+.pm-bd.end{background:var(--ink);color:#fff;font-weight:var(--font-medium)}
+.cur-st.pm-off{background:var(--bg-strong,#E9E9EC);color:var(--typography-black-80)}
+.pk-act .btn:disabled{opacity:1;background:var(--bg-strong,#E9E9EC);color:var(--typography-black-60);border-color:transparent;cursor:default}
+/* 아티클 정보 패널(2026-12-06, 정책서 §5 1단 뉴스형) — 읽기 진도선(위에 붙음) · 리더 도구 · 요약 · 대표 이미지는 요약 아래 · 본문 글자 크기 */
+.ar-prog{position:sticky;top:0;z-index:3;height:3px;margin:0 0 var(--spacing-3);background:var(--line-board,#EEEFF1);border-radius:2px;overflow:hidden}
+.ar-prog i{display:block;width:0;height:100%;background:var(--ac,var(--ink));transition:width .1s linear}
+.ar-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--spacing-3)}
+.ar-tools .btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;font-size:14px}
+.ar-tools .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ar-tools .btn b{font-weight:var(--font-bold)}
+.ar-sum{margin-top:var(--spacing-4)}
+.pk-ar+.ar-body,.ar-sum+.pk-ar{margin-top:var(--spacing-4)}
+.ar-sum+.pk-ar{margin-bottom:0}
+.ar-body p{font-size:var(--arfs,16px)}
+/* 카드뉴스 = 넘김 버튼 · 쪽 표시를 카드 아래 한 줄로(2026-12-06 사용자 지정) */
+.cnv{position:static;aspect-ratio:auto;border-radius:0;overflow:visible;background:none}
+.cnv-v{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--bg-surface)}
+.cnv-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
+.cnv-a{position:static;margin:0;width:36px;height:36px;border:1px solid var(--line);background:var(--bg-white,#fff);box-shadow:none}
+.cnv-n{position:static;height:auto;padding:0;background:none;color:var(--typography-black-60);font-size:14px;font-weight:var(--font-medium);line-height:1.4}
+.cnv-n b{color:var(--ink)}
+.dtp>.pk-ar{max-width:720px}   /* 아티클 크게 보기 = 1단 뉴스형이라 대표 이미지가 화면 폭 전체로 커지지 않게 */
+/* 아티클 본문 블록(2026-12-06) — 소제목 · 인용 · 목록 · 사진 + 요약 상자 */
+.ar-sum b{display:block;margin-bottom:6px;font-size:14px;font-weight:var(--font-bold);color:var(--ink)}
+.ar-sum ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.ar-sum li{font-size:14px;line-height:1.6;color:var(--typography-black-80)}
+.ar-body .ar-h{margin:28px 0 12px;font-size:calc(var(--arfs,16px) + 2px);font-weight:var(--font-bold);line-height:1.45;color:var(--ink)}
+.ar-q{margin:20px 0;padding:4px 0 4px 16px;border-left:3px solid var(--ac,var(--ink))}
+.ar-body .ar-q p{margin:0;font-size:calc(var(--arfs,16px) + 1px);font-weight:var(--font-medium);line-height:1.65;color:var(--ink)}
+.ar-q cite{display:block;margin-top:6px;font-style:normal;font-size:14px;color:var(--typography-black-60)}
+.ar-ul{margin:0 0 14px;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.ar-ul li{font-size:var(--arfs,16px);line-height:1.7;color:var(--ink)}
+.ar-fig{margin:20px 0}
+.ar-fig img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.ar-fig figcaption{margin-top:8px;font-size:14px;color:var(--typography-black-60)}
+.dtp .ar-body{max-width:720px}
+/* 아티클 듣기 플레이어(휴넷CEO TTS 플레이어 기능과 같게) — 패널 = 본문 아래쪽에 붙음(sticky), 크게 보기 = 화면 아래 */
+.tts{position:sticky;bottom:12px;z-index:5;margin:16px 0 0;padding:12px 14px 10px;border-radius:14px;background:var(--ink);color:#fff;box-shadow:0 8px 24px -8px rgba(0,0,0,.35)}
+.dtp>.tts{position:fixed;left:50%;bottom:24px;width:min(520px,calc(100vw - 32px));margin:0;transform:translateX(-50%)}
+.tts-top{display:flex;align-items:center;gap:8px}
+.tts-tt{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-size:14px;color:rgba(255,255,255,.7);white-space:nowrap}
+.tts-tt b{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:var(--font-medium);color:#fff}
+.tts button{border:0;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.tts-x{width:28px;height:28px;border-radius:50%}
+.tts-x:hover{background:rgba(255,255,255,.12)}
+.tts-seek{-webkit-appearance:none;appearance:none;display:block;width:100%;height:4px;margin:12px 0 8px;border-radius:2px;background:linear-gradient(to right,#fff var(--p,0%),rgba(255,255,255,.25) var(--p,0%));cursor:pointer}
+.tts-seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff}
+.tts-seek::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+.tts-ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.tts-time{font-size:14px;color:rgba(255,255,255,.75)}
+.tts-mid{display:flex;align-items:center;gap:10px}
+.tts-mid>button{position:relative;width:36px;height:36px;border-radius:50%}
+.tts-mid>button:hover{background:rgba(255,255,255,.12)}
+.tts-mid>button small{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:1px;font-size:9px;font-weight:var(--font-bold)}
+.tts-mid svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tts-mid .tts-pp{width:42px;height:42px;background:#fff;color:var(--ink)}
+.tts-mid .tts-pp:hover{background:#fff}
+.tts-rate{position:relative;justify-self:end}
+.tts-rb{height:28px;padding:0 10px!important;border-radius:var(--radius-full);background:rgba(255,255,255,.14)!important;font-size:14px;font-weight:var(--font-bold)}
+.tts-rm{position:absolute;right:0;bottom:calc(100% + 8px);display:flex;flex-direction:column;min-width:76px;padding:6px;border-radius:12px;background:#fff;box-shadow:0 8px 24px -6px rgba(0,0,0,.3)}
+.tts-rm button{justify-content:flex-start!important;height:34px;padding:0 10px!important;border-radius:8px;color:var(--ink)!important;font-size:14px}
+.tts-rm button[aria-checked="true"]{font-weight:var(--font-bold);background:var(--bg-surface)}
+.ar-tools .btn.on{border-color:var(--ink);color:var(--ink);font-weight:var(--font-bold)}
+.pk-ep-r em.done{color:var(--typography-black-45)}   /* 시리즈 회차 완료 = 회색 글자(2026-12-06 사용자 지정) */
+.pk-b>.tts{bottom:-20px;margin-bottom:-20px}   /* 정보 패널 듣기 플레이어 아래 여백 = 좌우 여백 20(패널 아래 안쪽 여백 40을 상쇄, 2026-12-06 사용자 지정) */
