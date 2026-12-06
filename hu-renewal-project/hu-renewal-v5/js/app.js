@@ -4039,7 +4039,11 @@ const PG_CARDS = ['국민카드', '신한카드', '삼성카드', '현대카드'
 const mbName = k => `HU ${MB_P[k].nm} 멤버십`;
 const mbDot = s => s.replace(/(\d{4})년 (\d{1,2})월 (\d{1,2})일/, (_, y, m, d) => `${y}.${m.padStart(2, '0')}.${d.padStart(2, '0')}`);   // 카드 본문 「2026년 9월 21일」 → 목록 · 토스트 「2026.09.21」
 const MB_SCN = {   // 상태별 예시 값(오늘 = 2026년 12월 3일). hist = [멤버십, 이용 기간, 이용중]
-  y: { st: 'on', plan: 'y', next: '2027년 5월 21일', end: '2027년 5월 20일', hist: [['연간', '2026.05.21 ~ 2027.05.20', 1], ['월간', '2026.04.21 ~ 2026.05.20'], ['월간', '2026.03.21 ~ 2026.04.20']] },
+  /* hist 넷째 칸(선택) = 결제 건 값 — src 'app'(앱 인앱결제) · pay(결제 수단) · st 'rfing' | 'rfd' · rfi(환불 정보, store = 스토어 환불 통지).
+     2026-12-06(사용자 지정 — 구매내역 정책 §2 · §5-1 · §7 멤버십 예시): 연간 구독중 = 잔여 환불 · 7일 지남 · 앱 결제 · 스토어 환불 · 끝난 연간 · 잔여 환불 완료가 한 번씩 */
+  y: { st: 'on', plan: 'y', next: '2027년 5월 21일', end: '2027년 5월 20일', hist: [['연간', '2026.05.21 ~ 2027.05.20', 1], ['월간', '2026.04.21 ~ 2026.05.20'], ['월간', '2026.03.21 ~ 2026.04.20', 0, { src: 'app', pay: 'App Store' }],
+    ['월간', '2026.02.21 ~ 2026.03.20', 0, { src: 'app', pay: 'App Store', st: 'rfd', rfi: { store: 1, amt: 7900, done: '2026.02.23 10:14' } }], ['연간', '2025.02.21 ~ 2026.02.20'],
+    ['연간', '2024.03.04 ~ 2025.03.03', 0, { st: 'rfd', rfi: { req: '2024.09.10', amt: 29652, done: '2024.09.13 14:00' } }]] },
   m: { st: 'on', plan: 'm', next: '2026년 12월 21일', end: '2026년 12월 20일', hist: [['월간', '2026.11.21 ~ 2026.12.20', 1], ['월간', '2026.10.21 ~ 2026.11.20'], ['월간', '2026.09.21 ~ 2026.10.20']] },
   pay: { st: 'pay', plan: 'm', next: '2026년 11월 21일', end: '2026년 12월 21일', tries: '카드 결제 실패 2회 · 다음 결제 시도일 2026.12.05', hist: [['월간', '2026.10.21 ~ 2026.11.20', 1], ['월간', '2026.09.21 ~ 2026.10.20']] },
   exp: { st: 'exp', plan: 'm', end: '2026년 11월 20일', hist: [['월간', '2026.10.21 ~ 2026.11.20'], ['월간', '2026.09.21 ~ 2026.10.20']] },
@@ -4425,25 +4429,24 @@ function mbDoc(k) {
 /* 결제내역 모달 — 이용내역 한 줄 = 결제 한 건. 구매내역 정책 §4-1 「멤버십 결제완료」 주문 상세의 항목을 모달로 간단히 보여 줌
    (상태 · 주문번호 · 멤버십명 · 멤버십 기간 · 결제일 · 결제 수단 · 결제 금액 + 영수증 보기). 월간 → 연간 변경 줄 = 차액 결제 */
 function mbBill(i) {
-  const M = S.mb, [nm, per] = M.hist[i], nx = M.hist[i + 1], st = per.split(' ~ ')[0];
-  const chg = nm === '연간' && !!nx && nx[0] === '월간' && nx[1].split(' ~ ')[1] === st;
-  const h = [...per].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-  const no = `HU-${st.replace(/\./g, '')}-${h % 900000 + 100000}`, at = `${st} ${String(9 + h % 12).padStart(2, '0')}:${String(h % 60).padStart(2, '0')}`;
-  const amt = chg ? MB_P.y.won - MB_P.m.won : MB_P[nm === '연간' ? 'y' : 'm'].won;
+  const d = odMb()[i], app = d.src !== 'web', R = (t, v) => `<div><dt>${t}</dt><dd>${v}</dd></div>`;
+  const rf = d.st === 'rfing' ? R('환불 신청일', d.rfi.req) + R('환불 예상 금액', `<b>${won(d.rfi.amt)}</b>`)
+    : d.st === 'rfd' ? (d.rfi.store ? R('환불 방식', 'App Store 환불') : R('환불 신청일', d.rfi.req)) + R('환불 금액', `<b>${won(d.rfi.amt)}</b>`) + R('환불 처리일', d.rfi.done) : '';
   const o = document.createElement('div'); o.className = 'flt-ov';
   o.innerHTML = `<div class="flt mb-bill" role="dialog" aria-modal="true" aria-labelledby="mbBillT">
     <header class="flt-h"><b id="mbBillT">결제내역</b><button type="button" class="flt-x" data-bx aria-label="닫기">${I.x}</button></header>
-    <div class="flt-b"><div class="mb-bh"><em class="ms-st on">결제완료</em><span>주문번호 ${no}</span></div>
-      <h3 class="mb-ttl">HU 멤버십 ${nm}</h3>
-      <dl class="mb-bl"><div><dt>멤버십 기간</dt><dd>${per}</dd></div><div><dt>결제일</dt><dd>${at}</dd></div>
-        <div><dt>결제 수단</dt><dd>${M.card || '국민카드 **** 9856'}</dd></div>
-        <div><dt>결제 금액</dt><dd><b>${won(amt)}</b>${chg ? '<small>월간 → 연간 변경 차액</small>' : ''}</dd></div></dl></div>
-    <footer class="flt-f"><button type="button" class="btn line" data-brc>영수증 보기</button><button type="button" class="btn ink" data-bx>확인</button></footer></div>`;
+    <div class="flt-b"><div class="mb-bh"><em class="ms-st ${OD_ST[d.st][1]}">${OD_ST[d.st][0]}</em><span>주문번호 ${d.no}</span></div>
+      <h3 class="mb-ttl">${d.title}</h3>
+      <dl class="mb-bl">${R('멤버십 기간', d.mb.per)}${R('결제일', d.at)}${R('결제 수단', d.pay)}
+        ${R('결제 금액', `<b>${won(d.amt)}</b>${d.chg ? '<small>월간 → 연간 변경 차액</small>' : ''}`)}${rf}</dl>
+      ${app ? '<p class="mb-info">앱에서 결제한 상품의 영수증은 App Store에서 볼 수 있어요</p>' : ''}</div>
+    <footer class="flt-f">${app ? '' : '<button type="button" class="btn line" data-brc>영수증 보기</button>'}<button type="button" class="btn ink" data-bx>확인</button><button type="button" class="mb-all" data-ball>구매내역에서 전체 보기</button></footer></div>`;
   document.body.appendChild(o); document.body.classList.add('flt-lock');
   const key = e => { if (e.key === 'Escape') return close(); if (e.key !== 'Tab') return; const f = [...o.querySelectorAll('button')], a = f[0], z = f[f.length - 1];
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } };
   const close = () => { o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key); document.querySelector(`#view [data-mb="buy:${i}"]`)?.focus(); };
-  o.onclick = e => { if (e.target === o || e.target.closest('[data-bx]')) close(); else if (e.target.closest('[data-brc]')) toast('영수증은 준비 중이에요'); };
+  o.onclick = e => { if (e.target === o || e.target.closest('[data-bx]')) close(); else if (e.target.closest('[data-brc]')) toast('영수증은 준비 중이에요');
+    else if (e.target.closest('[data-ball]')) { o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key); S.odTab = '멤버십'; S.odPer = '전체'; S.odShown = 20; go('purchases'); } };   // 2026-12-06(사용자 지정): 구매내역 멤버십 탭으로
   document.addEventListener('keydown', key);
   requestAnimationFrame(() => o.querySelector('.flt-x').focus());
 }
@@ -5167,8 +5170,10 @@ const odH = per => [...per].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7
 const odMbNo = per => `HU-${per.split(' ~ ')[0].replace(/\./g, '')}-${odH(per) % 900000 + 100000}`;   // 결제내역 창과 같은 주문번호
 function odMb() {   // 멤버십 결제 건 = 멤버십 이용내역 한 줄 한 건(결제내역 창과 같은 값) — 결제완료 · 환불진행중 · 환불완료만
   const M = S.mb, X = S.odMbX || (S.odMbX = {});   // X = 이 화면에서 환불을 신청한 멤버십 결제 건
-  return M.hist.map(([nm, per, cur], i) => {
-    const nx = M.hist[i + 1], st = per.split(' ~ ')[0], chg = nm === '연간' && !!nx && nx[0] === '월간' && nx[1].split(' ~ ')[1] === st;
+  /* 2026-12-06(사용자 지정): 지금 멤버십이 아닌 회원(이용내역 없음)도 구매내역에는 예전 멤버십 결제 건 예시가 보이게 — 연간 구독중 예시에서 이용 중인 줄만 뺀 것 */
+  const H = M.hist.length ? M.hist : S.odNoMb ? [] : MB_SCN.y.hist.slice(1);
+  return H.map(([nm, per, cur, x = {}], i) => {
+    const nx = H[i + 1], st = per.split(' ~ ')[0], chg = nm === '연간' && !!nx && nx[0] === '월간' && nx[1].split(' ~ ')[1] === st;
     const h = odH(per), at = `${st} ${String(9 + h % 12).padStart(2, '0')}:${String(h % 60).padStart(2, '0')}`, amt = chg ? MB_P.y.won - MB_P.m.won : MB_P[nm === '연간' ? 'y' : 'm'].won;
     /* 환불 판정(구매내역 §5-1, 1차): 결제 후 7일 안 · 월→연 변경 차액 = 고객행복센터 안내 / 7일 지난 월간 = 환불 불가 /
        이용 중인 연간 = 잔여 환불(이용한 날 × 월간 정상가 일 단가를 뺀 금액, 0 이하면 환불할 금액 없음) / 끝난 연간 = 환불할 금액 없음 */
@@ -5177,7 +5182,7 @@ function odMb() {   // 멤버십 결제 건 = 멤버십 이용내역 한 줄 한
     if (days <= 7 || chg) rf = 'cs'; else if (nm === '월간') rf = 'd7';
     else if (cur) { rfAmt = amt - Math.ceil(MB_P.m.won * 12 / 365 * days); rf = rfAmt > 0 ? 'ok' : 'none0'; }
     const no = odMbNo(per), o = { no, kind: 'mb', title: `HU 멤버십 ${nm}`, mb: { nm: `${nm} 멤버십`, per }, amt, rfAmt, cur: !!cur, plan: nm,
-      ord: at, at, st: 'paid', pay: M.card || '국민카드 **** 9856', src: 'web', rf, chg };
+      ord: at, at, st: x.st || 'paid', pay: x.pay || M.card || '국민카드 **** 9856', src: x.src || 'web', rf, chg, rfi: x.rfi };
     return X[no] ? Object.assign(o, X[no]) : o;
   });
 }
@@ -5202,7 +5207,7 @@ function renderPurchases(arg) {
   const body = !all.length ? `<div class="od-empty"><span class="nores-ic">${OD_RCPT}</span><b>구매 내역이 없어요</b><a class="btn line" href="#contents">콘텐츠 둘러보기</a></div>`
     : `${tabs}<div class="msa-hd no-t od-lh"><p class="msa-sum">주문 <b class="num">${L.length}</b></p><div class="msa-hr">${ddPill('odper', per === '전체' ? '전체 기간' : per, OD_PER.map(t => [t, t === '전체' ? '전체 기간' : t]), per, per !== '전체', true)}</div></div>
     ${per === '기간 직접 선택' ? `<div class="od-rg"><input type="date" class="od-in" data-odrg="0" value="${rg[0]}" aria-label="시작일"><span aria-hidden="true">~</span><input type="date" class="od-in" data-odrg="1" value="${rg[1]}" aria-label="종료일"></div>` : ''}
-    ${L.length ? `<div class="nl-box od-list">${rows}</div>${L.length > n ? `<div class="more"><button type="button" class="btn line od-more" data-odmore>더보기 <span class="num">${n} / ${L.length}</span></button></div>` : ''}` : '<p class="od-none">선택한 기간에 구매 내역이 없어요</p>'}`;
+    ${L.length ? `<div class="nl-box od-list">${rows}</div>${L.length > n ? `<div class="more"><button type="button" class="btn line od-more" data-odmore>더보기 <span class="num">${n} / ${L.length}</span></button></div>` : ''}` : `<p class="od-none">${per === '전체' ? `${tab} 구매 내역이 없어요` : '선택한 기간에 구매 내역이 없어요'}</p>`}`;
   view.innerHTML = `<article class="msg msa od od-pl"><a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a><h1>구매내역</h1>
     <p class="st-intro">${esc(NAME)}님, 내 콘텐츠와 결제 내역을 확인할 수 있어요</p>${body}</article>`;
 }
@@ -5221,7 +5226,8 @@ function renderOdDetail(no) {   // 구매내역 §4 — 카드(상태 · 주문�
   if (o.st === 'rfing') extra += (o.acctErr ? `<div class="mb-info warn odd-ae"><p>입력하신 계좌로 환불하지 못했어요. 은행·계좌번호·예금주를 확인하고 다시 입력해 주세요.</p><button type="button" class="btn line" data-odacct="${o.no}">계좌 다시 입력</button></div>` : '')
     + box('환불진행중', odRow('환불 신청일', `<span class="num">${o.rfi.req}</span>`) + odRow(`환불 예상 금액<button type="button" class="od-tip" data-odtip aria-expanded="false" aria-label="환불 예상 금액 안내">${ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>', 16)}</button>`, `<b class="num">${won(o.rfi.amt)}</b>`),
       '<p class="od-tipb" hidden>실제 환불 금액은 검토 결과에 따라 달라질 수 있어요</p>');
-  if (o.st === 'rfd') extra += box('환불완료', odRow('환불 신청일', `<span class="num">${o.rfi.req}</span>`) + odRow('환불 금액', `<b class="num">${won(o.rfi.amt)}</b>`) + odRow('환불 처리일', `<span class="num">${o.rfi.done}</span>`), '<p class="mb-info">결제수단에 따라 실제 환불까지 며칠 더 걸릴 수 있어요</p>');
+  if (o.st === 'rfd') extra += o.rfi.store ? box('환불완료', odRow('환불 방식', 'App Store 환불') + odRow('환불 금액', `<b class="num">${won(o.rfi.amt)}</b>`) + odRow('환불 처리일', `<span class="num">${o.rfi.done}</span>`), '<p class="mb-info">App Store에서 환불한 결제예요. 환불과 함께 멤버십 이용이 끝났어요.</p>')
+    : box('환불완료', odRow('환불 신청일', `<span class="num">${o.rfi.req}</span>`) + odRow('환불 금액', `<b class="num">${won(o.rfi.amt)}</b>`) + odRow('환불 처리일', `<span class="num">${o.rfi.done}</span>`), '<p class="mb-info">결제수단에 따라 실제 환불까지 며칠 더 걸릴 수 있어요</p>');
   if (o.st === 'cxl') extra += box('취소 정보', (o.cxl.why ? odRow('취소 사유', o.cxl.why) : '') + odRow('취소 일시', `<span class="num">${o.cxl.at}</span>`));
   const sh = o.ship;
   if (sh && o.st !== 'wait' && !(sh.st === 'ready' && ['cxl', 'rfd'].includes(o.st)))   // 교재 배송 — 입금 확인 뒤부터 · 발송 전에 취소 · 환불된 주문은 숨김
@@ -5335,7 +5341,12 @@ const odDn = (k, o = {}) => () => { S.auth = true; S.orders = null; S.odMbX = {}
 const odDnRes = (k, st) => () => { odDn(k)(); const P = odProd(OD_DEMO[k]), now = new Date();
   S.od.res = st === 'wait' ? { no: 'HU-20261206-583112', cd: P.cd, kind: P.p ? 'prem' : 'course', title: P.title, amt: P.amt, ord: ymd(now, 1), st: 'wait', pay: '가상계좌(국민은행)', vb: { bank: '국민은행', acct: '94370201-583112', name: S.me.name || NAME, due: odDue(now) } }
     : { no: P.p ? 'HU-20261206-583120' : 'HU-20261206-583117', cd: P.cd, kind: P.p ? 'prem' : 'course', title: P.title, amt: P.amt, ord: ymd(now, 1), at: ymd(now, 1), st: 'paid', pay: '국민카드 **** 9856' }; };
-const odDnNo = f => () => { S.auth = true; S.orders = null; S.odMbX = {}; S.odShown = 20; S.odRf = null; S.odTab = '전체'; S.odPer = '전체'; S.mb = mbFresh('none'); if (f) f(); };
+const odDnNo = f => () => { S.auth = true; S.orders = null; S.odMbX = {}; S.odNoMb = false; S.odShown = 20; S.odRf = null; S.odTab = '전체'; S.odPer = '전체'; S.mb = mbFresh('y'); if (f) f(); };
+/* 멤버십 결제 건 예시(구매내역 §2 · §5-1 · §7) — 연간 구독중 이용내역(MB_SCN.y)의 n번째 줄 · 다른 멤버십 상태 */
+const OD_MBY = MB_SCN.y.hist.map(h => odMbNo(h[1]));
+const OD_MBM7 = { st: 'on', plan: 'm', since: '2026년 12월 2일', next: '2027년 1월 2일', end: '2027년 1월 1일', hist: [['월간', '2026.12.02 ~ 2027.01.01', 1], ['월간', '2026.11.02 ~ 2026.12.01'], ['월간', '2026.10.02 ~ 2026.11.01']] };
+const OD_MBCHG = { st: 'on', plan: 'y', up: false, next: '2027년 11월 21일', end: '2027년 11월 20일', hist: [['연간', '2026.11.21 ~ 2027.11.20', 1], ['월간', '2026.10.21 ~ 2026.11.21'], ['월간', '2026.09.21 ~ 2026.10.20']] };
+const odDnMb = (no, f) => ['#purchases/' + no, odDnNo(f), null, () => current[0] === 'purchases' && current[1] === no];
 const OD_SHIP = { name: '김휴넷', tel: '010-2468-1357', zip: '08378', base: '서울 구로구 디지털로 26길 5 에이스하이엔드타워 1차', det: '8층' };
 const odAt = () => current[0] === 'order' && !!S.od && !current[1].includes('/');
 
@@ -5435,7 +5446,8 @@ const DN = [
     ['가상계좌 입금 대기', '#order/' + OD_DEMO.c + '/vbank', odDnRes('c', 'wait'), null, () => current[0] === 'order' && current[1].endsWith('/vbank')],
     ['구매내역', '#purchases', odDnNo(), null, () => current[0] === 'purchases' && !current[1] && odAll().length > 0 && !document.querySelector('.dd2 .tdd-m:not([hidden])')],
     ['구매내역 · 기간 고르기', '#purchases', odDnNo(() => setTimeout(() => document.querySelector('#view [data-ddo="odper"]')?.click(), 450)), null, () => !!document.querySelector('[data-dd="odper"] .tdd-m:not([hidden])')],
-    ['구매내역 · 빈 상태', '#purchases', odDnNo(() => { S.orders = []; }), null, () => current[0] === 'purchases' && !current[1] && !odAll().length],
+    ['구매내역 · 멤버십 탭', '#purchases', odDnNo(() => { S.odTab = '멤버십'; }), null, () => current[0] === 'purchases' && !current[1] && S.odTab === '멤버십'],
+    ['구매내역 · 빈 상태', '#purchases', odDnNo(() => { S.orders = []; S.mb = mbFresh('none'); S.odNoMb = true; }), null, () => current[0] === 'purchases' && !current[1] && !odAll().length],
     ['주문 상세 · 결제완료(환불 신청 가능)', '#purchases/HU-20261205-384751', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261205-384751'],
     ['주문 상세 · 프리미엄 개강 전 · 교재 배송 준비 중', '#purchases/HU-20261204-512083', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261204-512083'],
     ['주문 상세 · 결제대기(가상계좌)', '#purchases/HU-20261206-297013', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261206-297013' && !document.querySelector('.rs-nf')],
@@ -5448,10 +5460,19 @@ const DN = [
     ['주문 상세 · 교재 발송 완료(환불 불가 · 학습 시작)', '#purchases/HU-20261128-205947', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261128-205947'],
     ['주문 상세 · 환불 불가(7일 지남)', '#purchases/HU-20261120-118302', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261120-118302'],
     ['주문 상세 · 앱 결제', '#purchases/HU-20261115-402917', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261115-402917'],
-    ['주문 상세 · 멤버십 7일 이내(고객행복센터 안내)', '#purchases/' + odMbNo('2026.12.03 ~ 2027.12.02'), odDnNo(() => { S.mb = mbFresh('y', { since: '2026년 12월 3일', next: '2027년 12월 3일', end: '2027년 12월 2일', hist: [['연간', '2026.12.03 ~ 2027.12.02', 1], ...MB_SCN.m.hist.map(([a, b]) => [a, b])] }); }), null, () => current[0] === 'purchases' && current[1] === odMbNo('2026.12.03 ~ 2027.12.02')],
-    ['주문 상세 · 연간 멤버십(잔여 환불)', '#purchases/' + odMbNo('2026.05.21 ~ 2027.05.20'), odDnNo(() => { S.mb = mbFresh('y'); }), null, () => current[0] === 'purchases' && current[1] === odMbNo('2026.05.21 ~ 2027.05.20')],
+    ['주문 상세 · 멤버십 연간 잔여 환불(환불 신청)', ...odDnMb(OD_MBY[0])],
+    ['주문 상세 · 멤버십 연간 환불진행중', ...odDnMb(OD_MBY[0], () => { S.odMbX = { [OD_MBY[0]]: { st: 'rfing', rfi: { req: '2026.12.04', amt: odMb()[0].rfAmt } } }; })],
+    ['주문 상세 · 멤버십 연간 7일 이내(고객행복센터 안내)', ...odDnMb(odMbNo('2026.12.03 ~ 2027.12.02'), () => { S.mb = mbFresh('y', { since: '2026년 12월 3일', next: '2027년 12월 3일', end: '2027년 12월 2일', hist: [['연간', '2026.12.03 ~ 2027.12.02', 1], ...MB_SCN.m.hist.map(([a, b]) => [a, b])] }); })],
+    ['주문 상세 · 멤버십 월간 7일 이내(고객행복센터 안내)', ...odDnMb(odMbNo(OD_MBM7.hist[0][1]), () => { S.mb = mbFresh('m', OD_MBM7); })],
+    ['주문 상세 · 멤버십 월간 7일 지남(환불 불가)', ...odDnMb(OD_MBY[1])],
+    ['주문 상세 · 멤버십 월→연 변경 차액(고객행복센터 안내)', ...odDnMb(odMbNo(OD_MBCHG.hist[0][1]), () => { S.mb = mbFresh('y', OD_MBCHG); })],
+    ['주문 상세 · 멤버십 끝난 연간(환불할 금액 없음)', ...odDnMb(OD_MBY[4])],
+    ['주문 상세 · 멤버십 앱 결제(App Store 안내)', ...odDnMb(OD_MBY[2])],
+    ['주문 상세 · 멤버십 스토어 환불(환불완료)', ...odDnMb(OD_MBY[3])],
+    ['주문 상세 · 멤버십 잔여 환불 완료(환불완료)', ...odDnMb(OD_MBY[5])],
     ['환불 신청', '#purchases/refund/HU-20261205-384751', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/HU-20261205-384751'],
-    ['환불 신청 · 가상계좌(환불 받을 계좌)', '#purchases/refund/HU-20261203-640218', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/HU-20261203-640218']]],
+    ['환불 신청 · 가상계좌(환불 받을 계좌)', '#purchases/refund/HU-20261203-640218', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/HU-20261203-640218'],
+    ['환불 신청 · 연간 멤버십 잔여 환불', '#purchases/refund/' + OD_MBY[0], odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/' + OD_MBY[0]]]],
   ['회원 탈퇴', [   // 정책서 「(완)회원탈퇴」 — 차단 사유는 겹치면 먼저 걸리는 하나만
     ['탈퇴하기(이메일 계정)', '#profile/leave', lvDn('none'), null, () => lvAt('') && !S.lv.sns && !S.lv.err],
     ['비밀번호 틀림', '#profile/leave', lvDn('none', { why: 0, pw: 'hunet12', err: '비밀번호가 올바르지 않아요' }), null, () => lvAt('') && !!S.lv.err],

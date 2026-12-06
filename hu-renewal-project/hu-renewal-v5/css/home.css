@@ -5318,3 +5318,10 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
 [data-theme='dark'] button.mc-cvb:hover{background:transparent}
 [data-theme='dark'] html[data-ac] .cvc:hover .mc-cvb{background:transparent}
 [data-theme='dark'] html[data-ac] button.mc-cvb:hover{background:transparent}
+/* 2026-12-06(사용자 지정): 구매내역 멤버십 줄 = 회색 썸네일 칸 없이 로고만, 로고 크기 = 썸네일 높이(정사각, 칸 왼쪽) */
+.od-it .od-tb.mb{display:flex;align-items:center;justify-content:flex-start;background:none;border-radius:0}
+.od-it .od-tb.mb svg{width:auto;height:100%;aspect-ratio:1;border-radius:22%}
+/* 결제내역 모달 아래 텍스트 버튼(두 버튼 아래 한 줄) — 구매내역에서 멤버십 결제 전체 보기 */
+.mb-bill .flt-f .mb-all{grid-column:1 / -1;justify-self:center;margin-top:4px;height:auto;padding:4px 8px;background:none;border:0;font-size:var(--fs-s);color:var(--typography-black-60);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.mb-bill .flt-f .mb-all:hover{color:var(--ink)}
+.mb-bill .flt-f .btn.ink:first-child{grid-column:1 / -1}   /* 앱 결제 건 = 영수증 버튼 없음 → 확인이 한 줄 */
