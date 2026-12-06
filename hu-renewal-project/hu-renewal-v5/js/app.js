@@ -1090,6 +1090,7 @@ document.addEventListener('click', e => {   // 108차: 마이 스킬 목록 ↔ 
 document.addEventListener('click', e => {   // 프로필 줄 오른쪽 아이콘: 기본 정보 = 회원정보 '기본 정보' 탭, 설정 = 설정 화면
   if (e.target.closest('[data-goinfo]')) { S.pfTab = 'info'; S.pfEdit = null; S.dov = false; return go('profile'); }
   if (e.target.closest('[data-goset]')) { S.dov = false; return go('settings'); }
+  if (e.target.closest('[data-gobuy]')) { S.dov = false; return go('purchases'); }   // 2026-12-06: 구매내역 = 마이클래스 프로필 상자 아이콘(기본 정보 · 구매내역 · 설정)
 });
 document.addEventListener('click', e => {   // 106차: 마이클래스 이름 아래 멤버십 칩 → 회원정보 '멤버십 · 구독' 탭
   if (!e.target.closest('[data-goms]')) return;
@@ -1356,7 +1357,7 @@ function dashParts() {   // 33차: 처음 시작한 상태(S.fresh)여도 대시
   const etc = skEtc(c.pool).filter(k => !hid.has(k)).sort((a, b) => skEtcOwn(b) - skEtcOwn(a) || skPt(b, skEtcOwn(b)) - skPt(a, skEtcOwn(a))), eOwn = new Set(etc.filter(skEtcOwn)), ET = S.skT === 'etc';   // 그 외 스킬(사용자 지정 2026-12-04) = 마이커리어와 상관없이 쌓은 스킬 — 평균 비교 없음
   return {
     cs, c,
-    prof: `<div class="prof"><div class="prof-t"><div class="prof-row"><img class="prof-av" src="${AV}" alt="${esc(NAME)} 프로필 사진"><div class="prof-id"><div class="prof-nm"><b>${NAME}</b></div><button type="button" class="prof-ms${mbMem() ? '' : ' off'}" data-goms title="멤버십 정보 보기">${mbMem() ? `<i class="dot ${({ pay: 'pay', quit: 'blue', trial: 'trial' })[S.mb.st] || 'on'}" aria-hidden="true"></i>HU 멤버십` : '멤버십 가입하기'}${I.right}</button></div><div class="prof-acts"><button type="button" class="prof-ic" data-goinfo title="기본 정보" aria-label="기본 정보">${I.user}</button><button type="button" class="prof-ic" data-goset title="설정" aria-label="설정">${I.gear}</button></div></div>
+    prof: `<div class="prof"><div class="prof-t"><div class="prof-row"><img class="prof-av" src="${AV}" alt="${esc(NAME)} 프로필 사진"><div class="prof-id"><div class="prof-nm"><b>${NAME}</b></div><button type="button" class="prof-ms${mbMem() ? '' : ' off'}" data-goms title="멤버십 정보 보기">${mbMem() ? `<i class="dot ${({ pay: 'pay', quit: 'blue', trial: 'trial' })[S.mb.st] || 'on'}" aria-hidden="true"></i>HU 멤버십` : '멤버십 가입하기'}${I.right}</button></div><div class="prof-acts"><button type="button" class="prof-ic" data-goinfo title="기본 정보" aria-label="기본 정보">${I.user}</button><button type="button" class="prof-ic" data-gobuy title="구매내역" aria-label="구매내역">${OD_RCPT}</button><button type="button" class="prof-ic" data-goset title="설정" aria-label="설정">${I.gear}</button></div></div>
       </div></div>`,   // 2026-12-04: 마이커리어는 늘 한 개(사용자 지정) — 이름 아래 커리어 고르기(팝오버 · '+ 마이커리어 추가') 없앰, 목표 커리어는 오른쪽 '목표 커리어' 구역에만
     tiles: tilesHTML(),
     alarm: `<div class="tog"><span class="lbl" style="flex:1">오늘의 학습 알림</span><span class="sw ${S.alarm ? 'on' : ''}" id="sw" role="switch" aria-checked="${S.alarm}"></span></div>`,
@@ -1412,12 +1413,12 @@ function renderMySkills() {
   const vis = D.all.filter(k => !hid.has(k)), off = D.all.filter(k => hid.has(k)), own = vis.filter(k => D.own.has(k)).length;
   const row = (k, h) => { const s = skillOf(k), on = D.own.has(k), b = `<button type="button" class="msk ${on ? 'on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI(s ? s.g : 'plus', 22)}<span>${esc(k)}</span>${mskV(D.pt(k), skAvg(k))}</button>`;
     return h ? `<div class="msa-it hid">${b}<button type="button" class="msa-x" data-msashow="${esc(k)}" aria-label="${esc(k)} 다시 보기" title="다시 보기">${LG_EYE[1]}</button></div>` : lkWrap(b, k, ' msa-it', true); };   // 2026-12-04: 줄 숨기기(마우스 오버 눈) 없앰 → 0.7초 오버 스크랩 · 숨기기는 정보 패널에서만, '숨긴 스킬' 구역 줄은 [다시 보기] 그대로
+  const lkb = `<button type="button" class="pill msa-lk${lk ? ' on' : ''}" data-msaf="${lk ? '전체' : MSA_LK}" aria-pressed="${lk}" aria-label="관심 스킬 ${S.liked.size}개" title="관심 스킬(커리어와 상관없이 담은 스킬)">${I.heart}<b class="num">${S.liked.size}</b></button>`;   // 2026-12-06(사용자 지정): 관심(스크랩) = 1뎁스 줄 오른쪽 끝 고스트 버튼(나의 학습과 같은 자리)
   view.innerHTML = `<article class="msg msa"><a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a>
     <h1>마이 스킬</h1>
-    <div class="msa-f"><div class="pills" role="group" aria-label="마이 스킬 나눠 보기">${[['cr', cs[0], nCr], ['etc', '그 외 스킬', nEt]].map(([v, t, n]) => { const on = !lk && (v === 'etc') === et; return `<button type="button" class="pill${on ? ' on' : ''}" data-mskt="${v}" aria-pressed="${on}" title="${v === 'etc' ? '마이커리어와 상관없이 학습해 쌓은 스킬' : `마이커리어 ${esc(cs[0])}의 스킬`}">${v === 'cr' ? CI((careerOf(cs[0]) || { tags: ['pm'] }).tags[0], 18) : ''}${PT(`${esc(t)} ${n}`)}</button>`; }).join('')}</div></div>
+    <div class="msa-f"><div class="pills" role="group" aria-label="마이 스킬 나눠 보기">${[['cr', cs[0], nCr], ['etc', '그 외 스킬', nEt]].map(([v, t, n]) => { const on = !lk && (v === 'etc') === et; return `<button type="button" class="pill${on ? ' on' : ''}" data-mskt="${v}" aria-pressed="${on}" title="${v === 'etc' ? '마이커리어와 상관없이 학습해 쌓은 스킬' : `마이커리어 ${esc(cs[0])}의 스킬`}">${v === 'cr' ? CI((careerOf(cs[0]) || { tags: ['pm'] }).tags[0], 18) : ''}${PT(`${esc(t)} ${n}`)}</button>`; }).join('')}</div>${lkb}</div>
     ${(() => { const sum = `<p class="msa-sum">보유 스킬 <b class="num">${own}</b><span class="num msa-of"><i>/</i>${vis.length}</span>${off.length ? `<i aria-hidden="true">·</i>숨긴 스킬 <b class="num">${off.length}</b>` : ''}<i aria-hidden="true">·</i><span class="msa-avn">포인트 = 나 / 전체 평균</span></p>`;   /* 2026-12-04: 마이커리어는 늘 한 개(사용자 지정) — 커리어 필터 칩 없앰. 제목 줄 = 내 커리어(아이콘 + 이름) · 요약 · 오른쪽 [갤럭시에서 보기] + 관심 스킬 버튼(핀 + 숫자, 누르면 그 스킬만 — 제목이 '관심 스킬'로) */
-      const lkb = `<button type="button" class="pill msa-lk${lk ? ' on' : ''}" data-msaf="${lk ? '전체' : MSA_LK}" aria-pressed="${lk}" aria-label="관심 스킬 ${S.liked.size}개" title="관심 스킬(커리어와 상관없이 담은 스킬)">${I.heart}<b class="num">${S.liked.size}</b></button>`;
-      return `<div class="msa-hd${lk ? '' : ' no-t'}">${lk ? `<h2 class="msa-ct msa-ct-lk">${I.heart}<span>관심 스킬</span></h2>` : ''}${sum}<span class="msa-hr">${lk || et ? '' : `<button type="button" class="pk-gx msa-gx" data-msagx="careers/${encodeURIComponent(cs[0])}" aria-label="갤럭시에서 ${esc(cs[0])} 커리어를 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button>`}${lkb}</span></div>`; })()}
+      return `<div class="msa-hd${lk ? '' : ' no-t'}">${lk ? `<h2 class="msa-ct msa-ct-lk">${I.heart}<span>관심 스킬</span></h2>` : ''}${sum}<span class="msa-hr">${lk || et ? '' : `<button type="button" class="pk-gx msa-gx" data-msagx="careers/${encodeURIComponent(cs[0])}" aria-label="갤럭시에서 ${esc(cs[0])} 커리어를 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button>`}</span></div>`; })()}
     ${vis.length ? `<div class="msa-l">${vis.map(k => row(k)).join('')}</div>` : (lk && !off.length ? NORES() : et && !off.length ? '<div class="msa-empty">아직 마이커리어 밖에서 쌓은 스킬이 없어요</div>' : `<div class="msa-empty">모든 스킬을 숨겼어요. 아래 '숨긴 스킬'에서 다시 볼 수 있어요.</div>`)}
     ${off.length ? `<section class="msa-hs"><button type="button" class="msa-ht" data-msahid aria-expanded="${!!S.mskHidOpen}">숨긴 스킬 <b class="num">${off.length}</b>${I.down}</button>${S.mskHidOpen ? `<div class="msa-l">${off.map(k => row(k, true)).join('')}</div>` : ''}</section>` : ''}</article>`;
   pkOnSync();
@@ -1463,6 +1464,23 @@ const cvToday = () => { const d = new Date(2026, 11, 4); return `${d.getFullYear
 const cvSubTabs = B => `<div class="pills fd-sk-t cv-t" role="group" aria-label="증명서 종류">${[['pdf', '수강확인서', CERT_PDF.length], ['badge', '오픈배지', CERT_BADGE.length]].map(([v, t, n]) => `<button type="button" class="pill sm${(v === 'badge') === B ? ' on' : ''}" data-cvt="${v}" aria-pressed="${(v === 'badge') === B}">${PT(`${t} ${n}`)}</button>`).join('')}</div>`;
 const cvPdfRow = x => { const c = course(x.cd); return `<button type="button" class="nl-it cv-it cv-pdf" data-cvgo="${x.cd}">${c ? thumb(c, 'cv-th') : ''}<span class="nl-b"><b><span class="cv-n">${esc(c ? c.title : x.cd)}</span></b><small>완료일 <span class="num">${x.to}</span></small></span><span class="cv-go">열람하기</span>${I.right}</button>`; };
 const cvBdRow = x => `<a class="nl-it cv-it" href="https://openbadge.hunet.co.kr" target="_blank" rel="noopener" aria-label="${esc(x.b)} 상세보기(새 창)"><span class="cv-bd ${CV_ST[x.st]}" aria-hidden="true">${ic('<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6"/>', 20)}</span><span class="nl-b"><b><span class="cv-n">${esc(x.b)}</span><em class="cv-st ${CV_ST[x.st]}">${x.st}</em></b><small>${esc(x.nm)} · 발행일 <span class="num">${x.at}</span>${x.exp ? ` · 유효기간 <span class="num">${x.exp}</span>까지` : ''}</small></span><span class="cv-go">상세보기</span>${ic('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>', 16)}</a>`;
+/* 2뎁스 필터 · 정렬 = 콘텐츠 목록 [콘텐츠 유형] · [인기순]과 같은 팝오버 버튼(.pill.sm 34, 2026-12-06 사용자 지정) — 나의 학습 · 증명서 · 구매내역이 같이 씀.
+   1뎁스(학습 중 · 학습 완료 · 증명서 / 전체 · 과정 · 멤버십 / 알림 분류 / 커리어 스킬 · 그 외 스킬) = .pill 40, 관심(핀) 버튼 = .msa-lk 40 */
+const ddPill = (k, label, items, cur, on = false, r = false) => `<div class="tdd sdd dd2${r ? ' r' : ''}" data-dd="${k}"><button type="button" class="pill sm${on ? ' on' : ''}" data-ddo="${k}" aria-haspopup="true" aria-expanded="false">${label} ${I.down}</button><div class="tdd-m sdd-m" hidden role="menu">${items.map(([v, t, n]) => `<button type="button" class="tdd-i sdd-i ${v === cur ? 'on' : ''}" data-ddv="${k}" data-v="${esc(v)}" role="menuitemradio" aria-checked="${v === cur}"><span>${t}${n != null ? `<small class="num">${n}</small>` : ''}</span>${v === cur ? `<i class="sck">${I.check}</i>` : ''}</button>`).join('')}</div></div>`;
+const DD_SET = {};   // 키 → 고른 값을 받아 상태를 바꾸고 다시 그림
+const ddClose = () => document.querySelectorAll('.dd2 .tdd-m:not([hidden])').forEach(m => { m.hidden = true; m.previousElementSibling.setAttribute('aria-expanded', 'false'); });
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-ddo]');
+  if (o) { const m = o.nextElementSibling, was = !m.hidden; ddClose(); if (!was) { m.hidden = false; o.setAttribute('aria-expanded', 'true'); } return; }
+  const v = e.target.closest('[data-ddv]');
+  if (v) { const k = v.dataset.ddv; ddClose(); if (DD_SET[k]) DD_SET[k](v.dataset.v); requestAnimationFrame(() => document.querySelector(`#view [data-ddo="${k}"]`)?.focus({ preventScroll: true })); return; }
+  if (!e.target.closest('.dd2')) ddClose();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('.dd2 .tdd-m:not([hidden])')) { const b = document.querySelector('.dd2 .tdd-m:not([hidden])').previousElementSibling; ddClose(); b.focus(); } });
+const mcKeep = () => { const y = mainEl.scrollTop; renderMyCourses(); mainEl.scrollTop = y; };
+DD_SET.mcty = v => { S.mcTy = v; S.mcShown = MC_N; mcKeep(); };
+DD_SET.cvt = v => { S.cvT = v; S.cvPg = 1; mcKeep(); };
+DD_SET.cvso = v => { S.cvAsc = v === 'old'; S.cvPg = 1; mcKeep(); };
 function renderMyCourses(arg) {
   if (arg) return renderCertView(arg);
   const T = MC_TABS.includes(S.mcTab) ? S.mcTab : '학습 중', CT = T === '증명서';
@@ -1472,17 +1490,15 @@ function renderMyCourses(arg) {
     const all = mcData(T, false).filter(([cd]) => course(cd)), tys = TYPES.filter(t => all.some(([cd]) => info(cd).type === t)), ty = tys.includes(S.mcTy) ? S.mcTy : '전체';   // 2026-12-05(사용자 지정): 콘텐츠 유형 필터 + 유형별 개수(두 유형 이상일 때)
     const data = ty === '전체' ? all : all.filter(([cd]) => info(cd).type === ty), n = T === '관심 목록' ? data.length : (S.mcShown || MC_N), avg = T === '학습 중' && data.length ? Math.round(data.reduce((s, [, p]) => s + p, 0) / data.length) : null;
     const cardOf = ([cd, p]) => (T === '학습 완료' ? mcDoneCard(course(cd), p) : card(course(cd), T === '관심 목록' ? {} : { prog: p })).replace(`data-go="c/${cd}"`, `data-pkey="c/${cd}" data-go="c/${cd}"`);   // 통합검색 콘텐츠 카드와 같음(정보 패널)
-    body = `<div class="msa-hd${T === '관심 목록' ? '' : ' no-t'}">${T === '관심 목록' ? `<h2 class="msa-ct msa-ct-lk">${I.heart}<span>관심 목록</span></h2>` : ''}<p class="msa-sum">강의 <b class="num">${data.length}</b>${avg != null ? `<i aria-hidden="true">·</i><span class="mcl-nw">평균 진도율</span> <b class="num">${avg}%</b>` : ''}</p>${tys.length > 1 ? `<div class="pills mcl-ty" role="group" aria-label="콘텐츠 유형으로 나눠 보기">${['전체', ...tys].map(t => `<button type="button" class="pill sm${t === ty ? ' on' : ''}" data-mcty="${t}" aria-pressed="${t === ty}">${t}<small class="num">${t === '전체' ? all.length : all.filter(([cd]) => info(cd).type === t).length}</small></button>`).join('')}</div>` : ''}</div>
+    body = `<div class="msa-hd${T === '관심 목록' ? '' : ' no-t'}">${T === '관심 목록' ? `<h2 class="msa-ct msa-ct-lk">${I.heart}<span>관심 목록</span></h2>` : ''}<p class="msa-sum">강의 <b class="num">${data.length}</b>${avg != null ? `<i aria-hidden="true">·</i><span class="mcl-nw">평균 진도율</span> <b class="num">${avg}%</b>` : ''}</p>${tys.length > 1 ? `<div class="msa-hr">${ddPill('mcty', ty === '전체' ? '콘텐츠 유형' : ty, [['전체', '전체', all.length], ...tys.map(t => [t, t, all.filter(([cd]) => info(cd).type === t).length])], ty, ty !== '전체', true)}</div>` : ''}</div>
       ${data.length ? `<div class="cards mcl-cards">${data.slice(0, n).map(cardOf).join('')}</div>${data.length > n ? `<div class="more"><button class="btn line" data-mclmore>더보기 <span class="num">${n} / ${data.length}</span></button></div>` : ''}` : `<div class="msa-empty">${T === '관심 목록' ? '콘텐츠에서 관심 목록에 담은 강의가 여기에 모여요' : `아직 ${T} 강의가 없어요`}</div>`}`;
   } else {
     const B = S.cvT === 'badge', asc = !!S.cvAsc, key = x => (B ? x.at : x.to).replace(/\./g, '');
     const L = (B ? CERT_BADGE : CERT_PDF).slice().sort((a, b) => asc ? key(a) - key(b) : key(b) - key(a));
     const pages = Math.max(1, Math.ceil(L.length / NL_N)), pg = S.cvPg = Math.min(Math.max(1, S.cvPg || 1), pages), LP = L.slice((pg - 1) * NL_N, pg * NL_N);   // 증명서 = 알림 목록과 같은 페이지네이션(10개씩, 사용자 지정 2026-12-04)
     const pager = pages > 1 ? `<nav class="nl-pg" aria-label="증명서 페이지"><button data-cvpg="${pg - 1}" ${pg === 1 ? 'disabled' : ''} aria-label="이전 페이지">${I.left}</button>${Array.from({ length: pages }, (_, i) => i + 1).map(i => `<button class="${i === pg ? 'on' : ''}" data-cvpg="${i}" ${i === pg ? 'aria-current="page"' : ''}>${i}</button>`).join('')}<button data-cvpg="${pg + 1}" ${pg === pages ? 'disabled' : ''} aria-label="다음 페이지">${I.right}</button></nav>` : '';
-    const sub = cvSubTabs(B);
-    const sort = `<button type="button" class="cv-sort" data-cvsort aria-label="발행일 ${asc ? '오래된순' : '최신순'} — 누르면 ${asc ? '최신순' : '오래된순'}으로">${ic('<path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/>', 16)}<span>${asc ? '오래된순' : '최신순'}</span></button>`;
     const pdfRow = cvPdfRow, bdRow = cvBdRow;
-    body = `<div class="msa-hd no-t cv-hd">${sub}${L.length ? sort : ''}</div>
+    body = `<div class="msa-hd no-t cv-hd"><p class="msa-sum">${B ? '오픈배지' : '수강확인서'} <b class="num">${L.length}</b></p><div class="msa-hr">${ddPill('cvt', B ? '오픈배지' : '수강확인서', [['pdf', '수강확인서', CERT_PDF.length], ['badge', '오픈배지', CERT_BADGE.length]], B ? 'badge' : 'pdf', false, true)}${L.length ? ddPill('cvso', asc ? '오래된순' : '최신순', [['new', '최신순'], ['old', '오래된순']], asc ? 'old' : 'new', false, true) : ''}</div></div>
       ${L.length ? `<div class="nl-box cv-box">${LP.map(B ? bdRow : pdfRow).join('')}</div>${pager}` : `<div class="msa-empty">${B ? '받은 오픈배지가 없어요' : '발급된 수강확인서가 없어요'}</div>`}
       <p class="cv-note">${B ? '오픈배지는 상세보기에서 배지를 확인하고 받을 수 있어요. 발행 후 24시간이 지나면 수령완료로 바뀌어요.' : '수강확인서는 열람할 때마다 새로 만들어져 발급일이 열람한 날로 표시돼요'}</p>`;
   }
@@ -1601,7 +1617,7 @@ function renderDash(syncLp = true) {
 }
 const saveDash = () => { try { localStorage.setItem('hu-v5-dash', S.dash); } catch (e) {} };
 let dashT;
-const lpCur = () => S.auth && (current[0] === 'dashboard' || current[0] === 'myskills' || current[0] === 'mycourses');   // 마이 스킬 전체도 마이클래스 안   // 66차: 왼쪽 메뉴 프로필 = 마이 대시보드 화면(그 화면이면 선택 표시, 태블릿은 서랍이 열려 있으면)
+const lpCur = () => S.auth && (current[0] === 'dashboard' || current[0] === 'myskills' || current[0] === 'mycourses' || current[0] === 'purchases');   // 마이 스킬 전체도 마이클래스 안   // 66차: 왼쪽 메뉴 프로필 = 마이 대시보드 화면(그 화면이면 선택 표시, 태블릿은 서랍이 열려 있으면)
 function setDash(mode) {
   if (!wide()) { dovSet(mode !== 'closed'); return; }
   if (mode === 'full') { S.panel = 'dash'; go('dashboard'); return; }   // 66차: 크게 보기 = 마이 대시보드 화면(#dashboard)
@@ -2303,7 +2319,7 @@ function drawFilter() {   // 2026-12-05(사용자 지정 — 스타일 A안 · �
     + row('학습시간', multi('time', FLT.time))
     + row('가격대', multi('price', FLT.price))
     + row('난이도', multi('level', LEVELS.map(l => [l, l])))
-    + row('직군 · 직무', `<div class="ft-w">${FAMS.map(f => opt(`data-fam="${esc(f)}"`, esc(f), D.fam === f)).join('')}</div>${D.fam ? `<div class="ft-job"><p class="ft-jh"><b>${esc(D.fam)}</b>${I.right}<span>직무</span></p><div class="ft-w">${famCareers.map(c => opt(`data-job="${esc(c.k)}"`, esc(c.k), D.job === c.k)).join('')}</div></div>` : ''}`, mine && D.job !== mine ? `<button type="button" class="flt-mine" data-mine>마이커리어로 채우기</button>` : '')   // 2026-12-05: 직무 = 고른 직군 아래 옅은 상자(머리 '직군 › 직무') — 위계가 보이게
+    + row('직군 · 직무', `<div class="ft-w">${FAMS.map(f => opt(`data-fam="${esc(f)}"`, esc(f), D.fam === f)).join('')}</div>${D.fam ? `<div class="ft-job"><p class="ft-jh"><b>${esc(D.fam)}</b>${I.right}<span>직무</span></p><div class="ft-w">${famCareers.map(c => opt(`data-job="${esc(c.k)}"`, esc(c.k), D.job === c.k)).join('')}</div></div>` : ''}`, mine && D.job !== mine ? `<button type="button" class="flt-mine" data-mine>마이커리어</button>` : '')   // 2026-12-06(사용자 지정): 버튼 이름 '마이커리어로 채우기' → '마이커리어' · 2026-12-05: 직무 = 고른 직군 아래 옅은 상자(머리 '직군 › 직무') — 위계가 보이게
     + row('스킬', `<div id="fltSkO">${fltSkOpts()}</div>`)
     + row('평점', FLT.rate.map(([v, t]) => opt(`data-rate="${v}"`, `${I.star}${esc(t)}`, D.rate === v)).join(''));   // 2026-12-05: 축 이름 아래 보조 글('하나만' · '판매가 · 무료 제외') 없앰(사용자 지정)
   b.scrollTop = y;
@@ -2337,8 +2353,10 @@ function renderReviews(cd) {
 /* 크게 보기(콘텐츠 상세 #c/…) = 정보 패널과 같은 유형별 구성(사용자 지정 2026-12-05 — 전에는 유형과 관계없는 예전 공통 틀이라 핵심 요약이 없고 영상에도 커리큘럼이 나왔음).
    peekContent(cd)를 그대로 쓰고, 머리만 넓게: 썸네일(또는 카드뉴스 뷰어) 왼쪽 · 오른쪽 칸 = 유형 칩 · 제목 · 메타 · 가격 등 + 찜 · 공유 · 학습 버튼이 썸네일 아래 끝. 그 아래 구역은 패널과 같은 순서 */
 /* 크게 보기 카드뉴스 · 아티클(2026-12-06 사용자 지정): 스크랩 · 공유 = 제목 위 칩 줄 오른쪽 끝의 작은 아이콘(흰 바탕 + 회색 테두리, 정보 패널 아래 버튼과 같은 모양) */
-function dtpActIcons(box, act) { if (!act) return; const row = box.querySelector('.pk-cps'), w = document.createElement('span'); w.className = 'pk-cps-act';
-  act.querySelectorAll('.btn.hb').forEach(b => w.append(b)); act.remove(); if (row) row.append(w); else box.prepend(w); }
+/* 2026-12-06(사용자 지정): 찜(스크랩) · 공유 = 정보 패널 · 크게 보기 모든 콘텐츠 유형에서 카테고리 칩 줄 오른쪽 끝 작은 아이콘. 아래 막대에는 주 버튼만 남기고, 남는 버튼이 없으면 막대째 없앰(본문이 아래까지) */
+function dtpActIcons(box, act) { if (!act) return null; const hb = act.querySelectorAll('.btn.hb');
+  if (hb.length) { const row = box.querySelector('.pk-cps'), w = document.createElement('span'); w.className = 'pk-cps-act'; hb.forEach(b => w.append(b)); if (row) row.append(w); else box.prepend(w); }
+  if (!act.querySelector('.btn')) { act.remove(); return null; } return act; }
 function renderContent(cd) {
   const c = course(cd); if (!c) return go('contents');
   gxWarmSoon();   // 107차: '갤럭시에서 보기'를 누르면 바로 보이게 미리 불러 둠
@@ -2355,9 +2373,13 @@ function renderContent(cd) {
     const head = document.createElement('div'), take = []; head.className = 'dtp-hs dtp-ci';
     for (let n = A.firstElementChild; n && !n.matches('.pk-sumbox, .pk-media, .ar-body, .pk-s, .pk-act'); n = n.nextElementSibling) take.push(n);
     A.prepend(head); head.append(...take); dtpActIcons(head, act); }
+  /* 2026-12-06(사용자 지정): 프리미엄 크게 보기 = 카드뉴스처럼 위쪽은 16:9 가로 썸네일만 넓게, 종합정보(칩 · 제목 · 요약 · 모집/개강 · 가격 · 버튼)는 그 아래로. 큰 가로 이미지는 추후 받으면 교체(지금은 세로 이미지를 16:9로 잘라 씀) */
+  else if (m0 && m0.matches('.pm-media')) { const info2 = document.createElement('div'), take = []; info2.className = 'dtp-hs dtp-ci dtp-pmi'; m0.classList.add('dtp-pm');
+    for (let n = m0.nextElementSibling; n && !n.matches('.pk-s, .ar-body, .pk-act'); n = n.nextElementSibling) take.push(n);
+    m0.after(info2); info2.append(...take); const a2 = dtpActIcons(info2, act); if (a2) info2.append(a2); }
   else if (m0 && m0.matches('.pk-media')) { const hero = document.createElement('section'), side = document.createElement('div'), take = []; hero.className = 'dtp-h'; side.className = 'dtp-hs';
     for (let n = m0.nextElementSibling; n && !n.matches('.pk-s, .ar-body, .pk-act'); n = n.nextElementSibling) take.push(n);
-    m0.before(hero); hero.append(m0, side); side.append(...take); if (act) side.append(act); }
+    m0.before(hero); hero.append(m0, side); side.append(...take); const a2 = dtpActIcons(side, act); if (a2) side.append(a2); }
   /* 2026-12-05(사용자 지정): 구역마다 예전 상세처럼 흰 상자 + 옅은 테두리 · 제목 20, 글자 16 이상 · 여백 넓게(CSS .dtp), '이런 콘텐츠는 어때요?' = 콘텐츠 목록과 같은 카드 격자 */
   A.querySelectorAll(':scope > .pk-s, :scope > .ar-body').forEach(x => x.classList.add('dtp-box'));
   const rs = A.querySelector(':scope > [data-recs]'); if (rs) { const f = info(cd), rel = match([c.cat3 || c.cat2, ...f.sks], 8, new Set([cd]));   // 정책서 §2-6: 연관 콘텐츠 4~8개 — 크게 보기는 8개(한 줄 레일)
@@ -3373,7 +3395,7 @@ const pkLock = (what) => S.auth && trialDone() ? `<div class="pk-lock"><b>여기
   : `<div class="pk-lock"><b>여기부터는 멤버십 전용이에요</b><p>${S.auth ? `무료체험을 시작하면 바로 이어서 ${what} 수 있어요` : `로그인하고 무료체험을 시작하면 이어서 ${what} 수 있어요`}</p><button type="button" class="btn ink" data-trial>무료체험 시작하기</button></div>`;   // 2026-12-05: 위 글이 점점 흐려진 끝에 문구 · 버튼(상자 · 자물쇠 없음)
 /* 교재 정보(정책서 「(완)콘텐츠 상세」 §3-5 — 교재 있는 과정만, 사용자 지정 2026-12-05): 강사 정보 다음 · 이수증 앞. 섹션 제목 '교재 정보',
    교재 이미지 · 제목 · 저자('홍길동 저') + 교재비 차감 안내 '교재를 받은 뒤 환불하면 교재비를 뺀 금액이 환불돼요'. 교재 없는 과정은 구역 없음. 표지 = 실제 이미지가 없어 코드로 그린 표지(분야 · 제목) */
-const hasBook = cd => info(cd).type === '과정' && hash(cd + '교재') % 5 < 2;
+const hasBook = cd => !!pmOf(cd) || (info(cd).type === '과정' && hash(cd + '교재') % 5 < 2);   // 2026-12-06: 프리미엄 과정 = 늘 교재 포함(결제 정책 §1 'HU 결제창에서 한 번 결제(교재 배송지 포함)')
 const pkBook = (c, cd) => { if (!hasBook(cd)) return ''; const t = c.title.replace(/\[[^\]]*\]\s*/g, '').replace(/\([^)]*\)/g, '').trim(), hue = hash(cd + '표지') % 360, by = teacherOf(cd)[1].split(' ')[0];   // 제목 괄호(feat. · 도서 제공 등) · 저자 직함은 뺌
   return `<div class="pk-s"><div class="lbl">교재 정보</div><div class="pk-book"><div class="bk-cv" style="--h:${hue}" role="img" aria-label="교재 표지"><span class="bk-cat">${esc(c.cat3 || c.cat2)}</span><b>${esc(t)}</b></div><div class="bk-tx"><b>「${esc(t)}」</b><small>${esc(by)} 저</small></div></div>
     <p class="bk-note">${ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>', 16)}교재를 받은 뒤 환불하면 교재비를 뺀 금액이 환불돼요</p></div>`; };
@@ -3501,7 +3523,7 @@ function peekPrem(cd, p) {
   const lt = p.lect, a = Math.max(2, Math.round(lt * .3)), cc = Math.max(2, Math.round(lt * .25)), d = 2, subj = [[`${p.cat} 핵심 이해`, a], ['실전 사례 학습', lt - a - cc - d], ['현업 적용 프로젝트', cc], ['성과 정리와 성장 계획', d]], hy = p.type === '온·오프';
   const cur = subj.map(([t, n], si) => `<details class="pk-ch"${si === 0 ? ' open' : ''}><summary><b>${t}</b><small>${n}강</small>${I.down}</summary><ul>${Array.from({ length: n }, (_, j) => { const offl = hy && ((si === 1 && j === n - 1) || (si === 2 && j === 0));
     return `<li><span class="pk-ci">${CUR_IC.영상}</span><span>${esc(t)} ${j + 1}</span><span class="cur-r">${offl ? '<span class="cur-st pm-off">오프라인</span>' : ''}<small>${offl ? '' : `${20 + hash(cd + t + j) % 4 * 5}분`}</small></span></li>`; }).join('')}</ul></details>`).join('');
-  const btn = own === 'wait' ? '<button class="btn ink" disabled>신청 완료 · 개강 대기</button>' : own === 'learn' ? '<button class="btn ink" data-apply>학습하기</button>' : buyable ? `<button class="btn ink" data-pmbuy>${S.auth ? '구매하기' : '신청하기'}</button>` : '';
+  const btn = own === 'wait' ? '<button class="btn ink" disabled>신청 완료 · 개강 대기</button>' : own === 'learn' ? '<button class="btn ink" data-apply>학습하기</button>' : buyable ? `<button class="btn ink" data-buy="${cd}">${S.auth ? '구매하기' : '신청하기'}</button>` : '';
   return `<div class="pk-media pm-media${dim ? ' dim' : ''}"><img src="img/premium/${cd}.webp" alt="" decoding="async"><div class="pm-tt" aria-hidden="true"><span>${p.eb}</span><strong>${p.tt.replace(/<br>/g, ' ')}</strong></div>${dim ? `<span class="pm-dim">${stL}</span>` : ''}</div>
     <div class="pk-cps"><span class="pk-ty">프리미엄</span><span class="pk-cat">${esc(p.cat)}</span></div>
     <h3 class="pk-t">${esc(p.nm)}</h3>
@@ -3519,7 +3541,7 @@ function peekPrem(cd, p) {
 function peekContent(cd) {
   const pm = pmOf(cd); if (pm) return peekPrem(cd, pm);
   let c = course(cd); if (!c) return '';
-  let f = info(cd); const h = META.get(cd).h, use = canUse(f);
+  let f = info(cd); const h = META.get(cd).h, bought = S.auth && S.bought && S.bought.has(cd), use = canUse(f) || bought;   // bought = 이 화면에서 산 과정 · 영상(2026-12-06 결제)
   if (f.type === '아티클') { const [im, ttl, cat, mins] = arCover(cd); c = { ...c, title: ttl, img: `img/article/${im}.jpg`, cat2: cat }; f = { ...f, mins }; }
   /* 아티클 — 1단 뉴스형: 대표 이미지 → 칩 → 제목 → 메타(작성자 · 약 N분 · 조회) → 요약 → 본문(비멤버 = 앞 3문단 + 잠금) */
   /* 2026-12-06 정책서 콘텐츠 상세 §5(1단 뉴스형, 읽기 진도선은 쓰지 않음 — 사용자 지정): 칩 → 제목 → 메타 → 리더 도구(글자 크기 · 듣기) → 요약 → (본문에 사진이 없을 때만 대표 이미지) → 본문 → 작성자 → 시리즈 → 댓글 → 추천.
@@ -3554,11 +3576,11 @@ function peekContent(cd) {
       <div class="pk-s"><div class="lbl">시리즈 콘텐츠 <small>${N}개</small></div><div class="pk-eps${N >= 6 ? ' lng' : ''}" data-sc="${cd}">${eps.map((e, i) => epRow(e, i, use, false)).join('')}</div></div>
       ${pkT(cd, c)}${pkComments(cd)}${pkRecs(c, f, cd)}
       <div class="pk-act">${pkHeart(cd)}${pkShare}<button class="btn ink" data-apply>${S.auth && use ? '이어서 학습하기' : S.auth ? '1편부터 학습하기' : '학습하기'}</button></div>`; }
-  const priceEl = f.pr.t === 'free' ? '무료' : use ? `${f.pr.t === 'paid' ? `<s>${won(f.pr.was)}</s>` : ''}무료(멤버십)` : f.pr.t === 'mem' ? '<span class="pk-mo">멤버십 전용</span>' : f.pr.off ? `${won(f.pr.now)}<s>${won(f.pr.was)}</s><em>${f.pr.off}%</em>` : won(f.pr.now);
+  const priceEl = bought ? '구매 완료' : f.pr.t === 'free' ? '무료' : use ? `${f.pr.t === 'paid' ? `<s>${won(f.pr.was)}</s>` : ''}무료(멤버십)` : f.pr.t === 'mem' ? '<span class="pk-mo">멤버십 전용</span>' : f.pr.off ? `${won(f.pr.now)}<s>${won(f.pr.was)}</s><em>${f.pr.off}%</em>` : won(f.pr.now);
   /* 학습/구매 버튼(정책서 콘텐츠 상세 §2-1, 2026-12-06): 판매 종료 = 버튼 막힘 + 안내 · 학습 완료 = 다시 학습하기 · 멤버십 전용 = 무료체험 안 씀 → 무료체험 시작하기 / 이미 씀 → 멤버십 가입하기 */
   const ended = isEnded(cd), done = isDone(cd) && S.auth && use;
   const cta = !S.auth ? '학습하기' : use || f.pr.t === 'free' ? (done ? '다시 학습하기' : '학습하기') : f.pr.t === 'mem' ? (trialDone() ? '멤버십 가입하기' : '무료체험 시작하기') : '구매하기';
-  const ctaAttr = ended ? 'disabled' : cta === '무료체험 시작하기' ? 'data-trial' : cta === '멤버십 가입하기' ? 'data-goms' : 'data-apply';
+  const ctaAttr = ended ? 'disabled' : cta === '무료체험 시작하기' ? 'data-trial' : cta === '멤버십 가입하기' ? 'data-goms' : cta === '구매하기' ? `data-buy="${cd}"` : 'data-apply';   // 구매하기 → 주문서(2026-12-06)
   const endNote = ended ? '<p class="pk-end" role="status">판매가 종료된 상품이에요</p>' : '';
   /* 영상 — 멤버십 = 본편 재생 · 아니면 앞 1분 미리보기 */
   /* 포함 과정 카드(2026-12-06 사용자 지정): 'N개 중 M번째' 줄 뺌(몇 개 과정에 들어 있는지는 머리 숫자로) · 할인이면 할인율도 */
@@ -3581,7 +3603,7 @@ function peekContent(cd) {
   const curItems = chapters.map(([t, n], ci) => Array.from({ length: n }, (_, j) => { const h2 = hash(cd + t + j) % 10;
     const ty = ci > 0 && h2 === 3 ? '아티클' : ci > 0 && h2 === 7 ? '카드뉴스' : '영상';
     return { nm: `${t} ${j + 1}`, ty, m: ty === '영상' ? 12 : ty === '아티클' ? 6 : 0, sl: ty === '카드뉴스' ? 8 + h2 % 5 : 0 }; }));
-  const curL = chapters.reduce((a, x) => a + x[1], 0), curN = curL + evItems.length, prog = S.auth && use, curDone = prog ? (done ? curN : Math.min(curN - 1, Math.round(curN * (hash(cd + '진도') % 50 + 10) / 100))) : 0, curPct = Math.round(curDone / curN * 100);   // 2026-12-05(사용자 지정): 로그인 + 이용 권한 = 진도(앞 N개 완료 · 다음 하나 학습 중, 예시)
+  const curL = chapters.reduce((a, x) => a + x[1], 0), curN = curL + evItems.length, prog = S.auth && use, curDone = prog ? (done ? curN : bought ? 0 : Math.min(curN - 1, Math.round(curN * (hash(cd + '진도') % 50 + 10) / 100))) : 0, curPct = Math.round(curDone / curN * 100);   // 2026-12-05(사용자 지정): 로그인 + 이용 권한 = 진도(앞 N개 완료 · 다음 하나 학습 중, 예시)
   return `<div class="pk-media">${thumb(c)}</div>${pkChips(f, c)}
     <h3 class="pk-t">${esc(c.title)}</h3>${''/* 2026-12-05: 한 줄 소개 = 정책서 「(완)콘텐츠 상세」 개요 표 '마케팅 배지 · 한 줄 소개 — 1차 감춤(데이터 없음)'이라 뺌 */}
     <div class="pk-sum">${[['온라인', '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>'], ['기간 제한 없음', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'], [`총 ${f.durS.replace('h', '시간')}`, '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12h4"/>'], [f.level, '<path d="M6 19v-5M12 19V9M18 19V5"/>'], ['이수증', '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6"/>']].map(([t, d]) => `<span>${ic(d, 15)}${t}</span>`).join('')}</div>
@@ -3633,8 +3655,28 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-trial]')) { e.preventDefault(); if (!S.auth) { lgGate({ sel: lgSel(e.target.closest('[data-trial]'), 'data-trial') }); return; } S.mb = mbFresh('y'); toast('무료체험을 시작했어요'); if (current[0] === 'c') render(); else if (PK) peekDraw(); return; }
   const ca = e.target.closest('[data-curall]'); if (ca) { const ds = [...ca.closest('.pk-s').querySelectorAll('details')], open = !ds.every(d => d.open); ds.forEach(d => d.open = open); ca.textContent = open ? '전체 접기' : '전체 펼침'; return; }
   if (e.target.closest('[data-pkinc]')) { document.getElementById('pkInc')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
-  if (e.target.closest('[data-share]')) { toast('링크를 복사했어요'); return; }
+  if (e.target.closest('[data-shcopy]')) { shPop(); try { navigator.clipboard.writeText(location.href).catch(() => {}); } catch (_) {} toast('링크를 복사했어요'); return; }
+  if (e.target.closest('[data-shkakao]')) { shPop(); toast('카카오톡 공유 창으로 이어져요'); return; }
+  const shb = e.target.closest('[data-share]'); if (shb) { shPop(SHP && SHP.b === shb ? null : shb); return; }
 }, true);
+/* 2026-12-06(사용자 지정 · 정책서 (완)콘텐츠 상세 §2): 공유 아이콘 = 팝오버 A 메뉴형 — 아이콘 아래 오른쪽 맞춤, 세로 두 줄(링크 복사 · 카카오톡 공유). 링크 복사 = '링크를 복사했어요' 안내. 바깥 클릭 · Esc · 스크롤 · 창 크기 바뀜이면 닫힘. body에 붙여(fixed) 패널 스크롤 영역에 잘리지 않게 */
+let SHP = null;
+function shPop(b) {
+  if (SHP) { SHP.el.remove(); SHP.b.setAttribute('aria-expanded', 'false'); SHP.b.classList.remove('open'); SHP = null; }
+  if (!b) return;
+  const el = document.createElement('div'); el.className = 'tdd-m shp'; el.setAttribute('role', 'menu');
+  el.innerHTML = `<button type="button" class="tdd-i" role="menuitem" data-shcopy><span><i class="shp-ic">${ic('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', 16)}</i>링크 복사</span></button><button type="button" class="tdd-i" role="menuitem" data-shkakao><span><i class="shp-ic shp-kk"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7S17 4 12 4z"/></svg></i>카카오톡 공유</span></button>`;
+  document.body.append(el); const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  let top = r.bottom + 8; if (top + h > innerHeight - 8) top = Math.max(8, r.top - 8 - h);
+  el.style.top = top + 'px'; el.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + 'px';
+  b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'true'); b.classList.add('open'); SHP = { el, b };
+  el.querySelector('button').focus({ preventScroll: true });
+}
+document.addEventListener('pointerdown', e => { if (SHP && !e.target.closest('.shp, [data-share]')) shPop(); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && SHP) { const b = SHP.b; shPop(); b.focus(); } });
+addEventListener('scroll', e => { if (SHP && !SHP.el.contains(e.target)) shPop(); }, true);
+addEventListener('resize', () => { if (SHP) shPop(); });
+addEventListener('hashchange', () => { if (SHP) shPop(); });
 /* 101차: 정보 패널(스킬 · 커리어) 윗부분 = 갤럭시 오른쪽 패널 윗부분과 같은 모양의 라이트 버전 — 아이콘 상자 56 + 이름 24 + 보조 글 / 하트 · 설명 한 문단 · 큰 숫자 칸 두 개 */
 const pkTop = ({ ico, c, name, sub, save, on, lab, desc, stats, extra = '' }) => `<div class="pk-top"><div class="pk-hd"><div class="pk-ico"${c ? ` style="--c:${c}"` : ''}>${ico}</div><div class="pk-nm"><h3 class="pk-t">${esc(name)}</h3><div class="pk-sub">${esc(sub)}</div></div>
     ${save ? `<button class="pk-heart ${on ? 'on' : ''}" data-save="${esc(save)}" aria-pressed="${on}" aria-label="${lab}${on ? '에서 빼기' : '로 담기'}">${I.heart}</button>` : ''}${extra}</div>
@@ -3695,7 +3737,7 @@ function peekBody(key) {
 function peekDraw() {
   const { sec, keys, i, key } = PK, pk = sec.querySelector(':scope > .peek');
   pk.innerHTML = `<div class="pk-h">${PK.hist && PK.hist.length ? `<button class="pk-nav pk-back" data-pk="back" title="이전 정보로" aria-label="이전 정보로 돌아가기">${I.left}</button>` : ''}<button class="pk-gx" data-pk="gx" aria-label="갤럭시에서 이 항목을 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button><span class="sp"></span>${key.startsWith('c/') ? `<button class="pk-nav" data-pk="full" title="상세 페이지로 크게 보기" aria-label="상세 페이지로 크게 보기">${I.expand}</button>` : ''}<button class="pk-nav" data-pk="x" aria-label="닫기">${I.close}</button></div><div class="pk-b">${peekBody(key)}</div>`;
-  const act = pk.querySelector('.pk-b .pk-act'); if (act) { const f = act.cloneNode(true); f.classList.add('pk-foot'); pk.appendChild(f); }   // 하트·수강 신청은 패널 아래에 고정
+  const act0 = pk.querySelector('.pk-b .pk-act'), act = key.startsWith('c/') ? dtpActIcons(pk.querySelector('.pk-b'), act0) : act0; if (act) { const f = act.cloneNode(true); f.classList.add('pk-foot'); pk.appendChild(f); }   // 주 버튼은 패널 아래에 고정(찜 · 공유는 칩 줄 오른쪽 아이콘 — 2026-12-06)
   pk.scrollTop = 0;
   const pb = pk.querySelector('.pk-b'); if (pb) pb.onscroll = () => pk.classList.toggle('scrolled', pb.scrollTop > 4);
   pkSwipe(pk); tagClamp(pk); vsrScroll(pk); if (TTS.on) ttsStop();   // 스킬 · 커리어 태그 3줄 + 더 보기
@@ -3905,8 +3947,9 @@ const ftLink = (href, body, cls = '') => `<a ${cls ? `class="${cls}" ` : ''}href
    · 없음 = 로그인 · 가입 · 온보딩(마이커리어 · 갤럭시 만들기 포함)과 갤럭시 전체 화면(FT_HIDE). 회사 정보는 법정 표시 사항이라 축약에도 남김(§4.4 · §8) */
 const FT_FULL = ['home', 'guest'];
 const FT_MAIL = 'hcenter@hunet.co.kr', FT_HOURS = '평일 09:00~18:00';   // 전자우편주소 = 휴넷 개인정보처리방침의 고객센터 이메일 · 상담 가능 시간 = 정책 §6 값(둘 다 확정 값 받으면 교체, §7.1)
-const ftMini = () => `<p class="ft-line"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a>`
-  + `<span>(주)휴넷 대표이사 조영탁</span><span>사업자등록번호 214-86-38356</span><span>통신판매업신고 제 2008-서울 구로-0308호</span><span>(08389) 서울시 구로구 디지털로 26길 5 에이스하이엔드타워 1차 8층</span><span>고객행복센터 1588-6559</span><span>이메일 ${FT_MAIL}</span><span>상담 시간 ${FT_HOURS}</span><a href="javascript:void 0" data-ftx="찾아오시는 길">찾아오시는 길</a><small>Ⓒ HUNET Corp.</small></p>`;
+/* 2026-12-06(사용자 지정 · 시안 A 줄 정리형): 축약 푸터 = 위 링크 줄(이용약관 · 개인정보 처리방침 · 찾아오시는 길) + 오른쪽 끝 저작권, 아래 회사 정보는 성격별 세 줄(회사 · 사업자 / 주소 / 고객행복센터 · 이메일 · 상담 시간) */
+const ftMini = () => `<div class="ft-a-top"><nav class="ft-sep" aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a><a href="javascript:void 0" data-ftx="찾아오시는 길">찾아오시는 길</a></nav><small>Ⓒ HUNET Corp.</small></div>`
+  + `<div class="ft-a-info"><p class="ft-sep"><span>(주)휴넷 대표이사 조영탁</span><span>사업자등록번호 214-86-38356</span><span>통신판매업신고 제 2008-서울 구로-0308호</span></p><p class="ft-sep"><span>(08389) 서울시 구로구 디지털로 26길 5 에이스하이엔드타워 1차 8층</span></p><p class="ft-sep"><span>고객행복센터 1588-6559</span><span>이메일 ${FT_MAIL}</span><span>상담 시간 ${FT_HOURS}</span></p></div>`;
 function ftShow(page) {
   const f = document.getElementById('ft'); if (!f) return;
   const on = !FT_HIDE.includes(page); f.hidden = !on; document.body.classList.toggle('has-ft', on);
@@ -3934,7 +3977,7 @@ function ftShow(page) {
   }
 }
 
-const ROUTES = { dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, onboard: renderOnboard, mycareer: renderMyCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), srskills: a => renderSrSkills(a || '기획'), srcareers: a => renderSrCareers(a || '기획'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile, settings: renderSettings, bye: renderBye, myskills: renderMySkills, mycourses: renderMyCourses, reviews: a => renderReviews(a) };
+const ROUTES = { dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, onboard: renderOnboard, mycareer: renderMyCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), srskills: a => renderSrSkills(a || '기획'), srcareers: a => renderSrCareers(a || '기획'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile, order: renderOrder, purchases: renderPurchases, settings: renderSettings, bye: renderBye, myskills: renderMySkills, mycourses: renderMyCourses, reviews: a => renderReviews(a) };
 /* 55차(추가 제안): 회원정보 — 마이 대시보드 '편집'에서 옴(#profile). 위 = 프로필 사진 바꾸기, 아래 = 개인정보(알림 글처럼 가운데 콘텐츠 칸).
    알림 · 보안 같은 설정은 왼쪽 메뉴 '설정'에 이미 있으니 여기서는 안내만. 값은 시안용 예시(저장하면 이 화면 · 대시보드에 반영) */
 I.camera = ic('<path d="M4 8.5h3.2l1.8-2.5h6l1.8 2.5H20V19H4z"/><circle cx="12" cy="13" r="3.4"/>', 16);
@@ -4051,7 +4094,7 @@ function renderMbQuit() {
    ② 미구독 = 탈퇴 전 확인(노란 톤) · 탈퇴 사유(하나, 필수) · 상세 의견(선택, 0/500) · 본인 확인(이메일 계정 = 비밀번호 · 보기 토글, 소셜 전용 = 생략)
       → [탈퇴하기](사유 + 비밀번호를 넣어야 켜짐, 비밀번호가 틀리면 칸 아래 오류) → 최종 확인 모달 [취소] [탈퇴하기](누르면 잠깐 처리 중 · 중복 차단)
    ③ 탈퇴 완료(#bye) = 자동 로그아웃 + 완료 안내 「탈퇴를 마쳤어요」 + [홈으로 가기]
-   웹 결제만 다룸(앱 스토어 결제 안내 · 버튼은 앱 화면 몫). [구매내역으로 이동] = V5에는 구매내역 화면이 없어 멤버십 탭 「결제내역」 창(이용내역 결제내역 보기와 같은 것) */
+   웹 결제만 다룸(앱 스토어 결제 안내 · 버튼은 앱 화면 몫). [구매내역으로 이동] = 구매내역 화면(#purchases, 연간 해지예약 = 그 연간 결제 건 주문 상세로 바로, 2026-12-06) */
 const LV_WHY = ['자주 이용하지 않아서', '원하는 콘텐츠가 없어서', '다른 서비스를 이용할 예정이어서', '개인정보 보호를 위해', '기타'];
 const LV_CHK = ['학습이력·진도율, 스킬포인트·스킬 데이터가 삭제돼요', '수강확인서·오픈배지, 마이클래스 데이터가 삭제돼요', '결제·거래 기록은 관련 법령에 따라 일정 기간 보관돼요'];
 const LV_SNS = ['카카오', '네이버', '애플', '구글'];
@@ -4158,7 +4201,7 @@ document.addEventListener('click', e => {
     return lvConfirm();
   }
   if (e.target.closest('[data-lvms]')) { S.lv = null; S.pfTab = 'ms'; S.pfEdit = null; return go('profile'); }
-  if (e.target.closest('[data-lvbuy]')) { S.lv = null; S.pfTab = 'ms'; S.pfEdit = null; go('profile'); if (S.mb.hist.length) requestAnimationFrame(() => mbBill(0)); return; }
+  if (e.target.closest('[data-lvbuy]')) { S.lv = null; const y = odMb().find(o => o.cur && o.plan === '연간'); go(y ? 'purchases/' + y.no : 'purchases'); return; }   // 2026-12-06: 구매내역(연간 해지예약 = 그 연간 결제 건 주문 상세로 바로)
   if (e.target.closest('[data-lvhome]')) { S.bye = false; go('guest'); }
 });
 /* 비밀번호 변경 = 따로 페이지(#profile/pw — 사용자 지정 2026-12-04): 기본 정보 아이디 줄 [비밀번호 변경]으로 들어옴. 회원 탈퇴 · 정기결제 해지 페이지(.mbq)와 같은 틀.
@@ -4436,6 +4479,7 @@ function renderProfile(arg) {
   if (arg === 'leave') { S.pfTab = 'info'; S.pfEdit = null; return renderLeave(); }
   if (arg === 'pw') { S.pfTab = 'info'; S.pfEdit = null; return pfSns() ? go('profile') : renderPw(); }
   S.pw = null;   // 비밀번호 변경 페이지에서 나오면 입력값은 버림
+  if (S.pfTab === 'buy') S.pfTab = 'info';   // 구매내역은 마이클래스 쪽 화면(#purchases)으로 옮김(2026-12-06)
   const tab = S.pfTab || 'info', ed = S.pfEdit;
   const eact = (k, on = true) => `<div class="pf-eact"><button class="pf-cancel" data-pfc>취소</button><button class="pf-save" data-pfs="${k}"${on ? '' : ' disabled'}>저장</button></div>`;
   const tile = ([k, l, ph]) => ed === k
@@ -4479,7 +4523,7 @@ function pfAddrEdit(eact) {   // 주소 칸 — 주소 검색 창에서 고른 �
 }
 /* 주소 검색 창(바깥 우편번호 서비스 자리) — 검색 칸 + 처음엔 tip, 검색하면 결과(우편번호 · 도로명 · 지번), 고르면 닫히고 주소 칸에서 상세 주소 입력 */
 let PC = null;   // 열린 주소 검색 창 { q, res }
-function pfAddrModal(q = '') {
+function pfAddrModal(q = '', onPick) {   // onPick = 주문서 교재 배송지처럼 다른 곳에서 쓸 때(고른 주소를 넘김)
   document.querySelectorAll('.pc-ov').forEach(x => x.remove());
   const opener = document.activeElement, o = document.createElement('div'); o.className = 'flt-ov pc-ov';
   o.innerHTML = `<div class="flt pc" role="dialog" aria-modal="true" aria-labelledby="pcT"><div class="flt-h"><b id="pcT">주소 검색</b><button type="button" class="flt-x" data-pcx aria-label="닫기">${I.x}</button></div>
@@ -4502,6 +4546,7 @@ function pfAddrModal(q = '') {
     if (e.target === o || e.target.closest('[data-pcx]')) return close();
     const b = e.target.closest('[data-pcpick]'); if (!b) return;
     const r = PC.res[+b.dataset.pcpick]; close();
+    if (onPick) return onPick(r);
     S.pfEdit = 'addr'; S.pfA = { pick: { zip: r[0], base: r[1] }, det: '' }; renderProfile();
   };
   document.addEventListener('keydown', key, true);
@@ -4795,7 +4840,7 @@ function render() {
   }
   const page = ROUTES[p] ? p : 'guest';
   if (page !== 'building') { buildT.forEach(clearTimeout); buildT = []; }
-  if (['home', 'myclass', 'onboard', 'mycareer', 'building', 'profile', 'settings', 'dashboard', 'myskills', 'mycourses'].includes(page)) S.auth = true;
+  if (['home', 'myclass', 'onboard', 'mycareer', 'building', 'profile', 'settings', 'dashboard', 'myskills', 'mycourses', 'purchases', 'order'].includes(page)) S.auth = true;
   if (page === 'dashboard' && current[0] && current[0] !== 'dashboard') S.dashFrom = current[0] + (current[1] ? '/' + encodeURIComponent(current[1]) : '');   // 66차: 마이 대시보드 화면에 들어오기 전 화면
   if (page === 'noti' || page === 'profile' || page === 'settings') S.panel = 'dash';   // 104차: 알림 · 설정 옆 칸 패널은 쓰지 않음
   if (page === 'login' && current[0] !== 'login' && !S.lgArm) S.lgRet = null; S.lgArm = false;   // 다른 길로 로그인 화면에 오면 돌아갈 곳 없음
@@ -4830,7 +4875,7 @@ document.addEventListener('click', e => {
     else { S.saved.has(k) ? S.saved.delete(k) : S.saved.add(k); }
     if (sv.closest('.sec, .peek, .sr-l, .lkh')) {   // 목록·패널 안에서는 그 자리만 바꾼다(패널이 닫히지 않게)
       document.querySelectorAll('.card [data-save]').forEach(b => b.classList.toggle('on', savedOn(b.dataset.save)));
-      if (PK && PK.sec.isConnected) peekDraw();
+      if (PK && PK.sec.isConnected) { const y = PK.sec.querySelector(':scope > .peek .pk-b')?.scrollTop || 0; peekDraw(); const b2 = PK.sec.querySelector(':scope > .peek .pk-b'); if (b2) b2.scrollTop = y; }   // 칩 줄의 찜을 눌러도 읽던 자리 그대로
       renderDash(); if (current[0] === 'myskills') { const y = mainEl.scrollTop; renderMySkills(); mainEl.scrollTop = y; }
       if (current[0] === 'mycourses') { const y = mainEl.scrollTop; renderMyCourses(); mainEl.scrollTop = y; }   // 정보 패널에서 관심 목록을 켜고 끄면 나의 학습 전체도 바로
       if (current[0] === 'search' || current[0] === 'srskills') { const y = mainEl.scrollTop, f = sv.closest('.sr-l') ? k : null; (current[0] === 'search' ? renderSearch : renderSrSkills)(S.q); mainEl.scrollTop = y; if (f) (view.querySelector(`.sr-l [data-save="${CSS.escape(f)}"]`) || view.querySelector('[data-srlkf]'))?.focus(); }   // 통합검색 줄 핀 = 그 자리에서 켜고 끔
@@ -4885,6 +4930,394 @@ const dnT = k => k === 'out' ? !S.auth : k === 'gen' ? S.auth && !mbMem() : S.au
 const dnC = (k, ty, f, st, t) => dnS(ty, f, cd => { dnA(k); if (st) st(cd); }, cd => dnT(k) && (!t || t(cd)));
 const dnP = (k, cd, st, own) => [() => { dnA(k); if (st) S.pmSt = { [cd]: st }; if (own) S.pmOwn = { [cd]: own }; S.pFilter = '전체'; S.reopen = { key: `c/${cd}`, top: 0 }; }, null,
   () => { const p = pmOf(cd); return !!(PK && PK.key === `c/${cd}` && PK.sec.classList.contains('peeking')) && dnT(k) && pmSt(p) === (st || p.st) && (pmOwn(p) || null) === (own || null); }];
+/* ===== 결제 · 구매내역(2026-12-06 사용자 지정 — 톤 = 설정 · 회원정보 · 마이클래스 화면과 같은 부품) =====
+   흐름은 정책서 그대로: 「(완)결제화면」 · 「(완) 구매내역」 · 「(완)결제 정책」
+   · 주문서(#order/과정코드) — 콘텐츠 · 과정 · 프리미엄 정보 패널/크게 보기 [구매하기]에서만 들어옴(독립 진입 없음, 장바구니 없음 = 주문 1건에 상품 1개)
+     위 → 아래: 주문 상품 → (교재 있는 과정 · 프리미엄) 교재 배송지 → 결제 수단(카드 → 간편결제 → 가상계좌, 처음엔 아무것도 안 고름) → (간편결제) 현금영수증 → 안내사항(미성년자 · 환불 안내 접힘)
+     → 결제 금액 + 동의 한 줄(체크 없음) + [결제하기](결제 수단을 골라야 켜짐 · 간편결제는 페이까지) → 고객행복센터 안내. 1차 = 정가 · 할인 · 쿠폰 줄 없음
+   · [결제하기] → 결제창(KCP 자리, 카드사 · 할부 / 간편결제 / 은행 · 입금자명 · 현금영수증) → 결제 완료(#order/코드/done) · 가상계좌 = 입금 대기(#order/코드/vbank)
+     결제창 취소 = 토스트 + 주문서 그대로, 실패 = 주문서 위 배너(별도 화면 없음, 입력값 유지), 결제대기 주문이 있는 상품 = 팝업으로 막음
+   · 구매내역(#purchases) = 마이클래스 쪽 화면(마이클래스 프로필 상자 아이콘에서 들어옴 — 정책서는 설정 팝업 왼쪽 메뉴 3번째, 흔한 구조인 '마이페이지 안 주문 내역'으로 옮김, 2026-12-06 사용자 지정)
+     → 주문 상세(#purchases/주문번호) → 환불 신청(#purchases/refund/주문번호) · 주문 취소(결제대기) · 계좌 다시 입력(가상계좌 환불 계좌 불일치) */
+const OD_PAY = [['card', '신용/체크카드'], ['easy', '간편결제'], ['vbank', '가상계좌']];
+const OD_EASY = [['kakao', '카카오페이', 'pay'], ['naver', '네이버페이', 'N'], ['toss', '토스페이', 'T']];
+const OD_BANK = ['국민은행', '신한은행', '우리은행', '하나은행', 'NH농협은행', 'IBK기업은행', '카카오뱅크', '토스뱅크'];
+const OD_INST = ['일시불', '2개월', '3개월', '6개월', '12개월'];
+const OD_FAIL = {   // 결제 정책 §4 — 결제사 오류 코드는 보이지 않고 유형별 안내
+  limit: '카드 한도나 사용 횟수를 초과했어요. 다른 카드로 다시 시도하거나 카드사에 문의해 주세요.',
+  money: '잔액이 부족해요. 잔액을 충전하거나 다른 결제수단으로 다시 시도해 주세요.',
+  card: '이 카드로는 결제할 수 없어요. 카드사에 문의하거나 다른 카드를 사용해 주세요.',
+  input: '카드 정보가 맞지 않아요. 카드번호·비밀번호 등을 확인하고 다시 시도해 주세요.',
+  inst: '선택한 할부로 결제할 수 없는 카드예요. 일시불이나 다른 할부 개월로 다시 시도해 주세요.',
+  temp: '일시적인 오류가 생겼어요. 잠시 후 다시 시도해 주세요. 계속 문제가 생기면 고객행복센터로 문의해 주세요.' };
+const OD_BAN = {   // 결제화면 §5 · §8 — 한 줄짜리 상단 배너(실패 두 줄 배너와 따로)
+  policy: '일시적인 오류로 결제를 진행하지 못했어요. 잠시 후 다시 시도해 주세요.', terms: '약관이 바뀌었어요. 바뀐 약관을 확인하고 다시 결제해 주세요.',
+  ended: '판매가 종료된 상품이에요', full: '정원이 모두 찼어요', closed: '모집이 끝난 과정이에요', pre: '아직 모집 전인 과정이에요' };
+const OD_BLOCK = ['ended', 'full', 'closed', 'pre'];   // 결제하기 막힘
+const OD_RFTXT = {   // 결제화면 §8 환불 안내(기본 접힘) — 2026-12-06(사용자 지정): 문장 → 항목(한 항목 = 한 문장, 마침표 없음)
+  course: ['결제일로부터 7일 안에, 아직 학습을 시작하지 않았다면 전액 환불돼요', '영상을 재생하거나 아티클·자료를 열어 학습을 시작한 뒤에는 환불되지 않아요(부분 환불 없음)', '상세 페이지만 본 것은 학습 시작으로 보지 않아요'],
+  book: ['결제일로부터 7일 안에, 아직 학습을 시작하지 않았다면 환불돼요', '교재를 이미 받으셨다면 교재비를 뺀 금액이 환불돼요', '영상을 재생하거나 아티클·자료를 열어 학습을 시작한 뒤에는 환불되지 않아요', '상세 페이지만 본 것은 학습 시작으로 보지 않아요'],
+  prem: ['개강 전에는 전액 환불돼요', '개강 후에는 7일 안에 학습을 시작하지 않았다면 전액 환불돼요', '학습을 시작했거나 개강 후 7일이 지나면 환불되지 않아요', '교재를 이미 받으셨다면 교재비를 뺀 금액이 환불돼요'] };
+const OD_ST = { paid: ['결제완료', 'on'], wait: ['결제대기', 'pay'], rfing: ['환불진행중', 'blue'], rfd: ['환불완료', 'off'], cxl: ['취소완료', 'off'] };
+const OD_WHY = ['단순 변심', '실수로 구매했어요', '같은 콘텐츠를 이미 갖고 있어요', '다른 콘텐츠를 구매하려고요', '콘텐츠 설명이 실제와 다른 것 같아요', '기타'];
+const OD_CS = 'https://www.hunet.co.kr/CustomerCenter/Index';
+const odCsBtn = (t = '고객행복센터 문의') => `<a class="btn line od-csb" href="${OD_CS}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+const OD_WARN = ic('<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.01"/>', 20);
+const OD_COPY = ic('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>', 16);
+const odImg = cd => pmOf(cd) ? `img/premium/${cd}.webp` : `https://hunetdown.cdn.hunet.co.kr/cms/thumbnail/elearning/${cd}.png`;
+const odBook = cd => { const c = course(cd), p = pmOf(cd); return p ? `${p.nm} 워크북` : c.title.replace(/\[[^\]]*\]\s*/g, '').replace(/\([^)]*\)/g, '').trim(); };
+const odDue = d => { const x = new Date(d.getTime() + 864e5); return `${x.getMonth() + 1}월 ${x.getDate()}일 밤 12시`; };   // 가상계좌 입금 기한 = 발급일 다음 날 밤 12시
+const odTel = v => { const d = v.replace(/\D/g, '').slice(0, 11); return d.length < 4 ? d : d.length < 8 ? `${d.slice(0, 3)}-${d.slice(3)}` : `${d.slice(0, 3)}-${d.slice(3, d.length - 4)}-${d.slice(-4)}`; };
+function odProd(cd) {   // 주문 상품 요약 — 썸네일 · 상품명 · 이용 기간 · 금액(1차 = 판매가 한 줄)
+  const c = course(cd); if (!c) return null;
+  const p = pmOf(cd), f = info(cd), book = hasBook(cd);
+  if (p) return { cd, p, title: p.nm, amt: p.now, book, lines: [`2026.${p.open} 개강`, `개강일부터 ${p.months}개월 학습`, ...(book ? ['교재 제공'] : [])] };
+  if (f.pr.t !== 'paid') return null;
+  return { cd, title: c.title, amt: f.pr.now, book, lines: ['서비스를 제공하는 기간까지 이용', ...(book ? ['교재 제공'] : [])] };
+}
+const odFresh = cd => ({ cd, from: 'contents', pay: null, easy: null, cr: 'inc', crv: '', err: null, ban: null, busy: false, res: null, sErr: {},
+  ship: { name: S.me.name || '', tel: S.me.phone || '', zip: S.me.addr ? S.me.addr.zip : '', base: S.me.addr ? S.me.addr.base : '', det: S.me.addr ? S.me.addr.det || '' : '' } });   // 회원정보 주소가 있으면 미리 채움(주문서에서 고친 값은 회원정보에 저장하지 않음)
+function odStart(cd) {   // [구매하기] → 주문서. 보던 화면 · 열려 있던 정보 패널은 [← 이전 화면]으로 돌아갈 때 다시 엶
+  S.odRe = PK && PK.sec.isConnected && PK.key ? { key: PK.key, top: mainEl.scrollTop } : null;
+  S.od = odFresh(cd); S.od.from = location.hash.slice(1) || 'contents';
+  go('order/' + cd);
+}
+const odBack = () => { const f = (S.od && S.od.from) || 'contents'; if (S.odRe) { S.reopen = S.odRe; S.odRe = null; } go(f); };
+function odRe(sel) { const y = mainEl.scrollTop; renderOrder(current[1]); mainEl.scrollTop = y; if (sel) document.querySelector('#view ' + sel)?.focus({ preventScroll: true }); }
+function renderOrder(arg) {
+  if (!S.auth) return go('login');
+  const [cd, step] = String(arg || '').split('/'), P = odProd(cd);
+  if (!P) return go('contents');
+  if (!S.od || S.od.cd !== cd) S.od = odFresh(cd);
+  const O = S.od;
+  if (step === 'done' || step === 'vbank') return O.res ? (step === 'done' ? odDoneView(P, O.res) : odVbView(P, O.res)) : go('order/' + cd);
+  if (P.p) { const st = pmSt(P.p); if (!['open', 'soon'].includes(st)) O.ban = st; else if (OD_BLOCK.includes(O.ban)) O.ban = null; }   // 프리미엄 = 모집 중 · 마감 임박만
+  else if (isEnded(cd)) O.ban = 'ended';
+  const block = OD_BLOCK.includes(O.ban), off = !O.pay || (O.pay === 'easy' && !O.easy) || block || O.busy;
+  const ban = O.err ? `<div class="od-ban" role="alert">${OD_WARN}<div><b>결제에 실패했어요. 다시 시도해 주세요.</b><p>${OD_FAIL[O.err]}</p></div></div>`
+    : O.ban ? `<div class="od-ban${block ? ' end' : ''}" role="alert">${OD_WARN}<div><b>${OD_BAN[O.ban]}</b></div></div>` : '';
+  const sh = O.ship, se = O.sErr || {}, fld = (k, l, attr, v, ph) => `<label class="od-fl"><span class="mb-l">${l}</span><input class="od-in${se[k] ? ' bad' : ''}" data-odf="${k}" ${attr} value="${esc(v)}" placeholder="${ph}" aria-invalid="${!!se[k]}">${se[k] ? `<small class="od-er">${se[k]}</small>` : ''}</label>`;
+  const ship = !P.book ? '' : `<section class="od-s"><h2 class="od-h">교재 배송지</h2>
+      <div class="od-fs">${fld('name', '받는 사람', 'type="text" maxlength="40" autocomplete="name"', sh.name, '이름을 입력해 주세요')}${fld('tel', '연락처', 'type="tel" inputmode="numeric" maxlength="13" autocomplete="tel-national"', sh.tel, '휴대폰 번호를 입력해 주세요')}
+        <div class="od-fl"><span class="mb-l">주소</span><div class="od-ad"><button type="button" class="od-in od-adb${se.addr ? ' bad' : ''}" data-odaddr aria-invalid="${!!se.addr}">${sh.base ? `<span class="od-zip num">${sh.zip}</span><span>${esc(sh.base)}</span>` : '<span class="ph">주소를 검색해 주세요</span>'}</button><button type="button" class="btn line od-adf" data-odaddr>주소 찾기</button></div>${se.addr ? `<small class="od-er">${se.addr}</small>` : ''}</div>
+        ${fld('det', '상세 주소', 'type="text" maxlength="50" autocomplete="address-line2"', sh.det, '동 · 호수 등 상세 주소를 입력해 주세요')}</div>
+      <p class="mb-info od-sn">${P.p ? '교재는 개강일에 맞춰 보내 드려요. 받으신 뒤 취소하면 교재비를 뺀 금액이 환불돼요.' : '교재는 결제가 끝나면 보내 드려요. 받으신 뒤 취소하면 교재비를 뺀 금액이 환불돼요.'}</p></section>`;
+  const exp = O.pay === 'card' ? '<p class="mb-info od-x">카드사 · 할부 · 카드번호는 결제창에서 입력해요. HU에는 저장되지 않아요.</p>'
+    : O.pay === 'easy' ? `<div class="od-ez" role="radiogroup" aria-label="간편결제 고르기">${OD_EASY.map(([k, n, m]) => `<button type="button" class="od-ezi${O.easy === k ? ' on' : ''}" role="radio" aria-checked="${O.easy === k}" data-odez="${k}"><span class="od-lg ${k}" aria-hidden="true">${m}</span>${n}${O.easy === k ? `<i class="od-ck">${I.check}</i>` : ''}</button>`).join('')}</div>`
+    : O.pay === 'vbank' ? `<p class="mb-info od-x">은행 선택, 입금자명, 현금영수증은 결제창에서 입력해요. 발급일 다음 날 밤 12시까지 입금하시면 학습이 열려요.</p>` : '';
+  const cr = O.pay !== 'easy' ? '' : `<section class="od-s"><h2 class="od-h">현금영수증</h2>
+      <div class="od-seg" role="radiogroup" aria-label="현금영수증 용도">${[['inc', '소득공제용'], ['biz', '지출증빙용']].map(([k, t]) => `<button type="button" class="${O.cr === k ? 'on' : ''}" role="radio" aria-checked="${O.cr === k}" data-odcr="${k}">${t}</button>`).join('')}</div>
+      ${fld('crv', O.cr === 'inc' ? '휴대폰 번호' : '사업자등록번호', `type="text" inputmode="numeric" maxlength="${O.cr === 'inc' ? 11 : 10}"`, O.crv, O.cr === 'inc' ? '- 없이 숫자만 입력해 주세요 (선택)' : '- 없이 숫자 10자리 (선택)')}
+      <p class="mb-info">페이 머니나 연결된 계좌로 결제한 금액만 발급돼요. 카드로 결제하면 매출전표로 갈음해요.</p></section>`;
+  view.innerHTML = `<article class="msg od"><a class="msg-back" href="javascript:void 0" data-odback>${I.left}<span>이전 화면</span></a>
+    <h1>주문/결제</h1>${ban}
+    <section class="od-s od-s1"><h2 class="od-h">주문 상품</h2><div class="od-prod"><span class="od-th${P.p ? ' pm' : ''}"><img src="${odImg(cd)}" alt="" decoding="async"></span><div class="od-pi"><b>${esc(P.title)}</b>${P.lines.map(t => `<span>${t}</span>`).join('')}<strong class="num">${won(P.amt)}</strong></div></div></section>
+    ${ship}
+    <section class="od-s"><h2 class="od-h" id="odPayT">결제 수단</h2>
+      <div class="od-pays" role="radiogroup" aria-labelledby="odPayT">${OD_PAY.map(([k, t]) => `<button type="button" class="od-pm${O.pay === k ? ' on' : ''}" role="radio" aria-checked="${O.pay === k}" data-odpm="${k}"${O.busy ? ' disabled' : ''}>${t}</button>`).join('')}</div>${exp}</section>
+    ${cr}
+    <section class="od-s"><h2 class="od-h">안내사항</h2><p class="mb-info">만 19세 미만 미성년자의 계약은 법정대리인의 동의 없이 체결된 경우 취소될 수 있어요</p>
+      <details class="od-rf"><summary>환불 안내<span>자세히 보기${I.down}</span></summary><ul>${OD_RFTXT[P.p ? 'prem' : P.book ? 'book' : 'course'].map(t => `<li>${t}</li>`).join('')}</ul></details></section>
+    <div class="od-bar"><div class="od-tot"><span>결제 금액</span><b class="num">${won(P.amt)}</b></div>
+      <p class="od-ag">주문 내용을 확인했고 <button type="button" class="od-lk" data-oddoc>취소·환불 정책</button>에 동의합니다</p>
+      <button type="button" class="btn ink od-go" data-odpay${off ? ' disabled' : ''}>${O.busy ? mbSpin('결제 진행 중입니다') : '결제하기'}</button></div>
+    <p class="od-cs">계속 문제가 발생하면 고객행복센터로 문의해 주세요<a href="${OD_CS}" target="_blank" rel="noopener noreferrer">고객행복센터 문의하기${I.right}</a></p></article>`;
+}
+function odShipErr(s) {   // 교재 배송지 — 모두 필수(정책서 §2-1), 상세 주소 50자 · 쓸 수 있는 글자 = 회원정보와 같음
+  const e = {};
+  if (!s.name.trim()) e.name = '받는 사람을 입력해 주세요';
+  if (!s.tel.trim()) e.tel = '연락처를 입력해 주세요'; else if (!/^01[016789]-\d{3,4}-\d{4}$/.test(s.tel)) e.tel = '올바른 휴대폰 번호 형식이 아니에요';
+  if (!s.base) e.addr = '교재를 받을 주소를 입력해 주세요';
+  if (!s.det.trim()) e.det = '상세 주소를 입력해 주세요'; else if (/[^가-힣a-zA-Z0-9\s\-,.#()/~]/.test(s.det)) e.det = '상세 주소에 사용할 수 없는 문자가 있어요';
+  return e;
+}
+function odPay() {
+  const O = S.od, P = odProd(O.cd); if (!P || O.busy) return;
+  if (P.book) { O.sErr = odShipErr(O.ship); const k = Object.keys(O.sErr)[0]; if (k) { odRe(k === 'addr' ? '.od-adb' : `[data-odf="${k}"]`); toast(k === 'addr' || k === 'det' ? '교재를 받을 주소를 입력해 주세요' : O.sErr[k]); return; } }
+  if (odAll().some(o => o.cd === O.cd && o.st === 'wait')) return odPending();   // 결제대기 주문이 있는 상품 = 결제창을 열지 않음(정책서 §9)
+  O.busy = true; O.err = null; if (O.ban === 'policy' || O.ban === 'terms') O.ban = null; odRe();
+  setTimeout(() => { if (current[0] === 'order' && S.od === O) odPG(); }, 300);
+}
+function odAsk({ t, d = '', no = '취소', ok, onOk, opener, cls = '' }) {   // 확인 창(.flt.rs-nf) — 결제 · 구매내역 공용
+  const o = document.createElement('div'); o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt rs-nf ${cls}" role="alertdialog" aria-modal="true" aria-labelledby="odaT"${d ? ' aria-describedby="odaD"' : ''}><div class="rs-nf-b"><h2 id="odaT">${t}</h2>${d ? `<p id="odaD">${d}</p>` : ''}</div>
+    <footer class="flt-f"><button type="button" class="btn line" data-odano>${no}</button><button type="button" class="btn ink" data-odaok>${ok}</button></footer></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock');
+  const key = e => { if (e.key === 'Escape') { e.stopPropagation(); close(false); } };
+  const close = y => { o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key); if (y) onOk(); else if (opener && opener.isConnected) opener.focus(); };
+  o.onclick = e => { if (e.target === o || e.target.closest('[data-odano]')) close(false); else if (e.target.closest('[data-odaok]')) close(true); };
+  document.addEventListener('keydown', key); requestAnimationFrame(() => o.querySelector('[data-odano]').focus());
+}
+const odPending = () => odAsk({ t: '이미 주문하신 건이 있어요', d: '구매내역에서 주문을 확인해 주세요', no: '닫기', ok: '구매내역 보기', opener: document.querySelector('#view [data-odpay]'),
+  onOk: () => { const w = odAll().find(o => o.cd === S.od.cd && o.st === 'wait'); go(w ? 'purchases/' + w.no : 'purchases'); } });
+function odDoc() {   // 취소·환불 정책 전문(멤버십 약관 창과 같은 틀 · 확인만)
+  const o = document.createElement('div'); o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt lg-doc" role="dialog" aria-modal="true" aria-labelledby="odDocT"><header class="flt-h"><b id="odDocT">취소·환불 정책</b><button type="button" class="flt-x" data-dclose aria-label="닫기">${I.x}</button></header>
+    <div class="flt-b lg-doc-b" tabindex="0"><p class="lg-doc-meta"><span>시행일 ${LG_DOC_DATE}</span></p>${MB_DOC[3] || ''}</div><footer class="flt-f"><button type="button" class="btn ink" data-dclose>확인</button></footer></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock');
+  const key = e => { if (e.key === 'Escape') close(); };
+  const close = () => { o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key); document.querySelector('#view [data-oddoc]')?.focus(); };
+  o.onclick = e => { if (e.target === o || e.target.closest('[data-dclose]')) close(); };
+  document.addEventListener('keydown', key); requestAnimationFrame(() => o.querySelector('.flt-x').focus());
+}
+/* 결제창(KCP 자리 — 멤버십 결제창과 같은 틀). 카드 = 카드사 · 할부 / 간편결제 = 그 페이 인증 / 가상계좌 = 은행 · 입금자명 · 현금영수증(우리 주문서에서는 받지 않음) */
+function odPG() {
+  const O = S.od, P = odProd(O.cd), m = O.pay, ez = OD_EASY.find(x => x[0] === O.easy);
+  document.querySelectorAll('.pg-ov').forEach(x => x.remove());
+  const o = document.createElement('div'); o.className = 'flt-ov pg-ov';
+  const body = m === 'card' ? `<p class="pg-l" id="odCT">카드사 선택</p><div class="pg-cards" role="radiogroup" aria-labelledby="odCT">${PG_CARDS.map((n, i) => `<button type="button" role="radio" aria-checked="${!i}" class="${i ? '' : 'on'}" data-pgc>${n}</button>`).join('')}</div>
+        <label class="pg-l od-pgl" for="odInst">할부</label><select id="odInst" class="od-in od-sel">${OD_INST.map(t => `<option>${t}</option>`).join('')}</select><p class="pg-note">체크카드는 일시불만 돼요. 카드사 인증을 마치면 결제가 끝나요</p>`
+    : m === 'easy' ? `<div class="od-pgez"><span class="od-lg ${ez[0]}" aria-hidden="true">${ez[2]}</span><b>${ez[1]}</b><p>${ez[1]} 앱에서 인증을 마치면 결제가 끝나요</p></div>`
+    : `<p class="pg-l" id="odBT">입금 은행</p><div class="pg-cards" role="radiogroup" aria-labelledby="odBT">${OD_BANK.map((n, i) => `<button type="button" role="radio" aria-checked="${!i}" class="${i ? '' : 'on'}" data-pgc>${n}</button>`).join('')}</div>
+        <label class="pg-l od-pgl" for="odPayer">입금자명</label><input id="odPayer" class="od-in" value="${esc(S.me.name || NAME)}" maxlength="20">
+        <p class="pg-l od-pgl">현금영수증</p><div class="od-seg sm" role="radiogroup" aria-label="현금영수증">${['신청 안 함', '소득공제용', '지출증빙용'].map((t, i) => `<button type="button" class="${i ? '' : 'on'}" role="radio" aria-checked="${!i}" data-pgcr>${t}</button>`).join('')}</div>`;
+  o.innerHTML = `<div class="flt pg od-pg" role="dialog" aria-modal="true" aria-labelledby="pgT"><div class="pg-h"><b id="pgT">${m === 'card' ? '카드 결제' : m === 'easy' ? '간편결제' : '가상계좌 발급'}</b><span>KCP</span></div>
+    <div class="pg-b"><dl class="pg-sum"><div><dt>상품명</dt><dd>${esc(P.title)}</dd></div><div class="pg-tot"><dt>결제 금액</dt><dd>${won(P.amt)}</dd></div></dl>${body}</div>
+    <footer class="flt-f"><button type="button" class="btn line" data-pgx>취소</button><button type="button" class="btn ink" data-pgok>${m === 'vbank' ? '계좌 발급받기' : `${won(P.amt)} 결제하기`}</button></footer></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock');
+  const close = () => { o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key); };
+  const key = e => { if (e.key === 'Escape') cancel(); };
+  const cancel = () => { close(); O.busy = false; odRe('[data-odpay]'); toast('결제를 취소했어요. 이어서 진행할 수 있어요.'); };   // 결제창 이탈 · 취소 = 실패가 아님(주문을 만들지 않음)
+  o.onclick = e => {
+    const c = e.target.closest('[data-pgc], [data-pgcr]'); if (c) { const a = c.hasAttribute('data-pgc') ? '[data-pgc]' : '[data-pgcr]'; c.parentElement.querySelectorAll(a).forEach(x => { x.classList.toggle('on', x === c); x.setAttribute('aria-checked', x === c); }); return; }
+    if (e.target.closest('[data-pgx]')) return cancel();
+    const ok = e.target.closest('[data-pgok]'); if (!ok) return;
+    const pick = o.querySelector('[data-pgc].on')?.textContent, payer = (o.querySelector('#odPayer')?.value || '').trim() || NAME;
+    ok.disabled = true; o.querySelector('[data-pgx]').disabled = true; ok.innerHTML = mbSpin(m === 'vbank' ? '발급 중이에요' : '결제 중이에요');
+    setTimeout(() => { close(); odOk(m === 'card' ? { card: pick } : m === 'easy' ? { easy: ez[1] } : { bank: pick, payer }); }, 900);
+  };
+  document.addEventListener('keydown', key); requestAnimationFrame(() => o.querySelector('[data-pgok]').focus());
+}
+function odOk(r) {   // 결제 성공 → 결제 완료 / 가상계좌 발급 → 입금 대기
+  const O = S.od, P = odProd(O.cd), now = new Date(), at = ymd(now, 1), no = `HU-${ymd(now).replace(/\./g, '')}-${100000 + hash(O.cd + now.getTime()) % 900000}`;
+  const ship = P.book ? { st: 'ready', book: odBook(O.cd), name: O.ship.name, tel: O.ship.tel, addr: `(${O.ship.zip}) ${O.ship.base} ${O.ship.det}`.trim() } : null;
+  const base = { no, cd: O.cd, kind: P.p ? 'prem' : 'course', title: P.title, amt: P.amt, ord: at, src: 'web', ship, open: P.p ? `2026.${P.p.open}` : '' };
+  odAll(); O.busy = false;
+  if (r.bank) {
+    const acct = `${String(hash(no) % 9e7 + 1e7)}-${String(hash(no + 'a') % 9e5 + 1e5)}`;
+    O.res = Object.assign(base, { st: 'wait', pay: `가상계좌(${r.bank})`, vb: { bank: r.bank, acct, name: r.payer, due: odDue(now) } });
+    S.orders.unshift(O.res); location.replace(`#order/${O.cd}/vbank`); return;
+  }
+  O.res = Object.assign(base, { st: 'paid', at, rf: 'ok', pay: r.card ? `${r.card} **** ${String(hash(no) % 9000 + 1000)}` : r.easy });
+  S.orders.unshift(O.res);
+  if (P.p) (S.pmOwn = S.pmOwn || {})[O.cd] = 'wait'; else (S.bought = S.bought || new Set()).add(O.cd);   // 프리미엄 = 개강 전(신청 완료) · 과정 = 바로 학습
+  location.replace(`#order/${O.cd}/done`);   // 완료 뒤 뒤로 가기로 주문서에 돌아가 같은 결제를 다시 하지 않게
+}
+const odRow = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+function odDoneView(P, r) {   // 결제화면 §3 — 결과 + 주문 요약 다섯 줄 + 이메일 · 영수증 안내 + CTA(프리미엄 개강 전 = [신청 내역 보기]만)
+  const pre = r.kind === 'prem';
+  view.innerHTML = `<article class="msg od od-res"><div class="od-rh"><h1>결제가 완료됐어요</h1><b class="od-amt num">${won(r.amt)}</b></div>
+    <dl class="od-dl">${odRow('주문번호', `<span class="num">${r.no}</span>`)}${odRow('상품명', esc(r.title))}${odRow('결제 수단', r.pay)}${odRow('결제 일시', `<span class="num">${r.at}</span>`)}${odRow('결제 금액', `<b class="num">${won(r.amt)}</b>`)}</dl>
+    <p class="mb-info od-mail">${pre ? '결제 내역을 가입하신 이메일로 보냈어요' : '결제 내역을 가입하신 이메일로 보냈어요. 영수증은 구매내역에서 볼 수 있어요.'}</p>
+    <div class="od-cta">${pre ? `<button type="button" class="btn ink" data-odgo="${r.no}">신청 내역 보기</button>` : `<button type="button" class="btn ink" data-odlearn>학습 시작하기</button><button type="button" class="btn line" data-odgo="">구매내역 보기</button>`}</div></article>`;
+}
+function odVbView(P, r) {   // 결제화면 §4 — 완료 화면이 아님(성공 문구 · 학습 시작 없음)
+  view.innerHTML = `<article class="msg od od-res"><div class="od-rh"><h1>입금하실 계좌가 발급됐어요</h1><b class="od-amt num">${won(r.amt)}</b></div>
+    <dl class="od-dl">${odRow('주문번호', `<span class="num">${r.no}</span>`)}${odRow('입금 은행', r.vb.bank)}${odRow('계좌번호', `<span class="od-cp"><span class="num">${r.vb.acct}</span><button type="button" class="btn line sm" data-odcopy="${r.vb.acct}" data-odcpt="계좌번호를 복사했어요">${OD_COPY}복사</button></span>`)}${odRow('예금주', '(주)휴넷')}${odRow('입금자명', esc(r.vb.name))}</dl>
+    <p class="mb-info warn od-due">${r.vb.due}까지 입금해 주세요. 기한까지 입금하지 않으면 자동으로 취소돼요. 입금 전에는 학습이 열리지 않아요.</p>
+    <div class="od-cta"><button type="button" class="btn ink" data-odback>확인</button></div></article>`;
+}
+/* ----- 구매내역 ----- */
+function odSeed() {   // 예시 주문 — 정책서 주문 상태 5종 · 환불 판정 경우를 한 번씩
+  const L = ALL.map(x => x.cd).filter(cd => { const f = info(cd); return f.type === '과정' && f.pr.t === 'paid' && !pmOf(cd); });
+  const nb = L.filter(cd => !hasBook(cd)), wb = L.filter(cd => hasBook(cd)), A = cd => info(cd).pr.now, who = S.me.name || '김휴넷', addr = '(08378) 서울 구로구 디지털로 26길 5 에이스하이엔드타워 1차 8층';
+  const mk = (cd, o) => Object.assign({ cd, kind: 'course', title: course(cd).title, amt: A(cd), src: 'web', ship: null }, o);
+  const pm = PREM_HOME[0];
+  return [
+    mk(nb[2], { no: 'HU-20261206-297013', ord: '2026.12.06 09:20', st: 'wait', pay: '가상계좌(국민은행)', vb: { bank: '국민은행', acct: '94370201-428115', name: who, due: '12월 7일 밤 12시' } }),
+    mk(nb[0], { no: 'HU-20261205-384751', ord: '2026.12.05 14:32', at: '2026.12.05 14:32', st: 'paid', pay: '국민카드 **** 9856', rf: 'ok' }),
+    { no: 'HU-20261204-512083', cd: pm.cd, kind: 'prem', title: pm.nm, amt: pm.now, ord: '2026.12.04 10:12', at: '2026.12.04 10:12', st: 'paid', pay: '신한카드 **** 1234', src: 'web', rf: 'ok', open: `2026.${pm.open}`,
+      ship: { st: 'ready', book: `${pm.nm} 워크북`, name: who, tel: '010-2468-1357', addr } },
+    mk(nb[5], { no: 'HU-20261203-640218', ord: '2026.12.03 21:05', at: '2026.12.04 08:41', st: 'paid', pay: '가상계좌(신한은행)', rf: 'ok' }),
+    mk(nb[1], { no: 'HU-20261201-518429', ord: '2026.12.01 19:09', at: '2026.12.01 19:09', st: 'rfing', pay: '신한카드 **** 1234', rfi: { req: '2026.12.03', amt: A(nb[1]) } }),
+    mk(nb[6], { no: 'HU-20261130-731560', ord: '2026.11.30 11:47', at: '2026.11.30 15:02', st: 'rfing', pay: '가상계좌(우리은행)', rfi: { req: '2026.12.02', amt: A(nb[6]) }, acctErr: true }),
+    mk(wb[0], { no: 'HU-20261128-205947', ord: '2026.11.28 16:20', at: '2026.11.28 16:20', st: 'paid', pay: '카카오페이', rf: 'started',
+      ship: { st: 'sent', book: odBook(wb[0]), name: who, tel: '010-2468-1357', addr, sent: '2026.11.29', courier: 'CJ대한통운', inv: '682910345521' } }),
+    mk(nb[3], { no: 'HU-20261120-118302', ord: '2026.11.20 13:15', at: '2026.11.20 13:15', st: 'paid', pay: '현대카드 **** 4410', rf: 'd7' }),
+    mk(nb[7], { no: 'HU-20261115-402917', ord: '2026.11.15 22:41', at: '2026.11.15 22:41', st: 'paid', pay: 'App Store', src: 'app', rf: 'app' }),
+    mk(nb[4], { no: 'HU-20261110-876154', ord: '2026.11.10 08:55', at: '2026.11.10 08:55', st: 'rfd', pay: '네이버페이', rfi: { req: '2026.11.12', amt: A(nb[4]), done: '2026.11.14 14:00' } }),
+    mk(nb[8], { no: 'HU-20261102-339470', ord: '2026.11.02 18:30', st: 'cxl', pay: '가상계좌(하나은행)', cxl: { why: '입금 기한 초과', at: '2026.11.04 00:00' } }),
+    mk(nb[9], { no: 'HU-20260710-563208', ord: '2026.07.10 16:23', at: '2026.07.10 16:23', st: 'paid', pay: '삼성카드 **** 2087', rf: 'started' }),
+    mk(nb[10], { no: 'HU-20260521-904416', ord: '2026.05.21 10:02', at: '2026.05.21 10:02', st: 'rfd', pay: '롯데카드 **** 6631', rfi: { req: '2026.05.23', amt: A(nb[10]), done: '2026.05.27 11:20' } })];
+}
+const OD_TODAY = new Date(2026, 11, 6);   // 예시 기준일(환불 판정용)
+const odH = per => [...per].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const odMbNo = per => `HU-${per.split(' ~ ')[0].replace(/\./g, '')}-${odH(per) % 900000 + 100000}`;   // 결제내역 창과 같은 주문번호
+function odMb() {   // 멤버십 결제 건 = 멤버십 이용내역 한 줄 한 건(결제내역 창과 같은 값) — 결제완료 · 환불진행중 · 환불완료만
+  const M = S.mb, X = S.odMbX || (S.odMbX = {});   // X = 이 화면에서 환불을 신청한 멤버십 결제 건
+  return M.hist.map(([nm, per, cur], i) => {
+    const nx = M.hist[i + 1], st = per.split(' ~ ')[0], chg = nm === '연간' && !!nx && nx[0] === '월간' && nx[1].split(' ~ ')[1] === st;
+    const h = odH(per), at = `${st} ${String(9 + h % 12).padStart(2, '0')}:${String(h % 60).padStart(2, '0')}`, amt = chg ? MB_P.y.won - MB_P.m.won : MB_P[nm === '연간' ? 'y' : 'm'].won;
+    /* 환불 판정(구매내역 §5-1, 1차): 결제 후 7일 안 · 월→연 변경 차액 = 고객행복센터 안내 / 7일 지난 월간 = 환불 불가 /
+       이용 중인 연간 = 잔여 환불(이용한 날 × 월간 정상가 일 단가를 뺀 금액, 0 이하면 환불할 금액 없음) / 끝난 연간 = 환불할 금액 없음 */
+    const [y, m, d] = st.split('.').map(Number), days = Math.floor((OD_TODAY - new Date(y, m - 1, d)) / 864e5);
+    let rf = 'none0', rfAmt = 0;
+    if (days <= 7 || chg) rf = 'cs'; else if (nm === '월간') rf = 'd7';
+    else if (cur) { rfAmt = amt - Math.ceil(MB_P.m.won * 12 / 365 * days); rf = rfAmt > 0 ? 'ok' : 'none0'; }
+    const no = odMbNo(per), o = { no, kind: 'mb', title: `HU 멤버십 ${nm}`, mb: { nm: `${nm} 멤버십`, per }, amt, rfAmt, cur: !!cur, plan: nm,
+      ord: at, at, st: 'paid', pay: M.card || '국민카드 **** 9856', src: 'web', rf, chg };
+    return X[no] ? Object.assign(o, X[no]) : o;
+  });
+}
+const odAll = () => { if (!S.orders) S.orders = odSeed(); return [...S.orders, ...odMb()].sort((a, b) => b.ord.localeCompare(a.ord)); };
+const odFind = no => odAll().find(o => o.no === no);
+const odBd = o => `${o.kind === 'mb' ? '<em class="ms-st trial">멤버십</em>' : ''}<em class="ms-st ${OD_ST[o.st][1]}">${OD_ST[o.st][0]}</em>`;
+const OD_PER = ['전체', '최근 3개월', '최근 6개월', '기간 직접 선택'];
+const OD_RCPT = ic('<path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>', 20);
+/* 구매내역 목록(#purchases) — 마이클래스 '나의 학습 전체' · 증명서 목록과 같은 틀: ← 마이클래스 · 제목 → 인사 배너 → 머리 줄(고스트 탭 전체 · 과정 · 멤버십 | 기간 드롭다운 · 최신순)
+   → 게시판형 줄. 기간 = 콘텐츠 목록 [인기순]과 같은 드롭다운(전체 · 최근 3개월 · 최근 6개월 · 기간 직접 선택 — 직접 선택이면 날짜 두 칸) */
+function renderPurchases(arg) {
+  if (!S.auth) return go('login');
+  if (arg && arg.startsWith('refund/')) return renderOdRefund(arg.slice(7));
+  if (arg) return renderOdDetail(arg);
+  const all = odAll(), tab = S.odTab || '전체', per = S.odPer || '전체', rg = S.odRg || ['2026-09-01', '2026-12-06'];
+  const cut = per === '최근 3개월' ? '2026.09.06' : per === '최근 6개월' ? '2026.06.06' : '';
+  const L = all.filter(o => (tab === '전체' || (tab === '멤버십') === (o.kind === 'mb'))
+    && (!cut || o.ord >= cut) && (per !== '기간 직접 선택' || (o.ord.slice(0, 10) >= rg[0].replace(/-/g, '.') && o.ord.slice(0, 10) <= rg[1].replace(/-/g, '.'))));
+  const n = S.odShown || 20, rows = L.slice(0, n).map(o => `<button type="button" class="nl-it od-it" data-odgo="${o.no}">${o.kind === 'mb' ? `<span class="od-tb mb" aria-hidden="true">${HU_APP}</span>` : `<span class="od-tb"><img src="${odImg(o.cd)}" alt="" loading="lazy"></span>`}
+      <span class="nl-b"><b>${esc(o.title)}</b><small><span class="num">${o.ord.slice(0, 10)}</span><i aria-hidden="true">·</i><span class="num">${won(o.amt)}</span></small></span><span class="od-bds">${odBd(o)}${o.acctErr && o.st === 'rfing' ? '<span class="od-sub">계좌 확인 필요</span>' : ''}</span>${I.right}</button>`).join('');
+  const tabs = `<div class="msa-f"><div class="pills od-tabs" role="group" aria-label="구매내역 종류">${['전체', '과정', '멤버십'].map(t => `<button type="button" class="pill${tab === t ? ' on' : ''}" data-odtab="${t}" aria-pressed="${tab === t}">${t}</button>`).join('')}</div></div>`;
+  const body = !all.length ? `<div class="od-empty"><span class="nores-ic">${OD_RCPT}</span><b>구매 내역이 없어요</b><a class="btn line" href="#contents">콘텐츠 둘러보기</a></div>`
+    : `${tabs}<div class="msa-hd no-t od-lh"><p class="msa-sum">주문 <b class="num">${L.length}</b></p><div class="msa-hr">${ddPill('odper', per === '전체' ? '전체 기간' : per, OD_PER.map(t => [t, t === '전체' ? '전체 기간' : t]), per, per !== '전체', true)}</div></div>
+    ${per === '기간 직접 선택' ? `<div class="od-rg"><input type="date" class="od-in" data-odrg="0" value="${rg[0]}" aria-label="시작일"><span aria-hidden="true">~</span><input type="date" class="od-in" data-odrg="1" value="${rg[1]}" aria-label="종료일"></div>` : ''}
+    ${L.length ? `<div class="nl-box od-list">${rows}</div>${L.length > n ? `<div class="more"><button type="button" class="btn line od-more" data-odmore>더보기 <span class="num">${n} / ${L.length}</span></button></div>` : ''}` : '<p class="od-none">선택한 기간에 구매 내역이 없어요</p>'}`;
+  view.innerHTML = `<article class="msg msa od od-pl"><a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a><h1>구매내역</h1>
+    <p class="st-intro">${esc(NAME)}님, 내 콘텐츠와 결제 내역을 확인할 수 있어요</p>${body}</article>`;
+}
+function odListRe(sel) { const y = mainEl.scrollTop; renderPurchases(''); mainEl.scrollTop = y; if (sel) document.querySelector('#view ' + sel)?.focus({ preventScroll: true }); }
+DD_SET.odper = v => { S.odPer = v; S.odShown = 20; odListRe(v === '기간 직접 선택' ? '[data-odrg="0"]' : ''); };
+function renderOdDetail(no) {   // 구매내역 §4 — 카드(상태 · 주문번호 · 상품명 · 결제 정보) → 상태별 상자 → 환불 안내 → 버튼(카드 밖, 전체 폭으로 세로로)
+  const o = odFind(no); if (!o) return go('purchases');
+  const web = o.src === 'web';
+  const pay = o.at ? odRow('결제일', `<span class="num">${o.at}</span>`) : '';
+  const head = o.kind === 'mb' ? `<dl class="od-dl">${odRow('멤버십명', o.mb.nm)}${odRow('멤버십 기간', `<span class="num">${o.mb.per}</span>`)}</dl>` : `<h2 class="odd-t">${esc(o.title)}</h2>${o.kind === 'prem' ? `<p class="odd-sub">${o.open} 개강</p>` : ''}`;
+  const box = (t, rows, tail = '') => `<section class="odd-box"><h3>${t}</h3>${rows ? `<dl class="od-dl">${rows}</dl>` : ''}${tail}</section>`;
+  let extra = '';
+  if (o.st === 'wait') extra += o.src === 'app' ? `<p class="mb-info warn">결제를 확인하고 있어요. 계속되면 고객행복센터로 문의해 주세요.</p>`
+    : box('입금 대기', odRow('입금 은행', o.vb.bank) + odRow('가상계좌', `<span class="od-cp"><span class="num">${o.vb.acct}</span><button type="button" class="btn line sm" data-odcopy="${o.vb.acct}" data-odcpt="계좌번호를 복사했어요">${OD_COPY}복사</button></span>`) + odRow('입금자', esc(o.vb.name)) + odRow('입금 기한', o.vb.due) + odRow('입금할 금액', `<b class="num">${won(o.amt)}</b>`),
+      `<p class="mb-info">${o.vb.due}까지 입금해 주세요. 기한이 지나면 자동 취소돼요.</p><button type="button" class="btn line odd-cxl" data-odcxl="${o.no}">주문 취소</button>`);
+  if (o.st === 'rfing') extra += (o.acctErr ? `<div class="mb-info warn odd-ae"><p>입력하신 계좌로 환불하지 못했어요. 은행·계좌번호·예금주를 확인하고 다시 입력해 주세요.</p><button type="button" class="btn line" data-odacct="${o.no}">계좌 다시 입력</button></div>` : '')
+    + box('환불진행중', odRow('환불 신청일', `<span class="num">${o.rfi.req}</span>`) + odRow(`환불 예상 금액<button type="button" class="od-tip" data-odtip aria-expanded="false" aria-label="환불 예상 금액 안내">${ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>', 16)}</button>`, `<b class="num">${won(o.rfi.amt)}</b>`),
+      '<p class="od-tipb" hidden>실제 환불 금액은 검토 결과에 따라 달라질 수 있어요</p>');
+  if (o.st === 'rfd') extra += box('환불완료', odRow('환불 신청일', `<span class="num">${o.rfi.req}</span>`) + odRow('환불 금액', `<b class="num">${won(o.rfi.amt)}</b>`) + odRow('환불 처리일', `<span class="num">${o.rfi.done}</span>`), '<p class="mb-info">결제수단에 따라 실제 환불까지 며칠 더 걸릴 수 있어요</p>');
+  if (o.st === 'cxl') extra += box('취소 정보', (o.cxl.why ? odRow('취소 사유', o.cxl.why) : '') + odRow('취소 일시', `<span class="num">${o.cxl.at}</span>`));
+  const sh = o.ship;
+  if (sh && o.st !== 'wait' && !(sh.st === 'ready' && ['cxl', 'rfd'].includes(o.st)))   // 교재 배송 — 입금 확인 뒤부터 · 발송 전에 취소 · 환불된 주문은 숨김
+    extra += box('교재 배송', odRow('배송 상태', sh.st === 'sent' ? '<b>발송 완료</b>' : '<b>배송 준비 중</b>') + odRow('도서명', esc(sh.book)) + odRow('받는 사람', esc(sh.name)) + odRow('배송지', esc(sh.addr))
+      + (sh.st === 'sent' ? odRow('발송일', `<span class="num">${sh.sent}</span>`) + odRow('운송장 번호', `<span class="od-cp"><span>${sh.courier} <span class="num">${sh.inv}</span></span><button type="button" class="btn line sm" data-odcopy="${sh.inv}" data-odcpt="운송장 번호를 복사했어요">${OD_COPY}복사</button></span>`) : ''),
+      sh.st === 'ready' ? `<p class="mb-info">${o.kind === 'prem' ? '교재는 개강일에 맞춰 보내 드려요. 배송지를 바꾸려면 발송 전에 고객행복센터로 문의해 주세요.' : '배송지를 바꾸려면 발송 전에 고객행복센터로 문의해 주세요'}</p>` : '');
+  /* 환불 판정(구매내역 §5-1 · §9) — 화면에서 신청 · 환불 불가 · 고객행복센터 안내 · 스토어 안내 */
+  const RF_NO = { started: '학습을 시작한 뒤에는 환불되지 않아요.', d7: '결제일로부터 7일이 지났어요.', d7p: '개강일로부터 7일이 지났어요.', none0: '환불할 금액이 없어요.' };
+  let note = '', canRf = false;
+  if (o.st === 'paid') {
+    if (!web) note = '<div class="odd-note"><p>앱에서 결제한 상품은 App Store에서 환불을 신청해 주세요</p><p>앱에서 결제한 상품의 영수증은 App Store에서 볼 수 있어요</p></div>';
+    else if (o.rf === 'ok') canRf = true;
+    else if (o.rf === 'cs') note = `<div class="odd-note"><p>환불은 고객행복센터로 문의해 주세요</p>${odCsBtn()}</div>`;
+    else if (RF_NO[o.rf]) note = `<div class="odd-note"><p><b>이 상품은 환불할 수 없어요.</b> ${RF_NO[o.rf]}</p>${odCsBtn()}</div>`;
+  }
+  const btns = [web && ['paid', 'rfing', 'rfd'].includes(o.st) ? '<button type="button" class="btn line" data-odrc>영수증 보기</button>' : '',
+    canRf ? `<button type="button" class="btn ink" data-odrf="${o.no}">환불 신청</button>` : '',
+    o.st === 'paid' && o.kind === 'course' ? '<button type="button" class="btn line" data-odlearn>학습 바로가기</button>' : ''].join('');
+  view.innerHTML = `<article class="msg od odd"><a class="msg-back" href="javascript:void 0" data-odlist>${I.left}<span>구매내역</span></a><h1>주문 상세</h1>
+    <section class="odd-card"><div class="odd-top"><span class="od-bds">${odBd(o)}</span><span class="odd-no">주문번호 <span class="num">${o.no}</span></span></div>${head}
+      <dl class="od-dl">${pay}${odRow('결제 수단', o.pay)}${odRow('결제 금액', `<b class="num">${won(o.amt)}</b>${o.chg ? '<small>월간 → 연간 변경 차액</small>' : ''}`)}</dl></section>
+    ${extra}${note}${btns ? `<div class="odd-act">${btns}</div>` : ''}
+</article>`;
+}
+function renderOdRefund(no) {   // 구매내역 §5-2 — 신청하면 되돌릴 수 없음 · 사유 하나(필수) · 상세 의견(선택) · 가상계좌 = 환불 받을 계좌(필수)
+  const o = odFind(no); if (!o || o.st !== 'paid' || o.rf !== 'ok' || o.src !== 'web') return go('purchases/' + no);
+  const R = S.odRf && S.odRf.no === no ? S.odRf : (S.odRf = { no, why: null, opn: '', bank: '', acct: '', holder: '' });
+  const vb = o.pay.startsWith('가상계좌'), sent = o.ship && o.ship.st === 'sent';
+  const txt = o.kind === 'mb' ? '이용한 기간을 월간 정상가로 계산해 뺀 금액이 환불돼요. 환불하면 멤버십이 끝나요.' : o.kind === 'prem' ? (sent ? '교재를 이미 받으셨다면 교재비를 뺀 금액이 환불돼요. 환불하면 이 과정을 더는 학습할 수 없어요.' : '환불하면 이 과정을 더는 학습할 수 없어요')
+    : o.ship ? '결제일로부터 7일 안이고 아직 학습을 시작하지 않아 환불할 수 있어요. 교재를 이미 받으셨다면 교재비를 뺀 금액이 환불돼요. 환불하면 이 콘텐츠를 더는 학습할 수 없어요.'
+    : '결제일로부터 7일 안이고 아직 학습을 시작하지 않아 환불할 수 있어요. 환불하면 이 콘텐츠를 더는 학습할 수 없어요.';
+  const ok = R.why != null && (!vb || (R.bank && R.acct.length >= 8 && R.holder.trim()));
+  view.innerHTML = `<article class="msg od odr"><a class="msg-back" href="#purchases/${encodeURIComponent(no)}">${I.left}<span>주문 상세</span></a><h1>환불 신청</h1>
+    <section class="odd-card"><h2 class="odd-t">${esc(o.title)}</h2><p class="odd-sub"><span class="num">${o.at.slice(0, 10)}</span> 결제 · <span class="num">${won(o.amt)}</span></p>
+      <dl class="od-dl odr-amt">${odRow('환불 예상 금액', `<b class="num">${won(o.rfAmt || o.amt)}</b>`)}</dl><p class="mb-info">실제 환불 금액은 검토 결과에 따라 달라질 수 있어요</p></section>
+    <p class="mb-info odr-txt">${txt}</p>
+    <p class="mb-info warn">신청하면 되돌릴 수 없어요. 취소하시려면 고객행복센터로 문의해 주세요.</p>
+    <div class="mb-fs mbq-fs"><p class="mb-l" id="odWhyT">환불 사유 <small>필수</small></p><div class="mb-whys" role="radiogroup" aria-labelledby="odWhyT">${OD_WHY.map((t, i) => `<button type="button" class="mb-ro${R.why === i ? ' on' : ''}" role="radio" aria-checked="${R.why === i}" data-odwhy="${i}"><i class="mb-rd" aria-hidden="true"></i>${t}</button>`).join('')}</div>${R.why == null ? '<small class="od-hint">환불 사유를 선택해 주세요</small>' : ''}</div>
+    <label class="mb-fs mbq-fs"><span class="mb-l">상세 의견 <small>선택</small></span><textarea class="mb-ta" data-odopn maxlength="500" rows="4" placeholder="서비스를 더 낫게 만드는 데 참고할게요">${esc(R.opn)}</textarea></label>
+    ${vb ? `<div class="mb-fs mbq-fs"><p class="mb-l">환불 받을 계좌 <small>필수</small></p>${odAcctFields(R)}</div>` : ''}
+    <div class="mbq-act"><button type="button" class="btn line" data-odstop="${no}">취소</button><button type="button" class="btn ink" data-odrfgo="${no}"${ok ? '' : ' disabled'}>환불 신청하기</button></div></article>`;
+}
+const odAcctFields = R => `<div class="od-acct"><select class="od-in od-sel" data-odac="bank" aria-label="은행"><option value="">은행을 선택해 주세요</option>${OD_BANK.map(b => `<option${R.bank === b ? ' selected' : ''}>${b}</option>`).join('')}</select>
+  <input class="od-in" data-odac="acct" inputmode="numeric" maxlength="16" placeholder="계좌번호(- 없이 숫자만)" value="${esc(R.acct)}" aria-label="계좌번호"><input class="od-in" data-odac="holder" maxlength="20" placeholder="예금주" value="${esc(R.holder)}" aria-label="예금주"></div>`;
+function odAcctModal(no) {   // 가상계좌 환불 계좌 불일치 → 계좌 다시 입력(구매내역 §4-3)
+  const R = { bank: '', acct: '', holder: '' }, o = document.createElement('div'); o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt mb-bill od-am" role="dialog" aria-modal="true" aria-labelledby="odAmT"><header class="flt-h"><b id="odAmT">환불 받을 계좌</b><button type="button" class="flt-x" data-amx aria-label="닫기">${I.x}</button></header>
+    <div class="flt-b">${odAcctFields(R)}</div><footer class="flt-f"><button type="button" class="btn line" data-amx>닫기</button><button type="button" class="btn ink" data-amok disabled>다시 요청하기</button></footer></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock');
+  const okB = o.querySelector('[data-amok]'), chk = () => { okB.disabled = !(R.bank && R.acct.length >= 8 && R.holder.trim()); };
+  const key = e => { if (e.key === 'Escape') close(); };
+  const close = () => { o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key); document.querySelector('#view [data-odacct]')?.focus(); };
+  o.addEventListener('input', e => { const f = e.target.closest('[data-odac]'); if (!f) return; if (f.dataset.odac === 'acct') f.value = f.value.replace(/\D/g, ''); R[f.dataset.odac] = f.value; chk(); });
+  o.addEventListener('change', e => { const f = e.target.closest('[data-odac]'); if (f) { R[f.dataset.odac] = f.value; chk(); } });
+  o.onclick = e => { if (e.target === o || e.target.closest('[data-amx]')) return close();
+    if (e.target.closest('[data-amok]')) { const x = odFind(no); if (x) x.acctErr = false; close(); renderOdDetail(no); toast('입력한 계좌로 환불을 다시 요청했어요'); } };
+  document.addEventListener('keydown', key); requestAnimationFrame(() => o.querySelector('[data-odac="bank"]').focus());
+}
+const odCopy = (v, t) => { try { navigator.clipboard.writeText(v).catch(() => {}); } catch (_) {} toast(t); };
+/* 결제 · 구매내역 화면 안 동작 */
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('[data-buy]')) { const b = t.closest('[data-buy]'); e.preventDefault(); if (!S.auth) { lgGate({ sel: b.closest('.peek') ? '.peek .pk-act [data-buy]' : '.dtp .pk-act [data-buy]' }); return; } odStart(b.dataset.buy); return; }
+  if (!t.closest('#view .od')) return;
+  const q = s => t.closest(s);
+  if (q('[data-odback]')) { e.preventDefault(); return odBack(); }
+  if (q('[data-odpm]')) { const O = S.od, v = q('[data-odpm]').dataset.odpm; if (O.busy) return; O.pay = v; odRe(`[data-odpm="${v}"]`); return; }
+  if (q('[data-odez]')) { const v = q('[data-odez]').dataset.odez; S.od.easy = v; odRe(`[data-odez="${v}"]`); return; }
+  if (q('[data-odcr]')) { const v = q('[data-odcr]').dataset.odcr; S.od.cr = v; S.od.crv = ''; odRe(`[data-odcr="${v}"]`); return; }
+  if (q('[data-odaddr]')) { const O = S.od; pfAddrModal('', r => { O.ship.zip = r[0]; O.ship.base = r[1]; delete O.sErr.addr; odRe('[data-odf="det"]'); }); return; }
+  if (q('[data-oddoc]')) return odDoc();
+  if (q('[data-odpay]')) return odPay();
+  if (q('[data-odlearn]')) { S.mcTab = '학습 중'; return go('mycourses'); }
+  if (q('[data-odgo]')) { const n = q('[data-odgo]').dataset.odgo; return go(n ? 'purchases/' + encodeURIComponent(n) : 'purchases'); }
+  if (q('[data-odcopy]')) { const b = q('[data-odcopy]'); return odCopy(b.dataset.odcopy, b.dataset.odcpt); }
+  if (q('[data-odlist]')) { e.preventDefault(); return go('purchases'); }
+  if (q('[data-odtab]')) { S.odTab = q('[data-odtab]').dataset.odtab; S.odShown = 20; return odListRe(`[data-odtab="${S.odTab}"]`); }
+  if (q('[data-odmore]')) { S.odShown = (S.odShown || 20) + 20; return odListRe(); }
+  if (q('[data-odrc]')) return toast('영수증은 준비 중이에요');
+  if (q('[data-odtip]')) { const b = q('[data-odtip]'), p = view.querySelector('.od-tipb'); if (p) { p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); } return; }
+  if (q('[data-odrf]')) { S.odRf = null; return go('purchases/refund/' + encodeURIComponent(q('[data-odrf]').dataset.odrf)); }
+  if (q('[data-odwhy]')) { S.odRf.why = +q('[data-odwhy]').dataset.odwhy; const y = mainEl.scrollTop; renderOdRefund(S.odRf.no); mainEl.scrollTop = y; document.querySelector(`#view [data-odwhy="${S.odRf.why}"]`)?.focus({ preventScroll: true }); return; }
+  if (q('[data-odstop]')) { const n = q('[data-odstop]').dataset.odstop; S.odRf = null; return go('purchases/' + encodeURIComponent(n)); }
+  if (q('[data-odrfgo]')) { const b = q('[data-odrfgo]'), n = b.dataset.odrfgo; odAsk({ t: '환불을 신청할까요?', d: '신청하면 되돌릴 수 없어요. 취소하시려면 고객행복센터로 문의해 주세요.', ok: '환불 신청하기', opener: b,
+      onOk: () => { const o = odFind(n), d = new Date(), v = { st: 'rfing', rfi: { req: ymd(d), amt: o.rfAmt || o.amt } }; if (o.kind === 'mb') (S.odMbX = S.odMbX || {})[n] = v; else Object.assign(o, v); S.odRf = null; go('purchases/' + encodeURIComponent(n)); toast('환불 신청이 접수됐어요'); } }); return; }
+  if (q('[data-odcxl]')) { const b = q('[data-odcxl]'), n = b.dataset.odcxl; odAsk({ t: '주문을 취소할까요?', no: '아니요', ok: '주문 취소', opener: b,
+      onOk: () => { const o = odFind(n); if (o) { o.st = 'cxl'; o.cxl = { why: '사용자 취소', at: ymd(new Date(), 1) }; } renderOdDetail(n); toast('주문이 취소됐어요'); } }); return; }
+  if (q('[data-odacct]')) return odAcctModal(q('[data-odacct]').dataset.odacct);
+});
+document.addEventListener('input', e => {
+  const f = e.target.closest('#view .od [data-odf], #view .od [data-odac], #view .od [data-odopn], #view [data-odrg]'); if (!f) return;
+  if (f.dataset.odf) { const O = S.od, k = f.dataset.odf;
+    if (k === 'tel') { f.value = odTel(f.value); O.ship.tel = f.value; } else if (k === 'crv') { f.value = f.value.replace(/\D/g, ''); O.crv = f.value; } else O.ship[k] = f.value;
+    if (O.sErr[k]) { delete O.sErr[k]; f.classList.remove('bad'); f.removeAttribute('aria-invalid'); f.parentElement.querySelector('.od-er')?.remove(); } return; }
+  if (f.dataset.odrg) { const r = S.odRg || ['2026-09-01', '2026-12-06']; r[+f.dataset.odrg] = f.value; S.odRg = r; return; }
+  const R = S.odRf; if (!R) return;
+  if (f.hasAttribute('data-odopn')) { R.opn = f.value; return; }
+  if (f.dataset.odac === 'acct') f.value = f.value.replace(/\D/g, '');
+  R[f.dataset.odac] = f.value; odRfChk();
+});
+document.addEventListener('change', e => {
+  const f = e.target.closest('#view [data-odrg], #view .od select[data-odac]'); if (!f) return;
+  if (f.dataset.odrg) { odListRe(); return; }
+  if (S.odRf) { S.odRf[f.dataset.odac] = f.value; odRfChk(); }
+});
+const odRfChk = () => { const R = S.odRf, o = R && odFind(R.no), b = document.querySelector('#view [data-odrfgo]'); if (!o || !b) return; const vb = o.pay.startsWith('가상계좌'); b.disabled = !(R.why != null && (!vb || (R.bank && R.acct.length >= 8 && R.holder.trim()))); };
+/* 다이렉트 네비 '결제' 묶음 */
+const OD_DEMO = (() => { const L = ALL.map(x => x.cd).filter(cd => { const f = info(cd); return f.type === '과정' && f.pr.t === 'paid' && !pmOf(cd); }); return { c: L.find(cd => !hasBook(cd)), b: L.find(cd => hasBook(cd)), p: (PREM_HOME.find(p => p.st === 'open') || PREM_HOME[0]).cd }; })();
+const odDn = (k, o = {}) => () => { S.auth = true; S.orders = null; S.odMbX = {}; const cd = OD_DEMO[k]; S.od = Object.assign(odFresh(cd), { from: 'contents' }, o); S.od.ship = Object.assign(odFresh(cd).ship, o.ship || {}); S.od.sErr = { ...(o.sErr || {}) };
+  S.pmOwn = Object.assign({}, S.pmOwn); delete S.pmOwn[cd]; if (S.bought) S.bought.delete(cd); if (k === 'p') S.pmSt = Object.assign({}, S.pmSt, { [cd]: o.pst || 'open' }); };
+const odDnRes = (k, st) => () => { odDn(k)(); const P = odProd(OD_DEMO[k]), now = new Date();
+  S.od.res = st === 'wait' ? { no: 'HU-20261206-583112', cd: P.cd, kind: P.p ? 'prem' : 'course', title: P.title, amt: P.amt, ord: ymd(now, 1), st: 'wait', pay: '가상계좌(국민은행)', vb: { bank: '국민은행', acct: '94370201-583112', name: S.me.name || NAME, due: odDue(now) } }
+    : { no: P.p ? 'HU-20261206-583120' : 'HU-20261206-583117', cd: P.cd, kind: P.p ? 'prem' : 'course', title: P.title, amt: P.amt, ord: ymd(now, 1), at: ymd(now, 1), st: 'paid', pay: '국민카드 **** 9856' }; };
+const odDnNo = f => () => { S.auth = true; S.orders = null; S.odMbX = {}; S.odShown = 20; S.odRf = null; S.odTab = '전체'; S.odPer = '전체'; S.mb = mbFresh('none'); if (f) f(); };
+const OD_SHIP = { name: '김휴넷', tel: '010-2468-1357', zip: '08378', base: '서울 구로구 디지털로 26길 5 에이스하이엔드타워 1차', det: '8층' };
+const odAt = () => current[0] === 'order' && !!S.od && !current[1].includes('/');
+
+S.bought = S.bought || new Set();
 const DN = [
   ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); }, null, () => !homeLater() && !document.querySelector('.evp-ov')], ['로그인 홈 · 이벤트 팝업', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.evSeen = false; document.querySelector('.evp-ov [data-evx]')?.click(); try { localStorage.removeItem(EVP_KEY); } catch (e) {} }, null, () => !!document.querySelector('.evp-ov')], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater],   ['프리미엄', '#premium'], ['통합검색 · 결과 많음', `#search/${encodeURIComponent('기획')}`, () => { S.srTab = '전체'; }, null, () => current[0] === 'search' && S.srTab === '전체' && S.q === '기획'], ['통합검색 · 결과 적음', `#search/${encodeURIComponent('예산')}`, () => { S.srTab = '전체'; }, null, () => current[0] === 'search' && S.srTab === '전체' && S.q === '예산'], ['통합검색 · 콘텐츠 탭(유형 칩)', `#search/${encodeURIComponent('리더십')}`, () => { S.srTab = '콘텐츠'; S.srTy = '전체'; }, null, () => current[0] === 'search' && S.srTab === '콘텐츠'], ['통합검색 · 스킬 전체보기', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !S.srOwn && !S.srCr && !S.srLk], ['통합검색 · 스킬 전체보기 · 보유 스킬', `#srskills/${encodeURIComponent('디자인')}`, () => { S.auth = true; S.srOwn = true; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !!S.srOwn && !S.srCr], ['통합검색 · 스킬 전체보기 · 커리어 고름', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = 'UX 디자이너'; S.srLk = false; S.srY = 0; }, null, () => !!S.srCr], ['통합검색 · 커리어 전체보기', `#srcareers/${encodeURIComponent('기획')}`, () => { S.srY = 0; }], ['통합검색 · 스킬 전체보기 · 관심 스킬만', `#srskills/${encodeURIComponent('데이터')}`, () => { S.auth = true; S.srOwn = false; S.srCr = ''; S.srLk = true; S.srLkQ = '데이터'; S.srY = 0; }, null, () => !!S.srLk]]],
   /* 2026-12-06(사용자 지정): 콘텐츠 = 로그아웃 · 일반 회원(로그인 · 멤버십 없음) · 멤버십 회원 세 묶음으로 나눠, 같은 화면을 상태별로 봄 */
@@ -4962,6 +5395,41 @@ const DN = [
     ['구독 만료', '#profile', mbDn('exp'), null, () => S.pfTab === 'ms' && mbKey().startsWith('exp')],
     ['무료체험 중', '#profile', mbDn('trial'), null, () => S.pfTab === 'ms' && mbKey().startsWith('trial')],
     ...(MB_OT_ON ? [['다른 멤버십 조회 실패', '#profile', mbDn('y', { otFail: ['lj'] }), null, () => S.pfTab === 'ms' && mbKey().endsWith('-otfail')]] : [])]],
+  ['결제', [   // 2026-12-06: 정책서 「(완)결제화면」 · 「(완) 구매내역」 — 주문서 → 결제창 → 완료 · 입금 대기 · 실패 / 구매내역 → 주문 상세 → 환불 신청
+    ['주문서 · 결제 수단 고르기 전', '#order/' + OD_DEMO.c, odDn('c'), null, () => odAt() && S.od.cd === OD_DEMO.c && !S.od.pay && !S.od.err && !S.od.ban],
+    ['주문서 · 신용/체크카드', '#order/' + OD_DEMO.c, odDn('c', { pay: 'card' }), null, () => odAt() && S.od.cd === OD_DEMO.c && S.od.pay === 'card' && !S.od.err && !S.od.ban && !document.querySelector('.od-pg, .rs-nf')],
+    ['주문서 · 간편결제 · 현금영수증', '#order/' + OD_DEMO.c, odDn('c', { pay: 'easy', easy: 'naver' }), null, () => odAt() && S.od.pay === 'easy'],
+    ['주문서 · 가상계좌', '#order/' + OD_DEMO.c, odDn('c', { pay: 'vbank' }), null, () => odAt() && S.od.cd === OD_DEMO.c && S.od.pay === 'vbank'],
+    ['주문서 · 교재 배송지', '#order/' + OD_DEMO.b, odDn('b', { ship: OD_SHIP }), null, () => odAt() && S.od.cd === OD_DEMO.b && !Object.keys(S.od.sErr).length],
+    ['주문서 · 교재 배송지 미입력', '#order/' + OD_DEMO.b, odDn('b', { pay: 'card', ship: { name: '', tel: '', zip: '', base: '', det: '' }, sErr: { name: '받는 사람을 입력해 주세요', tel: '연락처를 입력해 주세요', addr: '교재를 받을 주소를 입력해 주세요', det: '상세 주소를 입력해 주세요' } }), null, () => odAt() && Object.keys(S.od.sErr).length > 0],
+    ['주문서 · 프리미엄', '#order/' + OD_DEMO.p, odDn('p', { ship: OD_SHIP }), null, () => odAt() && S.od.cd === OD_DEMO.p && !S.od.ban],
+    ['주문서 · 프리미엄 정원 마감', '#order/' + OD_DEMO.p, odDn('p', { pst: 'full', pay: 'card', ship: OD_SHIP }), null, () => odAt() && S.od.ban === 'full'],
+    ['결제창(카드)', '#order/' + OD_DEMO.c, () => { odDn('c', { pay: 'card' })(); setTimeout(() => { if (odAt() && !document.querySelector('.od-pg')) { S.od.busy = true; odRe(); odPG(); } }, 450); }, null, () => !!document.querySelector('.od-pg')],
+    ['결제 실패(카드 한도)', '#order/' + OD_DEMO.c, odDn('c', { pay: 'card', err: 'limit' }), null, () => odAt() && S.od.err === 'limit'],
+    ['결제 실패(일시적 오류)', '#order/' + OD_DEMO.c, odDn('c', { pay: 'card', ban: 'policy' }), null, () => odAt() && S.od.ban === 'policy'],
+    ['입금 대기 주문 있음', '#order/' + OD_DEMO.c, () => { odDn('c', { pay: 'card' })(); const P = odProd(OD_DEMO.c); odAll(); S.orders.unshift({ no: 'HU-20261206-610025', cd: P.cd, kind: 'course', title: P.title, amt: P.amt, ord: '2026.12.06 08:10', st: 'wait', pay: '가상계좌(국민은행)', src: 'web', vb: { bank: '국민은행', acct: '94370201-610025', name: S.me.name || NAME, due: '12월 7일 밤 12시' } }); setTimeout(() => { if (odAt()) odPending(); }, 450); }, null, () => [...document.querySelectorAll('#odaT')].some(x => x.textContent.startsWith('이미 주문'))],
+    ['결제 완료', '#order/' + OD_DEMO.c + '/done', odDnRes('c'), null, () => current[0] === 'order' && current[1].endsWith('/done') && S.od && S.od.res && S.od.res.kind === 'course'],
+    ['결제 완료 · 프리미엄 개강 전', '#order/' + OD_DEMO.p + '/done', odDnRes('p'), null, () => current[0] === 'order' && current[1].endsWith('/done') && S.od && S.od.res && S.od.res.kind === 'prem'],
+    ['가상계좌 입금 대기', '#order/' + OD_DEMO.c + '/vbank', odDnRes('c', 'wait'), null, () => current[0] === 'order' && current[1].endsWith('/vbank')],
+    ['구매내역', '#purchases', odDnNo(), null, () => current[0] === 'purchases' && !current[1] && odAll().length > 0 && !document.querySelector('.dd2 .tdd-m:not([hidden])')],
+    ['구매내역 · 기간 고르기', '#purchases', odDnNo(() => setTimeout(() => document.querySelector('#view [data-ddo="odper"]')?.click(), 450)), null, () => !!document.querySelector('[data-dd="odper"] .tdd-m:not([hidden])')],
+    ['구매내역 · 빈 상태', '#purchases', odDnNo(() => { S.orders = []; }), null, () => current[0] === 'purchases' && !current[1] && !odAll().length],
+    ['주문 상세 · 결제완료(환불 신청 가능)', '#purchases/HU-20261205-384751', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261205-384751'],
+    ['주문 상세 · 프리미엄 개강 전 · 교재 배송 준비 중', '#purchases/HU-20261204-512083', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261204-512083'],
+    ['주문 상세 · 결제대기(가상계좌)', '#purchases/HU-20261206-297013', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261206-297013' && !document.querySelector('.rs-nf')],
+    ['주문 취소 확인', '#purchases/HU-20261206-297013', odDnNo(() => setTimeout(() => document.querySelector('#view [data-odcxl]')?.click(), 450)), null, () => [...document.querySelectorAll('#odaT')].some(x => x.textContent.startsWith('주문을'))],
+    ['주문 상세 · 환불진행중', '#purchases/HU-20261201-518429', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261201-518429'],
+    ['주문 상세 · 환불진행중(계좌 확인 필요)', '#purchases/HU-20261130-731560', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261130-731560' && !document.querySelector('.od-am')],
+    ['계좌 다시 입력', '#purchases/HU-20261130-731560', odDnNo(() => setTimeout(() => document.querySelector('#view [data-odacct]')?.click(), 450)), null, () => !!document.querySelector('.od-am')],
+    ['주문 상세 · 환불완료', '#purchases/HU-20261110-876154', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261110-876154'],
+    ['주문 상세 · 취소완료', '#purchases/HU-20261102-339470', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261102-339470'],
+    ['주문 상세 · 교재 발송 완료(환불 불가 · 학습 시작)', '#purchases/HU-20261128-205947', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261128-205947'],
+    ['주문 상세 · 환불 불가(7일 지남)', '#purchases/HU-20261120-118302', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261120-118302'],
+    ['주문 상세 · 앱 결제', '#purchases/HU-20261115-402917', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'HU-20261115-402917'],
+    ['주문 상세 · 멤버십 7일 이내(고객행복센터 안내)', '#purchases/' + odMbNo('2026.12.03 ~ 2027.12.02'), odDnNo(() => { S.mb = mbFresh('y', { since: '2026년 12월 3일', next: '2027년 12월 3일', end: '2027년 12월 2일', hist: [['연간', '2026.12.03 ~ 2027.12.02', 1], ...MB_SCN.m.hist.map(([a, b]) => [a, b])] }); }), null, () => current[0] === 'purchases' && current[1] === odMbNo('2026.12.03 ~ 2027.12.02')],
+    ['주문 상세 · 연간 멤버십(잔여 환불)', '#purchases/' + odMbNo('2026.05.21 ~ 2027.05.20'), odDnNo(() => { S.mb = mbFresh('y'); }), null, () => current[0] === 'purchases' && current[1] === odMbNo('2026.05.21 ~ 2027.05.20')],
+    ['환불 신청', '#purchases/refund/HU-20261205-384751', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/HU-20261205-384751'],
+    ['환불 신청 · 가상계좌(환불 받을 계좌)', '#purchases/refund/HU-20261203-640218', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/HU-20261203-640218']]],
   ['회원 탈퇴', [   // 정책서 「(완)회원탈퇴」 — 차단 사유는 겹치면 먼저 걸리는 하나만
     ['탈퇴하기(이메일 계정)', '#profile/leave', lvDn('none'), null, () => lvAt('') && !S.lv.sns && !S.lv.err],
     ['비밀번호 틀림', '#profile/leave', lvDn('none', { why: 0, pw: 'hunet12', err: '비밀번호가 올바르지 않아요' }), null, () => lvAt('') && !!S.lv.err],
