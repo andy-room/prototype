@@ -5328,3 +5328,6 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
 /* 2026-12-06(사용자 지정): 멤버십 줄 로고와 제목 사이 간격 좁힘 — 칸 폭 = 로고 폭(썸네일 72 × 9/16 = 40.5 정사각) */
 .od-it .od-tb.mb{width:40.5px;height:40.5px;aspect-ratio:auto}
 @media (max-width:767px){ .od-it .od-tb.mb{width:31.5px;height:31.5px} }
+/* 2026-12-06(사용자 지정 — 12는 너무 좁음): 멤버십 줄 로고와 제목 사이 = 24 */
+.od-it .od-tb.mb{margin-right:12px}
+@media (max-width:767px){ .od-it .od-tb.mb{margin-right:8px} }
