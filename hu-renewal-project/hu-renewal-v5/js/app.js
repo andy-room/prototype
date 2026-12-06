@@ -1473,7 +1473,7 @@ function renderMyCourses(arg) {
     const data = ty === '전체' ? all : all.filter(([cd]) => info(cd).type === ty), n = T === '관심 목록' ? data.length : (S.mcShown || MC_N), avg = T === '학습 중' && data.length ? Math.round(data.reduce((s, [, p]) => s + p, 0) / data.length) : null;
     const cardOf = ([cd, p]) => (T === '학습 완료' ? mcDoneCard(course(cd), p) : card(course(cd), T === '관심 목록' ? {} : { prog: p })).replace(`data-go="c/${cd}"`, `data-pkey="c/${cd}" data-go="c/${cd}"`);   // 통합검색 콘텐츠 카드와 같음(정보 패널)
     body = `<div class="msa-hd${T === '관심 목록' ? '' : ' no-t'}">${T === '관심 목록' ? `<h2 class="msa-ct msa-ct-lk">${I.heart}<span>관심 목록</span></h2>` : ''}<p class="msa-sum">강의 <b class="num">${data.length}</b>${avg != null ? `<i aria-hidden="true">·</i><span class="mcl-nw">평균 진도율</span> <b class="num">${avg}%</b>` : ''}</p>${tys.length > 1 ? `<div class="pills mcl-ty" role="group" aria-label="콘텐츠 유형으로 나눠 보기">${['전체', ...tys].map(t => `<button type="button" class="pill sm${t === ty ? ' on' : ''}" data-mcty="${t}" aria-pressed="${t === ty}">${t}<small class="num">${t === '전체' ? all.length : all.filter(([cd]) => info(cd).type === t).length}</small></button>`).join('')}</div>` : ''}</div>
-      ${data.length ? `<div class="cards mcl-cards">${data.slice(0, n).map(cardOf).join('')}</div>${data.length > n ? `<div class="more"><button class="btn line" data-mclmore>더 보기 (${n}/${data.length})</button></div>` : ''}` : `<div class="msa-empty">${T === '관심 목록' ? '콘텐츠에서 관심 목록에 담은 강의가 여기에 모여요' : `아직 ${T} 강의가 없어요`}</div>`}`;
+      ${data.length ? `<div class="cards mcl-cards">${data.slice(0, n).map(cardOf).join('')}</div>${data.length > n ? `<div class="more"><button class="btn line" data-mclmore>더보기 <span class="num">${n}/${data.length}</span></button></div>` : ''}` : `<div class="msa-empty">${T === '관심 목록' ? '콘텐츠에서 관심 목록에 담은 강의가 여기에 모여요' : `아직 ${T} 강의가 없어요`}</div>`}`;
   } else {
     const B = S.cvT === 'badge', asc = !!S.cvAsc, key = x => (B ? x.at : x.to).replace(/\./g, '');
     const L = (B ? CERT_BADGE : CERT_PDF).slice().sort((a, b) => asc ? key(a) - key(b) : key(b) - key(a));
@@ -2247,7 +2247,7 @@ function listPart() {
     list.splice(0, list.length, ...out); }
   document.getElementById('cntN').textContent = `${list.length.toLocaleString()}개`;
   fltBar(); fltOn();
-  document.getElementById('clist').innerHTML = list.length ? `<div class="cards">${list.slice(0, S.shown).map(x => card(course(x.cd))).join('')}</div>${list.length > S.shown ? `<div class="more"><button class="btn line" id="more">더 보기 (${S.shown}/${list.length.toLocaleString()})</button></div>` : ''}`
+  document.getElementById('clist').innerHTML = list.length ? `<div class="cards">${list.slice(0, S.shown).map(x => card(course(x.cd))).join('')}</div>${list.length > S.shown ? `<div class="more"><button class="btn line" id="more">더보기 <span class="num">${S.shown}/${list.length.toLocaleString()}</span></button></div>` : ''}`
     : NORES();
   const m = document.getElementById('more'); if (m) m.onclick = () => { S.shown += 24; listPart(); };
   lheadSync();   // 목록 길이가 바뀌면 따라붙는 줄 상태도 다시
@@ -2330,12 +2330,15 @@ function renderReviews(cd) {
     <div class="rvl-hd">${thumb(c)}<div><b>${esc(c.title)}</b><p>${f.showRate ? `${rvStarH()}<strong>${f.rate}</strong>` : ''}<span>리뷰 ${f.revN}개</span></p></div></div>
     <div class="nl-h"><h1>리뷰</h1><div class="pills">${['최신순', '평점 높은순', '평점 낮은순'].map(t => `<button class="pill sm ${so === t ? 'on' : ''}" data-rvso="${t}">${t}</button>`).join('')}</div></div>
     <div class="nl-box rvl-box">${L.slice(0, shown).map(x => `<div class="nl-it rvl-it"><div class="rvl-h"><b>${x.n}</b>${rvStars(x.r)}<small>${x.d}</small></div><p>${esc(x.t)}</p></div>`).join('')}</div>
-    ${L.length > shown ? `<div class="more"><button class="btn line" data-rvmore>더보기 (${L.length - shown}개 남음)</button></div>` : ''}</article>`;
+    ${L.length > shown ? `<div class="more"><button class="btn line" data-rvmore>더보기 <span class="num">${shown}/${L.length}</span></button></div>` : ''}</article>`;
   view.querySelectorAll('[data-rvso]').forEach(b => b.onclick = () => { S.rvSort = b.dataset.rvso; S.rvShown = 20; renderReviews(cd); });
   view.querySelector('[data-rvmore]')?.addEventListener('click', () => { S.rvShown = shown + 20; const y = mainEl.scrollTop; renderReviews(cd); mainEl.scrollTop = y; });
 }
 /* 크게 보기(콘텐츠 상세 #c/…) = 정보 패널과 같은 유형별 구성(사용자 지정 2026-12-05 — 전에는 유형과 관계없는 예전 공통 틀이라 핵심 요약이 없고 영상에도 커리큘럼이 나왔음).
    peekContent(cd)를 그대로 쓰고, 머리만 넓게: 썸네일(또는 카드뉴스 뷰어) 왼쪽 · 오른쪽 칸 = 유형 칩 · 제목 · 메타 · 가격 등 + 찜 · 공유 · 학습 버튼이 썸네일 아래 끝. 그 아래 구역은 패널과 같은 순서 */
+/* 크게 보기 카드뉴스 · 아티클(2026-12-06 사용자 지정): 스크랩 · 공유 = 제목 위 칩 줄 오른쪽 끝의 작은 아이콘(흰 바탕 + 회색 테두리, 정보 패널 아래 버튼과 같은 모양) */
+function dtpActIcons(box, act) { if (!act) return; const row = box.querySelector('.pk-cps'), w = document.createElement('span'); w.className = 'pk-cps-act';
+  act.querySelectorAll('.btn.hb').forEach(b => w.append(b)); act.remove(); if (row) row.append(w); else box.prepend(w); }
 function renderContent(cd) {
   const c = course(cd); if (!c) return go('contents');
   gxWarmSoon();   // 107차: '갤럭시에서 보기'를 누르면 바로 보이게 미리 불러 둠
@@ -2343,7 +2346,16 @@ function renderContent(cd) {
   view.innerHTML = `<div class="dt-top"><a class="back" href="#${pmB ? 'premium' : 'contents'}">${I.left}${pmB ? '프리미엄 목록' : '콘텐츠 목록'}</a><span class="dt-r"><button class="pk-gx" data-dtgx="c/${cd}" aria-label="갤럭시에서 이 콘텐츠를 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button></span></div>
     <article class="dtp" data-dtp="${cd}">${peekContent(cd)}</article>`;
   const A = view.querySelector('.dtp'), m0 = A.firstElementChild, act = A.querySelector(':scope > .pk-act');
-  if (m0 && m0.matches('.pk-media, .cnv')) { const hero = document.createElement('section'), side = document.createElement('div'), take = []; hero.className = 'dtp-h'; side.className = 'dtp-hs';
+  /* 2026-12-06(사용자 지정): 카드뉴스 크게 보기 = 위쪽은 검은 무대에 카드 + 좌우 넘김 · 쪽 표시만, 그 아래에 정보(칩 · 제목 · 총 N장 · 찜 · 공유)를 지금 모양 그대로 */
+  if (m0 && m0.matches('.cnv')) { const stage = document.createElement('section'), info2 = document.createElement('div'), take = []; stage.className = 'dtp-cnv'; info2.className = 'dtp-hs dtp-ci';
+    for (let n = m0.nextElementSibling; n && !n.matches('.pk-s, .ar-body, .pk-act'); n = n.nextElementSibling) take.push(n);
+    m0.before(stage); stage.append(m0); stage.after(info2); info2.append(...take); dtpActIcons(info2, act); }
+  /* 2026-12-06(사용자 지정): 아티클 크게 보기 = 게시판(알림 목록 · 알림 글)과 같은 가로폭 960 가운데. 찜 · 공유는 패널 아래 고정 막대 모양으로 맨 끝에 남던 것(깨져 보임)을 제목 · 메타 · 리더 도구 묶음 끝으로 */
+  if (A.querySelector(':scope > .ar-body')) { A.classList.add('dtp-ar'); view.querySelector('.dt-top')?.classList.add('dtp-ar');
+    const head = document.createElement('div'), take = []; head.className = 'dtp-hs dtp-ci';
+    for (let n = A.firstElementChild; n && !n.matches('.pk-sumbox, .pk-media, .ar-body, .pk-s, .pk-act'); n = n.nextElementSibling) take.push(n);
+    A.prepend(head); head.append(...take); dtpActIcons(head, act); }
+  else if (m0 && m0.matches('.pk-media')) { const hero = document.createElement('section'), side = document.createElement('div'), take = []; hero.className = 'dtp-h'; side.className = 'dtp-hs';
     for (let n = m0.nextElementSibling; n && !n.matches('.pk-s, .ar-body, .pk-act'); n = n.nextElementSibling) take.push(n);
     m0.before(hero); hero.append(m0, side); side.append(...take); if (act) side.append(act); }
   /* 2026-12-05(사용자 지정): 구역마다 예전 상세처럼 흰 상자 + 옅은 테두리 · 제목 20, 글자 16 이상 · 여백 넓게(CSS .dtp), '이런 콘텐츠는 어때요?' = 콘텐츠 목록과 같은 카드 격자 */
@@ -2353,7 +2365,7 @@ function renderContent(cd) {
   /* 2026-12-06(사용자 지정): 크게 보기의 '이 콘텐츠가 포함된 과정' = 추천과 같은 카드 한 줄 레일 + 오른쪽 넘김 버튼(정보 패널은 세로 목록 5개 + 더보기 그대로) */
   const ib = A.querySelector(':scope > #pkInc'); if (ib) { const cds = [...ib.querySelectorAll('.pk-mini[data-peek]')].map(b => b.dataset.peek.slice(2)), list = cds.map(course).filter(Boolean);
     ib.className = 'pk-s dtp-recs dtp-inc'; ib.innerHTML = secR(`이 콘텐츠가 포함된 과정 <small class="num">${list.length}</small>`) + rail(list.map(x => card(x).replace(`data-go="c/${x.cd}"`, `data-pkey="c/${x.cd}" data-go="c/${x.cd}"`))); railsSync(); }
-  requestAnimationFrame(() => { tagClamp(A); vsrScroll(A); arProg(A); }); if (TTS.on) ttsStop();   // 스킬 · 커리어 태그 3줄 + 더 보기
+  requestAnimationFrame(() => { tagClamp(A); vsrScroll(A); }); if (TTS.on) ttsStop();   // 스킬 · 커리어 태그 3줄 + 더 보기
 }
 
 /* ---------- 오른쪽: 스킬 · 커리어 ---------- */
@@ -2375,7 +2387,7 @@ function renderSkills(sel) {
   const n = S.skShown || 60;
   view.innerHTML = `${mh(`${list.length.toLocaleString()}개 스킬`, '스킬을 누르면 배울 수 있는 콘텐츠와 이 스킬을 쓰는 커리어를 보여 드려요', `<button class="btn line">${I.galaxy}갤럭시맵 열기</button>`)}
     <section class="sec list"><div class="bar-f">${pills(doms, S.skDom, 'data-dom')}</div>
-    <div class="cards skc-g">${list.slice(0, n).map(x => skillCard(x)).join('')}</div>${list.length > n ? `<div class="more"><button class="btn line" id="skMore">더 보기 (${n}/${list.length.toLocaleString()})</button></div>` : ''}</section>`;
+    <div class="cards skc-g">${list.slice(0, n).map(x => skillCard(x)).join('')}</div>${list.length > n ? `<div class="more"><button class="btn line" id="skMore">더보기 <span class="num">${n}/${list.length.toLocaleString()}</span></button></div>` : ''}</section>`;
   view.querySelectorAll('[data-dom]').forEach(a => a.onclick = () => { S.skDom = a.dataset.dom; S.skShown = 60; renderSkills(); });
   const more = document.getElementById('skMore'); if (more) more.onclick = () => { const y = mainEl.scrollTop; S.skShown = n + 60; renderSkills(); mainEl.scrollTop = y; };
 }
@@ -3333,16 +3345,18 @@ const RV_MIN = 10, RV_LAB = ['매우 불만족', '불만족', '보통', '만족'
 const FB_N = 5, FB_NM = ['박', '이', '최', '김', '정', '한', '윤', '오', '서', '장', '임', '강'];
 const cmtData = cd => { S.cmt = S.cmt || {}; if (S.cmt[cd]) return S.cmt[cd]; const f = info(cd), rv = f.type === '과정', sr = f.type === '시리즈', eps = sr ? srEps(cd) : [], n = rv ? f.revN : f.cmtN;
   return (S.cmt[cd] = Array.from({ length: n }, (_, i) => { const h = hash(cd + 'fb' + i); return { id: cd + i, n: i === 0 && !rv ? '학습자_2381' : FB_NM[h % FB_NM.length] + '**', t: (rv ? RV_POOL : CMT_POOL)[(hash(cd) + i) % (rv ? RV_POOL : CMT_POOL).length], age: Math.round(35 + i * i * 260 + (h % 90)), likes: h % 18 + 1, liked: false, mine: false, r: rv ? [5, 5, 4, 5, 4, 5, 3, 5][h % 8] : 0, ep: sr && eps.length ? h % Math.min(eps.length, 6) : -1 }; })); };
+/* 댓글 · 리뷰 대화명 앞 동그란 프로필(2026-12-06 사용자 지정, 전체): 내 글 = 내 프로필 사진, 다른 사람 = 로그아웃 기본 프로필(HDS, data/avatar-default.webp — 왼쪽 메뉴 로그인 전 사진과 같음) */
+const cmtAv = x => `<img class="cmt-av" src="${x.mine ? AV : AV_DEF}" alt="">`;
 function cmtHTML(cd) {
   const f = info(cd), L = cmtData(cd), rv = f.type === '과정', W = rv ? '리뷰' : '댓글', sr = f.type === '시리즈', eps = sr ? srEps(cd) : [], ep = sr ? ((S.cmtEp || {})[cd] ?? -1) : -1;
   const SO = rv ? ['최신순', '평점 높은순', '평점 낮은순'] : ['최신순', '인기순'], so = SO.includes((S.cmtSo || {})[cd]) ? S.cmtSo[cd] : '최신순', ed = (S.cmtEd || {})[cd], shown = (S.cmtShown || {})[cd] || FB_N;
   const vis = L.filter(x => !sr || ep < 0 || x.ep === ep).slice().sort((a, b) => so === '인기순' ? b.likes - a.likes || a.age - b.age : so === '평점 높은순' ? b.r - a.r || a.age - b.age : so === '평점 낮은순' ? a.r - b.r || a.age - b.age : a.age - b.age);
   const played = (S.played || new Set()).has(cd), mineRv = rv && L.some(x => x.mine);
-  const block = !S.auth ? `${W}${W === '리뷰' ? '는' : '은'} 로그인한 뒤에 남길 수 있어요` : !canUse(f) ? (rv ? '학습을 시작한 뒤 리뷰를 작성할 수 있어요' : '이용 권한이 있으면 댓글을 남길 수 있어요') : f.type === '영상' && !played ? '영상을 재생한 뒤 댓글을 남길 수 있어요' : '';
+  const block = !S.auth ? `${W}${W === '리뷰' ? '는' : '은'} 로그인한 뒤에 남길 수 있어요` : !canUse(f) ? (rv ? '학습을 시작한 뒤 리뷰를 작성할 수 있어요' : trialDone() ? '멤버십에 가입하면 댓글을 남길 수 있어요' : '무료체험을 시작하면 댓글을 남길 수 있어요') : f.type === '영상' && !played ? '영상을 재생한 뒤 댓글을 남길 수 있어요' : '';
   const edX = ed && L.find(x => x.id === ed), star = (S.cmtStar || {})[cd] ?? (edX ? edX.r : 0);
   const showIn = !sr && (!mineRv || edX);
   const head = rv ? `리뷰 <small>${f.showRate ? `${rvStarH()}${f.rate} · ` : ''}${L.length}개</small>` : `댓글 <small>${L.length}</small>`;
-  const row = (x, i) => `<div class="rv fb${i ? '' : ' f0'}"><div class="h"><b>${esc(x.n)}</b>${rv ? rvStars(x.r) : ''}<span>${relT(x.age)}</span>${S.auth && !sr ? `<span class="cmt-m">${x.mine ? `<button type="button" data-cedit="${x.id}">수정</button><button type="button" data-cdel="${x.id}">삭제</button>` : `<button type="button" data-crep="${x.id}">신고</button>`}</span>` : ''}</div><p>${esc(x.t)}</p>${rv ? '' : `<div class="fb-f"><button type="button" class="cmt-like${x.liked ? ' on' : ''}" data-clike="${x.id}" ${x.mine ? 'disabled' : ''} aria-pressed="${x.liked}" aria-label="좋아요 ${x.likes}">${ic('<path d="M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/>', 14)}<span class="num">${x.likes}</span></button>${sr && eps[x.ep] ? `<span class="cmt-ept">${esc(eps[x.ep].title)}</span>` : ''}</div>`}</div>`;   // 2026-12-05: 시리즈 = 강의명을 좋아요 옆에(다른 댓글과 같은 3줄 높이) · 좋아요도 다른 댓글처럼 누를 수 있음
+  const row = (x, i) => `<div class="rv fb${i ? '' : ' f0'}"><div class="h">${cmtAv(x)}<b>${esc(x.n)}</b>${rv ? rvStars(x.r) : ''}<span>${relT(x.age)}</span>${S.auth && !sr ? `<span class="cmt-m">${x.mine ? `<button type="button" data-cedit="${x.id}">수정</button><button type="button" data-cdel="${x.id}">삭제</button>` : `<button type="button" data-crep="${x.id}">신고</button>`}</span>` : ''}</div><p>${esc(x.t)}</p>${rv ? '' : `<div class="fb-f"><button type="button" class="cmt-like${x.liked ? ' on' : ''}" data-clike="${x.id}" ${x.mine ? 'disabled' : ''} aria-pressed="${x.liked}" aria-label="좋아요 ${x.likes}">${ic('<path d="M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/>', 14)}<span class="num">${x.likes}</span></button>${sr && eps[x.ep] ? `<span class="cmt-ept">${esc(eps[x.ep].title)}</span>` : ''}</div>`}</div>`;   // 2026-12-05: 시리즈 = 강의명을 좋아요 옆에(다른 댓글과 같은 3줄 높이) · 좋아요도 다른 댓글처럼 누를 수 있음
   const epDD = sr ? `<div class="tdd cmt-epd"><button type="button" class="cmt-epb" data-cepo aria-haspopup="true" aria-expanded="${S.cmtEpO === cd}" aria-label="회차로 나눠 보기"><span class="cmt-ept2">${ep >= 0 && eps[ep] ? esc(eps[ep].title) : '댓글'}</span><small class="num">${ep >= 0 ? L.filter(x => x.ep === ep).length : L.length}</small>${I.down}</button>
       <div class="tdd-m cmt-epm" ${S.cmtEpO === cd ? '' : 'hidden'} role="menu">${[[-1, '전체'], ...eps.map((e, i) => [i, e.title])].map(([i, t]) => `<button type="button" class="tdd-i sdd-i ${ep === i ? 'on' : ''}" data-cep="${i}" role="menuitemradio" aria-checked="${ep === i}"><span><b>${esc(t)}</b><small class="num">${i < 0 ? L.length : L.filter(x => x.ep === i).length}</small></span>${ep === i ? `<i class="sck">${I.check}</i>` : ''}</button>`).join('')}</div></div>` : '';   // 2026-12-05(사용자 지정): 시리즈 = 머리 '댓글 N'이 회차 고르기 버튼(전체 = 댓글 N · 고르면 강의명 N), 따로 있던 필터 줄 없앰
   return `<div class="lbl lbl-r">${sr ? epDD : `<span>${head}</span>`}${rv ? `<div class="tdd cmt-sod"><button type="button" class="cmt-sob" data-csoo aria-haspopup="true" aria-expanded="${S.cmtSoO === cd}">${so}${I.down}</button><div class="tdd-m sdd-m" ${S.cmtSoO === cd ? '' : 'hidden'} role="menu">${SO.map(t => `<button type="button" class="tdd-i sdd-i ${so === t ? 'on' : ''}" data-cso="${t}" role="menuitemradio" aria-checked="${so === t}"><span>${t}</span>${so === t ? `<i class="sck">${I.check}</i>` : ''}</button>`).join('')}</div></div>` : `<div class="cmt-so">${SO.map(t => `<button type="button" class="${so === t ? 'on' : ''}" data-cso="${t}">${t}</button>`).join('')}</div>`}</div>
@@ -3394,10 +3408,10 @@ const epSeries = cd => { if (!SR_MAP) { SR_MAP = new Map(); ALL.filter(x => x.ty
   if (S.epCtx) { const eps = srEps(S.epCtx), pos = eps.findIndex(e => e.cd === cd); if (pos >= 0) return { sc: S.epCtx, eps, pos }; }   // 시리즈 목록에서 눌러 들어왔으면 그 시리즈 기준(한 회차가 여러 시리즈에 있을 때)
   const m = SR_MAP.get(cd); return m ? { sc: m.sc, eps: srEps(m.sc), pos: m.pos } : null; };
 document.addEventListener('click', e => { const ep = e.target.closest('.pk-eps[data-sc] [data-peek], .pk-vst[data-peek]'); if (ep) S.epCtx = ep.closest('.pk-eps') ? ep.closest('.pk-eps').dataset.sc : ep.dataset.peek.slice(2); }, true);
-const epRow = (e, i, use, cur) => `<div class="pk-ep-r${cur ? ' cur' : ''}"><span class="num">${i + 1}편</span>${cur ? `<b class="pk-ep-t" aria-current="true">${esc(e.title)}</b>` : `<button type="button" class="pk-ep-t" data-peek="c/${e.cd}" title="${esc(e.title)}">${esc(e.title)}</button>`}${S.auth && use && i < 2 ? `<em${i ? '' : ' class="done"'}>${i ? '학습 중' : '완료'}</em>` : ''}</div>`;
+const epRow = (e, i, use, cur) => `<div class="pk-ep-r${cur ? ' cur' : ''}"><span class="num">${i + 1}</span>${cur ? `<b class="pk-ep-t" aria-current="true">${esc(e.title)}</b>` : `<button type="button" class="pk-ep-t" data-peek="c/${e.cd}" title="${esc(e.title)}">${esc(e.title)}</button>`}${S.auth && use && i < 2 ? (i ? '<em>학습 중</em>' : '<span class="cur-st done">완료</span>') : ''}</div>`;
 const pkEpSeries = (cd, use) => { const v = epSeries(cd); if (!v) return ''; const N = v.eps.length;
   return `<div class="pk-s"><div class="lbl lbl-r"><span>시리즈</span><small class="num pk-vsn"><b>${v.pos + 1}</b> / ${N}편</small></div><button type="button" class="pk-vst" data-peek="c/${v.sc}">${TYPE_IC.시리즈}<span>${esc(course(v.sc).title)}</span>${I.right}</button>
-    <div class="pk-eps vsr${N >= 11 ? ' lng' : ''}" data-sc="${v.sc}">${v.eps.map((e, i) => epRow(e, i, use, i === v.pos)).join('')}</div></div>`; };
+    <div class="pk-eps vsr${N >= 6 ? ' lng' : ''}" data-sc="${v.sc}">${v.eps.map((e, i) => epRow(e, i, use, i === v.pos)).join('')}</div></div>`; };
 const vsrScroll1 = root => (root || document).querySelectorAll('.pk-eps.vsr').forEach(l => { const c = l.querySelector('.cur'); if (!c || l.scrollHeight <= l.clientHeight) return; l.scrollTop += c.getBoundingClientRect().top - l.getBoundingClientRect().top - c.offsetHeight * .4; });
 const vsrScroll = root => { vsrScroll1(root); setTimeout(() => vsrScroll1(root), 380); };   // 패널이 열리는 움직임이 끝난 뒤 한 번 더   // 지금 보는 편 위치에서 시작(바로 앞 편이 살짝 보이게) — 목록 안에서만
 const curEx = cd => ({ exam: hash(cd + '시험') % 3 !== 0, task: hash(cd + '과제') % 2 === 0 });   // 과정의 과제 · 시험 유무(예시 데이터)
@@ -3466,13 +3480,8 @@ function arDoc(im) {
 const arBlock = (b, c, last) => b.t === 'h' ? `<h4 class="ar-h">${esc(b.x)}</h4>` : b.t === 'q' ? `<blockquote class="ar-q"><p>${esc(b.x)}</p>${b.by ? `<cite>${esc(b.by)}</cite>` : ''}</blockquote>`
   : b.t === 'ul' ? `<ul class="ar-ul">${b.x.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : b.t === 'img' ? `<figure class="ar-fig"><img src="${c.img}" alt="" loading="lazy"><figcaption>${esc(b.x)}</figcaption></figure>`
   : `<p${last ? ' class="ar-last"' : ''}>${esc(b.x)}</p>`;   // 아티클 본문 글자 크기(리더 도구)
-function arProg(root) {   // 아티클 읽기 진도선 = 본문을 얼마나 내려 읽었는지(정보 패널 = 패널 안 스크롤, 크게 보기 = 화면 스크롤)
-  const bar = root.querySelector('.ar-prog i'), body = root.querySelector('.ar-body'); if (!bar || !body) return;
-  const sc = root.querySelector('.pk-b') || mainEl, upd = () => { if (!body.isConnected) return; const r = body.getBoundingClientRect(), v = sc.getBoundingClientRect(); bar.style.width = Math.max(0, Math.min(1, (v.bottom - r.top) / r.height)) * 100 + '%'; };
-  if (sc._arUpd) sc.removeEventListener('scroll', sc._arUpd); sc._arUpd = upd; sc.addEventListener('scroll', upd, { passive: true }); upd();
-}
 document.addEventListener('click', e => {
-  if (e.target.closest('[data-arfs]')) { S.arFs = ((S.arFs || 0) + 1) % AR_FS.length; const [px, lb] = AR_FS[S.arFs]; document.querySelectorAll('.ar-body').forEach(x => x.style.setProperty('--arfs', px + 'px')); document.querySelectorAll('[data-arfs] b').forEach(x => x.textContent = lb); document.querySelectorAll('.ar-prog').forEach(x => arProg(x.parentElement.closest('.peek, .dtp') || x.parentElement)); return; }
+  if (e.target.closest('[data-arfs]')) { S.arFs = ((S.arFs || 0) + 1) % AR_FS.length; const [px, lb] = AR_FS[S.arFs]; document.querySelectorAll('.ar-body, .ar-sum').forEach(x => x.style.setProperty('--arfs', px + 'px')); document.querySelectorAll('[data-arfs] b').forEach(x => x.textContent = lb); return; }
   const tb = e.target.closest('[data-artts]'); if (tb) { if (TTS.on) ttsStop(); else ttsOpen(tb.closest('.peek, .dtp')); return; }
   const tc = e.target.closest('[data-tts]'); if (tc) { const a = tc.dataset.tts;
     if (a === 'play') TTS.playing ? ttsPause() : ttsPlay(); else if (a === 'back') ttsSeek(TTS.t - 10); else if (a === 'fwd') ttsSeek(TTS.t + 10); else if (a === 'x') ttsStop();
@@ -3485,15 +3494,19 @@ const PM_ST = { pre: ['모집 예정', ''], open: ['모집 중', ''], soon: ['�
 function peekPrem(cd, p) {
   const c = course(cd), f = info(cd), st = pmSt(p), own = pmOwn(p), dim = !own && (st === 'full' || st === 'closed'), off = pmOff(p);
   const [stL, stC] = PM_ST[st] || PM_ST.open, buyable = !own && (st === 'open' || st === 'soon');
-  const sum = [[`${p.rec[0].slice(5)} ~ ${p.rec[1]} 모집`, '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'], [`${p.open} 개강`, '<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>'], [`학습 ${p.months}개월`, '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12h4"/>'], [`총 ${p.lect}강`, '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'], ...(hasBook(cd) ? [['교재 제공', '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/>']] : [])];
+  /* 2026-12-06(사용자 지정): 위쪽을 과정 패널과 같은 위계로 — 칩 열 = 유형 + 분류만 · 요약 칩 = 늘 같은 과정 속성(학습 유형 · 학습 기간 · 총 강수 · 교재 · 오픈배지, 과정의 '온라인 · 기간 · 시간 · 난이도 · 이수증' 자리) ·
+     그 아래 한 줄 = 모집 상태 + 모집 마감일 · 개강일(과정의 평점 줄 자리, 홈 · 목록 카드의 '개강 · 모집' 줄과 같은 말) → 가격 */
+  const sum = [[p.type, '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>'], [`학습 ${p.months}개월`, '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'], [`총 ${p.lect}강`, '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12h4"/>'], ...(hasBook(cd) ? [['교재 제공', '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/>']] : []), ['오픈배지', '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6"/>']];
+  const stTxt = own ? '' : `${stL}${st === 'soon' ? ` D-${p.dday}` : ''}`, when = st === 'pre' ? `${p.rec[0].slice(5)}부터 모집` : `${p.rec[1]}까지 모집`;
   const lt = p.lect, a = Math.max(2, Math.round(lt * .3)), cc = Math.max(2, Math.round(lt * .25)), d = 2, subj = [[`${p.cat} 핵심 이해`, a], ['실전 사례 학습', lt - a - cc - d], ['현업 적용 프로젝트', cc], ['성과 정리와 성장 계획', d]], hy = p.type === '온·오프';
   const cur = subj.map(([t, n], si) => `<details class="pk-ch"${si === 0 ? ' open' : ''}><summary><b>${t}</b><small>${n}강</small>${I.down}</summary><ul>${Array.from({ length: n }, (_, j) => { const offl = hy && ((si === 1 && j === n - 1) || (si === 2 && j === 0));
     return `<li><span class="pk-ci">${CUR_IC.영상}</span><span>${esc(t)} ${j + 1}</span><span class="cur-r">${offl ? '<span class="cur-st pm-off">오프라인</span>' : ''}<small>${offl ? '' : `${20 + hash(cd + t + j) % 4 * 5}분`}</small></span></li>`; }).join('')}</ul></details>`).join('');
   const btn = own === 'wait' ? '<button class="btn ink" disabled>신청 완료 · 개강 대기</button>' : own === 'learn' ? '<button class="btn ink" data-apply>학습하기</button>' : buyable ? `<button class="btn ink" data-pmbuy>${S.auth ? '구매하기' : '신청하기'}</button>` : '';
   return `<div class="pk-media pm-media${dim ? ' dim' : ''}"><img src="img/premium/${cd}.webp" alt="" decoding="async"><div class="pm-tt" aria-hidden="true"><span>${p.eb}</span><strong>${p.tt.replace(/<br>/g, ' ')}</strong></div>${dim ? `<span class="pm-dim">${stL}</span>` : ''}</div>
-    <div class="pk-cps"><span class="pk-ty">프리미엄</span><span class="pk-cat">${esc(p.cat)}</span><span class="pm-bd">${p.type}</span>${own ? '' : `<span class="pm-bd ${stC}">${stL}${st === 'soon' ? ` D-${p.dday}` : ''}</span>`}</div>
+    <div class="pk-cps"><span class="pk-ty">프리미엄</span><span class="pk-cat">${esc(p.cat)}</span></div>
     <h3 class="pk-t">${esc(p.nm)}</h3>
     <div class="pk-sum">${sum.map(([t, dd]) => `<span>${ic(dd, 15)}${t}</span>`).join('')}</div>
+    <p class="pk-meta pm-when">${stTxt ? `<b class="pm-st ${stC}">${stTxt}</b><i></i>` : ''}${own ? '' : `${when}<i></i>`}${p.open} 개강</p>
     <div class="pk-price">${own ? '구매 완료' : `${won(p.now)}${off ? `<s>${won(p.was)}</s><em>${off}%</em>` : ''}`}</div>
     <div class="pk-s"><div class="lbl">과정 소개</div><p class="pk-txt">${esc(p.ds)}. 같은 기수가 같은 날 개강해 ${p.months}개월 동안 함께 학습해요.</p></div>
     ${pkSkills(f)}${pkCore({ ...c, cat3: p.cat })}
@@ -3509,17 +3522,17 @@ function peekContent(cd) {
   let f = info(cd); const h = META.get(cd).h, use = canUse(f);
   if (f.type === '아티클') { const [im, ttl, cat, mins] = arCover(cd); c = { ...c, title: ttl, img: `img/article/${im}.jpg`, cat2: cat }; f = { ...f, mins }; }
   /* 아티클 — 1단 뉴스형: 대표 이미지 → 칩 → 제목 → 메타(작성자 · 약 N분 · 조회) → 요약 → 본문(비멤버 = 앞 3문단 + 잠금) */
-  /* 2026-12-06 정책서 콘텐츠 상세 §5(1단 뉴스형): 읽기 진도선 → 칩 → 제목 → 메타 → 리더 도구(글자 크기 · 듣기) → 요약 → (본문에 사진이 없을 때만 대표 이미지) → 본문 → 작성자 → 시리즈 → 댓글 → 추천.
+  /* 2026-12-06 정책서 콘텐츠 상세 §5(1단 뉴스형, 읽기 진도선은 쓰지 않음 — 사용자 지정): 칩 → 제목 → 메타 → 리더 도구(글자 크기 · 듣기) → 요약 → (본문에 사진이 없을 때만 대표 이미지) → 본문 → 작성자 → 시리즈 → 댓글 → 추천.
      본문 = js/articles.js(5,000자 이상, 문단 · 소제목 · 인용 · 목록 · 사진). 열람 범위(§5-3 · API 흐름 '아티클과 카드뉴스 열람'): 무료 = 누구나 전문 / 멤버십 전용 = 멤버십 · 무료체험 중 = 전문,
      그 밖(로그아웃 · 일반 회원) = 앞 3문단만 — 글자 있는 문단만 세고 그 사이 소제목 · 목록 · 인용 · 사진은 함께 보임, 3번째 문단 끝에서 잘라 바로 뒤 소제목은 잠김, 짧으면 min(3, 문단 수 − 1).
      잠금 버튼 = 로그아웃 · 무료체험 안 씀 → 무료체험 시작하기(로그아웃은 로그인 팝업부터) / 무료체험 씀 · 멤버십 끝남 → 멤버십 가입하기 */
   if (f.type === '아티클') { const [im] = arCover(cd), [by, org, views, sumT] = AR_DOC[im], fs = AR_FS[S.arFs || 0], { sum, blocks } = arDoc(im), P = blocks.filter(b => b.t === 'p').length, cut = Math.min(3, P - 1);
     let n = 0, end = blocks.length; if (!use) for (let k = 0; k < blocks.length; k++) if (blocks[k].t === 'p' && ++n === cut) { end = k + 1; break; }
     const vis = blocks.slice(0, end), hasImg = vis.some(b => b.t === 'img') || (use && blocks.some(b => b.t === 'img')), lastP = use ? -1 : vis.map(b => b.t).lastIndexOf('p');
-    return `<div class="ar-prog" aria-hidden="true"><i></i></div>${pkChips(f, c)}<h3 class="pk-t">${esc(c.title)}</h3>
+    return `${pkChips(f, c)}<h3 class="pk-t">${esc(c.title)}</h3>
       <p class="pk-meta">${esc(by)}<i></i>약 ${f.mins}분<i></i>조회 ${views.toLocaleString()}</p>
       <div class="ar-tools"><button type="button" class="btn line sm" data-arfs aria-label="글자 크기 바꾸기">${ic('<path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.6h4.2"/>', 16)}글자 크기 <b>${fs[1]}</b></button>${'speechSynthesis' in window ? `<button type="button" class="btn line sm" data-artts>${ic('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>', 16)}<span>듣기</span></button>` : ''}</div>
-      <div class="pk-sumbox ar-sum"><b>요약</b><ul>${sum.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      <div class="pk-sumbox ar-sum" style="--arfs:${fs[0]}px"><b>요약</b><ul>${sum.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
       ${hasImg ? '' : `<div class="pk-media pk-ar">${thumb(c)}</div>`}
       <div class="ar-body" style="--arfs:${fs[0]}px">${vis.map((b, k) => arBlock(b, c, k === lastP)).join('')}${use ? '' : pkLock('읽을')}</div>
       ${pkTeacher(by, org, '작성자')}${pkEpSeries(cd, use)}${pkComments(cd)}${pkRecs(c, f, cd)}
@@ -3538,7 +3551,7 @@ function peekContent(cd) {
       <p class="pk-meta">총 ${N}편<i></i>${f.dur}</p>
       <div class="pk-s"><div class="lbl">시리즈 소개</div><p class="pk-txt">${esc(c.cat2)} 업무에서 자주 만나는 장면을 ${N}편으로 나눠 차례로 익히는 시리즈예요</p></div>
       ${pkSkills(f)}${pkCore(c)}
-      <div class="pk-s"><div class="lbl">시리즈 콘텐츠 <small>${N}편</small></div><div class="pk-eps${N >= 11 ? ' lng' : ''}" data-sc="${cd}">${eps.map((e, i) => epRow(e, i, use, false)).join('')}</div></div>
+      <div class="pk-s"><div class="lbl">시리즈 콘텐츠 <small>${N}개</small></div><div class="pk-eps${N >= 6 ? ' lng' : ''}" data-sc="${cd}">${eps.map((e, i) => epRow(e, i, use, false)).join('')}</div></div>
       ${pkT(cd, c)}${pkComments(cd)}${pkRecs(c, f, cd)}
       <div class="pk-act">${pkHeart(cd)}${pkShare}<button class="btn ink" data-apply>${S.auth && use ? '이어서 학습하기' : S.auth ? '1편부터 학습하기' : '학습하기'}</button></div>`; }
   const priceEl = f.pr.t === 'free' ? '무료' : use ? `${f.pr.t === 'paid' ? `<s>${won(f.pr.was)}</s>` : ''}무료(멤버십)` : f.pr.t === 'mem' ? '<span class="pk-mo">멤버십 전용</span>' : f.pr.off ? `${won(f.pr.now)}<s>${won(f.pr.was)}</s><em>${f.pr.off}%</em>` : won(f.pr.now);
@@ -3592,7 +3605,12 @@ document.addEventListener('click', e => { if (S.cmtEpO && !e.target.closest('.cm
 /* 정보 패널 안 동작(2026-12-05): 카드뉴스 넘기기 · 영상 재생 · 무료체험 시작(로그아웃이면 로그인으로) · 포함 과정 바로가기 · 공유 */
 document.addEventListener('click', e => {
   const nv = e.target.closest('[data-cnnav]'); if (nv) { const v = nv.closest('[data-cnv]'), sl = [...v.querySelectorAll('.cnv-s')], cur = sl.findIndex(x => x.classList.contains('on')), nx = Math.max(0, Math.min(sl.length - 1, cur + +nv.dataset.cnnav));
-    sl.forEach((x, i) => x.classList.toggle('on', i === nx)); v.querySelector('.cnv-n b').textContent = nx + 1; v.querySelector('[data-cnnav="-1"]').disabled = nx === 0; v.querySelector('[data-cnnav="1"]').disabled = nx === sl.length - 1 || sl[nx].classList.contains('lk'); return; }
+    if (nx !== cur) { const d = nx > cur ? 'n' : 'p', A = sl[cur], B = sl[nx];   // 2026-12-06(사용자 지정): 카드 넘김 모션 — 지금 카드는 밀려 나가고 다음(이전) 카드가 옆에서 들어옴
+      sl.forEach(x => x.classList.remove('on', 'cn-in-n', 'cn-in-p', 'cn-out-n', 'cn-out-p'));
+      A.classList.add('cn-out-' + d); B.classList.add('on', 'cn-in-' + d);
+      const done = () => A.classList.remove('cn-out-n', 'cn-out-p'); A.addEventListener('animationend', done, { once: true }); setTimeout(done, 600);
+      B.addEventListener('animationend', () => B.classList.remove('cn-in-n', 'cn-in-p'), { once: true }); }
+    v.querySelector('.cnv-n b').textContent = nx + 1; v.querySelector('[data-cnnav="-1"]').disabled = nx === 0; v.querySelector('[data-cnnav="1"]').disabled = nx === sl.length - 1 || sl[nx].classList.contains('lk'); return; }
   const vp = e.target.closest('[data-vplay]'); if (vp) { const w = vp.closest('[data-vp]'); w.classList.toggle('playing'); (S.played = S.played || new Set()).add(w.dataset.vp); cmtRedraw(w.dataset.vp); return; }   // 영상 = 재생을 시작하면 댓글 입력칸이 열림
   const cb = e.target.closest('#pkCmt'); if (cb) { const cd = cb.dataset.cmt, L = cmtData(cd), d = e.target.closest('button')?.dataset || {}, it = id => L.find(x => x.id === id);
     if ('csoo' in d) { S.cmtSoO = S.cmtSoO === cd ? null : cd; cmtRedraw(cd); return; }
@@ -3680,7 +3698,7 @@ function peekDraw() {
   const act = pk.querySelector('.pk-b .pk-act'); if (act) { const f = act.cloneNode(true); f.classList.add('pk-foot'); pk.appendChild(f); }   // 하트·수강 신청은 패널 아래에 고정
   pk.scrollTop = 0;
   const pb = pk.querySelector('.pk-b'); if (pb) pb.onscroll = () => pk.classList.toggle('scrolled', pb.scrollTop > 4);
-  pkSwipe(pk); tagClamp(pk); vsrScroll(pk); arProg(pk); if (TTS.on) ttsStop();   // 스킬 · 커리어 태그 3줄 + 더 보기
+  pkSwipe(pk); tagClamp(pk); vsrScroll(pk); if (TTS.on) ttsStop();   // 스킬 · 커리어 태그 3줄 + 더 보기
   sec.querySelectorAll(':is(.card,.pv).on').forEach(c => c.classList.remove('on'));
   const cur = i >= 0 ? sec.querySelector(`.sec-main :is(.card,.pv)[data-go="${CSS.escape(keys[i])}"]`) : null;
   if (sec.id === 'pkDock') { pkOnSync(); const o = document.querySelector('.pk-on:not(.rd-g)'); if (o) o.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
@@ -4876,7 +4894,7 @@ const DN = [
   ['콘텐츠 · 일반 회원', [['콘텐츠 목록', '#contents', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'contents' && !document.querySelector('.sec.peeking')],
     ['정보 패널 · 영상 · 멤버십 전용(무료체험 전)', '#contents', ...dnC('gen', '영상', isMem, null, () => !trialDone())], ['정보 패널 · 영상 · 멤버십 전용(무료체험 사용함)', '#contents', ...dnC('gen', '영상', isMem, () => { S.mb.trUsed = true; }, () => trialDone())], ['정보 패널 · 영상 · 판매 종료', '#contents', ...dnC('gen', '영상', isMem, cd => S.ended.add(cd), isEnded)], ['정보 패널 · 영상 · 포함 과정(가격)', '#contents', ...dnC('gen', '영상', notFree, null, () => !!document.getElementById('pkInc'))],
     ['정보 패널 · 과정(구매하기)', '#contents', ...dnC('gen', '과정', cd => info(cd).showRate && hasBook(cd))], ['정보 패널 · 과정(교재 없음)', '#contents', ...dnC('gen', '과정', cd => info(cd).showRate && !hasBook(cd))], ['정보 패널 · 과정 · 커리큘럼(학습만)', '#contents', ...dnC('gen', '과정', cd => !curEx(cd).exam && !curEx(cd).task)], ['정보 패널 · 과정 · 커리큘럼(과제 · 시험 있음)', '#contents', ...dnC('gen', '과정', cd => curEx(cd).exam && curEx(cd).task)], ['정보 패널 · 과정 · 판매 종료', '#contents', ...dnC('gen', '과정', cd => info(cd).showRate, cd => S.ended.add(cd), isEnded)],
-    ['정보 패널 · 시리즈', '#contents', ...dnC('gen', '시리즈')], ['정보 패널 · 시리즈(11편 이상 · 목록 스크롤)', '#contents', ...dnC('gen', '시리즈', cd => srEps(cd).length >= 11)],
+    ['정보 패널 · 시리즈', '#contents', ...dnC('gen', '시리즈')], ['정보 패널 · 시리즈(6편 이상 · 목록 스크롤)', '#contents', ...dnC('gen', '시리즈', cd => srEps(cd).length >= 6)],
     ['정보 패널 · 아티클 · 잠금(무료체험 전)', '#contents', ...dnC('gen', '아티클', notFree, null, () => !trialDone())], ['정보 패널 · 아티클 · 잠금(무료체험 사용함)', '#contents', ...dnC('gen', '아티클', notFree, () => { S.mb.trUsed = true; }, () => trialDone())], ['정보 패널 · 카드뉴스 · 잠금(무료체험 전)', '#contents', ...dnC('gen', '카드뉴스', notFree, null, () => !trialDone())], ['정보 패널 · 카드뉴스 · 잠금(무료체험 사용함)', '#contents', ...dnC('gen', '카드뉴스', notFree, () => { S.mb.trUsed = true; }, () => trialDone())],
     ['정보 패널 · 프리미엄 · 모집 중(구매하기)', '#premium', ...dnP('gen', 'HLAP20396')], ['정보 패널 · 프리미엄 · 마감 임박', '#premium', ...dnP('gen', 'HLSP87152')], ['정보 패널 · 프리미엄 · 온·오프(오프라인 차시)', '#premium', ...dnP('gen', 'HLAP01992')], ['정보 패널 · 프리미엄 · 모집 예정', '#premium', ...dnP('gen', 'HLAP20396', 'pre')], ['정보 패널 · 프리미엄 · 모집 마감', '#premium', ...dnP('gen', 'HLAP20396', 'closed')], ['정보 패널 · 프리미엄 · 정원 마감', '#premium', ...dnP('gen', 'HLSP82939')], ['정보 패널 · 프리미엄 · 신청 완료(개강 대기)', '#premium', ...dnP('gen', 'HLAP20396', null, 'wait')], ['정보 패널 · 프리미엄 · 개강 후(학습하기)', '#premium', ...dnP('gen', 'HLAP20396', null, 'learn')],
     ['크게 보기 · 과정', '#c/HLSP91107', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === 'HLSP91107'], ['크게 보기 · 프리미엄', '#c/HLAP01992', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === 'HLAP01992']]],

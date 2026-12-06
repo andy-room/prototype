@@ -3230,7 +3230,7 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .lg-view{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--typography-black-45)}
 .lg-view:hover{background:var(--interaction-text-hover);color:var(--ink)}
 /* 약관 보기 창 — 필터 창 틀(.flt)을 그대로 쓰고 본문만 */
-.lg-doc{width:min(560px,100%)}
+.lg-doc{width:min(880px,100%)}
 .lg-doc .flt-h b{font-weight:var(--font-bold)}
 .lg-doc-b{padding-bottom:var(--spacing-6);font-size:var(--fs-s);line-height:1.7;color:var(--typography-black-80);word-break:keep-all;overflow-wrap:anywhere}
 .lg-doc-b:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
@@ -4739,9 +4739,7 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .pm-bd.end{background:var(--ink);color:#fff;font-weight:var(--font-medium)}
 .cur-st.pm-off{background:var(--bg-strong,#E9E9EC);color:var(--typography-black-80)}
 .pk-act .btn:disabled{opacity:1;background:var(--bg-strong,#E9E9EC);color:var(--typography-black-60);border-color:transparent;cursor:default}
-/* 아티클 정보 패널(2026-12-06, 정책서 §5 1단 뉴스형) — 읽기 진도선(위에 붙음) · 리더 도구 · 요약 · 대표 이미지는 요약 아래 · 본문 글자 크기 */
-.ar-prog{position:sticky;top:0;z-index:3;height:3px;margin:0 0 var(--spacing-3);background:var(--line-board,#EEEFF1);border-radius:2px;overflow:hidden}
-.ar-prog i{display:block;width:0;height:100%;background:var(--ac,var(--ink));transition:width .1s linear}
+/* 아티클 정보 패널(2026-12-06, 정책서 §5 1단 뉴스형) — 리더 도구 · 요약 · 대표 이미지는 요약 아래 · 본문 글자 크기 */
 .ar-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--spacing-3)}
 .ar-tools .btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;font-size:14px}
 .ar-tools .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -4757,7 +4755,6 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .cnv-a{position:static;margin:0;width:36px;height:36px;border:1px solid var(--line);background:var(--bg-white,#fff);box-shadow:none}
 .cnv-n{position:static;height:auto;padding:0;background:none;color:var(--typography-black-60);font-size:14px;font-weight:var(--font-medium);line-height:1.4}
 .cnv-n b{color:var(--ink)}
-.dtp>.pk-ar{max-width:720px}   /* 아티클 크게 보기 = 1단 뉴스형이라 대표 이미지가 화면 폭 전체로 커지지 않게 */
 /* 아티클 본문 블록(2026-12-06) — 소제목 · 인용 · 목록 · 사진 + 요약 상자 */
 .ar-sum b{display:block;margin-bottom:6px;font-size:14px;font-weight:var(--font-bold);color:var(--ink)}
 .ar-sum ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
@@ -4771,7 +4768,6 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .ar-fig{margin:20px 0}
 .ar-fig img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
 .ar-fig figcaption{margin-top:8px;font-size:14px;color:var(--typography-black-60)}
-.dtp .ar-body{max-width:720px}
 /* 아티클 듣기 플레이어(휴넷CEO TTS 플레이어 기능과 같게) — 패널 = 본문 아래쪽에 붙음(sticky), 크게 보기 = 화면 아래 */
 .tts{position:sticky;bottom:12px;z-index:5;margin:16px 0 0;padding:12px 14px 10px;border-radius:14px;background:var(--ink);color:#fff;box-shadow:0 8px 24px -8px rgba(0,0,0,.35)}
 .dtp>.tts{position:fixed;left:50%;bottom:24px;width:min(520px,calc(100vw - 32px));margin:0;transform:translateX(-50%)}
@@ -4799,5 +4795,126 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .tts-rm button{justify-content:flex-start!important;height:34px;padding:0 10px!important;border-radius:8px;color:var(--ink)!important;font-size:14px}
 .tts-rm button[aria-checked="true"]{font-weight:var(--font-bold);background:var(--bg-surface)}
 .ar-tools .btn.on{border-color:var(--ink);color:var(--ink);font-weight:var(--font-bold)}
-.pk-ep-r em.done{color:var(--typography-black-45)}   /* 시리즈 회차 완료 = 회색 글자(2026-12-06 사용자 지정) */
+/* 시리즈 회차 완료 = 과정 커리큘럼 완료 칩(.cur-st.done, 초록 칩)과 같은 모양(2026-12-06 사용자 지정 — 회색 글자 대신 통일) */
 .pk-b>.tts{bottom:-20px;margin-bottom:-20px}   /* 정보 패널 듣기 플레이어 아래 여백 = 좌우 여백 20(패널 아래 안쪽 여백 40을 상쇄, 2026-12-06 사용자 지정) */
+/* 시리즈 회차 목록 안쪽 스크롤 = 6편부터, 5편 반 높이(2026-12-06 사용자 지정 — 전에는 11편부터 10편 반). 정보 패널 · 영상 소속 시리즈 · 크게 보기 모두 */
+.pk-eps.lng{max-height:calc(56px * 5.5)}
+.dtp .pk-eps.lng{max-height:calc(68px * 5.5 + 12px)}
+/* 크게 보기 위쪽 요약 칩 = 회색 칩(2026-12-06 사용자 지정) — 바탕이 흰색이라 흰 칩(--bg-surface)이 안 보여 글자가 흩어져 보이던 것. 정보 패널(회색 바탕)은 흰 칩 그대로 */
+.dtp-hs .pk-sum span,.dtp-hs .pm-bd:not(.hot):not(.end),.dtp-hs .pk-inc{background:#F2F3F5}
+/* 프리미엄 위쪽 정리(2026-12-06 사용자 지정) — 모집 상태는 칩이 아니라 일정 줄 앞 굵은 글자(마감 임박 = 빨강, 정원 · 모집 마감 = 회색) */
+.pm-when{color:var(--typography-black-80)}
+.pm-st{font-weight:var(--font-bold);color:var(--ink)}
+.pm-st.hot{color:var(--sale,#E5483D)}
+.pm-st.end{color:var(--typography-black-45)}
+.dtp-hs .pm-when{font-size:16px}
+/* 카드뉴스 크게 보기 = 위쪽 종합정보를 반반(왼쪽 카드 뷰어 · 오른쪽 정보, 2026-12-06 사용자 지정 — 전에는 카드 칸 400 고정이라 썸네일이 작았음) */
+.dtp-h:has(>.cnv){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+/* 카드뉴스 크게 보기 = 검은 무대(2026-12-06 사용자 지정): 카드 가운데 · 넘김 버튼은 카드 좌우 · 쪽 표시는 카드 아래, 정보는 무대 아래에 */
+.dtp-cnv{padding:40px 72px 24px;border-radius:18px;background:#111114}
+.dtp-cnv .cnv{position:relative;width:min(560px,100%);margin:0 auto}
+.dtp-cnv .cnv-v{background:#1C1C20}
+.dtp-cnv .cnv-nav{margin-top:16px}
+.dtp-cnv .cnv-a{position:absolute;top:calc((100% - 52px) / 2);z-index:2;width:44px;height:44px;margin-top:-22px;border:0;background:rgba(255,255,255,.12);color:#fff}
+.dtp-cnv .cnv-a:hover:not(:disabled){background:rgba(255,255,255,.22)}
+.dtp-cnv .cnv-a:disabled{opacity:.3}
+.dtp-cnv .cnv-a.l{left:-64px}.dtp-cnv .cnv-a.r{right:-64px}
+.dtp-cnv .cnv-n{color:rgba(255,255,255,.6)}
+.dtp-cnv .cnv-n b{color:#fff}
+.dtp-ci{margin-top:var(--spacing-6)}
+.dtp .dtp-ci>.pk-act{margin:var(--spacing-4) 0 0}
+.dtp .dtp-ci>.pk-act .btn{flex:0 0 52px}
+@media (max-width:720px){.dtp-cnv{padding:24px 16px 16px}.dtp-cnv .cnv-a.l{left:8px}.dtp-cnv .cnv-a.r{right:8px}}
+/* 카드뉴스 넘김 모션(2026-12-06 사용자 지정) — 정보 패널 · 크게 보기 공통: 나가는 카드 = 반대쪽으로 밀리며 살짝 작아지고 흐려짐, 들어오는 카드 = 옆에서 미끄러져 들어옴 */
+.cnv-s.cn-out-n,.cnv-s.cn-out-p{display:block;z-index:1;pointer-events:none}
+.cnv-s.lk.cn-out-n,.cnv-s.lk.cn-out-p{display:flex}
+.cnv-s.on{z-index:2}
+.cnv-s.cn-in-n{animation:cnInN .48s cubic-bezier(.22,.9,.25,1) both}
+.cnv-s.cn-in-p{animation:cnInP .48s cubic-bezier(.22,.9,.25,1) both}
+.cnv-s.cn-out-n{animation:cnOutN .48s cubic-bezier(.22,.9,.25,1) both}
+.cnv-s.cn-out-p{animation:cnOutP .48s cubic-bezier(.22,.9,.25,1) both}
+@keyframes cnInN{from{transform:translateX(100%)}to{transform:none}}
+@keyframes cnInP{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes cnOutN{from{transform:none;opacity:1}to{transform:translateX(-28%) scale(.92);opacity:.35}}
+@keyframes cnOutP{from{transform:none;opacity:1}to{transform:translateX(28%) scale(.92);opacity:.35}}
+@media (prefers-reduced-motion:reduce){.cnv-s.cn-in-n,.cnv-s.cn-in-p,.cnv-s.cn-out-n,.cnv-s.cn-out-p{animation:none}.cnv-s.cn-out-n,.cnv-s.cn-out-p{display:none}}
+/* 카드뉴스 크게 보기 무대를 더 높게(2026-12-06 사용자 지정) — 카드 최대 560 → 640, 위아래 여백 넓힘 */
+.dtp-cnv{padding:56px 72px 32px}
+.dtp-cnv .cnv{width:min(640px,100%)}
+/* 아티클 크게 보기 = 게시판 가로폭(알림 목록 · 알림 글 .msg와 같은 960, 가운데) — 본문 · 작성자 · 시리즈 · 댓글 · 추천 모두 (2026-12-06 사용자 지정, 1440 안 씀) */
+.dt-top.dtp-ar,.dtp.dtp-ar{max-width:960px;margin-inline:auto}
+.dtp-ar>.dtp-ci{margin-top:0}
+.dtp-ar>.dtp-ci .ar-tools{margin-top:var(--spacing-4)}
+.dtp-ar .ar-fig img{border-radius:12px}
+/* 2026-12-06(사용자 지정) — 스크랩(찜) · 공유 버튼 통일: 흰 바탕 + 회색 테두리(정보 패널 아래 버튼 모양) · 스크랩 켬 = 프라이머리 색(전에는 빨강) */
+.btn.line.hb{background:#fff}
+.btn.hb.on{color:var(--ac-text,var(--ink))}
+/* 작은 버튼(.btn.sm — 글자 크기 · 듣기 등) 모서리를 덜 둥글게(전체) */
+.btn.sm{border-radius:8px}
+/* 아티클 리더 도구 버튼 = 흰 바탕 + 테두리(크게 보기에서 회색 바탕이 깔리던 것) */
+.ar-tools .btn{background:#fff}
+/* 아티클 요약 항목 글자 = 본문과 같은 크기(글자 크기 도구도 같이) */
+.ar-sum li{font-size:var(--arfs,16px);line-height:1.7;color:var(--ink)}
+.ar-sum b{font-size:var(--arfs,16px)}
+/* 크게 보기 칩 줄 오른쪽 끝 작은 스크랩 · 공유 아이콘 */
+.pk-cps-act{display:flex;gap:6px;margin-left:auto}
+.pk-cps-act .btn.hb{flex:none;width:36px;height:36px;padding:0;border-radius:10px}
+.pk-cps-act .btn.hb svg{width:18px;height:18px}
+.dtp-ci .pk-cps{flex-wrap:nowrap}
+/* 댓글 · 리뷰 프로필 동그라미 */
+.cmt-av{flex:none;display:inline-flex;width:28px;height:28px;border-radius:50%;overflow:hidden;object-fit:cover;background:#EEE}
+.cmt-av svg{width:100%;height:100%}
+.dtp .cmt-av{width:32px;height:32px}
+.dtp-hs .pk-inc{align-self:flex-start}   /* 크게 보기 「이 콘텐츠가 포함된 과정 N개 ›」 = 글자 폭만큼(가로로 꽉 차지 않게, 2026-12-06 사용자 지정) */
+.cmt-av{width:20px;height:20px}
+.dtp .cmt-av{width:24px;height:24px}   /* 댓글 프로필 더 작게(28 → 20, 크게 보기 32 → 24, 2026-12-06 사용자 지정) */
+/* HDS button md(48) = 모서리 radius/sm 8(2026-12-06 사용자 지정) — 정보 패널 학습 · 구매 · 스크랩 · 공유, 확인 창 버튼, 목록 더 보기 등 48 버튼 전체. 54 인증 버튼 · 크게 보기 52 학습 버튼은 lg(56 · 12) 결정 전이라 12 그대로 */
+.btn{border-radius:8px}
+.btn.au-go,.btn.au-sub,.dtp .dtp-hs>.pk-act .btn{border-radius:12px}
+/* ── HDS 기준 버튼 크기 · 모서리 맞춤(2026-12-06 사용자 지정 「남은 것 적용」, 정리표 = 버튼 인벤토리 아티팩트) ── */
+/* button lg 56 · 12 · 16/500 — 인증 큰 버튼(54 · 700) · 크게 보기 학습 버튼(52) */
+.btn.au-go,.btn.au-sub{height:56px;border-radius:12px;font-weight:var(--font-medium)}
+.dtp .dtp-hs>.pk-act .btn{height:56px;border-radius:12px}
+.dtp .dtp-hs>.pk-act .btn.hb{flex-basis:56px}
+/* button xs 32 · 8 — 아티클 리더 도구(34) */
+.ar-tools .btn{height:32px}
+/* button-icon xs 32 · 8 — 정보 패널 머리 아이콘(36 · 10) · 크게 보기 칩 줄 스크랩 · 공유(36 · 10) · 레일 화살표(32 · 10) */
+.pk-nav{width:32px;height:32px;border-radius:8px}
+.pk-nav svg{width:16px;height:16px}
+.pk-cps-act .btn.hb{width:32px;height:32px;border-radius:8px}
+.pk-cps-act .btn.hb svg{width:16px;height:16px}
+.rail-nav button{border-radius:8px}
+/* 스킬갤럭시에서 보기 36 · 10 → 32 · 8 (정보 패널 머리 아이콘과 같은 높이) */
+.pk-h .pk-gx,.dt-top .pk-gx{height:32px;border-radius:8px}
+/* 글자 버튼 xxs 28 · 8 — 정렬 · 리뷰 정렬 · 회차 고르기(28 · 6), 댓글 좋아요(26 · 13) */
+.cmt-so button,.cmt-sob,.cmt-epb{border-radius:8px}
+.cmt-like{height:28px;border-radius:8px}
+/* 글자 버튼 xxxs 24 · 4 — 댓글 수정 · 삭제 · 신고(24 · 6) */
+.cmt-m button{border-radius:4px}
+/* 더보기 · 로그아웃 모서리 10 → 8 (높이 그대로) */
+.fb-more,.logout{border-radius:8px}
+@media (max-width:1199px){ .peek .pk-nav{width:40px;height:40px} .peek .pk-h .pk-gx{height:40px} }   /* 태블릿 · 모바일 = 손가락 크기 40 그대로 */
+/* 스킬갤럭시에서 보기 버튼 높이 = 옆 [패널로 줄이기](.btn.sm 40)와 같게 — 정보 패널 머리 · 크게 보기 위 · 마이 스킬 전체 모두 40 · 8 (2026-12-06 사용자 지정) */
+.pk-h .pk-gx,.dt-top .pk-gx,.msa-hd .msa-gx{height:40px;border-radius:8px}
+/* 크게 보기 맨 위 묶음(종합정보 · 카드뉴스/아티클 머리) 바로 아래 첫 구역 = 위 구분선 없음(2026-12-06 사용자 지정, 전체). 구역 사이 구분선 규칙이 첫 구역에도 걸려 생겼던 선 */
+.dtp>.dtp-h+:is(.dtp-box,.dtp-recs),.dtp>.dtp-ci+:is(.dtp-box,.dtp-recs),.dtp>.dtp-ci+.pk-sumbox+.dtp-box,.dtp>.dtp-ci+.pk-sumbox+.pk-media+.dtp-box{border-top:0;padding-top:0}
+/* 스킬갤럭시에서 보기 = 놓인 자리에 따라 두 크기(2026-12-06 사용자 지정): 정보 패널 머리 = 작은 버튼 32 · 8(옆 ‹ · × 아이콘 32와 같게, 아이콘 16) / 크게 보기 위 · 마이 스킬 전체 머리 = 40 · 8([패널로 줄이기]와 같게). 태블릿 · 모바일 정보 패널은 머리 아이콘과 함께 40 */
+.pk-h .pk-gx{height:32px;padding:0 12px 0 10px;gap:6px}
+.pk-h .pk-gx svg{width:16px;height:16px}
+@media (max-width:1199px){ .peek .pk-h .pk-gx{height:40px;padding:0 14px 0 11px} .peek .pk-h .pk-gx svg{width:18px;height:18px} }
+/* 크게 보기 더보기(댓글 · 목록) = 콘텐츠 목록 아래 [더 보기]와 같은 모양(2026-12-06 사용자 지정): 가로로 꽉 차지 않고 글자 폭만큼 가운데, 높이 48 · 글자 16/500 · 회색 글자 · 바탕 없음, 마우스 올리면 옅은 바탕 */
+.dtp .fb-more{width:fit-content;height:48px;margin:32px auto 0;padding:0 20px;border-radius:8px;background:none;font-size:16px;font-weight:var(--font-medium);color:var(--typography-black-60)}
+.dtp .fb-more span{color:inherit}
+.dtp .fb-more:hover{background:var(--fill);color:var(--ink)}
+/* 모달 폭 통일(2026-12-06 사용자 지정): 작은 모달 = 400 하나 — 결제내역(.mb-bill 440 → 400)도 확인 창과 같게. 약관 보기 = 큰 모달 880(전에 적혀 있던 560은 큰 모달 규칙에 덮여 쓰이지 않았음 → 880으로 명시) */
+.flt.mb-bill{width:min(400px,100%)}
+.flt.lg-doc{width:min(880px,100%)}
+/* 기본 본문 · 크게 보기 최대 폭 1600 → 1200(2026-12-06 사용자 지정) — 크게 보기(과정 · 영상 · 시리즈 · 프리미엄 · 카드뉴스), 나의 학습 · 마이 스킬 · 알림 · 스킬/커리어 전체보기 바깥 틀, 탈퇴 완료 등 #view 기본값을 쓰는 화면 + 그 화면의 바닥글. 홈 · 콘텐츠 · 프리미엄 · 마이클래스 · 회원정보 · 설정(1800), 통합검색 · 게시판(960)은 그대로 */
+#view{max-width:1200px}
+.ft{max-width:1200px}
+/* 크게 보기 위쪽 정보 = 정보 패널과 같은 크기(2026-12-06 사용자 지정 — 1200 폭에서 칩 · 가격 · 메타가 너무 커 보이던 것). 제목(.pk-t 24)만 크게, 나머지(분류 · 요약 칩 · 메타 · 가격 · 포함 과정 바로가기 · 프리미엄 일정 줄)는 패널 값 그대로 */
+.dtp-hs .pk-cat,.dtp-hs .pk-meta,.dtp-hs .pk-inc,.dtp-hs .pm-when{font-size:14px}
+.dtp-hs .pk-sum span{height:30px;padding:0 10px;font-size:14px}
+.dtp-hs .pk-sum svg{width:15px;height:15px}
+.dtp-hs .pk-price{font-size:var(--fs-l)}
+.dtp-hs .pk-price s,.dtp-hs .pk-price em{font-size:var(--fs-s)}
