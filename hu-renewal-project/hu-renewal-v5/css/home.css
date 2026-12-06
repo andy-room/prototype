@@ -5325,3 +5325,6 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
 .mb-bill .flt-f .mb-all{grid-column:1 / -1;justify-self:center;margin-top:4px;height:auto;padding:4px 8px;background:none;border:0;font-size:var(--fs-s);color:var(--typography-black-60);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .mb-bill .flt-f .mb-all:hover{color:var(--ink)}
 .mb-bill .flt-f .btn.ink:first-child{grid-column:1 / -1}   /* 앱 결제 건 = 영수증 버튼 없음 → 확인이 한 줄 */
+/* 2026-12-06(사용자 지정): 멤버십 줄 로고와 제목 사이 간격 좁힘 — 칸 폭 = 로고 폭(썸네일 72 × 9/16 = 40.5 정사각) */
+.od-it .od-tb.mb{width:40.5px;height:40.5px;aspect-ratio:auto}
+@media (max-width:767px){ .od-it .od-tb.mb{width:31.5px;height:31.5px} }
