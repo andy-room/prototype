@@ -2360,8 +2360,8 @@ function dtpActIcons(box, act) { if (!act) return null; const hb = act.querySele
 function renderContent(cd) {
   const c = course(cd); if (!c) return go('contents');
   gxWarmSoon();   // 107차: '갤럭시에서 보기'를 누르면 바로 보이게 미리 불러 둠
-  const pmB = pmOf(cd);   // 프리미엄 과정 = 프리미엄 목록으로 돌아감
-  view.innerHTML = `<div class="dt-top"><a class="back" href="#${pmB ? 'premium' : 'contents'}">${I.left}${pmB ? '프리미엄 목록' : '콘텐츠 목록'}</a><span class="dt-r"><button class="pk-gx" data-dtgx="c/${cd}" aria-label="갤럭시에서 이 콘텐츠를 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button></span></div>
+  const pmB = pmOf(cd);   // 프리미엄 과정 = 프리미엄 목록으로 돌아감 · 스킬갤럭시에서 보기 없음(2026-12-06 — 갤럭시 정책서: 과정 자체는 노드 아님, 프리미엄 정책서에 갤럭시 진입 없음)
+  view.innerHTML = `<div class="dt-top"><a class="back" href="#${pmB ? 'premium' : 'contents'}">${I.left}${pmB ? '프리미엄 목록' : '콘텐츠 목록'}</a><span class="dt-r">${pmB ? '' : `<button class="pk-gx" data-dtgx="c/${cd}" aria-label="갤럭시에서 이 콘텐츠를 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button>`}</span></div>
     <article class="dtp" data-dtp="${cd}">${peekContent(cd)}</article>`;
   const A = view.querySelector('.dtp'), m0 = A.firstElementChild, act = A.querySelector(':scope > .pk-act');
   /* 2026-12-06(사용자 지정): 카드뉴스 크게 보기 = 위쪽은 검은 무대에 카드 + 좌우 넘김 · 쪽 표시만, 그 아래에 정보(칩 · 제목 · 총 N장 · 찜 · 공유)를 지금 모양 그대로 */
@@ -3335,7 +3335,9 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-goca
   if (PK && PK.sec.isConnected) closePeek(PK.sec); if (current[0] === 'contents') { render(); window.scrollTo(0, 0); mainEl.scrollTop = 0; } else go('contents'); }, true);
 const pkShare = '<button type="button" class="btn line hb" data-share aria-label="공유">' + ic('<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/>', 20) + '</button>';
 const pkHeart = cd => `<button class="btn line hb ${S.saved.has(cd) ? 'on' : ''}" data-save="${cd}" aria-label="찜">${I.heart}</button>`;
-const pkSkills = f => `<div class="pk-s"><div class="lbl">학습을 완료하면 이런 스킬을 얻어요</div><div class="pk-tags">${f.sks.map((k, i) => skTagBtn(k, f.pt + i * 4)).join('')}</div></div>`;
+/* 2026-12-06(사용자 지정 · 추가 제안): 스킬 구역 제목 오른쪽 ⓘ → 스킬 포인트 간단 설명 팝오버(스킬 획득 정책서 §4.1 — 완료하면 스킬마다 따로 적립 · 관련도에 따라 다름 · 과정은 콘텐츠 완료마다) */
+const SKPT_TIP = multi => ['이 학습을 끝까지 완료하면 스킬마다 표시된 포인트가 쌓여요', '포인트는 콘텐츠가 그 스킬과 얼마나 관련 있는지에 따라 달라요', ...(multi ? ['안에 든 콘텐츠를 하나씩 완료할 때마다 그 콘텐츠의 포인트가 나눠서 쌓여요'] : []), '쌓인 포인트는 마이클래스 › 마이 스킬에서 볼 수 있어요'];
+const pkSkills = f => `<div class="pk-s"><div class="lbl"><span class="lbl-i">학습을 완료하면 이런 스킬을 얻어요<button type="button" class="ip-b" data-skpt="${['과정', '시리즈'].includes(f.type) ? 1 : 0}" aria-haspopup="dialog" aria-expanded="false" aria-label="스킬 포인트 안내">${ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>', 16)}</button></span></div><div class="pk-tags">${f.sks.map((k, i) => skTagBtn(k, f.pt + i * 4)).join('')}</div></div>`;
 /* 강사 · 작성자 실제 사진(사용자 지정 2026-12-05): 사용자가 준 휴넷CEO 아티클 목록의 저자 사진 7장(img/people/p1~7.jpg). 아티클 = 그 글의 저자, 과정 · 영상 = 예시로 7명 중 한 명을 돌려 씀 */
 const PEOPLE = [['p1', '홍성우 팀장', '대외경제정책연구원'], ['p2', '박주용 교수', 'KAIST 문화기술대학원'], ['p3', '김석집 대표', 'Nemo Partners'], ['p4', '이동우 대표이사', '이동우콘텐츠연구소'], ['p5', '신재훈 대표', '이화여자대학교 겸임교수'], ['p6', '전영수 교수', '한양대학교 국제대학원'], ['p7', '성수영 기자', '한국경제신문']];
 const personOf = nm => PEOPLE.find(p => p[1] === nm), teacherOf = cd => PEOPLE[hash(cd + '강사') % PEOPLE.length];
@@ -3677,6 +3679,22 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && SHP) { con
 addEventListener('scroll', e => { if (SHP && !SHP.el.contains(e.target)) shPop(); }, true);
 addEventListener('resize', () => { if (SHP) shPop(); });
 addEventListener('hashchange', () => { if (SHP) shPop(); });
+let IPP = null;   // 열린 ⓘ 팝오버 { el, b }
+function ipPop(b, title, items) {   // 정보 팝오버 — 버튼 아래 왼쪽 맞춤(넘치면 안쪽으로), 바깥 클릭 · Esc · 스크롤 · 창 크기 바뀜이면 닫힘
+  if (IPP) { IPP.el.remove(); IPP.b.setAttribute('aria-expanded', 'false'); const same = IPP.b === b; IPP = null; if (same || !b) return; }
+  if (!b) return;
+  const el = document.createElement('div'); el.className = 'ipop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', title);
+  el.innerHTML = `<b>${title}</b><ul>${items.map(t => `<li>${t}</li>`).join('')}</ul>`;
+  document.body.append(el); const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  let top = r.bottom + 8; if (top + h > innerHeight - 8) top = Math.max(8, r.top - 8 - h);
+  el.style.top = top + 'px'; el.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left - 12)) + 'px';
+  b.setAttribute('aria-expanded', 'true'); IPP = { el, b };
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-skpt]'); if (b) { e.preventDefault(); e.stopPropagation(); ipPop(b, '스킬 포인트', SKPT_TIP(b.dataset.skpt === '1')); return; } if (IPP && !e.target.closest('.ipop')) ipPop(); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && IPP) { const b = IPP.b; ipPop(); b.focus(); } });
+addEventListener('scroll', e => { if (IPP && !IPP.el.contains(e.target)) ipPop(); }, true);
+addEventListener('resize', () => { if (IPP) ipPop(); });
+addEventListener('hashchange', () => { if (IPP) ipPop(); });
 /* 101차: 정보 패널(스킬 · 커리어) 윗부분 = 갤럭시 오른쪽 패널 윗부분과 같은 모양의 라이트 버전 — 아이콘 상자 56 + 이름 24 + 보조 글 / 하트 · 설명 한 문단 · 큰 숫자 칸 두 개 */
 const pkTop = ({ ico, c, name, sub, save, on, lab, desc, stats, extra = '' }) => `<div class="pk-top"><div class="pk-hd"><div class="pk-ico"${c ? ` style="--c:${c}"` : ''}>${ico}</div><div class="pk-nm"><h3 class="pk-t">${esc(name)}</h3><div class="pk-sub">${esc(sub)}</div></div>
     ${save ? `<button class="pk-heart ${on ? 'on' : ''}" data-save="${esc(save)}" aria-pressed="${on}" aria-label="${lab}${on ? '에서 빼기' : '로 담기'}">${I.heart}</button>` : ''}${extra}</div>
@@ -3712,8 +3730,7 @@ function peekSkill(k) {
       stats: [['스킬 보유자', `${(hash(s.k) % 900 + 120).toLocaleString()}명`], ['연관 콘텐츠', `${countFor(s.k).toLocaleString()}개`]], extra: pkHidMark(s.k) })}
     ${pkGap(s.k)}
     ${crs.length ? `<div class="pk-s"><div class="lbl">이 스킬을 쓰는 커리어</div><div class="chips">${crs.slice(0, 6).map(c => `<button class="pill sm pk-crc" data-peek="careers/${encodeURIComponent(c.k)}">${CI(c.tags[0], 16)}${esc(c.k)}</button>`).join('')}</div></div>` : ''}
-    <div class="pk-s"><div class="lbl">이 스킬을 키우는 콘텐츠</div>${cs.map(pkMini).join('')}</div>
-    <div class="pk-act"><button class="btn ink" data-save="s:${esc(s.k)}">${S.liked.has(s.k) ? '관심 스킬에서 빼기' : '관심 스킬로 담기'}</button></div>`;
+    <div class="pk-s"><div class="lbl">이 스킬을 키우는 콘텐츠</div>${cs.map(pkMini).join('')}</div>`;   // 2026-12-06(사용자 지정): 아래 [관심 스킬로 담기] 막대 없앰 — 머리 핀과 같은 동작이 겹침(콘텐츠 패널과 같이 남는 버튼이 없으면 막대째 없음)
 }
 function peekCareer(k) {
   const c = careerOf(k); if (!c) return '';
@@ -3736,7 +3753,7 @@ function peekBody(key) {
 }
 function peekDraw() {
   const { sec, keys, i, key } = PK, pk = sec.querySelector(':scope > .peek');
-  pk.innerHTML = `<div class="pk-h">${PK.hist && PK.hist.length ? `<button class="pk-nav pk-back" data-pk="back" title="이전 정보로" aria-label="이전 정보로 돌아가기">${I.left}</button>` : ''}<button class="pk-gx" data-pk="gx" aria-label="갤럭시에서 이 항목을 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button><span class="sp"></span>${key.startsWith('c/') ? `<button class="pk-nav" data-pk="full" title="상세 페이지로 크게 보기" aria-label="상세 페이지로 크게 보기">${I.expand}</button>` : ''}<button class="pk-nav" data-pk="x" aria-label="닫기">${I.close}</button></div><div class="pk-b">${peekBody(key)}</div>`;
+  pk.innerHTML = `<div class="pk-h">${PK.hist && PK.hist.length ? `<button class="pk-nav pk-back" data-pk="back" title="이전 정보로" aria-label="이전 정보로 돌아가기">${I.left}</button>` : ''}${key.startsWith('c/') && pmOf(key.slice(2)) ? '' : `<button class="pk-gx" data-pk="gx" aria-label="갤럭시에서 이 항목을 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button>`}<span class="sp"></span>${key.startsWith('c/') ? `<button class="pk-nav" data-pk="full" title="상세 페이지로 크게 보기" aria-label="상세 페이지로 크게 보기">${I.expand}</button>` : ''}<button class="pk-nav" data-pk="x" aria-label="닫기">${I.close}</button></div><div class="pk-b">${peekBody(key)}</div>`;
   const act0 = pk.querySelector('.pk-b .pk-act'), act = key.startsWith('c/') ? dtpActIcons(pk.querySelector('.pk-b'), act0) : act0; if (act) { const f = act.cloneNode(true); f.classList.add('pk-foot'); pk.appendChild(f); }   // 주 버튼은 패널 아래에 고정(찜 · 공유는 칩 줄 오른쪽 아이콘 — 2026-12-06)
   pk.scrollTop = 0;
   const pb = pk.querySelector('.pk-b'); if (pb) pb.onscroll = () => pk.classList.toggle('scrolled', pb.scrollTop > 4);
@@ -4617,6 +4634,11 @@ const ST_H = [18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 const stH = h => `${h >= 12 ? '오후' : '오전'} ${h % 12 || 12}시`;
 const stSw = (k, label, off, attr = 'data-stm') => `<button type="button" class="st-sw" ${attr}="${k}" role="switch" aria-checked="${!!S.set[k] && !off}" aria-label="${label}"${off ? ' disabled' : ''}><span class="sw ${S.set[k] && !off ? 'on' : ''}" aria-hidden="true"></span></button>`;
 const ST_NT = [['mailLearn', '학습 활동 알림', '학습 리마인더 · 스킬 획득'], ['mailMb', '멤버십 · 결제 · 이용권 알림', '멤버십 갱신 · 만료 예고 · 무료체험 종료']];
+/* 2026-12-06(사용자 지정): 설정 › 화면 › 테마 = 실제로 적용 — 라이트 · 다크 · 시스템(기기 설정 따라감). <html data-theme="dark|light">로 HDS 다크 토큰을 켬, 이 브라우저에 기억 */
+const thmMQ = matchMedia('(prefers-color-scheme: dark)');
+function thmApply() { const t = S.set.theme, dark = t === '다크' || (t === '시스템' && thmMQ.matches); document.documentElement.dataset.theme = dark ? 'dark' : 'light'; document.documentElement.style.colorScheme = dark ? 'dark' : 'light'; try { localStorage.setItem('hu-v5-theme', t); } catch (e) {} }
+try { const v = localStorage.getItem('hu-v5-theme'); if (['라이트', '다크', '시스템'].includes(v)) S.set.theme = v; } catch (e) {}
+thmApply(); thmMQ.addEventListener?.('change', () => { if (S.set.theme === '시스템') thmApply(); });
 const ST_THM = [['라이트', '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>'], ['다크', '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/>'], ['시스템', '']];   // 테마 = 아이콘 + 글자 버튼(시스템은 글자만, 사용자 지정 2026-12-04)
 function pfSettings() {
   const Q = S.set, fi = ST_H.indexOf(Q.qFrom), always = `<span class="st-al">${I.check}항상</span>`;
@@ -4721,7 +4743,7 @@ document.addEventListener('click', e => {
   if (d.sta) { if (S.set.auto) return autoSet(false); return autoAsk(); }   // 설정 › 로그인: 이 기기에서 자동 로그인(켤 때 공용 기기 주의 팝업)
   if (d.stm) { if (t.disabled) return; S.set[d.stm] = !S.set[d.stm]; pfRe(); document.querySelector(`#view [data-stm="${d.stm}"]`)?.focus(); return; }   // 설정 › 알림 받기: 이메일로 함께 받기 · 메일 받지 않는 시간
   if (d.set) { if (d.set === 'mkt') return mktAsk(); S.set[d.set] = !S.set[d.set]; pfRe(); return; }   // 104차: 설정 항목(109차: 설정 화면에서도)
-  if (d.daily || d.thm || d.font) { const k = d.daily ? 'daily' : d.thm ? 'theme' : 'font'; S.set[k] = d.daily || d.thm || d.font; pfRe(); if (d.thm) document.querySelector(`#view [data-thm="${d.thm}"]`)?.focus(); toast('설정을 바꿨어요'); return; }
+  if (d.daily || d.thm || d.font) { const k = d.daily ? 'daily' : d.thm ? 'theme' : 'font'; S.set[k] = d.daily || d.thm || d.font; if (d.thm) { thmApply(); window.thmSync?.(); } pfRe(); if (d.thm) document.querySelector(`#view [data-thm="${d.thm}"]`)?.focus(); toast('설정을 바꿨어요'); return; }
   if ('pfpriv' in d) { toast('개인정보 처리방침은 준비 중이에요'); return; }
   if ('logout' in d) { doLogout(); return; }
   if (d.pftab) { S.pfTab = d.pftab; S.pfEdit = null; renderProfile(); }
@@ -5514,7 +5536,7 @@ function dnGo(i) {
   const dn = document.createElement('div'); dn.id = 'dn'; dn.className = 'dn'; dn.setAttribute('role', 'navigation'); dn.setAttribute('aria-label', '바로 가기');
   dn.innerHTML = `<div class="dn-h"><button type="button" class="dn-ar" data-dnstep="-1" aria-label="이전 화면">${I.left}</button><button type="button" class="dn-ar" data-dnstep="1" aria-label="다음 화면">${I.right}</button><span class="dn-n" aria-live="polite"></span>
     <div class="dn-g" role="tablist" aria-label="화면 묶음">${DN.map(([g], i) => `<button type="button" role="tab" data-dng="${i}">${g}</button>`).join('')}</div>
-    <div class="tool-ac" role="group" aria-label="사이트 톤 바꾸기"><button data-accent="base" title="기본" aria-label="기본 톤"></button><button data-accent="red" title="레드" aria-label="레드 톤"></button><button data-accent="blue" title="블루" aria-label="블루 톤"></button><button data-accent="violet" title="보라" aria-label="보라 톤"></button></div>
+    <div class="tool-ac" role="group" aria-label="사이트 톤 바꾸기"><button data-accent="base" title="기본" aria-label="기본 톤"></button><button data-accent="red" title="레드" aria-label="레드 톤"></button><button data-accent="blue" title="블루" aria-label="블루 톤"></button><button data-accent="violet" title="보라" aria-label="보라 톤"></button></div><button type="button" class="dn-thm" data-dnthm aria-label="다크 모드로 보기" title="라이트 ↔ 다크"></button>
     <button type="button" class="dn-x" data-dnx aria-label="바로 가기 닫기">${I.x}</button></div>
     <div class="dn-l" role="group" aria-label="화면"></div>`;
   document.body.appendChild(dn);
@@ -5554,6 +5576,8 @@ function dnGo(i) {
   const set = a => { if (a && a !== 'base') document.documentElement.dataset.ac = a; else delete document.documentElement.dataset.ac; document.querySelectorAll('.tool-ac button').forEach(b => b.classList.toggle('on', b.dataset.accent === (a || 'base'))); try { localStorage.setItem('hu-v5-accent', a || 'base'); } catch (e) {} };
   let a = 'base'; try { a = localStorage.getItem('hu-v5-accent') || 'base'; } catch (e) {}
   document.querySelectorAll('.tool-ac button').forEach(b => b.onclick = () => set(b.dataset.accent));
+  const thmB = document.querySelector('[data-dnthm]'), thmSync = () => { const d = document.documentElement.dataset.theme === 'dark'; thmB.innerHTML = d ? ic('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>', 16) : ic('<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/>', 16); thmB.setAttribute('aria-label', d ? '라이트 모드로 보기' : '다크 모드로 보기'); thmB.classList.toggle('on', d); };
+  if (thmB) { thmSync(); thmB.onclick = () => { S.set.theme = document.documentElement.dataset.theme === 'dark' ? '라이트' : '다크'; thmApply(); thmSync(); if (current[0] === 'settings') pfRe(); }; window.thmSync = thmSync; }   // 설정 › 테마와 같은 값(이 브라우저에 기억)
   set(a);
 })();
 addEventListener('hashchange', render);
