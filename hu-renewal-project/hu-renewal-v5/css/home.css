@@ -5579,3 +5579,11 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .sec.forme .fm-box .card .cb{padding-bottom:6px}
   .sec-h:has(+ .rail){margin-bottom:10px}
 }
+/* 2026-12-07(사용자 지정 — 모바일 767 이하만, 태블릿 · PC는 그대로): 가로로 넘기는 카드 목록 = 화면 가로 끝까지
+   ① 맞춤 커리어 추천 상자 · 콘텐츠 「이번 주 인기 콘텐츠」 상자(.sec.forme .fm-box) = 양옆 공통 여백(16) 없이 화면 가로 꽉(모서리 0)
+   ② 홈 · 콘텐츠 섹션의 가로 목록(.rail-track)과 상자 안 가로 목록 = 넘길 때 화면 끝까지 밀려 나감 — 전에는 화면 끝 8 안쪽에서 잘려(목록 바깥 여백 8)
+      왼쪽 · 오른쪽 카드가 잘린 채 보였음. 첫 카드는 그대로 16 선에서 시작(목록 안 여백 16 · 자석 정렬 16), 카드 크기 그대로 */
+@media (max-width:767px){
+  #view>.sec.forme>.fm-box{margin-inline:-16px;border-radius:0}
+  #view>.sec>.rail>.rail-track,#view>.sec.forme>.fm-box>.rail>.rail-track{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+}
