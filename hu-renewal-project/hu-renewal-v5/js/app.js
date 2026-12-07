@@ -836,7 +836,7 @@ function gxWarpBack() { const f = S.gxFrom; if (!f) return; S.gxFrom = null;
 function gxTheme() {
   const f = document.querySelector('#gxF iframe'); let d; try { d = f && f.contentDocument; } catch (e) { return; }
   if (!d || !d.getElementById('ptop')) return;
-  const light = current[0] === 'galaxy' && !!S.gxLight;
+  const light = gxPg(current[0]) && !!S.gxLight;
   const b = d.querySelector(`.seg button[data-bg="${light ? 'light' : 'space'}"]`); if (b && b.getAttribute('aria-checked') !== 'true') b.click();
   document.getElementById('gx').classList.toggle('gx-light', light);   // 클래스 gx-lt는 펼치기 제한 토스트가 쓰고 있어 gx-light
   let t = d.getElementById('huLt'); const acts = d.querySelector('.trail-actions');
@@ -846,12 +846,12 @@ function gxTheme() {
 function gxBackBtn() {   // 갤럭시 오른쪽 패널 왼쪽 위 '보던 화면으로'(V5 4차 — 전에는 '콘텐츠 목록' 등 들어온 곳 이름 + 목록 아이콘)(정보 패널의 '갤럭시에서 보기'와 같은 자리) — 정보 패널에서 들어왔을 때만, 모바일 빼고
   const f = document.querySelector('#gxF iframe'); let d; try { d = f && f.contentDocument; } catch (e) { return; }
   const p = d && d.getElementById('panel'); if (!p) return;
-  const on = current[0] === 'galaxy' && !!S.gxFrom && vp() !== 'mo';
+  const mine = current[0] === 'mygalaxy', on = (mine || (current[0] === 'galaxy' && !!S.gxFrom)) && vp() !== 'mo';   // 나의 갤럭시 = 마이클래스로 돌아가기
   d.documentElement.classList.toggle('hu-back', on);
   let b = d.getElementById('huBack');
   if (!on) { if (b) b.remove(); return; }
-  if (!b) { p.insertAdjacentHTML('afterbegin', `<button class="hu-back-btn" id="huBack" type="button">${I.left}<span>보던 화면으로</span></button>`); b = d.getElementById('huBack'); b.addEventListener('click', () => gxWarpBack()); }   // 아이콘 = 목록(≡) → 돌아가기 화살표(글자가 '목록'이 아니게 돼서)
-  { const w = gxwFromLabel(S.gxFrom.hash), t = `${w}${josa(w, '으로', '로')} 돌아가기`; b.title = t; b.setAttribute('aria-label', t); }
+  if (!b) { p.insertAdjacentHTML('afterbegin', `<button class="hu-back-btn" id="huBack" type="button">${I.left}<span>보던 화면으로</span></button>`); b = d.getElementById('huBack'); b.addEventListener('click', () => current[0] === 'mygalaxy' ? go('dashboard') : gxWarpBack()); }   // 아이콘 = 목록(≡) → 돌아가기 화살표(글자가 '목록'이 아니게 돼서)
+  { const w = mine ? '마이클래스' : gxwFromLabel(S.gxFrom.hash), t = `${w}${josa(w, '으로', '로')} 돌아가기`; b.title = t; b.setAttribute('aria-label', t); }
 }
 /* 73차: 로그인 전 갤럭시 — 이용 안내를 마치면 목표 커리어 고르기(로그인 흐름의 마이커리어 고르기를 다크로, 하나만).
    고르면 그 커리어가 갤럭시 가운데 + 스킬 5개로 시작. 노드 펼치기는 5번까지, 그 뒤로는 아래 토스트로 로그인 안내 */
@@ -916,7 +916,7 @@ function gxRzSync() {
 function bindIntro() { const x = document.getElementById('introX'); if (x) x.onclick = () => { S.introOff = true; x.closest('.intro').remove(); }; }
 
 /* ---------- 위쪽 바 · 왼쪽 메뉴 ---------- */
-const SECTION = { galaxy: 'galaxy', guest: 'home', home: 'home', contents: 'contents', c: 'contents', skills: 'skills', careers: 'careers', premium: 'premium', myclass: 'me', dashboard: 'me', profile: 'me', settings: 'me', noti: 'me', myskills: 'me', mycourses: 'me', purchases: 'me' };   // me = 모바일 아래 메뉴 「프로필」 칸(2026-12-07)
+const SECTION = { mygalaxy: 'me', galaxy: 'galaxy', guest: 'home', home: 'home', contents: 'contents', c: 'contents', skills: 'skills', careers: 'careers', premium: 'premium', myclass: 'me', dashboard: 'me', profile: 'me', settings: 'me', noti: 'me', myskills: 'me', mycourses: 'me', purchases: 'me' };   // me = 모바일 아래 메뉴 「프로필」 칸(2026-12-07)
 /* V5 3차: 위쪽 바 'HU Plus' = 오른쪽 아래 화살표로 펼치는 메뉴 — HU+ 구독 서비스 2개(휴넷CEO · 리더십저니, PLUS)를 새 창으로. 항목 오른쪽 ↗ = 새 창 */
 const tplusHTML = () => `<div class="pc tplus"><button type="button" class="tplus-b" data-tplus aria-haspopup="true" aria-expanded="false">HU Plus${I.down}</button><div class="tplus-pop" role="menu" hidden><p class="tplus-h">HU+ 구독 서비스</p>${PLUS.map(p => `<a class="tplus-i hp-${p.k}" role="menuitem" href="${p.url}" target="_blank" rel="noopener noreferrer" title="${p.name}(새 창)"><span class="hp-logo">${HUNET_MARK}</span><span class="tplus-t"><b>${p.name}</b><small>${p.tag}</small></span><span class="tplus-o">${I.out}</span></a>`).join('')}</div></div>`;
 const tplusSet = (w, open) => { w.classList.toggle('on', open); w.querySelector('.tplus-pop').hidden = !open; w.querySelector('[data-tplus]').setAttribute('aria-expanded', open); };
@@ -943,7 +943,7 @@ function renderChrome(page) {
     + `<button type="button" class="lnb-dn" data-dnopen aria-label="바로 가기 열기" title="바로 가기" aria-expanded="${document.getElementById('dn')?.classList.contains('show') ? 'true' : 'false'}">${DN_ICO}</button>`;   // 2026-12-07(사용자 지정): 모바일 아래 메뉴 오른쪽 구석 = 다이렉트 네비 열기(모바일에서만 보임)
   document.querySelectorAll('.lnb [data-panel]').forEach(a => a.onclick = e => { e.preventDefault(); openPanel(a.dataset.panel); });
   document.querySelectorAll('.lnb [data-fnd]').forEach(a => a.onclick = e => { e.preventDefault(); fndGo(); });   // 모바일 아래 메뉴 「찾기」 = 콘텐츠 목록 + 전체 화면 찾기
-  if (page === 'galaxy' && vp() !== 'mo') {   // 71차: 갤럭시 화면에서는 왼쪽 메뉴 뒤에도 갤럭시와 같은 흘러가는 별(밀도는 넓이에 맞춰, 큰 구 윤곽선 없이) — 메뉴까지 갤럭시의 한 영역처럼
+  if (gxPg(page) && vp() !== 'mo') {   // 71차: 갤럭시 화면에서는 왼쪽 메뉴 뒤에도 갤럭시와 같은 흘러가는 별(밀도는 넓이에 맞춰, 큰 구 윤곽선 없이) — 메뉴까지 갤럭시의 한 영역처럼
     const lnb = document.getElementById('lnb'); lnb.insertAdjacentHTML('afterbegin', '<canvas class="au-sky lnb-sky" aria-hidden="true"></canvas>');
     skyRun(lnb.querySelector('.lnb-sky'), { net: false, n: Math.max(16, Math.round(300 * lnb.clientWidth * innerHeight / (1600 * 1000))) });
   }
@@ -1174,6 +1174,7 @@ const notiCat = n => NOTI_CAT[n.type] || '학습';
     NOTI.push({ id: 'o' + (i + 1), type, title, time: `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`, read: true, body, ...(cd ? { cd } : {}) });
   }
 })();
+S.app = false; S.pk = 'not'; S.pkErr = ''; S.pkSim = ''; S.pwFrom = null;   // 2026-12-07: 앱 보안설정(#settings/security)
 S.panel = 'dash'; S.nf = '전체'; S.set = { remind: true, rec: true, point: true, mkt: false, daily: '30분', autoplay: true, caption: false, theme: '라이트', font: '보통', open: true, mailLearn: true, mailMb: true, mailMkt: false, quiet: true, qFrom: 21, qTo: 8, auto: (() => { try { return localStorage.getItem('hu-v5-autologin') === '1'; } catch (e) { return false; } })() };   // auto = 이 기기에서 자동 로그인(기기마다 따로 — 이 브라우저에 저장)
 const unread = () => NOTI.filter(n => !n.read).length;
 function openPanel(p) {   // 104차: 알림 · 설정은 옆 칸(목록을 밀어내는 패널) · 서랍을 쓰지 않고 화면으로 — 알림 = 가운데 알림 목록(#noti), 설정 = 회원정보(#profile, 계정 아래 설정 항목)
@@ -1772,7 +1773,7 @@ let wasVp = vp();
 addEventListener('resize', () => { if (vp() !== wasVp) { wasVp = vp(); wasWide = wide(); S.dov = false; document.body.classList.remove('m-search'); if (!document.body.classList.contains('bare')) { renderChrome(current[0]); renderDash(); } if (PK && PK.sec.isConnected) closePeek(PK.sec); gxSync(); if (current[0] === 'dashboard' && vp() === 'mo') renderDashPage(); if (current[0] === 'myclass' && vp() !== 'mo' && S.auth) location.replace('#dashboard'); } });   // 2026-12-04: 모바일에서 #myclass(옛 강의 목록 + 서랍)로 바뀐 뒤 다시 넓히면 마이클래스 화면으로(옛 화면이 남던 것 고침)   // 66차: 마이 대시보드 화면에서 태블릿 폭으로 줄면 마이클래스 + 서랍
 
 /* ---------- 스킬 갤럭시(iframe) — skill-galaxy-v2/index.html#me 를 그대로 넣고, 갤럭시 패널의 변화를 대시보드로 받아 온다 ---------- */
-const GX_SRC = '../../skill-galaxy-v2/index.html#me', GX_SKEY = 'skill-galaxy-settings-v1';
+const GX_SRC = '../../skill-galaxy-v2/index.html?v=3#me', GX_SKEY = 'skill-galaxy-settings-v1';
 const GX = { cur: null, me: null };
 try { Object.assign(GX, JSON.parse(localStorage.getItem('hu-v5-gx') || '{}')); } catch (e) {}
 let gxMode = null;
@@ -1780,7 +1781,7 @@ function gxPreset(member) {   // 갤럭시는 자기 설정(localStorage)을 읽
   let v = {}; try { v = JSON.parse(localStorage.getItem(GX_SKEY) || 'null') || {}; } catch (e) {}
   v.auth = member;
   v.per = 10;   // 110차: 노드가 펼쳐질 때 기본 10개씩(갤럭시 기본 5개 · 모바일 3개)
-  v.bg = current && current[0] === 'galaxy' && S.gxLight ? 'light' : 'space';   // 110차: 라이트 보기는 갤럭시 화면에서만
+  v.bg = current && gxPg(current[0]) && S.gxLight ? 'light' : 'space';   // 110차: 라이트 보기는 갤럭시 화면에서만
   if (member) { if (!v.goal) v.goal = 'c3'; if (!Array.isArray(v.owned) || !v.owned.length) v.owned = S.fresh ? [] : ['s23', 's20', 's22']; if (!v.avatar || v.avatar === 'default') v.avatar = 'photo'; }
   else { v.goal = null; v.owned = []; }
   try { localStorage.setItem(GX_SKEY, JSON.stringify(v)); } catch (e) {}
@@ -1789,7 +1790,7 @@ function mountGalaxy(show, warm) {   // warm: 숨긴 채로 갤럭시만 미리 
   const box = document.getElementById('gx');
   box.hidden = !show;
   if (!show && !warm) { if (GXV.fs || GXV.tall) { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); if (GXV.tall) document.getElementById('gxF').style.height = gxPrevH; GXV.fs = GXV.tall = false; gxSync(); } return; }
-  const mode = S.auth ? 'member' : 'guest';
+  const mode = S.auth ? (current[0] === 'mygalaxy' ? 'mine' : 'member') : 'guest';   // 나의 갤럭시는 같은 갤럭시 칸을 '나 + 가진 스킬 + 학습한 강의'로 다시 불러옴(갤럭시 화면 · 홈으로 가면 다시 원래대로)
   if (gxMode === mode && box.querySelector('iframe')) return;   // 같은 상태면 다시 불러오지 않는다(탐색 위치 유지)
   gxMode = mode; gxPreset(S.auth); box.classList.toggle('gx-guest', !S.auth);
   document.getElementById('gxF').style.height = GX_BAN + 'px';   // 94차: 배너 높이 300 → 350 · 72차: 로그인 전 · 후 모두 홈 위는 배너(로그인 후 오른쪽 그림 = '나' 가운데의 작은 갤럭시). 크게 보는 것은 왼쪽 메뉴 '갤럭시' 화면
@@ -2083,7 +2084,8 @@ function gxBridge(f) {
   [60, 400].forEach(t => setTimeout(() => { try { f.contentWindow.dispatchEvent(new Event('resize')); } catch (e) {} }, t));   // 머리 줄을 숨긴 뒤 별 배경을 칸 높이에 맞춰 다시 그리게
   d.documentElement.classList.toggle('hu-mini', document.getElementById('gx').classList.contains('gx-mini'));
   d.head.appendChild(st); gxSync(); gxRzSync(); gxBackBtn(); gxTheme(); try { f.contentWindow.HU_GX.live(true); } catch (e) {}   // 76차: 노드를 누르는 순간 오른쪽 패널에 그 노드 정보
-  if (current[0] === 'galaxy') [300, 1600].forEach(t => setTimeout(gxResume, t));   // 75차: 갤럭시가 다 불러와진 뒤 기억한 노드에서 시작(갤럭시 자체 시작 움직임이 덮어쓰면 한 번 더) — 102차: 한 줄에 붙어 주석 안에 들어가 실행되지 않던 것을 되살림
+  if (current[0] === 'galaxy') [300, 1600].forEach(t => setTimeout(gxResume, t));
+  if (current[0] === 'mygalaxy') mgxApply(f);   // 나의 갤럭시: 갤럭시 화면 그대로 두고 데이터만 '나 + 가진 스킬 + 학습한 강의'로   // 75차: 갤럭시가 다 불러와진 뒤 기억한 노드에서 시작(갤럭시 자체 시작 움직임이 덮어쓰면 한 번 더) — 102차: 한 줄에 붙어 주석 안에 들어가 실행되지 않던 것을 되살림
   d.documentElement.classList.toggle('hu-gpanel', !!document.getElementById('gxCold')); d.documentElement.classList.toggle('hu-intro', !!document.getElementById('gxIntro'));
   d.querySelectorAll('.trail-actions .icon-btn').forEach(b => { if (!b.title) b.title = (b.textContent.trim() || b.getAttribute('aria-label') || '').split(' — ')[0]; });   // 38차: 지도가 좁으면 아이콘만 보이므로 이름을 말풍선으로
   // 로그인은 HU 흐름(#login → 온보딩)으로 보낸다
@@ -3003,7 +3005,9 @@ const LG_STEP = {   // 제목 · 열린 칸(위부터) · 도움말 · 버튼 ·
   nick: { t: '닉네임을 정해 주세요', d: '휴넷 유니버시티에서 나를 나타내는 이름이에요', f: ['nick', 'pw', 'email'], go: '다음', back: 'newpw' },
   agree: { t: '서비스 이용에 꼭 필요한<br>동의만 추렸어요', f: [], go: '동의하고 가입하기', back: 'nick' },
   // SNS로 처음 온 사람(HU 필수 단계, 사용자 지정): 닉네임(자동 배정 · 다시 만들기 · 고칠 수 있음) + SNS 계정 이메일(불러옴 · 고칠 수 없음) + 약관 동의 한 화면 → 온보딩
-  sns: { t: '닉네임과 약관만 확인하면<br>바로 시작해요', f: ['nick', 'email'], go: '동의하고 시작하기', back: null }
+  sns: { t: '닉네임과 약관만 확인하면<br>바로 시작해요', f: ['nick', 'email'], go: '동의하고 시작하기', back: 'snsq' },
+  // 2026-12-07(dev /signup/social · 소셜 로그인 정책서): 처음 보는 SNS 계정이면 가입 전에 먼저 묻는다 — 휴넷 아이디가 있으면 그 아이디로 로그인(→ 이메일 계정 전환), 처음이면 위 sns 단계로
+  snsq: { t: '휴넷에 이미<br>계정이 있나요?', d: '휴넷 아이디가 있다면 그 아이디로 로그인해야 학습 기록을 이어서 볼 수 있어요', f: [], go: '다음', back: null }
 };
 const LG_F = { email: ['이메일 또는 휴넷 아이디', 'email', 'username', '이메일 또는 휴넷 아이디를 입력해 주세요'], nick: ['닉네임', 'text', 'nickname', '닉네임'], pw: ['비밀번호', 'password', 'current-password', '비밀번호'] };
 const LG_FSTEP = { email: 'email', nick: 'nick', pw: 'newpw' };   // 아래에 남은 칸을 누르면 돌아갈 단계
@@ -3035,7 +3039,7 @@ const lgIdBad = v => v.trim().includes('@') && !lgIdOk(v);
 const LG_ID_MSG = '찾을 수 없는 아이디예요. 회원 전환을 완료했다면 이메일로 로그인해 주세요.';
 const lgPwKey = L => L.email.trim().toLowerCase() + '\n' + L.pw;   // 틀린 비밀번호는 그 계정 · 그 값에서만 막음
 // 다음 버튼 = 필수를 다 채우고 오류가 없을 때만 켜짐. 누른 뒤 막힌 값(없는 아이디 · 틀린 비밀번호)은 고칠 때까지 꺼 둠
-const lgCan = () => { const L = S.lg; return L.step === 'email' ? lgIdOk(L.email) && L.email.trim().toLowerCase() !== L.idBad : L.step === 'pw' ? !!L.pw && lgPwKey(L) !== L.pwBad : L.step === 'nick' ? !lgNickMsg(L.nick) && L.nick.length <= 10 : L.step === 'newpw' ? lgPwOk(L.pw) : (L.step !== 'sns' || (!lgNickMsg(L.nick) && L.nick.length <= 10)) && L.agree.every((on, i) => on || LG_AGREE[i][0] !== 'req'); };
+const lgCan = () => { const L = S.lg; return L.step === 'snsq' ? !!L.snsPick : L.step === 'email' ? lgIdOk(L.email) && L.email.trim().toLowerCase() !== L.idBad : L.step === 'pw' ? !!L.pw && lgPwKey(L) !== L.pwBad : L.step === 'nick' ? !lgNickMsg(L.nick) && L.nick.length <= 10 : L.step === 'newpw' ? lgPwOk(L.pw) : (L.step !== 'sns' || (!lgNickMsg(L.nick) && L.nick.length <= 10)) && L.agree.every((on, i) => on || LG_AGREE[i][0] !== 'req'); };
 const lgChk = on => `<i class="lg-ck ${on ? 'on' : ''}">${ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 20)}</i>`;
 /* 최근 로그인(추가 제안): 이 브라우저에서 마지막으로 로그인 · 가입한 방법을 기억해 방법 고르기 화면에 '최근 로그인' 말풍선으로 표시
    — 이메일 찾기 대신, SNS로 했는지 이메일로 했는지 헷갈리는 경우를 풀어 줌. 값 = 카카오 · 네이버 · 애플 · 구글 · 이메일 */
@@ -3044,7 +3048,10 @@ const lgLast = () => { try { return localStorage.getItem(LG_LAST_KEY) || ''; } c
 const lgLastTag = '<em class="lg-last" aria-hidden="true">최근 로그인</em>';
 const LG_SNS_MAIL = { 카카오: 'hu.kim@kakao.com', 네이버: 'hu.kim@naver.com', 애플: 'hu.kim@icloud.com', 구글: 'hu.kim@gmail.com' };
 const snsPrep = (L, n) => { L.sns = n; L.email = LG_SNS_MAIL[n] || LG_SNS_MAIL.카카오; L.nick = lgNickGen(); L.nickEd = false; };
-function snsStart(n) { const L = lgFresh(); snsPrep(L, n); L.step = 'sns'; S.lg = L; go('login/email'); }   // 소셜 로그인 → 닉네임 · 이메일 확인 · 약관(바로 온보딩이 아님)
+function snsStart(n) { const L = lgFresh(); snsPrep(L, n); L.step = 'snsq'; S.lg = L; go('login/email'); }   // 소셜 로그인(처음 보는 SNS 계정) → 휴넷 계정 확인 → (처음이에요) 닉네임 · 이메일 확인 · 약관 / (휴넷 아이디가 있어요) 이메일 또는 휴넷 아이디 단계
+/* 휴넷 계정 확인 고르기 카드 = 휴넷 아이디 전환 ①(로그인할 이메일 고르기)과 같은 라디오 카드. 처음엔 아무것도 고르지 않음 → 고르면 [다음] 켜짐 */
+const snsqOpts = L => `<div class="cv-opts" role="radiogroup" aria-label="휴넷 계정이 있는지">${[['has', '휴넷 아이디가 있어요', '휴넷 아이디로 로그인하고 이메일 계정으로 전환해요'], ['new', '처음이에요, 새로 가입할게요', `${esc(L.sns)} 계정으로 새로 가입해요`]].map(([k, b, d]) =>
+  `<div class="cv-opt${L.snsPick === k ? ' on' : ''}"><button type="button" role="radio" aria-checked="${L.snsPick === k}" data-snsq="${k}"><i aria-hidden="true"></i><span class="cv-ot"><b>${b}</b><small>${d}</small></span></button></div>`).join('')}</div>`;
 /* 2026-12-06: 로그인 전 [학습하기]로 로그인하러 왔으면 끝난 뒤 보던 화면으로(정보 패널이 열려 있었으면 같은 항목 패널을 다시 엶). 막 가입했으면 온보딩 → 갤럭시 만들기 끝에 돌아옴 */
 /* 2026-12-07(사용자 지정 — 모바일): 로그인 방법 고르기 오른쪽 위 X = 로그인하지 않고 들어오기 전 화면으로(하려던 동작은 버림). 들어오기 전 화면이 없거나 로그인해야 보는 화면이면 비로그인 홈 */
 const LG_AUTH_PG = ['home', 'myclass', 'onboard', 'mycareer', 'building', 'profile', 'settings', 'dashboard', 'myskills', 'mycourses', 'mygalaxy', 'purchases', 'order', 'noti', 'login'];
@@ -3083,7 +3090,7 @@ function renderLogin(arg) {
       <div class="lg-foot"><a href="#guest">로그인 없이 둘러보기</a></div></div>`);
     view.querySelector('.au-card').classList.add('lg-c');
     view.querySelector('[data-lgx]').onclick = lgClose;   // 2026-12-07(모바일): X = 로그인하지 않고 들어오기 전 화면으로
-    view.querySelectorAll('[data-lgsns]').forEach(b => b.onclick = () => snsStart(b.dataset.lgsns));   // HU 소셜 로그인(기존 휴넷 아이디와는 매칭하지 않음) → 닉네임 · 약관 단계 → 온보딩
+    view.querySelectorAll('[data-lgsns]').forEach(b => b.onclick = () => snsStart(b.dataset.lgsns));   // HU 소셜 로그인(기존 휴넷 아이디와는 매칭하지 않음) → 휴넷 계정 확인 → 닉네임 · 약관 단계 → 온보딩
     return;
   }
   view.innerHTML = authShell(0, '<div class="lg lg-step" id="lgStep"></div>');
@@ -3116,7 +3123,7 @@ function lgDraw(focus) {
   const subB = L.step === 'email' ? '<div class="lg-sub lg-sub-b"><button type="button" class="lg-lnk" data-lgfind>휴넷 아이디를 잊으셨나요?</button><button type="button" class="lg-lnk lg-join" data-lgjoin>회원가입</button></div>' : '';
   el.innerHTML = `<button type="button" class="lg-back" data-lgback aria-label="이전 단계">${I.left}</button>${cvAg ? cvStep(3) : ''}
     <h1>${L.pwNew ? '비밀번호가 변경됐어요' : st.t}</h1>${L.pwNew ? '<p class="lg-desc">새 비밀번호로 다시 로그인해 주세요</p>' : st.d ? `<p class="lg-desc">${st.d}</p>` : ''}${L.step === 'sns' ? '' : agree}
-    <div class="lg-fs">${st.f.map(field).join('')}</div>${L.step === 'sns' ? agree : ''}
+    ${L.step === 'snsq' ? snsqOpts(L) : `<div class="lg-fs">${st.f.map(field).join('')}</div>`}${L.step === 'sns' ? agree : ''}
     ${st.help ? `<p class="lg-help">${st.help}</p>` : ''}${sub}
     <button type="button" class="btn au-go lg-next" id="lgNext" ${lgCan() ? '' : 'disabled'}>${st.go}</button>${subB}`;
   const inp = el.querySelector('[data-lgin]');
@@ -3165,8 +3172,9 @@ function lgDraw(focus) {
     if (focus !== false) requestAnimationFrame(() => { inp.focus(); const n = inp.value.length; try { inp.setSelectionRange(n, n); } catch (x) {} });
   }
   el.onclick = e => {
-    if (e.target.closest('[data-lgback]')) { if (st.back) { L.step = st.back; if (L.step === 'email') L.pw = ''; lgDraw(); } else go('login'); return; }
+    if (e.target.closest('[data-lgback]')) { const bk = st.back || (L.step === 'email' && L.sns ? 'snsq' : null); if (bk) { L.step = bk; if (L.step === 'email') L.pw = ''; lgDraw(); } else go('login'); return; }   // 휴넷 계정 확인에서 「휴넷 아이디가 있어요」로 온 이메일 단계 = 뒤로 가면 다시 확인 화면
     if (e.target.closest('#lgNext')) { lgNext(); return; }
+    const sq = e.target.closest('[data-snsq]'); if (sq) { L.snsPick = sq.dataset.snsq; lgDraw(false); el.querySelector(`[data-snsq="${L.snsPick}"]`)?.focus(); return; }
     const to = e.target.closest('[data-lgto]'); if (to) { L.step = to.dataset.lgto; if (L.step === 'email') L.pw = ''; lgDraw(); return; }
     if (e.target.closest('[data-lgall]')) { const all = !L.agree.every(Boolean); L.agree = L.agree.map(() => all); lgDraw(false); return; }
     const ag = e.target.closest('[data-lgag]'); if (ag) { const i = +ag.dataset.lgag; L.agree[i] = !L.agree[i]; lgDraw(false); return; }
@@ -3309,6 +3317,10 @@ function jnSubmit(el) {
 }
 function lgNext() {
   const L = S.lg; if (!lgCan() || document.getElementById('lgNext')?.hasAttribute('aria-busy')) return;   // 보내는 중 · 로그인 중에는 Enter 연타 무시
+  if (L.step === 'snsq') {   // 휴넷 아이디가 있어요 = 이메일 또는 휴넷 아이디 단계(로그인하면 이메일 계정 전환) · 처음이에요 = SNS 가입(닉네임 · 약관)
+    if (L.snsPick === 'has') { L.step = 'email'; L.email = ''; L.pw = ''; return lgDraw(); }
+    L.email = LG_SNS_MAIL[L.sns] || LG_SNS_MAIL.카카오; L.step = 'sns'; return lgDraw(false);
+  }
   if (L.step === 'email') {
     const id = L.email.trim().toLowerCase(), member = LG_MEMBERS.includes(id);
     if (!member && !id.includes('@')) {   // @ 없는 입력 = 기존 휴넷 아이디. 없는 아이디는 가입으로 보내지 않음(로그인 정책서 §6 「회원에 없는 아이디」)
@@ -4167,7 +4179,7 @@ function peekDraw() {
   if (cur) { cur.classList.add('on'); const tr = cur.closest('.rail-track'); if (tr) { railFit(tr); tr.parentElement.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } else cur.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); }   // 레일 안 카드 = 가로는 카드 시작에 바로 맞추고 위아래만 레일 묶음 기준으로 부드럽게(카드의 부드러운 스크롤이 움직이는 중 위치로 가로 목표를 잡아 잘린 카드가 보이던 것)
 }
 const onHome = () => ['home', 'guest'].includes(current[0]) || ['home', 'guest'].includes((location.hash.slice(1) || 'guest').split('/')[0]);   // 32차: 홈(로그인 전·후)에서는 정보 패널을 쓰지 않음 — 카드는 무조건 상세로
-const PK_RZ = ['contents', 'skills', 'careers', 'dashboard', 'myskills', 'mycourses', 'mygalaxy', 'search', 'srskills', 'srcareers', 'c'];   // 2026-12-05: 크게 보기(#c/…)에서 연 패널도(추천 카드 → 정보 패널)   // V5 4차: 통합검색 결과도(사용자 지정 2026-12-04) — 이 손잡이(.pk-rz)를 '리사이즈 핸들'이라 부름
+const PK_RZ = ['contents', 'skills', 'careers', 'dashboard', 'myskills', 'mycourses', 'search', 'srskills', 'srcareers', 'c'];   // 2026-12-05: 크게 보기(#c/…)에서 연 패널도(추천 카드 → 정보 패널)   // V5 4차: 통합검색 결과도(사용자 지정 2026-12-04) — 이 손잡이(.pk-rz)를 '리사이즈 핸들'이라 부름
    // 61차: 정보 패널 너비 조절 손잡이가 나오는 목록 — 마이클래스 · 마이 스킬 전체도(V5 정보 패널은 어디서든 같은 방식, 2026-12-04)
 /* 마이클래스 · 마이 스킬 전체의 스킬(사용자 지정 2026-12-04) = 목록 화면과 같은 오른쪽 정보 패널. 이 화면들은 카드 목록(.sec)이 아니라서
    body 아래 따로 둔 자리(#pkDock)에 패널을 열고, 동작 · 모양은 콘텐츠 목록과 똑같이 — PC = 오른쪽 둥근 상자가 밀고 들어오고 본문은 그 왼쪽으로 다시 배치
@@ -4334,49 +4346,33 @@ function evPopOpen() {
   o.querySelectorAll('[data-evgo]').forEach(b => b.onclick = () => { if (moved) { moved = false; return; } const x = EVP_SL[+b.dataset.evgo]; close(); toast(`${x.t} 페이지는 준비 중이에요`); });
   document.addEventListener('keydown', key, true); o.querySelector('.evp').focus(); go(0);
 }
-function renderAll() { const [page, arg] = current; if (S.mcFrom && S.mcFrom !== page) S.mcFrom = null;   /* 마이클래스에서 들어온 회원정보 · 설정 = 다른 화면으로 가면 「‹ 마이클래스」 없앰 */ document.body.classList.toggle('gx-page', page === 'galaxy'); document.body.dataset.page = page; renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); ROUTES[page](arg); mountGalaxy(page === 'home' || page === 'guest' || page === 'galaxy'); const resumed = page === 'galaxy' && gxResume(); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone && !resumed); gxCold(page === 'galaxy' && !S.auth); gxRzSync(); gxBackBtn(); gxTheme(); ftShow(page); evPop(page); }   // 72차: 이용 안내가 떠 있는 동안에도 오른쪽 '처음 오셨나요?' 패널
-/* 2026-12-07(사용자 지정 — 추가 제안): 나의 갤럭시(#mygalaxy) — 마이클래스 이름 옆 갤럭시 버튼으로 들어옴(‹ 마이클래스).
-   스킬 갤럭시(skill-galaxy-v2 iframe)를 그대로 넣고 가운데 '나' + 내가 가진 스킬 + 학습한 강의(학습 중 · 학습 완료)만 '나'에서 바로 이어 둠(HU_GX.mine — 스킬 안쪽 고리, 강의 바깥 고리).
-   노드를 누르면 펼치거나 옮겨 가지 않고, 다른 화면과 같은 오른쪽 정보 패널(peekBody — 본문을 밀고 들어옴)에 그 스킬 · 강의 정보만. '나'를 누르면 패널 닫힘.
-   갤럭시 자체의 위 줄 · 오른쪽 패널 · 안내 · 범례는 숨김(휠 · 끌기로 보기만) */
-const MGX = { map: new Map() };   // iframe 주소에 ?v=mine1 — 갤럭시 파일에 넣은 나의 갤럭시 모드(HU_GX.mine)가 캐시에 남은 옛 파일로 열리지 않게
+function renderAll() { const [page, arg] = current; if (S.mcFrom && S.mcFrom !== page) S.mcFrom = null; if (page !== 'settings' && page !== 'profile') { S.app = false; S.pwFrom = null; }   /* 앱 보안설정(다이렉트 네비) = 설정 · 회원정보 밖으로 나가면 웹 화면으로 */   /* 마이클래스에서 들어온 회원정보 · 설정 = 다른 화면으로 가면 「‹ 마이클래스」 없앰 */ document.body.classList.toggle('gx-page', gxPg(page)); document.body.dataset.page = page; renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); ROUTES[page](arg); mountGalaxy(page === 'home' || page === 'guest' || gxPg(page)); const resumed = page === 'galaxy' && gxResume(); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone && !resumed); gxCold(page === 'galaxy' && !S.auth); gxRzSync(); gxBackBtn(); gxTheme(); ftShow(page); evPop(page); }   // 72차: 이용 안내가 떠 있는 동안에도 오른쪽 '처음 오셨나요?' 패널
+/* 2026-12-07(사용자 지정 — 추가 제안): 나의 갤럭시(#mygalaxy) — 마이클래스 프로필 사진의 갤럭시 버튼으로 들어옴.
+   화면은 기존 갤럭시 화면(#galaxy) 그대로(전체 다크 · 왼쪽 메뉴까지 다크 · 왼쪽 위 도구 · 범례 · 갤럭시 오른쪽 패널 · 패널 너비 손잡이) — 같은 갤럭시 칸(#gx)을 씀.
+   데이터만 다름: 가운데 '나' + 내가 가진 스킬 + 학습한 강의(학습 중 · 학습 완료)를 '나'에서 바로 이어 둠(HU_GX.mine).
+   노드를 누르면 펼치거나 옮겨 가지 않고 갤럭시 오른쪽 패널에 그 노드 정보만(패널 목록 · 출발점을 눌러도 내 갤럭시는 그대로).
+   패널 왼쪽 위 「보던 화면으로」 = 마이클래스. 왼쪽 메뉴는 마이클래스(프로필)가 고른 상태 */
 function mgxData() {
   const D = msaData('전체'), sk = D.all.filter(k => D.own.has(k)), seen = new Set();
   const cs = [...mcData('학습 중', false), ...mcData('학습 완료', false)].map(([cd]) => cd).filter(cd => course(cd) && !seen.has(cd) && seen.add(cd));
   return { sk, cs };
 }
-function renderMyGalaxy() {
-  const { sk, cs } = mgxData(); gxPreset(true);
-  view.innerHTML = `<article class="msg mgx"><a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a>
-    <div class="mgx-hd"><h1>나의 갤럭시</h1><p class="mgx-sum"><span><i class="mgx-dot sk" aria-hidden="true"></i>가진 스킬 <b class="num">${sk.length}</b></span><span><i class="mgx-dot ct" aria-hidden="true"></i>학습한 강의 <b class="num">${cs.length}</b></span></p></div>
-    <p class="mbq-d">나를 가운데에 두고 가진 스킬과 학습한 강의를 이어 보여 드려요. 노드를 누르면 그 정보를 볼 수 있어요.</p>
-    <div class="mgx-box"><iframe id="mgxF" src="${GX_SRC.replace('index.html#', 'index.html?v=mine1#')}" title="나의 갤럭시"></iframe><p class="mgx-ld" id="mgxLd">갤럭시를 불러오는 중</p></div></article>`;
-  const f = document.getElementById('mgxF'); f.addEventListener('load', () => mgxBridge(f));
-}
-function mgxBridge(f) {
+function gxPg(p) { return p === 'galaxy' || p === 'mygalaxy'; }   // 갤럭시 화면 모양(전체 다크)을 쓰는 화면(위에서도 쓰므로 함수 선언)
+function renderMyGalaxy() { view.innerHTML = ''; }
+function mgxApply(f) {
   let d, api; try { d = f.contentDocument; api = f.contentWindow.HU_GX; } catch (e) { return; }
   if (!d || !api || !api.mine) return;
-  const st = d.createElement('style');
-  st.textContent = '.top,#meCard,#panel,.trailbar,.legend,.hint,.viewseg,.tidybtn,.gauge,.nudge,.resume,.hero,.tiltbadge,.setwrap,#login{display:none!important}'
-    + '.app{grid-template-rows:minmax(0,1fr)!important}.main{grid-template-columns:minmax(0,1fr)!important}.stage{height:100%!important}'
-    + '.node,.node *,.stage,.scene{outline:none!important;-webkit-tap-highlight-color:transparent}';
-  d.head.appendChild(st);
   const near = k => { const r = (Object.entries(GX_NEAR.skill).find(([, v]) => v === k) || [])[0]; return api.find('skill', GX_NEAR.skill[k] || '') || (r ? api.find('skill', r) : null); };
-  const { sk, cs } = mgxData(), ids = []; MGX.map = new Map();
-  sk.forEach(k => { const id = api.find('skill', k) || gxAddNode(api, 'skill', k) || near(k); if (id && !MGX.map.has(id)) { MGX.map.set(id, 'skills/' + encodeURIComponent(k)); ids.push(id); } });
+  const { sk, cs } = mgxData(), ids = [];
+  sk.forEach(k => { const id = api.find('skill', k) || gxAddNode(api, 'skill', k) || near(k); if (id && !ids.includes(id)) ids.push(id); });
   cs.forEach(cd => { const ex = ALL.find(x => x.cd === cd), nm = ex ? ex.name : course(cd).title, inf = info(cd);
     const like = [...new Set(inf.sks.map(k => api.find('skill', k) || near(k)).filter(Boolean))];
     const id = api.find('content', nm) || (like.length ? api.add('content', nm, like, inf.mins) : null);
-    if (id && !MGX.map.has(id)) { MGX.map.set(id, 'c/' + cd); ids.push(id); } });
-  const run = () => { if (!f.isConnected) return; try { api.mine(ids, mgxPick); } catch (e) {} };
-  setTimeout(() => { run(); const ld = document.getElementById('mgxLd'); if (ld) ld.remove(); }, 250);
-  setTimeout(() => { if (f.isConnected && d.querySelectorAll('#wNodes .node').length < ids.length) run(); }, 1400);   // 갤럭시 자체 시작 움직임이 덮었으면 한 번 더
-}
-function mgxPick(id) {
-  const key = MGX.map.get(id), dock = pkDock();
-  if (!key) { if (dock.classList.contains('peeking')) closePeek(dock); return; }   // '나' = 패널 닫기
-  if (PK && PK.sec === dock && PK.key === key && dock.classList.contains('peeking')) return;
-  openPeek(dock, key);
+    if (id && !ids.includes(id)) ids.push(id); });
+  const ok = () => f.isConnected && current[0] === 'mygalaxy' && gxMode === 'mine';
+  const run = () => { if (ok()) try { api.mine(ids, () => {}); } catch (e) {} };
+  run();
+  [500, 1500].forEach(t => setTimeout(() => { if (ok() && d.querySelectorAll('#wNodes .node').length < ids.length + 1) run(); }, t));   // 갤럭시 자체 시작 움직임이 덮었으면 한 번 더
 }
 /* 64차: 갤럭시 화면(#galaxy) — 홈 맨 위와 같은 스킬 갤럭시(iframe 그대로, 탐색 위치 유지)를 콘텐츠 칸 높이만큼 채움. 아래 추천 목록 없음 */
 function renderGalaxyPage() { view.innerHTML = ''; }
@@ -4395,7 +4391,7 @@ const FT_SNS = [   // [이름, 주소(없으면 시안 안내), 선 기호]
   ['휴넷 인스타그램', 'https://www.instagram.com/hunet_official/', '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><path d="M16.9 7.1v.01"/>'],
   ['휴넷 카카오톡', '', '<path d="M12 4.3c-5 0-9 3.2-9 7.1 0 2.5 1.7 4.7 4.3 6l-.9 3.3 3.9-2.6c.5.1 1.1.1 1.7.1 5 0 9-3.2 9-7.1S17 4.3 12 4.3z"/>']];
 const FT_CERT = ['ISMS 정보보호 관리체계 인증', 'ADL SCORM 2004 인증 학습관리시스템', '인적자원개발 우수기관 인증'];
-const FT_HIDE = ['galaxy', 'login', 'onboard', 'mycareer', 'building'];
+const FT_HIDE = ['galaxy', 'mygalaxy', 'login', 'onboard', 'mycareer', 'building'];
 const ftLink = (href, body, cls = '') => `<a ${cls ? `class="${cls}" ` : ''}href="${href}" target="_blank" rel="noopener noreferrer">${body}</a>`;
 /* 푸터 정책(「(완) 푸터」 §4.1 세 등급): 전체 = 홈(로그인 전 · 후, 1차) · 축약 = 그 밖의 모든 화면(약관 2종 · 회사 정보 · 저작권 한 줄, 넘치면 줄바꿈)
    · 없음 = 로그인 · 가입 · 온보딩(마이커리어 · 갤럭시 만들기 포함)과 갤럭시 전체 화면(FT_HIDE). 회사 정보는 법정 표시 사항이라 축약에도 남김(§4.4 · §8) */
@@ -4446,7 +4442,8 @@ const pfNorm = v => v.replace(/[\s,]+/g, '').toLowerCase();
 const pfFind = q => { const ts = q.split(/[\s,]+/).map(pfNorm).filter(Boolean); if (pfNorm(q).length < 2) return [];
   return PF_ADDR.filter(r => { const all = pfNorm(r.join(' ')); return all.includes(pfNorm(q)) || ts.every(t => all.includes(t)); }); };
 S.pfA = { pick: null, det: '' };   // 주소 칸 편집 중: 고른 기본 주소 { zip, base } + 상세 주소
-const pfDn = (tab, ed = null, o = {}) => { S.auth = true; S.pfTab = tab; S.pfEdit = ed; S.pfSns = o.sns ?? false; S.pw = null; S.pfA = { pick: o.pick || null, det: '' }; S.pfV = o.v ?? null; S.pfPc = o.pc ?? null; };   // 다이렉트 네비(v = 칸에 미리 넣을 값 · pc = 주소 검색 창 검색어)
+const secDn = (o = {}) => { S.auth = true; S.app = true; S.pwFrom = null; S.pfSns = !!o.sns; S.pk = o.pk || 'not'; S.pkErr = o.err || ''; S.pkSim = ''; };   // 다이렉트 네비: 앱 보안설정 상태
+const pfDn = (tab, ed = null, o = {}) => { S.auth = true; S.app = false; S.pwFrom = null; S.pfTab = tab; S.pfEdit = ed; S.pfSns = o.sns ?? false; S.pw = null; S.pfA = { pick: o.pick || null, det: '' }; S.pfV = o.v ?? null; S.pfPc = o.pc ?? null; };   // 다이렉트 네비(v = 칸에 미리 넣을 값 · pc = 주소 검색 창 검색어)
 const PF_NICK_RULE = '한글 · 영문 · 숫자로 2~10자';
 const pfErrOn = () => !!document.querySelector('#pfErr:not([hidden])');
 /* 휴대폰 번호: 숫자만 받고 '-'는 저절로(010은 3-4-4, 그 밖은 10자리 3-3-4 · 11자리 3-4-4) */
@@ -4678,7 +4675,7 @@ const PW_SAME = '현재 비밀번호와 같아요. 다른 비밀번호로 만들
 function renderPw() {
   const P = S.pw || (S.pw = pwFresh());
   const fld = (k, lab, ac, extra = '') => `<div class="lg-f cur lg-pw pwc-f${P.err[k] ? ' err' : ''}" data-pwf="${k}"><small id="pwLab-${k}">${lab}</small><div class="lg-nrow"><input data-pwc="${k}" type="password" maxlength="32" autocomplete="${ac}" aria-labelledby="pwLab-${k}" aria-describedby="${k === 'np' ? 'pwRule ' : ''}pwErr-${k}" placeholder="${lab}" value="${esc(P[k])}"><button type="button" class="lg-eye" data-pweye aria-label="비밀번호 보기" aria-pressed="false">${LG_EYE[0]}</button><button type="button" class="lg-clr" data-pwclr aria-label="${lab} 지우기"${P[k] ? '' : ' hidden'}>${LG_CLR}</button></div>${extra}<span class="lg-err" id="pwErr-${k}" role="alert"${P.err[k] ? '' : ' hidden'}>${P.err[k] || ''}</span></div>`;
-  view.innerHTML = `<article class="msg mbq pwc"><a class="msg-back" href="#profile">${I.left}<span>회원정보</span></a>
+  view.innerHTML = `<article class="msg mbq pwc"><a class="msg-back" href="${S.pwFrom ? '#settings/security' : '#profile'}">${I.left}<span>${S.pwFrom ? '보안설정' : '회원정보'}</span></a>
     <h1>비밀번호 변경</h1>
     <p class="mbq-d"><b>${esc(NAME)}</b> 님, 새 비밀번호를 만들어요.<br>변경 후에는 새 비밀번호로 로그인할 수 있어요.</p>
     <p class="pwc-at">마지막 변경 ${S.me.pwAt}</p>
@@ -4718,11 +4715,11 @@ document.addEventListener('click', e => {
     P.busy = false;
     const bad = !lgPwOk(P.cur) ? ['cur', PW_BAD] : P.np === P.cur ? ['np', PW_SAME] : null;
     if (bad) { P.err[bad[0]] = bad[1]; renderPw(); document.querySelector(`[data-pwc="${bad[0]}"]`)?.focus(); return; }
-    const d = new Date(); S.me.pwAt = ymd(d); S.pw = null; S.pfFocus = '.pf-pwb';
+    const d = new Date(), sec = !!S.pwFrom; S.me.pwAt = ymd(d); S.pw = null; if (sec) S.secFocus = '[data-secpw]'; else S.pfFocus = '.pf-pwb';
     NOTI.unshift({ id: 'pw' + d.getTime(), type: '계정', title: '비밀번호가 변경됐어요', time: '오늘 ' + ymd(d, 1).slice(11), read: false,
-      body: [`${ymd(d, 1)}에 회원정보에서 비밀번호를 바꿨어요.`, '직접 바꾸지 않았다면 고객행복센터로 바로 알려 주세요.'] });
+      body: [`${ymd(d, 1)}에 ${sec ? '보안설정' : '회원정보'}에서 비밀번호를 바꿨어요.`, '직접 바꾸지 않았다면 고객행복센터로 바로 알려 주세요.'] });
     syncLnbPanel(); syncTopM();
-    go('profile'); toast('비밀번호를 바꿨어요');
+    go(sec ? 'settings/security' : 'profile'); toast('비밀번호를 바꿨어요');
   }, 700);
 });
 /* 현재 플랜 정보 — 상태별 카드(정책서 §5-1): 미구독 · 구독 만료 · 무료체험 중 · 구독중(변경예약 · 변경 당일) · 결제 확인 필요 · 해지예약 */
@@ -4967,7 +4964,7 @@ function renderProfile(arg) {
   if (arg === 'quit') { S.pfTab = 'ms'; S.pfEdit = null; return ['on', 'pay'].includes(S.mb.st) ? renderMbQuit() : go('profile'); }
   if (arg === 'leave') { S.pfTab = 'info'; S.pfEdit = null; return renderLeave(); }
   if (arg === 'pw') { S.pfTab = 'info'; S.pfEdit = null; return pfSns() ? go('profile') : renderPw(); }
-  S.pw = null;   // 비밀번호 변경 페이지에서 나오면 입력값은 버림
+  S.pw = null; S.pwFrom = null;   // 비밀번호 변경 페이지에서 나오면 입력값은 버림
   if (S.pfTab === 'buy') S.pfTab = 'info';   // 구매내역은 마이클래스 쪽 화면(#purchases)으로 옮김(2026-12-06)
   const tab = S.pfTab || 'info', ed = S.pfEdit;
   const eact = (k, on = true) => `<div class="pf-eact"><button class="pf-cancel" data-pfc>취소</button><button class="pf-save" data-pfs="${k}"${on ? '' : ' disabled'}>저장</button></div>`;
@@ -5124,16 +5121,52 @@ function pfSettings() {
       ${Q.quiet ? `<div class="st-qt"><select data-qt="qFrom" aria-label="메일 받지 않는 시간 시작">${opt(ST_H.slice(0, -1), Q.qFrom)}</select><span>부터</span><select data-qt="qTo" aria-label="메일 받지 않는 시간 끝">${opt(ST_H.slice(fi + 1), Q.qTo)}</select><span>까지</span></div>` : ''}</div>
     <p class="st-note">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', 16)}결제·환불·과정 완료·계정·보안·약관 변경·고객센터 문의 답변 알림은 항상 받아요</p>
     <h2 class="pf-sub">로그인</h2>
-    <div class="st-nt st-q"><div class="st-qr"><div><b>이 기기에서 자동 로그인</b><small>${Q.auto ? '이 기기에서는 로그아웃하기 전까지 로그인 상태가 유지돼요. 다른 기기에는 적용되지 않아요.' : '이 기기에만 적용돼요. 켜 두면 로그아웃하기 전까지 다시 로그인하지 않아도 돼요.'}</small></div>${stSw('auto', '이 기기에서 자동 로그인', false, 'data-sta')}</div></div>
+    ${S.app ? `<div class="st-nt st-q"><a class="st-qr st-lk" href="#settings/security"><div><b>보안설정</b><small>자동 로그인 · 패스키 · 비밀번호 변경</small></div>${I.right}</a></div>` : `<div class="st-nt st-q"><div class="st-qr"><div><b>이 기기에서 자동 로그인</b><small>${Q.auto ? '이 기기에서는 로그아웃하기 전까지 로그인 상태가 유지돼요. 다른 기기에는 적용되지 않아요.' : '이 기기에만 적용돼요. 켜 두면 로그아웃하기 전까지 다시 로그인하지 않아도 돼요.'}</small></div>${stSw('auto', '이 기기에서 자동 로그인', false, 'data-sta')}</div></div>`}
     <h2 class="pf-sub">화면</h2><div class="pf-grid st-one"><div class="pf-tile pf-pick"><span class="pf-l" id="stThmL">테마</span><div class="st-thm" role="radiogroup" aria-labelledby="stThmL">${ST_THM.map(([t, g]) => `<button type="button" class="${Q.theme === t ? 'on' : ''}" role="radio" aria-checked="${Q.theme === t}" data-thm="${t}">${g ? ic(g, 18) : ''}${t}</button>`).join('')}</div></div></div>`;
 }
 const mcBack = pg => S.mcFrom === pg ? `<a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a>` : '';   // 2026-12-07: 마이클래스 프로필 상자(기본 정보 · 멤버십 칩 · 설정)에서 들어왔을 때만
-function renderSettings() {   // 109차: 설정 = 별도 화면 — 알림 받기 · 화면(2026-12-04 학습 · 개인정보 없앰)
+function renderSettings(arg) {   // 109차: 설정 = 별도 화면 — 알림 받기 · 화면(2026-12-04 학습 · 개인정보 없앰)
   if (!S.auth) return go('login');
+  S.pwFrom = null;
   if (S.alAsk) { S.alAsk = false; requestAnimationFrame(autoAsk); }   // 다이렉트 네비 '자동 로그인 켜기 확인'
+  if (arg === 'security') return S.app ? renderSecurity() : go('settings');   // 보안설정 = 앱 화면에만(웹은 설정 › 로그인 구역 그대로)
   view.innerHTML = `<article class="msg pf st">${mcBack('settings')}<h1>설정</h1><p class="st-intro">알림 · 로그인 · 화면 설정을 바꿀 수 있어요. 회원정보는 <a class="pf-txt" href="#profile">회원정보</a>에서 바꿔요.</p>${pfSettings()}</article>`;
 }
-const pfRe = () => (current[0] === 'settings' ? renderSettings : renderProfile)();
+const pfRe = () => current[0] === 'settings' ? renderSettings(current[1]) : renderProfile();
+
+/* 2026-12-07: 앱 보안설정(「HU 계정·보안 설정 정책서」 §3 ~ §6 — 앱 화면에만 패스키 줄이 있어 웹과 갈림). 앱 설정 › 로그인 › 보안설정으로 들어옴.
+   자동 로그인(켤 때 공용 기기 주의 확인 — 웹과 같은 창) · 패스키(생체 인증) · 비밀번호 변경(소셜 전용 계정은 숨기지 않고 꺼 둠 + 까닭).
+   패스키가 켜져 있으면(ENABLED) 자동 로그인 스위치는 지금 값 그대로 잠그고 줄 아래에 까닭(§4).
+   패스키 켜기: 처음 = 기기 등록 창(OS — 앱 몫이라 여기서는 잠깐 기다림으로 대신) → 됨 = 켜짐 / 안 됨 = 줄 아래 안내 · 등록했다가 끈 것 = 기기 인증 → 켜짐. 끄기 = 바로 꺼짐 */
+const snsVia = () => { const w = LV_SNS.includes(lgLast()) ? lgLast() : '카카오'; return w + ((w.charCodeAt(w.length - 1) - 0xAC00) % 28 === 8 ? '로' : josa(w, '으로', '로')); };
+const PK_ERR = { fail: '패스키를 등록하지 못했어요. 다시 시도해 주세요.', none: '기기에 등록된 패스키가 없어요. 기기 설정에서 패스키를 먼저 등록해 주세요.' };
+function renderSecurity() {
+  const lock = S.pk === 'on', au = !!S.set.auto, sns = pfSns();
+  view.innerHTML = `<article class="msg pf st sec"><a class="msg-back" href="#settings">${I.left}<span>설정</span></a><h1>보안설정</h1><p class="st-intro">로그인 방법과 비밀번호를 관리해요</p>
+    <h2 class="pf-sub">로그인</h2>
+    <div class="st-nt st-q">
+      <div class="st-qr"><div><b>자동 로그인</b><small id="secAuD">${lock ? '패스키를 쓰는 동안에는 바꿀 수 없어요' : au ? '로그아웃하기 전까지 로그인 상태가 유지돼요' : '켜 두면 다음에도 로그인 상태가 유지돼요'}</small></div><button type="button" class="st-sw" data-sta="auto" role="switch" aria-checked="${au}" aria-label="자동 로그인" aria-describedby="secAuD"${lock ? ' disabled' : ''}><span class="sw ${au ? 'on' : ''}" aria-hidden="true"></span></button></div>
+      <div class="st-qr"><div><b>패스키(생체 인증)</b><small id="secPkD">기기 지문 · 얼굴로 빠르게 로그인해요</small>${S.pkErr ? `<p class="lg-err st-err" id="secPkErr" role="alert">${PK_ERR[S.pkErr]}</p>` : ''}</div><button type="button" class="st-sw" data-pk role="switch" aria-checked="${lock}" aria-label="패스키(생체 인증)" aria-describedby="secPkD${S.pkErr ? ' secPkErr' : ''}"><span class="sw ${lock ? 'on' : ''}" aria-hidden="true"></span></button></div>
+    </div>
+    <h2 class="pf-sub">비밀번호</h2>
+    <div class="st-nt st-q">${sns ? `<div class="st-qr st-lk dis" role="link" aria-disabled="true"><div><b>비밀번호 변경</b><small>${esc(snsVia())} 가입한 계정이라 비밀번호가 없어요</small></div>${I.right}</div>`
+      : `<a class="st-qr st-lk" href="#profile/pw" data-secpw><div><b>비밀번호 변경</b><small>마지막 변경 ${S.me.pwAt}</small></div>${I.right}</a>`}</div>
+    <p class="st-note">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', 16)}비밀번호를 바꾸면 모든 기기에서 다시 로그인해야 해요</p>
+  </article>`;
+  if (S.secFocus) { document.querySelector('#view ' + S.secFocus)?.focus({ preventScroll: true }); S.secFocus = null; }   // 비밀번호 변경을 마치고 돌아올 때
+}
+function pkToggle(btn) {
+  if (btn.getAttribute('aria-busy')) return;
+  if (S.pk === 'on') { S.pk = 'off'; S.pkErr = ''; renderSecurity(); document.querySelector('#view [data-pk]')?.focus(); return toast('패스키를 껐어요'); }
+  btn.setAttribute('aria-busy', 'true'); btn.querySelector('.sw').classList.add('on');   // 기기 등록 · 인증 창(OS)이 떠 있는 동안
+  setTimeout(() => {
+    if (current[0] !== 'settings' || current[1] !== 'security') return;
+    const r = S.pk === 'not' ? S.pkSim : '';   // 동작 메모: 처음 등록만 실패 · 등록 없음을 흉내(다이렉트 네비)
+    if (r) { S.pkErr = r; if (r === 'fail') S.pk = 'off'; S.pkSim = ''; renderSecurity(); document.querySelector('#view [data-pk]')?.focus(); return; }
+    const first = S.pk === 'not'; S.pk = 'on'; S.pkErr = ''; renderSecurity(); document.querySelector('#view [data-pk]')?.focus();
+    toast(first ? '패스키를 등록했어요' : '패스키를 켰어요');
+  }, 800);
+}
 /* 「(완) 알림설정」 §4-3 · §4-4 · §6: 마케팅 정보 수신 동의 토글은 켤 때 · 끌 때 모두 확인 팝업 → [동의하기]/[끄기] 하면 바뀌고
    처리 결과를 바로 알림(정보통신망법 §50⑧ — 전송자 HU · 처리 사실 · 처리 일시) = 토스트 + 같은 내용을 알림함 카드로(알림 정책서 A-08 · A-09) */
 const ymd = (d, hm) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}` + (hm ? ` ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '');
@@ -5212,8 +5245,10 @@ function pfSave(k) {
 }
 document.addEventListener('click', e => {
   if (current[0] !== 'profile' && current[0] !== 'settings') return;
-  const t = e.target.closest('[data-pfe],[data-pfc],[data-pfs],[data-pfpc],[data-pfpic],[data-pfdef],[data-pfset],[data-pfout],[data-pftab],[data-set],[data-stm],[data-sta],[data-daily],[data-thm],[data-font],[data-pfpriv],[data-logout]'); if (!t || !t.closest('#view')) return; const d = t.dataset;
-  if (d.sta) { if (S.set.auto) return autoSet(false); return autoAsk(); }   // 설정 › 로그인: 이 기기에서 자동 로그인(켤 때 공용 기기 주의 팝업)
+  const t = e.target.closest('[data-pfe],[data-pfc],[data-pfs],[data-pfpc],[data-pfpic],[data-pfdef],[data-pfset],[data-pfout],[data-pftab],[data-set],[data-stm],[data-sta],[data-pk],[data-secpw],[data-daily],[data-thm],[data-font],[data-pfpriv],[data-logout]'); if (!t || !t.closest('#view')) return; const d = t.dataset;
+  if (d.sta) { if (t.disabled) return; if (S.set.auto) return autoSet(false); return autoAsk(); }
+  if ('pk' in d) return pkToggle(t);   // 앱 보안설정 › 패스키
+  if ('secpw' in d) { S.pwFrom = 'sec'; return; }   // 앱 보안설정 › 비밀번호 변경(주소 이동은 그대로) — 뒤로 · 마치면 보안설정으로   // 설정 › 로그인: 이 기기에서 자동 로그인(켤 때 공용 기기 주의 팝업)
   if (d.stm) { if (t.disabled) return; S.set[d.stm] = !S.set[d.stm]; pfRe(); document.querySelector(`#view [data-stm="${d.stm}"]`)?.focus(); return; }   // 설정 › 알림 받기: 이메일로 함께 받기 · 메일 받지 않는 시간
   if (d.set) { if (d.set === 'mkt') return mktAsk(); S.set[d.set] = !S.set[d.set]; pfRe(); return; }   // 104차: 설정 항목(109차: 설정 화면에서도)
   if (d.daily || d.thm || d.font) { const k = d.daily ? 'daily' : d.thm ? 'theme' : 'font'; S.set[k] = d.daily || d.thm || d.font; if (d.thm) { thmApply(); window.thmSync?.(); } pfRe(); if (d.thm) document.querySelector(`#view [data-thm="${d.thm}"]`)?.focus(); toast('설정을 바꿨어요'); return; }
@@ -5843,8 +5878,8 @@ const DN = [
     ['가입한 계정 없음', 'rs1', L => { dnRs(L); L.rs.email = DN_NEW; }, () => rsNext(), () => !!document.getElementById('rsNfT')],
     ['회원 전환 나가기', 'cv1', dnCv(), () => cvExit(), () => !!document.getElementById('cvXT')],
     ['탈퇴 확인', '#profile/leave', lvDn('none', { why: 0, pw: 'hunet2026', ask: true }), null, () => !!document.querySelector('.lv-x')],
-    ['자동 로그인 켜기', '#settings', () => { S.auth = true; S.set.auto = false; S.alAsk = true; }, null, () => !!document.getElementById('alT')],
-    ['마케팅 수신 동의', '#settings', () => { S.auth = true; S.set.mkt = false; setTimeout(() => { if (!document.getElementById('mkT')) mktAsk(); }, 900); }, null, () => !!document.getElementById('mkT')],
+    ['자동 로그인 켜기', '#settings', () => { S.auth = true; S.app = false; S.set.auto = false; S.alAsk = true; }, null, () => !!document.getElementById('alT')],
+    ['마케팅 수신 동의', '#settings', () => { S.auth = true; S.app = false; S.set.mkt = false; setTimeout(() => { if (!document.getElementById('mkT')) mktAsk(); }, 900); }, null, () => !!document.getElementById('mkT')],
     ['수강증 이름 확인', '#mycourses', () => { S.auth = true; S.careers = [...CR_DEF]; S.mcTab = '증명서'; S.cvT = 'pdf'; setTimeout(() => document.querySelector('[data-cvgo]')?.click(), 900); }, null, () => !!document.querySelector('.cvn')]]],
   ['마이클래스', [   // 마이클래스 화면 묶음(사용자 지정 2026-12-04 — 전에는 '주요 화면' 안에 섞여 있었음)   // 왼쪽 메뉴 프로필 '마이클래스'와 같은 화면(학습 현황 · 마이 스킬 · 나의 학습 — 전에는 모바일 아래 메뉴용 강의 목록 #myclass로 감, 2026-12-04 바로잡음. 모바일은 #dashboard가 #myclass + 서랍으로 넘어감)
     ['마이클래스', '#dashboard', () => { S.panel = 'dash'; S.rdMany = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.mskOpen = false; S.skView = 'list'; S.skT = ''; }, null, () => !S.mskOpen && S.skView !== 'radar' && S.skT !== 'etc'],
@@ -5878,8 +5913,15 @@ const DN = [
     ['주소 검색', '#profile', () => pfDn('info', null, { pc: '' }), null, () => !!PC && PC.res === null],
     ['주소 검색 결과', '#profile', () => pfDn('info', null, { pc: '디지털로' }), null, () => !!PC && !!PC.res],
     ['상세 주소 입력', '#profile', () => pfDn('info', 'addr', { pick: { zip: '08390', base: '서울 구로구 디지털로 300' } }), null, () => !PC && S.pfTab !== 'ms' && S.pfEdit === 'addr'],
-    ['설정', '#settings', () => { S.auth = true; }, null, () => current[0] === 'settings' && !document.getElementById('alT')],
-    ['설정 · 자동 로그인 켜기 확인', '#settings', () => { S.auth = true; S.set.auto = false; S.alAsk = true; }, null, () => !!document.getElementById('alT')],
+    ['설정', '#settings', () => { S.auth = true; S.app = false; }, null, () => current[0] === 'settings' && !current[1] && !S.app && !document.getElementById('alT')],
+    ['설정 · 자동 로그인 켜기 확인', '#settings', () => { S.auth = true; S.app = false; S.set.auto = false; S.alAsk = true; }, null, () => !!document.getElementById('alT')],
+    ['설정(앱)', '#settings', () => { S.auth = true; S.app = true; }, null, () => current[0] === 'settings' && !current[1] && S.app],
+    ['보안설정(앱)', '#settings/security', () => secDn(), null, () => current[1] === 'security' && S.pk !== 'on' && !S.pkErr && !pfSns() && !document.getElementById('alT')],
+    ['보안설정 · 자동 로그인 켜기 확인(앱)', '#settings/security', () => { secDn(); S.set.auto = false; S.alAsk = true; }, null, () => current[1] === 'security' && !!document.getElementById('alT')],
+    ['보안설정 · 패스키 켬(앱)', '#settings/security', () => secDn({ pk: 'on' }), null, () => current[1] === 'security' && S.pk === 'on'],
+    ['보안설정 · 패스키 등록 실패(앱)', '#settings/security', () => secDn({ pk: 'off', err: 'fail' }), null, () => current[1] === 'security' && S.pkErr === 'fail'],
+    ['보안설정 · 기기에 패스키 없음(앱)', '#settings/security', () => secDn({ err: 'none' }), null, () => current[1] === 'security' && S.pkErr === 'none'],
+    ['보안설정 · 소셜 계정(앱)', '#settings/security', () => secDn({ sns: true }), null, () => current[1] === 'security' && pfSns() && S.pk !== 'on' && !S.pkErr],
     ['알림', '#noti', () => { S.auth = true; S.nf = '전체'; S.nUr = false; }, null, () => current[0] === 'noti' && !current[1] && !S.nUr && S.nf !== '계정'], ['알림 · 안 읽음만', '#noti', () => { S.auth = true; S.nf = '전체'; S.nUr = true; }, null, () => current[0] === 'noti' && !current[1] && !!S.nUr && S.nf !== '계정'], ['알림 · 빈 분류(계정)', '#noti', () => { S.auth = true; S.nf = '계정'; S.nUr = false; S.nlPage = 1; }, null, () => current[0] === 'noti' && !current[1] && S.nf === '계정']]],
   ['멤버십', [   // V5 4차: 정책서 「(완)멤버십」 상태 · 동작을 한 페이지에서
     ['미구독 · 가입', '#profile', mbDn('none'), null, () => S.pfTab === 'ms' && mbKey() === 'none'],
@@ -5957,6 +5999,7 @@ const DN = [
     ['차단 · 연간 해지예약(결제 후 7일 이내)', '#profile/leave', lvDn('y', { mb: { st: 'quit', from: 'on' }, d7: true }), null, () => lvAt('yq7')]]],
   ['로그인 · 가입', [
     ['방법 고르기', '#login'],
+    ['SNS · 휴넷 계정 확인', 'snsq', L => snsPrep(L, '카카오')],
     ['SNS 가입(닉네임 · 약관)', 'sns', L => snsPrep(L, '카카오')],
     ['이메일 입력', 'email', null, null, () => !S.lg.email || S.lg.email.includes('@')],
     ['회원가입', 'join', L => { L.jn = jnFresh(L); }, null, () => !!S.lg.jn && !S.lg.jn.sent && !S.lg.jn.ok],

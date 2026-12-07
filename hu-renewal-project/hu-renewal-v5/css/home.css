@@ -5939,19 +5939,6 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
 @media (prefers-reduced-motion:reduce){ .prof-avw .prof-gx svg{transition:none} }
 #dash .prof-avw .prof-gx{width:28px;height:28px;right:-6px;bottom:-4px}
 #dash .prof-avw .prof-gx svg{width:16px;height:16px}
-/* 나의 갤럭시 화면(#mygalaxy) — 머리(제목 · 가진 스킬 N · 학습한 강의 N) + 설명 + 갤럭시 칸(화면 높이에 맞춤, 둥근 20) */
-.msg.mgx{max-width:1200px}
-.mgx-hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--spacing-2) var(--spacing-5)}
-.mgx-sum{display:flex;align-items:center;gap:var(--spacing-4);margin:0;font-size:14px;color:var(--typography-black-60)}
-.mgx-sum span{display:inline-flex;align-items:center;gap:6px}
-.mgx-sum b{font-size:16px;color:var(--ink)}
-.mgx-dot{width:8px;height:8px;border-radius:50%}
-.mgx-dot.sk{background:#F28C00}   /* 갤럭시 스킬 노드 색 */
-.mgx-dot.ct{background:#17B26A}   /* 갤럭시 콘텐츠 노드 색 */
-.mgx-box{position:relative;height:max(440px,calc(100dvh - 300px));margin-top:var(--spacing-5);border-radius:20px;overflow:hidden;background:#0A0D1C}
-.mgx-box iframe{display:block;width:100%;height:100%;border:0}
-.mgx-ld{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:14px;color:rgba(255,255,255,.6);pointer-events:none}
-@media (max-width:767px){ .mgx-box{height:max(400px,calc(100dvh - 260px));margin-top:var(--spacing-4);border-radius:16px} .mgx-sum{gap:var(--spacing-3)} }
 /* 회원정보 커리어 칩 = 누르면 「마이커리어 바꾸기」 창 */
 .pf-tags .pf-crb{cursor:pointer;transition:background .15s}
 .pf-tags .pf-crb>svg:last-child{width:14px;height:14px;margin-left:-1px;color:var(--typography-black-45)}
@@ -5975,3 +5962,17 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
 .crp-ck svg{width:20px;height:20px}
 .crp-now{padding:2px 8px;border-radius:var(--radius-full);background:var(--ac-tint,var(--fill));font-size:14px;font-style:normal;font-weight:var(--font-medium);color:var(--ac-text,var(--ink))}
 [data-theme='dark'] .crp-o:hover{background:rgba(255,255,255,.06)}
+/* 2026-12-07: 나의 갤럭시(#mygalaxy) = 갤럭시 화면 모양 그대로 — 왼쪽 메뉴 「마이클래스」가 고른 상태(.lp.cur)여도 다크 메뉴에 맞게(글자 흰색 · 사진 둘레 흰 링) */
+body.gx-page .lp.cur .lp-btn span{color:#fff}
+body.gx-page .lp.cur .lp-av{box-shadow:0 0 0 2px #17171A,0 0 0 3.5px #fff}
+/* 2026-12-07: 앱 설정 › 로그인 › 보안설정 줄 · 앱 보안설정(자동 로그인 · 패스키 · 비밀번호 변경) — 설정 줄(.st-qr)과 같은 틀, 오른쪽 끝 › */
+.st-lk{color:inherit;text-decoration:none;border-radius:12px;transition:background .15s}
+a.st-lk:hover{background:var(--bg-surface)}
+a.st-lk:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.st-qr.st-lk>svg{grid-column:3;justify-self:center;width:20px;height:20px;color:var(--typography-black-45)}   /* PC · 태블릿 = 스위치와 같은 칸 가운데, 모바일 = 오른쪽 끝(스위치와 같게) */
+.st-lk.dis{cursor:default}
+.st-lk.dis b,.st-lk.dis>svg{color:var(--typography-black-45);opacity:.6}
+.st-qr .st-err{margin-top:6px}
+.st-sw[aria-busy="true"]{cursor:progress}
+.st-sw[aria-busy="true"] .sw{opacity:.6}
+@media (max-width:767px){ .msg.st .st-qr.st-lk:hover{background:none} .msg.st .st-qr.st-lk>svg{justify-self:end} }
