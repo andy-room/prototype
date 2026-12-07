@@ -5468,3 +5468,14 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .hp-c{padding:var(--spacing-3) var(--spacing-4) var(--spacing-4)}
   .hp-c h3{-webkit-line-clamp:2}
 }
+/* 2026-12-07(사용자 지정 — 모바일 글자 한 단계 더 「버튼 · 모달에도」): 모바일(767 이하) 버튼 글자 16 → 14, 모달 본문 16 → 14
+   모달 제목(16 — 이미 20 → 16) · 금액 강조(16) · 약관 조 제목(16)은 그대로, 입력 칸은 16 그대로(16보다 작으면 아이폰이 누를 때 화면을 확대함),
+   12 · 14는 대상 아님(12로 줄인 것 없음). 버튼 높이는 그대로 */
+@media (max-width:767px){
+  /* 버튼 — 기본 버튼(.btn) 모두 + 탭 · 필터 알약 · 선택 버튼 */
+  .btn,.btn.au-go,.btn.au-sub,body.bare .btn.ac,.dtp .dtp-hs>.pk-act .btn{font-size:var(--fs-s)}
+  .btn svg{width:16px;height:16px}
+  .pill,.sugg button,.lg-pill,.lg-all,.od-pm,.od-ezi,.srs-cb,.pf-mb,.ft-more,.gg-list button,.pk-tags .sk-tag.lg,.sk-tag.lg,.dtp .pk-tags .sk-tag,.msa-lk,.msa-hd .msa-lk,.msa-f .msa-lk,.fm-later .sec-h a.fm-go{font-size:var(--fs-s)}
+  /* 모달 본문 — 확인 창 설명 · 이메일 상자, 상세 필터 항목 이름, 주소 검색 안내 · 결과, 결제내역 값, 목표 커리어 고르기 설명 */
+  .rs-nf-b p,.rs-nf-mail,.ft-l,.pc-tip p,.pc-tip dt,.pc-tip dd,.pc-a,.pc-none,.mb-bl dd,.gg-sub{font-size:var(--fs-s)}
+}
