@@ -596,6 +596,8 @@ const NAV_FILL = { orbit: '<path d="M11.9995 11.9997H12.0095M15.535 15.5352C10.8
   bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="#F3F3F5"/>' };
 /* 2026-12-07(사용자 지정 — 모바일): 「찾기」 아이콘 = 목록 줄 + 돋보기(찾기 · 카테고리를 함께) — 아래 메뉴 「찾기」와 콘텐츠 목록 위 찾기 버튼이 같은 아이콘 */
+I.biz = ic('<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/>');   // 2026-12-07: 햄버거 메뉴 「기업교육」
+I.menu = ic('<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>');   // 2026-12-07: 위쪽 바 햄버거(모바일 · 태블릿 세로)
 I.fnd = ic('<path d="M21 6H3"/><path d="M10 12H3"/><path d="M10 18H3"/><circle cx="17" cy="15" r="3"/><path d="m21 19-1.9-1.9"/>');
 NAV_FILL.fnd = '<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6H3"/><path d="M10 12H3"/><path d="M10 18H3"/><circle cx="17" cy="15" r="3"/><path d="m21 19-1.9-1.9"/></g>';
 const navIco = k => `<span class="ni">${I[k].replace('class="ic"', 'class="ic l"')}<svg class="f" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${NAV_FILL[k] || ''}</svg></span>`;
@@ -882,7 +884,7 @@ document.addEventListener('keydown', e => { const w = document.querySelector('.t
 function renderChrome(page) {
   const authed = S.auth, on = SECTION[page] || '';
   const now = new Date(), hhmm = now.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
-  document.getElementById('top').innerHTML = `<a class="brand" href="#${authed ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}${HU_MARK}</a>
+  document.getElementById('top').innerHTML = `<button type="button" class="tmenu" data-mnav aria-label="${mnavLbl()}" aria-haspopup="dialog" aria-expanded="false" aria-controls="mnav">${I.menu}<i class="tmenu-dot" aria-hidden="true" ${authed && unread() ? '' : 'hidden'}></i></button><a class="brand" href="#${authed ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}${HU_MARK}</a>
     <label class="tsearch">${I.search}<input id="gq" placeholder="원하는 콘텐츠를 검색해 보세요" autocomplete="off" value="${page === 'search' || page === 'srskills' || page === 'srcareers' ? esc(S.q) : ''}"><button type="button" class="tclr" data-gclr aria-label="검색어 지우기" title="검색어 지우기">${LG_CLR}</button><div class="ac-box" id="acBox"></div></label><button class="tcancel" data-mcancel>취소</button>
     <div class="tright">${tplusHTML()}<a class="pc" href="javascript:void 0">기업교육 ↗</a><button class="tm" data-msearch aria-label="검색">${I.search}</button>${authed ? `<button class="tm" data-mpanel="noti" aria-label="알림">${navIco('bell')}<em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em></button><button class="tm tm-av" data-mdash aria-label="마이클래스"><img src="${AV}" alt=""></button>` : `<a class="btn ink sm" href="#login">로그인</a>`}</div>`;   // 비로그인: 로그인 버튼이 맨 오른쪽
   // 63차: 왼쪽 메뉴(모바일 아래 메뉴)에서 커리어 · 스킬을 뺌 — 스킬 · 커리어 상세는 스킬 갤럭시 패널 · 홈 · 검색 · 상세 페이지 안 링크로 들어감(목록 화면 #skills · #careers는 그대로 있음)
@@ -900,7 +902,8 @@ function renderChrome(page) {
     skyRun(lnb.querySelector('.lnb-sky'), { net: false, n: Math.max(16, Math.round(300 * lnb.clientWidth * innerHeight / (1600 * 1000))) });
   }
   const top = document.getElementById('top');   // 모바일 위쪽 바: 검색(누르면 바 전체가 검색 칸) · 알림 · 프로필(마이 대시보드 서랍)
-  top.querySelector('[data-msearch]').onclick = () => { document.body.classList.add('m-search'); document.getElementById('gq').focus(); };
+  top.querySelector('[data-mnav]').onclick = mnavOpen;   // 2026-12-07: 햄버거 = 전체 메뉴
+  top.querySelector('[data-msearch]').onclick = () => { topHide(false); document.body.classList.add('m-search'); document.getElementById('gq').focus(); };
   top.querySelector('[data-mcancel]').onclick = () => { document.body.classList.remove('m-search'); document.getElementById('acBox').classList.remove('on'); };
   top.querySelectorAll('[data-mpanel]').forEach(b => b.onclick = () => openPanel(b.dataset.mpanel));
   top.querySelectorAll('[data-mdash]').forEach(b => b.onclick = () => { if (S.dov && S.panel === 'dash') return dovSet(false); S.panel = 'dash'; renderDash(); dovSet(true); });
@@ -944,6 +947,84 @@ function renderChrome(page) {
   gq.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing && gq.value.trim()) doSearch(gq.value); else if (e.key === 'Escape') gq.blur(); };
   gq.onblur = () => setTimeout(() => { box.classList.remove('on', 'focus'); ts.classList.remove('open'); }, 150);
 }
+
+/* ---------- 2026-12-07(사용자 지정 — 모바일 · 태블릿 세로): 글로벌 메뉴(햄버거로 여는 전체 메뉴, .mnav — 이름은 사용자 지정) ----------
+   아래 메뉴(모바일) · 왼쪽 메뉴(태블릿 세로)를 빼고 위쪽 바 왼쪽 햄버거 하나로 모든 화면에 간다(모바일 가로 · 태블릿 가로 · PC는 그대로).
+   누르면 화면 전체를 덮는 메뉴: 맨 위 로고 · 닫기 / 프로필(안 읽은 알림 → 알림, 로그인 전이면 로그인) / 마이클래스 · 스킬갤럭시 · 콘텐츠 · 프리미엄 | HU+ 구독 서비스(휴넷CEO · 리더십저니, 새 창) | 설정 · 고객센터 · 기업교육(아이콘 + 글자 가로 줄).
+   위쪽 바 HU Plus · 기업교육은 모바일 · 태블릿 세로에서 이 메뉴 안으로(태블릿 가로 · PC는 위쪽 바 그대로).
+   콘텐츠 = 이름을 누르면 콘텐츠 목록, 오른쪽 ›를 누르면 왼쪽 칸이 좁아지며 오른쪽 칸에 카테고리 세로 목록 — 고르면 그 카테고리 콘텐츠 목록(지금 콘텐츠 화면)으로 바로 */
+function mnavOn() { return matchMedia('(max-width:767px),(max-width:1199px) and (orientation:portrait)').matches; }
+function mnavLbl() { const n = S.auth ? unread() : 0; return `전체 메뉴 열기${n ? ` · 안 읽은 알림 ${n}개` : ''}`; }
+function mnavDot() { const n = S.auth ? unread() : 0; document.querySelectorAll('.top [data-mnav]').forEach(b => { b.setAttribute('aria-label', mnavLbl()); const d = b.querySelector('.tmenu-dot'); if (d) d.hidden = !n; }); }
+function mnavHTML() {
+  const a = S.auth, page = current[0] || '', sec = SECTION[page] || '', n = a ? unread() : 0;
+  const row = (on, href, ico, label, cls = '', extra = '', attrs = '') => `<a class="mn-i ${cls} ${on ? 'on' : ''}" href="${href}" ${on ? 'aria-current="page"' : ''} ${attrs}>${ico}<span class="mn-t">${label}</span>${extra}</a>`;
+  return `<div class="mn-h"><a class="mn-brand" href="#${a ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_MARK}</a><button type="button" class="mn-x" data-mnx aria-label="메뉴 닫기">${I.x}</button></div>
+    <a class="mn-pf" href="#${a ? 'noti' : 'login'}"><span class="mn-av"><img src="${a ? AV : AV_DEF}" alt="">${n ? '<i class="mn-dot" aria-hidden="true"></i>' : ''}</span><span class="mn-pt"><b>${a ? esc(NAME) + '님' : '로그인'}</b><small>${a ? (n ? `안 읽은 알림 ${n}개` : '새 알림이 없어요') : '로그인하고 나에게 맞는 학습을 시작해 보세요'}</small></span>${I.right}</a>
+    <div class="mn-cols">
+      <nav class="mn-l" aria-label="전체 메뉴">
+        ${row(sec === 'me' && page !== 'settings' && page !== 'noti', '#' + (a ? 'dashboard' : 'login'), navIco('myclass'), '마이클래스')}
+        ${row(sec === 'galaxy', '#galaxy', navIco('orbit'), '스킬갤럭시')}
+        <div class="mn-i mn-ct ${sec === 'contents' ? 'on' : ''}"><a href="#contents" ${sec === 'contents' ? 'aria-current="page"' : ''}>${navSym('content')}<span class="mn-t">콘텐츠</span></a><button type="button" class="mn-sub" data-mnsub aria-expanded="false" aria-controls="mnCat" aria-label="콘텐츠 카테고리 보기">${I.right}</button></div>
+        ${row(sec === 'premium', '#premium', navIco('premium'), '프리미엄')}
+        <hr>
+        <p class="mn-g">HU+ 구독 서비스</p>
+        ${PLUS.map(p => row(false, p.url, `<span class="hp-logo">${HUNET_MARK}</span>`, p.name, `mn-s mn-hp hp-${p.k}`, `<span class="mn-o">${I.out}</span>`, `target="_blank" rel="noopener noreferrer" title="${p.name}(새 창)"`)).join('')}
+        <hr>
+        ${a ? row(page === 'settings', '#settings', navIco('gear'), '설정', 'mn-s') : ''}
+        ${row(false, 'https://www.hunet.co.kr/CustomerCenter/Index', navIco('cs'), '고객센터', 'mn-s', `<span class="mn-o">${I.out}</span>`, 'target="_blank" rel="noopener noreferrer" title="고객센터(새 창)"')}
+        ${row(false, 'javascript:void 0', `<span class="ni">${I.biz}</span>`, '기업교육', 'mn-s', `<span class="mn-o">${I.out}</span>`)}
+      </nav>
+      <div class="mn-r" id="mnCat" role="group" aria-label="콘텐츠 카테고리">${CATS.map(c => { const on = page === 'contents' && S.cat === c; return `<button type="button" class="mn-c ${on ? 'on' : ''}" data-gocat="${esc(c)}" ${on ? 'aria-current="true"' : ''}>${esc(c)}</button>`; }).join('')}</div>
+    </div>`;
+}
+function mnavEl() {
+  let m = document.getElementById('mnav'); if (m) return m;
+  m = document.createElement('div'); m.className = 'mnav'; m.id = 'mnav'; m.hidden = true;
+  m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '전체 메뉴');
+  document.body.appendChild(m);
+  const back = () => { mnavClose(); const b = document.querySelector('.top [data-mnav]'); if (b) b.focus({ preventScroll: true }); };
+  m.addEventListener('click', e => {
+    if (e.target.closest('[data-mnx]')) return back();
+    const sb = e.target.closest('[data-mnsub]');
+    if (sb) { const on = m.classList.toggle('sub'); sb.setAttribute('aria-expanded', on); sb.setAttribute('aria-label', on ? '콘텐츠 카테고리 닫기' : '콘텐츠 카테고리 보기'); return; }
+    if (e.target.closest('a[href]')) mnavClose();   // 같은 화면 링크를 눌러도 닫힘(다른 화면은 render()가 닫음) · 카테고리(data-gocat)는 콘텐츠 목록을 그리며 닫힘
+  });
+  m.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); return back(); }
+    if (e.key !== 'Tab') return;
+    const f = [...m.querySelectorAll('a[href], button')].filter(x => x.offsetParent !== null); if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  return m;
+}
+function mnavOpen() {
+  if (!mnavOn()) return;
+  const m = mnavEl(), ct = current[0] === 'contents'; clearTimeout(m._t); m.innerHTML = mnavHTML(); m.classList.toggle('sub', ct); m.hidden = false;   // 콘텐츠 화면에서 열면 카테고리를 펼친 채로
+  if (ct) { const sb = m.querySelector('[data-mnsub]'); sb.setAttribute('aria-expanded', 'true'); sb.setAttribute('aria-label', '콘텐츠 카테고리 닫기'); }
+  const b = document.body; b.classList.remove('m-search', 'top-hide'); document.getElementById('acBox')?.classList.remove('on');
+  void m.offsetWidth; m.classList.add('on'); b.classList.add('mnav-open');
+  document.querySelectorAll('.top [data-mnav]').forEach(x => x.setAttribute('aria-expanded', 'true'));
+  m.querySelector('[data-mnx]').focus({ preventScroll: true });
+}
+function mnavClose(now) {
+  const m = document.getElementById('mnav'); if (!m || m.hidden) return;
+  m.classList.remove('on'); document.body.classList.remove('mnav-open');
+  document.querySelectorAll('.top [data-mnav]').forEach(x => x.setAttribute('aria-expanded', 'false'));
+  clearTimeout(m._t); if (now) m.hidden = true; else m._t = setTimeout(() => { if (!m.classList.contains('on')) m.hidden = true; }, 300);
+}
+addEventListener('resize', () => { if (!mnavOn()) mnavClose(true); });
+/* 2026-12-07(사용자 지정 — 모바일): 아래로 내리면 위쪽 바(바탕 · 로고)는 위로 올라가고 햄버거 · 검색만 그 자리에 유리처럼 떠 있음(뒤 화면이 흐리게 비침).
+   위로 올리면 바가 다시 내려와 그 자리에 붙음. 맨 위 근처 · 검색 중 · 메뉴 · 시트가 열린 동안은 바 그대로 */
+function topHide(on) { document.body.classList.toggle('top-hide', !!on); }
+let tbY = 0;
+addEventListener('scroll', () => {
+  const y = Math.max(0, scrollY), b = document.body;
+  if (vp() !== 'mo' || y < 8 || b.classList.contains('bare') || b.classList.contains('m-search') || b.classList.contains('mnav-open') || document.documentElement.classList.contains('lock')) { if (y < 8 || vp() !== 'mo') topHide(false); tbY = y; return; }
+  if (b.classList.contains('top-hide')) { if (y > tbY) tbY = y; else if (y < tbY - 8) { topHide(false); tbY = y; } }
+  else { if (y < tbY) tbY = y; else if (y > tbY + 8 && y > 56) { topHide(true); tbY = y; } }
+}, { passive: true });
 
 /* ---------- 두 번째 패널: 마이 대시보드 (모든 페이지에서 고정) ---------- */
 const fold = (key, label, body, extra = '') => `<section class="ds ${S.open[key] ? '' : 'closed'} ${extra}"><div class="lbl fold" data-fold="${key}">${label}${S.open[key] ? I.up : I.chev}</div><div class="bd">${body}</div></section>`;
@@ -1052,7 +1133,7 @@ function openPanel(p) {   // 104차: 알림 · 설정은 옆 칸(목록을 밀�
   S.panel = 'dash';
   if (p === 'noti') go('noti'); else go('settings');   // 109차: 설정 = 별도 화면
 }
-function syncLnbPanel() { const lp = document.querySelector('.lp'); if (lp) lp.classList.toggle('cur', lpCur()); document.querySelectorAll('.lnb [data-panel]').forEach(a => a.classList.toggle('on', S.auth && current[0] === (a.dataset.panel === 'noti' ? 'noti' : 'settings'))); const b = document.querySelector('.lnb .nbadge'); if (b) { const n = unread(); b.textContent = n; b.hidden = !n || !S.auth; } const dt = document.querySelector('.lnb-dot'); if (dt) { const n = S.auth ? unread() : 0; dt.hidden = !n; dt.previousElementSibling.textContent = S.auth ? `프로필${n ? ` · 안 읽은 알림 ${n}개` : ''}` : '로그인'; } }   // 모바일 아래 메뉴 프로필 빨간 점
+function syncLnbPanel() { mnavDot(); const lp = document.querySelector('.lp'); if (lp) lp.classList.toggle('cur', lpCur()); document.querySelectorAll('.lnb [data-panel]').forEach(a => a.classList.toggle('on', S.auth && current[0] === (a.dataset.panel === 'noti' ? 'noti' : 'settings'))); const b = document.querySelector('.lnb .nbadge'); if (b) { const n = unread(); b.textContent = n; b.hidden = !n || !S.auth; } const dt = document.querySelector('.lnb-dot'); if (dt) { const n = S.auth ? unread() : 0; dt.hidden = !n; dt.previousElementSibling.textContent = S.auth ? `프로필${n ? ` · 안 읽은 알림 ${n}개` : ''}` : '로그인'; } }   // 모바일 아래 메뉴 프로필 빨간 점
 const panelHead = (t, right = '') => `${S.pfrom ? `<button class="pback" data-panel-go="dash">${I.left}<span>마이클래스</span></button>` : ''}<div class="dh"><div class="dh-l"><h2>${t}</h2></div><span class="dh-r">${right}${wide() ? `<button class="dtog" data-dmode="closed" title="접기" aria-label="패널 접기">${I.left}</button>` : dclose}</span></div>`;
 function notiPanel() {
   const F = NL_F, cur = current[0] === 'noti' ? (current[1] || NOTI[0].id) : '';
@@ -2201,11 +2282,11 @@ function popClose(day) {
 }
 function renderContents() {
   const pop = courses(...POP_PICKS);
-  view.innerHTML = `${mh(`<b id="cntN"></b> 콘텐츠`, '', `<label class="tsearch lq-s ${S.lq ? 'has-v' : ''}" style="width:260px;background:var(--bg-surface)">${I.search}<input id="lq" placeholder="이 목록에서 검색" value="${esc(S.lq)}" autocomplete="off"><button type="button" class="tclr" data-lclr aria-label="검색어 지우기" title="검색어 지우기">${LG_CLR}</button></label>`)}
+  view.innerHTML = `${mh(`<span class="mh-cat" id="cntC"></span><b id="cntN"></b> 콘텐츠`, '', `<label class="tsearch lq-s ${S.lq ? 'has-v' : ''}" style="width:260px;background:var(--bg-surface)">${I.search}<input id="lq" placeholder="이 목록에서 검색" value="${esc(S.lq)}" autocomplete="off"><button type="button" class="tclr" data-lclr aria-label="검색어 지우기" title="검색어 지우기">${LG_CLR}</button></label>`)}
     ${popOff() ? '' : `<section class="sec forme pop"><div class="fm-box"><div class="sec-h"><div class="fm-h"><div><h2>이번 주 <b>인기 콘텐츠</b></h2><p>HU가 직접 고른 이번 주 가장 많이 보는 콘텐츠예요</p></div></div>
       <div class="sec-r"><span class="rail-nav"><button data-rail="-1" aria-label="이전">${I.left}</button><button data-rail="1" aria-label="다음">${I.right}</button></span><span class="pop-x"><button type="button" class="pop-day" data-popday>오늘 하루 안 보기</button><button type="button" class="pop-cls" data-popx aria-label="닫기" title="닫기">${I.x}</button></span></div></div>
       ${rail(pop.map((c, i) => card(c, { rank: i + 1, sub: esc(c.cat2) })))}</div></section>`}
-    <section class="sec list"><div class="lhead" id="lhead"><button type="button" class="fnd-btn" data-fndopen aria-label="찾기 · 카테고리 · 필터" title="찾기">${I.fnd}<em hidden></em></button><div class="bar-f">${pills(CATS, S.cat, 'data-cat')}<div class="pills flt-bar" id="fltBar"></div></div><div class="cat2" id="cat2" hidden></div></div><div class="flt-on" id="fltOn"></div>
+    <section class="sec list"><div class="lhead" id="lhead"><button type="button" class="fnd-btn" data-fndopen aria-label="필터" title="필터">${I.filter}<em hidden></em></button><div class="bar-f">${pills(CATS, S.cat, 'data-cat')}<div class="pills flt-bar" id="fltBar"></div></div><div class="cat2" id="cat2" hidden></div></div><div class="flt-on" id="fltOn"></div>
     <div id="clist"></div></section>`;
   view.querySelectorAll('[data-cat]').forEach(a => a.onclick = () => { const ch = S.cat !== a.dataset.cat; S.cat = a.dataset.cat; if (ch) S.cat2 = '전체'; S.shown = 24; view.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('on', b === a)); if (ch) cat2Part(true); listPart(); barTop(); });
   const lq = document.getElementById('lq'), lqBox = lq.closest('.tsearch'), lqV = () => lqBox.classList.toggle('has-v', !!lq.value);   // V5 4차: 위 통합검색과 같은 지우기 X(포커스 + 글자가 있을 때만) · 검색어는 S.lq에 남아 목록에 다시 와도 그대로
@@ -2279,6 +2360,7 @@ function listPart() {
     while (out.length < list.length) { const t = P[k++ % P.length], q = Q[t]; if (q && q.length) out.push(q.shift()); else { const any = P.map(p => Q[p]).find(q2 => q2 && q2.length) || Object.values(Q).find(q2 => q2.length); if (!any) break; out.push(any.shift()); } }
     list.splice(0, list.length, ...out); }
   document.getElementById('cntN').textContent = `${list.length.toLocaleString()}개`;
+  const cc = document.getElementById('cntC'); if (cc) { cc.textContent = S.cat !== '전체' ? S.cat + (S.cat2 !== '전체' ? ' › ' + S.cat2 : '') : ''; cc.parentElement.classList.toggle('has-cat', S.cat !== '전체'); }   // 2026-12-07(모바일): 고른 카테고리 이름 = 제목(개수는 그 아래 작게)
   fltBar(); fltOn(); fndBtnSync();
   document.getElementById('clist').innerHTML = list.length ? `<div class="cards">${list.slice(0, S.shown).map(x => card(course(x.cd))).join('')}</div>${list.length > S.shown ? `<div class="more"><button class="btn line" id="more">더보기 <span class="num">${S.shown} / ${list.length.toLocaleString()}</span></button></div>` : ''}`
     : NORES();
@@ -2352,7 +2434,7 @@ function drawFilter() {   // 2026-12-05(사용자 지정 — 스타일 A안 · �
    고르는 동안은 임시 값(D · DC)에 담고 「적용하기」로 목록에 반영 → 목록 맨 위로. 아래 메뉴 「찾기」 · 목록 위 찾기 버튼으로 열림. 태블릿 · PC는 그대로(상세 필터 창) */
 let DC = null;
 function fndGo() { if (current[0] === 'contents') openFinder(); else { S.fndOpen = true; go('contents'); } }
-const fndN = () => fltCount(S.flt) + (S.cat !== '전체' ? 1 : 0) + (S.cat2 !== '전체' ? 1 : 0) + (S.lq.trim() ? 1 : 0);   // 찾기 버튼 숫자 = 걸린 조건 수(정렬 빼고)
+const fndN = () => fltCount(S.flt);   // 필터 버튼 숫자 = 걸린 필터 수(유형 포함 · 정렬 빼고) — 2026-12-07: 카테고리 · 검색은 필터에서 뺌(카테고리 = 햄버거 메뉴)
 function fndBtnSync() { const b = document.querySelector('[data-fndopen]'); if (!b) return; const n = fndN(), em = b.querySelector('em'); em.hidden = !n; em.textContent = n; b.classList.toggle('on', !!n); }
 function openFinder() {
   if (vp() !== 'mo') return openFilter();
@@ -2360,15 +2442,13 @@ function openFinder() {
   D = fltCopy(S.flt); if (!D.fam && D.job) D.fam = careerOf(D.job).fam;
   DC = { cat: S.cat, cat2: S.cat2, sort: S.sort, lq: S.lq };
   const o = document.createElement('div'); o.id = 'fnd'; o.className = 'fnd'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'fndT');
-  o.innerHTML = `<header class="fnd-h"><b id="fndT">찾기</b><button type="button" class="flt-x" data-fndx aria-label="닫기">${I.x}</button></header>
-    <div class="fnd-b"><label class="fnd-q">${I.search}<input id="fndQ" type="search" enterkeyhint="search" placeholder="콘텐츠 이름으로 찾기" value="${esc(DC.lq)}" autocomplete="off" aria-label="콘텐츠 이름으로 찾기"></label><div class="fnd-rows"></div></div>
+  o.innerHTML = `<header class="fnd-h"><b id="fndT">필터</b><button type="button" class="flt-x" data-fndx aria-label="닫기">${I.x}</button></header>
+    <div class="fnd-b"><div class="fnd-rows"></div></div>
     <footer class="fnd-f"><button type="button" class="flt-reset" data-fndreset>${I.reset}초기화</button><button type="button" class="btn ink" data-fndapply></button></footer>`;
   document.body.appendChild(o); document.body.classList.add('fnd-lock');
   o.querySelector('[data-fndx]').onclick = closeFinder;
-  o.querySelector('[data-fndreset]').onclick = () => { D = fltNew(); DC = { cat: '전체', cat2: '전체', sort: SORTS[0], lq: '' }; o.querySelector('#fndQ').value = ''; drawFinder(); };
+  o.querySelector('[data-fndreset]').onclick = () => { D = fltNew(); DC.sort = SORTS[0]; drawFinder(); };   // 초기화 = 필터 · 정렬만(카테고리 · 목록 검색은 그대로)
   o.querySelector('[data-fndapply]').onclick = applyFinder;
-  const q = o.querySelector('#fndQ'); q.oninput = () => { DC.lq = q.value; drawFinder(); };
-  q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (!o.querySelector('[data-fndapply]').disabled) applyFinder(); } };   // 키보드 검색 = 적용하기
   o.querySelector('.fnd-rows').onclick = e => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
     if (d.fcat) { if (DC.cat !== d.fcat) { DC.cat = d.fcat; DC.cat2 = '전체'; } }
     else if (d.fc2) DC.cat2 = d.fc2;
@@ -2388,12 +2468,9 @@ function applyFinder() {
 }
 function drawFinder() {
   const o = document.getElementById('fnd'); if (!o) return;
-  const b = o.querySelector('.fnd-b'), y = b.scrollTop, n = baseList(DC).filter(x => fltPass(x, D)).length, m = SUBS[DC.cat];
+  const b = o.querySelector('.fnd-b'), y = b.scrollTop, n = baseList(DC).filter(x => fltPass(x, D)).length;
   const one = (data, t, on) => `<button type="button" class="fo ${on ? 'on' : ''}" ${data} aria-pressed="${on}"><span>${t}</span></button>`;   // 하나만 고르는 줄(카테고리 · 세부 분류 · 정렬) — X 없음
-  const subs = m ? ['전체', ...m.o.filter(t => SUBN[`${DC.cat}>${t}`])] : [];
-  o.querySelector('.fnd-rows').innerHTML = fRow('카테고리', `<div class="ft-w">${CATS.map(c => one(`data-fcat="${esc(c)}"`, esc(c), DC.cat === c)).join('')}</div>`
-      + (m ? `<div class="ft-job"><p class="ft-jh"><b>${esc(DC.cat)}</b>${I.right}<span>세부 분류</span></p><div class="ft-w">${subs.map(t => one(`data-fc2="${esc(t)}"`, `${esc(t)}<small class="num">${(t === '전체' ? SUBN[DC.cat] : SUBN[`${DC.cat}>${t}`]).toLocaleString()}</small>`, DC.cat2 === t)).join('')}</div></div>` : ''))
-    + fltTypeRow()
+  o.querySelector('.fnd-rows').innerHTML = fltTypeRow()   // 2026-12-07(사용자 지정): 필터 = 필터만 — 검색 칸 · 카테고리 · 세부 분류 줄 뺌(카테고리는 햄버거 메뉴 콘텐츠 ›)
     + fRow('정렬', SORTS.map(t => one(`data-fso="${t}"`, t, DC.sort === t)).join(''))
     + fltRows(true);
   b.scrollTop = y;
@@ -4936,6 +5013,7 @@ function render() {
     return;
   }
   const page = ROUTES[p] ? p : 'guest';
+  mnavClose();   // 2026-12-07: 전체 메뉴에서 화면을 고르면 메뉴는 닫힘
   closeFinder();   // 2026-12-07: 모바일 찾기 화면은 화면이 바뀌면 닫힘(아래 메뉴 「찾기」는 콘텐츠 목록을 그린 뒤 다시 엶)
   if (page !== 'building') { buildT.forEach(clearTimeout); buildT = []; }
   if (['home', 'myclass', 'onboard', 'mycareer', 'building', 'profile', 'settings', 'dashboard', 'myskills', 'mycourses', 'purchases', 'order'].includes(page)) S.auth = true;

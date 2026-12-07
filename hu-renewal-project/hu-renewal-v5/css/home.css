@@ -5580,10 +5580,125 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .sec-h:has(+ .rail){margin-bottom:10px}
 }
 /* 2026-12-07(사용자 지정 — 모바일 767 이하만, 태블릿 · PC는 그대로): 가로로 넘기는 카드 목록 = 화면 가로 끝까지
-   ① 맞춤 커리어 추천 상자 · 콘텐츠 「이번 주 인기 콘텐츠」 상자(.sec.forme .fm-box) = 양옆 공통 여백(16) 없이 화면 가로 꽉(모서리 0)
-   ② 홈 · 콘텐츠 섹션의 가로 목록(.rail-track)과 상자 안 가로 목록 = 넘길 때 화면 끝까지 밀려 나감 — 전에는 화면 끝 8 안쪽에서 잘려(목록 바깥 여백 8)
+   ① 맞춤 커리어 추천 상자 · 콘텐츠 「이번 주 인기 콘텐츠」 상자(.sec.forme .fm-box) = 처음엔 화면 가로 꽉(모서리 0)으로 했다가 같은 날 사용자 지정으로 다시 상자(양옆 16 · 모서리 16)로 되돌림
+      — 상자 안 가로 목록은 넘길 때 상자 왼쪽 · 오른쪽 끝까지 밀려 나감(전에는 상자 끝 8 안쪽에서 잘림), 첫 카드는 상자 안 16 선에서 시작
+   ② 홈 · 콘텐츠 섹션의 가로 목록(.rail-track) = 넘길 때 화면 끝까지 밀려 나감 — 전에는 화면 끝 8 안쪽에서 잘려(목록 바깥 여백 8)
       왼쪽 · 오른쪽 카드가 잘린 채 보였음. 첫 카드는 그대로 16 선에서 시작(목록 안 여백 16 · 자석 정렬 16), 카드 크기 그대로 */
 @media (max-width:767px){
-  #view>.sec.forme>.fm-box{margin-inline:-16px;border-radius:0}
   #view>.sec>.rail>.rail-track,#view>.sec.forme>.fm-box>.rail>.rail-track{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+}
+/* 2026-12-07(사용자 지정 — 모바일 · 태블릿 세로만, 모바일 가로 · 태블릿 가로 · PC는 그대로): 아래 메뉴(모바일) · 왼쪽 메뉴(태블릿 세로) 없앰 →
+   위쪽 바 왼쪽 햄버거(.tmenu) 하나로 모든 화면에 감. 누르면 화면 전체 메뉴 = 「글로벌 메뉴」(.mnav, 글자 모두 16) — 콘텐츠 오른쪽 › = 오른쪽 칸 카테고리 세로 목록 */
+.tmenu,.mnav{display:none}
+@media (max-width:767px),(max-width:1199px) and (orientation:portrait){
+  body .lnb{display:none}
+  .tmenu{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
+  .tmenu svg{width:24px;height:24px}
+  .tmenu:active{background:var(--fill)}
+  .tmenu-dot{position:absolute;top:9px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--heart);box-shadow:0 0 0 2px var(--bg-surface);pointer-events:none}
+  .tmenu-dot[hidden]{display:none}
+  body.gx-page .top .tmenu{color:#fff}
+  body.gx-page .top .tmenu-dot{box-shadow:0 0 0 2px #17171A}
+  /* 전체 메뉴 = 화면 전체(어두운 막 없음), 왼쪽에서 밀려 들어옴 */
+  .mnav{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);background:var(--bg-surface);color:var(--ink);transform:translateX(-100%);transition:transform .28s cubic-bezier(.22,.9,.25,1)}
+  .mnav[hidden]{display:none}
+  .mnav.on{transform:none}
+  html:has(body.mnav-open),body.mnav-open{overflow:hidden}
+  .mn-h{flex:none;display:flex;align-items:center;justify-content:space-between;height:var(--top);padding:0 6px 0 16px;border-bottom:var(--border-1) solid var(--line)}
+  .mn-brand{display:flex;align-items:center;height:44px}
+  .mn-brand svg{display:block;width:auto;height:22px}
+  .mn-brand .lg-m{fill:#FF0019}
+  .mn-x{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+  .mn-x svg{width:24px;height:24px}
+  .mn-x:active{background:var(--fill)}
+  .mn-pf{flex:none;display:flex;align-items:center;gap:12px;margin:16px 16px 8px;padding:14px 12px 14px 16px;border-radius:16px;background:var(--fill);color:var(--ink);text-decoration:none}
+  .mn-pf:active{background:var(--bg-muted,var(--fill))}
+  .mn-av{position:relative;flex:none;width:44px;height:44px}
+  .mn-av img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+  .mn-dot{position:absolute;top:0;right:0;width:10px;height:10px;border-radius:50%;background:var(--heart);box-shadow:0 0 0 2px var(--fill)}
+  .mn-pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .mn-pt b{font-size:16px;font-weight:var(--font-bold);line-height:1.4}
+  .mn-pt small{font-size:16px;line-height:1.45;color:var(--typography-black-60);word-break:keep-all}   /* 글로벌 메뉴 글자 = 모두 16(2026-12-07 사용자 지정) */
+  .mn-pf>svg{flex:none;width:20px;height:20px;color:var(--typography-black-45)}
+  .mn-cols{flex:1;min-height:0;display:flex}
+  .mn-l{flex:0 0 100%;min-width:0;display:flex;flex-direction:column;gap:2px;padding:4px 8px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;transition:flex-basis .26s cubic-bezier(.22,.9,.25,1)}
+  .mnav.sub .mn-l{flex-basis:172px}
+  .mn-i{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 12px;border-radius:12px;color:var(--ink);font-size:16px;font-weight:var(--font-medium);text-decoration:none}
+  .mn-i.mn-s{color:var(--typography-black-80)}
+  .mn-i:not(.mn-ct):active,.mn-ct>a:active{background:var(--fill)}
+  .mn-i.on{background:var(--fill);font-weight:var(--font-bold)}
+  .mn-i .ni{position:relative;flex:none;display:flex;width:24px;height:24px}
+  .mn-i .ni svg{display:block;width:24px;height:24px}
+  .mn-i .ni .f{display:none}
+  .mn-i.on .ni .l{display:none}
+  .mn-i.on .ni .f{display:block;opacity:1;transform:none}   /* 지금 화면 = 채운 아이콘(왼쪽 메뉴와 같음 — 콘텐츠는 초록) */
+  .mn-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mn-o{flex:none;display:flex;color:var(--typography-black-45)}
+  .mn-o svg{width:16px;height:16px}
+  .mn-l hr{flex:none;margin:8px 12px;border:0;border-top:var(--border-1) solid var(--line)}
+  .mn-g{flex:none;margin:6px 12px 2px;font-size:16px;line-height:1.4;font-weight:var(--font-medium);color:var(--typography-black-45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* HU+ 구독 서비스 */
+  .mn-i .hp-logo{width:24px;height:24px;border-radius:7px}
+  .mn-i .hp-logo svg{width:13px;height:14px}
+  .mn-i>.ni>svg{position:static}
+  .mn-ct{gap:0;padding:0}
+  .mn-ct>a{flex:1;min-width:0;align-self:stretch;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:12px;color:inherit;text-decoration:none}
+  .mn-sub{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:4px;padding:0;border:0;border-radius:10px;background:none;color:var(--typography-black-45);cursor:pointer}
+  .mn-sub svg{width:20px;height:20px;transition:transform .22s}
+  .mn-sub:active{background:var(--bg-surface)}
+  .mnav.sub .mn-ct{background:var(--fill)}   /* 카테고리를 연 동안 콘텐츠 줄 = 옅은 면 */
+  .mnav.sub .mn-sub{color:var(--ink)}
+  .mnav.sub .mn-sub svg{transform:rotate(180deg)}
+  /* 오른쪽 칸 = 콘텐츠 카테고리 세로 목록(알약 · 칩 없이 글자 줄만) */
+  .mn-r{display:none;flex:1;min-width:0;flex-direction:column;gap:2px;padding:4px 8px calc(24px + env(safe-area-inset-bottom,0px));border-left:var(--border-1) solid var(--line);overflow-y:auto;overscroll-behavior:contain}
+  .mnav.sub .mn-r{display:flex;animation:mnIn .24s ease}
+  .mn-c{flex:none;display:flex;align-items:center;min-height:48px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:var(--font-medium);text-align:left;cursor:pointer}
+  .mn-c:active{background:var(--fill)}
+  .mn-c.on{background:var(--fill);font-weight:var(--font-bold)}
+}
+@media (min-width:768px) and (max-width:1199px) and (orientation:portrait){
+  /* 태블릿 세로: 왼쪽 메뉴 칸(84) 없앰 — 격자 첫 칸을 0으로(칸 순서는 그대로), 위쪽 바 = 햄버거 · 로고 · 검색 칸 · 오른쪽 */
+  :root{--lnb:0px}
+  body .lnb{display:block;visibility:hidden;width:0;min-width:0;padding:0;border:0;overflow:hidden}
+  .top,body.gx-page .top{grid-template-columns:auto auto minmax(0,1fr) auto;column-gap:12px;padding-left:12px}
+  .top .tsearch{max-width:640px;justify-self:center;width:100%}
+  .mnav.sub .mn-l{flex-basis:280px}
+  .mn-pf{margin:20px 24px 8px}
+  .mn-l,.mn-r{padding-left:16px;padding-right:16px}
+  .mn-h{padding:0 12px 0 24px}
+  .top .tright .tplus,.top .tright>a.pc{display:none}   /* HU Plus · 기업교육 = 햄버거 메뉴 안으로(태블릿 가로부터는 위쪽 바 그대로) */
+}
+@keyframes mnIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+/* 모바일: 아래 메뉴 자리 없앰(--tab 0 — 본문 아래 여백 · 토스트 · 아래 고정 버튼이 화면 끝 기준으로), 바로 가기(프로토타입 도구)는 오른쪽 아래 떠 있는 동그라미.
+   위쪽 바 = 햄버거 · 로고 … 검색. 아래로 내리면 바(바탕 · 로고)는 위로 올라가고 햄버거 · 검색만 그 자리에 유리처럼 떠 있음(뒤가 흐리게 비침), 위로 올리면 바가 내려와 붙음 */
+@media (max-width:767px){
+  :root{--tab:0px}
+  .dn-tab{display:grid;place-items:center;left:auto;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:40px;height:40px;padding:0;border-radius:50%}
+  .dn-tab span{display:none}
+  .dn-tab svg{display:block;width:20px;height:20px}
+  .dn{bottom:calc(env(safe-area-inset-bottom,0px) + 62px)}
+  .top{gap:2px;padding:0 6px}
+  .top .tright{gap:0}
+  .top .brand{margin-left:2px}
+  .top .tm[data-msearch]{border-radius:50%}
+  .top,.top .tmenu,.top .tm[data-msearch],.top .brand{transition:transform .32s cubic-bezier(.22,.9,.25,1),opacity .2s,background-color .25s,box-shadow .25s}
+  body.top-hide .top{transform:translateY(calc(var(--top) * -1))}
+  body.top-hide .top .brand{opacity:0}
+  body.top-hide .top .tmenu{transform:translate(4px,calc(var(--top) + 4px))}   /* 떠 있을 때 화면 끝에서 10 안쪽 */
+  body.top-hide .top .tm[data-msearch]{transform:translate(-4px,calc(var(--top) + 4px))}
+  body.top-hide .top .tmenu,body.top-hide .top .tm[data-msearch]{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);
+    box-shadow:0 0 0 var(--border-1) rgba(17,17,26,.08),0 6px 20px rgba(17,17,26,.12)}
+  [data-theme='dark'] body.top-hide .top .tmenu,[data-theme='dark'] body.top-hide .top .tm[data-msearch]{background:rgba(36,37,41,.6);box-shadow:0 0 0 var(--border-1) rgba(255,255,255,.12),0 6px 20px rgba(0,0,0,.35)}
+  body.top-hide .top .tmenu-dot{box-shadow:none}
+  /* 홈 묶음 사이: 선 위아래 32 → 24로 좁혀 일정하게(갤럭시 ↔ 추천 상자 ↔ 첫 섹션 24, 섹션 ↔ 섹션 = 24 · 선 · 24) */
+  body[data-page="home"] #view>.sec,body[data-page="guest"] #view>.sec{padding-top:var(--spacing-6);padding-bottom:var(--spacing-6)}
+  body[data-page="home"] #view>.sec.forme,body[data-page="guest"] #view>.sec.forme{padding-top:0;padding-bottom:0}
+  body[data-page="home"] #view>.sec:first-child,body[data-page="guest"] #view>.sec:first-child{padding-top:0}   /* 갤럭시 바로 아래 첫 묶음도 24(갤럭시 아래 24 + 0) */
+}
+/* 2026-12-07(사용자 지정 — 모바일): 콘텐츠 목록 제목 = 고른 카테고리 이름(20 볼드) + 그 아래 개수 「453개 콘텐츠」(14 회색). 전체면 지금처럼 「7,368개 콘텐츠」.
+   태블릿 · PC는 카테고리 줄(알약)에 고른 것이 보여 이름은 숨김 */
+.mh-cat{display:none}
+@media (max-width:767px){
+  .mh h1.has-cat{font-size:14px;font-weight:var(--font-regular);line-height:1.45;color:var(--typography-black-60)}
+  .mh h1.has-cat b{font-weight:inherit}
+  .mh h1.has-cat .mh-cat{display:block;margin-bottom:2px;font-size:var(--fs-xl);font-weight:var(--font-bold);line-height:1.4;color:var(--ink)}
 }
