@@ -5624,7 +5624,7 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .mnav.sub .mn-l{flex-basis:172px;background:var(--fill)}   /* 카테고리를 연 동안 왼쪽 칸 = 회색 · 오른쪽 카테고리 칸 = 흰색(2026-12-07 사용자 지정) */
   .mnav.sub .mn-i:not(.mn-ct):not(.mn-me):active,.mnav.sub .mn-ct>a:active,.mnav.sub .mn-me>a:first-child:active{background:var(--bg-muted)}
   .mnav.sub .mn-dot{box-shadow:0 0 0 2px var(--fill)}
-  .mn-i{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:10px;color:var(--ink);font-size:14px;font-weight:var(--font-medium);text-decoration:none}
+  .mn-i{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:10px;color:var(--ink);font-size:16px;font-weight:var(--font-medium);text-decoration:none}
   .mn-i.mn-s{color:var(--typography-black-80)}
   .mn-i:not(.mn-ct):not(.mn-me):active,.mn-ct>a:active,.mn-me>a:first-child:active{background:var(--fill)}
   .mn-i.on{font-weight:var(--font-bold)}   /* 지금 화면 = 볼드 + 채운 아이콘(면 없음) */
@@ -5637,7 +5637,7 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .mn-o{flex:none;display:flex;color:var(--typography-black-45)}
   .mn-o svg{width:14px;height:14px}
   .mn-l hr{flex:none;margin:8px 12px;border:0;border-top:var(--border-1) solid var(--line)}
-  .mn-g{flex:none;margin:4px 12px 2px;font-size:14px;line-height:1.4;font-weight:var(--font-medium);color:var(--typography-black-45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* HU+ 구독 서비스 */
+  .mn-g{flex:none;margin:4px 12px 2px;font-size:16px;line-height:1.4;font-weight:var(--font-medium);color:var(--typography-black-45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* HU+ 구독 서비스 */
   .mn-i .hp-logo{width:20px;height:20px;border-radius:6px}
   .mn-i .hp-logo svg{width:11px;height:12px}
   .mn-i>.ni>svg{position:static}
@@ -5653,7 +5653,7 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .mn-r{position:relative}
   .mn-cg{flex:none;display:flex;flex-direction:column}
   .mn-cg+.mn-cg{margin-top:8px}
-  .mn-c,.mn-c2{flex:none;display:flex;align-items:center;gap:8px;width:100%;padding:0 12px;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+  .mn-c,.mn-c2{flex:none;display:flex;align-items:center;gap:8px;width:100%;padding:0 12px;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;font-size:16px;text-align:left;cursor:pointer}
   .mn-c>span,.mn-c2>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mn-c svg,.mn-c2 svg{flex:none;width:16px;height:16px;color:var(--ac-text,var(--ink))}   /* 고른 것 = 오른쪽 체크 */
   .mn-c{min-height:36px;font-weight:var(--font-bold)}   /* 1뎁스 = 볼드 */
@@ -5731,7 +5731,7 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .top .ac-box{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
   .top .ac-box .sp-rq{max-width:100%}
   html:has(.top .ac-box.on){overflow:hidden}
-  .fnd .fo{font-size:14px;font-weight:var(--font-regular);color:var(--ink)}
+  .fnd .fo{font-size:16px;font-weight:var(--font-regular);color:var(--ink)}
   .fnd .fo.on{font-weight:var(--font-bold)}
   body[data-page="contents"] #view .sec.list .card .cf .mt,body[data-page="contents"] #view .sec.list .card .cf .pr{font-size:16px}
   body[data-page="contents"] #view .sec.list .card .cf .mt svg{width:16px;height:16px}
@@ -5790,3 +5790,38 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .dt-top .pk-gx{width:32px;height:32px}
   .dt-top .pk-gx svg{width:16px;height:16px}
 }
+/* 2026-12-07(사용자 지정 — 모바일만, 태블릿 · PC 그대로 · 증명서 폭 방어만 태블릿까지)
+   ① 콘텐츠 목록: 제목(개수) ↔ 필터 버튼 52 → 24(인기 상자를 닫았거나 없을 때), 필터 버튼 44 → 40 · 아이콘 22 → 20, 오른쪽에 같은 크기 정렬 버튼(누르면 정렬 목록)
+   ② 마이클래스: 프로필 사진 88 → 64, 프로필 상자 위 여백 36 → 20(아래 20과 같게), 학습 현황 숫자 16 → 18 · 단위 14 → 16, 나의 학습 = 가로 캐러셀(다음 카드가 살짝 보이고 옆으로 넘김)
+   ③ 증명서 탭 · 증명서를 보고 돌아올 때 화면이 오른쪽으로 넓어져 잘리던 것 — 긴 과정명이 칸 폭을 밀던 것을 막음(말줄임)
+   ④ 설정: 회색 상자 → 상자 없이 화면 끝까지 닿는 선으로 구역만 나눔, 양옆 여백 16 → 24 */
+@media (max-width:1199px){
+  .fd>*{min-width:0}
+}
+@media (max-width:767px){
+  body[data-page="contents"] #view>.mh+.sec.list{margin-top:0;padding-top:16px}
+  .lhead{display:flex;align-items:center;gap:8px}
+  .fnd-btn{width:40px;height:40px;border-radius:10px}
+  .fnd-btn svg{width:20px;height:20px}
+  .fnd-so{position:relative;display:block}
+  .fnd-so .sdd-m{left:0;right:auto;width:168px}
+  #dash .prof-av{width:64px;height:64px}
+  #dash .fd-hero .prof{margin-top:0}
+  #dash .tiles.hs-tl>button b{font-size:18px}
+  #dash .tiles.hs-tl>button b small{font-size:16px}
+  #mcBox .mc-cards{display:flex;gap:12px;margin:0 -20px;padding:2px 20px 4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+  #mcBox .mc-cards::-webkit-scrollbar{display:none}
+  #mcBox .mc-cards>*{flex:0 0 78%;min-width:0;scroll-snap-align:start}
+  .msg.st{padding-left:8px;padding-right:8px}
+  .msg.st h2.pf-sub{margin:32px -24px 16px;padding:32px 24px 0;border-top:1px solid var(--line-board,#EEEFF1)}
+  .msg.st .st-nt,.msg.st .pf-grid.st-one{padding:0;border-radius:0;background:none}
+  .msg.st .st-nt+.st-nt{margin:24px -24px 0;padding:8px 24px 0;border-top:1px solid var(--line-board,#EEEFF1)}
+  .msg.st .st-nh,.msg.st .st-nr,.msg.st .st-qr{padding-left:0;padding-right:0}
+  .msg.st .st-nh{padding-top:0}
+  .msg.st .st-nr:hover{background:none}
+  .msg.st .st-qt{padding:0 0 14px}
+  .msg.st .pf-grid.st-one .pf-tile{min-height:0;padding:0}
+  .msg.st .pf-grid.st-one button:not(.on){box-shadow:inset 0 0 0 1px var(--line-outline)}   /* 흰 바탕이 되어 테마 버튼 테두리가 안 보이던 것 */
+}
+.fnd-so{display:none}
+@media (max-width:767px){ .fnd-so{display:block} }
