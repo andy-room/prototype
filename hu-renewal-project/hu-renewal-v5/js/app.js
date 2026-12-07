@@ -2064,7 +2064,7 @@ const whySub = k => `<span class="why">${esc(k)}</span> 스킬을 키워요`;   
 function forMeSec(used) {   // 로그인하면 생기는 나만의 구역 — 마이커리어(없으면 기본 커리어)에 맞춘 강의 8개
   const c = careerOf(S.careers[0] || '서비스 기획자'); if (!c) return '';
   const core = c.pool.slice(0, 5), list = recFor(core, 8, used);   // 커리어 핵심 스킬을 번갈아 돌며 고름
-  return `<section class="sec forme"><div class="fm-box"><div class="sec-h"><div class="fm-h"><img class="fm-av" src="${AV}" alt="${NAME} 프로필"><div><h2>${NAME}님의 맞춤 커리어 <b>${esc(c.k)}</b>${josa(c.k, '으로', '로')} 추천드려요</h2><p>${esc(c.k)}의 핵심 스킬 ${core.slice(0, 3).map(esc).join(' · ')}${josa(core[2], '을', '를')} 키우는 강의를 골랐어요</p></div></div>
+  return `<section class="sec forme"><div class="fm-box"><div class="sec-h"><div class="fm-h"><img class="fm-av" src="${AV}" alt="${NAME} 프로필"><div><h2>${NAME}님의 맞춤 커리어<span class="fm-ck"> <b>${esc(c.k)}</b>${josa(c.k, '으로', '로')}</span><span class="fm-ck-mo">로</span> 추천드려요</h2><p>${esc(c.k)}의 핵심 스킬 ${core.slice(0, 3).map(esc).join(' · ')}${josa(core[2], '을', '를')} 키우는 강의를 골랐어요</p></div></div>
     <div class="sec-r"><span class="rail-nav"><button data-rail="-1" aria-label="이전">${I.left}</button><button data-rail="1" aria-label="다음">${I.right}</button></span></div></div>${rail(list.map(r => card(r.c, { sub: whySub(r.why) })))}</div></section>`;
 }
 // 온보딩에서 '나중에 하기'로 커리어 없이 들어온 홈 — 맞춤 큐레이션 자리에 "커리어를 정하면 여기에 추천이 떠요" 문구 + [커리어 선택하기](빈 카드는 없음) → 온보딩 커리어 고르기(사용자 지정)

@@ -5550,3 +5550,23 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .sec-all>span{display:none}
   .sec-all>svg,.fd-sk-all svg,.sr-more svg{display:block;width:20px;height:20px}
 }
+/* 2026-12-07(사용자 지정 — 모바일 767 이하만, 태블릿 · PC는 그대로)
+   ① 홈 맞춤 커리어 추천 상자 제목 = 커리어 이름 뺌: 「김휴넷님의 맞춤 커리어로 추천드려요」(PC · 태블릿은 「… 맞춤 커리어 서비스 기획자로 추천드려요」 그대로)
+   ② 콘텐츠 카드 안 여백 = PC와 같게(카드 6 · 글 칸 12 10 10) — 전에는 0이라 누르거나 마우스를 올린 면 · 선이 썸네일 · 글에 딱 붙었음.
+      보이는 썸네일 사이는 그대로 16(가로 목록 카드 간격 16 → 4), 1열 목록 위아래도 그대로(24 → 12 + 카드 안 6 · 6).
+      누르거나 올렸을 때 = PC처럼 옅은 회색 면만(선 · 그림자 없음 — 터치 기기는 누른 뒤 남는 hover가 선 + 그림자였음), 추천 상자 안 카드는 옅은 흰 면
+   ③ 섹션 제목 ↔ 설명 행간 좁힘(홈 · 콘텐츠 · 프리미엄 등 모든 섹션 머리): 제목 줄 높이 1.6 → 1.4, 설명 1.6 → 1.45, 사이 4 → 2 */
+.fm-ck-mo{display:none}
+@media (max-width:767px){
+  .fm-ck{display:none}
+  .fm-ck-mo{display:inline}
+  .card{padding:6px}
+  .card .cb,.fm-box .card .cb{padding:var(--spacing-3) 10px 10px}
+  .rail-track:has(> .card){--gap:var(--spacing-1)}
+  .sec .cards:not(.icons):not(:has(> .ic-card)){gap:12px}
+  .card:hover,.card:not(.on):active{background:var(--nf6f6f8);box-shadow:none}
+  .forme .fm-box .card:hover,.forme .fm-box .card:not(.on):active{background:rgba(255,255,255,.38);box-shadow:none}
+  [data-theme='dark'] .forme .fm-box .card:hover,[data-theme='dark'] .forme .fm-box .card:not(.on):active{background:transparent}
+  .sec-h h2{line-height:1.4}
+  .sec-h p{margin-top:2px;line-height:1.45}
+}
