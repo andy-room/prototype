@@ -5402,3 +5402,12 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .hp-more svg{width:18px;height:18px}
   .hp-c h3{font-size:15px;line-height:1.45}
 }
+/* 2026-12-07(사용자 지정 — 모바일 로그인): 모바일(767 이하) 로그인 · 가입 · 휴넷 아이디 전환 · 비밀번호 재설정 · 계정 찾기 · 온보딩 · 마이커리어(.au)는
+   위 갤럭시 안내 그림(로고 · 표어 · 움직이는 갤럭시 · 별 배경)을 빼고 PC 오른쪽 영역(.au-main)만 — 갤럭시 만들기(#building) 화면은 그대로
+   · 뒤로 가기 있는 단계 = 위 16(앱 머리 자리) · 방법 고르기 · 온보딩 · 전환 완료 = 화면 가운데 · 마이커리어 = 위 40(검색하면 높이가 바뀌어 위에 붙임) */
+@media (max-width:767px){
+  .au-side{display:none}
+  .au-main{padding:40px 16px 64px}
+  .au-main:has(.lg-back){padding-top:16px}
+  .au-main:has(.lg-pick,.au-ben):not(:has(.lg-back)){align-items:center}
+}
