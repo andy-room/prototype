@@ -4,6 +4,7 @@
 
 /* ---------- 아이콘 (선 아이콘) ---------- */
 const ic = (d, w = 20) => `<svg class="ic" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const DN_ICO = ic('<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>', 22);   // 다이렉트 네비 열기 아이콘(모바일 아래 메뉴 오른쪽 구석 · 메뉴 없는 화면은 떠 있는 동그라미)
 const I = {
   check: ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 16),
   home: ic('<path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/>'),
@@ -879,7 +880,8 @@ function renderChrome(page) {
   // 64차: 홈을 빼고(로고가 홈) 맨 위에 '갤럭시'(#galaxy — 콘텐츠 칸을 스킬 갤럭시로 채운 화면). 마이클래스는 왼쪽 메뉴에서 빼고(맨 위 프로필이 마이클래스) 모바일 아래 메뉴에만(.mo)
   const nav = [['galaxy', '#galaxy', 'orbit', '스킬갤럭시'], ['contents', '#contents', 'play', '콘텐츠'], ['myclass', authed ? '#myclass' : '#login', 'myclass', '마이클래스'], ['premium', '#premium', 'premium', '프리미엄']];
   document.getElementById('lnb').innerHTML = `<div class="lp on ${lpCur() ? 'cur' : ''}"><button class="lp-btn" id="lpBtn" aria-label="${authed ? '마이클래스' : '로그인'}"><img class="lp-av" src="${authed ? AV : AV_DEF}" alt=""><span>${authed ? '마이클래스' : '로그인'}</span></button>${authed ? `<button type="button" class="lp-nt nbadge" data-panel="noti" aria-label="안 읽은 알림 보기" title="안 읽은 알림" ${unread() ? '' : 'hidden'}>${unread()}</button>` : ''}</div>` + nav.map(([k, h, icn, l], i) => { const d = NAVDOM[k]; return `<a href="${h}" class="${on === k ? 'on' : ''} ${k === 'premium' ? 'pc' : k === 'myclass' ? 'mo' : ''}" ${d ? `data-dom="${d}"` : ''}>${d ? navSym(d) : navIco(icn)}<span>${l}</span></a>`; }).join('') + (authed ? `<a class="pc lnb-set ${page === 'settings' ? 'on' : ''}" href="#settings" data-panel="set">${navIco('gear')}<span>설정</span></a>` : '')   // 2026-12-04 사용자 지정: 알림 = 프로필 사진 오른쪽 아래 작은 종(.lp-nt), 설정 = 맨 아래 고객행복센터 바로 위   // 104차: 알림 · 설정은 로그인한 뒤에만
-    + `<a class="pc lnb-cs" href="https://www.hunet.co.kr/CustomerCenter/Index" target="_blank" rel="noopener noreferrer" title="고객행복센터(새 창)">${navIco('cs')}<span>고객<br>행복센터</span></a>`;   // 108차: 맨 아래 고정 고객행복센터
+    + `<a class="pc lnb-cs" href="https://www.hunet.co.kr/CustomerCenter/Index" target="_blank" rel="noopener noreferrer" title="고객행복센터(새 창)">${navIco('cs')}<span>고객<br>행복센터</span></a>`   // 108차: 맨 아래 고정 고객행복센터
+    + `<button type="button" class="lnb-dn" data-dnopen aria-label="바로 가기 열기" title="바로 가기" aria-expanded="${document.getElementById('dn')?.classList.contains('show') ? 'true' : 'false'}">${DN_ICO}</button>`;   // 2026-12-07(사용자 지정): 모바일 아래 메뉴 오른쪽 구석 = 다이렉트 네비 열기(모바일에서만 보임)
   document.querySelectorAll('.lnb [data-panel]').forEach(a => a.onclick = e => { e.preventDefault(); openPanel(a.dataset.panel); });
   if (page === 'galaxy' && vp() !== 'mo') {   // 71차: 갤럭시 화면에서는 왼쪽 메뉴 뒤에도 갤럭시와 같은 흘러가는 별(밀도는 넓이에 맞춰, 큰 구 윤곽선 없이) — 메뉴까지 갤럭시의 한 영역처럼
     const lnb = document.getElementById('lnb'); lnb.insertAdjacentHTML('afterbegin', '<canvas class="au-sky lnb-sky" aria-hidden="true"></canvas>');
@@ -5536,6 +5538,8 @@ function dnList() {
   dn.querySelectorAll('[data-dng]').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.dng === dnG)));
   dn.querySelector('.dn-l').innerHTML = DNI.map((it, i) => it.gi !== dnG ? '' : `<button type="button" data-dni="${i}"${i === dnCur ? ' class="on" aria-current="true"' : ''}><span>${it.k + 1}</span>${it.n}</button>`).join('');
   const c = dn.querySelector('.dn-n'); if (c) c.textContent = dnCur < 0 ? '' : `${dnCur + 1} / ${DNI.length}`;
+  const gl = dn.querySelector('.dn-g'), gs = gl.querySelector('[aria-selected="true"]'); if (gs && gl.scrollWidth > gl.clientWidth) gl.scrollLeft = Math.max(0, gs.offsetLeft - (gl.clientWidth - gs.offsetWidth) / 2);   // 2026-12-07: 모바일 묶음 줄 = 가로 스크롤, 고른 묶음을 가운데로
+  const ll = dn.querySelector('.dn-l'), lo = ll.querySelector('.on'); if (ll.scrollHeight > ll.clientHeight) { if (!lo) ll.scrollTop = 0; else if (lo.offsetTop < ll.scrollTop || lo.offsetTop + lo.offsetHeight > ll.scrollTop + ll.clientHeight) ll.scrollTop = Math.max(0, lo.offsetTop - 6); }   // 모바일 목록 = 세로 스크롤, 고른 항목이 보이게
 }
 function dnSync() {   // 지금 화면에 맞는 항목을 표시(눌러 연 항목이 아직 맞으면 그대로)
   if (!(dnCur >= 0 && (dnOn(DNI[dnCur]) || (dnCur === dnLast && Date.now() - dnAt < 3000)))) dnCur = DNI.findIndex(dnOn);   // 2026-12-06: 막 고른 씬은 3초 동안 그대로(모달 씬은 화면이 그려진 뒤 창이 늦게 떠서 그 사이 다른 씬으로 바뀌어 ←/→가 모달 씬을 건너뛰던 것)
@@ -5561,11 +5565,14 @@ function dnGo(i) {
     <button type="button" class="dn-x" data-dnx aria-label="바로 가기 닫기">${I.x}</button></div>
     <div class="dn-l" role="group" aria-label="화면"></div>`;
   document.body.appendChild(dn);
-  const tab = document.createElement('button'); tab.type = 'button'; tab.className = 'dn-tab'; tab.textContent = '바로 가기'; tab.setAttribute('aria-label', '바로 가기 열기');
+  const tab = document.createElement('button'); tab.type = 'button'; tab.className = 'dn-tab'; tab.innerHTML = `${DN_ICO}<span>바로 가기</span>`; tab.setAttribute('aria-label', '바로 가기 열기');
   document.body.appendChild(tab);
   const shown = () => dn.classList.contains('show');
-  const show = on => { dn.classList.toggle('show', on); tab.setAttribute('aria-expanded', String(on)); if (on) dnSync(); };
+  const show = on => { dn.classList.toggle('show', on); tab.setAttribute('aria-expanded', String(on)); document.querySelectorAll('[data-dnopen]').forEach(b => b.setAttribute('aria-expanded', String(on))); if (on) dnSync(); };
   tab.onclick = () => { if (shown()) armed = false; show(!shown()); };
+  document.addEventListener('click', e => { if (!e.target.closest('[data-dnopen]')) return; e.preventDefault(); if (shown()) armed = false; show(!shown()); });   // 2026-12-07: 모바일 아래 메뉴 오른쪽 구석 아이콘(renderChrome이 다시 그려도 되게 위임)
+  const MO = () => innerWidth <= 767;
+  addEventListener('pointerdown', e => { if (!shown() || !MO() || dn.contains(e.target) || e.target.closest('[data-dnopen], .dn-tab')) return; show(false); }, true);   // 모바일: 바깥을 누르면 닫힘(PC에서 마우스가 벗어나면 닫히는 것과 같은 역할)
   dn.onclick = e => {
     const b = e.target.closest('[data-dni]'); if (b) return dnGo(+b.dataset.dni);
     const g = e.target.closest('[data-dng]'); if (g) { dnG = +g.dataset.dng; return dnList(); }
@@ -5577,6 +5584,7 @@ function dnGo(i) {
   const DN_EDGE = 80;
   let downT = null, armed = true;
   addEventListener('mousemove', e => {
+    if (MO() || e.sourceCapabilities?.firesTouchEvents) return;   // 2026-12-07: 모바일 폭 · 터치에서 생긴 마우스 이벤트는 무시(모바일은 아래 메뉴 아이콘으로만 엶)
     const r = dn.getBoundingClientRect(), edge = e.clientY >= innerHeight - DN_EDGE && e.clientX >= r.left && e.clientX <= r.right;   // 2026-12-05(사용자 지정): 아래 80px 중에서도 가운데 바로 가기 막대 가로폭 안에 마우스가 올 때만 열림
     if (shown()) {
       if (dn.contains(e.target) || edge) { clearTimeout(downT); downT = null; }
