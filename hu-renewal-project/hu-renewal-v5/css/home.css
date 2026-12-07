@@ -5751,5 +5751,22 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
 /* 2026-12-07(사용자 지정 — 태블릿 세로만): 콘텐츠 정보 패널(오른쪽에서 들어오는 시트) = 위아래 꽉. 어두운 막이 위쪽 바까지 덮어 위쪽 바를 쓸 수 없으니
    위쪽 바 아래에서 시작하던 것을 화면 맨 위부터(태블릿 가로 · PC · 모바일은 그대로) */
 @media (min-width:768px) and (max-width:1199px) and (orientation:portrait){
-  .peek{top:0;padding-top:env(safe-area-inset-top,0px)}
+  .peek{top:calc(12px + env(safe-area-inset-top,0px))}   /* 위 여백 = 아래 · 오른쪽 여백 12와 같게(맨 위에 붙이지 않음 — 2026-12-07 사용자 지정) */
+}
+/* 2026-12-07(사용자 지정 — 태블릿 가로 · 세로 · 모바일, PC는 그대로): 정보 패널 머리 「스킬갤럭시에서 보기」가 머리를 너무 차지 → 작게
+   태블릿 = 40 · 아이콘 18 → 32 · 아이콘 16(PC와 같은 크기), 모바일 아이콘 버튼 = 40 · 아이콘 20 → 32 · 아이콘 16 */
+@media (max-width:1199px){
+  .peek .pk-h .pk-gx{height:32px;padding:0 12px 0 10px;gap:6px}
+  .peek .pk-h .pk-gx svg{width:16px;height:16px}
+}
+@media (max-width:767px){
+  .peek .pk-h .pk-gx{width:32px;height:32px;padding:0;gap:0}
+}
+/* 2026-12-07(사용자 지정 — 전체): 크게 보기(상세) 위 「패널로 줄이기」 = 글자 버튼 → 아이콘만(정보 패널 머리 크게 보기 아이콘과 같은 꼴, 옆 스킬갤럭시에서 보기와 같은 높이 40 정사각) */
+.btn.ic-only{width:40px;padding:0;gap:0;justify-content:center}
+.btn.ic-only svg{width:18px;height:18px}
+/* 2026-12-07(사용자 지정 — 태블릿 가로 · 세로만, 모바일 · PC 그대로): 정보 패널 오른쪽 위 크게 보기 · 닫기(X)(· 이전) 버튼 한 단계 작게 40 → 32(PC와 같은 크기, 아이콘 16 그대로) */
+@media (min-width:768px) and (max-width:1199px){
+  .peek .pk-nav{width:32px;height:32px}
+  .peek .pk-nav svg{width:16px;height:16px}
 }
