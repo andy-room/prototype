@@ -971,8 +971,8 @@ function mnavHTML() {
         ${PLUS.map(p => row(false, p.url, `<span class="hp-logo">${HUNET_MARK}</span>`, p.name, `mn-s mn-hp hp-${p.k}`, `<span class="mn-o">${I.out}</span>`, `target="_blank" rel="noopener noreferrer" title="${p.name}(새 창)"`)).join('')}
         <hr>
         ${row(false, 'javascript:void 0', `<span class="ni">${I.biz}</span>`, '기업교육', 'mn-s', `<span class="mn-o">${I.out}</span>`)}
-        ${row(false, 'https://www.hunet.co.kr/CustomerCenter/Index', navIco('cs'), '고객센터', 'mn-s', `<span class="mn-o">${I.out}</span>`, 'target="_blank" rel="noopener noreferrer" title="고객센터(새 창)"')}
-        ${a ? row(page === 'settings', '#settings', navIco('gear'), '설정', 'mn-s') : ''}
+        <div class="mn-end">${a ? row(page === 'settings', '#settings', navIco('gear'), '설정', 'mn-s') : ''}
+        ${row(false, 'https://www.hunet.co.kr/CustomerCenter/Index', navIco('cs'), '고객센터', 'mn-s', `<span class="mn-o">${I.out}</span>`, 'target="_blank" rel="noopener noreferrer" title="고객센터(새 창)"')}</div>   <!-- 2026-12-07(사용자 지정): 설정 → 고객센터 순서로 왼쪽 칸 맨 아래 -->
       </nav>
       <div class="mn-r" id="mnCat" role="group" aria-label="콘텐츠 카테고리">${CATS.map(c => {   // 2026-12-07(사용자 지정): 1뎁스 아래 2뎁스(세부 분류)까지 모두 — 둘 다 누르면 그 카테고리 콘텐츠 목록으로
         const ct = page === 'contents' && S.cat === c, on = ct && S.cat2 === '전체', subs = SUBS[c] ? SUBS[c].o : [];
@@ -1185,13 +1185,13 @@ document.addEventListener('click', e => {   // 108차: 마이 스킬 목록 ↔ 
   S.mcTab = '증명서'; S.cvT = 'pdf'; S.cvPg = 1; S.dov = false; go('mycourses');   // 2026-12-04(사용자 지정): 받은 증명서 → 나의 학습 전체 증명서 목록(수강확인서)
 });   // 107차: 상세 화면 오른쪽 위 '갤럭시에서 보기'
 document.addEventListener('click', e => {   // 프로필 줄 오른쪽 아이콘: 기본 정보 = 회원정보 '기본 정보' 탭, 설정 = 설정 화면
-  if (e.target.closest('[data-goinfo]')) { S.pfTab = 'info'; S.pfEdit = null; S.dov = false; return go('profile'); }
-  if (e.target.closest('[data-goset]')) { S.dov = false; return go('settings'); }
+  if (e.target.closest('[data-goinfo]')) { S.pfTab = 'info'; S.pfEdit = null; S.dov = false; S.mcFrom = 'profile'; return go('profile'); }   // 2026-12-07(사용자 지정): 마이클래스에서 들어오면 위에 「‹ 마이클래스」(구매내역과 같게)
+  if (e.target.closest('[data-goset]')) { S.dov = false; S.mcFrom = 'settings'; return go('settings'); }
   if (e.target.closest('[data-gobuy]')) { S.dov = false; return go('purchases'); }   // 2026-12-06: 구매내역 = 마이클래스 프로필 상자 아이콘(기본 정보 · 구매내역 · 설정)
 });
 document.addEventListener('click', e => {   // 106차: 마이클래스 이름 아래 멤버십 칩 → 회원정보 '멤버십 · 구독' 탭
   if (!e.target.closest('[data-goms]')) return;
-  S.pfTab = 'ms'; S.pfEdit = null; S.dov = false; go('profile');
+  S.pfTab = 'ms'; S.pfEdit = null; S.dov = false; S.mcFrom = 'profile'; go('profile');
 });
 document.addEventListener('click', e => {
   if (current[0] !== 'noti' || current[1]) return;
@@ -4097,7 +4097,7 @@ function evPopOpen() {
   o.querySelectorAll('[data-evgo]').forEach(b => b.onclick = () => { if (moved) { moved = false; return; } const x = EVP_SL[+b.dataset.evgo]; close(); toast(`${x.t} 페이지는 준비 중이에요`); });
   document.addEventListener('keydown', key, true); o.querySelector('.evp').focus(); go(0);
 }
-function renderAll() { const [page, arg] = current; document.body.classList.toggle('gx-page', page === 'galaxy'); document.body.dataset.page = page; renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); ROUTES[page](arg); mountGalaxy(page === 'home' || page === 'guest' || page === 'galaxy'); const resumed = page === 'galaxy' && gxResume(); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone && !resumed); gxCold(page === 'galaxy' && !S.auth); gxRzSync(); gxBackBtn(); gxTheme(); ftShow(page); evPop(page); }   // 72차: 이용 안내가 떠 있는 동안에도 오른쪽 '처음 오셨나요?' 패널
+function renderAll() { const [page, arg] = current; if (S.mcFrom && S.mcFrom !== page) S.mcFrom = null;   /* 마이클래스에서 들어온 회원정보 · 설정 = 다른 화면으로 가면 「‹ 마이클래스」 없앰 */ document.body.classList.toggle('gx-page', page === 'galaxy'); document.body.dataset.page = page; renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); ROUTES[page](arg); mountGalaxy(page === 'home' || page === 'guest' || page === 'galaxy'); const resumed = page === 'galaxy' && gxResume(); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone && !resumed); gxCold(page === 'galaxy' && !S.auth); gxRzSync(); gxBackBtn(); gxTheme(); ftShow(page); evPop(page); }   // 72차: 이용 안내가 떠 있는 동안에도 오른쪽 '처음 오셨나요?' 패널
 /* 64차: 갤럭시 화면(#galaxy) — 홈 맨 위와 같은 스킬 갤럭시(iframe 그대로, 탐색 위치 유지)를 콘텐츠 칸 높이만큼 채움. 아래 추천 목록 없음 */
 function renderGalaxyPage() { view.innerHTML = ''; }
 /* 66차: 마이 대시보드 화면(#dashboard, 왼쪽 맨 위 프로필) — 마이 대시보드를 콘텐츠 칸까지 크게 펼친 모양(크게 보기와 같은 화면). 다른 메뉴로 가면 원래 대시보드로 돌아감.
@@ -4681,7 +4681,7 @@ function renderProfile(arg) {
     <h2 class="pf-sub">계정</h2>
     <div class="pf-grid">${PF_ACC.map(([k, l, v]) => `<div class="pf-tile ro"><span class="pf-l">${l}</span>${k === 'pw' ? `<span class="pf-val sub">${v}</span>` : `<b class="pf-val">${v}</b>`}</div>`).join('')}</div>
     <div class="pf-out">${logoutBtn}<button class="pf-txt" data-pfout>회원 탈퇴</button></div>`;   // 109차: 설정 항목은 설정 화면(#settings)으로 옮김
-  view.innerHTML = `<article class="msg pf"><h1>회원정보</h1>
+  view.innerHTML = `<article class="msg pf">${mcBack('profile')}<h1>회원정보</h1>
     <nav class="pf-tabs" role="tablist"><button role="tab" class="${tab === 'info' ? 'on' : ''}" aria-selected="${tab === 'info'}" data-pftab="info">기본 정보</button><button role="tab" class="${tab === 'ms' ? 'on' : ''}" aria-selected="${tab === 'ms'}" data-pftab="ms">멤버십</button></nav>
     ${tab === 'ms' ? mbPage() : info}</article>`;
   pfBind();
@@ -4815,10 +4815,11 @@ function pfSettings() {
     <div class="st-nt st-q"><div class="st-qr"><div><b>이 기기에서 자동 로그인</b><small>${Q.auto ? '이 기기에서는 로그아웃하기 전까지 로그인 상태가 유지돼요. 다른 기기에는 적용되지 않아요.' : '이 기기에만 적용돼요. 켜 두면 로그아웃하기 전까지 다시 로그인하지 않아도 돼요.'}</small></div>${stSw('auto', '이 기기에서 자동 로그인', false, 'data-sta')}</div></div>
     <h2 class="pf-sub">화면</h2><div class="pf-grid st-one"><div class="pf-tile pf-pick"><span class="pf-l" id="stThmL">테마</span><div class="st-thm" role="radiogroup" aria-labelledby="stThmL">${ST_THM.map(([t, g]) => `<button type="button" class="${Q.theme === t ? 'on' : ''}" role="radio" aria-checked="${Q.theme === t}" data-thm="${t}">${g ? ic(g, 18) : ''}${t}</button>`).join('')}</div></div></div>`;
 }
+const mcBack = pg => S.mcFrom === pg ? `<a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a>` : '';   // 2026-12-07: 마이클래스 프로필 상자(기본 정보 · 멤버십 칩 · 설정)에서 들어왔을 때만
 function renderSettings() {   // 109차: 설정 = 별도 화면 — 알림 받기 · 화면(2026-12-04 학습 · 개인정보 없앰)
   if (!S.auth) return go('login');
   if (S.alAsk) { S.alAsk = false; requestAnimationFrame(autoAsk); }   // 다이렉트 네비 '자동 로그인 켜기 확인'
-  view.innerHTML = `<article class="msg pf st"><h1>설정</h1><p class="st-intro">알림 · 로그인 · 화면 설정을 바꿀 수 있어요. 회원정보는 <a class="pf-txt" href="#profile">회원정보</a>에서 바꿔요.</p>${pfSettings()}</article>`;
+  view.innerHTML = `<article class="msg pf st">${mcBack('settings')}<h1>설정</h1><p class="st-intro">알림 · 로그인 · 화면 설정을 바꿀 수 있어요. 회원정보는 <a class="pf-txt" href="#profile">회원정보</a>에서 바꿔요.</p>${pfSettings()}</article>`;
 }
 const pfRe = () => (current[0] === 'settings' ? renderSettings : renderProfile)();
 /* 「(완) 알림설정」 §4-3 · §4-4 · §6: 마케팅 정보 수신 동의 토글은 켤 때 · 끌 때 모두 확인 팝업 → [동의하기]/[끄기] 하면 바뀌고
