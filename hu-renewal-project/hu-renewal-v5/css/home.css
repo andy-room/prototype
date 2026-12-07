@@ -5411,3 +5411,60 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .au-main:has(.lg-back){padding-top:16px}
   .au-main:has(.lg-pick,.au-ben):not(:has(.lg-back)){align-items:center}
 }
+/* 2026-12-07(사용자 지정 — 모바일 2차) */
+/* ① 모바일 로그인 방법 고르기: 왼쪽 위 작은 로고(앱 위쪽 바 로고 자리 · 마크만, PC · 태블릿은 왼쪽 갤럭시에 로고가 있어 숨김) */
+.lg-brand{display:none}
+@media (max-width:767px){
+  .au-main{position:relative}
+  .lg-brand{position:absolute;top:18px;left:16px;display:flex;align-items:center;color:#000}
+  .lg-brand svg{display:block;width:auto;height:20px}
+  .lg-brand .lg-m{fill:#FF0019}
+  [data-theme='dark'] .lg-brand{color:#fff}
+}
+/* ② 모바일 토스트 = 아래에서 올라옴, 아래 메뉴 바로 위 12(사용자 지정 — 전에는 아래에서 136 위라 아래 메뉴와 68 떨어져 떠 있었음)
+      띄울 때 toast()가 아래쪽에 붙은 것(아래 메뉴 · 정보 패널 아래 버튼 · 모달 아래 버튼 · 키보드) 중 가장 높은 윗선을 재서 --tb로 넘김.
+      아무것도 없으면(로그인 등) 바닥에서 24(+ 홈 인디케이터 여백). z-index 96 = 정보 패널 시트(62) · 모달 위에서도 보이게 */
+@media (max-width:767px){
+  .toast{bottom:max(calc(var(--tb,0px) + 12px),calc(env(safe-area-inset-bottom,0px) + 24px));z-index:96}
+}
+/* ③ 갤럭시 만들기 제목: 모바일은 '님의' 뒤에서 줄바꿈(PC · 태블릿은 '갤럭시를' 뒤 그대로) */
+.bd-copy h1 br.bd-mo{display:none}
+@media (max-width:767px){ .bd-copy h1 br.bd-mo{display:inline} .bd-copy h1 br.bd-pc{display:none} }
+/* ④ 홈 맞춤 커리어 추천 상자: 모바일 · 태블릿 세로는 프로필 옆 설명 한 줄 뺌(제목이 2~3줄로 늘지 않게) */
+@media (max-width:767px),(max-width:1199px) and (orientation:portrait){
+  .sec.forme:not(.pop) .fm-h p{display:none}
+  .sec.forme:not(.pop) .fm-h h2{word-break:keep-all}   /* '서비스 / 기획자'처럼 낱말 중간에서 줄이 바뀌지 않게 */
+  .sec.forme:not(.pop) .fm-h h2 b{white-space:nowrap}   /* 커리어 이름은 한 덩어리로(「서비스 / 기획자로」로 갈리지 않게) */
+}
+/*    태블릿 세로 = 모바일 여백(상자 안 16 · 모서리 16 · 카드 안 여백 없음), 태블릿 가로부터는 PC 여백 그대로 */
+@media (min-width:768px) and (max-width:1199px) and (orientation:portrait){
+  .sec.forme:not(.pop) .fm-box{padding:var(--spacing-4);border-radius:16px}
+  .sec.forme:not(.pop) .fm-box .card{padding:0}
+  .sec.forme:not(.pop) .fm-box .card .cb{padding:12px 0 0}
+  .sec.forme:not(.pop) .fm-box .rail-track{--gap:16px}   /* 카드 안 여백이 빠진 만큼 카드 사이 = 모바일 16 */
+}
+/* ⑤ 프리미엄 과정 카드(모바일 · 태블릿 세로): 가격 · 할인 = 왼쪽 정렬(정보 아래 한 줄), 개강 · 정보 · 가격 줄 사이 붙임(25.6 → 20) */
+@media (max-width:767px),(max-width:1199px) and (orientation:portrait){
+  .pv-cf{flex-direction:column;align-items:flex-start;gap:0}
+  .pv-mt,.pv-pr{line-height:20px}
+  .pv-pr{margin-left:0;margin-top:2px}
+}
+/* 2026-12-07(사용자 지정 — 모바일 3차) */
+/* ① 모바일 콘텐츠 목록 = 1열(전에는 2열), 카드 안은 PC 모양 그대로 — 제목(16 · 두 줄) 아래 한 줄에 시간 · 차시(왼쪽) ↔ 가격 · 멤버십 전용(오른쪽).
+      홈 · 콘텐츠 · 통합검색 등 .sec 안 콘텐츠 카드 목록 모두(스킬 카드 .skc-g · 프리미엄 세로 카드 .pv-grid는 그대로) */
+@media (max-width:767px){
+  .sec .cards:not(.icons):not(:has(> .ic-card)){grid-template-columns:1fr;gap:var(--spacing-6)}
+  .sec .cards:not(.icons) .card .ct h3{font-size:var(--fs-m);line-height:1.45}
+  .sec .cards:not(.icons) .card .cf{flex-direction:row;align-items:last baseline;justify-content:space-between;gap:4px 6px;margin-top:0}
+  .sec .cards:not(.icons) .card .cf>:last-child{font-size:var(--fs-s)}
+  .sec .cards:not(.icons) .card .cf .mt{flex:0 1 auto;min-width:0}
+}
+/* ② 모바일 홈 갤럭시: 오른쪽 위 「탐색하기」 버튼 뺌(갤럭시를 누르면 전체 화면 탐색 — 전체 화면 안의 「닫기」는 그대로) */
+@media (max-width:767px){ .gx:not(.fs) .gx-bar [data-gx="fs"]{display:none!important} }
+/* ③ 모바일 홈 HU+ 구독서비스 오늘의 콘텐츠: 사진 위 · 글 아래(전에는 사진 왼쪽 · 글 오른쪽) — 사진 16:9로 크게 */
+@media (max-width:767px){
+  .hp-today{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hp-media{aspect-ratio:16/9;min-height:0}
+  .hp-c{padding:var(--spacing-3) var(--spacing-4) var(--spacing-4)}
+  .hp-c h3{-webkit-line-clamp:2}
+}

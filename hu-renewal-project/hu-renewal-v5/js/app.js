@@ -242,7 +242,13 @@ let AV = 'data/avatar.webp';   // 55차: 회원정보에서 사진을 바꾸면 
 const AV0 = 'data/avatar.webp', AV_DEF = 'data/avatar-default.webp';   // 스킬 갤럭시 가운데 '나' 이미지(사용자 지정 예외)
 const go = h => { if (location.hash !== '#' + h) location.hash = h; else render(); };
 let toastT;
-const toast = (m, note) => { const t = document.getElementById('toast'); t.className = 'toast' + (note ? ' tn' : ''); if (note) t.innerHTML = m; else t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), note ? 3600 : 2400); };   // note = 처리 결과 고지(체크 아이콘 + HTML, 조금 더 오래)
+function toastFloor() {   // 모바일: 아래쪽에 붙은 것(아래 메뉴 · 정보 패널 아래 버튼 · 모달 아래 버튼 · 키보드) 중 가장 높은 윗선 → 화면 아래에서 그 높이(px)
+  const H = innerHeight, vv = window.visualViewport;
+  let floor = vv ? Math.min(H, vv.offsetTop + vv.height) : H;   // 키보드가 올라와 있으면 키보드 위
+  document.querySelectorAll('.lnb, .peek .pk-foot, .flt-f, .dt .act').forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.top > H / 2 && r.top < floor && getComputedStyle(e).visibility !== 'hidden') floor = r.top; });
+  return Math.max(0, Math.round(H - floor));
+}
+const toast = (m, note) => { const t = document.getElementById('toast'); t.className = 'toast' + (note ? ' tn' : ''); if (note) t.innerHTML = m; else t.textContent = m; if (innerWidth <= 767) t.style.setProperty('--tb', toastFloor() + 'px'); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), note ? 3600 : 2400); };   // note = 처리 결과 고지(체크 아이콘 + HTML, 조금 더 오래)
 const TOTAL = ALL.length;
 const PREM = ALL.filter(x => x.cat2 === 'MBA' || /MBA/.test(x.name)).filter(x => !/도서/.test(x.name)).slice(0, 12).map(x => x.cd);
 const premInfo = cd => { const h = META.get(cd).h; const st = ['모집중', '마감임박 D-2', '모집예정'][h % 3]; return { st, price: [1250000, 900000, 2500000, 700000, 1000000][h % 5], months: h % 5 + 2, lect: h % 10 + 12, period: ['10.05~10.19 · 10.26 개강', '11.02~11.16 · 11.23 개강', '12.01~12.14 · 12.21 개강'][h % 3] }; };
@@ -2813,7 +2819,7 @@ function lgDone(how, via, joined) { try { localStorage.setItem(LG_LAST_KEY, via)
 function renderLogin(arg) {
   if (arg !== 'email') {   // ① 방법 고르기
     S.lg = lgFresh(); const last = lgLast() || '카카오';   // 기록이 없어도 늘 한 곳에 표시(개발 참고용 기본값 = 카카오)
-    view.innerHTML = authShell(0, `<div class="lg lg-pick"><h1>오늘 배운 것이<br>내일의 커리어가 돼요</h1><p class="sub">로그인과 회원가입을 한 번에 할 수 있어요.<br>기존 휴넷 회원은 이메일로 전환해요.</p>
+    view.innerHTML = authShell(0, `<div class="lg lg-pick"><a class="lg-brand" href="#${S.auth ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_MARK}</a><h1>오늘 배운 것이<br>내일의 커리어가 돼요</h1><p class="sub">로그인과 회원가입을 한 번에 할 수 있어요.<br>기존 휴넷 회원은 이메일로 전환해요.</p>
       <ul class="lg-sns">${LG_SNS.map(([k, n, svg]) => `<li><button type="button" class="lg-sb" data-lgsns="${n}" aria-label="${n}로 계속하기${last === n ? ' (최근 로그인)' : ''}">${last === n ? lgLastTag : ''}<span class="lg-${k}">${svg}</span><b>${n}</b></button></li>`).join('')}</ul>
       <div class="lg-or"><span>또는</span></div>
       <a class="lg-pill" href="#login/email"${last === '이메일' ? ' aria-label="이메일로 계속하기 (최근 로그인)"' : ''}>이메일로 계속하기${last === '이메일' ? lgLastTag : ''}</a>
@@ -3296,7 +3302,7 @@ function buildArt(custom) {
 function renderBuilding() {
   const custom = S.careers.length > 0, items = custom ? ['마이커리어 분석', '필요한 스킬 잇기', '맞춤 콘텐츠 매칭', '나만의 홈 구성'] : ['인기 커리어 모으기', '많이 보는 스킬 잇기', '추천 콘텐츠 고르기', '홈 구성'];
   view.innerHTML = `<div class="au-build"><canvas class="au-sky" aria-hidden="true"></canvas><div class="bd-vis">${gxGuestArt()}</div>
-    <div class="bd-copy"><h1>${NAME}님의 스킬 갤럭시를<br>만들고 있어요</h1><p>${custom ? `${S.careers.map(esc).join(' · ')}에서 필요한 스킬과 콘텐츠로 뻗어 나가요` : '많이 찾는 커리어에서 스킬과 콘텐츠로 뻗어 나가요'}</p>
+    <div class="bd-copy"><h1>${NAME}님의<br class="bd-mo"> 스킬 갤럭시를<br class="bd-pc"> 만들고 있어요</h1><p>${custom ? `${S.careers.map(esc).join(' · ')}에서 필요한 스킬과 콘텐츠로 뻗어 나가요` : '많이 찾는 커리어에서 스킬과 콘텐츠로 뻗어 나가요'}</p>
     <div class="bd-bar"><i id="bdBar"></i></div><ul class="bd-steps">${items.map(t => `<li><i>✓</i>${t}</li>`).join('')}</ul></div></div>`;
   skyMount();
   buildT.forEach(clearTimeout); buildT = [];
