@@ -903,7 +903,7 @@ function renderChrome(page) {
   }
   const top = document.getElementById('top');   // 모바일 위쪽 바: 검색(누르면 바 전체가 검색 칸) · 알림 · 프로필(마이 대시보드 서랍)
   top.querySelector('[data-mnav]').onclick = mnavOpen;   // 2026-12-07: 햄버거 = 전체 메뉴
-  top.querySelector('[data-msearch]').onclick = () => { topHide(false); document.body.classList.add('m-search'); document.getElementById('gq').focus(); };
+  top.querySelector('[data-msearch]').onclick = () => { topHide(false); document.body.classList.add('m-search'); document.getElementById('gq').focus({ preventScroll: true }); if (scrollX) scrollTo(0, scrollY); };   // 2026-12-07: 검색 칸으로 화면이 가로로 밀리지 않게
   top.querySelector('[data-mcancel]').onclick = () => { document.body.classList.remove('m-search'); document.getElementById('acBox').classList.remove('on'); };
   top.querySelectorAll('[data-mpanel]').forEach(b => b.onclick = () => openPanel(b.dataset.mpanel));
   top.querySelectorAll('[data-mdash]').forEach(b => b.onclick = () => { if (S.dov && S.panel === 'dash') return dovSet(false); S.panel = 'dash'; renderDash(); dovSet(true); });
@@ -976,7 +976,7 @@ function mnavHTML() {
       </nav>
       <div class="mn-r" id="mnCat" role="group" aria-label="콘텐츠 카테고리">${CATS.map(c => {   // 2026-12-07(사용자 지정): 1뎁스 아래 2뎁스(세부 분류)까지 모두 — 둘 다 누르면 그 카테고리 콘텐츠 목록으로
         const ct = page === 'contents' && S.cat === c, on = ct && S.cat2 === '전체', subs = SUBS[c] ? SUBS[c].o : [];
-        return `<div class="mn-cg"><button type="button" class="mn-c ${on ? 'on' : ''}" data-gocat="${esc(c)}" ${on ? 'aria-current="true"' : ''}>${esc(c)}</button>${subs.map(t => { const o2 = ct && S.cat2 === t; return `<button type="button" class="mn-c2 ${o2 ? 'on' : ''}" data-gocat="${esc(c)}" data-gosub="${esc(t)}" ${o2 ? 'aria-current="true"' : ''}>${esc(t)}</button>`; }).join('')}</div>`; }).join('')}</div>
+        return `<div class="mn-cg"><button type="button" class="mn-c ${on ? 'on' : ''}" data-gocat="${esc(c)}" ${on ? 'aria-current="true"' : ''}><span>${esc(c)}</span>${on ? I.check : ''}</button>${subs.map(t => { const o2 = ct && S.cat2 === t; return `<button type="button" class="mn-c2 ${o2 ? 'on' : ''}" data-gocat="${esc(c)}" data-gosub="${esc(t)}" ${o2 ? 'aria-current="true"' : ''}><span>${esc(t)}</span>${o2 ? I.check : ''}</button>`; }).join('')}</div>`; }).join('')}</div>
     </div>`;
 }
 function mnavEl() {
@@ -3914,7 +3914,7 @@ function peekDraw() {
   const act0 = pk.querySelector('.pk-b .pk-act'), act = key.startsWith('c/') ? dtpActIcons(pk.querySelector('.pk-b'), act0) : act0; if (act) { const f = act.cloneNode(true); f.classList.add('pk-foot'); pk.appendChild(f); }   // 주 버튼은 패널 아래에 고정(찜 · 공유는 칩 줄 오른쪽 아이콘 — 2026-12-06)
   pk.scrollTop = 0;
   const pb = pk.querySelector('.pk-b'); if (pb) pb.onscroll = () => pk.classList.toggle('scrolled', pb.scrollTop > 4);
-  pkSwipe(pk); tagClamp(pk); vsrScroll(pk); if (TTS.on) ttsStop();   // 스킬 · 커리어 태그 3줄 + 더 보기
+  tagClamp(pk); vsrScroll(pk); if (TTS.on) ttsStop();   // 2026-12-07: 모바일 정보 패널 = 화면 전체(아래로 끌어 닫기 · 끌어 키우기 없음 — pkSwipe 뺌)   // 스킬 · 커리어 태그 3줄 + 더 보기
   sec.querySelectorAll(':is(.card,.pv).on').forEach(c => c.classList.remove('on'));
   const cur = i >= 0 ? sec.querySelector(`.sec-main :is(.card,.pv)[data-go="${CSS.escape(keys[i])}"]`) : null;
   if (sec.id === 'pkDock') { pkOnSync(); const o = document.querySelector('.pk-on:not(.rd-g)'); if (o) o.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
@@ -3996,14 +3996,6 @@ function pkResize(sec, rz) {
   rz.addEventListener('dblclick', () => { S.pkw = 0; sec.style.removeProperty('--pkw'); document.documentElement.style.removeProperty('--pkw'); });   // 두 번 누르면 기본 너비
 }
 /* 모바일 아래 시트: 머리(손잡이 줄)를 아래로 끌어 닫기 */
-function pkSwipe(pk) {
-  const h = pk.querySelector('.pk-h'); if (!h || h.dataset.sw) return; h.dataset.sw = '1';
-  let y0 = null, dy = 0;
-  h.addEventListener('pointerdown', e => { if (vp() !== 'mo' || e.target.closest('button')) return; y0 = e.clientY; dy = 0; pk.classList.add('drag'); h.setPointerCapture(e.pointerId); });
-  h.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); pk.style.transform = `translateY(${dy}px)`; });
-  const end = () => { if (y0 === null) return; y0 = null; pk.classList.remove('drag'); pk.style.transform = ''; if (dy > 90 && PK) closePeek(PK.sec); };
-  h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
-}
 /* 32차: 패널을 열고 닫을 때 목록은 구글 이미지 검색처럼 한 번에 재배치 — 열 수가 바뀌는 중간 단계도, 카드가 날아가는 움직임도 없음.
    대신 누른(보던) 카드가 화면에서 같은 높이에 남도록 스크롤을 맞춰, 재배치가 일어나도 보던 자리를 잃지 않게 */
 function reflowCards(sec, change, key) {
