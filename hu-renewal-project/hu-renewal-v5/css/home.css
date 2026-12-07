@@ -5570,3 +5570,12 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .sec-h h2{line-height:1.4}
   .sec-h p{margin-top:2px;line-height:1.45}
 }
+/* 2026-12-07(사용자 지정 — 모바일 767 이하만, 태블릿 · PC는 그대로)
+   ① 맞춤 커리어 추천 상자 · 콘텐츠 「이번 주 인기 콘텐츠」 상자(.sec.forme .fm-box) 아래 여백 줄임 — 카드 안 여백을 PC처럼 넣으며 가격 줄 ↔ 상자 아래 끝이 32로 늘었던 것
+      → 16(상자 아래 4 + 카드 6 + 글 칸 아래 6), 위(상자 위 ↔ 프로필 16)와 같게
+   ② 가로로 넘기는 카드 목록(.rail) 위 섹션 제목 ↔ 카드 간격 좁힘: 제목 아래 16 → 10(제목 ↔ 썸네일 22 → 16, 카드 안 여백 6 포함) */
+@media (max-width:767px){
+  .sec.forme .fm-box{padding-bottom:4px}
+  .sec.forme .fm-box .card .cb{padding-bottom:6px}
+  .sec-h:has(+ .rail){margin-bottom:10px}
+}
