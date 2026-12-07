@@ -950,20 +950,19 @@ function renderChrome(page) {
 
 /* ---------- 2026-12-07(사용자 지정 — 모바일 · 태블릿 세로): 글로벌 메뉴(햄버거로 여는 전체 메뉴, .mnav — 이름은 사용자 지정) ----------
    아래 메뉴(모바일) · 왼쪽 메뉴(태블릿 세로)를 빼고 위쪽 바 왼쪽 햄버거 하나로 모든 화면에 간다(모바일 가로 · 태블릿 가로 · PC는 그대로).
-   누르면 화면 전체를 덮는 메뉴: 맨 위 로고 · 닫기 / 프로필(안 읽은 알림 → 알림, 로그인 전이면 로그인) / 마이클래스 · 스킬갤럭시 · 콘텐츠 · 프리미엄 | HU+ 구독 서비스(휴넷CEO · 리더십저니, 새 창) | 설정 · 고객센터 · 기업교육(아이콘 + 글자 가로 줄).
+   누르면 화면 전체를 덮는 메뉴: 맨 위 로고 · 닫기 / 프로필 사진 + 마이클래스(로그인 전 = 로그인, 안 읽은 알림 = 오른쪽 빨간 숫자 → 알림 — 왼쪽 메뉴와 같음) · 스킬갤럭시 · 콘텐츠 · 프리미엄 | HU+ 구독 서비스(휴넷CEO · 리더십저니, 새 창) | 기업교육 · 고객센터 · 설정(아이콘 + 글자 가로 줄).
    위쪽 바 HU Plus · 기업교육은 모바일 · 태블릿 세로에서 이 메뉴 안으로(태블릿 가로 · PC는 위쪽 바 그대로).
    콘텐츠 = 이름을 누르면 콘텐츠 목록, 오른쪽 ›를 누르면 왼쪽 칸이 좁아지며 오른쪽 칸에 카테고리 세로 목록 — 고르면 그 카테고리 콘텐츠 목록(지금 콘텐츠 화면)으로 바로 */
 function mnavOn() { return matchMedia('(max-width:767px),(max-width:1199px) and (orientation:portrait)').matches; }
 function mnavLbl() { const n = S.auth ? unread() : 0; return `전체 메뉴 열기${n ? ` · 안 읽은 알림 ${n}개` : ''}`; }
 function mnavDot() { const n = S.auth ? unread() : 0; document.querySelectorAll('.top [data-mnav]').forEach(b => { b.setAttribute('aria-label', mnavLbl()); const d = b.querySelector('.tmenu-dot'); if (d) d.hidden = !n; }); }
 function mnavHTML() {
-  const a = S.auth, page = current[0] || '', sec = SECTION[page] || '', n = a ? unread() : 0;
+  const a = S.auth, page = current[0] || '', sec = SECTION[page] || '', n = a ? unread() : 0, meOn = sec === 'me' && page !== 'settings' && page !== 'noti';
   const row = (on, href, ico, label, cls = '', extra = '', attrs = '') => `<a class="mn-i ${cls} ${on ? 'on' : ''}" href="${href}" ${on ? 'aria-current="page"' : ''} ${attrs}>${ico}<span class="mn-t">${label}</span>${extra}</a>`;
   return `<div class="mn-h"><a class="mn-brand" href="#${a ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_MARK}</a><button type="button" class="mn-x" data-mnx aria-label="메뉴 닫기">${I.x}</button></div>
-    <a class="mn-pf" href="#${a ? 'noti' : 'login'}"><span class="mn-av"><img src="${a ? AV : AV_DEF}" alt="">${n ? '<i class="mn-dot" aria-hidden="true"></i>' : ''}</span><span class="mn-pt"><b>${a ? esc(NAME) + '님' : '로그인'}</b><small>${a ? (n ? `안 읽은 알림 ${n}개` : '새 알림이 없어요') : '로그인하고 나에게 맞는 학습을 시작해 보세요'}</small></span>${I.right}</a>
     <div class="mn-cols">
       <nav class="mn-l" aria-label="전체 메뉴">
-        ${row(sec === 'me' && page !== 'settings' && page !== 'noti', '#' + (a ? 'dashboard' : 'login'), navIco('myclass'), '마이클래스')}
+        <div class="mn-i mn-me ${meOn ? 'on' : ''}"><a href="#${a ? 'dashboard' : 'login'}" ${meOn ? 'aria-current="page"' : ''}><span class="mn-av"><img src="${a ? AV : AV_DEF}" alt="">${n ? '<i class="mn-dot" aria-hidden="true"></i>' : ''}</span><span class="mn-t">${a ? '마이클래스' : '로그인'}</span></a>${n ? `<a class="mn-nt" href="#noti" aria-label="안 읽은 알림 ${n}개 보기" title="안 읽은 알림"><b>${n}</b></a>` : ''}</div>
         ${row(sec === 'galaxy', '#galaxy', navIco('orbit'), '스킬갤럭시')}
         <div class="mn-i mn-ct ${sec === 'contents' ? 'on' : ''}"><a href="#contents" ${sec === 'contents' ? 'aria-current="page"' : ''}>${navSym('content')}<span class="mn-t">콘텐츠</span></a><button type="button" class="mn-sub" data-mnsub aria-expanded="false" aria-controls="mnCat" aria-label="콘텐츠 카테고리 보기">${I.right}</button></div>
         ${row(sec === 'premium', '#premium', navIco('premium'), '프리미엄')}
@@ -971,9 +970,9 @@ function mnavHTML() {
         <p class="mn-g">HU+ 구독 서비스</p>
         ${PLUS.map(p => row(false, p.url, `<span class="hp-logo">${HUNET_MARK}</span>`, p.name, `mn-s mn-hp hp-${p.k}`, `<span class="mn-o">${I.out}</span>`, `target="_blank" rel="noopener noreferrer" title="${p.name}(새 창)"`)).join('')}
         <hr>
-        ${a ? row(page === 'settings', '#settings', navIco('gear'), '설정', 'mn-s') : ''}
-        ${row(false, 'https://www.hunet.co.kr/CustomerCenter/Index', navIco('cs'), '고객센터', 'mn-s', `<span class="mn-o">${I.out}</span>`, 'target="_blank" rel="noopener noreferrer" title="고객센터(새 창)"')}
         ${row(false, 'javascript:void 0', `<span class="ni">${I.biz}</span>`, '기업교육', 'mn-s', `<span class="mn-o">${I.out}</span>`)}
+        ${row(false, 'https://www.hunet.co.kr/CustomerCenter/Index', navIco('cs'), '고객센터', 'mn-s', `<span class="mn-o">${I.out}</span>`, 'target="_blank" rel="noopener noreferrer" title="고객센터(새 창)"')}
+        ${a ? row(page === 'settings', '#settings', navIco('gear'), '설정', 'mn-s') : ''}
       </nav>
       <div class="mn-r" id="mnCat" role="group" aria-label="콘텐츠 카테고리">${CATS.map(c => { const on = page === 'contents' && S.cat === c; return `<button type="button" class="mn-c ${on ? 'on' : ''}" data-gocat="${esc(c)}" ${on ? 'aria-current="true"' : ''}>${esc(c)}</button>`; }).join('')}</div>
     </div>`;
