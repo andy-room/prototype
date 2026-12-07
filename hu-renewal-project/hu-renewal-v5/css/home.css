@@ -3781,7 +3781,7 @@ html:has(.pk-dock.rz){user-select:none;cursor:col-resize}
 .mcl-v{flex:none;margin-left:auto;padding-left:8px;font-size:var(--fs-s);color:var(--typography-black-45);white-space:nowrap}
 .mcl-x.on{color:var(--ink)}
 .mcl-nw{white-space:nowrap}
-/* 나의 강의 전체(#mycourses) — 강의 탭 = 통합검색 콘텐츠 카드(.cards), 증명서 탭 = 알림 목록 줄(.nl-box · .nl-it) + 수강확인서 보기 = 알림 글 보기 틀(사용자 지정 2026-12-04, 데이터 = 정책서 「(완) 증명서 관리」) */
+/* 나의 강의 전체(#mycourses) — 강의 탭 = 통합검색 콘텐츠 카드(.cards), 증명서 탭 = 알림 목록 줄(.nl-box · .nl-it) + 수강증 보기 = 알림 글 보기 틀(사용자 지정 2026-12-04, 데이터 = 정책서 「(완) 증명서 관리」) */
 .mcl .cards{margin-top:var(--spacing-5)}
 .mcl .mc-date{font-size:var(--fs-s);color:var(--typography-black-45);white-space:nowrap}
 .cv-hd{justify-content:space-between}
@@ -3803,7 +3803,7 @@ button.nl-it{width:100%;text-align:left;font:inherit;cursor:pointer}
 .cv-st.got{background:var(--te8f7ef);color:var(--c0e7a47)}
 .cv-st.exp{background:var(--fill);color:var(--typography-black-60)}
 .cv-note{margin-top:var(--spacing-4);font-size:var(--fs-s);line-height:1.5;color:var(--typography-black-45)}
-/* 수강확인서 보기 — 본문 = 종이 한 장(양식 §8) */
+/* 수강증 보기 — 본문 = 종이 한 장(양식 §8) */
 .cv-v .msg-body{padding-top:var(--spacing-6)}
 .cv-doc{position:relative;max-width:640px;margin:0 auto;padding:40px 48px 44px;border-radius:4px;background:#fff;box-shadow:0 0 0 1px var(--line),0 12px 32px -16px rgba(0,0,0,.18)}
 .cv-no{font-size:var(--fs-s);color:var(--typography-black-60)}
@@ -3825,13 +3825,13 @@ button.nl-it{width:100%;text-align:left;font:inherit;cursor:pointer}
 .cv-it .nl-b b{overflow:hidden}
 .cv-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* 과정명 · 배지명 한 줄 말줄임(상태 칩은 늘 보임) */
 .cv-it .nl-b small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* 증명서 수강확인서 · 오픈배지 탭 = 고스트 탭(사용자 지정 2026-12-04 — 면 · 선 없이 고른 탭 = 검정 글자(미디엄), 안 고른 탭 = 옅은 회색 글자, 마우스 오버 옅은 면) */
+/* 증명서 수강증 · 오픈배지 탭 = 고스트 탭(사용자 지정 2026-12-04 — 면 · 선 없이 고른 탭 = 검정 글자(미디엄), 안 고른 탭 = 옅은 회색 글자, 마우스 오버 옅은 면) */
 .cv-hd .cv-t{gap:2px;margin-left:0}
 .cv-t .pill.sm{height:30px;padding:0 8px;border-radius:8px;background:transparent;box-shadow:none;color:var(--typography-black-60);transition:background .15s,color .15s}
 .cv-t .pill.sm:hover{background:var(--fill);box-shadow:none;color:var(--ink)}
 .cv-t .pill.sm.on{background:transparent;box-shadow:none;color:var(--ink);font-weight:var(--font-medium)}
 .cv-t .pill.sm.on:hover{background:var(--fill)}
-/* 수강확인서 보기 아래 버튼 = 문서 가운데(사용자 지정 2026-12-04) */
+/* 수강증 보기 아래 버튼 = 문서 가운데(사용자 지정 2026-12-04) */
 .cv-v .msg-act{justify-content:center}
 /* 오픈배지 줄 — 아이콘 ↔ 글 12 → 16 · 배지명 ↔ 아래 정보 4 → 6(사용자 지정 2026-12-04) */
 .cv-bd{margin-right:4px}
@@ -3875,10 +3875,10 @@ html[data-ac] .cvc:hover .mc-cvb{background:var(--ac);color:var(--on-ac)}
 /* 마이클래스 상자 '증명서' 탭 = 전체보기와 같은 증명서 줄 목록(최근 5개) */
 .mc-cvhd{display:flex;align-items:center;margin-left:-8px}
 .mc-box .cv-box{margin-top:var(--spacing-3)}
-/* 증명서 줄 목록 — 마지막 줄 아래 선 없앰 · 수강확인서 줄 왼쪽 강의 썸네일(16:9 80 × 45, 둥근 8 · 사용자 지정 2026-12-04) */
+/* 증명서 줄 목록 — 마지막 줄 아래 선 없앰 · 수강증 줄 왼쪽 강의 썸네일(16:9 80 × 45, 둥근 8 · 사용자 지정 2026-12-04) */
 .mc-box .cv-box .nl-it:last-child{border-bottom:0}   /* 마지막 줄 아래 선 없앰 = 마이클래스 상자 안에서만(전체보기 목록은 페이지네이션 위 선 그대로, 사용자 지정 2026-12-04) */
 .cv-it .th.cv-th{flex:none;width:80px;border-radius:8px;margin-right:4px}
-/* 증명서 줄 — 수강확인서 썸네일 둥근 8 → 4 · 오픈배지 아이콘 상자 = 썸네일과 같은 높이 45 · 둥근 4 · 아이콘 20 → 24(사용자 지정 2026-12-04) */
+/* 증명서 줄 — 수강증 썸네일 둥근 8 → 4 · 오픈배지 아이콘 상자 = 썸네일과 같은 높이 45 · 둥근 4 · 아이콘 20 → 24(사용자 지정 2026-12-04) */
 .cv-it .th.cv-th{border-radius:4px}
 .cv-bd{width:45px;height:45px;border-radius:4px}
 .cv-bd svg{width:24px;height:24px}
@@ -4030,7 +4030,7 @@ html[data-ac]{--key:var(--ac);--key-text:var(--ac-text)}
 .sp-rq .sym{flex:none;width:16px;height:16px;filter:grayscale(1);opacity:.6;transition:filter .15s,opacity .15s}
 .sp-rq:hover .sym,.sp-rq:focus-visible .sym{filter:none;opacity:1}
 /* 화면 맨 위 간격 통일(사용자 지정 2026-12-05) — 기준 = 마이클래스(위쪽 바 아래 52px = 본문 여백 32 + 20).
-   콘텐츠 · 프리미엄(제목 줄 · 검색창 32 → 52), 마이 스킬 전체 · 나의 학습 전체 · 수강확인서 보기 · 알림 글(뒤로 링크 72 → 52), 알림 목록(제목 68 → 52), 설정 · 회원정보 · 통합검색(제목 48 → 52) */
+   콘텐츠 · 프리미엄(제목 줄 · 검색창 32 → 52), 마이 스킬 전체 · 나의 학습 전체 · 수강증 보기 · 알림 글(뒤로 링크 72 → 52), 알림 목록(제목 68 → 52), 설정 · 회원정보 · 통합검색(제목 48 → 52) */
 @media (min-width:768px){
   body:is([data-page="contents"],[data-page="premium"]) #view>.mh:first-child{margin-top:20px}
   .msg,.msg:has(> .msg-back){padding-top:20px}
@@ -5265,7 +5265,7 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
 [data-theme='dark'] .pf-save:hover{background:#D9DADD}
 [data-theme='dark'] .pf-save:disabled{background:var(--bg-muted)}
 html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에선 밝은) 버튼 마우스 오버 = 더 밝은 회색(전에는 #000이라 글자가 사라짐) */
-[data-theme='dark'] .cv-doc{--ink:#171719;--typography-black-100:#171719;--typography-black-80:rgba(23,23,25,.8);--typography-black-60:rgba(23,23,25,.6);--typography-black-45:rgba(23,23,25,.45);--line:#E1E2E4;--line-layout:#E1E2E4;color:#171719}   /* 수강확인서 = 종이 문서라 흰 바탕 · 검정 글자 그대로 */
+[data-theme='dark'] .cv-doc{--ink:#171719;--typography-black-100:#171719;--typography-black-80:rgba(23,23,25,.8);--typography-black-60:rgba(23,23,25,.6);--typography-black-45:rgba(23,23,25,.45);--line:#E1E2E4;--line-layout:#E1E2E4;color:#171719}   /* 수강증 = 종이 문서라 흰 바탕 · 검정 글자 그대로 */
 /* 다크 — 학습 현황 그래프 트랙 · 가로 스크롤 바탕 · 커리어 줄 선 · 프라이머리 알림 옅은 면 */
 [data-theme='dark'] .hsd{--hs-tr:#2A2B2F;--hs-soft:#2D4E86}
 [data-theme='dark'] .cat2-in.hs{--hs-bg:var(--bg-surface)}
@@ -5852,3 +5852,126 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .msg.st .st-nr>.st-c:last-child>.st-sw,.msg.st .st-qr>.st-sw{justify-self:end;margin-right:-6px}
   .msa-hd .msa-hr:has(.msa-gx){margin-left:auto}
 }
+/* 2026-12-07(사용자 지정 — 모바일만, 태블릿 · PC는 알약 그대로): 분류 알약 줄 → 「고른 값 ▾」(글자 16 볼드 · 숫자 보통 회색 · 화살표 16 · 높이 40, 테두리 없음)
+   + 아래 시트(손잡이 · 제목 18 볼드 · 항목 52, 고른 것 = 볼드 + 오른쪽 체크) — 알림 · 마이클래스 마이 스킬 · 나의 학습 · 나의 학습 전체 · 마이 스킬 전체 */
+.mdd{display:none}
+@media (max-width:767px){
+  .pills[data-mdd]{flex-wrap:nowrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .pills[data-mdd]>.pill{display:none!important}
+  .pills[data-mdd]>.mdd{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%;height:40px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:var(--font-bold);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .mdd .mdd-l{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .mdd .mdd-n{flex:none;font-weight:var(--font-medium);color:var(--typography-black-45)}
+  .mdd>svg{flex:none;width:16px;height:16px;color:var(--typography-black-60)}
+  .mdd>svg:last-child{margin-left:2px}
+  .pills[data-mdd]>.mdd.none{font-weight:var(--font-medium);color:var(--typography-black-60)}
+  .mdd:active{opacity:.6}
+  .mdd:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+  .mdd-ov{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;background:rgba(12,12,16,.4);animation:fltFade .2s ease}
+  .mdd-sh{display:flex;flex-direction:column;width:100%;max-height:88dvh;padding:0 20px calc(24px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;background:var(--bg-surface);animation:fltUp .3s cubic-bezier(.22,.9,.25,1);transition:transform .2s ease}
+  .mdd-hd{flex:none;padding:8px 0 8px;touch-action:none;cursor:grab}
+  .mdd-hd::before{content:"";display:block;width:36px;height:4px;margin:0 auto 16px;border-radius:2px;background:var(--line-normal,#D5D7DB)}
+  .mdd-hd h2{margin:0;font-size:18px;font-weight:var(--font-bold);line-height:1.4;color:var(--ink)}
+  .mdd-ls{overflow-y:auto;overscroll-behavior:contain}
+  .mdd-o{display:flex;align-items:center;gap:8px;width:100%;height:52px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:var(--font-regular);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .mdd-o>svg{flex:none}
+  .mdd-o .mdd-l{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .mdd-o .mdd-n{flex:none;font-size:14px;color:var(--typography-black-45)}
+  .mdd-o[aria-selected="true"]{font-weight:var(--font-bold)}
+  .mdd-o .mdd-ck{flex:none;display:inline-flex;width:20px;height:20px;margin-left:auto;color:var(--ac-text,var(--ink))}
+  .mdd-o .mdd-ck svg{width:20px;height:20px}
+  .mdd-o:active{opacity:.6}
+  .mdd-o:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:8px}
+}
+/* 2026-12-07(사용자 지정): 이메일로 로그인 화면 [다음] 아래 링크 줄(왼쪽 휴넷 아이디를 잊으셨나요? · 오른쪽 회원가입) + 회원가입 폼(정책서 씬 B — V5 로그인 부품 조합) */
+.lg-sub.lg-sub-b{margin-top:var(--spacing-5)}
+.lg-sub .lg-join{color:var(--ink);font-weight:var(--font-medium)}
+.jn-fs .lg-f.cur{animation:none}   /* 한 화면 폼 = 다시 그릴 때 칸이 또 미끄러져 들어오지 않게 */
+.jn-fs .lg-f.cur.jn-in{animation:lgIn .35s cubic-bezier(.22,.9,.25,1)}   /* 인증번호 칸이 처음 열릴 때만 */
+.jn-send{flex:none;height:32px;margin-left:4px;padding:0 12px;border:var(--border-1) solid var(--line-outline,#D5D7DB);border-radius:8px;background:var(--bg-surface);color:var(--ink);font:inherit;font-size:14px;font-weight:var(--font-medium);white-space:nowrap;cursor:pointer;transition:color .15s,border-color .15s}
+.jn-send:hover:not(:disabled){border-color:var(--ink)}
+.jn-send:disabled{color:var(--typography-black-45);border-color:var(--soft,#EEEFF1);cursor:default}
+.jn-ok{display:flex;align-items:center;gap:4px;margin:var(--spacing-2) 0 0;font-size:14px}
+.jn-ok svg{flex:none;width:16px;height:16px}
+.jn-ag li.jn-age{height:auto;margin:-4px 0 4px}
+.jn-ag li.jn-age[hidden]{display:none}
+.jn-ag li.jn-age .lg-err{margin:0}
+.lg-step:has(.jn-fs) .lg-next{margin-top:var(--spacing-8)}
+/* 2026-12-07(사용자 지정 — 전체 화면): 커리어를 고르기 전 홈 큐레이션 상자(.fm-later — 「향해 갈 커리어를 정하면 …」 + [커리어 선택하기])는 카드가 없으니
+   위에서 카드 아래 여백을 줄인 규칙(.sec.forme .fm-box padding-bottom 8 · 4)을 받지 않고 아래 여백 = 위 여백(PC · 태블릿 가로 24, 태블릿 세로 · 모바일 16) */
+@media (min-width:768px){ .sec.forme.fm-later .fm-box{padding-bottom:var(--spacing-6)} }
+@media (min-width:768px) and (max-width:1199px) and (orientation:portrait){ .sec.forme.fm-later .fm-box{padding-bottom:var(--spacing-4)} }
+@media (max-width:767px){ .sec.forme.fm-later .fm-box{padding-bottom:var(--spacing-4)} }
+/* 2026-12-07(사용자 지정 — 전체 화면): 나의 학습 전체 › 증명서 = 왼쪽 고스트 탭(수강증 N · 오픈배지 N — 마이클래스 상자 증명서 탭과 같은 공통 부품 cvSubTabs) + 오른쪽 정렬.
+   전에 있던 왼쪽 「수강증 N」 요약 + 오른쪽 「수강증 ▾」 필터는 뺌. 고스트 탭 글자 = 왼쪽 선에 맞춤(탭 안 여백 8만큼 당김 — 마이클래스 상자와 같게) */
+.msa-hd.cv-hd>.cv-t{margin-left:-8px}
+/* 2026-12-07(사용자 지정 — 전체 화면): 상세 필터 · 모바일 찾기 화면 스킬 줄 = 이름 검색 칸 + 실시간 결과 목록(여러 개 고르기) + 고른 스킬 칩. 평점 줄은 뺌 */
+.ft-skq{position:relative;display:flex;align-items:center;gap:8px;max-width:420px;height:40px;margin:0 0 0 10px;padding:0 6px 0 12px;border-radius:10px;box-shadow:inset 0 0 0 var(--border-1) var(--line);background:var(--bg-surface);color:var(--typography-black-45);transition:box-shadow .15s}
+.ft-skq:focus-within{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ft-skq>svg{flex:none;width:20px;height:20px}
+.ft-skq input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:none;background:none;font:inherit;font-size:16px;color:var(--ink)}
+.ft-skq input::placeholder{color:var(--typography-black-45)}
+.ft-skqx{display:none;flex:none;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:none;color:var(--typography-black-45);cursor:pointer}
+.ft-skq.has-v .ft-skqx{display:grid}
+.ft-skqx:hover{background:var(--fill);color:var(--ink)}
+.ft-skqx svg{width:16px;height:16px}
+.ft-skl{max-width:420px;max-height:272px;margin:6px 0 0 10px;padding:4px;overflow-y:auto;overscroll-behavior:contain;border-radius:12px;box-shadow:inset 0 0 0 var(--border-1) var(--line);background:var(--bg-surface)}
+.ft-skl[hidden]{display:none}
+.ft-sko{display:flex;align-items:center;gap:8px;width:100%;height:44px;padding:0 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:16px;font-weight:var(--font-regular);color:var(--ink);text-align:left;cursor:pointer}
+.ft-sko>svg{flex:none;width:18px;height:18px;color:color-mix(in srgb,var(--c) 70%,var(--mixd))}
+.ft-sko:hover,.ft-sko.act{background:var(--fill)}
+.ft-sko.on{font-weight:var(--font-bold)}
+.ft-skn{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ft-skn mark{background:none;color:var(--ac-text,var(--ink));font-weight:var(--font-bold)}
+.ft-skck{flex:none;display:inline-flex;width:20px;height:20px;margin-left:auto;color:var(--ac-text,var(--ink))}
+.ft-skck svg{width:20px;height:20px}
+.ft-skno{margin:0;padding:12px 10px;font-size:14px;color:var(--typography-black-45)}
+#fltSkSel .ft-sks{margin-top:10px}
+@media (max-width:767px){ .ft-skq,.ft-skl{max-width:none} .ft-skl{max-height:min(272px,36vh)} }
+[data-theme='dark'] .ft-sko:hover,[data-theme='dark'] .ft-sko.act{background:rgba(255,255,255,.06)}
+/* 2026-12-07(사용자 지정 — 추가 제안): 마이클래스 이름 옆 「나의 갤럭시」 버튼 = 프로필 사진 오른쪽 아래(이름 바로 왼쪽)에 붙인 32 동그라미(갤럭시 버튼과 같은 남색 + 하늘색 아이콘 18, 바깥 흰 테 3).
+   이름 줄 오른쪽은 기본 정보 · 구매내역 · 설정 아이콘이 겹쳐 떠 있어 이름 뒤에는 자리가 없음 */
+.prof-avw{position:relative;flex:none;display:inline-flex}
+.prof-avw .prof-gx{position:absolute;right:-4px;bottom:-2px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#0C1030;box-shadow:0 0 0 3px var(--bg-surface),inset 0 0 0 1px rgba(157,187,255,.22);color:#9DBBFF;transition:box-shadow .2s}
+.prof-avw .prof-gx svg{width:18px;height:18px;transition:transform .5s cubic-bezier(.22,.9,.25,1)}
+.prof-avw .prof-gx:hover{box-shadow:0 0 0 3px var(--bg-surface),inset 0 0 0 1px rgba(157,187,255,.55)}
+.prof-avw .prof-gx:hover svg{transform:rotate(60deg)}
+.prof-avw .prof-gx:focus-visible{outline:2px solid #9DBBFF;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){ .prof-avw .prof-gx svg{transition:none} }
+#dash .prof-avw .prof-gx{width:28px;height:28px;right:-6px;bottom:-4px}
+#dash .prof-avw .prof-gx svg{width:16px;height:16px}
+/* 나의 갤럭시 화면(#mygalaxy) — 머리(제목 · 가진 스킬 N · 학습한 강의 N) + 설명 + 갤럭시 칸(화면 높이에 맞춤, 둥근 20) */
+.msg.mgx{max-width:1200px}
+.mgx-hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--spacing-2) var(--spacing-5)}
+.mgx-sum{display:flex;align-items:center;gap:var(--spacing-4);margin:0;font-size:14px;color:var(--typography-black-60)}
+.mgx-sum span{display:inline-flex;align-items:center;gap:6px}
+.mgx-sum b{font-size:16px;color:var(--ink)}
+.mgx-dot{width:8px;height:8px;border-radius:50%}
+.mgx-dot.sk{background:#F28C00}   /* 갤럭시 스킬 노드 색 */
+.mgx-dot.ct{background:#17B26A}   /* 갤럭시 콘텐츠 노드 색 */
+.mgx-box{position:relative;height:max(440px,calc(100dvh - 300px));margin-top:var(--spacing-5);border-radius:20px;overflow:hidden;background:#0A0D1C}
+.mgx-box iframe{display:block;width:100%;height:100%;border:0}
+.mgx-ld{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:14px;color:rgba(255,255,255,.6);pointer-events:none}
+@media (max-width:767px){ .mgx-box{height:max(400px,calc(100dvh - 260px));margin-top:var(--spacing-4);border-radius:16px} .mgx-sum{gap:var(--spacing-3)} }
+/* 회원정보 커리어 칩 = 누르면 「마이커리어 바꾸기」 창 */
+.pf-tags .pf-crb{cursor:pointer;transition:background .15s}
+.pf-tags .pf-crb>svg:last-child{width:14px;height:14px;margin-left:-1px;color:var(--typography-black-45)}
+.pf-tags .pf-crb:hover{background:var(--fill)}
+.flt.crp{width:min(520px,100%);height:min(680px,calc(100dvh - 48px))}
+.crp .flt-b{padding-top:0}
+.crp-d{margin:0 0 var(--spacing-4);font-size:14px;line-height:1.6;color:var(--typography-black-60)}
+.crp-q.ft-skq{max-width:none;margin:0 0 var(--spacing-2)}
+.crp-l{padding-bottom:var(--spacing-4)}
+.crp-h{margin:var(--spacing-4) 0 var(--spacing-1);font-size:14px;color:var(--typography-black-45)}
+.crp-o{display:flex;align-items:center;gap:10px;width:100%;height:48px;padding:0 10px;margin:0 -10px;width:calc(100% + 20px);border:0;border-radius:10px;background:none;font:inherit;font-size:16px;color:var(--ink);text-align:left;cursor:pointer}
+.crp-o:hover{background:var(--fill)}
+.crp-o .ci{flex:none}
+.crp-n{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.crp-o small{flex:none;font-size:14px;color:var(--typography-black-45)}
+.crp-o.on{font-weight:var(--font-bold)}
+.crp-o.now{cursor:default}
+.crp-o.now:hover{background:none}
+.crp-ck,.crp-now{flex:none;margin-left:auto}
+.crp-ck{display:inline-flex;width:20px;height:20px;color:var(--ac-text,var(--ink))}
+.crp-ck svg{width:20px;height:20px}
+.crp-now{padding:2px 8px;border-radius:var(--radius-full);background:var(--ac-tint,var(--fill));font-size:14px;font-style:normal;font-weight:var(--font-medium);color:var(--ac-text,var(--ink))}
+[data-theme='dark'] .crp-o:hover{background:rgba(255,255,255,.06)}
