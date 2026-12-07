@@ -974,7 +974,9 @@ function mnavHTML() {
         ${row(false, 'https://www.hunet.co.kr/CustomerCenter/Index', navIco('cs'), '고객센터', 'mn-s', `<span class="mn-o">${I.out}</span>`, 'target="_blank" rel="noopener noreferrer" title="고객센터(새 창)"')}
         ${a ? row(page === 'settings', '#settings', navIco('gear'), '설정', 'mn-s') : ''}
       </nav>
-      <div class="mn-r" id="mnCat" role="group" aria-label="콘텐츠 카테고리">${CATS.map(c => { const on = page === 'contents' && S.cat === c; return `<button type="button" class="mn-c ${on ? 'on' : ''}" data-gocat="${esc(c)}" ${on ? 'aria-current="true"' : ''}>${esc(c)}</button>`; }).join('')}</div>
+      <div class="mn-r" id="mnCat" role="group" aria-label="콘텐츠 카테고리">${CATS.map(c => {   // 2026-12-07(사용자 지정): 1뎁스 아래 2뎁스(세부 분류)까지 모두 — 둘 다 누르면 그 카테고리 콘텐츠 목록으로
+        const ct = page === 'contents' && S.cat === c, on = ct && S.cat2 === '전체', subs = SUBS[c] ? SUBS[c].o : [];
+        return `<div class="mn-cg"><button type="button" class="mn-c ${on ? 'on' : ''}" data-gocat="${esc(c)}" ${on ? 'aria-current="true"' : ''}>${esc(c)}</button>${subs.map(t => { const o2 = ct && S.cat2 === t; return `<button type="button" class="mn-c2 ${o2 ? 'on' : ''}" data-gocat="${esc(c)}" data-gosub="${esc(t)}" ${o2 ? 'aria-current="true"' : ''}>${esc(t)}</button>`; }).join('')}</div>`; }).join('')}</div>
     </div>`;
 }
 function mnavEl() {
@@ -1002,6 +1004,7 @@ function mnavOpen() {
   if (!mnavOn()) return;
   const m = mnavEl(), ct = current[0] === 'contents'; clearTimeout(m._t); m.innerHTML = mnavHTML(); m.classList.toggle('sub', ct); m.hidden = false;   // 콘텐츠 화면에서 열면 카테고리를 펼친 채로
   if (ct) { const sb = m.querySelector('[data-mnsub]'); sb.setAttribute('aria-expanded', 'true'); sb.setAttribute('aria-label', '콘텐츠 카테고리 닫기'); }
+  const cr = m.querySelector('.mn-r'), co = cr && cr.querySelector('.on'); if (co) requestAnimationFrame(() => { cr.scrollTop = Math.max(0, co.offsetTop - cr.clientHeight / 3); });   // 고른 카테고리(2뎁스 포함)가 보이게
   const b = document.body; b.classList.remove('m-search', 'top-hide'); document.getElementById('acBox')?.classList.remove('on');
   void m.offsetWidth; m.classList.add('on'); b.classList.add('mnav-open');
   document.querySelectorAll('.top [data-mnav]').forEach(x => x.setAttribute('aria-expanded', 'true'));
@@ -2359,7 +2362,7 @@ function listPart() {
     while (out.length < list.length) { const t = P[k++ % P.length], q = Q[t]; if (q && q.length) out.push(q.shift()); else { const any = P.map(p => Q[p]).find(q2 => q2 && q2.length) || Object.values(Q).find(q2 => q2.length); if (!any) break; out.push(any.shift()); } }
     list.splice(0, list.length, ...out); }
   document.getElementById('cntN').textContent = `${list.length.toLocaleString()}개`;
-  const cc = document.getElementById('cntC'); if (cc) { cc.textContent = S.cat !== '전체' ? S.cat + (S.cat2 !== '전체' ? ' › ' + S.cat2 : '') : ''; cc.parentElement.classList.toggle('has-cat', S.cat !== '전체'); }   // 2026-12-07(모바일): 고른 카테고리 이름 = 제목(개수는 그 아래 작게)
+  const cc = document.getElementById('cntC'); if (cc) { cc.innerHTML = S.cat !== '전체' ? `<span>${esc(S.cat)}</span>${S.cat2 !== '전체' ? `<i class="mh-sep" aria-hidden="true">${I.right}</i><span>${esc(S.cat2)}</span>` : ''}` : ''; cc.parentElement.classList.toggle('has-cat', S.cat !== '전체'); }   // 2026-12-07(모바일): 고른 카테고리 이름 = 제목(1뎁스 › 2뎁스, 개수는 그 아래 작게)
   fltBar(); fltOn(); fndBtnSync();
   document.getElementById('clist').innerHTML = list.length ? `<div class="cards">${list.slice(0, S.shown).map(x => card(course(x.cd))).join('')}</div>${list.length > S.shown ? `<div class="more"><button class="btn line" id="more">더보기 <span class="num">${S.shown} / ${list.length.toLocaleString()}</span></button></div>` : ''}`
     : NORES();
