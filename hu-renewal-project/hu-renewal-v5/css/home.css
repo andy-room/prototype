@@ -5743,8 +5743,8 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .sec.forme.pop .fm-h p{display:none}
   body[data-page="contents"] .sec.forme.pop{padding-bottom:0;margin-bottom:0}
   body[data-page="contents"] .sec.forme.pop+.sec.list{margin-top:0;padding-top:24px}
-  .peek{top:0;bottom:0;left:0;right:0;width:auto;height:100dvh!important;max-height:none;padding-top:env(safe-area-inset-top,0px);border-radius:0;box-shadow:none;background:var(--bg-surface)}
-  .peek .pk-h{min-height:var(--top);padding:4px 8px 4px 12px;background:var(--bg-surface);touch-action:auto;cursor:auto}
+  .peek{top:0;bottom:0;left:0;right:0;width:auto;height:100dvh!important;max-height:none;padding-top:env(safe-area-inset-top,0px);border-radius:0;box-shadow:none}   /* 바탕 = 원래 옅은 회색 그대로(흰 바탕으로 바꾸면 안쪽 흰 상자 · 칩이 안 보임 — 2026-12-07 사용자 지정) */
+  .peek .pk-h{min-height:var(--top);padding:4px 8px 4px 12px;touch-action:auto;cursor:auto}
   .peek .pk-h::before{display:none}
   .peek [data-pk="full"]{display:none}
 }
@@ -5769,4 +5769,24 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
 @media (min-width:768px) and (max-width:1199px){
   .peek .pk-nav{width:32px;height:32px}
   .peek .pk-nav svg{width:16px;height:16px}
+}
+/* 2026-12-07(사용자 지정 — 모바일만, 태블릿 · PC 그대로): 콘텐츠 상세(#c/… — 모바일 홈에서 콘텐츠를 누르면 오는 화면) 머리 = 콘텐츠 목록에서 여는 정보 패널(화면 전체) 윗부분과 같게.
+   모바일은 크게 보기 · 패널로 줄이기 개념이 없어 상세도 정보 패널과 같은 UI — 썸네일 · 요약 정보를 감싸던 큰 흰 상자(크게 보기용) 뺌,
+   유형 칩 · 카테고리 · 제목 · 요약 칩 · 가격 = 패널 값(14 · 16), 주 버튼(구매하기 · 학습하기 등) = 패널처럼 화면 아래 고정 막대, 머리 ↔ 첫 구역 사이 = 다른 구역과 같은 구분선,
+   스킬갤럭시에서 보기 = 패널과 같은 32 아이콘 버튼. 바탕은 상세 화면 그대로(흰 바탕 · 안쪽 상자 옅은 회색) */
+@media (max-width:767px){
+  .dtp>.dtp-h{gap:16px;margin-bottom:0;padding:0;border-radius:0;background:none;box-shadow:none}
+  .dtp-h .dtp-hs .pk-cat{font-size:14px}
+  .dtp-h .dtp-hs .pk-t{margin-top:12px;font-size:16px;line-height:1.4}
+  .dtp-h .dtp-hs .pk-meta{font-size:14px}
+  .dtp-h .dtp-hs .pk-sum span{height:30px;padding:0 10px;gap:6px;font-size:14px}
+  .dtp-h .dtp-hs .pk-sum svg{width:15px;height:15px}
+  .dtp-h .dtp-hs .pk-price{font-size:16px}
+  .dtp-h .dtp-hs .pk-price s,.dtp-h .dtp-hs .pk-price em,.dtp-h .dtp-hs .pk-inc{font-size:14px}
+  .dtp .dtp-h .dtp-hs>.pk-act{position:fixed;left:0;right:0;bottom:0;z-index:29;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--nf6f6f7)}
+  .dtp .dtp-h .dtp-hs>.pk-act .btn{height:48px;font-size:14px}
+  body:has(.dtp>.dtp-h .pk-act){padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
+  .dtp>.dtp-h+.dtp-box{margin-top:40px;padding-top:40px;border-top:1px solid var(--line-board,#EEEFF1)}
+  .dt-top .pk-gx{width:32px;height:32px}
+  .dt-top .pk-gx svg{width:16px;height:16px}
 }
