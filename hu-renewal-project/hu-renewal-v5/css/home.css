@@ -5368,26 +5368,26 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
 /* 2026-12-06(사용자 지정): 회원 탈퇴 전체 흐름 폭 = 결제 화면 폭 — 탈퇴하기 · 확인 · 차단 = 주문서 640, 탈퇴 완료 = 결제 완료 560 */
 .msg.lvq{max-width:640px}
 .msg.lvq.lvq-done{max-width:560px}
-/* 2026-12-07(사용자 지정 — 모바일 집중): 모바일(767 이하) 글자 크기 한 단계 줄임 · 홈 정리
-   ① 큰 글자 변수 한 단계 아래로 — 20 → 18(섹션 제목 · 갤럭시 문구 · 서비스 이름 · 정보 패널 제목 등), 24 → 20(페이지 제목 · 금액 등)
-   ② 변수 대신 숫자로 적힌 큰 글자도 같은 비율로(24 → 20, 20 → 18, 18 → 16)
+/* 2026-12-07(사용자 지정 — 모바일 집중): 모바일(767 이하) 글자 크기 두 단계 줄임 · 홈 정리(처음 한 단계 → 같은 날 「한 단계 더」)
+   ① 큰 글자 변수 두 단계 아래로 — 20 → 18 → 16(섹션 제목 · 갤럭시 문구 · 서비스 이름 · 정보 패널 제목 등), 24 → 20 → 18(페이지 제목 · 금액 등)
+   ② 변수 대신 숫자로 적힌 큰 글자도 같은 비율로(24 → 18, 22 → 20, 20 → 16, 18 → 16, 본문 크기 16 · 14는 그대로)
    ③ 「스킬갤럭시에서 보기」 = 아이콘만(정보 패널 · 크게 보기 · 마이 스킬 전체 — 뜻은 aria-label)
    ④ 홈 HU+ 구독서비스 카드: 서비스 메뉴 바로 가기 줄 뺌 · 「서비스 소개」는 화살표만 · 오늘의 콘텐츠 제목 16 → 15 */
 @media (max-width:767px){
-  :root{--fs-l:var(--text-18);--fs-xl:var(--text-20)}
+  :root{--fs-l:var(--fs-m);--fs-xl:var(--text-18)}
   /* ② 숫자로 적힌 큰 글자 */
-  .mh-hero h1{font-size:22px}
-  .card .rk{font-size:20px}
-  .peek .pk-nm .pk-t,.pk-stats dd,.cv-dt,.cnv-pg b,.gg-card h2{font-size:20px}
-  .lv2 dd,.fd-sk-h h3,.pk-gr b,.skc-pt,.fd-dh>b,.flt-h b,.gi-tx h2,.gc-h h2,.pm-tt strong{font-size:18px}
-  .lv2 dd.lv2-rk{font-size:16px;line-height:23px}   /* 줄 높이 = 왼쪽 18 값(18 × 1.3)과 같게 */
+  .mh-hero h1{font-size:20px}
+  .card .rk{font-size:18px}
+  .peek .pk-nm .pk-t,.pk-stats dd,.cv-dt,.cnv-pg b,.gg-card h2{font-size:18px}
+  .lv2 dd,.fd-sk-h h3,.pk-gr b,.skc-pt,.fd-dh>b,.flt-h b,.gi-tx h2,.gc-h h2,.pm-tt strong,.mb-ttl{font-size:16px}
+  .lv2 dd.lv2-rk{font-size:14px;line-height:21px}   /* 줄 높이 = 왼쪽 16 값(16 × 1.3)과 같게 */
   .crl-n{font-size:16px}
-  .pv-tt strong{font-size:clamp(16px,11.6cqw,20px)}
-  .dtp-hs .pk-t{font-size:20px}
-  .dtp .dtp-box>.lbl,.dtp .dtp-recs>.lbl,.dtp .dtp-box .lbl-r>span:first-child,.dtp .dtp-box .cmt-epb{font-size:18px}
+  .pv-tt strong{font-size:clamp(16px,11.6cqw,18px)}
+  .dtp-hs .pk-t{font-size:18px}
+  .dtp .dtp-box>.lbl,.dtp .dtp-recs>.lbl,.dtp .dtp-box .lbl-r>span:first-child,.dtp .dtp-box .cmt-epb{font-size:16px}
   .dtp .pk-prof b,.dtp .bk-tx b{font-size:16px}
   .dtp .ar-body p{font-size:var(--arfs,16px);line-height:1.75}   /* 아티클 본문 = 글자 크기 버튼 값(보통 16) */
-  .dtp>.pm-media.dtp-pm .pm-tt strong{font-size:18px}
+  .dtp>.pm-media.dtp-pm .pm-tt strong{font-size:16px}
   /* 홈 갤럭시 배너 버튼 글자 */
   .ad-cta{font-size:var(--fs-s)}
   .ad-cta svg{width:14px;height:14px}
