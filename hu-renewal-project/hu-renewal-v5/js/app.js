@@ -2115,7 +2115,7 @@ const PLUS = [
       d: '한국 미술에 조금이라도 관심이 있다면 ‘물방울 작가’ 김창열(1929~2021)의 그림을 한 번쯤 본 적이 있을 것이다. 그는 1980년대 소위 ‘있는 집’ 거실에 걸려 있던 물방울 그림의 주인공이기도 하다.', views: 181, like: 4, audio: true } },
 ];
 const plusPanel = ({ k, name, tag, url, feats, today: o }) => `<article class="hp hp-${k}">
-  <header class="hp-h"><span class="hp-logo">${HUNET_MARK}</span><div><b>${name}</b><small>${tag}</small></div><a class="hp-more" href="${url}" target="_blank" rel="noopener">서비스 소개 ${I.out}</a></header>
+  <header class="hp-h"><span class="hp-logo">${HUNET_MARK}</span><div><b>${name}</b><small>${tag}</small></div><a class="hp-more" href="${url}" target="_blank" rel="noopener" aria-label="${name} 서비스 소개"><span>서비스 소개</span>${I.out}</a></header>
   <nav class="hp-links" aria-label="${name} 바로 가기">${feats.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</nav>
   <a class="hp-today" href="${url}" target="_blank" rel="noopener" aria-label="오늘의 콘텐츠 ${esc(o.t)} — ${name}에서 보기">
     <div class="hp-media"><img src="${o.img}" alt="" loading="lazy" decoding="async"><span class="hp-badge">오늘의 콘텐츠</span>${o.credit ? `<small class="hp-credit">${o.credit}</small>` : ''}</div>
