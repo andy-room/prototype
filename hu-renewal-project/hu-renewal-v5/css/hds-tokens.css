@@ -1,160 +1,384 @@
 /* HDS (Hunet Design System) 토큰 — 원본: github.com/andy-room/hds  src/tokens/*.css
- * 프로토타입 테마 전환을 직접 제어하기 위해 @media (prefers-color-scheme) 블록만 제외하고 그대로 옮김.
- * 폰트 패밀리는 CDN 웹폰트 이름에 맞춰 'Pretendard Variable', 'SUIT Variable'을 앞에 추가함. */
+ * 커밋 04ac761 · 받은 날 2026-12-08 · tools/sync-hds.py 로 생성(직접 고치지 말 것)
+ * 바꾼 것: 시스템 다크 모드 미디어 쿼리 블록 제외([data-theme]로만 테마 전환),
+ *          글꼴 앞에 CDN 웹폰트 이름 'Pretendard Variable' · 'SUIT Variable' 추가. */
+
+/* ══════ atomic.css ══════ */
+/* HDS Atomic Colors — 원시 팔레트 (참조용 · 컴포넌트에 직접 사용 금지)
+ * 출처: Figma 🖤 HDS Variables › Atomic (color/*), 2026-12-08 동기화
+ * 컴포넌트는 colors.css의 Theme 토큰을 쓰세요.
+ */
+
+:root {
+  --color-gray-100: #F7F7F8;
+  --color-gray-200: #F4F4F5;
+  --color-gray-300: #EAEBEC;
+  --color-gray-400: #E1E2E4;
+  --color-gray-500: #DBDCDF;
+  --color-gray-600: #C2C4C8;
+  --color-gray-700: #AEB0B6;
+  --color-gray-800: #989BA2;
+  --color-gray-900: #878A93;
+  --color-gray-1000: #70737C;
+  --color-gray-1100: #5A5C63;
+  --color-gray-1200: #46474C;
+  --color-gray-1300: #333438;
+  --color-gray-1400: #292A2D;
+  --color-gray-1500: #212225;
+  --color-gray-1600: #1B1C1E;
+  --color-gray-1700: #171719;
+  --color-gray-1800: #0F0F10;
+
+  --color-red-100: #FFF7F7;
+  --color-red-200: #FFEEF0;
+  --color-red-300: #FED5D9;
+  --color-red-400: #FDABB4;
+  --color-red-500: #FC828E;
+  --color-red-600: #FB5869;
+  --color-red-700: #FA2E43;
+  --color-red-800: #C82536;
+  --color-red-900: #961C28;
+  --color-red-1000: #64121B;
+  --color-red-1100: #32090D;
+
+  --color-red-orange-100: #FFF9F5;
+  --color-red-orange-200: #FFF2EB;
+  --color-red-orange-300: #FFDFCC;
+  --color-red-orange-400: #FFBF99;
+  --color-red-orange-500: #FF9E66;
+  --color-red-orange-600: #FF7E33;
+  --color-red-orange-700: #FF5D00;
+  --color-red-orange-800: #CC4B00;
+  --color-red-orange-900: #993800;
+  --color-red-orange-1000: #662600;
+  --color-red-orange-1100: #331300;
+
+  --color-orange-100: #FFFBF5;
+  --color-orange-200: #FFF6EB;
+  --color-orange-300: #FFE9CC;
+  --color-orange-400: #FFD399;
+  --color-orange-500: #FFBE66;
+  --color-orange-600: #FFA833;
+  --color-orange-700: #FF9200;
+  --color-orange-800: #CC7500;
+  --color-orange-900: #995800;
+  --color-orange-1000: #663A00;
+  --color-orange-1100: #331D00;
+
+  --color-yellow-100: #FFFEF6;
+  --color-yellow-200: #FFFDED;
+  --color-yellow-300: #FFFBD3;
+  --color-yellow-400: #FFF6A8;
+  --color-yellow-500: #FFF27C;
+  --color-yellow-600: #FFED51;
+  --color-yellow-700: #FFE925;
+  --color-yellow-800: #CCBA1E;
+  --color-yellow-900: #998C16;
+  --color-yellow-1000: #665D0F;
+  --color-yellow-1100: #332F07;
+
+  --color-lime-100: #F8FDF5;
+  --color-lime-200: #F2FBEB;
+  --color-lime-300: #DEF5CD;
+  --color-lime-400: #BCEC9B;
+  --color-lime-500: #9BE268;
+  --color-lime-600: #79D936;
+  --color-lime-700: #58CE04;
+  --color-lime-800: #46A603;
+  --color-lime-900: #357C02;
+  --color-lime-1000: #235302;
+  --color-lime-1100: #122901;
+
+  --color-green-100: #F5FCF7;
+  --color-green-200: #EBFAF0;
+  --color-green-300: #CCF2D9;
+  --color-green-400: #99E5B3;
+  --color-green-500: #66D98C;
+  --color-green-600: #33CC66;
+  --color-green-700: #00BF40;
+  --color-green-800: #009933;
+  --color-green-900: #007326;
+  --color-green-1000: #004C1A;
+  --color-green-1100: #00260D;
+
+  --color-cyan-100: #F5FCFE;
+  --color-cyan-200: #EBFAFC;
+  --color-cyan-300: #CCF2F8;
+  --color-cyan-400: #99E5F2;
+  --color-cyan-500: #66D7EB;
+  --color-cyan-600: #33CAE5;
+  --color-cyan-700: #00BDDE;
+  --color-cyan-800: #0097B2;
+  --color-cyan-900: #007185;
+  --color-cyan-1000: #004C59;
+  --color-cyan-1100: #00262C;
+
+  --color-sky-100: #F5FCFF;
+  --color-sky-200: #EBF9FF;
+  --color-sky-300: #CCEFFF;
+  --color-sky-400: #99DFFF;
+  --color-sky-500: #66CEFF;
+  --color-sky-600: #33BEFF;
+  --color-sky-700: #00AEFF;
+  --color-sky-800: #008BCC;
+  --color-sky-900: #006899;
+  --color-sky-1000: #004666;
+  --color-sky-1100: #002333;
+
+  --color-blue-100: #F5F9FF;
+  --color-blue-200: #EBF3FF;
+  --color-blue-300: #CCE0FF;
+  --color-blue-400: #99C2FF;
+  --color-blue-500: #66A3FF;
+  --color-blue-600: #3385FF;
+  --color-blue-700: #0066FF;
+  --color-blue-800: #0052CC;
+  --color-blue-900: #003D99;
+  --color-blue-1000: #002966;
+  --color-blue-1100: #001433;
+
+  --color-violet-100: #F9F7FE;
+  --color-violet-200: #F3F0FE;
+  --color-violet-300: #E0D9FC;
+  --color-violet-400: #C1B3FA;
+  --color-violet-500: #A38DF7;
+  --color-violet-600: #8467F5;
+  --color-violet-700: #6541F2;
+  --color-violet-800: #5134C2;
+  --color-violet-900: #3D2791;
+  --color-violet-1000: #281A61;
+  --color-violet-1100: #140D30;
+
+  --color-purple-100: #FDF8FF;
+  --color-purple-200: #FBF2FF;
+  --color-purple-300: #F5DEFF;
+  --color-purple-400: #EABDFF;
+  --color-purple-500: #E09BFF;
+  --color-purple-600: #D57AFF;
+  --color-purple-700: #CB59FF;
+  --color-purple-800: #A247CC;
+  --color-purple-900: #7A3599;
+  --color-purple-1000: #512466;
+  --color-purple-1100: #291233;
+
+  --color-pink-100: #FFF8FE;
+  --color-pink-200: #FEF1FC;
+  --color-pink-300: #FDDDF8;
+  --color-pink-400: #FBBAF0;
+  --color-pink-500: #F998E9;
+  --color-pink-600: #F775E1;
+  --color-pink-700: #F553DA;
+  --color-pink-800: #C442AE;
+  --color-pink-900: #933283;
+  --color-pink-1000: #622157;
+  --color-pink-1100: #31112C;
+
+  --color-role-info: #0066FF;
+  --color-role-success: #00BF40;
+  --color-role-warning: #FF9200;
+  --color-role-error: #FA2E43;
+
+  --color-brand-hunet-red: #FA2E43;
+  --color-brand-gonom-violet: #6541F2;
+  --color-brand-company-primary: #0066FF; /* color/blue/700 */
+
+  --color-white: #FFFFFF;
+
+  --color-black: #000000;
+}
+
+/* ══════ colors.css ══════ */
 /* HDS Color Tokens — Theme Collection
- *
- * 구조: Atomic(원시값) → Semantic → Theme(light/dark) → 컴포넌트
- * 컴포넌트에는 Theme 토큰만 사용합니다.
- *
- * Atomic 색상 (참조용 — 컴포넌트에 직접 사용 금지)
- * gray: #F7F7F8(100) ... #0F0F10(1800)
- * blue: #EBF3FF ... #0052CC
- * red: #FFF7F7 ... #C82536
+ * 출처: Figma 🖤 HDS (ACoyfy1EcWnzwBDPZ39vIz) Variables › Theme (light · dark), 2026-12-08 동기화
+ * 구조: Atomic(원시값, atomic.css) → Theme(light/dark) → 컴포넌트
+ * 컴포넌트에는 Theme 토큰만 사용합니다. 이름 = Figma 변수 이름(그룹/이름 → --그룹-이름, background · line 그룹은 접두사 생략).
  */
 
 /* ─── Light mode (기본값) ─── */
 :root {
   /* Brand */
-  --brand-hunet-red: #FA2E43;
-  --brand-gonom-violet: #6541F2;
-  /* company-* = 활성 브랜드 컬러 세트. 기본값은 hunet-red 기준 */
-  --brand-company-primary:  #FA2E43;
-  --brand-company-strong:   #C82536;
-  --brand-company-muted:    #FA2E43;
-  --brand-company-subtle:   #FDABB4;
-  --brand-company-faint:    #FFF7F7;
-  --brand-company-ghost:    rgba(250, 46, 67, 0.08);
+  --brand-company-primary: #0066FF; /* color/brand/company-primary */
+  --brand-company-strong:  rgba(37, 37, 37, 0.5);
+  --brand-company-muted:   rgba(226, 226, 226, 0.3);
+  --brand-company-subtle:  rgba(226, 226, 226, 0.5);
+  --brand-company-faint:   rgba(255, 255, 255, 0.8);
+  --brand-company-ghost:   rgba(255, 255, 255, 0.9);
+  --brand-hunet-red:       #FA2E43; /* color/brand/hunet-red */
+  --brand-gonom-violet:    #6541F2; /* color/brand/gonom-violet */
 
   /* Background */
-  --bg-surface:  #FFFFFF;
-  --bg-page:     #F7F7F8;
-  --bg-dim:      rgba(0, 0, 0, 0.5);
-  --bg-strong:   #F4F4F5;
-  --bg-muted:    #EAEBEC;
-  --bg-subtle:   #DBDCDF;
-  --bg-faint:    #C2C4C8;
-  --bg-ghost:    rgba(23, 23, 25, 0.06);
+  --bg-surface: #FFFFFF; /* color/white */
+  --bg-page:    #F7F7F8; /* color/gray/100 */
+  --bg-dim:     rgba(0, 0, 0, 0.25);
+  --bg-ghost:   #F4F4F5; /* color/gray/200 */
+  --bg-faint:   #EAEBEC; /* color/gray/300 */
+  --bg-subtle:  #DBDCDF; /* color/gray/500 */
+  --bg-muted:   #AEB0B6; /* color/gray/700 */
+  --bg-strong:  #878A93; /* color/gray/900 */
 
-  /* Static (라이트·다크 무관 고정값) */
-  --static-white: #FFFFFF;
-  --static-black: #000000;
+  /* Static (라이트 · 다크 무관 고정값) */
+  --static-white: #FFFFFF; /* color/white */
+  --static-black: #000000; /* color/black */
 
   /* Line */
-  --line-layout:  #E1E2E4;
-  --line-outline: #C2C4C8;
-  --line-strong:  #AEB0B6;
-  --line-heavy:   #70737C;
+  --line-layout:  #EAEBEC; /* color/gray/300 */
+  --line-outline: #E1E2E4; /* color/gray/400 */
+  --line-strong:  #AEB0B6; /* color/gray/700 */
+  --line-heavy:   #70737C; /* color/gray/1000 */
 
   /* Interaction */
-  --interaction-button-neutral: rgba(255, 255, 255, 0.96);
-  --interaction-button-subtle:  rgba(255, 255, 255, 0.4);
-  --interaction-selected-fill:  #EBF3FF;
-  --interaction-overlay-bg:     rgba(0, 0, 0, 0.5);
+  --interaction-button-neutral:  #292A2D; /* color/gray/1400 */
+  --interaction-button-subtle:   #70737C; /* color/gray/1000 */
+  --interaction-selected-fill:   #46474C; /* color/gray/1200 */
+  --interaction-overlay-bg:      rgba(255, 255, 255, 0.96);
   --interaction-overlay-outline: rgba(255, 255, 255, 0.4);
-  --interaction-text-hover:     rgba(23, 23, 25, 0.06);
-  --interaction-text-pressed:   rgba(23, 23, 25, 0.1);
+
+  /* Role (상태 오버레이 · 비활성) */
+  --role-hover:    rgba(0, 0, 0, 0.03);
+  --role-pressed:  rgba(0, 0, 0, 0.05);
+  --role-disabled: #EAEBEC; /* color/gray/300 */
 
   /* Typography */
-  --typography-black-100:      #171719;
+  --typography-black-100:      #171719; /* color/gray/1700 */
   --typography-black-80:       rgba(23, 23, 25, 0.8);
   --typography-black-60:       rgba(23, 23, 25, 0.6);
   --typography-black-45:       rgba(23, 23, 25, 0.45);
   --typography-black-disabled: rgba(23, 23, 25, 0.25);
-  --typography-white-100:      #FFFFFF;
+  --typography-white-100:      #FFFFFF; /* color/white */
   --typography-white-80:       rgba(255, 255, 255, 0.8);
   --typography-white-60:       rgba(255, 255, 255, 0.6);
   --typography-white-45:       rgba(255, 255, 255, 0.45);
   --typography-white-disabled: rgba(255, 255, 255, 0.25);
 
   /* Icon */
-  --icon-reset-color-round:   #70737C;
-  --icon-success-color-round: #009933;
-  --icon-warning-color-round: #FF9200;
-  --icon-error-color-round:   #FA2E43;
-  --icon-info-color-round:    #0066FF;
-  --icon-solid:               #171719;
+  --icon-reset-color-round:   rgba(23, 23, 25, 0.25);
+  --icon-success-color-round: #00BF40; /* color/role/success */
+  --icon-warning-color-round: #FF9200; /* color/role/warning */
+  --icon-error-color-round:   #FA2E43; /* color/role/error */
+  --icon-info-color-round:    #0066FF; /* color/role/info */
+  --icon-solid:               rgba(23, 23, 25, 0.8);
 
-  /* Role colors (상태별 배경) */
-  --role-success-bg: #EBFAF0;
-  --role-success-fg: #009933;
-  --role-warning-bg: #FFF6EB;
-  --role-warning-fg: #FF9200;
-  --role-error-bg:   #FFF7F7;
-  --role-error-fg:   #FA2E43;
-  --role-info-bg:    #EBF3FF;
-  --role-info-fg:    #0066FF;
+  /* Drop shadow 색 (shadow.css가 사용) */
+  --dropshadow-sm: rgba(0, 0, 0, 0.05);
+  --dropshadow-md: rgba(0, 0, 0, 0.1);
+  --dropshadow-lg: rgba(0, 0, 0, 0.4);
 }
 
 /* ─── Dark mode ─── */
-
-
 [data-theme='dark'] {
-  --bg-surface:  #1B1C1E;
-  --bg-page:     #0F0F10;
-  --bg-strong:   #212225;
-  --bg-muted:    #292A2D;
-  --bg-subtle:   #333438;
-  --bg-faint:    #46474C;
-  --bg-ghost:    rgba(247, 247, 248, 0.06);
+  /* Brand */
+  --brand-company-strong: rgba(219, 220, 223, 0.5);
+  --brand-company-muted:  rgba(51, 52, 56, 0.3);
+  --brand-company-subtle: rgba(51, 52, 56, 0.5);
+  --brand-company-faint:  rgba(27, 28, 30, 0.8);
+  --brand-company-ghost:  rgba(27, 28, 30, 0.9);
 
-  --line-layout:  #333438;
-  --line-outline: #46474C;
-  --line-strong:  #70737C;
-  --line-heavy:   #AEB0B6;
+  /* Background */
+  --bg-surface: #1B1C1E; /* color/gray/1600 */
+  --bg-page:    #0F0F10; /* color/gray/1800 */
+  --bg-dim:     rgba(0, 0, 0, 0.5);
+  --bg-ghost:   #292A2D; /* color/gray/1400 */
+  --bg-faint:   #333438; /* color/gray/1300 */
+  --bg-subtle:  #70737C; /* color/gray/1000 */
+  --bg-muted:   #878A93; /* color/gray/900 */
+  --bg-strong:  #989BA2; /* color/gray/800 */
 
-  --interaction-button-neutral: rgba(24, 28, 30, 0.86);
-  --interaction-button-subtle:  rgba(24, 28, 30, 0.5);
-  --interaction-selected-fill:  rgba(51, 133, 255, 0.15);
-  --interaction-text-hover:     rgba(247, 247, 248, 0.06);
-  --interaction-text-pressed:   rgba(247, 247, 248, 0.1);
+  /* Line */
+  --line-layout:  #292A2D; /* color/gray/1400 */
+  --line-outline: #333438; /* color/gray/1300 */
+  --line-strong:  #70737C; /* color/gray/1000 */
+  --line-heavy:   #AEB0B6; /* color/gray/700 */
 
-  --typography-black-100:      #F7F7F8;
-  --typography-black-80:       rgba(247, 247, 248, 0.8);
-  --typography-black-60:       rgba(247, 247, 248, 0.6);
-  --typography-black-45:       rgba(247, 247, 248, 0.45);
-  --typography-black-disabled: rgba(247, 247, 248, 0.25);
+  /* Interaction */
+  --interaction-button-neutral:  #70737C; /* color/gray/1000 */
+  --interaction-button-subtle:   #46474C; /* color/gray/1200 */
+  --interaction-selected-fill:   #70737C; /* color/gray/1000 */
+  --interaction-overlay-bg:      rgba(24, 28, 30, 0.86);
+  --interaction-overlay-outline: rgba(24, 28, 30, 0.5);
 
-  --icon-solid: #F7F7F8;
+  /* Role (상태 오버레이 · 비활성) */
+  --role-hover:    rgba(255, 255, 255, 0.05);
+  --role-pressed:  rgba(255, 255, 255, 0.05);
+  --role-disabled: #292A2D; /* color/gray/1400 */
 
-  --role-success-bg: rgba(0, 153, 51, 0.15);
-  --role-warning-bg: rgba(255, 146, 0, 0.15);
-  --role-error-bg:   rgba(250, 46, 67, 0.15);
-  --role-info-bg:    rgba(0, 102, 255, 0.15);
+  /* Typography */
+  --typography-black-100:      #F4F4F5; /* color/gray/200 */
+  --typography-black-80:       rgba(247, 247, 248, 0.75);
+  --typography-black-60:       rgba(247, 247, 248, 0.55);
+  --typography-black-45:       rgba(247, 247, 248, 0.4);
+  --typography-black-disabled: rgba(247, 247, 248, 0.3);
+  --typography-white-100:      #171719; /* color/gray/1700 */
+  --typography-white-80:       rgba(23, 23, 25, 0.8);
+  --typography-white-60:       rgba(23, 23, 25, 0.6);
+  --typography-white-45:       rgba(23, 23, 25, 0.45);
+  --typography-white-disabled: rgba(23, 23, 25, 0.25);
+
+  /* Icon */
+  --icon-reset-color-round: rgba(247, 247, 248, 0.3);
+  --icon-solid:             rgba(247, 247, 248, 0.75);
+
+  /* Drop shadow 색 (shadow.css가 사용) */
+  --dropshadow-sm: rgba(0, 0, 0, 0.15);
+  --dropshadow-md: rgba(0, 0, 0, 0.3);
+  --dropshadow-lg: #000000;
 }
 
+/* ══════ typography.css ══════ */
 /* HDS Typography Tokens
+ * 출처: Figma 🖤 HDS Variables › Semantic (text · font · tracking) + Text Styles 22종, 2026-12-08 동기화
  * font/family/default → Pretendard (한글·한자·특수문자·heading·body 전체)
  * font/family/number  → SUIT (숫자·영문 전용)
  */
 
 :root {
-  /* Font families */
+  /* Font families — font/family/* */
   --font-default: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-number: 'SUIT Variable', 'SUIT', 'Pretendard Variable', 'Pretendard', sans-serif;
 
-  /* Font sizes */
-  --text-12: 12px;
-  --text-14: 14px;
-  --text-16: 16px;
-  --text-18: 18px;
-  --text-20: 20px;
-  --text-24: 24px;
-  --text-28: 28px;
-  --text-32: 32px;
-  --text-40: 40px;
-  --text-48: 48px;
-  --text-64: 64px;
+  /* Font sizes — text/* */
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-lg:   18px;
+  --text-xl:   20px;
+  --text-2xl:  24px;
+  --text-3xl:  28px;
+  --text-4xl:  32px;
+  --text-5xl:  40px;
+  --text-6xl:  48px;
+  --text-7xl:  64px;
 
-  /* Font weights */
-  --font-regular: 400;
-  --font-medium: 500;
-  --font-bold: 700;
+  /* 숫자 이름(텍스트 스타일 이름과 같은 크기) — 위 text/* 와 같은 값 */
+  --text-12: var(--text-xs);
+  --text-14: var(--text-sm);
+  --text-16: var(--text-base);
+  --text-18: var(--text-lg);
+  --text-20: var(--text-xl);
+  --text-24: var(--text-2xl);
+  --text-28: var(--text-3xl);
+  --text-32: var(--text-4xl);
+  --text-40: var(--text-5xl);
+  --text-48: var(--text-6xl);
+  --text-64: var(--text-7xl);
 
-  /* Line heights */
-  --leading-body: 1.6em;    /* body */
-  --leading-heading: 1.4em; /* heading */
+  /* Font weights — font/weight/* (Figma에서 (x) 표시된 thin · extralight · light · extrabold는 쓰지 않음) */
+  --font-normal:   400;
+  --font-regular:  var(--font-normal); /* 이전 이름 */
+  --font-medium:   500;
+  --font-semibold: 600;
+  --font-bold:     700;
+  --font-black:    900;
 
-  /* Letter spacing — body (size → tracking) */
+  /* Line heights — 텍스트 스타일 기준 */
+  --leading-body: 1.6em;    /* body-* 160% */
+  --leading-heading: 1.4em; /* heading-* 140% */
+
+  /* Letter spacing — tracking/* */
+  --tracking-tighter: -0.7px; /* heading-* */
+  --tracking-tight:   -0.5px; /* body-* */
+  --tracking-normal:  0px;
+
+  /* 크기별 em 환산(위 tracking을 글자 크기로 나눈 값) — body 12~18 = -0.5px, heading 20~64 = -0.7px */
   --tracking-12: -0.0417em;
   --tracking-14: -0.0357em;
   --tracking-16: -0.0313em;
@@ -168,44 +392,97 @@
   --tracking-64: -0.0109em;
 }
 
+/* ─── Text Styles — Figma 텍스트 스타일 22종 ───
+ * heading/heading-N(weight) → .hds-heading-N-weight (140%, tracking-tighter)
+ * body/body-N(weight)       → .hds-body-N-weight    (160%, tracking-tight)
+ */
+.hds-heading-20-medium, .hds-heading-20-bold, .hds-heading-24-medium, .hds-heading-24-bold,
+.hds-heading-28-medium, .hds-heading-28-bold, .hds-heading-32-bold, .hds-heading-40-bold,
+.hds-heading-48-bold, .hds-heading-64-bold {
+  font-family: var(--font-default);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-tighter);
+}
+.hds-body-12-regular, .hds-body-12-medium, .hds-body-12-bold,
+.hds-body-14-regular, .hds-body-14-medium, .hds-body-14-bold,
+.hds-body-16-regular, .hds-body-16-medium, .hds-body-16-bold,
+.hds-body-18-regular, .hds-body-18-medium, .hds-body-18-bold {
+  font-family: var(--font-default);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-tight);
+}
+
+.hds-heading-20-medium { font-size: var(--text-xl);  font-weight: var(--font-medium); } /* 소섹션 헤더 */
+.hds-heading-20-bold   { font-size: var(--text-xl);  font-weight: var(--font-bold); }   /* 강조 소제목 */
+.hds-heading-24-medium { font-size: var(--text-2xl); font-weight: var(--font-medium); } /* 페이지 서브 타이틀 */
+.hds-heading-24-bold   { font-size: var(--text-2xl); font-weight: var(--font-bold); }   /* 강조 헤더 */
+.hds-heading-28-medium { font-size: var(--text-3xl); font-weight: var(--font-medium); } /* 섹션 헤더 */
+.hds-heading-28-bold   { font-size: var(--text-3xl); font-weight: var(--font-bold); }   /* 주요 섹션 헤더 */
+.hds-heading-32-bold   { font-size: var(--text-4xl); font-weight: var(--font-bold); }   /* 페이지 타이틀 */
+.hds-heading-40-bold   { font-size: var(--text-5xl); font-weight: var(--font-bold); }   /* 히어로 섹션 타이틀 */
+.hds-heading-48-bold   { font-size: var(--text-6xl); font-weight: var(--font-bold); }   /* 대형 히어로 타이틀 */
+.hds-heading-64-bold   { font-size: var(--text-7xl); font-weight: var(--font-bold); }   /* 랜딩 페이지 메인 타이틀 */
+
+.hds-body-12-regular { font-size: var(--text-xs);   font-weight: var(--font-normal); } /* 캡션, 보조 정보 */
+.hds-body-12-medium  { font-size: var(--text-xs);   font-weight: var(--font-medium); }
+.hds-body-12-bold    { font-size: var(--text-xs);   font-weight: var(--font-bold); }
+.hds-body-14-regular { font-size: var(--text-sm);   font-weight: var(--font-normal); } /* 보조 본문, 툴팁 */
+.hds-body-14-medium  { font-size: var(--text-sm);   font-weight: var(--font-medium); }
+.hds-body-14-bold    { font-size: var(--text-sm);   font-weight: var(--font-bold); }
+.hds-body-16-regular { font-size: var(--text-base); font-weight: var(--font-normal); } /* 기본 본문 */
+.hds-body-16-medium  { font-size: var(--text-base); font-weight: var(--font-medium); }
+.hds-body-16-bold    { font-size: var(--text-base); font-weight: var(--font-bold); }
+.hds-body-18-regular { font-size: var(--text-lg);   font-weight: var(--font-normal); } /* 강조 본문, 리드 텍스트 */
+.hds-body-18-medium  { font-size: var(--text-lg);   font-weight: var(--font-medium); }
+.hds-body-18-bold    { font-size: var(--text-lg);   font-weight: var(--font-bold); }
+
+/* ══════ spacing.css ══════ */
 /* HDS Spacing Tokens
- * 4px 베이스 그리드, Tailwind CSS 스케일 기준 네이밍 (spacing/{n})
- * 최소 단위: 2px (spacing/0.5)
+ * 출처: Figma 🖤 HDS Variables › Semantic (spacing/*), 2026-12-08 동기화
+ * 이름의 숫자 × 2 = px  (spacing/1 = 2px, spacing/8 = 16px, spacing/50 = 100px)
+ * ※ 이전(Tailwind식 숫자 × 4) 이름과 값이 다릅니다 — 이전 --spacing-4(16px) = 지금 --spacing-8
  */
 
 :root {
-  --spacing-0: 0px;
-  --spacing-0-5: 2px;   /* 최소 간격 */
-  --spacing-1: 4px;     /* 인라인 요소 간격 */
-  --spacing-2: 8px;     /* 소형 컴포넌트 내부 패딩 */
-  --spacing-3: 12px;    /* 기본 내부 패딩, 버튼 간 간격 */
-  --spacing-4: 16px;    /* 컴팩트 레이아웃 패딩 */
-  --spacing-5: 20px;    /* 기본 패딩 */
-  --spacing-6: 24px;    /* 컴포넌트 내부 여백 */
-  --spacing-8: 32px;    /* 섹션 내부 여백, 카드 패딩 */
-  --spacing-10: 40px;   /* 섹션 간 간격 */
-  --spacing-12: 48px;   /* 큰 섹션 간격 */
-  --spacing-16: 64px;   /* 레이아웃 단위 간격 */
-  --spacing-20: 80px;   /* 페이지 레벨 간격 */
-  --spacing-24: 96px;   /* 히어로 섹션 여백 */
-  --spacing-32: 128px;  /* 대형 레이아웃 여백 */
-  --spacing-40: 160px;  /* 최대 여백 */
+  --spacing-1:  2px;   /* 최소 간격 */
+  --spacing-2:  4px;   /* 인라인 요소 간격 */
+  --spacing-3:  6px;
+  --spacing-4:  8px;   /* 소형 컴포넌트 내부 패딩 */
+  --spacing-6:  12px;  /* 기본 내부 패딩, 버튼 간 간격 */
+  --spacing-8:  16px;  /* 컴팩트 레이아웃 패딩 */
+  --spacing-10: 20px;  /* 기본 패딩 */
+  --spacing-12: 24px;  /* 컴포넌트 내부 여백 */
+  --spacing-16: 32px;  /* 섹션 내부 여백, 카드 패딩 */
+  --spacing-20: 40px;  /* 섹션 간 간격 */
+  --spacing-24: 48px;  /* 큰 섹션 간격 */
+  --spacing-32: 64px;  /* 레이아웃 단위 간격 */
+  --spacing-40: 80px;  /* 페이지 레벨 간격 */
+  --spacing-48: 96px;  /* 히어로 섹션 여백 */
+  --spacing-50: 100px; /* 최대 여백 */
 }
 
-/* HDS Border Radius Tokens */
+/* ══════ radius.css ══════ */
+/* HDS Border Radius Tokens
+ * 출처: Figma 🖤 HDS Variables › Semantic (radius/*), 2026-12-08 동기화
+ * 버튼은 크기별로 다름: 24 → xs · 28~48 → sm · 56~60 → md · 72~80 → lg
+ */
 
 :root {
-  --radius-none: 0px;       /* 각진 요소 */
-  --radius-sm: 4px;         /* 소형 컴포넌트 */
-  --radius-md: 8px;         /* 버튼, 인풋 */
-  --radius-lg: 16px;        /* 카드 */
-  --radius-xl: 20px;        /* 대형 카드 */
-  --radius-2xl: 32px;       /* 특수 강조 카드, 히어로 영역 */
-  --radius-3xl: 40px;       /* 대형 이미지 컨테이너 */
-  --radius-full: 9999px;    /* 완전 원형 요소 */
+  --radius-none: 0px;
+  --radius-xs:   4px;    /* 소형 버튼(24), 고스트 텍스트 버튼 */
+  --radius-sm:   8px;    /* 버튼 28~48, 인풋, 페이지네이션 */
+  --radius-md:   12px;   /* 버튼 56~60, 카드 */
+  --radius-lg:   16px;   /* 버튼 72~80, 큰 카드 */
+  --radius-xl:   20px;   /* 대형 카드, 모달 */
+  --radius-2xl:  32px;   /* 특수 강조 카드, 히어로 영역 */
+  --radius-3xl:  40px;   /* 대형 이미지 컨테이너 */
+  --radius-full: 900px;  /* 완전 원형 요소(칩, 아바타, 배지) */
 }
 
-/* HDS Border Width Tokens */
+/* ══════ border.css ══════ */
+/* HDS Border Width Tokens
+ * 출처: Figma 🖤 HDS Variables › Semantic (border-width/*), 2026-12-08 동기화 — 값 변경 없음
+ */
 
 :root {
   --border-1: 1px;  /* 기본 테두리, 구분선 */
@@ -214,45 +491,28 @@
   --border-4: 4px;  /* 강한 강조 항목 */
 }
 
+/* ══════ shadow.css ══════ */
 /* HDS Shadow Tokens
- * Light mode 기준. Dark mode는 동일 토큰명에 별도 값 적용.
+ * 출처: Figma 🖤 HDS Effect Styles (drop shadow/* · feedback/background), 2026-12-08 동기화
+ * 그림자 색은 colors.css의 --dropshadow-sm · md · lg(라이트 · 다크 값이 따로 있음)를 씁니다.
  */
 
 :root {
-  --shadow-xs: 0px 1px 4px 0px rgba(0, 0, 0, 0.05);
-  --shadow-sm:
-    0px 1px 4px 0px rgba(0, 0, 0, 0.05),
-    0px 1px 4px 0px rgba(0, 0, 0, 0.1);
-  --shadow-md:
-    0px 1px 4px -1px rgba(0, 0, 0, 0.05),
-    0px 4px 4px -1px rgba(0, 0, 0, 0.1);
-  --shadow-lg:
-    0px 4px 4px -4px rgba(0, 0, 0, 0.05),
-    0px 16px 32px -4px rgba(0, 0, 0, 0.1);
-  --shadow-xl:
-    0px 4px 4px -4px rgba(0, 0, 0, 0.05),
-    0px 16px 16px -8px rgba(0, 0, 0, 0.1);
-  --shadow-2xl: 0px 16px 32px -8px rgba(0, 0, 0, 0.4);
+  --shadow-xs:  0px 1px 4px 0px var(--dropshadow-sm);                                             /* 가장 약한 부유감 */
+  --shadow-sm:  0px 1px 4px 0px var(--dropshadow-sm), 0px 1px 4px 0px var(--dropshadow-md);         /* 기본 카드 */
+  --shadow-md:  0px 1px 4px -1px var(--dropshadow-sm), 0px 4px 4px -1px var(--dropshadow-md);       /* 강조 카드 */
+  --shadow-lg:  0px 4px 4px -4px var(--dropshadow-sm), 0px 16px 32px -4px var(--dropshadow-md);     /* 모달 */
+  --shadow-xl:  0px 4px 4px -4px var(--dropshadow-sm), 0px 16px 16px -8px var(--dropshadow-md);     /* 드롭다운 */
+  --shadow-2xl: 0px 16px 32px -8px var(--dropshadow-lg);                                            /* 최상위 레이어 */
+
+  /* feedback/background — 토스트 등 피드백 배경 (Figma background blur 4) */
+  --shadow-feedback: 0px 4px 8px 0px rgba(0, 0, 0, 0.2);
+  --backdrop-feedback: blur(2px);
 }
 
-/* Dark mode — 불투명도를 높여 대비 보정 */
-
-
-[data-theme='dark'] {
-  --shadow-xs: 0px 1px 4px 0px rgba(0, 0, 0, 0.15);
-  --shadow-sm:
-    0px 1px 4px 0px rgba(0, 0, 0, 0.15),
-    0px 1px 4px 0px rgba(0, 0, 0, 0.3);
-  --shadow-md:
-    0px 1px 4px -1px rgba(0, 0, 0, 0.15),
-    0px 4px 4px -1px rgba(0, 0, 0, 0.3);
-  --shadow-lg:
-    0px 4px 4px -4px rgba(0, 0, 0, 0.15),
-    0px 16px 32px -4px rgba(0, 0, 0, 0.3);
-}
-
-/* HDS Liquid Tokens — Breakpoints
- * 5단계 반응형 모드: xsmall ~ xlarge
+/* ══════ breakpoints.css ══════ */
+/* HDS Liquid Tokens — Breakpoints · 레이아웃 간격
+ * 출처: Figma 🖤 HDS Variables › Liquid (xlarge · large · medium · small · xsmall), 2026-12-08 동기화
  */
 
 :root {
@@ -261,10 +521,37 @@
   --breakpoint-medium:  1024px;
   --breakpoint-large:   1440px;
   --breakpoint-xlarge:  2500px;
+
+  /* xsmall (~767) — 기본값 */
+  --container-gutter:   12px;  /* container-style/gutter */
+  --container-padding:  12px;  /* container-style/padding */
+  --comp-padding:       20px;  /* comp-style/comp-padding (모든 모드 같음) */
+  --comp-title-size:    20px;  /* comp-style/comp-title */
+  --comp-title-weight:  700;   /* comp-style/comp-title-weight */
+  --logo-space:         12px;
+  --icon-space:         8px;
+}
+
+/* small (768~1023) */
+@media (min-width: 768px) {
+  :root { --container-padding: 24px; }
+}
+/* medium (1024~1439) */
+@media (min-width: 1024px) {
+  :root { --logo-space: 20px; --icon-space: 16px; }
+}
+/* large (1440~2499) · xlarge (2500~) */
+@media (min-width: 1440px) {
+  :root { --container-gutter: 16px; --container-padding: 32px; }
 }
 
 /*
- * 사용 예시 (CSS media query):
+ * 화면 동작(Figma Liquid 불리언 · 문자열 변수 — CSS 값 아님)
+ * sidebar-view:  xlarge · large = 보임, medium 이하 = 숨김
+ * sidebar-state: large = close, 그 외 = open
+ * search-input:  xlarge · large = 검색 입력창, medium 이하 = 검색 아이콘(search-icon)
+ *
+ * 미디어 쿼리 범위
  * @media (max-width: 767px)  → xsmall
  * @media (max-width: 1023px) → small
  * @media (max-width: 1439px) → medium
@@ -272,3 +559,28 @@
  * @media (min-width: 2500px) → xlarge
  */
 
+/* ══════ size.css ══════ */
+/* HDS Component Size Tokens
+ * 출처: Figma 🖤 HDS Variables › Semantic (component/icon/* · component/button/*), 2026-12-08 동기화
+ */
+
+:root {
+  /* Icon — component/icon/icon-N (기본 24) */
+  --icon-12: 12px;
+  --icon-16: 16px;
+  --icon-20: 20px;
+  --icon-24: 24px;
+  --icon-32: 32px;
+  --icon-48: 48px;
+
+  /* Button 높이 — component/button/button-N */
+  --button-24: 24px;
+  --button-28: 28px;
+  --button-32: 32px;
+  --button-40: 40px;
+  --button-48: 48px;
+  --button-56: 56px;
+  --button-60: 60px;
+  --button-72: 72px;
+  --button-80: 80px;
+}

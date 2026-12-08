@@ -1,0 +1,14 @@
+[
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "999px",
+  "to": "900px"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "9999px",
+  "to": "900px"
+ }
+]

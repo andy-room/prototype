@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>style-diff — V5 ↔ v5-backup 계산 스타일 비교</title>
+<style>
+  body { margin: 16px; font: 14px/1.5 -apple-system, sans-serif; color: #171719; }
+  h1 { font-size: 18px; margin: 0 0 8px; }
+  .row { display: flex; gap: 16px; align-items: flex-start; margin: 12px 0; }
+  .fr { transform: scale(.35); transform-origin: 0 0; outline: 1px solid #ccc; }
+  .fr iframe { border: 0; display: block; background: #fff; }
+  .lbl { font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  td { border-top: 1px solid #eee; padding: 2px 6px; vertical-align: top; word-break: break-all; }
+</style>
+<script src="style-diff.js"></script>
+</head>
+<body>
+<h1>style-diff</h1>
+<div id="cfg"></div>
+<div><span id="st">준비</span> — <span id="sum"></span></div>
+<div class="row">
+  <div><div class="lbl">V5(지금)</div><div class="fr" id="fa"></div></div>
+  <div><div class="lbl">v5-backup(7월 HDS)</div><div class="fr" id="fb"></div></div>
+</div>
+<table><thead><tr><td>경로</td><td>요소</td><td>속성</td><td>백업</td><td>V5</td></tr></thead><tbody id="tb"></tbody></table>
+</body>
+</html>

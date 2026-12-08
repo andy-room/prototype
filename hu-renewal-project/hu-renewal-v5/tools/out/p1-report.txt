@@ -1,0 +1,2 @@
+css/home.css: 같은 값 숫자 → 토큰 1586곳
+css/app.css: 같은 값 숫자 → 토큰 0곳

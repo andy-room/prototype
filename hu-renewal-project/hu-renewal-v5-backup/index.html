@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 현행 서비스 CDN 이미지를 그대로 쓰기 위해 리퍼러 미전송 -->
+<meta name="referrer" content="no-referrer">
+<title>HU 리뉴얼 v5-backup</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
+<link rel="stylesheet" href="css/hds-tokens.css?v=1">
+<link rel="stylesheet" href="css/app.css?v=1">
+<link rel="stylesheet" href="css/home.css?v=663">
+</head>
+<body class="boot">
+  <header class="top" id="top"></header>
+  <div class="app">
+    <nav class="lnb" id="lnb" aria-label="주 메뉴"></nav>
+    <aside class="dash" id="dash" aria-label="마이클래스"></aside>
+    <main class="main" id="main">
+      <section class="gx" id="gx" aria-label="스킬 갤럭시" hidden>
+        <div class="gx-bar"><b>Skill Galaxy</b><span class="sp"></span><button class="gx-b" data-gx="tall"></button><button class="gx-b" data-gx="fs"></button></div>
+        <div class="gx-f" id="gxF"><div class="gx-ad" id="gxAd" aria-live="polite"></div><button class="gx-tap" id="gxTap" aria-label="스킬 갤럭시 전체 화면으로 탐색하기"><span>눌러서 갤럭시 탐색하기</span></button></div>
+        <button class="gx-grip" id="gxGrip" aria-label="갤럭시 높이 조절"><i></i></button>
+      </section>
+      <div id="view"></div>
+      <footer class="ft" id="ft" aria-label="사이트 정보" hidden></footer>
+    </main>
+  </div>
+  <aside class="il" id="il" aria-label="AI 튜터 아이런" hidden></aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 프로토타입 도구: 다이렉트 네비(#dn)는 js/app.js가 만든다 — 마우스를 아래 끝에 1.5초 -->
+
+  <!-- 강의 목록(AI 썸네일) → 강의 헬퍼 → 화면 -->
+  <script src="data/courses.js?v=1"></script>
+  <script src="data/skills-ref.js?v=1"></script>
+  <script src="js/data.js?v=1"></script>
+  <script src="js/articles.js?v=2"></script>
+  <script src="js/app.js?v=615"></script>
+</body>
+</html>

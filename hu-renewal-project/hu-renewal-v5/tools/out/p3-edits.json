@@ -1,0 +1,4448 @@
+[
+{
+"id": "4c978e254f",
+"sel": ".ac-box",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "acc1a13bc6",
+"sel": ".ac-box :is(a,[data-acpk])",
+"media": null,
+"prop": "padding",
+"value": "10px var(--spacing-6)",
+"new": "var(--spacing-4) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "30e728ae88",
+"sel": ".ac-box :is(a,[data-acpk])",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "2cbe9fa56e",
+"sel": ".lnb a.on::before",
+"media": null,
+"prop": "border-radius",
+"value": "0 3px 3px 0",
+"new": "0 var(--radius-full) var(--radius-full) 0",
+"why": "모서리 · 높이 3"
+},
+{
+"id": "3ae0536432",
+"sel": ".pill",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "289b6fa9b3",
+"sel": ".hist",
+"media": null,
+"prop": "gap",
+"value": "3px",
+"new": "var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "41365ece29",
+"sel": ".hist i",
+"media": null,
+"prop": "border-radius",
+"value": "2px 2px 0 0",
+"new": "var(--radius-xs) var(--radius-xs) 0 0",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "583db757e0",
+"sel": ".fromto div,.tiles>*",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 80"
+},
+{
+"id": "b06e9451a5",
+"sel": ".ck i",
+"media": null,
+"prop": "border-radius",
+"value": "5px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 22 (규칙 height)"
+},
+{
+"id": "0a53f7f29b",
+"sel": ".cta-box",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "e48723f77a",
+"sel": ".card .media",
+"media": null,
+"prop": "border-radius",
+"value": "11px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 202"
+},
+{
+"id": "c55aa22faa",
+"sel": ".card .media .th",
+"media": null,
+"prop": "border-radius",
+"value": "11px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 202"
+},
+{
+"id": "aedef7f0b3",
+"sel": ".card .cb",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 10px 10px",
+"new": "var(--spacing-6) var(--spacing-4) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "c558f58ddc",
+"sel": ".ic3",
+"media": null,
+"prop": "padding",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "2d5592ff93",
+"sel": ".ic3 .art",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "25d209bb7a",
+"sel": ".ic3 .ib",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-10) 10px 10px",
+"new": "var(--spacing-10) var(--spacing-4) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "39338bd522",
+"sel": ".dt",
+"media": null,
+"prop": "border-radius",
+"value": "18px",
+"new": "var(--radius-lg)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "ce9a52e3ad",
+"sel": ".dt .kv div",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 52 (규칙 height)"
+},
+{
+"id": "02b5001843",
+"sel": ".box",
+"media": null,
+"prop": "border-radius",
+"value": "18px",
+"new": "var(--radius-lg)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "73782730e6",
+"sel": ".picked .p",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40 (규칙 height)"
+},
+{
+"id": "3ab834fcc6",
+"sel": ".picked .e",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40 (규칙 height)"
+},
+{
+"id": "29ca7643d7",
+"sel": ".sugg button",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "1b985e8438",
+"sel": ".gs",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 48 (규칙 height)"
+},
+{
+"id": "3e823d5d1a",
+"sel": ".gs .ck",
+"media": null,
+"prop": "border-radius",
+"value": "5px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 20 (규칙 height)"
+},
+{
+"id": "1055fa8277",
+"sel": ".lnb a.on::before",
+"media": "(max-width:767px)",
+"prop": "border-radius",
+"value": "0 0 3px 3px",
+"new": "0 0 var(--radius-full) var(--radius-full)",
+"why": "모서리 · 높이 3"
+},
+{
+"id": "b360691b6f",
+"sel": ".dtog",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 36"
+},
+{
+"id": "5d79d8cbce",
+"sel": ".lv",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 239"
+},
+{
+"id": "4fe19406de",
+"sel": ".lv-n",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "0220a76e50",
+"sel": ".gx-now .gi",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 48 (규칙 height)"
+},
+{
+"id": "79591f38d0",
+"sel": "body.bare .fld label",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "6c408e59bc",
+"sel": "body.bare .fld label",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 18px",
+"new": "var(--spacing-6) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "baaac5e179",
+"sel": "body.bare .btn.ac",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 56 (규칙 height)"
+},
+{
+"id": "127e167075",
+"sel": ".gx-b",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 36 (규칙 height)"
+},
+{
+"id": "62574518fc",
+"sel": ".gx-grip i",
+"media": null,
+"prop": "border-radius",
+"value": "3px",
+"new": "var(--radius-full)",
+"why": "모서리 · 높이 5 (규칙 height)"
+},
+{
+"id": "d9eb2401fe",
+"sel": ".gx.fs .gx-f",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "b1b1cfd6c4",
+"sel": ".pk-nav",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "33cb02e3f1",
+"sel": ".pk-kv div",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 48 (규칙 height)"
+},
+{
+"id": "0834c857cb",
+"sel": ".pk-mini",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 80"
+},
+{
+"id": "39051f1340",
+"sel": ".rail-nav button",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 32"
+},
+{
+"id": "e734a2c1dc",
+"sel": ".ad-eb",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "3c1dfda4e1",
+"sel": ".lp-btn",
+"media": null,
+"prop": "font-size",
+"value": "13px",
+"new": "var(--text-14)",
+"why": "글자 크기"
+},
+{
+"id": "b85e782d7b",
+"sel": ".logout",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 36"
+},
+{
+"id": "7e5e520618",
+"sel": ".gx.tall .gx-f",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "5082453a5f",
+"sel": ".nt-ic",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 36 (규칙 height)"
+},
+{
+"id": "17c3e3fa00",
+"sel": ".srow",
+"media": null,
+"prop": "padding",
+"value": "10px 0",
+"new": "var(--spacing-4) 0",
+"why": "간격"
+},
+{
+"id": "cfd2ce607a",
+"sel": ".kvl div",
+"media": null,
+"prop": "padding",
+"value": "10px var(--spacing-6)",
+"new": "var(--spacing-4) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "6233a8c8b9",
+"sel": ".kvl div",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "c01522db9c",
+"sel": ".nudge-n button",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "8c04f30234",
+"sel": ".nn-ic",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 36 (규칙 height)"
+},
+{
+"id": "d9b04a9cd0",
+"sel": ".pk-rz i",
+"media": null,
+"prop": "border-radius",
+"value": "3px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 34"
+},
+{
+"id": "680023424e",
+"sel": "#gx.tall",
+"media": null,
+"prop": "margin-bottom",
+"value": "62px",
+"new": "var(--spacing-32)",
+"why": "간격"
+},
+{
+"id": "4a890a964a",
+"sel": ".gx-li",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "3257e6736f",
+"sel": ".au-steps li",
+"media": null,
+"prop": "padding",
+"value": "0 14px 0 var(--spacing-3)",
+"new": "0 var(--spacing-6) 0 var(--spacing-3)",
+"why": "간격"
+},
+{
+"id": "825cea7b10",
+"sel": ".au-ben li",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 64"
+},
+{
+"id": "594759043b",
+"sel": ".au-card .sugg::-webkit-scrollbar-thumb",
+"media": null,
+"prop": "border-radius",
+"value": "3px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "a6ca050f56",
+"sel": ".bd-bar",
+"media": null,
+"prop": "border-radius",
+"value": "2px",
+"new": "var(--radius-full)",
+"why": "모서리 · 높이 4"
+},
+{
+"id": "9c17f1dca9",
+"sel": ".dash .dtog",
+"media": null,
+"prop": "border-radius",
+"value": "7px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 36"
+},
+{
+"id": "90cb0c1305",
+"sel": ".mblock",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "da3a10727e",
+"sel": ".mblock .mini",
+"media": null,
+"prop": "padding",
+"value": "10px 0",
+"new": "var(--spacing-4) 0",
+"why": "간격"
+},
+{
+"id": "b617560bf5",
+"sel": ".lp.on .lp-btn",
+"media": null,
+"prop": "margin-bottom",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "19425474cc",
+"sel": ".lp.on .lp-btn",
+"media": null,
+"prop": "margin-bottom",
+"value": "18px",
+"new": "var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "f42e0a02c5",
+"sel": ".top .tsearch",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 48"
+},
+{
+"id": "09ccf148b2",
+"sel": ".chip.dom",
+"media": null,
+"prop": "gap",
+"value": "5px",
+"new": "var(--spacing-2)",
+"why": "간격"
+},
+{
+"id": "c31c63def9",
+"sel": ".chip.dom",
+"media": null,
+"prop": "padding",
+"value": "0 10px 0 7px",
+"new": "0 var(--spacing-4) 0 var(--spacing-3)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "9286ed53e8",
+"sel": ".dash .dtog.dx",
+"media": "(max-width:1199px)",
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 36"
+},
+{
+"id": "f9aedd98ec",
+"sel": ".lnb a",
+"media": "(max-width:767px)",
+"prop": "gap",
+"value": "3px",
+"new": "var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "0e6566795c",
+"sel": ".peek .pk-h::before",
+"media": "(max-width:767px)",
+"prop": "border-radius",
+"value": "2px",
+"new": "var(--radius-full)",
+"why": "모서리 · 높이 4"
+},
+{
+"id": "f79e404f7d",
+"sel": ".gx.fs .gx-f",
+"media": "(max-width:767px)",
+"prop": "border-radius",
+"value": "14px 14px 0 0",
+"new": "var(--radius-md) var(--radius-md) 0 0",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "186a766994",
+"sel": ".ic-card .media.icon",
+"media": "(max-width:767px)",
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 64 (규칙 height)"
+},
+{
+"id": "fe530f454d",
+"sel": ".hp-badge",
+"media": null,
+"prop": "padding",
+"value": "3px 9px",
+"new": "var(--spacing-1) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "9d6e7ab6b9",
+"sel": ".hp-links",
+"media": "@container (max-width:480px)",
+"prop": "column-gap",
+"value": "14px",
+"new": "var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "92e07c13a6",
+"sel": ".tdd-m",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 172"
+},
+{
+"id": "9664fc4781",
+"sel": ".tdd-i",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "881fcf956e",
+"sel": ".tdd-i",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "854a331350",
+"sel": ".tck",
+"media": null,
+"prop": "border-radius",
+"value": "5px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 18 (규칙 height)"
+},
+{
+"id": "93d27ef878",
+"sel": ".flt-h",
+"media": null,
+"prop": "padding",
+"value": "18px var(--spacing-8) 10px var(--spacing-12)",
+"new": "var(--spacing-8) var(--spacing-8) var(--spacing-4) var(--spacing-12)",
+"why": "간격"
+},
+{
+"id": "a86e1b6d77",
+"sel": ".flt-x",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "66cb085f59",
+"sel": ".flt-b section",
+"media": null,
+"prop": "padding",
+"value": "14px 0",
+"new": "var(--spacing-6) 0",
+"why": "간격"
+},
+{
+"id": "1c800996b7",
+"sel": ".flt-sk",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "fa462b9337",
+"sel": ".flt-f .btn.line",
+"media": null,
+"prop": "padding",
+"value": "0 14px",
+"new": "0 var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "eeeebc098b",
+"sel": ".mh-hero h1",
+"media": "(max-width:767px)",
+"prop": "font-size",
+"value": "26px",
+"new": "var(--text-24)",
+"why": "글자 크기"
+},
+{
+"id": "1c8d8637a3",
+"sel": ".sk-tag",
+"media": null,
+"prop": "gap",
+"value": "3px",
+"new": "var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "998868aa52",
+"sel": ".sk-tag",
+"media": null,
+"prop": "padding",
+"value": "0 7px 0 5px",
+"new": "0 var(--spacing-3) 0 var(--spacing-2)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "57fa89a531",
+"sel": ".sk-tag",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "26199be9a6",
+"sel": ".card.has-rk .cb",
+"media": null,
+"prop": "padding-left",
+"value": "30px",
+"new": "var(--spacing-16)",
+"why": "간격"
+},
+{
+"id": "a6b622ef69",
+"sel": ".sp-chip",
+"media": null,
+"prop": "padding",
+"value": "0 var(--spacing-3) 0 14px",
+"new": "0 var(--spacing-3) 0 var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "21b84f5d20",
+"sel": ".sp-rq",
+"media": null,
+"prop": "padding",
+"value": "0 14px 0 10px",
+"new": "0 var(--spacing-6) 0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "772100d54a",
+"sel": ".sp-pop button",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40 (규칙 height)"
+},
+{
+"id": "c65a56b83f",
+"sel": ".c2",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 32 (규칙 height)"
+},
+{
+"id": "3ca81422e1",
+"sel": ".fo",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-2) 22px var(--spacing-2) var(--spacing-4)",
+"new": "var(--spacing-2) var(--spacing-10) var(--spacing-2) var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "f0a51f39b5",
+"sel": ".fo",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 34"
+},
+{
+"id": "ef07958e59",
+"sel": ".fo",
+"media": null,
+"prop": "font-size",
+"value": "13px",
+"new": "var(--text-14)",
+"why": "글자 크기"
+},
+{
+"id": "e35d8792d1",
+"sel": ".fo>span",
+"media": null,
+"prop": "gap",
+"value": "3px",
+"new": "var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "39fdbd09aa",
+"sel": ".fo-x",
+"media": null,
+"prop": "margin-top",
+"value": "-7px",
+"new": "calc(var(--spacing-3) * -1)",
+"why": "간격"
+},
+{
+"id": "f0caa67942",
+"sel": ".flt-lbl",
+"media": null,
+"prop": "margin",
+"value": "10px 0 var(--spacing-2)",
+"new": "var(--spacing-4) 0 var(--spacing-2)",
+"why": "간격"
+},
+{
+"id": "f934bd92ca",
+"sel": ".flt-lbl",
+"media": null,
+"prop": "font-size",
+"value": "13px",
+"new": "var(--text-14)",
+"why": "글자 크기"
+},
+{
+"id": "c37672126f",
+"sel": ".flt-hint",
+"media": null,
+"prop": "font-size",
+"value": "13px",
+"new": "var(--text-14)",
+"why": "글자 크기"
+},
+{
+"id": "8c84ff28c0",
+"sel": ".flt-sk",
+"media": null,
+"prop": "padding",
+"value": "10px 0 0",
+"new": "var(--spacing-4) 0 0",
+"why": "간격"
+},
+{
+"id": "4504fa04cb",
+"sel": ".flt-reset",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "ffb44dce42",
+"sel": ".chips .chip:not(.dom)",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "54074b517c",
+"sel": ".msk",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 48"
+},
+{
+"id": "6a355cb7b3",
+"sel": "body .lnb",
+"media": "(max-width:767px)",
+"prop": "padding",
+"value": "5px var(--spacing-3)",
+"new": "var(--spacing-2) var(--spacing-3)",
+"why": "간격"
+},
+{
+"id": "7f4ca74f70",
+"sel": "body .lnb",
+"media": "(max-width:767px)",
+"prop": "border-radius",
+"value": "30px",
+"new": "var(--radius-2xl)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "d6dd6d561a",
+"sel": "body .lnb::before",
+"media": "(max-width:767px)",
+"prop": "border-radius",
+"value": "29px 29px var(--radius-lg) var(--radius-lg)",
+"new": "var(--radius-2xl) var(--radius-2xl) var(--radius-lg) var(--radius-lg)",
+"why": "모서리 · 높이 48"
+},
+{
+"id": "c9eb3efcc1",
+"sel": "body .lnb a",
+"media": "(max-width:767px)",
+"prop": "padding",
+"value": "7px 0",
+"new": "var(--spacing-3) 0",
+"why": "간격"
+},
+{
+"id": "fa2c5bc763",
+"sel": "body .lnb a",
+"media": "(max-width:767px)",
+"prop": "border-radius",
+"value": "24px",
+"new": "var(--radius-xl)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "fb520b9be4",
+"sel": ".cat2-in",
+"media": null,
+"prop": "padding",
+"value": "10px 0 0",
+"new": "var(--spacing-4) 0 0",
+"why": "간격"
+},
+{
+"id": "7873321c4a",
+"sel": ".dash .tiles",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 168"
+},
+{
+"id": "bdb894a2d4",
+"sel": ".il-note",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 14px",
+"new": "var(--spacing-6) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "71499acf05",
+"sel": ".il-qs button",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-3) 10px",
+"new": "var(--spacing-3) var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "048d690889",
+"sel": ".il-f",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) var(--spacing-24) var(--spacing-6) 14px",
+"new": "var(--spacing-6) var(--spacing-24) var(--spacing-6) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "f88baae4b1",
+"sel": ".lhead",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 56"
+},
+{
+"id": "4f2989a239",
+"sel": ".pk-msk .msk",
+"media": null,
+"prop": "font-size",
+"value": "15px",
+"new": "var(--text-16)",
+"why": "글자 크기"
+},
+{
+"id": "cd7b21828d",
+"sel": ".sk-tag small",
+"media": null,
+"prop": "margin-left",
+"value": "3px",
+"new": "var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "1683ac1e1a",
+"sel": ".pk-cur li",
+"media": null,
+"prop": "padding",
+"value": "10px 0",
+"new": "var(--spacing-4) 0",
+"why": "간격"
+},
+{
+"id": "1fc112ffc6",
+"sel": ".pf-tabs button.on::after",
+"media": null,
+"prop": "border-radius",
+"value": "2px",
+"new": "var(--radius-full)",
+"why": "모서리 · 높이 2"
+},
+{
+"id": "dfd03702e1",
+"sel": ".pf-mb",
+"media": null,
+"prop": "padding",
+"value": "0 10px 0 10px",
+"new": "0 var(--spacing-4) 0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "b9e627d3c9",
+"sel": ".pf-mb",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 44"
+},
+{
+"id": "8786a2e293",
+"sel": ".pf-mb.none",
+"media": null,
+"prop": "padding-left",
+"value": "14px",
+"new": "var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "37954979c9",
+"sel": ".pf-tile",
+"media": null,
+"prop": "padding",
+"value": "14px var(--spacing-24) 14px 18px",
+"new": "var(--spacing-8) var(--spacing-24) var(--spacing-8) var(--spacing-8)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "92d6f52b2f",
+"sel": ".pf-tile.edit",
+"media": null,
+"prop": "padding",
+"value": "14px 18px var(--spacing-6)",
+"new": "var(--spacing-6) var(--spacing-8) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "1dce3d60e8",
+"sel": ".ms-st",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "c1d08e7f75",
+"sel": ".mb-nm>b,.mb-ocp",
+"media": null,
+"prop": "font-size",
+"value": "17px",
+"new": "var(--text-16)",
+"why": "글자 크기"
+},
+{
+"id": "0842cfe36e",
+"sel": ".mb-plan",
+"media": null,
+"prop": "padding",
+"value": "14px var(--spacing-8)",
+"new": "var(--spacing-8) var(--spacing-8)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "fcc678fc0f",
+"sel": ".mb-info.warn",
+"media": null,
+"prop": "padding",
+"value": "10px var(--spacing-6)",
+"new": "var(--spacing-4) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "0f31312af5",
+"sel": ".mb-info.warn",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 65"
+},
+{
+"id": "a014f2061d",
+"sel": ".mb-fail",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 14px",
+"new": "var(--spacing-6) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "f075313b41",
+"sel": ".mb-fail",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "5318d8bac1",
+"sel": ".mb-ro",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "0830fc7f51",
+"sel": ".mb-ta",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 14px",
+"new": "var(--spacing-6) var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "f44c91c306",
+"sel": ".mb-ta",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 138"
+},
+{
+"id": "63004b3342",
+"sel": ".mb-pmi",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40 (규칙 height)"
+},
+{
+"id": "ec98046da1",
+"sel": ".mb-bill .flt-f .btn",
+"media": null,
+"prop": "padding",
+"value": "0 14px",
+"new": "0 var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "cbc71a2f44",
+"sel": ".mb-oh .hp-logo",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40 (규칙 height)"
+},
+{
+"id": "689a228f5b",
+"sel": ".pg-h",
+"media": null,
+"prop": "padding",
+"value": "22px var(--spacing-12) 14px",
+"new": "var(--spacing-10) var(--spacing-12) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "179b63227f",
+"sel": ".gx.gx-mini .gx-ad",
+"media": "(max-width:767px)",
+"prop": "padding",
+"value": "28px var(--spacing-10)",
+"new": "var(--spacing-12) var(--spacing-10)",
+"why": "간격"
+},
+{
+"id": "a41a14015f",
+"sel": ".dash .tiles",
+"media": null,
+"prop": "padding-left",
+"value": "14px",
+"new": "var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "e72408b48a",
+"sel": ".dash .tiles",
+"media": null,
+"prop": "padding-right",
+"value": "14px",
+"new": "var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "5395d566bc",
+"sel": ".gi-skip",
+"media": null,
+"prop": "padding",
+"value": "0 14px",
+"new": "0 var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "1923b9dee9",
+"sel": ".gi-skip",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 36 (규칙 height)"
+},
+{
+"id": "364c534845",
+"sel": ".gx-intro",
+"media": "(max-width:767px)",
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "ad47208622",
+"sel": ".gc-eb",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "d7a2c89a3f",
+"sel": ".gc-steps li",
+"media": null,
+"prop": "padding-left",
+"value": "36px",
+"new": "var(--spacing-16)",
+"why": "간격"
+},
+{
+"id": "4ebb03ab87",
+"sel": ".gc-it",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "fce67c5dab",
+"sel": ".gc-ic",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 36 (규칙 height)"
+},
+{
+"id": "47fb6e3398",
+"sel": ".gx-rz i",
+"media": null,
+"prop": "margin",
+"value": "-28px 0 0 -3px",
+"new": "calc(var(--spacing-12) * -1) 0 0 calc(var(--spacing-1) * -1)",
+"why": "간격"
+},
+{
+"id": "7f9d0476b3",
+"sel": ".gx-rz i",
+"media": null,
+"prop": "border-radius",
+"value": "3px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 34"
+},
+{
+"id": "6b1b3705f2",
+"sel": ".gg-eb",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "9d08440313",
+"sel": ".gg-list button",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40 (규칙 height)"
+},
+{
+"id": "ced94bb9bb",
+"sel": ".gl-go",
+"media": null,
+"prop": "padding",
+"value": "0 18px",
+"new": "0 var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "b163bbf379",
+"sel": ".gl-go",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40 (규칙 height)"
+},
+{
+"id": "4cc6d5a514",
+"sel": ".pk-rz i",
+"media": "(min-width:1200px)",
+"prop": "margin",
+"value": "-28px 0 0 -3px",
+"new": "calc(var(--spacing-12) * -1) 0 0 calc(var(--spacing-1) * -1)",
+"why": "간격"
+},
+{
+"id": "0d832ad8b3",
+"sel": ".pk-hd",
+"media": null,
+"prop": "gap",
+"value": "14px",
+"new": "var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "75c0274e9c",
+"sel": ".pk-heart",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40 (규칙 height)"
+},
+{
+"id": "48819cc7bb",
+"sel": ".pk-stats>div",
+"media": null,
+"prop": "padding",
+"value": "14px var(--spacing-8)",
+"new": "var(--spacing-6) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "fc63f45735",
+"sel": ".pk-h .pk-gx",
+"media": null,
+"prop": "gap",
+"value": "7px",
+"new": "var(--spacing-3)",
+"why": "간격"
+},
+{
+"id": "6530cdf0ad",
+"sel": ".pk-h .pk-gx",
+"media": null,
+"prop": "padding",
+"value": "0 14px 0 11px",
+"new": "0 var(--spacing-6) 0 var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "55a237d5b8",
+"sel": ".pk-h .pk-gx",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 32"
+},
+{
+"id": "e73b1477e5",
+"sel": ".msg-back",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 36"
+},
+{
+"id": "97dd120d3d",
+"sel": ".nl-cnt",
+"media": null,
+"prop": "padding",
+"value": "0 7px",
+"new": "0 var(--spacing-3)",
+"why": "간격"
+},
+{
+"id": "70357464e1",
+"sel": ".nl-it",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-8) 18px",
+"new": "var(--spacing-8) var(--spacing-8)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "cf394d353d",
+"sel": ".pf-tile.pf-sw",
+"media": null,
+"prop": "padding-right",
+"value": "84px",
+"new": "var(--spacing-40)",
+"why": "간격"
+},
+{
+"id": "124cd4f6ac",
+"sel": ".pf-sw .sw",
+"media": null,
+"prop": "margin-top",
+"value": "-11px",
+"new": "calc(var(--spacing-6) * -1)",
+"why": "간격"
+},
+{
+"id": "9fdd9a47ea",
+"sel": ".pf-tile.pf-pick",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "02f22426d4",
+"sel": ".nl-it",
+"media": null,
+"prop": "padding",
+"value": "18px var(--spacing-4)",
+"new": "var(--spacing-10) var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "6b1cef8e3c",
+"sel": ".prof-ms",
+"media": null,
+"prop": "padding",
+"value": "0 var(--spacing-4) 0 10px",
+"new": "0 var(--spacing-4) 0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "1a9a9c0b52",
+"sel": ".dt-top .pk-gx",
+"media": null,
+"prop": "gap",
+"value": "7px",
+"new": "var(--spacing-3)",
+"why": "간격"
+},
+{
+"id": "62381021c0",
+"sel": ".dt-top .pk-gx",
+"media": null,
+"prop": "padding",
+"value": "0 14px 0 11px",
+"new": "0 var(--spacing-6) 0 var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "7b57722291",
+"sel": ".dt-top .pk-gx",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "3ee3963980",
+"sel": ".pk-tags .sk-tag",
+"media": null,
+"prop": "padding",
+"value": "0 10px 0 7px",
+"new": "0 var(--spacing-4) 0 var(--spacing-3)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "4a07743ba2",
+"sel": ".pk-tags .sk-tag",
+"media": null,
+"prop": "gap",
+"value": "5px",
+"new": "var(--spacing-2)",
+"why": "간격"
+},
+{
+"id": "380a21993a",
+"sel": ".pk-tags .sk-tag small",
+"media": null,
+"prop": "font-size",
+"value": "13px",
+"new": "var(--text-14)",
+"why": "글자 크기"
+},
+{
+"id": "7d83d9abc5",
+"sel": ".sk-tag.lg,.pk-tags .sk-tag.lg",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 44 (규칙 height)"
+},
+{
+"id": "591eee4ed8",
+"sel": ".lv-cert",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) var(--spacing-6) var(--spacing-6) 14px",
+"new": "var(--spacing-6) var(--spacing-6) var(--spacing-6) var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "f0e34e8261",
+"sel": ".fd-sk-v",
+"media": null,
+"prop": "padding",
+"value": "0 var(--spacing-6) 0 10px",
+"new": "0 var(--spacing-6) 0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "2557d18209",
+"sel": ".fd-sk-v",
+"media": null,
+"prop": "border-radius",
+"value": "9px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 34"
+},
+{
+"id": "0dcd18e562",
+"sel": ".msk-more",
+"media": null,
+"prop": "padding",
+"value": "0 var(--spacing-4) 0 10px",
+"new": "0 var(--spacing-4) 0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "995dea60c7",
+"sel": ".fd-sk-all",
+"media": null,
+"prop": "padding",
+"value": "0 var(--spacing-3) 0 10px",
+"new": "0 var(--spacing-3) 0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "bcb385b30b",
+"sel": ".fd-sk-all",
+"media": null,
+"prop": "border-radius",
+"value": "9px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 34"
+},
+{
+"id": "26370da198",
+"sel": ".pk-gr+.pk-gr",
+"media": null,
+"prop": "margin-top",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "03809b0de0",
+"sel": ".pk-gl em",
+"media": null,
+"prop": "border-radius",
+"value": "5px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "322cb09e10",
+"sel": ".pk-gbar",
+"media": null,
+"prop": "margin-top",
+"value": "18px",
+"new": "var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "f2ae91c5fd",
+"sel": ".pk-gm",
+"media": null,
+"prop": "margin",
+"value": "10px 0 0",
+"new": "var(--spacing-4) 0 0",
+"why": "간격"
+},
+{
+"id": "27ed7850b8",
+"sel": ".msa-lk",
+"media": null,
+"prop": "padding-inline",
+"value": "14px var(--spacing-8)",
+"new": "var(--spacing-6) var(--spacing-8)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "fb9b7ef8d6",
+"sel": ".msa-hd .msa-gx",
+"media": null,
+"prop": "gap",
+"value": "7px",
+"new": "var(--spacing-3)",
+"why": "간격"
+},
+{
+"id": "f94550ef85",
+"sel": ".msa-hd .msa-gx",
+"media": null,
+"prop": "padding",
+"value": "0 14px 0 11px",
+"new": "0 var(--spacing-6) 0 var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "bc1ef45953",
+"sel": ".msa-hd .msa-gx",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "b21d4f9033",
+"sel": ".msa-it .msk",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "203d41b283",
+"sel": ".msa-it .msk",
+"media": null,
+"prop": "padding",
+"value": "0 44px 0 var(--spacing-3)",
+"new": "0 var(--spacing-20) 0 var(--spacing-3)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "a8181e62a0",
+"sel": ".msa-x",
+"media": null,
+"prop": "margin-top",
+"value": "-14px",
+"new": "calc(var(--spacing-6) * -1)",
+"why": "간격"
+},
+{
+"id": "bbce77e003",
+"sel": ".fd-sk .msk",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "c0b75cf9f2",
+"sel": ".prof-id",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "6b2573eea8",
+"sel": ".prof-ms",
+"media": null,
+"prop": "padding",
+"value": "0 var(--spacing-3) 0 10px",
+"new": "0 var(--spacing-3) 0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "2b8dec5f86",
+"sel": ".prof-ms",
+"media": null,
+"prop": "font-size",
+"value": "13px",
+"new": "var(--text-14)",
+"why": "글자 크기"
+},
+{
+"id": "3897ec56a7",
+"sel": ".st-nh",
+"media": null,
+"prop": "padding",
+"value": "10px 18px var(--spacing-1)",
+"new": "var(--spacing-4) var(--spacing-8) var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "ab58f2d3d8",
+"sel": ".st-nr",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 18px",
+"new": "var(--spacing-6) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "63598fcb9a",
+"sel": ".st-qr",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 18px",
+"new": "var(--spacing-6) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "448f32c95d",
+"sel": ".st-qt",
+"media": null,
+"prop": "padding",
+"value": "0 18px 14px",
+"new": "0 var(--spacing-8) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "129d40ff06",
+"sel": ".st-qt select",
+"media": null,
+"prop": "padding",
+"value": "0 36px 0 14px",
+"new": "0 var(--spacing-16) 0 var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "a84d41ea43",
+"sel": ".st-qt select",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "d3a1168c4a",
+"sel": ".st-note .ic",
+"media": null,
+"prop": "margin-top",
+"value": "3px",
+"new": "var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "f90538629c",
+"sel": ".hs-bub",
+"media": null,
+"prop": "padding",
+"value": "3px 9px",
+"new": "var(--spacing-1) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "b92d53d5e7",
+"sel": ".hs-bub::after",
+"media": null,
+"prop": "margin-left",
+"value": "-5px",
+"new": "calc(var(--spacing-2) * -1)",
+"why": "간격"
+},
+{
+"id": "e037f7840d",
+"sel": ".hs-tip",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-3) 10px",
+"new": "var(--spacing-3) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "de85375259",
+"sel": ".tplus-h",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-4) 10px var(--spacing-3)",
+"new": "var(--spacing-4) var(--spacing-4) var(--spacing-3)",
+"why": "간격"
+},
+{
+"id": "55b1ff7f59",
+"sel": ".tplus-i",
+"media": null,
+"prop": "padding",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "c3c68fd040",
+"sel": ".tplus-i .hp-logo",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 36 (규칙 height)"
+},
+{
+"id": "686fb96fe6",
+"sel": ".lg-last",
+"media": null,
+"prop": "padding",
+"value": "3px 10px",
+"new": "var(--spacing-1) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "3f4dc9cbff",
+"sel": ".lg-back",
+"media": null,
+"prop": "margin",
+"value": "0 0 var(--spacing-12) -10px",
+"new": "0 0 var(--spacing-12) calc(var(--spacing-4) * -1)",
+"why": "간격"
+},
+{
+"id": "30e80c2017",
+"sel": ".rs-again",
+"media": null,
+"prop": "margin",
+"value": "-5px 0",
+"new": "calc(var(--spacing-2) * -1) 0",
+"why": "간격"
+},
+{
+"id": "7f97462fd6",
+"sel": ".rs-tabs button[aria-selected=\"true\"]::after",
+"media": null,
+"prop": "border-radius",
+"value": "2px",
+"new": "var(--radius-full)",
+"why": "모서리 · 높이 2 (규칙 height)"
+},
+{
+"id": "b3a98dc21c",
+"sel": ".fd-tel select",
+"media": null,
+"prop": "padding",
+"value": "0 22px 0 0",
+"new": "0 var(--spacing-10) 0 0",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "84f3369010",
+"sel": ".au-ben li>span.au-gx",
+"media": null,
+"prop": "border-radius",
+"value": "9px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 32 (규칙 height)"
+},
+{
+"id": "43e0396445",
+"sel": ".dn-g",
+"media": null,
+"prop": "padding",
+"value": "3px",
+"new": "var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "9b3a2ab848",
+"sel": ".dn-g",
+"media": null,
+"prop": "border-radius",
+"value": "18px",
+"new": "var(--radius-xl)",
+"why": "모서리 · 높이 164"
+},
+{
+"id": "90bf761016",
+"sel": ".dn-g button",
+"media": null,
+"prop": "padding",
+"value": "0 14px",
+"new": "0 var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "7762f90667",
+"sel": ".dn-l [data-dni]",
+"media": null,
+"prop": "padding",
+"value": "0 var(--spacing-2) 0 10px",
+"new": "0 var(--spacing-2) 0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "3c3d85d1cb",
+"sel": "body .lnb .lnb-dn",
+"media": "(max-width:767px)",
+"prop": "margin-left",
+"value": "5px",
+"new": "var(--spacing-2)",
+"why": "간격"
+},
+{
+"id": "fcd36141ce",
+"sel": "body .lnb .lnb-dn",
+"media": "(max-width:767px)",
+"prop": "border-radius",
+"value": "21px",
+"new": "var(--radius-full)",
+"why": "모서리 · 높이 42 (규칙 height)"
+},
+{
+"id": "f0c0b11d3c",
+"sel": ".dn-g",
+"media": "(max-width:767px)",
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 30"
+},
+{
+"id": "f0ecad14a2",
+"sel": ".dn-g button",
+"media": "(max-width:767px)",
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "08ae92d95c",
+"sel": ".pf-tags .pf-cr",
+"media": null,
+"prop": "gap",
+"value": "5px",
+"new": "var(--spacing-2)",
+"why": "간격"
+},
+{
+"id": "a12e176934",
+"sel": ".pf-apick",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 14px",
+"new": "var(--spacing-6) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "6d5dd03dce",
+"sel": ".pf-apick",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "3b8f9b01de",
+"sel": ".pc-q button",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "73be7fa8a1",
+"sel": ".pc-tip",
+"media": null,
+"prop": "padding",
+"value": "28px var(--spacing-2) var(--spacing-4)",
+"new": "var(--spacing-12) var(--spacing-2) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "bb7f4abbca",
+"sel": ".pc-l button",
+"media": null,
+"prop": "padding",
+"value": "14px var(--spacing-2)",
+"new": "var(--spacing-8) var(--spacing-2)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "78332ba9d3",
+"sel": ".pv-tt",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-32) 14px var(--spacing-10) 18px",
+"new": "var(--spacing-32) var(--spacing-6) var(--spacing-10) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "8d6c2eb460",
+"sel": ".pv-ov",
+"media": null,
+"prop": "padding",
+"value": "14px 14px var(--spacing-10) 18px",
+"new": "var(--spacing-6) var(--spacing-6) var(--spacing-10) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "f92cb1dcf0",
+"sel": ".pv-row",
+"media": null,
+"prop": "margin-left",
+"value": "-10px",
+"new": "calc(var(--spacing-4) * -1)",
+"why": "간격"
+},
+{
+"id": "6dc18094c3",
+"sel": ".pv-row>span",
+"media": null,
+"prop": "padding-left",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "b57597bbe4",
+"sel": ".prof-nm",
+"media": null,
+"prop": "padding-right",
+"value": "76px",
+"new": "var(--spacing-40)",
+"why": "간격"
+},
+{
+"id": "4552ff5fa7",
+"sel": ".prof-ic",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 36"
+},
+{
+"id": "55044d4042",
+"sel": ".pn",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 14px",
+"new": "var(--spacing-6) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "e4052425cb",
+"sel": ".crc-sk",
+"media": null,
+"prop": "padding-top",
+"value": "14px",
+"new": "var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "fbeb391708",
+"sel": ".pf-head:has(.pf-nedit) .pf-av",
+"media": "(min-width:768px)",
+"prop": "margin-top",
+"value": "7px",
+"new": "var(--spacing-3)",
+"why": "간격"
+},
+{
+"id": "28039e31f6",
+"sel": ".lvq-chk li",
+"media": null,
+"prop": "padding-left",
+"value": "14px",
+"new": "var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "c7dfcc64c8",
+"sel": ".lvq-ta .mb-ta",
+"media": null,
+"prop": "padding-bottom",
+"value": "36px",
+"new": "var(--spacing-20)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "4e29b56bb1",
+"sel": ".pf-tile.pf-id",
+"media": null,
+"prop": "padding-right",
+"value": "14px",
+"new": "var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "365c639bbb",
+"sel": ".lp .lp-nt.nbadge",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-full)",
+"why": "모서리 · 높이 20"
+},
+{
+"id": "757503280b",
+"sel": ".st-thm button",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "e809b2c3cf",
+"sel": ".rd-sh",
+"media": null,
+"prop": "padding-bottom",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "d6464c8ce0",
+"sel": ".pop-x::before",
+"media": null,
+"prop": "margin",
+"value": "0 10px 0 var(--spacing-6)",
+"new": "0 var(--spacing-4) 0 var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "cbac85b1a2",
+"sel": ".pop-day",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "1aa506e58c",
+"sel": ".pop-day",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 32"
+},
+{
+"id": "ed53e01c1c",
+"sel": ".pop-cls",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 32"
+},
+{
+"id": "8ff6a8aef9",
+"sel": ".crl-ic",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 56"
+},
+{
+"id": "2fa010f6fa",
+"sel": ".crl-sh",
+"media": null,
+"prop": "padding-top",
+"value": "14px",
+"new": "var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "0c737bf0e5",
+"sel": ".crl-tg",
+"media": null,
+"prop": "margin-top",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "b81c829cde",
+"sel": ".crl-tg .sk-tag",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 28"
+},
+{
+"id": "1c0a3c64dc",
+"sel": ".crl-more",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 28"
+},
+{
+"id": "93e69468e3",
+"sel": ".srs-cb",
+"media": null,
+"prop": "padding",
+"value": "0 var(--spacing-6) 0 7px",
+"new": "0 var(--spacing-6) 0 var(--spacing-3)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "738340158d",
+"sel": ".srs-cb",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "7582fc4633",
+"sel": ".srs-oi",
+"media": null,
+"prop": "border-radius",
+"value": "7px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 26"
+},
+{
+"id": "82972498e9",
+"sel": ".srs-m",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "23d8228c93",
+"sel": ".srs-o",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "3cd4d867fd",
+"sel": ".srs-o",
+"media": null,
+"prop": "padding",
+"value": "0 10px 0 var(--spacing-4)",
+"new": "0 var(--spacing-4) 0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "15cb52c681",
+"sel": ".srs-o",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 44 (규칙 height)"
+},
+{
+"id": "4ce5b36e59",
+"sel": ".nores-ic",
+"media": null,
+"prop": "margin-bottom",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "e045cedf3e",
+"sel": ".mcl-it.na .msk",
+"media": null,
+"prop": "padding-right",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "1979cd0efa",
+"sel": ".msk .th.mcl-th",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 32 (규칙 height)"
+},
+{
+"id": "8889394168",
+"sel": ".cv-sort",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "7125a1f5ac",
+"sel": ".cv-sort",
+"media": null,
+"prop": "border-radius",
+"value": "9px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 34 (규칙 height)"
+},
+{
+"id": "35bc636227",
+"sel": ".cv-st",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-1) 7px",
+"new": "var(--spacing-1) var(--spacing-3)",
+"why": "간격"
+},
+{
+"id": "aa2d400e79",
+"sel": ".cv-st",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "d1aff2b44f",
+"sel": ".cv-doc",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-20) var(--spacing-24) 44px",
+"new": "var(--spacing-20) var(--spacing-24) var(--spacing-20)",
+"why": "간격"
+},
+{
+"id": "def5d82306",
+"sel": ".cv-dt",
+"media": null,
+"prop": "margin",
+"value": "28px 0 var(--spacing-16)",
+"new": "var(--spacing-12) 0 var(--spacing-16)",
+"why": "간격"
+},
+{
+"id": "d52a0e7bcb",
+"sel": ".cv-dl dt",
+"media": null,
+"prop": "padding",
+"value": "14px var(--spacing-8)",
+"new": "var(--spacing-6) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "0b349e6859",
+"sel": ".cv-dl dd",
+"media": null,
+"prop": "padding",
+"value": "14px var(--spacing-8)",
+"new": "var(--spacing-6) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "218298489c",
+"sel": ".cv-msg",
+"media": null,
+"prop": "margin-top",
+"value": "36px",
+"new": "var(--spacing-16)",
+"why": "간격"
+},
+{
+"id": "f45105112a",
+"sel": ".cv-by",
+"media": null,
+"prop": "gap",
+"value": "14px",
+"new": "var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "95b86d5c46",
+"sel": ".cv-by",
+"media": null,
+"prop": "margin-top",
+"value": "36px",
+"new": "var(--spacing-16)",
+"why": "간격"
+},
+{
+"id": "1c4d288af3",
+"sel": ".cv-seal",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 60"
+},
+{
+"id": "7822b1737a",
+"sel": ".cv-doc",
+"media": "(max-width:767px)",
+"prop": "padding",
+"value": "28px var(--spacing-10) var(--spacing-16)",
+"new": "var(--spacing-12) var(--spacing-10) var(--spacing-16)",
+"why": "간격"
+},
+{
+"id": "d79fa6acef",
+"sel": ".mc-lk.sm",
+"media": null,
+"prop": "padding-inline",
+"value": "11px 13px",
+"new": "var(--spacing-6) var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "e167cc0777",
+"sel": ".mc-cvb",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 44 (규칙 height)"
+},
+{
+"id": "a1a3a398a4",
+"sel": ".cvc",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "c43ca8db3d",
+"sel": ".cvc-f",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "ab64fb06f0",
+"sel": ".cvc-f",
+"media": null,
+"prop": "margin-top",
+"value": "14px",
+"new": "var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "c17b9d1db2",
+"sel": ".cvc-f",
+"media": null,
+"prop": "padding-top",
+"value": "14px",
+"new": "var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "20f4dbd97b",
+"sel": ".cvc-b small i",
+"media": null,
+"prop": "margin",
+"value": "0 5px",
+"new": "0 var(--spacing-2)",
+"why": "간격"
+},
+{
+"id": "8946928d0e",
+"sel": ".card .pg.pg-t",
+"media": null,
+"prop": "margin-top",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "6446773510",
+"sel": ".msa-it.mh:not(.hid) .msk",
+"media": null,
+"prop": "padding-right",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "647ecf94f5",
+"sel": ".msa-it.mh:not(.hid):hover .msk,.msa-it.mh:not(.hid):focus-within .msk",
+"media": null,
+"prop": "padding-right",
+"value": "44px",
+"new": "var(--spacing-20)",
+"why": "간격"
+},
+{
+"id": "89b39d76ad",
+"sel": ".msa-it.mh:not(.hid) .msk,.msa-it.mh:not(.hid):hover .msk",
+"media": "(hover:none)",
+"prop": "padding-right",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "e17c9c9918",
+"sel": ".lkh>.msk",
+"media": null,
+"prop": "padding-right",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "10097454b9",
+"sel": ".lkh:hover>.msk",
+"media": null,
+"prop": "padding-right",
+"value": "44px",
+"new": "var(--spacing-20)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "2aea9bde27",
+"sel": ".lkh:focus-within>.msk,.lkh.lk-on>.msk",
+"media": null,
+"prop": "padding-right",
+"value": "44px",
+"new": "var(--spacing-20)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "0e490beead",
+"sel": ".lk-b",
+"media": null,
+"prop": "margin-top",
+"value": "-14px",
+"new": "calc(var(--spacing-6) * -1)",
+"why": "간격"
+},
+{
+"id": "69d8bc70e4",
+"sel": ".lkh:not(.lk-on):hover>.msk",
+"media": "(hover:none)",
+"prop": "padding-right",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "b96183a985",
+"sel": ".evp-f button",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "0eef71b25f",
+"sel": ".lkh>.msk,.lkh:hover>.msk,.lkh:focus-within>.msk,.lkh.lk-on>.msk",
+"media": null,
+"prop": "padding-right",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "e0efc1acc2",
+"sel": ".lk-ic",
+"media": null,
+"prop": "margin-left",
+"value": "-10px",
+"new": "calc(var(--spacing-4) * -1)",
+"why": "간격"
+},
+{
+"id": "1c9cd55901",
+"sel": ".lk-ic",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 20"
+},
+{
+"id": "9798a1b36d",
+"sel": ".lkh:not(.lk-on):hover .lk-ic",
+"media": "(hover:none)",
+"prop": "margin-left",
+"value": "-10px",
+"new": "calc(var(--spacing-4) * -1)",
+"why": "간격"
+},
+{
+"id": "8ade2deb1a",
+"sel": ".lk-ic,.lkh:hover .lk-ic,.lkh:has(:focus-visible) .lk-ic,.lkh.lk-on .lk-ic",
+"media": null,
+"prop": "border-radius",
+"value": "5px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 20"
+},
+{
+"id": "e561192c01",
+"sel": ".sp-rq",
+"media": null,
+"prop": "padding",
+"value": "0 14px",
+"new": "0 var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "21b84f5d20",
+"sel": ".sp-rq",
+"media": null,
+"prop": "padding",
+"value": "0 14px 0 10px",
+"new": "0 var(--spacing-6) 0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "928169f6b7",
+"sel": ".pv-cb",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 10px 0",
+"new": "var(--spacing-6) var(--spacing-4) 0",
+"why": "간격"
+},
+{
+"id": "f8028add65",
+"sel": ".flt-h",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-10) var(--spacing-10) var(--spacing-6) 28px",
+"new": "var(--spacing-10) var(--spacing-10) var(--spacing-6) var(--spacing-12)",
+"why": "간격"
+},
+{
+"id": "22ae866d1e",
+"sel": ".flt-b",
+"media": null,
+"prop": "padding",
+"value": "0 28px",
+"new": "0 var(--spacing-12)",
+"why": "간격"
+},
+{
+"id": "1f9d956099",
+"sel": ".flt-f",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-12) 28px var(--spacing-12)",
+"new": "var(--spacing-12) var(--spacing-12) var(--spacing-12)",
+"why": "간격"
+},
+{
+"id": "91dcaff8ff",
+"sel": ".ft-r",
+"media": null,
+"prop": "padding",
+"value": "14px 0",
+"new": "var(--spacing-6) 0",
+"why": "간격"
+},
+{
+"id": "566e26b90e",
+"sel": ".ft-o",
+"media": null,
+"prop": "margin-left",
+"value": "-10px",
+"new": "calc(var(--spacing-4) * -1)",
+"why": "간격"
+},
+{
+"id": "0a80b1ce34",
+"sel": ".ft-sub",
+"media": null,
+"prop": "margin",
+"value": "10px 0 var(--spacing-1) 10px",
+"new": "var(--spacing-4) 0 var(--spacing-1) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "03a4888171",
+"sel": ".fo",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-3) 10px",
+"new": "var(--spacing-3) var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "3ee4076eb2",
+"sel": ".ft-q",
+"media": null,
+"prop": "margin",
+"value": "0 0 var(--spacing-3) 10px",
+"new": "0 0 var(--spacing-3) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "50ef6ef341",
+"sel": ".ft-more",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-3) 10px",
+"new": "var(--spacing-3) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "fa1a89b249",
+"sel": ".flt-h",
+"media": "(max-width:767px)",
+"prop": "padding",
+"value": "18px var(--spacing-8) 10px var(--spacing-10)",
+"new": "var(--spacing-8) var(--spacing-8) var(--spacing-4) var(--spacing-10)",
+"why": "간격"
+},
+{
+"id": "291c3bd435",
+"sel": ".fo,.ft-more",
+"media": null,
+"prop": "padding",
+"value": "5px 10px",
+"new": "var(--spacing-3) var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "52c7bf9868",
+"sel": ".ft-job",
+"media": null,
+"prop": "margin",
+"value": "var(--spacing-4) 0 0 10px",
+"new": "var(--spacing-4) 0 0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "2db71a38cb",
+"sel": ".ft-job",
+"media": null,
+"prop": "padding",
+"value": "10px var(--spacing-6) var(--spacing-6)",
+"new": "var(--spacing-4) var(--spacing-6) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "868296b7ee",
+"sel": ".ft-job .ft-w",
+"media": null,
+"prop": "margin-left",
+"value": "-10px",
+"new": "calc(var(--spacing-4) * -1)",
+"why": "간격"
+},
+{
+"id": "f455d83138",
+"sel": ".ft-sks",
+"media": null,
+"prop": "margin-left",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "0ca69bca77",
+"sel": ".ft-skc",
+"media": null,
+"prop": "padding",
+"value": "0 10px 0 var(--spacing-4)",
+"new": "0 var(--spacing-4) 0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "1aaa8f4079",
+"sel": ".ft-skc",
+"media": null,
+"prop": "gap",
+"value": "5px",
+"new": "var(--spacing-2)",
+"why": "간격"
+},
+{
+"id": "41b26fed4e",
+"sel": ".ft-hint",
+"media": null,
+"prop": "margin",
+"value": "var(--spacing-3) 0 0 10px",
+"new": "var(--spacing-3) 0 0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "471dd794c5",
+"sel": ".ty-bd",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 24 (규칙 height)"
+},
+{
+"id": "6c5a17501c",
+"sel": ".ty-ft",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 24 (규칙 height)"
+},
+{
+"id": "4a737205a8",
+"sel": ".vd-play svg",
+"media": null,
+"prop": "margin-left",
+"value": "3px",
+"new": "var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "4c14d3f7b4",
+"sel": ".vd-len",
+"media": null,
+"prop": "padding",
+"value": "0 7px",
+"new": "0 var(--spacing-3)",
+"why": "간격"
+},
+{
+"id": "e6b4f15153",
+"sel": ".vd-len",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 24 (규칙 height)"
+},
+{
+"id": "35697e4214",
+"sel": ".ar-pg i",
+"media": null,
+"prop": "border-radius",
+"value": "3px",
+"new": "var(--radius-full)",
+"why": "모서리 · 높이 6 (규칙 height)"
+},
+{
+"id": "e503b7408a",
+"sel": ".cn-c.f b",
+"media": null,
+"prop": "padding",
+"value": "0 5px",
+"new": "0 var(--spacing-2)",
+"why": "간격"
+},
+{
+"id": "c0ad5572cd",
+"sel": ".sr-l1,.sr-l2",
+"media": null,
+"prop": "border-radius",
+"value": "9px 9px 0 0",
+"new": "var(--radius-xs) var(--radius-xs) 0 0",
+"why": "모서리 · 높이 20"
+},
+{
+"id": "70fae568cd",
+"sel": ".ty-tm",
+"media": null,
+"prop": "border-radius",
+"value": "5px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 20"
+},
+{
+"id": "1abb98b898",
+"sel": ".ar-fold",
+"media": null,
+"prop": "border-bottom-left-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 28 (규칙 height)"
+},
+{
+"id": "7f1f764e6f",
+"sel": ".ty-tm",
+"media": null,
+"prop": "gap",
+"value": "3px",
+"new": "var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "528053c073",
+"sel": ".cn-sq .cn-c",
+"media": null,
+"prop": "border-radius",
+"value": "11px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 253"
+},
+{
+"id": "d3603676b0",
+"sel": ".ft-jh",
+"media": null,
+"prop": "padding-left",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "3cccee1af6",
+"sel": ".pk-ty",
+"media": null,
+"prop": "padding",
+"value": "0 9px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "474ac588c9",
+"sel": ".pk-ty",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 26"
+},
+{
+"id": "9411a1288d",
+"sel": ".pk-cat",
+"media": null,
+"prop": "padding",
+"value": "0 9px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "d0b04c9f57",
+"sel": ".pk-cat",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 26"
+},
+{
+"id": "3fcaaf8842",
+"sel": ".pk-sum span",
+"media": null,
+"prop": "gap",
+"value": "5px",
+"new": "var(--spacing-2)",
+"why": "간격"
+},
+{
+"id": "00b3d223b2",
+"sel": ".pk-sum span",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "bc994f526b",
+"sel": ".pk-core>div",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 14px",
+"new": "var(--spacing-6) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "19bb9fdb15",
+"sel": ".pk-cert",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "126bddf9b2",
+"sel": ".pk-cert",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 14px",
+"new": "var(--spacing-6) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "bf1b354263",
+"sel": ".pk-inc",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "37cdd6f7f3",
+"sel": ".pk-mini small svg",
+"media": null,
+"prop": "margin-right",
+"value": "3px",
+"new": "var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "4eb02f8207",
+"sel": ".pk-ep",
+"media": null,
+"prop": "border-radius",
+"value": "5px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "e29a3356c1",
+"sel": ".pk-crt",
+"media": null,
+"prop": "padding",
+"value": "0 10px 0 7px",
+"new": "0 var(--spacing-4) 0 var(--spacing-3)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "ee4bcb28c2",
+"sel": ".pk-crt",
+"media": null,
+"prop": "gap",
+"value": "5px",
+"new": "var(--spacing-2)",
+"why": "간격"
+},
+{
+"id": "f2abce00fa",
+"sel": ".pk-ep-r .btn",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "7194baa2c1",
+"sel": ".pk-media.ty-sr-p",
+"media": null,
+"prop": "padding-top",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "81a9517080",
+"sel": ".pk-media.ty-sr-p .sr-l1,.pk-media.ty-sr-p .sr-l2",
+"media": null,
+"prop": "border-radius",
+"value": "10px 10px 0 0",
+"new": "var(--radius-xs) var(--radius-xs) 0 0",
+"why": "모서리 · 높이 20 (규칙 height)"
+},
+{
+"id": "ccbb12bb24",
+"sel": ".pk-sumbox",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 14px",
+"new": "var(--spacing-6) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "985b0f9c51",
+"sel": ".ar-fade",
+"media": null,
+"prop": "margin-top",
+"value": "-52px",
+"new": "calc(var(--spacing-24) * -1)",
+"why": "간격"
+},
+{
+"id": "1705c93e28",
+"sel": ".pk-lock",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 140"
+},
+{
+"id": "7080c253aa",
+"sel": ".pk-lock .btn",
+"media": null,
+"prop": "padding",
+"value": "0 18px",
+"new": "0 var(--spacing-8)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "b9e7a2a571",
+"sel": ".cnv-pg i",
+"media": null,
+"prop": "border-radius",
+"value": "5px",
+"new": "var(--radius-full)",
+"why": "모서리 · 높이 10 (규칙 height)"
+},
+{
+"id": "a700527a7f",
+"sel": ".cnv-a",
+"media": null,
+"prop": "margin-top",
+"value": "-18px",
+"new": "calc(var(--spacing-8) * -1)",
+"why": "간격"
+},
+{
+"id": "cd4ebac718",
+"sel": ".cnv-n",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 20"
+},
+{
+"id": "9b6c1d4c9c",
+"sel": ".vp-play",
+"media": null,
+"prop": "margin",
+"value": "-28px 0 0 -28px",
+"new": "calc(var(--spacing-12) * -1) 0 0 calc(var(--spacing-12) * -1)",
+"why": "간격"
+},
+{
+"id": "36e4f3a285",
+"sel": ".vp-play svg",
+"media": null,
+"prop": "margin-left",
+"value": "3px",
+"new": "var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "ec987ddf34",
+"sel": ".vp-tag",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 22"
+},
+{
+"id": "bfc5c15deb",
+"sel": ".pk-cps",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "668a0f34c5",
+"sel": ".pk-rt",
+"media": null,
+"prop": "gap",
+"value": "3px",
+"new": "var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "eedfd98e3b",
+"sel": ".pk-b .pk-s",
+"media": null,
+"prop": "margin-top",
+"value": "28px",
+"new": "var(--spacing-12)",
+"why": "간격"
+},
+{
+"id": "fe2600949f",
+"sel": ".pk-b .pk-s",
+"media": null,
+"prop": "padding-top",
+"value": "28px",
+"new": "var(--spacing-12)",
+"why": "간격"
+},
+{
+"id": "a192cf0e76",
+"sel": ".pk-cur-sum",
+"media": null,
+"prop": "margin",
+"value": "calc(var(--spacing-2) * -1) 0 10px",
+"new": "calc(var(--spacing-2) * -1) 0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "579db489ef",
+"sel": ".pk-ch summary",
+"media": null,
+"prop": "padding",
+"value": "0 14px",
+"new": "0 var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "85aa9fe416",
+"sel": ".pk-ch ul",
+"media": null,
+"prop": "padding",
+"value": "0 14px 10px",
+"new": "0 var(--spacing-6) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "2cd8aee271",
+"sel": ".rvl-hd .th",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "1b58d498fa",
+"sel": ".cmt-so button",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 32"
+},
+{
+"id": "5f2ad805ea",
+"sel": ".cmt-ep",
+"media": null,
+"prop": "margin",
+"value": "calc(var(--spacing-1) * -1) 0 10px",
+"new": "calc(var(--spacing-1) * -1) 0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "9226660e4d",
+"sel": ".cmt-in",
+"media": null,
+"prop": "padding",
+"value": "10px var(--spacing-6)",
+"new": "var(--spacing-4) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "cd7004a651",
+"sel": ".cmt-in-f .btn",
+"media": null,
+"prop": "padding",
+"value": "0 14px",
+"new": "0 var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "c5a8b9ab13",
+"sel": ".cmt-x",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "9bea1e9db9",
+"sel": ".cmt-m button",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 24"
+},
+{
+"id": "d8df4a3ad8",
+"sel": ".cmt-like",
+"media": null,
+"prop": "gap",
+"value": "3px",
+"new": "var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "67612307f2",
+"sel": ".cmt-like",
+"media": null,
+"prop": "border-radius",
+"value": "13px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 28"
+},
+{
+"id": "744ff0f3b1",
+"sel": ".cmt-why",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-4) 10px var(--spacing-4) var(--spacing-6)",
+"new": "var(--spacing-4) var(--spacing-4) var(--spacing-4) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "23d85bec84",
+"sel": ".cmt-why",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "14f3ee0ca3",
+"sel": ".fb-more",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 48"
+},
+{
+"id": "05d6f582dd",
+"sel": ".cmt-sob",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 32"
+},
+{
+"id": "354578a579",
+"sel": ".pk-ep-go",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 28 (규칙 height)"
+},
+{
+"id": "527e354a0c",
+"sel": ".cmt-epb",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 28"
+},
+{
+"id": "8a41f53b32",
+"sel": ".pk-eps.lng::-webkit-scrollbar-thumb",
+"media": null,
+"prop": "border-radius",
+"value": "3px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "0532067746",
+"sel": ".dtp-h",
+"media": null,
+"prop": "border-radius",
+"value": "18px",
+"new": "var(--radius-xl)",
+"why": "모서리 · 높이 421"
+},
+{
+"id": "fddeadbec0",
+"sel": ".pk-book",
+"media": null,
+"prop": "padding",
+"value": "14px var(--spacing-8)",
+"new": "var(--spacing-6) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "9939c6b7bd",
+"sel": ".bk-cv",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-4) var(--spacing-4) 9px var(--spacing-6)",
+"new": "var(--spacing-4) var(--spacing-4) var(--spacing-4) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "5eeccd8f90",
+"sel": ".bk-cv",
+"media": null,
+"prop": "border-radius",
+"value": "3px var(--radius-sm) var(--radius-sm) 3px",
+"new": "var(--radius-xs) var(--radius-sm) var(--radius-sm) var(--radius-xs)",
+"why": "모서리 · 높이 123"
+},
+{
+"id": "1fd797d5cd",
+"sel": ".bk-note",
+"media": null,
+"prop": "margin",
+"value": "10px 0 0",
+"new": "var(--spacing-4) 0 0",
+"why": "간격"
+},
+{
+"id": "c251904a57",
+"sel": ".dtp-box",
+"media": null,
+"prop": "border-radius",
+"value": "18px",
+"new": "var(--radius-xl)",
+"why": "모서리 · 높이 6022"
+},
+{
+"id": "b68b0044e0",
+"sel": ".dtp .pk-tags .sk-tag",
+"media": null,
+"prop": "padding",
+"value": "0 14px 0 10px",
+"new": "0 var(--spacing-6) 0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "41ae52ad51",
+"sel": ".dtp .pk-tags .sk-tag",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "1aab69674b",
+"sel": ".dtp .pk-cur-sum",
+"media": null,
+"prop": "margin",
+"value": "calc(var(--spacing-2) * -1) 0 14px",
+"new": "calc(var(--spacing-2) * -1) 0 var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "0cf1b9420f",
+"sel": ".dtp .pk-cur2",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "790b8929c5",
+"sel": ".dtp .pk-book",
+"media": null,
+"prop": "padding",
+"value": "18px var(--spacing-10)",
+"new": "var(--spacing-8) var(--spacing-10)",
+"why": "간격"
+},
+{
+"id": "62a2022c1b",
+"sel": ".dtp .rv.fb",
+"media": null,
+"prop": "padding",
+"value": "18px 0",
+"new": "var(--spacing-8) 0",
+"why": "간격"
+},
+{
+"id": "3cb73602dc",
+"sel": ".dtp .rv.fb .fb-f",
+"media": null,
+"prop": "margin-top",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "f41991955a",
+"sel": ".dtp .cmt-in",
+"media": null,
+"prop": "padding",
+"value": "14px var(--spacing-8)",
+"new": "var(--spacing-6) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "41ae52ad51",
+"sel": ".dtp .pk-tags .sk-tag",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "b68b0044e0",
+"sel": ".dtp .pk-tags .sk-tag",
+"media": null,
+"prop": "padding",
+"value": "0 14px 0 10px",
+"new": "0 var(--spacing-6) 0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "7799280854",
+"sel": ".dtp .pk-cur2",
+"media": null,
+"prop": "border-radius",
+"value": "18px",
+"new": "var(--radius-xl)",
+"why": "모서리 · 높이 636"
+},
+{
+"id": "4dec4fd60b",
+"sel": ".dtp .pk-ch ul",
+"media": null,
+"prop": "padding",
+"value": "0 var(--spacing-12) 14px",
+"new": "0 var(--spacing-12) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "aede693490",
+"sel": ".pk-tags .pk-tmore",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "449110b6c0",
+"sel": ".cur-st",
+"media": null,
+"prop": "padding",
+"value": "0 7px",
+"new": "0 var(--spacing-3)",
+"why": "간격"
+},
+{
+"id": "0696c086ec",
+"sel": ".cur-st",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 22"
+},
+{
+"id": "018530a663",
+"sel": ".lk-hd",
+"media": null,
+"prop": "margin-left",
+"value": "-10px",
+"new": "calc(var(--spacing-4) * -1)",
+"why": "간격"
+},
+{
+"id": "017fb82189",
+"sel": ".lk-hd",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 22"
+},
+{
+"id": "008d4a4573",
+"sel": ".lkh:hover .lk-hd",
+"media": "(hover:none)",
+"prop": "margin-left",
+"value": "-10px",
+"new": "calc(var(--spacing-4) * -1)",
+"why": "간격"
+},
+{
+"id": "331e458a8f",
+"sel": ".pk-hidmark::after",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-3) 10px",
+"new": "var(--spacing-3) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "3fa878aa8a",
+"sel": ".pm-tt",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-20) var(--spacing-8) 14px",
+"new": "var(--spacing-20) var(--spacing-8) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "7a7f3269f6",
+"sel": ".pm-bd",
+"media": null,
+"prop": "padding",
+"value": "0 9px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "40ea680df1",
+"sel": ".pm-bd",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 26 (규칙 height)"
+},
+{
+"id": "f036e2cb12",
+"sel": ".ar-sum ul",
+"media": null,
+"prop": "padding-left",
+"value": "18px",
+"new": "var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "7974cda2b4",
+"sel": ".ar-body .ar-h",
+"media": null,
+"prop": "margin",
+"value": "28px 0 var(--spacing-6)",
+"new": "var(--spacing-12) 0 var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "2b8076efc5",
+"sel": ".ar-ul",
+"media": null,
+"prop": "margin",
+"value": "0 0 14px",
+"new": "0 0 var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "d3657d4bdd",
+"sel": ".tts",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 14px 10px",
+"new": "var(--spacing-6) var(--spacing-6) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "c101d2d310",
+"sel": ".tts",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "e039fa8dac",
+"sel": ".tts-seek",
+"media": null,
+"prop": "border-radius",
+"value": "2px",
+"new": "var(--radius-full)",
+"why": "모서리 · 높이 4 (규칙 height)"
+},
+{
+"id": "3b8319865c",
+"sel": ".tts-mid",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "6c1d0569d3",
+"sel": ".tts-rb",
+"media": null,
+"prop": "padding",
+"value": "0 10px!important",
+"new": "0 var(--spacing-4)!important",
+"why": "간격"
+},
+{
+"id": "70bce6e20a",
+"sel": ".tts-rm button",
+"media": null,
+"prop": "padding",
+"value": "0 10px!important",
+"new": "0 var(--spacing-4)!important",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "d0b80c32f5",
+"sel": ".dtp-cnv",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-20) 72px var(--spacing-12)",
+"new": "var(--spacing-20) var(--spacing-32) var(--spacing-12)",
+"why": "간격"
+},
+{
+"id": "92b4101dce",
+"sel": ".dtp-cnv",
+"media": null,
+"prop": "border-radius",
+"value": "18px",
+"new": "var(--radius-lg)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "d29252490b",
+"sel": ".dtp-cnv .cnv-a",
+"media": null,
+"prop": "margin-top",
+"value": "-22px",
+"new": "calc(var(--spacing-10) * -1)",
+"why": "간격"
+},
+{
+"id": "adf177f426",
+"sel": ".dtp-cnv",
+"media": null,
+"prop": "padding",
+"value": "56px 72px var(--spacing-16)",
+"new": "var(--spacing-24) var(--spacing-32) var(--spacing-16)",
+"why": "간격"
+},
+{
+"id": "57a6600f41",
+"sel": ".pk-cps-act .btn.hb",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 32"
+},
+{
+"id": "510238b68b",
+"sel": ".pk-h .pk-gx",
+"media": null,
+"prop": "padding",
+"value": "0 var(--spacing-6) 0 10px",
+"new": "0 var(--spacing-6) 0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "f3481ded92",
+"sel": ".peek .pk-h .pk-gx",
+"media": "(max-width:1199px)",
+"prop": "padding",
+"value": "0 14px 0 11px",
+"new": "0 var(--spacing-6) 0 var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "dd56108fa8",
+"sel": ".dtp-hs .pk-sum span",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "14ccbe1d84",
+"sel": ".dtp>.pm-media.dtp-pm",
+"media": null,
+"prop": "border-radius",
+"value": "18px",
+"new": "var(--radius-xl)",
+"why": "모서리 · 높이 631"
+},
+{
+"id": "f11ec98efb",
+"sel": ".dtp>.pm-media.dtp-pm .pm-tt",
+"media": "(max-width:767px)",
+"prop": "padding",
+"value": "56px var(--spacing-8) var(--spacing-8)",
+"new": "var(--spacing-24) var(--spacing-8) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "ddf24b5d68",
+"sel": ".shp .tdd-i span",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "cc7deaef92",
+"sel": ".ft-a-info",
+"media": null,
+"prop": "margin-top",
+"value": "14px",
+"new": "var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "b72067ef66",
+"sel": ".ft-sep>*",
+"media": "(max-width:767px)",
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "3ca9e9fbf2",
+"sel": ".od-ban",
+"media": null,
+"prop": "padding",
+"value": "14px var(--spacing-8)",
+"new": "var(--spacing-6) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "591d471b7b",
+"sel": ".od-fs",
+"media": null,
+"prop": "gap",
+"value": "14px",
+"new": "var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "c648eb950e",
+"sel": ".od-in",
+"media": null,
+"prop": "padding",
+"value": "0 14px",
+"new": "0 var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "a6012bfbd0",
+"sel": ".od-in",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 48"
+},
+{
+"id": "2fbf87475b",
+"sel": ".od-x",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 14px",
+"new": "var(--spacing-6) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "afc1e27b18",
+"sel": ".od-x",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 69"
+},
+{
+"id": "c983a6ac83",
+"sel": ".od-ez",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "2f2d4fce66",
+"sel": ".od-ezi",
+"media": null,
+"prop": "padding",
+"value": "0 14px",
+"new": "0 var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "5157879be2",
+"sel": ".od-ezi",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 52 (규칙 height)"
+},
+{
+"id": "32bca28c11",
+"sel": ".od-seg button",
+"media": null,
+"prop": "padding",
+"value": "0 14px",
+"new": "0 var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "b498cda361",
+"sel": ".od-rf p",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 14px",
+"new": "var(--spacing-6) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "52e3d10d93",
+"sel": ".od-rf p",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "7ffdb3f008",
+"sel": ".od-cs",
+"media": null,
+"prop": "padding",
+"value": "14px var(--spacing-8)",
+"new": "var(--spacing-6) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "638802ed0a",
+"sel": ".od-pgez .od-lg",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 48 (규칙 height)"
+},
+{
+"id": "52b1bd5f97",
+"sel": ".od-cp .btn.sm",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "1a7138c54b",
+"sel": ".od-hi",
+"media": null,
+"prop": "padding",
+"value": "14px var(--spacing-8)",
+"new": "var(--spacing-6) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "45bae9398f",
+"sel": ".od-it .od-tb.mb svg",
+"media": null,
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "43d02212e5",
+"sel": ".od-tipb",
+"media": null,
+"prop": "padding",
+"value": "10px var(--spacing-6)",
+"new": "var(--spacing-4) var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "4abc46becd",
+"sel": ".od-tipb",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "017c676502",
+"sel": ".odd-ae",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "0ac2280e2b",
+"sel": ".odd-note",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "a69b294be0",
+"sel": ".od-bds",
+"media": "(max-width:767px)",
+"prop": "padding-left",
+"value": "68px",
+"new": "var(--spacing-32)",
+"why": "간격"
+},
+{
+"id": "2256448a2a",
+"sel": ".msa-lk,.msa-hd .msa-lk,.msa-f .msa-lk",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "5836c30de4",
+"sel": ".od-th",
+"media": null,
+"prop": "margin-top",
+"value": "3px",
+"new": "var(--spacing-1)",
+"why": "간격"
+},
+{
+"id": "33cc0a7316",
+"sel": ".od-rf ul",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 14px var(--spacing-6) var(--spacing-16)",
+"new": "var(--spacing-6) var(--spacing-6) var(--spacing-6) var(--spacing-16)",
+"why": "간격"
+},
+{
+"id": "386eb4aa3d",
+"sel": ".od-rf ul",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 144"
+},
+{
+"id": "7d8e48b0a5",
+"sel": ".ad-cta:not(.text)",
+"media": null,
+"prop": "padding",
+"value": "0 10px 0 var(--spacing-6)",
+"new": "0 var(--spacing-4) 0 var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "7b208f2d00",
+"sel": ".ipop",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-8) 18px",
+"new": "var(--spacing-8) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "7022c319d9",
+"sel": ".ipop",
+"media": null,
+"prop": "border-radius",
+"value": "14px",
+"new": "var(--radius-md)",
+"why": "모서리 · 높이 화면에 없음"
+},
+{
+"id": "4be2621fb0",
+"sel": ".ipop ul",
+"media": null,
+"prop": "padding-left",
+"value": "18px",
+"new": "var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "48cd0e54f8",
+"sel": ".hp-c h3",
+"media": "(max-width:767px)",
+"prop": "font-size",
+"value": "15px",
+"new": "var(--text-16)",
+"why": "글자 크기"
+},
+{
+"id": "9d8c92f2fa",
+"sel": ".fnd-q",
+"media": "(max-width:767px)",
+"prop": "padding",
+"value": "0 14px",
+"new": "0 var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "567d4e9e79",
+"sel": ".dash .tiles.hs-tl>button",
+"media": "(max-width:767px)",
+"prop": "padding",
+"value": "var(--spacing-6) 14px",
+"new": "var(--spacing-6) var(--spacing-6)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "3948735cbf",
+"sel": ".card .cb,.fm-box .card .cb",
+"media": "(max-width:767px)",
+"prop": "padding",
+"value": "var(--spacing-6) 10px 10px",
+"new": "var(--spacing-6) var(--spacing-4) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "514741be2d",
+"sel": ".sec-h:has(+ .rail)",
+"media": "(max-width:767px)",
+"prop": "margin-bottom",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "89b00abb6e",
+"sel": ".mn-nt",
+"media": "(max-width:767px),(max-width:1199px) and (orientation:portrait)",
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "a61fb914f1",
+"sel": ".mn-nt b",
+"media": "(max-width:767px),(max-width:1199px) and (orientation:portrait)",
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-full)",
+"why": "모서리 · 높이 20"
+},
+{
+"id": "c169349772",
+"sel": ".mn-i",
+"media": "(max-width:767px),(max-width:1199px) and (orientation:portrait)",
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "b9bb5cfbf9",
+"sel": ".mn-i",
+"media": "(max-width:767px),(max-width:1199px) and (orientation:portrait)",
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "4be9f6057b",
+"sel": ".mn-i .hp-logo",
+"media": "(max-width:767px),(max-width:1199px) and (orientation:portrait)",
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-xs)",
+"why": "모서리 · 높이 20"
+},
+{
+"id": "17fd6e639b",
+"sel": ".mn-ct>a,.mn-me>a:first-child",
+"media": "(max-width:767px),(max-width:1199px) and (orientation:portrait)",
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "dfdf0df122",
+"sel": ".mn-ct>a,.mn-me>a:first-child",
+"media": "(max-width:767px),(max-width:1199px) and (orientation:portrait)",
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "19def1a51d",
+"sel": ".mn-sub",
+"media": "(max-width:767px),(max-width:1199px) and (orientation:portrait)",
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "21d1f77eec",
+"sel": ".peek .pk-h .pk-gx",
+"media": "(max-width:1199px)",
+"prop": "padding",
+"value": "0 var(--spacing-6) 0 10px",
+"new": "0 var(--spacing-6) 0 var(--spacing-4)",
+"why": "간격 · 버튼류 위아래는 큰 쪽"
+},
+{
+"id": "8e672d6a37",
+"sel": ".dtp-h .dtp-hs .pk-sum span",
+"media": "(max-width:767px)",
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "8292c256fe",
+"sel": ".fnd-btn",
+"media": "(max-width:767px)",
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "acdf2e145b",
+"sel": ".msg.st .st-qt",
+"media": "(max-width:767px)",
+"prop": "padding",
+"value": "0 0 14px",
+"new": "0 0 var(--spacing-6)",
+"why": "간격"
+},
+{
+"id": "85922352f8",
+"sel": ".mdd:focus-visible",
+"media": "(max-width:767px)",
+"prop": "border-radius",
+"value": "6px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "bca558a37c",
+"sel": ".mdd-hd::before",
+"media": "(max-width:767px)",
+"prop": "border-radius",
+"value": "2px",
+"new": "var(--radius-full)",
+"why": "모서리 · 높이 4 (규칙 height)"
+},
+{
+"id": "0d383eb306",
+"sel": ".ft-skq",
+"media": null,
+"prop": "margin",
+"value": "0 0 0 10px",
+"new": "0 0 0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "98dce200aa",
+"sel": ".ft-skq",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 40"
+},
+{
+"id": "439b3dcb34",
+"sel": ".ft-skl",
+"media": null,
+"prop": "margin",
+"value": "var(--spacing-3) 0 0 10px",
+"new": "var(--spacing-3) 0 0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "d62f65922f",
+"sel": ".ft-sko",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "2bd0a73ab5",
+"sel": ".ft-skno",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 10px",
+"new": "var(--spacing-6) var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "b4fe0b4dcd",
+"sel": "#fltSkSel .ft-sks",
+"media": null,
+"prop": "margin-top",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "a0802624ec",
+"sel": ".crp-o",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "07428ac57a",
+"sel": ".crp-o",
+"media": null,
+"prop": "padding",
+"value": "0 10px",
+"new": "0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "0c60be8ae4",
+"sel": ".crp-o",
+"media": null,
+"prop": "margin",
+"value": "0 -10px",
+"new": "0 calc(var(--spacing-4) * -1)",
+"why": "간격"
+},
+{
+"id": "af266293a3",
+"sel": ".crp-o",
+"media": null,
+"prop": "border-radius",
+"value": "10px",
+"new": "var(--radius-sm)",
+"why": "모서리 · 높이 48 (규칙 height)"
+},
+{
+"id": "242d23a162",
+"sel": ".lg-sqo",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-6) 18px",
+"new": "var(--spacing-6) var(--spacing-8)",
+"why": "간격"
+},
+{
+"id": "d4abb7a7bf",
+"sel": ".cc-bd",
+"media": null,
+"prop": "padding",
+"value": "var(--spacing-2) 0 10px",
+"new": "var(--spacing-2) 0 var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "8ee4980a4d",
+"sel": ".pk-cc li",
+"media": null,
+"prop": "gap",
+"value": "10px",
+"new": "var(--spacing-4)",
+"why": "간격"
+},
+{
+"id": "b368db9dfe",
+"sel": ".cc-tps",
+"media": null,
+"prop": "gap",
+"value": "28px",
+"new": "var(--spacing-12)",
+"why": "간격"
+},
+{
+"id": "a7465c8a6c",
+"sel": ".pk-tl",
+"media": null,
+"prop": "gap",
+"value": "28px",
+"new": "var(--spacing-12)",
+"why": "간격"
+}
+]

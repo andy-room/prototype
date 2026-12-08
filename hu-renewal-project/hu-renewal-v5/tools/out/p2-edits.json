@@ -1,0 +1,586 @@
+[
+{
+"id": "0d334adc88",
+"sel": ".ck i",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "1364646cdf",
+"sel": ".chip.red",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "516b2c5da0",
+"sel": ".gx.fs .gx-bar b",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "ce68d33e33",
+"sel": ".gx.fs .gx-b",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "92aa566a6f",
+"sel": ".ad-in",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "364c71163c",
+"sel": ".ad-cta.text",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "ab27eeaeaa",
+"sel": ".ad-cta.text:hover",
+"media": null,
+"prop": "text-decoration-color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "9bb6e3acfd",
+"sel": ".nbadge",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "3c6c714a7a",
+"sel": ".nn-ic",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "14bf97820a",
+"sel": ".au-side",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "b514cd8e44",
+"sel": ".au-brand",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "47a2dc71dd",
+"sel": ".au-steps li.on i",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "b4cbd47bbb",
+"sel": ".au-steps li.done i",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "7ea97ce96f",
+"sel": ".btn.au-go",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "32465d7c7d",
+"sel": ".au-build",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "46f0d99c4d",
+"sel": ".bd-t",
+"media": null,
+"prop": "fill",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "e88a3a08e0",
+"sel": ".bd-steps li.on",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "895f1065af",
+"sel": ".bd-steps li.on i",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "5b3c1e5131",
+"sel": ".hp-badge",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "3009b0b492",
+"sel": ".gx-intro",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "e9fc664363",
+"sel": ".gi-skip:hover",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "609c695f23",
+"sel": ".gi-arr",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "d07c77d88c",
+"sel": ".gc-steps li::before",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "20029c5a91",
+"sel": ".gc-it",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "eea982e6c8",
+"sel": ".gi-go",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "7da2ff7d19",
+"sel": ".gi-go:hover",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "f3b2de1a6f",
+"sel": ".gg-card",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "f4df4aa96b",
+"sel": ".gg-srch input",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "a1033305ad",
+"sel": ".gg-list button",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "0b20c4cb7a",
+"sel": ".gg-later:hover",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "2ee1ca157e",
+"sel": ".gx-lt",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "28b3d85d09",
+"sel": ".gl-x:hover",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "63dcdc7609",
+"sel": ".pk-h .pk-gx",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "e4d23fbeca",
+"sel": ".nl-cnt",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "6200d81f57",
+"sel": ".dt-top .pk-gx",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "001448b37d",
+"sel": ".msa-hd .msa-gx",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "bb9848bcfd",
+"sel": ".rd-dot",
+"media": null,
+"prop": "fill",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "9e90c8b540",
+"sel": ".hs-bub",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "b06a49e319",
+"sel": ".au-ben li>span.au-gx",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "304fd0e850",
+"sel": ".dn",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "aa198291ea",
+"sel": ".dn-ar,.dn-x",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "0eae60903e",
+"sel": ".dn-g button:hover",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "ef6989711e",
+"sel": ".dn-it:hover [data-dni]",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "f809f89cb4",
+"sel": ".dn-cp:hover",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "b102dd6e3e",
+"sel": ".dn-tab",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "b18c4b6767",
+"sel": ".pv-tt",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "4ff91c6910",
+"sel": ".pv-bd span",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "cf1aeb4346",
+"sel": ".pv-ov",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "fcf63c1730",
+"sel": ".hs-cd.y.now .hs-mk",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "27a5c7262e",
+"sel": ".nores.dk b",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "4ddf6d483b",
+"sel": ".evp-ar",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "fd98be77f0",
+"sel": ".ty-bd",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "51dc621766",
+"sel": ".ty-ft.dk",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "8d9a3bc6d2",
+"sel": ".vd-play",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "f2d05748e9",
+"sel": ".vd-len",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "ca2eab882b",
+"sel": ".cn-c.f b",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "808613c368",
+"sel": ".ty-tm",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "2b5b915d6e",
+"sel": ".cnv-n",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "0d62668815",
+"sel": ".vp-play",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "c842ad221e",
+"sel": ".vp-tag",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "9011a57bb7",
+"sel": ".bk-cv",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "3b3f5facbc",
+"sel": ".cur-st.cur-go",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "6225cf2f56",
+"sel": ".pk-hidmark::after",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "6f488393ec",
+"sel": ".pm-tt",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "51d2bac003",
+"sel": ".pm-bd.hot",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "47a494b1d4",
+"sel": ".tts-tt b",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "1f4c6f495d",
+"sel": ".dtp-cnv .cnv-a",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "9b01483e02",
+"sel": ".dtp-cnv .cnv-n b",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "61c236ad1c",
+"sel": ".od-lg.naver",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "dd4dccc890",
+"sel": ".od-lg.toss",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "e85f67439c",
+"sel": ".ad-cta:not(.text)",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "842d4dad83",
+"sel": ".dn-thm:hover",
+"media": null,
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+},
+{
+"id": "a2e9fd77d0",
+"sel": ".mn-nt b",
+"media": "(max-width:767px),(max-width:1199px) and (orientation:portrait)",
+"prop": "color",
+"value": "#fff",
+"new": "var(--static-white)"
+}
+]

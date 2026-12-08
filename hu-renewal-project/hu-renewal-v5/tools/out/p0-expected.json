@@ -1,0 +1,135 @@
+[
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgb(247, 247, 248)",
+  "to": "rgb(244, 244, 245)",
+  "theme": "다크"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgb(41, 42, 45)",
+  "to": "rgb(51, 52, 56)",
+  "theme": "다크"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgb(33, 34, 37)",
+  "to": "rgb(41, 42, 45)",
+  "theme": "다크"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgb(51, 52, 56)",
+  "to": "rgb(112, 115, 124)",
+  "theme": "다크"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgb(250, 46, 67)",
+  "to": "rgb(0, 102, 255)",
+  "theme": "라이트"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgb(250, 46, 67)",
+  "to": "rgb(0, 102, 255)",
+  "theme": "다크"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgba(23, 23, 25, 0.06)",
+  "to": "rgba(0, 0, 0, 0.03)",
+  "theme": "라이트"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgba(247, 247, 248, 0.06)",
+  "to": "rgba(255, 255, 255, 0.05)",
+  "theme": "다크"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgb(225, 226, 228)",
+  "to": "rgb(234, 235, 236)",
+  "theme": "라이트"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgb(51, 52, 56)",
+  "to": "rgb(41, 42, 45)",
+  "theme": "다크"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgb(194, 196, 200)",
+  "to": "rgb(225, 226, 228)",
+  "theme": "라이트"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgb(70, 71, 76)",
+  "to": "rgb(51, 52, 56)",
+  "theme": "다크"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "9999px",
+  "to": "900px",
+  "theme": "라이트"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "9999px",
+  "to": "900px",
+  "theme": "다크"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgba(247, 247, 248, 0.45)",
+  "to": "rgba(247, 247, 248, 0.4)",
+  "theme": "다크"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgba(247, 247, 248, 0.6)",
+  "to": "rgba(247, 247, 248, 0.55)",
+  "theme": "다크"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgba(247, 247, 248, 0.8)",
+  "to": "rgba(247, 247, 248, 0.75)",
+  "theme": "다크"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgb(255, 255, 255)",
+  "to": "rgb(23, 23, 25)",
+  "theme": "다크"
+ },
+ {
+  "sub": true,
+  "prop": "*",
+  "from": "rgba(255, 255, 255, 0.8)",
+  "to": "rgba(23, 23, 25, 0.8)",
+  "theme": "다크"
+ }
+]

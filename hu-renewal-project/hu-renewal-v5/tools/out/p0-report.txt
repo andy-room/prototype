@@ -1,0 +1,19 @@
+이름 대응 f367d8b→04ac761: css/concepts.css 143곳
+이름 대응 f367d8b→04ac761: js/concepts.js 0곳
+이름 대응 f367d8b→04ac761: concepts.html 0곳
+정의 없는 var(HDS 갱신으로 깨진 이름): 0
+원래부터 정의 없는 var(HU 자체 대체값 · 갤럭시 변수, 그대로 둠): 13
+  --bg-white  (index.html css/home.css)
+  --content  (index.html js/app.js)
+  --line-normal  (index.html css/home.css)
+  --s  (index.html js/app.js)
+  --spacing-7  (index.html css/home.css)
+  --surface  (index.html js/app.js)
+  --surface-2  (index.html js/app.js)
+  --surface-3  (index.html js/app.js)
+  --text  (index.html js/app.js)
+  --text-2  (index.html js/app.js)
+  --text-3  (index.html js/app.js)
+  --typography-black-25  (index.html css/home.css)
+  --typography-black-30  (index.html css/home.css)
+index.html 쪽 파일은 이미 맞춰져 있어 기대 목록(out/p0-expected.json)은 그대로
