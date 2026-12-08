@@ -6011,3 +6011,15 @@ a.st-lk:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .dtp .pk-cc .pk-ci svg{width:18px;height:18px}
 .dtp .cc-tph em,.dtp .cc-tph b{font-size:20px}
 @media (max-width:767px){.dtp .pk-cc{padding:8px 8px 12px}.dtp .cc-ch summary{min-height:56px;padding:0 16px}.dtp .cc-bd{margin:0 16px}.dtp .cc-nt{padding:6px 16px}.dtp .cc-tph em,.dtp .cc-tph b{font-size:18px}}   /* 모바일 크게 보기 = 카드 안 여백 16 */
+/* 2026-12-08(사용자 지정 — 태블릿 세로만): 마이클래스 마이 스킬 목록 = 2열(3열이면 스킬 이름이 한두 글자로 잘림). 스파이더 오른쪽 목록 · 서랍(.fd-dr)은 그대로 */
+@media (min-width:768px) and (max-width:1199px) and (orientation:portrait){
+  .fd:not(.fd-dr) .fd-sk .msk-l:not(.rd-sl){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* 강사 여러 명(2026-12-08 사용자 지정 — 강사 N명 시안 A안): 1명 모양(사진 56 · 이름 · 소속 · 소개)을 쌓고, 4명부터는 3명만 + 「강사 N명 더 보기」 · 「강사 정보」 옆 인원 */
+.pk-tl{display:flex;flex-direction:column;gap:28px}
+.pk-tl.ni{gap:16px}   /* 소개 글이 없으면 사진 줄끼리만 */
+.pk-tl:not(.open) .pk-tx{display:none}
+.pk-tchm{width:100%;margin-top:20px;padding:6px 0;border:0;background:none;font-family:inherit;cursor:pointer}
+.pk-tchm svg{transition:transform .2s}
+.pk-tchm[aria-expanded="true"] svg{transform:rotate(180deg)}
+.dtp .pk-tchm{font-size:16px}
