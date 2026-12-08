@@ -3758,7 +3758,9 @@ const tagClamp = root => (root || document).querySelectorAll('.pk-tags').forEach
 document.addEventListener('click', e => { const t = e.target.closest('.pk-tmore'); if (!t) return; e.stopPropagation(); const box = t.parentElement; box.classList.toggle('open'); tagClamp1(box); }, true);
 const CUR_IC = { 영상: TYPE_IC.영상, 아티클: TYPE_IC.아티클, 카드뉴스: TYPE_IC.카드뉴스,
   시험: ic('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 12l2 2 4-4M9 17h6"/>', 15),
-  과제: ic('<path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/>', 15) };   // 커리큘럼 콘텐츠 유형 아이콘 — 영상 · 아티클 · 카드뉴스 = 콘텐츠 목록 카드와 같은 아이콘
+  과제: ic('<path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/>', 15),
+  퀴즈: ic('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.4-2.5 2.4"/><path d="M12 16.5h.01"/>', 15),
+  설문: ic('<path d="M6 20v-6"/><path d="M12 20V4"/><path d="M18 20v-10"/>', 15) };   // 커리큘럼 콘텐츠 유형 아이콘 — 영상 · 아티클 · 카드뉴스 = 콘텐츠 목록 카드와 같은 아이콘
 /* 회차가 속한 시리즈(정책서 콘텐츠 상세 §2-4, 2026-12-06 사용자 지정) — 시리즈 정보 패널의 '시리즈 콘텐츠' 목록과 같은 데이터(SR_MAP: 회차 → 시리즈 · 몇 편).
    그 시리즈의 어느 편 정보 패널 · 크게 보기를 열어도 같은 회차 목록이 보이고, 지금 보는 편은 제목만 굵게. 회차 줄 [학습하기]는 쓰지 않음 */
 let SR_MAP = null;
@@ -3774,6 +3776,54 @@ const pkEpSeries = (cd, use) => { const v = epSeries(cd); if (!v) return ''; con
 const vsrScroll1 = root => (root || document).querySelectorAll('.pk-eps.vsr').forEach(l => { const c = l.querySelector('.cur'); if (!c || l.scrollHeight <= l.clientHeight) return; l.scrollTop += c.getBoundingClientRect().top - l.getBoundingClientRect().top - c.offsetHeight * .4; });
 const vsrScroll = root => { vsrScroll1(root); setTimeout(() => vsrScroll1(root), 380); };   // 패널이 열리는 움직임이 끝난 뒤 한 번 더   // 지금 보는 편 위치에서 시작(바로 앞 편이 살짝 보이게) — 목록 안에서만
 const curEx = cd => ({ exam: hash(cd + '시험') % 3 !== 0, task: hash(cd + '과제') % 2 === 0 });   // 과정의 과제 · 시험 유무(예시 데이터)
+/* 과정 커리큘럼 C안(2026-12-08 사용자 지정 — 아티팩트 「시안 C」 CASE 1 ~ 4): 주제 › 학습유형(작은 회색 라벨 · 접지 않음) › 장(흰 카드 · 접고 펼침) › 절(소제목) › 콘텐츠 줄.
+   장이 없거나 장 이름 = 유형 이름이면 제목 없는 카드(콘텐츠만), 절 이름이 장 · 유형 이름과 같으면 소제목을 숨김.
+   데이터: { tp: [{ n: 주제 이름('' = 주제 없음), g: [{ ty: 학습|시험|과제|설문, ch: [{ t: 장 이름('' = 없음), open, sec: [{ s: 절 이름, it: [[이름, 유형, 분, 미리보기, 장 수]] }] }] }] }] } */
+const ccS = (s, it) => ({ s, it });   // 절
+const ccC = (t, its, open) => ({ t, open: !!open, sec: its.length && its[0].it ? its : [ccS('', its)] });   // 장 — 콘텐츠 줄을 바로 주면 절 없음
+const ccG = (ty, ch) => ({ ty, ch });   // 학습유형
+const CC_EV = { 시험: ccG('시험', [ccC('시험', [ccS('시험', [['최종 평가', '시험', 30]])])]), 과제: ccG('과제', [ccC('과제', [['현업 적용 과제', '과제']])]), 설문: ccG('설문', [ccC('설문', [['과정 만족도 설문', '설문']])]) };   // 장 · 절 이름 = 유형 이름(대부분) → 제목 없는 카드
+const CC_L1 = o => ccG('학습', [ccC('오리엔테이션', [['과정 소개', '영상', 12]]), ccC('핵심 개념 이해하기', [ccS('1절 왜 지금 이 주제인가', [['변화의 흐름 읽기', '영상', 12, 1], ['핵심 용어 정리', '영상', 10]]), ccS('2절 개념을 구조로 이해하기', [['프레임워크 살펴보기', '영상', 14], ['개념 확인 퀴즈', '퀴즈']])], o),
+  ccC('현업 사례로 적용하기', [['사례로 보는 적용', '영상', 12], ['우리 팀에 대입해 보기', '아티클', 12]]), ccC('정리와 실천 계획', [['실천 계획 세우기', '영상', 12]])]);
+const CUR_C = {   // 다이렉트 네비 「커리큘럼」 CASE별 예시 데이터(S.curCase = { cd, k })
+  c1: { tp: [{ n: '', g: [CC_L1(1), CC_EV.시험, CC_EV.과제, CC_EV.설문] }] },
+  c2a: { tp: [{ n: '', g: [ccG('학습', [ccC('오리엔테이션', [['과정 소개', '영상', 8, 1], ['학습 방법 안내', '영상', 12]], 1), ccC('핵심 개념 이해하기', [['핵심 개념 정리', '영상', 14], ['프레임워크 살펴보기', '영상', 16], ['사례로 이해하기', '영상', 14]])]), CC_EV.과제] }] },
+  c2b: { tp: [{ n: '', g: [ccG('학습', [ccC('', [['변화의 흐름 읽기', '영상', 12, 1], ['프레임워크 살펴보기', '영상', 14], ['정리와 실천 계획', '영상', 12]])]), CC_EV.설문] }] },
+  c3: { tp: [{ n: '기술이 바꾸는 일의 방식', g: [ccG('학습', [ccC('AI와 일의 재설계', [ccS('1절 무엇이 바뀌고 있나', [['생성형 AI 이후의 업무', '영상', 16, 1], ['자동화와 협업의 경계', '영상', 16]])], 1), ccC('데이터로 일하는 조직', [['데이터 문해력 기르기', '영상', 14], ['데이터로 결정하는 회의', '영상', 14]])]), CC_EV.과제] },
+    { n: '조직과 리더십의 미래', g: [ccG('학습', [ccC('변화를 이끄는 리더', [['변화 리더십의 조건', '영상', 14], ['구성원과 함께 바꾸기', '영상', 14], ['리더의 질문법', '영상', 12]])]), ccG('설문', [ccC('설문', [['포럼 만족도 설문', '설문']])])] }] },
+  c4a: { tp: [{ n: '', g: [CC_L1(0), CC_EV.시험, CC_EV.과제, CC_EV.설문] }] },
+  c4b: { tp: [{ n: '', g: [CC_L1(0), ccG('시험', [ccC('중간 평가', [['1~2장 확인 시험', '시험', 20]], 1), ccC('최종 평가', [['최종 평가', '시험', 30]], 1)]), CC_EV.과제] }] } };
+/* 다른 과정(예시 데이터) = CASE 1 모양: 학습 4장(핵심 개념 · 현업 사례는 4 · 5개 이상이면 절 2개) + 시험 · 과제 · 설문은 과정마다 있을 때만.
+   가운데 두 장의 콘텐츠 수 = 과정 총 시간 ÷ 40분(4 ~ 24개), 영상 시간은 총 시간에 맞춰 나눔(한 편 25 ~ 45분 안팎) */
+const CC_POOL = { 오리엔테이션: ['과정 소개', '학습 방법 안내'], '핵심 개념 이해하기': ['변화의 흐름 읽기', '핵심 용어 정리', '프레임워크 살펴보기', '자주 하는 오해 바로잡기', '원리를 구조로 이해하기', '좋은 사례와 나쁜 사례', '판단 기준 세우기', '도구와 방법 고르기', '핵심 정리'],
+  '현업 사례로 적용하기': ['사례로 보는 적용', '우리 팀에 대입해 보기', '실패 사례에서 배우기', '현업 리더 인터뷰', '상황별 대응 연습', '적용 체크리스트 만들기', '이해관계자 설득하기', '성과로 연결하기', '현업 질문과 답'], '정리와 실천 계획': ['실천 계획 세우기'] };
+const CC_SEC = { 1: ['1절 왜 지금 이 주제인가', '2절 개념을 구조로 이해하기'], 2: ['1절 사례로 이해하기', '2절 우리 일에 적용하기'] };
+/* 주제가 있는 과정(2026-12-08 사용자 지정 — 다이렉트 네비 콘텐츠 묶음에서도 보게): 8시간 이상 과정 중 셋에 하나(예시 데이터) */
+const CC_TP = [['기본 원리 익히기', '실전으로 넓히기'], ['흐름과 배경 이해', '현장에서 바로 쓰기'], ['나의 관점 세우기', '팀과 함께 실행하기']];
+const ccHasTp = cd => { const f = info(cd); return f.type === '과정' && f.mins >= 480 && hash(cd + '주제') % 3 === 0; };
+const ccGen = (cd, f) => {
+  const nm = Math.min(24, Math.max(4, Math.round(f.mins / 40))), n1 = Math.max(2, Math.round(nm * .45));
+  const ch = [['오리엔테이션', 1], ['핵심 개념 이해하기', n1], ['현업 사례로 적용하기', Math.max(2, nm - n1)], ['정리와 실천 계획', 1]];
+  const rows = ch.map(([t, n], ci) => Array.from({ length: n }, (_, j) => { const h2 = hash(cd + t + j) % 10, P = CC_POOL[t], mid = ci === 1 || ci === 2;
+    const ty = ci === 1 && n >= 4 && j === n - 1 ? '퀴즈' : mid && h2 === 3 ? '아티클' : mid && h2 === 7 ? '카드뉴스' : '영상';
+    return [ty === '퀴즈' ? '개념 확인 퀴즈' : P[j % P.length] + (j >= P.length ? ` ${Math.floor(j / P.length) + 1}` : ''), ty, ty === '아티클' ? 6 + h2 % 5 : ty === '영상' && !mid ? (ci ? 12 : 8 + h2 % 5) : 0, ci === 0 && j === 0 ? 1 : 0, ty === '카드뉴스' ? 8 + h2 % 5 : 0]; }));
+  const vids = rows.slice(1, 3).flat().filter(r => r[1] === '영상'), w = vids.map((r, i) => 10 + hash(cd + r[0] + i) % 7), W = w.reduce((a, x) => a + x, 0) || 1;
+  const R = Math.max(vids.length, f.mins - rows.flat().reduce((a, r) => a + r[2], 0)); vids.forEach((r, i) => { r[2] = Math.max(1, Math.round(R * w[i] / W)); });
+  if (vids.length) { const v = vids[vids.length - 1]; v[2] = Math.max(1, v[2] + R - vids.reduce((a, r) => a + r[2], 0)); }
+  const chs = ch.map(([t, n], ci) => ccC(t, CC_SEC[ci] && n >= (ci === 1 ? 4 : 5) ? [ccS(CC_SEC[ci][0], rows[ci].slice(0, Math.ceil(n / 2))), ccS(CC_SEC[ci][1], rows[ci].slice(Math.ceil(n / 2)))] : rows[ci], ci === 0));
+  const { exam, task } = curEx(cd), sv = hash(cd + '설문') % 3 !== 0;
+  if (ccHasTp(cd)) { const [t1, t2] = CC_TP[hash(cd + '주제명') % CC_TP.length];   // 주제가 있는 과정(CASE 3 모양) = 주제 1(앞 두 장 + 과제) · 주제 2(뒤 두 장 + 시험 · 설문)
+    return { tp: [{ n: t1, g: [ccG('학습', chs.slice(0, 2)), ...(task ? [CC_EV.과제] : [])] }, { n: t2, g: [ccG('학습', chs.slice(2)), ...(exam ? [CC_EV.시험] : []), ...(sv ? [CC_EV.설문] : [])] }] }; }
+  return { tp: [{ n: '', g: [ccG('학습', chs), ...(exam ? [CC_EV.시험] : []), ...(task ? [CC_EV.과제] : []), ...(sv ? [CC_EV.설문] : [])] }] }; };
+const curOf = (cd, f) => { const d = (S.curCase && S.curCase.cd === cd && CUR_C[S.curCase.k]) || ccGen(cd, f); let N = 0, T = 0;
+  d.tp.forEach(tp => tp.g.forEach(g => g.ch.forEach(c => c.sec.forEach(s => s.it.forEach(it => { N++; if (g.ty === '학습') T += it[2] || 0; }))))); return { tp: d.tp, N, T }; };   // T = 학습 콘텐츠 시간 합(시험 시간은 넣지 않음)
+const ccN = c => c.sec.reduce((a, s) => a + s.it.length, 0);
+const ccHtml = (cc, use, done) => { let k = 0;
+  const row = ([nm, ty, m, pv, sl]) => `<li><span class="pk-ci">${CUR_IC[ty]}</span><span class="cc-nm">${esc(nm)}</span><span class="cur-r">${!use && pv ? '<em>미리보기</em>' : ''}${k++ < done ? '<span class="cur-st done">완료</span>' : ''}<small>${m ? durK(m) : sl ? `${sl}장` : ''}</small></span></li>`;
+  const chap = (c, ty) => { const body = c.sec.map(s => `${s.s && s.s !== c.t && s.s !== ty ? `<p class="cc-sec">${esc(s.s)}</p>` : ''}<ul>${s.it.map(row).join('')}</ul>`).join(''), m = c.sec.reduce((a, s) => a + s.it.reduce((b, it) => b + (it[2] || 0), 0), 0);
+    return c.t && c.t !== ty ? `<details class="cc-ch"${c.open ? ' open' : ''}><summary><b>${esc(c.t)}</b><small>${ccN(c)}개${m ? ` · ${durK(m)}` : ''}</small>${I.down}</summary><div class="cc-bd">${body}</div></details>` : `<div class="cc-ch cc-nt">${body}</div>`; };
+  const box = tp => `<div class="pk-cc">${tp.g.map(g => `<div class="cc-g"><p class="cc-gl">${g.ty}<small>${g.ch.reduce((a, c) => a + ccN(c), 0)}개</small></p>${g.ch.map(c => chap(c, g.ty)).join('')}</div>`).join('')}</div>`;
+  return cc.tp.length > 1 || cc.tp[0].n ? `<div class="cc-tps">${cc.tp.map((tp, i) => `<div class="cc-tp"><p class="cc-tph"><em>주제 ${i + 1}</em><b>${esc(tp.n)}</b></p>${box(tp)}</div>`).join('')}</div>` : box(cc.tp[0]); };
 /* 영상이 들어 있는 과정(예시 데이터 — 같은 1뎁스 과정 중 1~8개). 5개까지 보이고 [더보기 N/전체]로 5개씩 더(댓글 더보기와 같은 UI, 2026-12-06 사용자 지정) */
 const incOf = cd => { const ac = (ALL.find(x => x.cd === cd) || {}).cat, all = ALL.filter(x => x.type === '과정' && x.cat === ac), h = META.get(cd).h, n = 1 + hash(cd + '포함과정') % 8; return all.slice(h % 5, h % 5 + n); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-pkmore]'); if (!b) return; const box = b.parentElement, hid = [...box.querySelectorAll('.pk-mini[hidden]')]; hid.slice(0, FB_N).forEach(x => x.hidden = false); const all = box.querySelectorAll('.pk-mini').length, shown = all - box.querySelectorAll('.pk-mini[hidden]').length; if (shown >= all) b.remove(); else b.querySelector('.num').textContent = `${shown} / ${all}`; });
@@ -3934,25 +3984,17 @@ function peekContent(cd) {
       ${pkComments(cd)}${pkRecs(c, f, cd)}
       <div class="pk-act">${pkHeart(cd)}${pkShare}<button class="btn ink" ${ctaAttr}>${cta}</button></div>`; }
   /* 과정 */
-  const chapters = [['오리엔테이션', 1, 8], ['핵심 개념 이해하기', Math.max(2, Math.round(f.chap * .35)), 0], ['현업 사례로 적용하기', Math.max(2, Math.round(f.chap * .4)), 0], ['정리와 실천 계획', 1, 12]];
-  /* 2026-12-05(사용자 지정 · 정책서 콘텐츠 상세 §3-3): 콘텐츠 줄 = 유형 아이콘(영상 = 재생 · 아티클 · 카드뉴스 = 목록 카드와 같은 아이콘 · 시험 · 과제 = 새 아이콘) + 시간(시험 · 과제는 시간 비움),
-     요약 줄 = 콘텐츠 수 · 총 시간 · 온라인 · 시험/과제 포함(글자만), 권한 없음 = 미리보기 아닌 콘텐츠는 시간 옆 자물쇠 */
-  /* 2026-12-06(사용자 지정 B안): 학습 = 장 목록(접고 펼침) 그대로, 과제 · 시험은 있을 때만 목록 맨 아래 따로 묶음(펼치지 않아도 보임) — 단계를 늘리지 않음. 대부분 과정은 학습만 */
-  const { exam: hasExam, task: hasTask } = curEx(cd), evItems = [...(hasTask ? [{ nm: '현업 적용 과제', ty: '과제', m: 0 }] : []), ...(hasExam ? [{ nm: '최종 평가', ty: '시험', m: 0 }] : [])];
-  const curItems = chapters.map(([t, n], ci) => Array.from({ length: n }, (_, j) => { const h2 = hash(cd + t + j) % 10;
-    const ty = ci > 0 && h2 === 3 ? '아티클' : ci > 0 && h2 === 7 ? '카드뉴스' : '영상';
-    return { nm: `${t} ${j + 1}`, ty, m: ty === '영상' ? 12 : ty === '아티클' ? 6 : 0, sl: ty === '카드뉴스' ? 8 + h2 % 5 : 0 }; }));
-  const curL = chapters.reduce((a, x) => a + x[1], 0), curN = curL + evItems.length, prog = S.auth && use, curDone = prog ? (done ? curN : bought ? 0 : Math.min(curN - 1, Math.round(curN * (hash(cd + '진도') % 50 + 10) / 100))) : 0, curPct = Math.round(curDone / curN * 100);   // 2026-12-05(사용자 지정): 로그인 + 이용 권한 = 진도(앞 N개 완료 · 다음 하나 학습 중, 예시)
+  /* 2026-12-08(사용자 지정 — 커리큘럼 C안): 학습유형 라벨 › 장 카드 › 절 › 콘텐츠(curOf · ccHtml). 진도 = 로그인 + 이용 권한이면 앞 N개 완료(예시) */
+  const cc = curOf(cd, f), prog = S.auth && use, curN = cc.N, curDone = prog ? (done ? curN : bought ? 0 : Math.min(curN - 1, Math.round(curN * (hash(cd + '진도') % 50 + 10) / 100))) : 0, curPct = Math.round(curDone / curN * 100);
   return `<div class="pk-media">${thumb(c)}</div>${pkChips(f, c)}
     <h3 class="pk-t">${esc(c.title)}</h3>${''/* 2026-12-05: 한 줄 소개 = 정책서 「(완)콘텐츠 상세」 개요 표 '마케팅 배지 · 한 줄 소개 — 1차 감춤(데이터 없음)'이라 뺌 */}
-    <div class="pk-sum">${[['온라인', '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>'], ['기간 제한 없음', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'], [`총 ${f.durS.replace('h', '시간')}`, '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12h4"/>'], [f.level, '<path d="M6 19v-5M12 19V9M18 19V5"/>'], ['이수증', '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6"/>']].map(([t, d]) => `<span>${ic(d, 15)}${t}</span>`).join('')}</div>
+    <div class="pk-sum">${[['온라인', '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>'], ['기간 제한 없음', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'], [`총 ${durK(cc.T)}`, '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12h4"/>'], [f.level, '<path d="M6 19v-5M12 19V9M18 19V5"/>'], ['이수증', '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6"/>']].map(([t, d]) => `<span>${ic(d, 15)}${t}</span>`).join('')}</div>
     ${f.showRate ? `<p class="pk-meta"><span class="pk-rt">${rvStarH()}${f.rate}</span>리뷰 ${f.revN}개</p>` : ''}
     <div class="pk-price">${priceEl}</div>${endNote}
     <div class="pk-s"><div class="lbl">과정 소개</div><p class="pk-txt">「${esc(c.title)}」은(는) ${esc(c.cat3 || c.cat2)} 영역에서 자주 부딪히는 문제를 단계별로 풀어 보는 과정이에요. 개념을 짧게 익히고, 실제 업무 장면에 대입해 보는 실습으로 이어져요.</p></div>
     ${pkSkills(f)}${pkCore(c)}
-    <div class="pk-s"><div class="lbl lbl-r">커리큘럼<button type="button" class="pk-all" data-curall>전체 펼침</button></div><p class="pk-cur-sum">${curN}개 콘텐츠<i></i>${f.dur}<i></i>온라인${hasExam || hasTask ? `<i></i>${hasExam && hasTask ? '시험 · 과제' : hasExam ? '시험' : '과제'} 포함` : ''}${prog ? `<i></i><b class="num">${curDone} / ${curN}</b> 완료` : ''}</p>
-      <div class="pk-cur2">${chapters.map(([t, n], ci) => `<details class="pk-ch"${ci === 0 ? ' open' : ''}><summary><b>${t}</b><small>${n}개${(m => m ? ` · ${durK(m)}` : '')(curItems[ci].reduce((a, x) => a + x.m, 0))}</small>${I.down}</summary><ul>${curItems[ci].map((it, j) => { const k = chapters.slice(0, ci).reduce((a, x) => a + x[1], 0) + j, pv = ci === 0 && j === 0, st = prog ? (k < curDone ? 'done' : k === curDone ? 'ing' : '') : '';
-        return `<li><span class="pk-ci">${CUR_IC[it.ty]}</span><span>${esc(it.nm)}</span><span class="cur-r">${!use && pv ? '<em>미리보기</em>' : ''}${st === 'done' ? '<span class="cur-st done">완료</span>' : ''}<small>${it.m ? `${it.m}분` : it.sl ? `${it.sl}장` : ''}</small></span></li>`; }).join('')}</ul></details>`).join('')}${evItems.length ? `<div class="pk-eval">${evItems.map((it, j) => { const st = prog && curL + j < curDone ? 'done' : ''; return `<p class="pk-evh"><span class="pk-evt">${it.ty}</span>${it.ty}<small>1개</small></p><ul><li><span class="pk-ci">${CUR_IC[it.ty]}</span><span>${esc(it.nm)}</span><span class="cur-r">${st === 'done' ? '<span class="cur-st done">완료</span>' : ''}<small></small></span></li></ul>`; }).join('')}</div>` : ''}</div></div>
+    <div class="pk-s"><div class="lbl lbl-r">커리큘럼<button type="button" class="pk-all" data-curall>전체 펼침</button></div><p class="pk-cur-sum">${cc.tp.length > 1 ? `${cc.tp.length}개 주제<i></i>` : ''}${curN}개 콘텐츠<i></i>${durK(cc.T)}<i></i>온라인${prog ? `<i></i><b class="num">${curDone} / ${curN}</b> 완료` : ''}</p>
+      ${ccHtml(cc, use, curDone)}</div>
     ${pkT(cd, c)}
     ${pkBook(c, cd)}
     <div class="pk-s"><div class="lbl">이수증</div><div class="pk-cert">${ic('<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6"/>', 22)}<p><b>발급 조건</b>필수 학습 항목 모두 완료(진도율 100%)</p></div></div>
@@ -5375,9 +5417,13 @@ const dnS = (ty, f, st, t = () => true) => { let cd = null; const pick = () => c
 const dnRst = () => { S.auth = true; S.done = new Set(); S.ended = new Set(); S.mb = mbFresh('none'); };
 const isMem = cd => info(cd).pr.t === 'mem', notFree = cd => info(cd).pr.t !== 'free';
 /* 다이렉트 네비 콘텐츠 상태(2026-12-06): out = 로그아웃 · gen = 일반 회원(로그인 · 멤버십 없음) · mem = 멤버십 회원 */
-const dnA = k => { dnRst(); S.pmSt = {}; S.pmOwn = {}; if (k === 'out') S.auth = false; if (k === 'mem') S.mb = mbFresh('y'); };
+const dnA = k => { dnRst(); S.pmSt = {}; S.pmOwn = {}; S.curCase = null; if (k === 'out') S.auth = false; if (k === 'mem') S.mb = mbFresh('y'); };
 const dnT = k => k === 'out' ? !S.auth : k === 'gen' ? S.auth && !mbMem() : S.auth && mbMem();
 const dnC = (k, ty, f, st, t) => dnS(ty, f, cd => { dnA(k); if (st) st(cd); }, cd => dnT(k) && (!t || t(cd)));
+/* 커리큘럼 C안 케이스(2026-12-08 사용자 지정): 같은 과정(일반 회원 — 미리보기가 보임)에 CASE별 예시 데이터를 넣어 정보 패널 · 크게 보기로 봄 */
+const CC_CD = 'HLSP91107';
+const dnCc = k => dnC('gen', '과정', cd => cd === CC_CD, cd => { S.curCase = { cd, k }; }, () => !!S.curCase && S.curCase.k === k);
+const CC_TP_CD = (ALL.find(x => { const f = info(x.cd); return f.type === '과정' && f.showRate && f.pr.t !== 'free' && ccHasTp(x.cd); }) || {}).cd;   // 주제가 있는 실제 과정(일반 회원 — 미리보기 보임)
 const dnP = (k, cd, st, own) => [() => { dnA(k); if (st) S.pmSt = { [cd]: st }; if (own) S.pmOwn = { [cd]: own }; S.pFilter = '전체'; S.reopen = { key: `c/${cd}`, top: 0 }; }, null,
   () => { const p = pmOf(cd); return !!(PK && PK.key === `c/${cd}` && PK.sec.classList.contains('peeking')) && dnT(k) && pmSt(p) === (st || p.st) && (pmOwn(p) || null) === (own || null); }];
 /* ===== 결제 · 구매내역(2026-12-06 사용자 지정 — 톤 = 설정 · 회원정보 · 마이클래스 화면과 같은 부품) =====
@@ -5777,7 +5823,7 @@ const odAt = () => current[0] === 'order' && !!S.od && !current[1].includes('/')
 
 S.bought = S.bought || new Set();
 const DN = [
-  /* 2026-12-08(사용자 지정): 묶음 순서 = 주요 화면 → 계정(로그인 · 가입 · 휴넷 아이디 전환 · 비밀번호 재설정 · 휴넷 계정 찾기 · 마이클래스 · 회원정보 · 설정 · 회원 탈퇴) → 콘텐츠 · 모달 → 멤버십 · 결제 */
+  /* 2026-12-08(사용자 지정): 묶음 순서 = 주요 화면 → 계정(로그인 · 가입 · 휴넷 아이디 전환 · 비밀번호 재설정 · 휴넷 계정 찾기 · 마이클래스 · 회원정보 · 설정 · 회원 탈퇴) → 콘텐츠 · 커리큘럼 · 모달 → 멤버십 · 결제 */
   ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); }, null, () => !homeLater() && !document.querySelector('.evp-ov')], ['로그인 홈 · 이벤트 팝업', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.evSeen = false; document.querySelector('.evp-ov [data-evx]')?.click(); try { localStorage.removeItem(EVP_KEY); } catch (e) {} }, null, () => !!document.querySelector('.evp-ov')], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater],   ['프리미엄', '#premium'], ['통합검색 · 결과 많음', `#search/${encodeURIComponent('기획')}`, () => { S.srTab = '전체'; }, null, () => current[0] === 'search' && S.srTab === '전체' && S.q === '기획'], ['통합검색 · 결과 적음', `#search/${encodeURIComponent('예산')}`, () => { S.srTab = '전체'; }, null, () => current[0] === 'search' && S.srTab === '전체' && S.q === '예산'], ['통합검색 · 콘텐츠 탭(유형 칩)', `#search/${encodeURIComponent('리더십')}`, () => { S.srTab = '콘텐츠'; S.srTy = '전체'; }, null, () => current[0] === 'search' && S.srTab === '콘텐츠'], ['통합검색 · 스킬 전체보기', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !S.srOwn && !S.srCr && !S.srLk], ['통합검색 · 스킬 전체보기 · 보유 스킬', `#srskills/${encodeURIComponent('디자인')}`, () => { S.auth = true; S.srOwn = true; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !!S.srOwn && !S.srCr], ['통합검색 · 스킬 전체보기 · 커리어 고름', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = 'UX 디자이너'; S.srLk = false; S.srY = 0; }, null, () => !!S.srCr], ['통합검색 · 커리어 전체보기', `#srcareers/${encodeURIComponent('기획')}`, () => { S.srY = 0; }], ['통합검색 · 스킬 전체보기 · 관심 스킬만', `#srskills/${encodeURIComponent('데이터')}`, () => { S.auth = true; S.srOwn = false; S.srCr = ''; S.srLk = true; S.srLkQ = '데이터'; S.srY = 0; }, null, () => !!S.srLk]]],
   ['로그인 · 가입', [   // 2026-12-08(사용자 지정): 유저 흐름 순서 — 방법 고르기 → SNS → 이메일 로그인 → 회원가입(이메일 → 인증 → 비밀번호 → 닉네임 → 약관) → 온보딩 → 마이커리어 → 갤럭시 만들기. 갈래 화면은 갈라지는 화면 바로 뒤
     ['방법 고르기', '#login'],
@@ -5881,16 +5927,19 @@ const DN = [
     ['정보 패널 · 프리미엄(신청하기)', '#premium', ...dnP('out', 'HLAP20396')], ['정보 패널 · 프리미엄(정원 마감)', '#premium', ...dnP('out', 'HLSP82939')], ['크게 보기 · 과정', '#c/HLSP91107', () => dnA('out'), null, () => dnT('out') && current[0] === 'c' && current[1] === 'HLSP91107'], ['크게 보기 · 프리미엄', '#c/HLAP01992', () => dnA('out'), null, () => dnT('out') && current[0] === 'c' && current[1] === 'HLAP01992']]],
   ['콘텐츠 · 일반 회원', [['콘텐츠 목록', '#contents', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'contents' && !document.querySelector('.sec.peeking')],
     ['정보 패널 · 영상 · 멤버십 전용(무료체험 전)', '#contents', ...dnC('gen', '영상', isMem, null, () => !trialDone())], ['정보 패널 · 영상 · 멤버십 전용(무료체험 사용함)', '#contents', ...dnC('gen', '영상', isMem, () => { S.mb.trUsed = true; }, () => trialDone())], ['정보 패널 · 영상 · 판매 종료', '#contents', ...dnC('gen', '영상', isMem, cd => S.ended.add(cd), isEnded)], ['정보 패널 · 영상 · 포함 과정(가격)', '#contents', ...dnC('gen', '영상', notFree, null, () => !!document.getElementById('pkInc'))],
-    ['정보 패널 · 과정(구매하기)', '#contents', ...dnC('gen', '과정', cd => info(cd).showRate && hasBook(cd))], ['정보 패널 · 과정(교재 없음)', '#contents', ...dnC('gen', '과정', cd => info(cd).showRate && !hasBook(cd))], ['정보 패널 · 과정 · 커리큘럼(학습만)', '#contents', ...dnC('gen', '과정', cd => !curEx(cd).exam && !curEx(cd).task)], ['정보 패널 · 과정 · 커리큘럼(과제 · 시험 있음)', '#contents', ...dnC('gen', '과정', cd => curEx(cd).exam && curEx(cd).task)], ['정보 패널 · 과정 · 판매 종료', '#contents', ...dnC('gen', '과정', cd => info(cd).showRate, cd => S.ended.add(cd), isEnded)],
+    ['정보 패널 · 과정(구매하기)', '#contents', ...dnC('gen', '과정', cd => info(cd).showRate && hasBook(cd))], ['정보 패널 · 과정(교재 없음)', '#contents', ...dnC('gen', '과정', cd => info(cd).showRate && !hasBook(cd))], ['정보 패널 · 과정 · 커리큘럼 주제 있음', '#contents', ...dnC('gen', '과정', cd => cd === CC_TP_CD)], ['크게 보기 · 과정 · 커리큘럼 주제 있음', `#c/${CC_TP_CD}`, () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === CC_TP_CD], ['정보 패널 · 과정 · 판매 종료', '#contents', ...dnC('gen', '과정', cd => info(cd).showRate, cd => S.ended.add(cd), isEnded)],
     ['정보 패널 · 시리즈', '#contents', ...dnC('gen', '시리즈')], ['정보 패널 · 시리즈(6편 이상 · 목록 스크롤)', '#contents', ...dnC('gen', '시리즈', cd => srEps(cd).length >= 6)],
     ['정보 패널 · 아티클 · 잠금(무료체험 전)', '#contents', ...dnC('gen', '아티클', notFree, null, () => !trialDone())], ['정보 패널 · 아티클 · 잠금(무료체험 사용함)', '#contents', ...dnC('gen', '아티클', notFree, () => { S.mb.trUsed = true; }, () => trialDone())], ['정보 패널 · 카드뉴스 · 잠금(무료체험 전)', '#contents', ...dnC('gen', '카드뉴스', notFree, null, () => !trialDone())], ['정보 패널 · 카드뉴스 · 잠금(무료체험 사용함)', '#contents', ...dnC('gen', '카드뉴스', notFree, () => { S.mb.trUsed = true; }, () => trialDone())],
     ['정보 패널 · 프리미엄 · 모집 중(구매하기)', '#premium', ...dnP('gen', 'HLAP20396')], ['정보 패널 · 프리미엄 · 마감 임박', '#premium', ...dnP('gen', 'HLSP87152')], ['정보 패널 · 프리미엄 · 온·오프(오프라인 차시)', '#premium', ...dnP('gen', 'HLAP01992')], ['정보 패널 · 프리미엄 · 모집 예정', '#premium', ...dnP('gen', 'HLAP20396', 'pre')], ['정보 패널 · 프리미엄 · 모집 마감', '#premium', ...dnP('gen', 'HLAP20396', 'closed')], ['정보 패널 · 프리미엄 · 정원 마감', '#premium', ...dnP('gen', 'HLSP82939')], ['정보 패널 · 프리미엄 · 신청 완료(개강 대기)', '#premium', ...dnP('gen', 'HLAP20396', null, 'wait')], ['정보 패널 · 프리미엄 · 개강 후(학습하기)', '#premium', ...dnP('gen', 'HLAP20396', null, 'learn')],
     ['크게 보기 · 과정', '#c/HLSP91107', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === 'HLSP91107'], ['크게 보기 · 프리미엄', '#c/HLAP01992', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === 'HLAP01992']]],
   ['콘텐츠 · 멤버십 회원', [['콘텐츠 목록', '#contents', () => dnA('mem'), null, () => dnT('mem') && current[0] === 'contents' && !document.querySelector('.sec.peeking')],
     ['정보 패널 · 영상(본편 재생)', '#contents', ...dnC('mem', '영상', isMem)], ['정보 패널 · 영상 · 학습 완료', '#contents', ...dnC('mem', '영상', isMem, cd => S.done.add(cd), isDone)], ['정보 패널 · 영상 · 강사 소개 있음', '#contents', ...dnC('mem', '영상', cd => hasIntro(cd))], ['정보 패널 · 영상 · 시리즈 회차(지금 보는 편)', '#contents', ...dnC('mem', '영상', cd => { const v = epSeries(cd); return !!v && v.pos >= 2; })], ['정보 패널 · 영상 · 포함 과정 6개 이상(더보기)', '#contents', ...dnC('mem', '영상', cd => incOf(cd).length >= 6, null, () => !!document.querySelector('#pkInc [data-pkmore]'))],
-    ['정보 패널 · 과정(학습 중 · 진도)', '#contents', ...dnC('mem', '과정', cd => info(cd).showRate && info(cd).pr.t === 'mem')], ['정보 패널 · 과정 · 학습 완료', '#contents', ...dnC('mem', '과정', cd => info(cd).showRate && info(cd).pr.t === 'mem', cd => S.done.add(cd), isDone)],
+    ['정보 패널 · 과정(학습 중 · 진도)', '#contents', ...dnC('mem', '과정', cd => info(cd).showRate && info(cd).pr.t === 'mem')], ['정보 패널 · 과정 · 학습 완료', '#contents', ...dnC('mem', '과정', cd => info(cd).showRate && info(cd).pr.t === 'mem', cd => S.done.add(cd), isDone)], ['정보 패널 · 과정 · 커리큘럼 주제 있음(학습 중 · 진도)', '#contents', ...dnC('mem', '과정', cd => info(cd).showRate && info(cd).pr.t === 'mem' && ccHasTp(cd))],
     ['정보 패널 · 시리즈', '#contents', ...dnC('mem', '시리즈')], ['정보 패널 · 아티클(전문)', '#contents', ...dnC('mem', '아티클', notFree)], ['정보 패널 · 카드뉴스(전체)', '#contents', ...dnC('mem', '카드뉴스', notFree)],
     ['정보 패널 · 프리미엄(멤버십도 따로 구매)', '#premium', ...dnP('mem', 'HLAP20396')], ['크게 보기 · 과정', '#c/HLSP91107', () => dnA('mem'), null, () => dnT('mem') && current[0] === 'c' && current[1] === 'HLSP91107'], ['크게 보기 · 아티클', `#c/${ALL.find(x => x.type === '아티클').cd}`, () => dnA('mem'), null, () => dnT('mem') && current[0] === 'c' && info(current[1]).type === '아티클']]],   // 2026-12-05(사용자 지정): 콘텐츠 화면들 = 주요 화면에서 빼서 따로 묶음
+  /* 2026-12-08(사용자 지정): 과정 커리큘럼 C안 — CASE마다 정보 패널 · 크게 보기. CASE 4(시험 · 과제 · 설문 — 장 이름 = 유형 이름이면 제목 없는 카드)는 데이터로 판단할 수 있는지 개발과 확인할 것 */
+  ['커리큘럼', [['c1', 'CASE 1 · 기본(학습 › 장 › 절 + 시험 · 과제 · 설문)'], ['c2a', 'CASE 2-A · 절이 없을 때'], ['c2b', 'CASE 2-B · 장 · 절이 모두 없을 때'], ['c3', 'CASE 3 · 주제가 있는 과정'], ['c4a', 'CASE 4-A · 시험 · 과제 · 설문(이름 반복 = 제목 없는 카드)'], ['c4b', 'CASE 4-B · 시험 · 과제 · 설문(장 이름 따로)']].flatMap(([k, t]) => [
+    [`정보 패널 · ${t}`, '#contents', ...dnCc(k)], [`크게 보기 · ${t}`, `#c/${CC_CD}`, () => { dnA('gen'); S.curCase = { cd: CC_CD, k }; }, null, () => dnT('gen') && current[0] === 'c' && current[1] === CC_CD && !!S.curCase && S.curCase.k === k]])],
   ['모달', [   // 2026-12-06(사용자 지정): 확인 창(.rs-nf) 8개를 한곳에서 — 각 창이 실제로 뜨는 화면 위에 띄움
     ['로그인 유도(로그아웃 · 학습하기)', '#contents', () => { S.auth = false; S.mb = mbFresh('none'); dnPk('시리즈')[0](); setTimeout(() => { if (!document.querySelector('.lgg')) lgGate({ sel: '.peek .pk-act [data-apply]' }); }, 900); }, null, () => !!document.querySelector('.lgg')],
     ['마이커리어 바꾸기', '#home', () => { S.auth = true; S.later = false; S.careers = [...CR_DEF]; setTimeout(() => { if (!document.getElementById('crxT')) crAsk('UX 디자이너', null); }, 900); }, null, () => !!document.getElementById('crxT')],
@@ -5964,13 +6013,19 @@ const DN = [
 ];
 const DNI = DN.flatMap(([g, a], gi) => a.map(([n, to, prep, after, test], k) => ({ gi, k, n, h: to.startsWith('#') ? to : '', s: to.startsWith('#') ? '' : to, prep, after, test })));
 let dnCur = -1, dnG = 0, dnLast = -1, dnAt = 0;
+/* 다이렉트 네비 링크 복사(2026-12-08 사용자 지정): 항목마다 링크 아이콘 → 「주소?dn=아이디#화면」 복사. 아이디 = 묶음 이름 + 항목 이름으로 만든 짧은 값(순서가 바뀌어도 그대로, 이름을 바꾸면 달라짐).
+   그 링크로 들어오면 그 항목을 바로 엶(로그인 · 멤버십 · 정보 패널 같은 상태까지) — 연 뒤 주소의 ?dn은 뺌 */
+const DN_ID = (() => { const seen = new Set(); return DNI.map(it => { let id = hash(DN[it.gi][0] + '|' + it.n).toString(36); while (seen.has(id)) id += 'x'; seen.add(id); return id; }); })();
+const dnUrl = i => `${location.origin}${location.pathname}?dn=${DN_ID[i]}${DNI[i].h || '#login/email'}`;
+const dnCopy = i => { const u = dnUrl(i), done = () => toast('링크를 복사했어요'), old = () => { const t = document.createElement('textarea'); t.value = u; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); };
+  try { navigator.clipboard.writeText(u).then(done, old); } catch (e) { old(); } };
 const dnOn = it => { const h = location.hash || '#guest', base = s => s.split('/')[0];
   if (it.h) return (it.h === '#login' ? h === '#login' : base(h) === base(it.h)) && (!it.test || it.test());
   return h === '#login/email' && !!S.lg && S.lg.step === it.s && (!it.test || it.test()); };
 function dnList() {
   const dn = document.getElementById('dn'); if (!dn) return;
   dn.querySelectorAll('[data-dng]').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.dng === dnG)));
-  dn.querySelector('.dn-l').innerHTML = DNI.map((it, i) => it.gi !== dnG ? '' : `<button type="button" data-dni="${i}"${i === dnCur ? ' class="on" aria-current="true"' : ''}><span>${it.k + 1}</span>${it.n}</button>`).join('');
+  dn.querySelector('.dn-l').innerHTML = DNI.map((it, i) => it.gi !== dnG ? '' : `<span class="dn-it${i === dnCur ? ' on' : ''}"><button type="button" data-dni="${i}"${i === dnCur ? ' aria-current="true"' : ''}><span class="dn-k">${it.k + 1}</span><span class="dn-nm">${it.n}</span></button><button type="button" class="dn-cp" data-dncp="${i}" aria-label="${it.n} 링크 복사" title="링크 복사">${ic(GL.link, 15)}</button></span>`).join('');
   const c = dn.querySelector('.dn-n'); if (c) c.textContent = dnCur < 0 ? '' : `${dnCur + 1} / ${DNI.length}`;
   const gl = dn.querySelector('.dn-g'), gs = gl.querySelector('[aria-selected="true"]'); if (gs && gl.scrollWidth > gl.clientWidth) gl.scrollLeft = Math.max(0, gs.offsetLeft - (gl.clientWidth - gs.offsetWidth) / 2);   // 2026-12-07: 모바일 묶음 줄 = 가로 스크롤, 고른 묶음을 가운데로
   const ll = dn.querySelector('.dn-l'), lo = ll.querySelector('.on'); if (ll.scrollHeight > ll.clientHeight) { if (!lo) ll.scrollTop = 0; else if (lo.offsetTop < ll.scrollTop || lo.offsetTop + lo.offsetHeight > ll.scrollTop + ll.clientHeight) ll.scrollTop = Math.max(0, lo.offsetTop - 6); }   // 모바일 목록 = 세로 스크롤, 고른 항목이 보이게
@@ -6008,6 +6063,7 @@ function dnGo(i) {
   const MO = () => innerWidth <= 767;
   addEventListener('pointerdown', e => { if (!shown() || !MO() || dn.contains(e.target) || e.target.closest('[data-dnopen], .dn-tab')) return; show(false); }, true);   // 모바일: 바깥을 누르면 닫힘(PC에서 마우스가 벗어나면 닫히는 것과 같은 역할)
   dn.onclick = e => {
+    const cp = e.target.closest('[data-dncp]'); if (cp) return dnCopy(+cp.dataset.dncp);
     const b = e.target.closest('[data-dni]'); if (b) return dnGo(+b.dataset.dni);
     const g = e.target.closest('[data-dng]'); if (g) { dnG = +g.dataset.dng; return dnList(); }
     const st = e.target.closest('[data-dnstep]'); if (st) return dnGo(Math.min(DNI.length - 1, Math.max(0, dnCur + +st.dataset.dnstep)));
@@ -6047,6 +6103,7 @@ addEventListener('hashchange', render);
 /* 처음 불러올 때는 전환 없이 제자리에(body.boot) — 첫 화면이 그려진 다음 프레임부터 보이고 전환을 켠다(render 전에 걸어 두어 오류가 나도 화면은 보이게) */
 { const unboot = () => document.body.classList.remove('boot'); requestAnimationFrame(() => requestAnimationFrame(unboot)); setTimeout(unboot, 400); }   // 화면 그리기 신호가 멈춘 환경(가려진 탭 등)에서도 늦어도 0.4초 뒤엔 보이게
 render();
+{ const q = new URLSearchParams(location.search).get('dn'), i = q ? DN_ID.indexOf(q) : -1; if (q) history.replaceState(null, '', location.pathname + location.hash); if (i >= 0) setTimeout(() => dnGo(i), 0); }   // 다이렉트 네비 링크(?dn=) → 그 항목을 바로 엶
 /* 101차: 목록(.main) 스크롤바 너비 → --sbw. 정보 패널 오른쪽 여백 = 12px + 스크롤바(스크롤바와 패널 사이가 위 · 아래 여백 12px과 같게) */
 (() => { const m = document.querySelector('.main'); if (!m) return; const set = () => document.documentElement.style.setProperty('--sbw', Math.max(0, m.offsetWidth - m.clientWidth) + 'px'); set(); if (window.ResizeObserver) new ResizeObserver(set).observe(m); addEventListener('resize', set); })();
 /* 댓글 입력칸: 글자 수 0/500 · 비면 등록 막힘(한글 조합 중 Enter 전송 없음 — 등록은 버튼으로만) */

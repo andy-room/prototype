@@ -3269,11 +3269,21 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .dn-g button[aria-selected="true"]{background:#fff;color:#171719;font-weight:var(--font-bold)}   /* 2026-12-07: 다이렉트 네비는 늘 어두운 바탕 → 고른 칸 글자 = 고정 검정(다크 모드에서 --ink가 밝아져 흰 바탕에 흰 글자가 되던 것) */
 .dn .tool-ac{margin-left:4px}
 .dn-l{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;padding:0 2px}
-.dn-l button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 10px;border:0;border-radius:var(--radius-full);background:rgba(255,255,255,.06);font-size:var(--fs-s);color:rgba(255,255,255,.75);white-space:nowrap;transition:background .15s,color .15s}
-.dn-l button span{min-width:14px;font-family:var(--font-number);font-variant-numeric:tabular-nums;color:rgba(255,255,255,.4);text-align:center}
-.dn-l button:hover{background:rgba(255,255,255,.14);color:#fff}
-.dn-l button.on{background:#fff;color:#171719;font-weight:var(--font-bold)}
-.dn-l button.on span{color:rgba(23,23,25,.45)}
+.dn-it{display:inline-flex;align-items:center;max-width:100%;height:34px;border-radius:var(--radius-full);background:rgba(255,255,255,.06);transition:background .15s}   /* 항목 칸 = 항목 버튼 + 링크 복사 버튼(2026-12-08) */
+.dn-it:hover{background:rgba(255,255,255,.14)}
+.dn-it.on{background:#fff}
+.dn-l [data-dni]{display:inline-flex;align-items:center;min-width:0;gap:6px;height:100%;padding:0 4px 0 10px;border:0;border-radius:var(--radius-full);background:none;font-size:var(--fs-s);color:rgba(255,255,255,.75);white-space:nowrap}
+.dn-nm{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dn-k{flex:none;min-width:14px;font-family:var(--font-number);font-variant-numeric:tabular-nums;color:rgba(255,255,255,.4);text-align:center}
+.dn-it:hover [data-dni]{color:#fff}
+.dn-it.on [data-dni]{color:#171719;font-weight:var(--font-bold)}
+.dn-it.on .dn-k{color:rgba(23,23,25,.45)}
+.dn-cp{display:grid;place-items:center;flex:none;width:24px;height:24px;margin:0 6px 0 2px;padding:0;border:0;border-radius:50%;background:none;color:rgba(255,255,255,.7);opacity:0;transition:opacity .15s,background .15s}   /* 칸 위에 마우스를 올리면 보임(자리는 늘 잡아 두어 칸이 움직이지 않게) */
+.dn-it:hover .dn-cp,.dn-it.on .dn-cp,.dn-cp:focus-visible{opacity:1}
+.dn-cp:hover{background:rgba(255,255,255,.16);color:#fff}
+.dn-it.on .dn-cp{color:rgba(23,23,25,.5)}
+.dn-it.on .dn-cp:hover{background:rgba(23,23,25,.08);color:#171719}
+.dn-cp svg{width:15px;height:15px}
 .dn :focus-visible{outline:2px solid #fff;outline-offset:2px}
 .dn-tab{display:none;position:fixed;left:12px;bottom:12px;z-index:199;height:32px;padding:0 12px;border:0;border-radius:var(--radius-full);background:rgba(23,23,25,.85);color:#fff;font-size:var(--fs-s);font-weight:var(--font-bold)}
 @media (hover:none){ .dn-tab{display:block} }
@@ -3307,7 +3317,7 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
   .dn-g{order:9;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:6px;padding:2px;border-radius:14px}
   .dn-g button{height:26px;padding:0 10px;font-size:14px}
   .dn-l{gap:4px;max-height:min(32vh,260px);margin-top:6px;padding:0;overflow-y:auto;overscroll-behavior:contain}
-  .dn-l button{height:28px;padding:0 10px 0 8px;gap:4px;font-size:14px}
+  .dn-it{height:28px}.dn-l [data-dni]{padding:0 2px 0 8px;gap:4px;font-size:14px}.dn-cp{margin-right:4px;opacity:.6}   /* 모바일: 마우스 오버가 없어 링크 아이콘을 늘 보임 */
   [data-theme='dark'] body .lnb .lnb-dn::before{background:rgba(255,255,255,.14)}
   [data-theme='dark'] body .lnb .lnb-dn[aria-expanded="true"]{background:rgba(255,255,255,.1)}
 }
@@ -4736,19 +4746,6 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .pk-ep-r.cur{background:none}
 .pk-ep-r.cur .pk-ep-t{font-weight:var(--font-bold);color:var(--ink)}
 .pk-mini small.inc-pr em{margin-right:6px;font-style:normal;color:var(--heart)}
-.pk-eval{border-radius:12px;background:var(--bg-surface);padding:2px 14px 6px}
-.pk-evh{display:flex;align-items:center;gap:8px;margin:0;min-height:44px;font-size:14px;font-weight:var(--font-bold);color:var(--ink)}
-.pk-evh small{font-size:14px;font-weight:var(--font-regular);color:var(--typography-black-45)}
-.pk-evt{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;background:var(--ac-tint,var(--fill));color:var(--ac-text,var(--ink));font-size:13px;font-weight:var(--font-bold)}
-.pk-eval ul{margin:0;padding:0;list-style:none}
-.pk-eval li{display:flex;align-items:center;gap:8px;min-height:40px;border-top:1px solid var(--line-board,#EEEFF1);font-size:14px;color:var(--typography-black-80)}
-.pk-eval li>span:nth-child(2){flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pk-eval li .cur-r{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
-.pk-eval li small:empty{display:none}
-.pk-eval ul+.pk-evh{border-top:1px solid var(--line-board,#EEEFF1)}
-.dtp .pk-eval{border-radius:12px;background:#fff;padding:4px 20px 8px}
-.dtp .pk-evh{min-height:52px;font-size:16px}
-.dtp .pk-eval li{min-height:48px;font-size:16px}
 /* 구역 제목 옆 숫자(이 콘텐츠가 포함된 과정 2 · 시리즈 콘텐츠 N편 등) = 제목 바로 옆(2026-12-06 사용자 지정 — 맨 오른쪽에 따로 떨어지지 않게). 오른쪽 버튼 · 숫자가 필요한 머리는 .lbl-r */
 .pk-s>.lbl:not(.lbl-r){justify-content:flex-start}
 .dtp-inc .sec-h h2 small{margin-left:6px;font-size:16px;font-weight:var(--font-regular);color:var(--typography-black-45)}
@@ -5281,7 +5278,7 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
 }
 @media (max-width:1199px){ [data-theme='dark'] .lnb{background:var(--bg-surface)} }
 /* 다크 — 크게 보기 안 회색 상자 속 흰 줄 카드(시리즈 회차 · 커리큘럼 장 · 과제/시험)가 상자와 같은 색이 되던 것 → 한 단계 밝게(라이트의 회색 상자 + 흰 카드 구조 그대로) */
-[data-theme='dark'] .dtp .pk-ch,[data-theme='dark'] .dtp .pk-ep-r,[data-theme='dark'] .dtp .pk-eval{background:#2A2B2F}
+[data-theme='dark'] .dtp .pk-ch,[data-theme='dark'] .dtp .pk-ep-r,[data-theme='dark'] .dtp .cc-ch{background:#2A2B2F}
 /* 다크 — 마우스 오버 때 버튼 · 칩 · 탭 · 줄 바탕이 생기지 않게(사용자 지정 2026-12-06): 평소 바탕이 없는(투명) 텍스트 버튼 · 칩 · 탭 · 목록 줄의 오버 바탕 = 투명. 평소 바탕이 있는 버튼은 그대로 */
 [data-theme='dark'] .c2:hover{background:transparent}
 [data-theme='dark'] .cmt-epb:hover{background:transparent}
@@ -5975,3 +5972,42 @@ a.st-lk:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .lg-sqo small{display:block;margin-top:2px;font-size:var(--fs-s);color:var(--typography-black-45)}
 .lg-sqo i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--bg-subtle);transition:box-shadow .15s}
 .lg-sqo.on i{box-shadow:inset 0 0 0 6px var(--ac,var(--ink))}
+/* 과정 커리큘럼 C안(2026-12-08 사용자 지정 — 아티팩트 「시안 C」): 학습유형 = 작은 회색 라벨(이름 + 개수, 접지 않음) · 장 = 흰 카드(접고 펼침) · 절 = 회색 소제목 · 콘텐츠 줄 사이 선 없음.
+   묶음 사이 20 > 카드 사이 8. 정보 패널은 바탕이 이미 회색이라 바깥 회색 상자를 따로 그리지 않고, 크게 보기(흰 바탕)에서만 회색 상자(12 · 아래 16) */
+.pk-cc{display:flex;flex-direction:column;gap:20px}
+.cc-g{display:flex;flex-direction:column;gap:8px}
+.cc-gl{display:flex;align-items:baseline;gap:6px;margin:0;padding:4px 4px 0;font-size:14px;font-weight:var(--font-bold);color:var(--typography-black-60)}
+.cc-gl small{font-size:14px;font-weight:var(--font-regular);color:var(--typography-black-45)}
+.cc-ch{border-radius:12px;background:var(--dtp-w)}
+.cc-ch summary{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 16px;cursor:pointer;list-style:none}
+.cc-ch summary::-webkit-details-marker{display:none}
+.cc-ch summary b{flex:1;min-width:0;font-size:16px;font-weight:var(--font-bold);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-ch summary small{flex:none;font-size:14px;color:var(--typography-black-45);white-space:nowrap}
+.cc-ch summary svg{flex:none;width:18px;height:18px;color:var(--typography-black-60);transition:transform .2s}
+.cc-ch[open] summary svg{transform:rotate(180deg)}
+.cc-bd{margin:0 16px;padding:4px 0 10px;border-top:1px solid var(--line-board,#EEEFF1)}
+.cc-nt{padding:6px 16px}
+.cc-sec{margin:0;padding:12px 0 2px;font-size:14px;font-weight:600;color:var(--typography-black-60)}
+.pk-cc ul{margin:0;padding:0;list-style:none}
+.pk-cc li{display:flex;align-items:center;gap:10px;min-height:42px;font-size:14px;color:var(--typography-black-80)}
+.pk-cc .pk-ci{flex:none;color:var(--typography-black-60)}
+.pk-cc .pk-ci svg{width:16px;height:16px}
+.cc-nm{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-cc li .cur-r{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.pk-cc li em{font-style:normal;font-size:14px;font-weight:600;color:var(--ink)}
+.pk-cc li small{font-size:14px;color:var(--typography-black-45);white-space:nowrap}
+.pk-cc li small:empty{display:none}
+.cc-tps{display:flex;flex-direction:column;gap:28px}
+.cc-tp{display:flex;flex-direction:column;gap:12px}
+.cc-tph{display:flex;align-items:baseline;gap:8px;margin:0;padding:4px 4px 0;min-width:0}
+.cc-tph em{flex:none;font-style:normal;font-size:18px;font-weight:var(--font-bold);color:var(--key-text)}   /* 「주제 N」 = 프라이머리 키 색 · 주제 이름과 같은 크기(2026-12-08 사용자 지정) */
+.cc-tph b{min-width:0;font-size:18px;font-weight:var(--font-bold);color:var(--ink)}
+.dtp .pk-cc{padding:12px 12px 16px;border-radius:16px;background:var(--nf6f6f7)}
+.dtp .cc-gl{padding:8px 4px 0}
+.dtp .cc-ch summary{min-height:60px;padding:0 24px}
+.dtp .cc-bd{margin:0 24px;padding:4px 0 12px}
+.dtp .cc-nt{padding:6px 24px}
+.dtp .pk-cc li{font-size:16px}
+.dtp .pk-cc .pk-ci svg{width:18px;height:18px}
+.dtp .cc-tph em,.dtp .cc-tph b{font-size:20px}
+@media (max-width:767px){.dtp .pk-cc{padding:8px 8px 12px}.dtp .cc-ch summary{min-height:56px;padding:0 16px}.dtp .cc-bd{margin:0 16px}.dtp .cc-nt{padding:6px 16px}.dtp .cc-tph em,.dtp .cc-tph b{font-size:18px}}   /* 모바일 크게 보기 = 카드 안 여백 16 */
