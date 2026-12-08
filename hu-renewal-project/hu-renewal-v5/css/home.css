@@ -6023,3 +6023,4 @@ a.st-lk:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .pk-tchm svg{transition:transform .2s}
 .pk-tchm[aria-expanded="true"] svg{transform:rotate(180deg)}
 .dtp .pk-tchm{font-size:16px}
+.pk-tintro{padding-left:calc(56px + var(--spacing-4))}   /* 2026-12-08: 강사 소개 글 = 사진 옆 이름 · 소속과 같은 왼쪽 선(사진 56 + 사이 16, 강사 1명 · 여러 명 · 정보 패널 · 크게 보기 모두, 사용자 지정) */
