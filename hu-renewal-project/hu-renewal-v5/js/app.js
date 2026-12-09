@@ -579,7 +579,8 @@ const pills = (items, on, attr, grp = '', cls = '') => `<div class="pills${cls ?
    알약 묶음(.pills)에 data-mdd="시트 제목"을 달면, 묶음 맨 앞에 버튼을 넣고(모바일에서만 보임 — 알약은 숨김) 고른 항목을 그대로 비춤.
    시트에서 고르면 원래 알약을 누른 것과 같게(그 화면의 기존 동작 그대로). 태블릿 · PC는 지금 알약 그대로.
    적용: 알림 목록 · 마이클래스 마이 스킬 · 나의 학습 · 나의 학습 전체 · 마이 스킬 전체(2026-12-09 사용자 지정: 마이클래스 두 곳은 모바일에서도 알약 그대로 — data-mdd 뗌)
-   2026-12-09(사용자 지정): 알림 목록만 밑줄 탭(.pills.ut — 회원정보 「기본 정보 · 멤버십」 탭 크기)으로 바꿔 data-mdd를 뗌, 나머지 네 곳은 그대로 */
+   2026-12-09(사용자 지정): 알림 목록만 밑줄 탭(.pills.ut — 회원정보 「기본 정보 · 멤버십」 탭 크기)으로 바꿔 data-mdd를 뗌, 나머지 네 곳은 그대로
+   2026-12-09(사용자 지정 「탭 정리 — 전체 기준」): 나의 학습(마이클래스 · 전체 보기)도 밑줄 탭으로 바꿔 data-mdd를 뗌 — 지금 「고른 값 ▾」는 마이 스킬 전체만 */
 const mddSplit = b => { const t = b.textContent.trim(), m = t.match(/^(.*\S)\s+(\d[\d,]*)$/); return m ? [m[1], m[2]] : [t, '']; };   // '학습 중 20' → ['학습 중', '20']
 const mddIc = b => { const g = b.querySelector(':scope > svg'); return g ? g.outerHTML : ''; };   // 알약 앞 아이콘(커리어) 그대로
 function mddSync() {
@@ -1081,6 +1082,7 @@ addEventListener('scroll', () => {
 const fold = (key, label, body, extra = '') => `<section class="ds ${S.open[key] ? '' : 'closed'} ${extra}"><div class="lbl fold" data-fold="${key}">${label}${S.open[key] ? I.up : I.chev}</div><div class="bd">${body}</div></section>`;
 /* 화면 폭: PC(1200~) = 지금 틀 그대로 · 태블릿(768~1199) = 왼쪽 메뉴 + 서랍형 마이 대시보드 · 모바일(~767) = 아래 탭 + 전체 화면 서랍 */
 const vp = () => innerWidth >= 1200 ? 'pc' : innerWidth >= 768 ? 'tab' : 'mo';
+const tabP = () => vp() === 'tab' && matchMedia('(orientation:portrait)').matches;   // 태블릿 세로(768~1199 · 세로) — 2026-12-09(사용자 지정): 마이클래스 = 모바일 구성을 넓혀 씀
 const wide = () => vp() === 'pc';   // 접기·크게 보기는 PC에서만(태블릿·모바일은 서랍으로 연다)
 const dclose = `<button class="dtog dx" data-dclose aria-label="마이클래스 닫기">${I.close}</button>`;
 function dovSet(on) {   // 태블릿·모바일: 마이 대시보드 서랍 열기·닫기
@@ -1241,6 +1243,7 @@ document.addEventListener('click', e => {   // 108차: 마이 스킬 목록 ↔ 
 document.addEventListener('click', e => {   // 프로필 줄 오른쪽 아이콘: 기본 정보 = 회원정보 '기본 정보' 탭, 설정 = 설정 화면
   if (e.target.closest('[data-goinfo]')) { S.pfTab = 'info'; S.pfEdit = null; S.dov = false; S.mcFrom = 'profile'; return go('profile'); }   // 2026-12-07(사용자 지정): 마이클래스에서 들어오면 위에 「‹ 마이클래스」(구매내역과 같게)
   if (e.target.closest('[data-goset]')) { S.dov = false; S.mcFrom = 'settings'; return go('settings'); }
+  if (e.target.closest('.nl-set')) S.setFrom = { mc: S.mcFrom === 'noti' };   // 2026-12-09(사용자 지정): 알림 「설정」으로 들어가면 설정 위에 「‹ 알림」(마이클래스에서 온 알림이면 돌아가도 「‹ 마이클래스」 그대로)
   if (e.target.closest('[data-mcnoti]')) { S.mcFrom = 'noti'; S.nlPage = 1; }   // 2026-12-09(사용자 지정): 마이클래스 「읽지 않은 알림」에서 알림 목록으로 = 위에 「‹ 마이클래스」(기본 정보 · 설정 · 구매내역과 같게), 알림 글을 열었다 돌아와도 그대로
   if (e.target.closest('[data-gobuy]')) { S.dov = false; return go('purchases'); }   // 2026-12-06: 구매내역 = 마이클래스 프로필 상자 아이콘(기본 정보 · 구매내역 · 설정)
 });
@@ -1528,13 +1531,13 @@ function dashParts() {   // 33차: 처음 시작한 상태(S.fresh)여도 대시
 }
 /* 69차: 마이클래스(#dashboard, 프로필로 여는 화면) 아래 강의 칸 — 예전 마이클래스 화면의 탭 네 개(학습 중 · 학습 완료 · 관심 목록 · 증명서)를 여기서 바꿔 봄 */
 const MC_CV_N = 5;   // 마이클래스 상자 증명서 줄 = 최근 5개(나머지는 전체보기)
-const mcCvList = () => { const B = S.cvT === 'badge', L = (B ? CERT_BADGE : CERT_PDF).slice().sort((a, b) => (B ? b.at : b.to).replace(/\./g, '') - (B ? a.at : a.to).replace(/\./g, '')).slice(0, MC_CV_N);   // 2026-12-04(사용자 지정): 증명서 탭 = 카드 대신 전체보기와 같은 증명서 줄 목록(수강증 · 오픈배지 고스트 탭)
-  return `<div class="cv-hd mc-cvhd">${cvSubTabs(B)}</div>${L.length ? `<div class="nl-box cv-box">${L.map(B ? cvBdRow : cvPdfRow).join('')}</div>` : `<p class="note">${B ? '받은 오픈배지가 없어요' : '발급된 수강증이 없어요'}</p>`}`; };
+const mcCvList = () => { const B = S.cvT === 'badge', L = (B ? CERT_BADGE : CERT_PDF).slice().sort((a, b) => (B ? b.at : b.to).replace(/\./g, '') - (B ? a.at : a.to).replace(/\./g, '')).slice(0, B ? MC_CV_N : 7);   // 수강증 카드 = 학습 완료처럼 최대 7개(한 줄에 드는 만큼, 모바일은 가로로 넘김)   // 2026-12-04(사용자 지정): 증명서 탭 = 카드 대신 전체보기와 같은 증명서 줄 목록(수강증 · 오픈배지 고스트 탭)
+  return `<div class="cv-hd mc-cvhd">${cvSubTabs(B)}</div>${L.length ? (B ? `<div class="nl-box cv-box">${L.map(cvBdRow).join('')}</div>` : `<div class="cards mc-cards mc-cvcards">${L.map(cvCard).join('')}</div>`) : `<p class="note">${B ? '받은 오픈배지가 없어요' : '발급된 수강증이 없어요'}</p>`}`; };
 function mcBoxHTML() {
   const T = MC_TABS.includes(S.mcTab) ? S.mcTab : '학습 중', data = mcData(T, false);
   const row = ([cd, p]) => { const x = course(cd); if (!x) return '';   // 106차: 콘텐츠 카드와 같은 카드 + 아래 진행 막대(학습 중 · 학습 완료)
     return T === '학습 완료' ? mcDoneCard(x, p) : card(x, T === '관심 목록' ? {} : { prog: p }); };
-  return `<div class="fd-sk-h mc-h"><h3>나의 학습</h3><div class="pills fd-sk-t" role="group" aria-label="나의 학습 나눠 보기">${MC_T3.map(t => `<button type="button" class="pill sm${t === T ? ' on' : ''}" data-mct="${t}" aria-pressed="${t === T}">${PT(t === '증명서' ? t : `${t} ${mcData(t, false).length}`)}</button>`).join('')}</div><div class="fd-sk-r">${mcLkBtn(T, 'data-mct', true)}<a class="fd-sk-all" href="#mycourses">전체보기<span aria-hidden="true">${I.right}</span></a></div></div>
+  return `<div class="fd-sk-h mc-h"><h3>나의 학습</h3><div class="pills ut fd-sk-t mc-ut" role="group" aria-label="나의 학습 나눠 보기">${MC_T3.map(t => `<button type="button" class="pill${t === T ? ' on' : ''}" data-mct="${t}" aria-pressed="${t === T}">${PT(t === '증명서' ? t : `${t} ${mcData(t, false).length}`)}</button>`).join('')}</div><div class="fd-sk-r">${mcLkBtn(T, 'data-mct', true)}<a class="fd-sk-all" href="#mycourses">전체보기<span aria-hidden="true">${I.right}</span></a></div></div>
     <div class="bd">${T === '증명서' ? mcCvList() : data.length ? `<div class="cards mc-cards">${data.slice(0, 7).map(row).join('')}</div>` : `<p class="note">아직 ${T} 항목이 없어요</p>`}</div>`;
 }
 const mcClamp = () => { const g = document.querySelector('#mcBox .mc-cards'); if (!g) return; if (!g._ro && window.ResizeObserver) { g._ro = new ResizeObserver(() => requestAnimationFrame(mcClamp)); g._ro.observe(g); } const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 1, mo = matchMedia('(max-width:767px)').matches; [...g.children].forEach((c, i) => { c.style.display = mo || i < cols ? '' : 'none'; }); };   // 2026-12-07(사용자 지정): 모바일 = 가로 캐러셀(최대 7개 모두, 옆으로 넘겨 봄)   // 2026-12-05(사용자 지정): 마이클래스 나의 학습 = 1줄 · 최대 7개(넓은 화면 7열), 좁아 열이 줄면 1줄에 드는 만큼 · 나머지는 전체보기에서 — 전에는 2줄 · 14개(사용자 지정 2026-12-04 — 넓은 화면 7열 × 2), 좁아 열이 줄면 2줄에 드는 만큼만. 나머지는 전체보기에서
@@ -1617,7 +1620,8 @@ const cvToday = () => { const d = new Date(2026, 11, 4); return `${d.getFullYear
 /* 증명서 줄(알림 목록 줄) · 수강증/오픈배지 고스트 탭 — 나의 학습 전체 · 마이클래스 상자 '증명서' 탭이 같이 씀(2026-12-04 · 2026-12-07 사용자 지정: 나의 학습 전체도 오른쪽 「수강증 ▾」 필터 대신 왼쪽 고스트 탭 — 공통) */
 const cvSubTabs = B => `<div class="pills fd-sk-t cv-t" role="group" aria-label="증명서 종류">${[['pdf', '수강증', CERT_PDF.length], ['badge', '오픈배지', CERT_BADGE.length]].map(([v, t, n]) => `<button type="button" class="pill sm${(v === 'badge') === B ? ' on' : ''}" data-cvt="${v}" aria-pressed="${(v === 'badge') === B}">${PT(`${t} ${n}`)}</button>`).join('')}</div>`;
 const cvPdfRow = x => { const c = course(x.cd); return `<button type="button" class="nl-it cv-it cv-pdf" data-cvgo="${x.cd}" aria-label="${esc(c ? c.title : x.cd)} 수강증 열람하기">${c ? thumb(c, 'cv-th') : ''}<span class="nl-b"><b><span class="cv-n">${esc(c ? c.title : x.cd)}</span></b><small>완료일 <span class="num">${x.to}</span></small></span><span class="cv-go" title="열람하기" aria-hidden="true">${I.docL}</span></button>`; };   // 2026-12-09(사용자 지정): 「열람하기 ›」 → 증명서 문서 아이콘 20(PC · 태블릿 · 모바일 같음, 마이클래스 상자 · 나의 학습 전체 증명서 같은 줄)
-const cvBdRow = x => `<a class="nl-it cv-it" href="https://openbadge.hunet.co.kr" target="_blank" rel="noopener" aria-label="${esc(x.b)} 상세보기(새 창)"><span class="cv-bd ${CV_ST[x.st]}" aria-hidden="true">${ic('<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6"/>', 20)}</span><span class="nl-b"><b><span class="cv-n">${esc(x.b)}</span><em class="cv-st ${CV_ST[x.st]}">${x.st}</em></b><small>${esc(x.nm)} · 발행일 <span class="num">${x.at}</span>${x.exp ? ` · 유효기간 <span class="num">${x.exp}</span>까지` : ''}</small></span><span class="cv-go">상세보기</span>${ic('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>', 16)}</a>`;
+const cvCard = x => { const c = course(x.cd); if (!c) return ''; return card(c, { right: '' }).replace('<article class="card ', '<article class="card mc-cvc ').replace(`data-go="c/${x.cd}"`, `data-cvgo="${x.cd}" role="button" tabindex="0" aria-label="${esc(c.title)} 수강증 열람하기"`).replace(/<span class="mt">[\s\S]*?<\/span><\/div>/, `<span class="mt mc-cvd">완료일 <span class="num">${x.to}</span></span></div>`).replace('</h3></div>', `</h3><span class="mc-cvic" title="수강증 열람" aria-hidden="true">${I.docL}</span></div>`); };   // 2026-12-09(사용자 지정): 수강증 = 학습 완료와 같은 카드(마이클래스 상자 · 나의 학습 전체) — 진도 막대 · 시간 · 가격 없이 아래 줄 = 완료일(왼쪽), 강의명 오른쪽 = 수강증 문서 아이콘, 강의명 줄바꿈(말줄임 없음), 썸네일 딤 없음. 누르면 수강증 보기(성명 확인 창)
+const cvBdRow = x => `<a class="nl-it cv-it" href="https://openbadge.hunet.co.kr" target="_blank" rel="noopener" aria-label="${esc(x.b)} 상세보기(새 창)"><span class="cv-bd ${CV_ST[x.st]}" aria-hidden="true">${ic('<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6"/>', 20)}</span><span class="nl-b"><b><span class="cv-n">${esc(x.b)}</span><em class="cv-st ${CV_ST[x.st]}">${x.st}</em></b><small>${esc(x.nm)} · 발행일 <span class="num">${x.at}</span>${x.exp ? ` · 유효기간 <span class="num">${x.exp}</span>까지` : ''}</small></span></a>`;   // 2026-12-09(사용자 지정): 오른쪽 「상세보기 ↗」 숨김(PC · 모바일 모두) — 줄을 누르면 그대로 오픈배지 상세(새 창)
 /* 2뎁스 필터 · 정렬 = 콘텐츠 목록 [콘텐츠 유형] · [인기순]과 같은 팝오버 버튼(.pill.sm 34, 2026-12-06 사용자 지정) — 나의 학습 · 증명서 · 구매내역이 같이 씀.
    1뎁스(학습 중 · 학습 완료 · 증명서 / 전체 · 과정 · 멤버십 / 알림 분류 / 커리어 스킬 · 그 외 스킬) = .pill 40, 관심(핀) 버튼 = .msa-lk 40 */
 const ddPill = (k, label, items, cur, on = false, r = false, so = false) => `<div class="tdd sdd dd2${r ? ' r' : ''}" data-dd="${k}"><button type="button" class="pill sm${on ? ' on' : ''}" data-ddo="${k}" aria-haspopup="true" aria-expanded="false"${so ? ` aria-label="정렬: ${label}">${I_SORT}<span>${label}</span>` : `>${label} ${I.down}`}</button><div class="tdd-m sdd-m" hidden role="menu">${items.map(([v, t, n]) => `<button type="button" class="tdd-i sdd-i ${v === cur ? 'on' : ''}" data-ddv="${k}" data-v="${esc(v)}" role="menuitemradio" aria-checked="${v === cur}"><span>${t}${n != null ? `<small class="num">${n}</small>` : ''}</span>${v === cur ? `<i class="sck">${I.check}</i>` : ''}</button>`).join('')}</div></div>`;
@@ -1652,12 +1656,12 @@ function renderMyCourses(arg) {
     const pager = pages > 1 ? `<nav class="nl-pg" aria-label="증명서 페이지"><button data-cvpg="${pg - 1}" ${pg === 1 ? 'disabled' : ''} aria-label="이전 페이지">${I.left}</button>${Array.from({ length: pages }, (_, i) => i + 1).map(i => `<button class="${i === pg ? 'on' : ''}" data-cvpg="${i}" ${i === pg ? 'aria-current="page"' : ''}>${i}</button>`).join('')}<button data-cvpg="${pg + 1}" ${pg === pages ? 'disabled' : ''} aria-label="다음 페이지">${I.right}</button></nav>` : '';
     const pdfRow = cvPdfRow, bdRow = cvBdRow;
     body = `<div class="msa-hd no-t cv-hd">${cvSubTabs(B)}<div class="msa-hr">${L.length ? ddPill('cvso', asc ? '오래된순' : '최신순', [['new', '최신순'], ['old', '오래된순']], asc ? 'old' : 'new', false, true, true) : ''}</div></div>
-      ${L.length ? `<div class="nl-box cv-box">${LP.map(B ? bdRow : pdfRow).join('')}</div>${pager}` : `<div class="msa-empty">${B ? '받은 오픈배지가 없어요' : '발급된 수강증이 없어요'}</div>`}
-      <p class="cv-note">${B ? '오픈배지는 상세보기에서 배지를 확인하고 받을 수 있어요. 발행 후 24시간이 지나면 수령완료로 바뀌어요.' : '수강증은 열람할 때마다 새로 만들어져 발급일이 열람한 날로 표시돼요'}</p>`;
+      ${L.length ? `${B ? `<div class="nl-box cv-box">${LP.map(bdRow).join('')}</div>` : `<div class="cards mcl-cards mc-cvcards">${LP.map(cvCard).join('')}</div>`}${pager}` : `<div class="msa-empty">${B ? '받은 오픈배지가 없어요' : '발급된 수강증이 없어요'}</div>`}
+      <p class="cv-note">${B ? '오픈배지를 누르면 배지를 확인하고 받을 수 있어요. 발행 후 24시간이 지나면 수령완료로 바뀌어요.' : '수강증은 열람할 때마다 새로 만들어져 발급일이 열람한 날로 표시돼요'}</p>`;
   }
   view.innerHTML = `<article class="msg msa mcl"><a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a>
     <h1>나의 학습</h1>
-    <div class="msa-f"><div class="pills" role="group" aria-label="나의 학습 나눠 보기" data-mdd="나의 학습">${MC_T3.map(t => `<button type="button" class="pill${t === T ? ' on' : ''}" data-mclt="${t}" aria-pressed="${t === T}">${PT(`${t}${tabN(t)}`)}</button>`).join('')}</div>${mcLkBtn(T, 'data-mclt')}</div>
+    <div class="msa-f"><div class="pills ut" role="group" aria-label="나의 학습 나눠 보기">${MC_T3.map(t => `<button type="button" class="pill${t === T ? ' on' : ''}" data-mclt="${t}" aria-pressed="${t === T}">${PT(`${t}${tabN(t)}`)}</button>`).join('')}</div>${mcLkBtn(T, 'data-mclt')}</div>
     ${body}</article>`;
   pkOnSync();
 }
@@ -1700,7 +1704,8 @@ function cvName(cd, opener, back) {   // back = 이름 없이 취소하면 돌�
   ok.onclick = () => { if (!chk(true)) return; const v = inp.value.trim().replace(/\s+/g, ' '), was = S.me.name; S.me.name = v; opener = null; close(); if (was && was !== v) toast('회원정보 이름도 바꿨어요'); else if (!was) toast('이름을 회원정보에 저장했어요'); if (current[0] === 'mycourses' && current[1] === cd) renderCertView(cd); else cvGo(cd); };
   chk(false); document.addEventListener('keydown', key); requestAnimationFrame(() => { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); });
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-cvgo]'); if (!b) return; e.preventDefault(); e.stopPropagation(); cvGo(b.dataset.cvgo); }, true);   // 학습 완료 카드 문서 아이콘(카드 누름 · 정보 패널보다 먼저)
+document.addEventListener('click', e => { const b = e.target.closest('[data-cvgo]'); if (!b) return; e.preventDefault(); e.stopPropagation(); cvGo(b.dataset.cvgo); }, true);
+document.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('article[data-cvgo]'); if (!b || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); cvGo(b.dataset.cvgo); });   // 수강증 카드(article) 키보드 열기   // 학습 완료 카드 문서 아이콘(카드 누름 · 정보 패널보다 먼저)
 document.addEventListener('click', e => {
   if (current[0] !== 'mycourses') return;
   const keepY = () => { const y = mainEl.scrollTop; renderMyCourses(); mainEl.scrollTop = y; };
@@ -1731,7 +1736,7 @@ function renderDash(syncLp = true) {
   const P = dashParts();
   /* 마이클래스 = PC · 태블릿 화면(#dashboard)과 모바일 서랍이 같은 부품 · 배치(사용자 지정 2026-12-04 — 모바일 서랍은 예전 대시보드 모양(프로필 줄 · 회색 레벨 상자 · 알림 말풍선 · 접는 마이 스킬)을 쓰고 있었음).
      서랍 = 한 줄 배치(위 상자 → 마이 스킬 → 학습 현황), 머리에 '마이클래스' + 닫기, 아래 강의 칸(나의 학습)은 서랍 뒤 화면(#myclass)에 있어 뺌 */
-  const mpg = mode === 'full' && vp() === 'mo';   // 2026-12-07(사용자 지정): 모바일 마이클래스 = 화면 전환(서랍 아님) — 서랍과 같은 한 줄 배치 + 맨 아래 나의 학습, 닫기 X 없음
+  const mpg = mode === 'full' && (vp() === 'mo' || tabP());   // 2026-12-09(사용자 지정): 태블릿 세로 마이클래스도 모바일 구성(프로필 상자 · 마이 스킬 · 학습 현황을 한 줄로 쌓아 가로만 넓힘, 나의 학습 카드는 태블릿 그대로 — CSS 「태블릿 세로 마이클래스」)   // 2026-12-07(사용자 지정): 모바일 마이클래스 = 화면 전환(서랍 아님) — 서랍과 같은 한 줄 배치 + 맨 아래 나의 학습, 닫기 X 없음
   const dr = mode !== 'full' || mpg;
   const hero = `<section class="fbox fd-hero">${P.prof.replace(/<\/div>$/, notiBox() + '</div>')}<div class="lv" id="gxLv">${levelHTML()}</div></section>`;
   const skBox = `<section class="fbox fd-sk"><div class="fd-sk-h"><h3>마이 스킬</h3>${P.tabs}<div class="fd-sk-r"><button type="button" class="fd-sk-v" data-skview${dr ? ` aria-label="${S.skView === 'radar' ? '목록으로 보기' : '스파이더 차트로 보기'}" title="${S.skView === 'radar' ? '목록으로 보기' : '스파이더 차트로 보기'}"` : ''}>${S.skView === 'radar' ? `${ic('<path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-width="2.6"/>', 16)}<span class="fd-sk-vt">목록으로 보기</span>` : `${ic('<path d="M12 3 20.5 9.2 17.3 19.2H6.7L3.5 9.2Z"/><path d="M12 8 15.6 10.6 14.2 15H9.8L8.4 10.6Z"/>', 16)}<span class="fd-sk-vt">스파이더 차트로 보기</span>`}</button><a class="fd-sk-all" href="#myskills">전체보기<span aria-hidden="true">${I.right}</span></a></div></div><div class="bd">${S.skView === 'radar' ? (dr ? P.radarC : P.radar) : P.skills}</div></section>`;
@@ -1779,7 +1784,8 @@ function setDash(mode) {
   S.dash = mode; saveDash(); renderDash(); syncLnbPanel();
 }
 let wasWide = wide();
-let wasVp = vp();
+let wasVp = vp(), wasTP = tabP();
+addEventListener('resize', () => { if (tabP() !== wasTP) { wasTP = tabP(); if (current[0] === 'dashboard' && vp() === 'tab') renderDash(); } });   // 태블릿을 돌리면(세로 ↔ 가로) 마이클래스 구성도 바꿈
 addEventListener('resize', () => { if (vp() !== wasVp) { wasVp = vp(); wasWide = wide(); S.dov = false; document.body.classList.remove('m-search'); if (!document.body.classList.contains('bare')) { renderChrome(current[0]); renderDash(); } if (PK && PK.sec.isConnected) closePeek(PK.sec); gxSync(); if (current[0] === 'dashboard' && vp() === 'mo') renderDashPage(); if (current[0] === 'myclass' && vp() !== 'mo' && S.auth) location.replace('#dashboard'); } });   // 2026-12-04: 모바일에서 #myclass(옛 강의 목록 + 서랍)로 바뀐 뒤 다시 넓히면 마이클래스 화면으로(옛 화면이 남던 것 고침)   // 66차: 마이 대시보드 화면에서 태블릿 폭으로 줄면 마이클래스 + 서랍
 
 /* ---------- 스킬 갤럭시(iframe) — skill-galaxy-v2/index.html#me 를 그대로 넣고, 갤럭시 패널의 변화를 대시보드로 받아 온다 ---------- */
@@ -2516,7 +2522,7 @@ function openFinder() {
   o.innerHTML = `<header class="fnd-h"><b id="fndT">필터</b><button type="button" class="flt-x" data-fndx aria-label="닫기">${I.x}</button></header>
     <div class="fnd-b"><div class="fnd-rows"></div></div>
     <footer class="fnd-f"><button type="button" class="flt-reset" data-fndreset>${I.reset}초기화</button><button type="button" class="btn ink" data-fndapply></button></footer>`;
-  document.body.appendChild(o); document.body.classList.add('fnd-lock');
+  document.body.appendChild(o); document.body.classList.add('fnd-lock'); vvFit(o);
   o.querySelector('[data-fndx]').onclick = closeFinder;
   o.querySelector('[data-fndreset]').onclick = () => { D = fltNew(); DC.sort = SORTS[0]; drawFinder(); };   // 초기화 = 필터 · 정렬만(카테고리 · 목록 검색은 그대로)
   o.querySelector('[data-fndapply]').onclick = applyFinder;
@@ -2527,6 +2533,20 @@ function openFinder() {
     else if (!fltPick(t)) return;
     drawFinder(); };
   drawFinder(); document.addEventListener('keydown', fndKey);
+}
+/* 2026-12-09(사용자 지정): 모바일 키보드 방어 — 화면 전체 창(콘텐츠 필터)에서 입력칸을 누르면 키보드가 올라오며 보이는 영역이 줄고 밀려, 맨 아래 스킬 입력칸이 화면 밖으로 사라지던 것.
+   키보드가 올라와 있는 동안 창을 보이는 영역(visualViewport)에 맞춰 줄이고(위치 · 높이), 아래 버튼 줄은 숨기고(.kb), 포커스된 입력칸을 스크롤 칸 안 보이는 곳으로 올림(스킬 칸 = 결과 목록 자리까지 room()) */
+function vvFit(o) {
+  const vv = window.visualViewport; if (!vv || !o) return;
+  const fit = () => {
+    if (!o.isConnected) { vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit); return; }
+    const kb = innerHeight - vv.height > 120;   // 키보드(또는 그만큼 가리는 것)가 올라옴
+    if (kb) { o.style.top = `${Math.round(vv.offsetTop)}px`; o.style.bottom = 'auto'; o.style.height = `${Math.round(vv.height)}px`; } else o.style.top = o.style.bottom = o.style.height = '';
+    o.classList.toggle('kb', kb);
+    const ae = document.activeElement;
+    if (kb && ae && o.contains(ae) && /^(INPUT|TEXTAREA)$/.test(ae.tagName)) requestAnimationFrame(() => { if (ae._room) ae._room(true); else ae.scrollIntoView({ block: 'nearest' }); });
+  };
+  vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
 }
 function closeFinder() { const o = document.getElementById('fnd'); document.body.classList.remove('fnd-lock'); if (!o) return; o.remove(); D = null; DC = null; document.removeEventListener('keydown', fndKey); }
 const fndKey = e => { if (e.key === 'Escape') closeFinder(); };
@@ -2588,7 +2608,7 @@ function fltSkBind() {
     b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.querySelector('.ft-skck').innerHTML = on ? I.check : '';
     sel.innerHTML = fltSkSel(); fltNSync(); room(false);
   };
-  q.oninput = draw;
+  q.oninput = draw; q._room = room;   // 키보드가 올라온 뒤(vvFit) 다시 자리 잡기
   q.onfocus = () => { room(true); if (q.value.trim() && L.hidden) draw(); };
   q.onblur = () => setTimeout(() => { if (document.activeElement !== q && q.isConnected) close(); }, 150);
   q.onkeydown = e => {
@@ -2794,7 +2814,7 @@ function renderSearch(q) {
   /* V5 4차(사용자 지정 2026-12-04): 통합검색 화면 전체 = 마이클래스 '마이 스킬 전체'(#myskills)와 같은 화면 부품 · 간격 · 크기(.msg.msa — 가운데 960 · 제목 · 설명 · 필터 줄 · 목록 제목 줄 · 목록).
      뒤로 링크는 없음(맨 위 화면). 탭 = 마이 스킬 전체 필터 칩, '전체' 탭의 구역 제목 = 목록 제목 줄(이름 20 볼드 · 개수 · 오른쪽 전체보기 ›), 탭 하나 = 요약 줄 */
   view.innerHTML = `<article class="msg msa srpg"><h1>‘${esc(q)}’ 검색 결과</h1><p class="mbq-d">‘${esc(q)}’${josa(q, '으로', '로')} 찾은 콘텐츠 · 스킬 · 커리어예요</p>
-    <div class="msa-f"><div class="pills">${tabs.map(([t, c]) => `<button class="pill ${T === t ? 'on' : ''}" data-tab="${t}">${PT(`${t} ${c.toLocaleString()}`)}</button>`).join('')}</div>${T === '스킬' && D && sk.length ? srLkF(sk.filter(x => S.liked.has(x.k)).length) : ''}</div>
+    <div class="msa-f"><div class="pills sr-tabs">${tabs.map(([t, c]) => `<button class="pill ${T === t ? 'on' : ''}" data-tab="${t}">${PT(`${t} ${c.toLocaleString()}`)}</button>`).join('')}</div>${T === '스킬' && D && sk.length ? srLkF(sk.filter(x => S.liked.has(x.k)).length) : ''}</div>
     ${T === '콘텐츠' && ctN ? `<div class="cat2 sr-c2"><div class="cat2-in" role="group" aria-label="콘텐츠 유형">${TYS.map(t => `<button type="button" class="c2 ${Y === t ? 'on' : ''}" data-srty="${t}" aria-pressed="${Y === t}">${PT(t)}<small>${tyN(t).toLocaleString()}</small></button>`).join('')}</div></div>` : ''}
     ${T === '전체' && ctN ? `<section class="srpg-s">${srHead('콘텐츠', ctN, ctN > 6)}<div class="cards">${ct.slice(0, 6).map(cardPk).join('')}</div>${ct.length < 6 && pr.length ? `<div class="pv-grid sr-pv">${pr.slice(0, 6 - ct.length).map(pvCard).join('')}</div>` : ''}</section>` : ''}
     ${T === '콘텐츠' && ctN ? `<section class="srpg-s sr-one">${ctY.length ? `<div class="cards">${ctY.slice(0, 36).map(cardPk).join('')}</div>` : ''}${prY.length ? `${Y === '전체' && ctY.length ? `<div class="msa-hd sr-pvh"><p class="msa-sum">프리미엄 <b class="num">${prY.length}</b></p></div>` : ''}<div class="pv-grid sr-pv">${prY.map(pvCard).join('')}</div>` : ''}</section>` : ''}
@@ -4383,7 +4403,7 @@ function evPopOpen() {
   o.querySelectorAll('[data-evgo]').forEach(b => b.onclick = () => { if (moved) { moved = false; return; } const x = EVP_SL[+b.dataset.evgo]; close(); toast(`${x.t} 페이지는 준비 중이에요`); });
   document.addEventListener('keydown', key, true); o.querySelector('.evp').focus(); go(0);
 }
-function renderAll() { const [page, arg] = current; if (S.mcFrom && S.mcFrom !== page) S.mcFrom = null; if (page !== 'settings' && page !== 'profile') { S.app = false; S.pwFrom = null; }   /* 앱 보안설정(다이렉트 네비) = 설정 · 회원정보 밖으로 나가면 웹 화면으로 */   /* 마이클래스에서 들어온 회원정보 · 설정 = 다른 화면으로 가면 「‹ 마이클래스」 없앰 */ document.body.classList.toggle('gx-page', gxPg(page)); document.body.dataset.page = page; renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); { const host = !INAPP && S.app && (page === 'settings' || page === 'profile'); document.body.classList.toggle('app-host', host); if (host) appHost(page, arg); else ROUTES[page](arg); }   /* 앱 상태 = 폰 틀 */ mountGalaxy(page === 'home' || page === 'guest' || gxPg(page)); const resumed = page === 'galaxy' && gxResume(); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone && !resumed); gxCold(page === 'galaxy' && !S.auth); gxRzSync(); gxBackBtn(); gxTheme(); ftShow(page); evPop(page); }   // 72차: 이용 안내가 떠 있는 동안에도 오른쪽 '처음 오셨나요?' 패널
+function renderAll() { const [page, arg] = current; if (S.setFrom && page !== 'settings') { if (page === 'noti' && S.setFrom.mc) S.mcFrom = 'noti'; S.setFrom = null; }   /* 설정 「‹ 알림」 · 브라우저 뒤로 가기 모두 */ if (S.mcFrom && S.mcFrom !== page) S.mcFrom = null; if (page !== 'settings' && page !== 'profile') { S.app = false; S.pwFrom = null; }   /* 앱 보안설정(다이렉트 네비) = 설정 · 회원정보 밖으로 나가면 웹 화면으로 */   /* 마이클래스에서 들어온 회원정보 · 설정 = 다른 화면으로 가면 「‹ 마이클래스」 없앰 */ document.body.classList.toggle('gx-page', gxPg(page)); document.body.dataset.page = page; renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); { const host = !INAPP && S.app && (page === 'settings' || page === 'profile'); document.body.classList.toggle('app-host', host); if (host) appHost(page, arg); else ROUTES[page](arg); }   /* 앱 상태 = 폰 틀 */ mountGalaxy(page === 'home' || page === 'guest' || gxPg(page)); const resumed = page === 'galaxy' && gxResume(); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone && !resumed); gxCold(page === 'galaxy' && !S.auth); gxRzSync(); gxBackBtn(); gxTheme(); ftShow(page); evPop(page); }   // 72차: 이용 안내가 떠 있는 동안에도 오른쪽 '처음 오셨나요?' 패널
 /* 2026-12-07(사용자 지정 — 추가 제안): 나의 갤럭시(#mygalaxy) — 마이클래스 프로필 사진의 갤럭시 버튼으로 들어옴.
    화면은 기존 갤럭시 화면(#galaxy) 그대로(전체 다크 · 왼쪽 메뉴까지 다크 · 왼쪽 위 도구 · 범례 · 갤럭시 오른쪽 패널 · 패널 너비 손잡이) — 같은 갤럭시 칸(#gx)을 씀.
    데이터만 다름: 가운데 '나' + 내가 가진 스킬 + 학습한 강의(학습 중 · 학습 완료)를 '나'에서 바로 이어 둠(HU_GX.mine).
@@ -5169,7 +5189,7 @@ function renderSettings(arg) {   // 109차: 설정 = 별도 화면 — 알림 �
   S.pwFrom = null;
   if (S.alAsk) { S.alAsk = false; requestAnimationFrame(autoAsk); }   // 다이렉트 네비 '자동 로그인 켜기 확인'
   if (arg === 'security') return S.app ? renderSecurity() : go('settings');   // 보안설정 = 앱 화면에만(웹은 설정 › 로그인 구역 그대로)
-  view.innerHTML = `<article class="msg pf st">${mcBack('settings')}<h1>설정</h1><p class="st-intro">알림 · 로그인 · 화면 설정을 바꿀 수 있어요. 회원정보는 <a class="pf-txt" href="#profile">회원정보</a>에서 바꿔요.</p>${pfSettings()}</article>`;
+  view.innerHTML = `<article class="msg pf st">${mcBack('settings') || (S.setFrom ? `<a class="msg-back" href="#noti">${I.left}<span>알림</span></a>` : '')}<h1>설정</h1><p class="st-intro">알림 · 로그인 · 화면 설정을 바꿀 수 있어요. 회원정보는 <a class="pf-txt" href="#profile">회원정보</a>에서 바꿔요.</p>${pfSettings()}</article>`;
 }
 const pfRe = () => current[0] === 'settings' ? renderSettings(current[1]) : renderProfile();
 
@@ -6184,6 +6204,28 @@ if (INAPP) addEventListener('keydown', dnArrow);
   tab.onclick = () => { if (shown()) armed = false; show(!shown()); };
   document.addEventListener('click', e => { if (!e.target.closest('[data-dnopen]')) return; e.preventDefault(); if (shown()) armed = false; show(!shown()); });   // 2026-12-07: 모바일 아래 메뉴 오른쪽 구석 아이콘(renderChrome이 다시 그려도 되게 위임)
   const MO = () => innerWidth <= 767;
+  /* 2026-12-09(사용자 지정): 모바일 테스트 — 화면 왼쪽 1/3의 빈 곳을 누르면 이전 화면, 오른쪽 1/3 = 다음 화면(다이렉트 네비 순서 · 키보드 ←/→와 같음), 가운데 1/3은 그대로.
+     움직이지 않는 때: 누를 수 있는 것(링크 · 버튼 · 카드 · 입력칸 · 손가락 커서인 것)을 누를 때, 바로 가기 · 창 · 시트 · 글로벌 메뉴 · 펼친 메뉴가 열려 있을 때(그 누름은 닫기만), 끌거나 글자를 고를 때.
+     판단은 누르는 순간(pointerdown — 바깥을 누르면 닫히는 것들보다 먼저), 이동은 그 누름의 click에서. 옮기면 그쪽 가장자리에 화살표 + 화면 이름이 잠깐 뜸 */
+  const TAP_NO = 'a, button, input, textarea, select, label, summary, video, audio, iframe, [contenteditable]:not([contenteditable="false"]), [tabindex]:not([tabindex="-1"]), [role="button"], [role="link"], [role="tab"], [role="option"], [role="menuitem"], [role="menuitemradio"], [role="checkbox"], [role="radio"], [role="switch"], [role="slider"], [data-go], [data-pkey], .dn-tab';
+  let tap = null;
+  addEventListener('pointerdown', e => {
+    tap = null; if (!MO() || !e.isPrimary) return;
+    const t = e.target, b = document.body;
+    if (!(t instanceof Element) || shown() || t.closest(TAP_NO) || getComputedStyle(t).cursor === 'pointer') return;
+    if (document.documentElement.classList.contains('lock') || /\b(pk-open|mnav-open|m-search|dov-open|fnd-lock|flt-lock)\b/.test(b.className)) return;
+    if ([...document.querySelectorAll('[aria-modal="true"], [role="dialog"], .flt-ov, [aria-haspopup][aria-expanded="true"]')].some(x => x.getClientRects().length)) return;
+    tap = { x: e.clientX, y: e.clientY, t: Date.now() };
+  }, true);
+  document.addEventListener('click', e => {
+    const p = tap; tap = null;
+    if (!p || e.defaultPrevented || !MO() || Math.hypot(e.clientX - p.x, e.clientY - p.y) > 10 || Date.now() - p.t > 700 || String(getSelection()).trim()) return;
+    const x = e.clientX / innerWidth, d = x < 1 / 3 ? -1 : x > 2 / 3 ? 1 : 0; if (!d) return;
+    dnStep(d);
+    document.querySelectorAll('.dn-tapfx').forEach(f => f.remove());
+    const it = DNI[dnCur], f = document.createElement('div'); f.className = `dn-tapfx ${d < 0 ? 'l' : 'r'}`; f.setAttribute('aria-hidden', 'true');
+    f.innerHTML = `${d < 0 ? I.left : I.right}${it ? `<b>${esc(it.n)}</b>` : ''}`; document.body.appendChild(f); setTimeout(() => f.remove(), 1000);
+  });
   addEventListener('pointerdown', e => { if (!shown() || !MO() || dn.contains(e.target) || e.target.closest('[data-dnopen], .dn-tab')) return; show(false); }, true);   // 모바일: 바깥을 누르면 닫힘(PC에서 마우스가 벗어나면 닫히는 것과 같은 역할)
   dn.onclick = e => {
     const cp = e.target.closest('[data-dncp]'); if (cp) return dnCopy(+cp.dataset.dncp);
