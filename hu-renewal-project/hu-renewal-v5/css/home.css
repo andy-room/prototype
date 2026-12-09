@@ -6258,3 +6258,164 @@ body[data-page="home"] #view>.sec:not(.forme):has(>.rail>.rail-track>.card),body
   [data-theme='dark'] .top .tcat:not(:empty){background:rgba(36,37,41,.6);box-shadow:0 0 0 var(--border-1) rgba(255,255,255,.12),var(--shadow-md)}
   body.top-hide .top .tcat:not(:empty){opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,calc(-50% + var(--top) + 4px))}
 }
+
+/* 2026-12-09(사용자 지정 — PC · 모바일 모두): 통합검색 결과 · 커리어 전체보기 제목 아래 설명(「‘검색어’로 찾은 …예요」) 없앰 + 검색 결과 제목 ↔ 탭 줄 32 → 20 */
+.msa.srpg>h1+.msa-f{margin-top:var(--spacing-10)}
+
+/* 2026-12-09(사용자 지정): 「관심 목록만」 = 목록 위 버튼 없앰 → 필터 창 맨 마지막 줄(옆 숫자 = 담은 수) */
+.fo small{margin-left:var(--spacing-1);font-size:inherit;font-weight:var(--font-normal);color:var(--typography-black-45)}
+/* 2026-12-09(사용자 지정): 모바일 떠 있는 가운데 카테고리 = 누르는 버튼(글로벌 메뉴 · 콘텐츠 카테고리 펼침) */
+.top button.tcat{border:0;margin:0;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.top button.tcat:active{background:rgba(255,255,255,.8)}
+[data-theme='dark'] .top button.tcat:active{background:rgba(36,37,41,.8)}
+
+/* 2026-12-09(사용자 지정 — 모바일 회원정보 멤버십): 현재 플랜 정보 = 제목(「현재 플랜 정보」)은 밖, 그 아래 카드를 상자로 한 번 감쌈 — 아래 결제 수단 상자와 같은 모양(옅은 면 · 16 20 · 모서리 md).
+   안쪽 가입 · 변경 창(.mb-pane)은 상자를 겹치지 않게 그대로 면 없이 */
+@media (max-width:767px){
+  .mb-card{padding:var(--spacing-8) var(--spacing-10);border-radius:var(--radius-md);background:var(--fill)}
+  .mb-card .mb-plan{background:var(--bg-surface)}
+}
+/* 2026-12-09(사용자 지정 — 모바일 멤버십 결제): 아래 「N원 결제하기」 · 변경 버튼 = 크게(56) · 가로 꽉 채움(주문 결제 화면 결제하기와 같은 모양 — 굵게 · 강조색 면). [닫기]가 있으면 왼쪽에 같은 높이로, 결제 버튼이 남은 폭을 채움 */
+@media (max-width:767px){
+  .mb-pact{gap:var(--spacing-4)}
+  .mb .mb-pact .btn.sm{height:56px;border-radius:var(--radius-md);font-size:var(--fs-m);letter-spacing:var(--tracking-tight)}
+  .mb .mb-pact .btn.line{flex:none;padding:0 var(--spacing-12)}
+  .mb .mb-pact .btn.ink{flex:1;min-width:0;font-weight:var(--font-bold);background:var(--ac);color:var(--on-ac)}
+  .mb .mb-pact .btn.ink:disabled{background:var(--bg-faint);color:var(--typography-black-45);opacity:1;cursor:default}
+}
+/* 2026-12-09(사용자 지정 — 모바일 멤버십 가입 완료): 「콘텐츠 더 둘러보기」 ↔ 「이어서 학습하기」 위아래 버튼 사이 16 → 8 */
+@media (max-width:767px){ .mb-dact{gap:var(--spacing-4)} .mb-dact>p{margin-bottom:var(--spacing-4)} }
+
+/* 2026-12-09(사용자 지정): 회원정보 기본 정보 수정 펜 아이콘(닉네임 옆 · 칸 오른쪽) = 더 흐리게 — 45% → HDS 아이콘 색 25%(--icon-reset-color-round), 마우스 오버 = 진하게 그대로 */
+.pf-ned,.pf-ed:not(.lock){color:var(--icon-reset-color-round)}
+.pf-ned:hover,.pf-tile:not(.ro):hover .pf-ed:not(.lock){color:var(--ink)}
+
+/* 2026-12-09(사용자 지정 — 모바일 회원정보 멤버십 「박스 안 박스라 복잡」): 그룹별 상자로 나눔 + 상자 안 여백 줄임.
+   ① 현재 플랜 정보만 단독 상자(.mb-cur — 옅은 면 · 안 여백 16) ② 펼친 가입 · 변경 창은 상자 밖으로: 「멤버십 선택」 · 변경 제목 = 묶음 제목, 멤버십 고르기 칸은 그대로(칸 자체가 상자),
+   변경 내용(바꿀 멤버십 · 적용 시점 · 지금 낼 금액) · 약관 동의 = 각각 옅은 면 상자(안 여백 12 16), 결제 버튼은 상자 밖 맨 아래 ③ 결제 수단 상자 · 상자 안 안내(흰 칸) 안 여백도 줄임.
+   PC · 태블릿 가로는 .mb-cur = display:contents라 그대로 */
+.mb-cur{display:contents}
+@media (max-width:767px){
+  .mb-card{gap:0;padding:0;border-radius:0;background:none}
+  .mb-cur{display:flex;flex-direction:column;gap:var(--spacing-8);padding:var(--spacing-8);border-radius:var(--radius-md);background:var(--fill)}
+  .mb-cur .mb-note{padding:var(--spacing-6) var(--spacing-8)}
+  .mb-card>.mb-pane{margin-top:var(--spacing-12)}
+  .mb-card>.mb-pane.mb-two{gap:var(--spacing-12)}
+  .mb-card>.mb-pane .mb-col{gap:var(--spacing-6)}
+  .mb-card>.mb-pane .mb-h3,.mb-card>.mb-pane .mb-ttl{font-size:var(--fs-m);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--tracking-tight)}
+  .mb-card>.mb-pane .mb-sum{padding:var(--spacing-6) var(--spacing-8);border-radius:var(--radius-md);background:var(--fill)}
+  .mb-card>.mb-pane .lg-ag.mb-ag{padding:var(--spacing-6) var(--spacing-8) var(--spacing-2);border-radius:var(--radius-md);background:var(--fill)}
+  .mb-card>.mb-pane .lg-ag.mb-ag .lg-all{border-bottom-color:var(--line)}
+  .mb-card>.mb-pane .mb-pact{margin-top:var(--spacing-2)}
+  .mb-pm{padding:var(--spacing-6) var(--spacing-8)}
+}
+
+/* 2026-12-09(사용자 지정 「모바일 UI가 태블릿 세로형에도 적용되게」): 회원정보(#profile — 기본 정보 · 멤버십 · 비밀번호 변경 · 탈퇴 · 정기결제 해지) 태블릿 세로 = 모바일 구성.
+   아래는 모바일(≤767) 규칙 가운데 이 화면 안(#view)에 걸리는 것을 그대로 옮긴 것(body[data-page="profile"]로 이 화면에만) — 모바일 규칙을 고치면 여기도 같이 고칠 것.
+   주소 검색 · 결제창처럼 화면 위에 뜨는 창은 태블릿 모양 그대로 */
+@media (min-width:768px) and (max-width:1199px) and (orientation:portrait){
+  body[data-page="profile"] .main{padding-top:var(--spacing-8);padding-left:var(--spacing-8);padding-right:var(--spacing-8)}   /* 화면 양옆 · 위 여백 = 모바일(16) — 회색 띠 · 상자가 모바일처럼 화면 끝까지 */
+  body[data-page="profile"] #view{--fs-l:var(--fs-m);--fs-xl:var(--text-18);--trk-l:var(--tracking-tight);--trk-xl:var(--tracking-tight)}   /* 모바일 :root 글자 변수와 같은 값(이 화면 안에서만) */
+  body[data-page="profile"] .fm-box{padding: var(--spacing-8); border-radius: var(--radius-lg);}
+  body[data-page="profile"] .fm-av{width: 40px; height: 40px;}
+  body[data-page="profile"] .sec-h h2{font-size: var(--fs-l); letter-spacing: var(--trk-l);}
+  body[data-page="profile"] .card{padding: 0px;}
+  body[data-page="profile"] .card .cb{padding: var(--spacing-6) 0 0;}
+  body[data-page="profile"] .card .media{border-radius: var(--radius-md);}
+  body[data-page="profile"] .fm-box .card .cb{padding-inline: 0px;}
+  body[data-page="profile"] .card .media{border-radius: var(--radius-sm);}
+  body[data-page="profile"] .mb-card{padding: var(--spacing-10);}
+  body[data-page="profile"] .mb-pane.mb-two{grid-template-columns: 1fr;}
+  body[data-page="profile"] .mb-top{flex-wrap: wrap;}
+  body[data-page="profile"] .mb-pane{padding: var(--spacing-8);}
+  body[data-page="profile"] .mbq-act .btn{flex: 1 1 0%; min-width: 0px;}
+  body[data-page="profile"] .mb-top > .mb-rows{flex: 1 0 100%; align-items: flex-start; margin-left: 0px; text-align: left;}
+  body[data-page="profile"] .mb-top > .mb-rows div{flex-direction: row; align-items: baseline; gap: var(--spacing-6);}
+  body[data-page="profile"] .mb-top > .mb-rows dd{font-size: var(--fs-m); font-weight: var(--font-medium); letter-spacing: var(--tracking-tight);}
+  body[data-page="profile"] .mb-note{flex-direction: column; align-items: stretch;}
+  body[data-page="profile"] .mb-note .mb-nb{justify-content: flex-end;}
+  body[data-page="profile"] .mb-sum > div{grid-template-columns: 84px minmax(0px, 1fr);}
+  body[data-page="profile"] .mb-pmr{flex-wrap: wrap;}
+  body[data-page="profile"] .mb-pmt{min-width: max-content;}
+  body[data-page="profile"] .mb-pmr .mb-nb{margin-left: auto;}
+  body[data-page="profile"] .mb-hist{padding: var(--spacing-2) var(--spacing-8);}
+  body[data-page="profile"] .mb-hist li{grid-template-columns: minmax(0px, 1fr) auto; row-gap: var(--spacing-1); padding: var(--spacing-6) 0;}
+  body[data-page="profile"] .mb-hp{grid-area: 2 / 1;}
+  body[data-page="profile"] .mb-hist .pf-txt{grid-area: 1 / 2 / span 2;}
+  body[data-page="profile"] .mb-rc{grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; gap: var(--spacing-4); overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--spacing-8) * -1); padding-inline: var(--spacing-8); scroll-padding-inline: 16px; scroll-snap-type: x mandatory;}
+  body[data-page="profile"] .mb-rc::-webkit-scrollbar{display: none;}
+  body[data-page="profile"] .mb-rc .card{scroll-snap-align: start;}
+  body[data-page="profile"] .mb-dact{flex-direction: column; align-items: stretch;}
+  body[data-page="profile"] .mb-dact .btn{width: 100%;}
+  body[data-page="profile"] .pf-head{flex-wrap: wrap; padding: var(--spacing-10);}
+  body[data-page="profile"] .pf-act{flex-direction: row; align-items: center; width: 100%;}
+  body[data-page="profile"] .pf-act .pf-mb{flex: 1 1 0%; min-width: 0px;}
+  body[data-page="profile"] .pf-grid{grid-template-columns: 1fr;}
+  body[data-page="profile"] .pf-hint{display: block; margin: var(--spacing-1) 0 0; padding: 0px; border: 0px;}
+  body[data-page="profile"] .msg:has(> .msg-back){padding-top: var(--spacing-12);}
+  body[data-page="profile"] .mb-ttl{font-size: var(--text-16); letter-spacing: var(--tracking-tight);}
+  body[data-page="profile"] .btn{font-size: var(--fs-s); letter-spacing: var(--tracking-tight);}
+  body[data-page="profile"] .pf-mb,body[data-page="profile"] .lg-all{font-size: var(--fs-s); letter-spacing: var(--tracking-tight);}
+  body[data-page="profile"] .card{padding: var(--spacing-3);}
+  body[data-page="profile"] .card .cb,body[data-page="profile"] .fm-box .card .cb{padding: var(--spacing-6) var(--spacing-4) var(--spacing-4);}
+  body[data-page="profile"] .sec-h h2{line-height: var(--lh-heading);}
+  body[data-page="profile"] .sec-h p{margin-top: var(--spacing-1); line-height: var(--lh-heading);}
+  body[data-page="profile"] .msg:has(> .msg-back){padding-top: 0px;}
+  body[data-page="profile"] .msg > .msg-back:first-child{margin-top: 0px; margin-bottom: var(--spacing-8);}
+  body[data-page="profile"] .msg > .msg-back + *{margin-top: 0px;}
+  body[data-page="profile"] .msg.pf:not(.st) .pf-head{background: none; border-radius: 0px; margin-inline: calc(var(--spacing-8) * -1); padding: 0 var(--spacing-8) var(--spacing-10); border-bottom: 8px solid var(--canvas);}
+  body[data-page="profile"] .msg.pf:not(.st) .pf-head .pf-mb{background: var(--fill);}
+  body[data-page="profile"] .msg.pf:not(.st) .pf-grid{background: none; border-radius: 0px; margin-inline: calc(var(--spacing-8) * -1); padding: 0 var(--spacing-8) var(--spacing-4); border-bottom: 8px solid var(--canvas);}
+  body[data-page="profile"] .msg.pf:not(.st) .pf-sub{margin-top: var(--spacing-12);}
+  body[data-page="profile"] .msg.pf:not(.st) .pf-grid > *{padding-left: 0px; padding-right: 0px; border-radius: 0px;}
+  body[data-page="profile"] .msg.pf:not(.st) .pf-grid .pf-pwb{background: var(--fill);}
+  body[data-page="profile"] .msg.pf:not(.st) .pf-grid > * + *{box-shadow: inset 0 1px 0 var(--line);}
+  body[data-page="profile"] .mb-card{background: none; padding: 0px; border-radius: 0px;}
+  body[data-page="profile"] .mb-pane{background: none; padding: 0px; box-shadow: none; border-radius: 0px;}
+  body[data-page="profile"] .mb-card{padding: var(--spacing-8) var(--spacing-10); border-radius: var(--radius-md); background: var(--fill);}
+  body[data-page="profile"] .mb-card .mb-plan{background: var(--bg-surface);}
+  body[data-page="profile"] .mb-pact{gap: var(--spacing-4);}
+  body[data-page="profile"] .mb .mb-pact .btn.sm{height: 56px; border-radius: var(--radius-md); font-size: var(--fs-m); letter-spacing: var(--tracking-tight);}
+  body[data-page="profile"] .mb .mb-pact .btn.line{flex: 0 0 auto; padding: 0 var(--spacing-12);}
+  body[data-page="profile"] .mb .mb-pact .btn.ink{flex: 1 1 0%; min-width: 0px; font-weight: var(--font-bold); background: var(--ac); color: var(--on-ac);}
+  body[data-page="profile"] .mb .mb-pact .btn.ink:disabled{background: var(--bg-faint); color: var(--typography-black-45); opacity: 1; cursor: default;}
+  body[data-page="profile"] .mb-dact{gap: var(--spacing-4);}
+  body[data-page="profile"] .mb-card{gap: 0px; padding: 0px; border-radius: 0px; background: none;}
+  body[data-page="profile"] .mb-cur{display: flex; flex-direction: column; gap: var(--spacing-8); padding: var(--spacing-8); border-radius: var(--radius-md); background: var(--fill);}
+  body[data-page="profile"] .mb-cur .mb-note{padding: var(--spacing-6) var(--spacing-8);}
+  body[data-page="profile"] .mb-card > .mb-pane{margin-top: var(--spacing-12);}
+  body[data-page="profile"] .mb-card > .mb-pane.mb-two{gap: var(--spacing-12);}
+  body[data-page="profile"] .mb-card > .mb-pane .mb-col{gap: var(--spacing-6);}
+  body[data-page="profile"] .mb-card > .mb-pane .mb-h3,body[data-page="profile"] .mb-card > .mb-pane .mb-ttl{font-size: var(--fs-m); font-weight: var(--font-bold); line-height: var(--lh-heading); letter-spacing: var(--tracking-tight);}
+  body[data-page="profile"] .mb-card > .mb-pane .mb-sum{padding: var(--spacing-6) var(--spacing-8); border-radius: var(--radius-md); background: var(--fill);}
+  body[data-page="profile"] .mb-card > .mb-pane .lg-ag.mb-ag{padding: var(--spacing-6) var(--spacing-8) var(--spacing-2); border-radius: var(--radius-md); background: var(--fill);}
+  body[data-page="profile"] .mb-card > .mb-pane .lg-ag.mb-ag .lg-all{border-bottom-color: var(--line);}
+  body[data-page="profile"] .mb-card > .mb-pane .mb-pact{margin-top: var(--spacing-2);}
+  body[data-page="profile"] .mb-pm{padding: var(--spacing-6) var(--spacing-8);}
+}
+
+/* 2026-12-09(사용자 지정 「멤버십 결제 관련 부분은 PC도 동일하게」): 위 모바일 멤버십 정리를 PC · 태블릿 가로에도 — 모든 폭에서 같은 값.
+   현재 플랜 정보만 단독 상자(안 여백 16, 안쪽 흰 안내 칸 12 16) · 가입 · 변경 창은 상자 밖 묶음(PC = 두 칸 그대로: 왼쪽 멤버십 선택 · 변경 내용 / 오른쪽 약관 동의 상자 · 결제 버튼) ·
+   변경 내용 · 약관 동의 = 옅은 면 상자(12 16) · 묶음 제목 16 볼드 · 결제 버튼 56 · 가로 꽉(닫기 = 왼쪽 같은 높이) · 결제 수단 · 이용내역 상자 안 여백 16으로 맞춤 */
+.mb-card{gap:0;padding:0;border-radius:0;background:none}
+.mb-cur{display:flex;flex-direction:column;gap:var(--spacing-8);padding:var(--spacing-8);border-radius:var(--radius-md);background:var(--fill)}
+.mb-cur .mb-note{padding:var(--spacing-6) var(--spacing-8)}
+.mb-card>.mb-pane{margin-top:var(--spacing-12);padding:0;border-radius:0;background:none;box-shadow:none}
+.mb-card>.mb-pane.mb-two{grid-template-columns:1fr;gap:var(--spacing-12)}   /* 같은 날 사용자 지정 「멤버십 아래로 약관을 두는 순서 · 레이아웃까지 동일」: PC · 태블릿 가로도 두 칸 → 한 줄로 쌓기(멤버십 선택 · 변경 내용 → 약관 동의 → 결제 버튼) */
+.mb-card>.mb-pane .mb-col{gap:var(--spacing-6)}
+.mb-card>.mb-pane .mb-h3,.mb-card>.mb-pane .mb-ttl{font-size:var(--fs-m);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--tracking-tight)}
+.mb-card>.mb-pane .mb-sum{padding:var(--spacing-6) var(--spacing-8);border-radius:var(--radius-md);background:var(--fill)}
+.mb-card>.mb-pane .lg-ag.mb-ag{padding:var(--spacing-6) var(--spacing-8) var(--spacing-2);border-radius:var(--radius-md);background:var(--fill)}
+.mb-card>.mb-pane .lg-ag.mb-ag .lg-all{border-bottom-color:var(--line)}
+.mb-card>.mb-pane .mb-pact{margin-top:var(--spacing-2)}
+.mb-card .mb-plan{background:var(--bg-surface)}
+.mb-pact{gap:var(--spacing-4)}
+.mb .mb-pact .btn.sm{height:56px;border-radius:var(--radius-md);font-size:var(--fs-m);letter-spacing:var(--tracking-tight)}
+.mb .mb-pact .btn.line{flex:none;padding:0 var(--spacing-12)}
+.mb .mb-pact .btn.ink{flex:1;min-width:0;font-weight:var(--font-bold);background:var(--ac);color:var(--on-ac)}
+.mb .mb-pact .btn.ink:disabled{background:var(--bg-faint);color:var(--typography-black-45);opacity:1;cursor:default}
+.mb-pm{padding:var(--spacing-6) var(--spacing-8)}
+.mb-hist{padding-left:var(--spacing-8);padding-right:var(--spacing-8)}
+
+/* 2026-12-09(사용자 지정 — 모바일 나의 학습 전체): 요약 줄(강의 N · 평균 진도율) 옆 콘텐츠 유형 버튼 = 오른쪽 끝(PC · 태블릿과 같게). 증명서 정렬 줄은 그대로 */
+@media (max-width:767px){ .mcl .msa-hd:not(.cv-hd)>.msa-hr{margin-left:auto} }
