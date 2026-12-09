@@ -6768,3 +6768,88 @@ body.cnfs-on{overflow:hidden}
 }
 /* 2026-12-09(사용자 지정 「내부 패딩 값 한단계 축소」): 크게 보기 아래 요약 바(.dt-sb) 안쪽 여백 = 사방 16 → 12(HDS 간격 한 단계 아래 --spacing-6) */
 .dt-sb.dt-sb{padding:var(--spacing-6)}
+/* 2026-12-09(사용자 지정 「UI볼 멤버십 스타일 + 배경에 갤럭시 우주 별이 지나가는 효과」 → 「스킬갤럭시 영역 참고해서 동일하게, 상단 구 형태 디자인은 제거」): 홈 맨 아래 멤버십 안내 = 어두운 별 상자 가운데 정렬.
+   바탕 = 홈 갤럭시 배너(.gx-ad-sky)와 같은 차콜 둥근 빛, 별 = 같은 skyRun 캔버스(.hm-sky — 흘러가는 별 · 반짝임 · 큰 구 곡선). 흰 제목 · 옅은 흰 설명 · 흰 버튼(검정 글자).
+   라이트 · 다크 모드 같은 모습. 모바일 = 여백 · 모서리 한 단계 작게, 버튼 가로 꽉 52(그대로) */
+.hm-mb-in{position:relative;isolation:isolate;overflow:hidden;padding:var(--spacing-32) var(--spacing-12);border-radius:var(--radius-xl);background:radial-gradient(70% 70% at 48% 50%,#212125 0%,#1A1A1D 55%,#141416 100%);color:var(--static-white)}
+.hm-mb-in>.hm-sky{z-index:-1}
+.hm-mb .hm-mb-in h2{color:var(--static-white)}
+.hm-mb .hm-mb-in>p{color:rgba(255,255,255,.64)}
+.hm-mb .hm-mb-in .btn.hm-mb-go{background:var(--static-white);color:#171719}
+.hm-mb .hm-mb-in .btn.hm-mb-go:hover{background:rgba(255,255,255,.86)}
+.hm-mb .hm-mb-in .btn.hm-mb-go:focus-visible{outline:var(--border-2) solid #99C2FF;outline-offset:var(--border-2)}
+@media (max-width:767px){
+  .hm-mb-in{padding:var(--spacing-24) var(--spacing-10);border-radius:var(--radius-lg)}
+}
+/* ===== 2026-12-09(사용자 지정 「GNB의 PC 기업교육을 모바일까지 · 모바일 위쪽 바 돋보기 옆 알림 종 + new 점(로그인 시) · 기업교육은 종 왼쪽」) =====
+   모바일 위쪽 바 오른쪽 = 기업교육 ↗ · 알림 종(로그인했을 때만) · 검색 순서(DOM 순서는 PC 그대로, 모바일만 order로).
+   종 = 숫자 배지 대신 빨간 점 8(안 읽은 알림이 있을 때, 햄버거 점과 같은 모양) — 누르면 알림 화면(#noti). 기업교육 = 글자 14 미디엄 · 누르는 높이 44.
+   태블릿 세로도 기업교육은 위쪽 바에(전에는 글로벌 메뉴 안에만) — 종은 원래대로 숫자 배지. 글로벌 메뉴의 기업교육 줄은 그대로 */
+.tm-dot{display:none}
+@media (max-width:767px),(max-width:1199px) and (orientation:portrait){
+  .top .tright>a.tbiz.tbiz{display:flex;align-items:center;height:44px;padding:0 var(--spacing-4);font-size:var(--text-14);font-weight:var(--font-medium);color:var(--ink);white-space:nowrap;letter-spacing:var(--tracking-tight)}
+}
+@media (max-width:767px){
+  .top .tright>a.tbiz.tbiz{order:1}
+  .top .tright>.tm[data-mpanel="noti"]{display:flex;order:2}
+  .top .tright>.tm[data-msearch]{order:3}
+  .top .tm[data-mpanel="noti"] .nbadge{display:none}
+  .top .tm[data-mpanel="noti"] .tm-dot{position:absolute;top:10px;right:10px;display:block;width:8px;height:8px;border-radius:50%;background:var(--heart);box-shadow:0 0 0 2px var(--bg-surface);pointer-events:none}
+  .top .tm[data-mpanel="noti"] .tm-dot[hidden]{display:none}
+  body.gx-page .top .tm-dot{box-shadow:0 0 0 2px #17171A}
+}
+/* 2026-12-09(사용자 지정 「모바일 · 세로 태블릿 푸터 = 로고와 전화번호가 양 끝, 그 아래 휴넷 서비스 ~ 개인정보 처리방침」): 태블릿 세로도 모바일과 같게 —
+   첫 줄 = 로고(왼쪽) ↔ 고객행복센터 전화(오른쪽 끝), 둘째 줄 = 링크(휴넷 서비스 · 휴넷 패밀리 · 이용약관 · 개인정보 처리방침, 첫 글자가 로고 왼쪽 끝에 맞게) */
+@media (min-width:768px) and (max-width:1199px) and (orientation:portrait){
+  .ft-top{gap:var(--spacing-6)}
+  .ft-nav{order:3;width:100%;margin-left:calc(-1 * var(--spacing-6))}
+}
+/* 이어서(모바일): 링크 4개를 한 줄에 — 안쪽 좌우 12 → 4, 줄 폭에 고르게 벌림(첫 글자 = 로고 왼쪽 끝, 끝 글자 = 전화 상자 오른쪽 끝). 360 폭까지 한 줄 */
+@media (max-width:767px){
+  .ft-nav{flex-wrap:nowrap;justify-content:space-between;gap:0;width:calc(100% + var(--spacing-4));margin-left:calc(-1 * var(--spacing-2))}
+  .ft-nav>a,.ft-fam>button{padding:0 var(--spacing-2)}
+}
+/* 2026-12-09(사용자 지정 「GNB 기업교육 = PC ~ 모바일 모두 앞에 빌딩 아이콘, 오른쪽 화살표(↗)는 전체에서 없앰」): 빌딩 아이콘 16(글로벌 메뉴 기업교육과 같은 그림) + 「기업교육」, 사이 4 · 아이콘 = 글자와 같은 색 */
+.top .tright>a.tbiz{display:inline-flex;align-items:center;gap:var(--spacing-2)}
+.top .tright>a.tbiz .ic{flex:none;width:16px;height:16px}
+/* 2026-12-09(사용자 지정 「HU Plus ↔ 기업교육 간격 좁히기」): 위쪽 바 HU Plus 화살표 끝 ↔ 기업교육 빌딩 아이콘 = 28(버튼 안쪽 8 + 사이 20) → 16(HDS --spacing-8). HU Plus가 보이는 크기(PC · 태블릿 가로)만 */
+@media (min-width:1200px),(min-width:768px) and (orientation:landscape){
+  .top .tright>.tplus+a.tbiz{margin-left:calc(-1 * var(--spacing-6))}
+}
+/* 2026-12-09(사용자 지정 「간격 좁히기」 — 모바일 위쪽 바): 기업교육 글자 끝 ↔ 종 ↔ 검색 아이콘 사이 = 18 · 20 → 모두 12(HDS --spacing-6). 누르는 칸 44는 그대로(종 · 검색 칸이 8 겹침) */
+@media (max-width:767px){
+  .top .tright>a.tbiz.tbiz{padding-right:0}
+  .top .tright>.tm[data-mpanel="noti"]{margin-left:var(--spacing-1)}
+  .top .tright>.tm[data-msearch]{margin-left:var(--spacing-1)}   /* 로그인 전(종 없음) = 기업교육 ↔ 검색 12 */
+  .top .tright:has(>.tm[data-mpanel="noti"])>.tm[data-msearch]{margin-left:calc(-1 * var(--spacing-4))}
+}
+/* ===== 2026-12-09(사용자 지정 「타블렛 세로도 모바일과 같은 GNB 갖기(검색바 숨김)」) =====
+   태블릿 세로(768~1199 세로) 위쪽 바 = 모바일과 같은 구성: 햄버거 · 로고 … 기업교육 · 알림 종(로그인 시, 새 알림 빨간 점) · 검색 아이콘. 가운데 검색 칸은 숨김 →
+   돋보기를 누르면 바 전체가 검색 칸 + 「취소」(모바일 m-search와 같은 동작). 로그인 버튼도 모바일처럼 위쪽 바에서 뺌(글로벌 메뉴 맨 위 로그인). 간격 = 모바일과 같이 12.
+   내려도 바는 그대로 붙어 있음(떠 있는 햄버거 · 검색은 모바일만) */
+@media (min-width:768px) and (max-width:1199px) and (orientation:portrait){
+  .top,body.gx-page .top{display:flex;align-items:center;gap:var(--spacing-1)}
+  .top .tsearch{display:none}
+  .top .tright{margin-left:auto;gap:0}
+  .top .tright>a.btn,.top .tm-av{display:none}
+  .tm{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--radius-md);color:var(--ink)}
+  .tm:active{background:var(--fill)}
+  .top .tm .ic{width:24px;height:24px}
+  .tm .ni{display:flex}.tm .ni .f{display:none}
+  .top .tm[data-msearch]{border-radius:50%}
+  .top .tright>a.tbiz.tbiz{order:1;padding-right:0}
+  .top .tright>.tm[data-mpanel="noti"]{display:flex;order:2;margin-left:var(--spacing-1)}
+  .top .tright>.tm[data-msearch]{order:3;margin-left:var(--spacing-1)}
+  .top .tright:has(>.tm[data-mpanel="noti"])>.tm[data-msearch]{margin-left:calc(-1 * var(--spacing-4))}
+  .top .tm[data-mpanel="noti"] .nbadge{display:none}
+  .top .tm[data-mpanel="noti"] .tm-dot{position:absolute;top:10px;right:10px;display:block;width:8px;height:8px;border-radius:50%;background:var(--heart);box-shadow:0 0 0 2px var(--bg-surface);pointer-events:none}
+  .top .tm[data-mpanel="noti"] .tm-dot[hidden]{display:none}
+  body.gx-page .top .tm{color:#fff}
+  body.gx-page .top .tright>a.tbiz.tbiz{color:rgba(255,255,255,.85)}   /* 갤럭시 화면 어두운 바 */
+  body.gx-page .top .tm-dot{box-shadow:0 0 0 2px #17171A}
+  /* 검색: 돋보기를 누르면 위쪽 바 전체가 검색 칸 */
+  body.m-search .top>.brand,body.m-search .top .tright{display:none}
+  body.m-search .top .tsearch{display:flex;flex:1;min-width:0;max-width:none;height:40px;border-radius:var(--radius-md);padding:0 var(--spacing-6)}
+  body.m-search .top .tsearch.open{box-shadow:inset 0 0 0 var(--border-1) var(--line)}
+  body.m-search .tcancel{display:block;flex:none;height:40px;padding:0 var(--spacing-4);font-size:var(--fs-s);color:var(--typography-black-80);white-space:nowrap;letter-spacing:var(--tracking-tight)}
+}

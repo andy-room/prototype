@@ -935,7 +935,7 @@ function renderChrome(page) {
   const now = new Date(), hhmm = now.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
   document.getElementById('top').innerHTML = `<button type="button" class="tmenu" data-mnav aria-label="${mnavLbl()}" aria-haspopup="dialog" aria-expanded="false" aria-controls="mnav">${I.menu}<i class="tmenu-dot" aria-hidden="true" ${authed && unread() ? '' : 'hidden'}></i></button><a class="brand" href="#${authed ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}${HU_MARK}</a>
     <label class="tsearch">${I.search}<input id="gq" placeholder="원하는 콘텐츠를 검색해 보세요" autocomplete="off" value="${page === 'search' || page === 'srskills' || page === 'srcareers' ? esc(S.q) : ''}"><button type="button" class="tclr" data-gclr aria-label="검색어 지우기" title="검색어 지우기">${LG_CLR}</button><div class="ac-box" id="acBox"></div></label><button class="tcancel" data-mcancel>취소</button>
-    <div class="tright">${tplusHTML()}<a class="pc" href="javascript:void 0">기업교육 ↗</a><button class="tm" data-msearch aria-label="검색">${I.search}</button>${authed ? `<button class="tm" data-mpanel="noti" aria-label="알림">${navIco('bell')}<em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em></button><button class="tm tm-av" data-mdash aria-label="마이클래스"><img src="${AV}" alt=""></button>` : `<a class="btn ink sm" href="#login">로그인</a>`}</div><button type="button" class="tcat" id="tcat" aria-label="콘텐츠 카테고리 바꾸기" aria-haspopup="dialog"></button>`;   // 비로그인: 로그인 버튼이 맨 오른쪽
+    <div class="tright">${tplusHTML()}<a class="pc tbiz" href="javascript:void 0">${ic('<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/>', 16)}<span>기업교육</span></a><button class="tm" data-msearch aria-label="검색">${I.search}</button>${authed ? `<button class="tm" data-mpanel="noti" aria-label="${ntLbl()}">${navIco('bell')}<em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em><i class="tm-dot" aria-hidden="true" ${unread() ? '' : 'hidden'}></i></button><button class="tm tm-av" data-mdash aria-label="마이클래스"><img src="${AV}" alt=""></button>` : `<a class="btn ink sm" href="#login">로그인</a>`}</div><button type="button" class="tcat" id="tcat" aria-label="콘텐츠 카테고리 바꾸기" aria-haspopup="dialog"></button>`;   // 비로그인: 로그인 버튼이 맨 오른쪽
   // 63차: 왼쪽 메뉴(모바일 아래 메뉴)에서 커리어 · 스킬을 뺌 — 스킬 · 커리어 상세는 스킬 갤럭시 패널 · 홈 · 검색 · 상세 페이지 안 링크로 들어감(목록 화면 #skills · #careers는 그대로 있음)
   // 64차: 홈을 빼고(로고가 홈) 맨 위에 '갤럭시'(#galaxy — 콘텐츠 칸을 스킬 갤럭시로 채운 화면). 마이클래스는 왼쪽 메뉴에서 빼고(맨 위 프로필이 마이클래스) 모바일 아래 메뉴에만(.mo)
   const nav = [['home', '#' + (authed ? 'home' : 'guest'), 'home', '홈'], ['galaxy', '#galaxy', 'orbit', '스킬갤럭시'], ['contents', '#contents', 'play', '콘텐츠'], ['premium', '#premium', 'premium', '프리미엄'], ['find', '#contents', 'fnd', '찾기']];
@@ -1104,7 +1104,9 @@ function dovSet(on) {   // 태블릿·모바일: 마이 대시보드 서랍 열�
   syncLnbPanel(); syncTopM(); lockSync();
 }
 const lockSync = () => { const b = document.body; document.documentElement.classList.toggle('lock', vp() === 'mo' && (b.classList.contains('pk-open') || b.classList.contains('dov-open') || b.classList.contains('gx-big'))); };   // 모바일: 시트·서랍·갤럭시 전체 화면이 열리면 뒤 페이지는 멈춘다
-function syncTopM() { document.querySelectorAll('.top [data-mpanel]').forEach(b => b.classList.toggle('on', !!S.dov && S.panel === b.dataset.mpanel)); const n = document.querySelector('.top .nbadge'); if (n) { const k = unread(); n.textContent = k; n.hidden = !k; } }
+/* 2026-12-09(사용자 지정 — 모바일 위쪽 바 알림 종 + 새 알림 점): 종 = 로그인했을 때만, 안 읽은 알림이 있으면 오른쪽 위 빨간 점(.tm-dot — 모바일은 숫자 대신 점, 태블릿 · PC는 숫자 그대로) */
+const ntLbl = () => { const k = S.auth ? unread() : 0; return k ? `알림 — 안 읽은 알림 ${k}개` : '알림'; };
+function syncTopM() { document.querySelectorAll('.top [data-mpanel]').forEach(b => b.classList.toggle('on', !!S.dov && S.panel === b.dataset.mpanel)); const n = document.querySelector('.top .nbadge'); if (n) { const k = unread(); n.textContent = k; n.hidden = !k; } const nb = document.querySelector('.top [data-mpanel="noti"]'); if (nb) { nb.setAttribute('aria-label', ntLbl()); const d = nb.querySelector('.tm-dot'); if (d) d.hidden = !unread(); } }
 /* 프로필 아래 '지금 수준' — 레벨·포인트·상위 % + 스킬 갤럭시의 목표 커리어·가진 스킬(갤럭시와 연동) */
 const crNew = k => !!(S.crNew && S.crNew.has(k));   // 마이커리어 추가 창에서 막 담은 커리어 = 아직 학습 기록 없음 → 목표 커리어 구역 · 마이 스킬이 0부터(사용자 지정 2026-12-04)
 function levelHTML() {   // 레벨은 없애고 '나의 스킬 포인트' + 같은 커리어 학습자 중 상위 % · 32차: 목표 커리어 = 고른(대표) 마이커리어
@@ -2297,9 +2299,13 @@ const plusPanel = ({ k, name, tag, url, feats, today: o }) => `<article class="h
   </a>
 </article>`;
 const plusSec = () => `<section class="sec">${secH('HU+ 구독서비스', '오늘 올라온 콘텐츠를 미리 보고, 각 서비스에서 이어서 보세요')}<div class="plus2">${PLUS.map(plusPanel).join('')}</div></section>
-  <section class="sec hm-mb" aria-labelledby="hmMbT"><div class="hm-mb-in">${''/* 2026-12-09(사용자 지정): 홈 맨 아래 멤버십 안내 = 가운데 정렬 · 바탕 없이 제목 · 설명 · 버튼만(같은 날 파스텔 상자 · 반짝 아이콘 · 혜택 칩 → 「더 심플하게, 배경은 쓰지 말고」) */}
+  <section class="sec hm-mb" aria-labelledby="hmMbT"><div class="hm-mb-in">${''/* 2026-12-09(사용자 지정): 홈 맨 아래 멤버십 안내 — 처음 파스텔 상자 · 반짝 아이콘 · 혜택 칩 → 「더 심플하게, 배경은 쓰지 말고」(바탕 없이 제목 · 설명 · 버튼만) →
+      같은 날 「UI볼 멤버십 스타일 + 배경에 갤럭시 우주 별이 지나가는 효과」 → 「스킬갤럭시 영역 참고해서 동일하게, 상단 구 형태 디자인은 제거」 = 홈 갤럭시 배너(.gx-ad-sky)와 같은 차콜 바탕 + 같은 흘러가는 별(skyRun) 위에 가운데 정렬 흰 제목 · 옅은 설명 · 흰 버튼 */}
+    <canvas class="au-sky hm-sky" aria-hidden="true"></canvas>
     <h2 id="hmMbT">HU 멤버십으로 모든 스킬을 무제한으로</h2><p>멤버십 전용 콘텐츠와<br>HU+ 구독 서비스를 함께 볼 수 있어요</p>
-    <a class="btn ink" href="javascript:void 0">멤버십 가입하기</a></div></section>`;
+    <a class="btn hm-mb-go" href="javascript:void 0">멤버십 가입하기</a></div></section>`;
+/* 2026-12-09(사용자 지정): 홈 멤버십 안내 뒤 별 = 홈 갤럭시 배너와 같은 skyRun(흘러가는 별 + 큰 구 곡선 · 반짝임). 홈을 다시 그릴 때마다 새 캔버스가 생기므로 #view 변화를 보고 처음 보는 캔버스만 시작(화면에서 빠지면 skyRun이 스스로 멈춤) */
+new MutationObserver(() => view.querySelectorAll('canvas.hm-sky:not([data-on])').forEach(cv => skyRun(cv))).observe(view, { childList: true, subtree: true });
 
 /* ---------- 오른쪽: 콘텐츠 목록 · 상세 ---------- */
 /* ---------- 31차: 콘텐츠 목록 = 인기 콘텐츠(관리자 배치) → 카테고리 · 필터 · 콘텐츠 유형 · 정렬 → 목록 ---------- */
