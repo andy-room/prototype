@@ -578,7 +578,7 @@ const pills = (items, on, attr, grp = '', cls = '') => `<div class="pills${cls ?
 /* 2026-12-07(사용자 지정 — 모바일 767 이하만): 분류 알약 줄 → 「고른 값 ▾」 버튼 하나 + 아래 시트(3번 드롭다운).
    알약 묶음(.pills)에 data-mdd="시트 제목"을 달면, 묶음 맨 앞에 버튼을 넣고(모바일에서만 보임 — 알약은 숨김) 고른 항목을 그대로 비춤.
    시트에서 고르면 원래 알약을 누른 것과 같게(그 화면의 기존 동작 그대로). 태블릿 · PC는 지금 알약 그대로.
-   적용: 알림 목록 · 마이클래스 마이 스킬 · 나의 학습 · 나의 학습 전체 · 마이 스킬 전체
+   적용: 알림 목록 · 마이클래스 마이 스킬 · 나의 학습 · 나의 학습 전체 · 마이 스킬 전체(2026-12-09 사용자 지정: 마이클래스 두 곳은 모바일에서도 알약 그대로 — data-mdd 뗌)
    2026-12-09(사용자 지정): 알림 목록만 밑줄 탭(.pills.ut — 회원정보 「기본 정보 · 멤버십」 탭 크기)으로 바꿔 data-mdd를 뗌, 나머지 네 곳은 그대로 */
 const mddSplit = b => { const t = b.textContent.trim(), m = t.match(/^(.*\S)\s+(\d[\d,]*)$/); return m ? [m[1], m[2]] : [t, '']; };   // '학습 중 20' → ['학습 중', '20']
 const mddIc = b => { const g = b.querySelector(':scope > svg'); return g ? g.outerHTML : ''; };   // 알약 앞 아이콘(커리어) 그대로
@@ -1516,7 +1516,7 @@ function dashParts() {   // 33차: 처음 시작한 상태(S.fresh)여도 대시
     tiles: tilesHTML(),
     alarm: `<div class="tog"><span class="lbl" style="flex:1">오늘의 학습 알림</span><span class="sw ${S.alarm ? 'on' : ''}" id="sw" role="switch" aria-checked="${S.alarm}"></span></div>`,
     hist: histBlock(),   // 기간 탭 · ‹ › 앞뒤 기간(사용자 지정 2026-12-04, 전에는 기간과 상관없이 최근 26일)
-    tabs: `<div class="pills fd-sk-t" role="group" aria-label="마이 스킬 나눠 보기" data-mdd="마이 스킬">${[['cr', c.k, vis.length], ['etc', '그 외', etc.length]].map(([v, t, n]) => `<button type="button" class="pill sm${(v === 'etc') === ET ? ' on' : ''}" data-skt="${v}" aria-pressed="${(v === 'etc') === ET}" title="${v === 'etc' ? '마이커리어와 상관없이 학습해 쌓은 스킬' : `마이커리어 ${esc(c.k)}의 스킬`}">${v === 'cr' ? CI(c.tags[0], 16) : ''}${PT(`${esc(t)} ${n}`)}</button>`).join('')}</div>`,   // 2026-12-04: '커리어 스킬' → 내 커리어 이름 + 커리어 아이콘, 자리 = 제목 '마이 스킬' 옆 작은 알약(사용자 지정)   // 커리어 스킬 · 그 외 스킬 나눠 보기 — 이름 · 숫자 = 통합검색 탭과 같은 색 · 굵기(사용자 지정 2026-12-04)(사용자 지정 2026-12-04) — 마이 스킬 전체와 같은 구분(S.skT 함께 씀)
+    tabs: `<div class="pills fd-sk-t" role="group" aria-label="마이 스킬 나눠 보기">${[['cr', c.k, vis.length], ['etc', '그 외', etc.length]].map(([v, t, n]) => `<button type="button" class="pill sm${(v === 'etc') === ET ? ' on' : ''}" data-skt="${v}" aria-pressed="${(v === 'etc') === ET}" title="${v === 'etc' ? '마이커리어와 상관없이 학습해 쌓은 스킬' : `마이커리어 ${esc(c.k)}의 스킬`}">${v === 'cr' ? CI(c.tags[0], 16) : ''}${PT(`${esc(t)} ${n}`)}</button>`).join('')}</div>`,   // 2026-12-04: '커리어 스킬' → 내 커리어 이름 + 커리어 아이콘, 자리 = 제목 '마이 스킬' 옆 작은 알약(사용자 지정)   // 커리어 스킬 · 그 외 스킬 나눠 보기 — 이름 · 숫자 = 통합검색 탭과 같은 색 · 굵기(사용자 지정 2026-12-04)(사용자 지정 2026-12-04) — 마이 스킬 전체와 같은 구분(S.skT 함께 씀)
     skills: lkRows_h(ET ? (etc.length ? `<div class="msk-l${S.mskOpen ? ' open' : ''}">${etc.map(k => { const on = eOwn.has(k); return `<button type="button" class="msk ${on ? 'on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI((skillOf(k) || {}).g || 'plus', 18)}<span>${esc(k)}</span>${mskV(skPt(k, on), skAvg(k))}</button>`; }).join('')}</div>` : '<p class="note msk-none">아직 마이커리어 밖에서 쌓은 스킬이 없어요</p>') + `<div class="msk-f"><p class="note">${etc.length ? `<span class="num">${eOwn.size}/${etc.length}</span>개 스킬을 갖고 있어요 · ` : ''}마이커리어와 상관없이 학습해 쌓은 스킬이에요</p>${etc.length > 12 ? `<button type="button" class="msk-more" data-mskopen aria-expanded="${!!S.mskOpen}">${S.mskOpen ? '접기' : '펼쳐보기'}${I.down}</button>` : ''}</div>`
     : `<div class="msk-l${S.mskOpen ? ' open' : ''}">${vis.map(k => { const s = skillOf(k), g = s ? s.g : 'plus', on = owned.has(k);   // 33차: 체크박스 대신 스킬 분야 아이콘 — 가진 스킬은 색, 아직 없는 스킬은 회색 · 108차: 스킬마다 포인트
       return `<button type="button" class="msk ${on ? 'on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI(g, 18)}<span>${esc(k)}</span>${mskV(z ? 0 : skPt(k, on), skAvg(k))}</button>`; }).join('')}</div><div class="msk-f"><p class="note"><span class="num">${owned.size}/${c.pool.length}</span>개 스킬을 갖고 있어요${hid.size && c.pool.some(k => hid.has(k)) ? ` · 숨긴 스킬 <span class="num">${c.pool.filter(k => hid.has(k)).length}</span>개` : ''} · 포인트 = 나 / ${esc(c.k)} 학습자 평균</p>${vis.length > 12 ? `<button type="button" class="msk-more" data-mskopen aria-expanded="${!!S.mskOpen}">${S.mskOpen ? '접기' : '펼쳐보기'}${I.down}</button>` : ''}</div>`),   // 펼쳐보기 = 목록 높이 제한을 풀고 이 상자만 아래로 늘어남(학습 현황 높이는 그대로)
@@ -1534,7 +1534,7 @@ function mcBoxHTML() {
   const T = MC_TABS.includes(S.mcTab) ? S.mcTab : '학습 중', data = mcData(T, false);
   const row = ([cd, p]) => { const x = course(cd); if (!x) return '';   // 106차: 콘텐츠 카드와 같은 카드 + 아래 진행 막대(학습 중 · 학습 완료)
     return T === '학습 완료' ? mcDoneCard(x, p) : card(x, T === '관심 목록' ? {} : { prog: p }); };
-  return `<div class="fd-sk-h mc-h"><h3>나의 학습</h3><div class="pills fd-sk-t" role="group" aria-label="나의 학습 나눠 보기" data-mdd="나의 학습">${MC_T3.map(t => `<button type="button" class="pill sm${t === T ? ' on' : ''}" data-mct="${t}" aria-pressed="${t === T}">${PT(t === '증명서' ? t : `${t} ${mcData(t, false).length}`)}</button>`).join('')}</div><div class="fd-sk-r">${mcLkBtn(T, 'data-mct', true)}<a class="fd-sk-all" href="#mycourses">전체보기<span aria-hidden="true">${I.right}</span></a></div></div>
+  return `<div class="fd-sk-h mc-h"><h3>나의 학습</h3><div class="pills fd-sk-t" role="group" aria-label="나의 학습 나눠 보기">${MC_T3.map(t => `<button type="button" class="pill sm${t === T ? ' on' : ''}" data-mct="${t}" aria-pressed="${t === T}">${PT(t === '증명서' ? t : `${t} ${mcData(t, false).length}`)}</button>`).join('')}</div><div class="fd-sk-r">${mcLkBtn(T, 'data-mct', true)}<a class="fd-sk-all" href="#mycourses">전체보기<span aria-hidden="true">${I.right}</span></a></div></div>
     <div class="bd">${T === '증명서' ? mcCvList() : data.length ? `<div class="cards mc-cards">${data.slice(0, 7).map(row).join('')}</div>` : `<p class="note">아직 ${T} 항목이 없어요</p>`}</div>`;
 }
 const mcClamp = () => { const g = document.querySelector('#mcBox .mc-cards'); if (!g) return; if (!g._ro && window.ResizeObserver) { g._ro = new ResizeObserver(() => requestAnimationFrame(mcClamp)); g._ro.observe(g); } const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 1, mo = matchMedia('(max-width:767px)').matches; [...g.children].forEach((c, i) => { c.style.display = mo || i < cols ? '' : 'none'; }); };   // 2026-12-07(사용자 지정): 모바일 = 가로 캐러셀(최대 7개 모두, 옆으로 넘겨 봄)   // 2026-12-05(사용자 지정): 마이클래스 나의 학습 = 1줄 · 최대 7개(넓은 화면 7열), 좁아 열이 줄면 1줄에 드는 만큼 · 나머지는 전체보기에서 — 전에는 2줄 · 14개(사용자 지정 2026-12-04 — 넓은 화면 7열 × 2), 좁아 열이 줄면 2줄에 드는 만큼만. 나머지는 전체보기에서
@@ -1735,7 +1735,7 @@ function renderDash(syncLp = true) {
   const dr = mode !== 'full' || mpg;
   const hero = `<section class="fbox fd-hero">${P.prof.replace(/<\/div>$/, notiBox() + '</div>')}<div class="lv" id="gxLv">${levelHTML()}</div></section>`;
   const skBox = `<section class="fbox fd-sk"><div class="fd-sk-h"><h3>마이 스킬</h3>${P.tabs}<div class="fd-sk-r"><button type="button" class="fd-sk-v" data-skview${dr ? ` aria-label="${S.skView === 'radar' ? '목록으로 보기' : '스파이더 차트로 보기'}" title="${S.skView === 'radar' ? '목록으로 보기' : '스파이더 차트로 보기'}"` : ''}>${S.skView === 'radar' ? `${ic('<path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-width="2.6"/>', 16)}<span class="fd-sk-vt">목록으로 보기</span>` : `${ic('<path d="M12 3 20.5 9.2 17.3 19.2H6.7L3.5 9.2Z"/><path d="M12 8 15.6 10.6 14.2 15H9.8L8.4 10.6Z"/>', 16)}<span class="fd-sk-vt">스파이더 차트로 보기</span>`}</button><a class="fd-sk-all" href="#myskills">전체보기<span aria-hidden="true">${I.right}</span></a></div></div><div class="bd">${S.skView === 'radar' ? (dr ? P.radarC : P.radar) : P.skills}</div></section>`;
-  const stBox = `<section class="fbox fd-st"><div class="lbl">학습 현황</div>${pills(['이번 주', '이번 달', '올해'], S.period, 'data-period')}${P.tiles}
+  const stBox = `<section class="fbox fd-st"><div class="lbl">학습 현황</div>${pills(['이번 주', '이번 달', '올해'], S.period, 'data-period', ' role="group" aria-label="학습 현황 기간"', 'ut')}${P.tiles}
         <div class="fd-hist">${P.hist}</div></section>`;
   const rdCls = S.skView === 'radar' || S.mskOpen ? ' sk-rd' : '';
   if (!dr) {
@@ -2420,7 +2420,7 @@ function listPart() {
   if (S.sort === '인기순' && !S.flt.type.size) { const Q = {}; list.forEach(x => (Q[info(x.cd).type] = Q[info(x.cd).type] || []).push(x)); const P = ['과정', '영상', '과정', '아티클', '과정', '카드뉴스', '과정', '시리즈'], out = []; let k = 0;
     while (out.length < list.length) { const t = P[k++ % P.length], q = Q[t]; if (q && q.length) out.push(q.shift()); else { const any = P.map(p => Q[p]).find(q2 => q2 && q2.length) || Object.values(Q).find(q2 => q2.length); if (!any) break; out.push(any.shift()); } }
     list.splice(0, list.length, ...out); }
-  document.getElementById('cntN').textContent = `${list.length.toLocaleString()}개`;
+  document.getElementById('cntN').innerHTML = `<span class="num">${list.length.toLocaleString()}</span>개`;   // 2026-12-09(사용자 지정): 결과 수 숫자 = HDS 숫자 글꼴(SUIT)
   const cc = document.getElementById('cntC'); if (cc) { cc.innerHTML = S.cat !== '전체' ? `<span>${esc(S.cat)}</span>${S.cat2 !== '전체' ? `<i class="mh-sep" aria-hidden="true">${I.right}</i><span>${esc(S.cat2)}</span>` : ''}` : ''; cc.parentElement.classList.toggle('has-cat', S.cat !== '전체'); }   // 2026-12-07(모바일): 고른 카테고리 이름 = 제목(1뎁스 › 2뎁스, 개수는 그 아래 작게)
   fltBar(); fltOn(); fndBtnSync(); fndSo();
   document.getElementById('clist').innerHTML = list.length ? `<div class="cards">${list.slice(0, S.shown).map(x => card(course(x.cd))).join('')}</div>${list.length > S.shown ? `<div class="more"><button class="btn line" id="more">더보기 <span class="num">${S.shown} / ${list.length.toLocaleString()}</span></button></div>` : ''}`
@@ -6104,13 +6104,16 @@ const DN = [
    줄 안은 정보 패널 먼저 · 크게 보기 뒤. 칩 = 줄 이름과 겹치는 앞말을 뺀 짧은 이름(전체 이름은 마우스를 올리면). 커리큘럼 = CASE별 줄(정보 패널 · 크게 보기 + 설명).
    항목 이름(n)은 그대로라 링크 복사 아이디(DN_ID) · 이름으로 찾는 코드는 같음. 번호 · ←/→ 순서도 이 줄 순서를 따름 */
 const DN_ROW = ['목록', '영상', '과정', '스킬', '시리즈', '아티클', '카드뉴스', '프리미엄'];
-const dnRowed = g => g.startsWith('콘텐츠 · ') || g === '커리큘럼';
-const dnSec = (g, n) => { if (g === '커리큘럼') return (n.match(/CASE \S+/) || [''])[0]; if (/^(콘텐츠 목록|찾기)/.test(n)) return '목록';
+/* 2026-12-09(사용자 지정 — 콘텐츠 구역처럼): 결제 = 단계별 줄(주문서 · 결제 · 구매내역 · 주문 상세 · 멤버십 주문 · 환불 신청). 항목 순서 · 이름은 그대로,
+   칩 = 줄 이름 앞말을 뺀 짧은 이름(예 「주문서 · 가상계좌」 → 주문서 줄 「가상계좌」, 「주문 상세 · 멤버십 연간 환불진행중」 → 멤버십 주문 줄 「연간 환불진행중」, 앞말뿐이면 「기본」) */
+const DN_PAY = [['주문서', /^주문서/], ['구매내역', /^구매내역/], ['멤버십 주문', /^주문 상세 · 멤버십/], ['주문 상세', /^(주문 상세|주문 취소 확인|계좌 다시 입력)/], ['환불 신청', /^환불 신청/], ['결제', /./]];
+const dnRowed = g => g.startsWith('콘텐츠 · ') || g === '커리큘럼' || g === '결제';
+const dnSec = (g, n) => { if (g === '결제') return DN_PAY.find(([, re]) => re.test(n))[0]; if (g === '커리큘럼') return (n.match(/CASE \S+/) || [''])[0]; if (/^(콘텐츠 목록|찾기)/.test(n)) return '목록';
   const b = n.replace(/^(정보 패널|크게 보기) · /, ''); return DN_ROW.find(t => t !== '목록' && t !== '과정' && b.startsWith(t)) || '과정'; };
-const dnShort = (g, n, sec) => { const big = n.startsWith('크게 보기'); if (g === '커리큘럼') return big ? '크게 보기' : '정보 패널'; if (sec === '목록') return n.replace(/^콘텐츠 목록( · )?/, '') || '기본';
+const dnShort = (g, n, sec) => { if (g === '결제') { const p = n.match(/^(주문서|구매내역|주문 상세 · 멤버십|주문 상세|환불 신청)( · | |$)/); return p ? n.slice(p[0].length) || '기본' : n; } const big = n.startsWith('크게 보기'); if (g === '커리큘럼') return big ? '크게 보기' : '정보 패널'; if (sec === '목록') return n.replace(/^콘텐츠 목록( · )?/, '') || '기본';
   let b = n.replace(/^(정보 패널|크게 보기) · /, ''); if (b.startsWith(sec)) b = b.slice(sec.length); b = b.replace(/^ · /, ''); if (/^\(.*\)$/.test(b)) b = b.slice(1, -1);
   return big ? (b ? `크게 보기 · ${b}` : '크게 보기') : b || '기본'; };
-DN.forEach(([g, a]) => { if (!dnRowed(g) || g === '커리큘럼') return; const o = it => { const sec = dnSec(g, it[0]); return DN_ROW.indexOf(sec) * 3 + (!it[0].startsWith('크게 보기') ? 0 : dnShort(g, it[0], sec) === '크게 보기' ? 1 : 2); };   /* 정보 패널 → 크게 보기(기본) → 크게 보기 · 상태 */ a.sort((x, y) => o(x) - o(y)); });
+DN.forEach(([g, a]) => { if (!dnRowed(g) || g === '커리큘럼' || g === '결제') return; const o = it => { const sec = dnSec(g, it[0]); return DN_ROW.indexOf(sec) * 3 + (!it[0].startsWith('크게 보기') ? 0 : dnShort(g, it[0], sec) === '크게 보기' ? 1 : 2); };   /* 정보 패널 → 크게 보기(기본) → 크게 보기 · 상태 */ a.sort((x, y) => o(x) - o(y)); });
 const DNI = DN.flatMap(([g, a], gi) => a.map(([n, to, prep, after, test], k) => ({ gi, k, n, h: to.startsWith('#') ? to : '', s: to.startsWith('#') ? '' : to, prep, after, test })));
 DNI.forEach(it => { const g = DN[it.gi][0]; if (!dnRowed(g)) return; it.sec = dnSec(g, it.n); it.sn = dnShort(g, it.n, it.sec); if (g === '커리큘럼') it.d = it.n.replace(/^(정보 패널|크게 보기) · CASE \S+ · /, ''); });
 let dnCur = -1, dnG = 0, dnLast = -1, dnAt = 0;
