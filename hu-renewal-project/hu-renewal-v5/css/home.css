@@ -6256,7 +6256,7 @@ body[data-page="home"] #view>.sec:not(.forme):has(>.rail>.rail-track>.card),body
   .top .tcat>i{flex:none;display:flex;color:var(--typography-black-45)}
   .top .tcat>i svg{width:16px;height:16px}
   [data-theme='dark'] .top .tcat:not(:empty){background:rgba(36,37,41,.6);box-shadow:0 0 0 var(--border-1) rgba(255,255,255,.12),var(--shadow-md)}
-  body.top-hide .top .tcat:not(:empty){opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,calc(-50% + var(--top) + 4px))}
+  body.top-hide.tcat-on .top .tcat:not(:empty){opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,calc(-50% + var(--top) + 4px))}   /* 2026-12-09: .tcat-on = 화면의 카테고리 · 수 줄이 위쪽 바 아래로 지나간 뒤(lheadSync) */
 }
 
 /* 2026-12-09(사용자 지정 — PC · 모바일 모두): 통합검색 결과 · 커리어 전체보기 제목 아래 설명(「‘검색어’로 찾은 …예요」) 없앰 + 검색 결과 제목 ↔ 탭 줄 32 → 20 */
@@ -6419,3 +6419,269 @@ body[data-page="home"] #view>.sec:not(.forme):has(>.rail>.rail-track>.card),body
 
 /* 2026-12-09(사용자 지정 — 모바일 나의 학습 전체): 요약 줄(강의 N · 평균 진도율) 옆 콘텐츠 유형 버튼 = 오른쪽 끝(PC · 태블릿과 같게). 증명서 정렬 줄은 그대로 */
 @media (max-width:767px){ .mcl .msa-hd:not(.cv-hd)>.msa-hr{margin-left:auto} }
+
+/* 2026-12-09(사용자 지정 「가운데 떠 있는 카테고리 길면 말줄임」): 1뎁스 · 2뎁스 이름마다 한 줄 말줄임(…) — 2뎁스가 남은 폭을 쓰고, 1뎁스는 최대 120(넘으면 그 안에서 …),
+   2뎁스가 없으면 1뎁스가 폭 전부. 버튼 밖으로 넘치는 글자는 잘라 냄(사파리 등에서 말줄임이 안 걸려도 유리 칸 밖으로 안 나가게) */
+@media (max-width:767px){
+  .top .tcat:not(:empty){overflow:hidden}
+  .top .tcat>span{display:block;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top .tcat>span:first-child:not(:last-child){flex:none;max-width:120px}   /* 1뎁스는 줄지 않음(최대 120) — 모자라면 2뎁스부터 … */
+  .top .tcat>span:last-child:not(:first-child){flex:1 1 auto}
+}
+
+/* 2026-12-09(사용자 지정 — PC 크게 보기 요약 막대): 아래 띄움 24 → 12(화면 아래에 더 붙임) · 안쪽 여백 12 → 8 · 모서리 16 그대로.
+   숫자 없는 값(구매 완료 · 무료 · 멤버십 전용, .tx) = 20 → 16 볼드(가격 숫자는 20 그대로) */
+.dt-sb{bottom:var(--spacing-6);padding:var(--spacing-4)}
+.dt-sb-p.tx{font-family:inherit;font-size:var(--text-16);font-weight:var(--font-bold);letter-spacing:var(--tracking-tight)}
+.dt-sb-p.tx .pk-mo{font-size:inherit}
+.dtp:has(~.dt-sb){padding-bottom:96px}
+
+/* 2026-12-09(사용자 지정 — PC 크게 보기 요약 막대 바탕 · 모양): 콘텐츠 목록 카테고리 줄이 위에 붙었을 때(.lhead.stuck)와 모두 같게 —
+   흰 유리(흰 72% + 뒤 흐림 18 · 채도 1.6) · 옅은 테두리 선(검정 6%) · 그림자 md · 모서리 12. 안쪽 여백 = 사방 16(같은 날 「위아래를 좌우만큼, 그보다 조금 더」 — 8 · 12에서 넓힘). (잠깐 넣었던 파란 유리는 뺌, 안 칩 · 닫기는 원래 회색) */
+.dt-sb{padding:var(--spacing-8);border-radius:var(--radius-md);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 0 0 var(--border-1) rgba(17,17,26,.06),var(--shadow-md)}
+[data-theme='dark'] .dt-sb{background:rgba(27,28,30,.78);box-shadow:0 0 0 var(--border-1) rgba(255,255,255,.08),var(--shadow-md)}
+
+/* 2026-12-09(사용자 지정 — 홈 맨 아래 멤버십 안내): 가운데 정렬 · 바탕 없이 단순하게 = 제목(--fs-xl 볼드) · 설명 한 줄(회색) · [멤버십 가입하기].
+   같은 날 처음에는 파스텔 그러데이션 상자 + 흐린 빛 · 반짝 아이콘 동그라미 · 혜택 칩 3개였다가 「더 심플하게, 배경은 쓰지 말고」로 걷어 냄 */
+.hm-mb-in{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-4);padding:var(--spacing-16) 0;text-align:center}
+.hm-mb h2{font-size:var(--fs-xl);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--trk-xl);word-break:keep-all}
+.hm-mb-in>p{text-wrap:balance;font-size:var(--fs-m);line-height:var(--lh-body);color:var(--typography-black-60);letter-spacing:var(--tracking-tight);word-break:keep-all}
+.hm-mb .btn{margin-top:var(--spacing-8);height:48px;padding:0 var(--spacing-16);border-radius:var(--radius-md);font-size:var(--fs-m);font-weight:var(--font-bold);letter-spacing:var(--tracking-tight)}
+@media (max-width:767px){
+  .hm-mb-in{padding:var(--spacing-12) 0}
+  .hm-mb .btn{align-self:stretch;height:52px}
+}
+
+/* 2026-12-09(사용자 지정 — 강사 정보 경력 목업): 소개 글 아래 경력 3줄(줄바꿈만, 블릿 없음) — 소개 글과 같은 왼쪽 선 · 한 단계 옅은 글자, 소개 ↔ 경력 사이 8 */
+.pk-tcar{color:var(--typography-black-60)}
+.pk-tintro+.pk-tcar{margin-top:var(--spacing-4)}
+
+/* 2026-12-09(사용자 지정 — 콘텐츠 목록 전체 수 자리): 맨 위 제목 「7,368개 콘텐츠」(24) → 카테고리 · 필터 줄(.lhead) 맨 앞 .lh-n
+   PC · 태블릿 = 카테고리 앞 18(숫자 볼드) + 오른쪽 세로 구분선, 줄이 위에 붙으면(.stuck) 숫자는 감추고 카테고리가 줄 전체를 씀(전과 같음).
+   모바일 = 왼쪽 수(카테고리를 고르면 1뎁스 › 2뎁스 이름 위 · 수 아래), 필터 · 정렬 버튼 = 오른쪽 끝 */
+.lh-n{flex:none;display:flex;align-items:baseline;margin:0;font-size:var(--text-18);font-weight:var(--font-medium);line-height:var(--lh-heading);color:var(--ink);white-space:nowrap;letter-spacing:var(--tracking-tight)}
+.lh-n b{font-weight:var(--font-bold)}
+.lh-n .mh-cat{display:none}
+@media (min-width:768px){
+  .lhead{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:var(--spacing-8)}
+  .lhead>.lh-n{grid-column:1;grid-row:1;position:relative;padding-right:var(--spacing-8)}
+  .lhead>.lh-n::after{content:"";position:absolute;right:0;top:50%;width:var(--border-1);height:16px;margin-top:-8px;background:var(--line)}
+  .lhead>.bar-f{grid-column:2;grid-row:1;min-width:0}
+  .lhead>.cat2{grid-column:1 / -1;grid-row:2}
+  .lhead.stuck>.lh-n{display:none}
+  .lhead.stuck>.bar-f{grid-column:1 / -1}
+}
+@media (max-width:767px){
+  .lhead>.lh-n{flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;min-height:40px}
+  .lhead>.lh-n.has-cat{font-size:var(--text-14);font-weight:var(--font-normal);color:var(--typography-black-60)}
+  .lhead>.lh-n.has-cat b{font-weight:inherit}
+  .lhead>.lh-n.has-cat .mh-cat{display:flex;align-items:center;max-width:100%;margin:0;overflow:hidden;font-size:var(--fs-m);font-weight:var(--font-bold);color:var(--ink);letter-spacing:var(--tracking-tight)}
+  .lhead>.lh-n .mh-cat span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lhead>.lh-n .mh-cat span:first-child{flex:none}
+  .lhead>.lh-n .mh-cat .mh-sep{flex:none;margin:0 var(--spacing-1)}
+  .lhead>.lh-n .mh-cat .mh-sep svg{width:16px;height:16px}
+  .fnd-so .sdd-m{left:auto;right:0}
+  body[data-page="contents"] #view>.sec.list:first-child{margin-top:0}
+}
+
+/* 2026-12-09(사용자 지정 — 콘텐츠 목록 카테고리 줄): ③(2뎁스 위 선 없음)으로 같이 지워졌던 1뎁스 ↔ 2뎁스 사이 선을 콘텐츠 목록만 되살림(통합검색 콘텐츠 유형은 선 없음 그대로).
+   2뎁스를 위로 붙여 줄 높이를 살짝 줄임 — 1뎁스 ↔ 선 16 → 8, 선 ↔ 2뎁스 8 → 6 */
+.lhead .cat2{margin-top:var(--spacing-4)}
+.lhead .cat2-in{padding-top:var(--spacing-3);border-top:var(--border-1) solid rgba(17,17,26,.07)}
+.lhead.stuck .cat2-in{border-top:var(--border-1) solid rgba(17,17,26,.08)}   /* 위 탭 정리 ③(.lhead.stuck .cat2-in{border-top:0})보다 세게 — 붙은 유리 막대에서도 선이 보이게 */
+[data-theme='dark'] .lhead .cat2-in,[data-theme='dark'] .lhead.stuck .cat2-in{border-top-color:rgba(255,255,255,.08)}
+
+/* 2026-12-09(사용자 지정 — 모바일 로그인 홈): 개인 큐레이션 상자(.forme — 커리어 맞춤 · 커리어 없을 때 안내 모두) ↔ 아래 「지금 뜨고 있는 콘텐츠」 간격 24 → 48(2배) */
+@media (max-width:767px){ #view>.sec.forme+.sec{padding-top:var(--spacing-24)} }
+
+/* 2026-12-09(사용자 지정 — 콘텐츠 목록 카테고리 = 글자만 있는 탭): 고른 카테고리의 회색 상자 · 마우스 올림 상자 없앰 → 글자만 바뀜(고른 것 = 검정 볼드, 나머지 = 회색 보통, 마우스 올리면 검정).
+   1뎁스 = 큰 글자 탭(16 · 높이 40 · 안쪽 여백 0 · 사이 16), 2뎁스 = 작은 글자 탭(14 · 높이 32 · 안쪽 여백 0 · 사이 12) — 상자가 없어 글자 사이를 전(1뎁스 26 · 2뎁스 20)보다 좁힘.
+   2뎁스 첫 글자 = 1뎁스 첫 글자 「전체」와 같은 선. 사이트 톤이면 고른 글자 = --ac-text */
+.lhead .bar-f>.pills:first-child,.lhead .bar-f>.pills:first-child>.hs-in{gap:var(--spacing-8)}
+.lhead .bar-f>.pills:first-child .pill.pill{height:40px;padding:0;border-radius:0;background:none;box-shadow:none;font-size:var(--fs-m);font-weight:var(--font-normal);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
+.lhead .bar-f>.pills:first-child .pill.pill:not(.on):hover{background:none;color:var(--ink)}
+.lhead .bar-f>.pills:first-child .pill.pill.on{background:none;box-shadow:none;color:var(--ink);font-weight:var(--font-bold)}
+html[data-ac] .lhead .bar-f>.pills:first-child .pill.pill.on{background:none;color:var(--ac-text)}
+.cat2-in .hs-in,.sr-c2 .cat2-in{gap:var(--spacing-6)}
+.cat2-in .hs-in{padding-left:0}
+.c2.c2{padding:0}
+
+/* 2026-12-09(사용자 지정 — 제목 아래 탭 간격 통일): 페이지 제목(h1) ↔ 바로 아래 탭 줄 간격을 화면마다 같게 — PC · 태블릿 20, 모바일 16.
+   전에는 회원정보 16 · 알림 · 통합검색 20 · 구매내역 · 나의 학습 전체 · 마이 스킬 전체 · 스킬 전체보기 32로 제각각(모바일 32는 너무 넓었음).
+   알림은 제목 줄(.nl-hl)이 안 읽음 스위치 때문에 모바일에서 제목보다 7 높아 그만큼 덜 띄움 */
+#view .msg>h1+.msa-f,#view .msg.pf>h1+.pf-tabs,#view .msg.nl>.nl-f{margin-top:var(--spacing-10)}
+@media (max-width:767px){
+  #view .msg>h1+.msa-f,#view .msg.pf>h1+.pf-tabs{margin-top:var(--spacing-8)}
+  #view .msg.nl>.nl-f{margin-top:calc(var(--spacing-8) - 7px)}
+}
+
+/* 2026-12-09(사용자 지정 — 콘텐츠 목록 위쪽 여백 = 마이클래스 위쪽 여백): 위쪽 바 아래 ↔ 처음 보이는 것 간격을 셋 다 같게 —
+   ① 처음 열었을 때 「이번 주 인기 콘텐츠」 상자 ② 그 상자를 닫았을 때(또는 오늘 하루 안 보기) 카테고리 · 필터 줄 ③ 마이클래스 첫 상자.
+   PC · 태블릿 = 52(다른 화면 제목 줄과 같음, 전에는 ① 64 ② 75), 모바일 = 20(마이클래스 프로필 줄과 같음, 전에는 ① 48 ② 36) */
+body[data-page="contents"] #view>.sec.pop:first-child{padding-top:var(--spacing-10)}
+body[data-page="contents"] #view>.sec.list:first-child{margin-top:0;padding-top:var(--spacing-6)}
+@media (max-width:767px){
+  body[data-page="contents"] #view>.sec.pop:first-child{padding-top:var(--spacing-2)}
+  body[data-page="contents"] #view>.sec.list:first-child{margin-top:0;padding-top:var(--spacing-2)}
+}
+
+/* 2026-12-09(사용자 지정 — 모바일 모달 제목 한 단계 키움): 16 → 18(아래에서 올라오는 시트 제목 .mdd-hd h2와 같은 크기) — 결제 · 카드 등록 · 약관 · 정기결제 · 영수증 · 확인 창 등 모달 제목 모두 */
+@media (max-width:767px){ .flt-h b,.pg-h b,.rs-nf-b h2{font-size:var(--text-18);letter-spacing:var(--tracking-tight)} }
+
+/* 2026-12-09(사용자 지정 · 모든 기기): 현재 플랜 정보 — 상태 칩 = 카드 맨 오른쪽 위(이름 줄 끝), 멤버십명 · 가격 · 날짜 = 로고 옆 같은 왼쪽 선.
+   날짜(다음 결제일 · 서비스 이용 가능일 · 이용 가능일 · 만료일)는 PC도 모바일처럼 가격 아래 작은 줄(두드러지지 않게). 무료체험 D-day = 칩 안, [멤버십 가입하기] = 오른쪽 끝 */
+.mb-nh{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--spacing-6);min-width:0}
+.mb-nh>b{min-width:0;font-size:var(--text-16);font-weight:var(--font-medium);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}
+.mb-nh>.mb-bds{flex:none;flex-wrap:nowrap;gap:var(--spacing-3);margin:0}
+.mb-nm>.mb-rows{margin-top:var(--spacing-2);flex-direction:column;gap:var(--spacing-2)}
+.mb-nm>.mb-rows div{flex-direction:row;align-items:baseline;gap:var(--spacing-6)}
+.mb-nm>.mb-rows dd{font-size:var(--fs-m);font-weight:var(--font-medium);letter-spacing:var(--tracking-tight)}
+.ms-st .mb-dd{align-self:auto;margin-left:var(--spacing-2);font-size:inherit;font-weight:var(--font-bold);color:inherit;letter-spacing:0}
+.mb-act.end{justify-content:flex-end}
+.lvq-sum dd>.lvq-ms{display:flex;flex:1 1 auto;width:100%;justify-content:space-between;font-size:inherit;color:var(--ink)}   /* 탈퇴 요약도 같게: 멤버십명 왼쪽 · 칩 오른쪽 끝(이름 = 검정) */
+
+/* 2026-12-09(사용자 지정): 모바일 · 태블릿 세로 마이클래스 「나의 스킬 포인트」 숫자 20 → 24(PC와 같게) — 옆 「같은 커리어 학습자 중 상위 %」(20)보다 작아 보여서. 두 칸 이름(dt)은 위쪽 맞춤 */
+@media (max-width:767px){ .lv-pt-box .lv2>div:first-child dd{font-size:var(--text-24)} .lv-pt-box .lv2{align-items:flex-start} }
+@media (min-width:768px) and (max-width:1199px) and (orientation:portrait){ .fd-mp .lv-pt-box .lv2>div:first-child dd{font-size:var(--text-24)} .fd-mp .lv-pt-box .lv2{align-items:flex-start} }
+
+/* 2026-12-09(사용자 지정): 모바일 통합검색 — 검색 입력칸을 누른 동안 위쪽 바(입력칸) ↔ 검색 상자(최근 · 추천 · 인기 검색어) 사이 · 상자 아래로 뒤 화면이 비쳐 깨져 보이던 것 방어.
+   키보드가 올라오며 보이는 영역이 밀리거나(iOS) 위쪽 바가 제자리로 내려오는 동안에도 뒤 화면 전체를 흰 막으로 가림(막은 위쪽 바 · 상자 아래, 눌러도 뒤 화면이 눌리지 않음) */
+@media (max-width:767px){
+  body.m-search:has(#acBox.on)::after{content:"";position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;z-index:29;background:var(--bg-surface)}
+  body.m-search:has(#acBox.on) .top{transform:none;transition:none}
+}
+
+/* 2026-12-09(사용자 지정): 콘텐츠 상세 필터 — 스킬 검색 칸 글자(입력 · 플레이스홀더) = 다른 필터 글자와 같은 크기(PC · 태블릿 14, 모바일은 원래 16으로 같음).
+   맨 마지막 「관심 목록만 보기」 앞 = 관심 아이콘(나의 학습 관심 버튼과 같은 아이콘, 글자 14 → 16 · 16 → 18) */
+@media (min-width:768px){ .ft-skq input{font-size:var(--text-14)} }
+.fo[data-lk]>span{display:inline-flex;align-items:center;gap:var(--spacing-2)}
+.fo-ic{display:inline-flex;flex:none}
+.fo-ic svg{width:16px;height:16px}
+@media (max-width:767px){ .fo-ic svg{width:18px;height:18px} }
+
+/* 2026-12-09(사용자 지정 — 콘텐츠 목록 전체 수 제목, 태블릿(세로 · 가로) · PC): 제목이 카테고리 줄 왼쪽을 차지하지 않게 = 카테고리 위에 따로(모바일은 지금 그대로 — 왼쪽 수 · 오른쪽 필터 · 정렬).
+   제목(.lh-n)은 카테고리 줄(.lhead, sticky) 위쪽 바깥에 띄워 놓고 그 높이만큼 .lhead 위 여백을 둠 → 줄이 위에 붙어도(.stuck) 줄 높이는 그대로(제목만 감춤).
+   제목 글자 위 = 전과 같은 자리(전에 카테고리 줄 글자가 있던 높이), 제목 ↔ 카테고리 16.
+   이번 주 인기 콘텐츠 ↔ 아래 목록 여백 줄임: 인기 상자 아래 → 제목 80 → 48 */
+@media (min-width:768px){
+  .lhead{grid-template-columns:minmax(0,1fr);margin-top:calc(var(--text-18) * var(--lh-heading) + var(--spacing-8))}
+  .lhead>.lh-n{grid-column:auto;grid-row:auto;position:absolute;left:0;bottom:100%;margin:0 0 var(--spacing-4);padding:0;padding-left:inherit}   /* 그리드 칸 지정을 풀어야 기준 = .lhead 안쪽(칸이 아님) */
+  .lhead>.lh-n::after{display:none}
+  .lhead>.bar-f{grid-column:1}
+  body[data-page="contents"] #view>.sec.pop+.sec.list{margin-top:0;padding-top:0}
+}
+
+/* ===== 2026-12-09(사용자 지정 — 탭 최종 정리 「전체 글자만 탭」) =====
+   ① 글자만 탭 = 한 크기(PC · 모바일 모두 글자 16 · 높이 40 · 탭 사이 20 — 처음 16에서 「조금 좁아 보임 → HDS 눈금 한 단계 위」) — 상자 · 밑줄 · 테두리 없이 글자만, 고른 탭 = 검정 볼드, 나머지 = 회색(black-60) 보통, 마우스를 올리면 검정. 사이트 톤이면 고른 글자 = --ac-text
+      회원정보 · 알림 분류 · 구매내역 종류 · 나의 학습 전체 · 마이클래스(학습 현황 기간 · 마이 스킬 · 나의 학습) · 통합검색 결과 종류 · 마이 스킬 전체 · 스킬 전체보기
+      그대로 두는 것: 증명서 종류 2뎁스(수강증 · 오픈배지 고스트 버튼, 고른 것 상자) · 통합검색 · 콘텐츠 2뎁스(작은 글자) · 스킬 전체보기 「모든 커리어」 · 비밀번호 재설정 / 휴넷 계정 찾기
+   ② 탭 줄 아래 ↔ 내용 = 16 하나(PC · 모바일, 2뎁스가 있으면 2뎁스 아래 ↔ 내용)
+   ③ 관심(스크랩) 버튼 = 고스트(테두리 · 바탕 없이 아이콘 + 숫자, 고르면 옅은 회색 바탕) — PC · 모바일
+   ④ 통합검색 1뎁스 ↔ 2뎁스 사이 옅은 선(콘텐츠 목록 카테고리와 같게) */
+.pf-tabs,.pills.ut,.pills.sr-tabs,.msa-f>.pills:not(.ut),.pills.fd-sk-t:not(.ut):not(.cv-t),.pills.ut>.hs-in,.pills.sr-tabs>.hs-in{gap:var(--spacing-10)}   /* 탭 사이 20(같은 날 16 → HDS 눈금 한 단계 위로, 사용자 지정) */
+.pf-tabs button,.pills.ut>.pill.pill,.pills.sr-tabs>.pill.pill,.msa-f>.pills:not(.ut)>.pill.pill:not(.msa-lk),.pills.fd-sk-t:not(.ut):not(.cv-t)>.pill.pill:not(.msa-lk){position:relative;flex:none;height:40px;min-height:40px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:var(--text-16);font-weight:var(--font-normal);line-height:var(--lh-body);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
+.pf-tabs button:hover,.pills.ut>.pill.pill:hover,.pills.sr-tabs>.pill.pill:hover,.msa-f>.pills:not(.ut)>.pill.pill:not(.msa-lk):hover,.pills.fd-sk-t:not(.ut):not(.cv-t)>.pill.pill:not(.msa-lk):hover{background:none;box-shadow:none;color:var(--ink)}
+.pf-tabs button.on,.pills.ut>.pill.pill.on,.pills.sr-tabs>.pill.pill.on,.msa-f>.pills:not(.ut)>.pill.pill.on:not(.msa-lk),.pills.fd-sk-t:not(.ut):not(.cv-t)>.pill.pill.on:not(.msa-lk){background:none;box-shadow:none;color:var(--ink);font-weight:var(--font-bold)}
+html[data-ac] .pf-tabs button.on,html[data-ac] .pills.ut>.pill.pill.on,html[data-ac] .pills.sr-tabs>.pill.pill.on,html[data-ac] .msa-f>.pills:not(.ut)>.pill.pill.on:not(.msa-lk),html[data-ac] .pills.fd-sk-t:not(.ut):not(.cv-t)>.pill.pill.on:not(.msa-lk){background:none;color:var(--ac-text)}
+.pf-tabs button.on::after,.pills.ut>.pill.pill.on::after,.pills.sr-tabs>.pill.pill.on::after{content:none}
+.pills.ut>.pill.pill .pt,.pills.sr-tabs>.pill.pill .pt,.msa-f>.pills>.pill.pill .pt,.pills.fd-sk-t>.pill.pill .pt{font-size:inherit;font-weight:inherit}
+/* ③ 관심(스크랩) 고스트 */
+.msa-lk.msa-lk.msa-lk{border:0;background:none;box-shadow:none;padding:0 var(--spacing-4);border-radius:var(--radius-sm);color:var(--typography-black-60)}
+.msa-lk.msa-lk.msa-lk:hover{background:var(--fill);color:var(--ink)}
+.msa-lk.msa-lk.msa-lk .num{font-weight:var(--font-medium);color:inherit}
+.msa-lk.msa-lk.msa-lk.on{background:var(--fill);box-shadow:none;color:var(--ink)}
+/* ④ 통합검색 1뎁스 ↔ 2뎁스 선 */
+.sr-c2{margin-top:var(--spacing-4)}
+.sr-c2 .cat2-in{padding-top:var(--spacing-3);border-top:var(--border-1) solid rgba(17,17,26,.07)}
+[data-theme='dark'] .sr-c2 .cat2-in{border-top-color:rgba(255,255,255,.1)}
+/* ② 탭 줄 아래 ↔ 내용 = 16(PC · 모바일) — 전에는 화면마다 12 ~ 40 */
+#view .pf-tabs+*{margin-top:var(--spacing-8)}
+#view .msa-f+.msa-hd.msa-hd{margin-top:var(--spacing-8)}
+.fd-sk-h+.bd.bd{margin-top:var(--spacing-8)}
+.fd-sk-h+.bd.bd>:first-child{margin-top:0}   /* 마이클래스(#dash) 나의 학습 카드 목록 위 여백 20이 겹쳐 20이 되던 것 */
+.cv-hd+.cv-box.cv-box{margin-top:var(--spacing-8)}
+.sr-c2+.srpg-s.srpg-s{margin-top:var(--spacing-8)}
+.sr-c2+.srpg-s.srpg-s>:first-child{margin-top:0}
+
+/* ===== 2026-12-09(사용자 지정 — 추가 기능): 카드뉴스 전체 보기 =====
+   정보 패널 · 크게 보기 화면(.dtp-cnv) 카드 오른쪽 위 = 전체 보기 버튼(어두운 반투명 동그라미 36 · 아이콘 18) — 전체 보기 안에서는 숨김
+   전체 보기 = 화면 전체 검정, 카드 = 가운데 정사각(화면 높이 · 폭 안에서 가장 크게), 카드 아래 = 쪽 표시만, 넘김 버튼 = 카드 양옆(모바일은 카드 안 양끝),
+   줄이기 버튼 = 화면 오른쪽 위(44). 아이콘 = 전체 화면 모서리(패널 위 「크게 보기」 화살표와 다르게) */
+.cnv-fs{position:absolute;top:var(--spacing-6);right:var(--spacing-6);z-index:3;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:var(--radius-full);background:rgba(17,17,20,.56);color:var(--static-white);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (hover:hover){.cnv-fs:hover{background:rgba(17,17,20,.74)}}
+.cnfs .cnv-fs{display:none}   /* 크게 보기 화면(.dtp-cnv)에도 보임(2026-12-09 같은 날 사용자 지정 「확대 패널에도 같이」) */
+body.cnfs-on{overflow:hidden}
+.cnfs{position:fixed;inset:0;z-index:180;display:flex;align-items:center;justify-content:center;padding:var(--spacing-32) var(--spacing-48) var(--spacing-16);background:#000;overscroll-behavior:contain;animation:cnfsIn .2s ease-out}
+@keyframes cnfsIn{from{opacity:0}to{opacity:1}}
+.cnfs-x{position:fixed;top:var(--spacing-8);right:var(--spacing-8);z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--radius-full);background:rgba(255,255,255,.12);color:var(--static-white);cursor:pointer}
+@media (hover:hover){.cnfs-x:hover{background:rgba(255,255,255,.22)}}
+.cnfs .cnv{position:relative;width:min(100%,calc(100dvh - 160px));margin:0}
+.cnfs .cnv-v{border-radius:var(--radius-md);background:#1C1C20}
+.cnfs .cnv-nav{margin-top:var(--spacing-8)}
+.cnfs .cnv-a{position:absolute;top:calc((100% - 46px) / 2);z-index:2;width:48px;height:48px;margin-top:-24px;border:0;background:rgba(255,255,255,.12);color:var(--static-white)}
+@media (hover:hover) and (min-width:768px){.cnfs .cnv-a:hover:not(:disabled){background:rgba(255,255,255,.22)}}
+.cnfs .cnv-a:disabled{opacity:.3}
+.cnfs .cnv-a.l{left:-72px}.cnfs .cnv-a.r{right:-72px}
+.cnfs .cnv-n{font-size:var(--text-16);color:rgba(255,255,255,.6)}
+.cnfs .cnv-n b{color:var(--static-white)}
+@media (max-width:767px){
+  .cnfs{padding:72px 0 var(--spacing-16)}
+  .cnfs .cnv{width:min(100%,calc(100dvh - 160px))}
+  .cnfs .cnv-v{border-radius:0}
+  .cnfs .cnv-a{width:40px;height:40px;margin-top:-20px;background:rgba(17,17,20,.5)}
+  .cnfs .cnv-a.l{left:var(--spacing-4)}.cnfs .cnv-a.r{right:var(--spacing-4)}
+}
+/* 2026-12-09(사용자 지정): 태블릿 가로 정보 패널도 세로와 같게 위아래 꽉 — 위쪽 바 아래(위 88)에서 시작하던 것을 위 여백 12 = 아래 · 오른쪽 여백 12로(어두운 막이 위쪽 바까지 덮는 건 세로와 같음) */
+@media (min-width:768px) and (max-width:1199px) and (orientation:landscape){
+  .peek{top:calc(12px + env(safe-area-inset-top,0px))}
+}
+/* ===== 2026-12-09(사용자 지정 — 2뎁스 하나로 「증명서 2뎁스처럼, 고른 것 = 마우스를 올린 모습과 같게」) =====
+   2뎁스 = 고스트 버튼 한 가지: 증명서 종류(수강증 · 오픈배지, 마이클래스 · 나의 학습 전체) · 통합검색 콘텐츠 유형 · 콘텐츠 목록 세부 분류
+   글자 14 · 높이 32 · 안쪽 좌우 8 · 모서리 8 · 버튼 사이 4. 기본 = 회색(black-60) 보통, 마우스를 올림 = 옅은 회색 상자(--fill) + 검정,
+   고름 = 마우스를 올린 모습과 같은 상자 + 검정(글자만 미디엄 500 — 굵기가 바뀌어도 폭이 그대로인 .pt), 0.15초에 걸쳐 바뀜. 사이트 톤 · 다크 모드도 같은 규칙(상자 = --fill)
+   첫 상자는 왼쪽으로 8 내밀어 첫 글자 = 1뎁스 첫 글자와 같은 선(전부터 증명서 2뎁스가 쓰던 방식 — 증명서는 원래 규칙 그대로, 콘텐츠 · 통합검색은 .hs-in −8) */
+.c2.c2.c2,.cv-t .pill.sm.sm{display:inline-flex;align-items:center;gap:var(--spacing-2);height:32px;padding:0 var(--spacing-4);border:0;border-radius:var(--radius-sm);background:none;box-shadow:none;font-size:var(--fs-s);font-weight:var(--font-normal);line-height:var(--lh-body);color:var(--typography-black-60);letter-spacing:var(--tracking-tight);transition:background .15s,color .15s}
+.c2.c2.c2:hover,.c2.c2.c2.on,.cv-t .pill.sm.sm:hover,.cv-t .pill.sm.sm.on{background:var(--fill);box-shadow:none;color:var(--ink)}
+.c2.c2.c2.on,.cv-t .pill.sm.sm.on{font-weight:var(--font-medium)}
+.c2.c2.c2 small{font-weight:var(--font-normal);color:var(--typography-black-45)}
+.c2.c2.c2:hover small,.c2.c2.c2.on small{color:var(--typography-black-60)}
+.cat2-in .hs-in,.sr-c2 .cat2-in .hs-in,.cv-hd .cv-t.cv-t{gap:var(--spacing-2)}
+.cat2-in .hs-in{margin-left:calc(var(--spacing-4) * -1)}
+/* 2026-12-09(사용자 지정): 카드뉴스 마지막 잠금 카드(「여기부터는 멤버십 전용이에요」) = 어두운 카드로 전체 반전 — 정보 패널 · 크게 보기 · 전체 보기 모두
+   바탕 = HDS gray-1600(#1B1C1E — 크게 보기 무대 #111114 · 전체 보기 검정 #000과 다른 진한 검정) + 안쪽 흰 선 8%(어두운 무대 위에서 카드 가장자리가 보이게),
+   제목 = 흰색, 설명 = 흰색 60%(HDS typography-white-60 라이트 값 고정), 버튼 = 흰 바탕 + 검정 글자(gray-1700) · 마우스를 올리면 gray-200. 다크 모드에서도 같은 값 */
+.cnv-s.lk.lk{background:var(--color-gray-1600);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.cnv-s.lk .pk-lock b{color:var(--static-white)}
+.cnv-s.lk .pk-lock p{color:rgba(255,255,255,.6)}
+.cnv-s.lk .pk-lock .btn{border-color:transparent;background:var(--static-white);color:var(--color-gray-1700)}
+@media (hover:hover){.cnv-s.lk .pk-lock .btn:hover{background:var(--color-gray-200);color:var(--color-gray-1700)}}
+/* 2026-12-09(사용자 지정 「댓글 하트 클릭 시 박스 없는 형태 · 고스트 버튼 형태」): 댓글 좋아요(하트) = 고스트 버튼 — 테두리 · 상자 없이 하트 + 숫자
+   기본 = 회색(black-45), 누름(.on) = 하트 · 숫자만 빨강(--heart, 상자 · 테두리 없음), 마우스를 올리면 옅은 회색 상자(--fill · 모서리 8) — 터치 기기는 호버 없음
+   첫 하트 = 위 댓글 글자와 같은 선(안쪽 6만큼 왼쪽으로 내밂). 내 댓글(누를 수 없음)도 같은 자리 */
+.cmt-like.cmt-like{padding:0 var(--spacing-3);border:0;background:none;box-shadow:none;transition:background .15s,color .15s}
+.cmt-like.cmt-like.on,.cmt-like.cmt-like:disabled{box-shadow:none;background:none}
+.fb-f>.cmt-like.cmt-like:first-child{margin-left:calc(var(--spacing-3) * -1)}
+@media (hover:hover){
+  .cmt-like.cmt-like:not(:disabled):hover{background:var(--fill);color:var(--typography-black-60)}
+  .cmt-like.cmt-like.on:not(:disabled):hover{color:var(--heart,#E5483D)}
+}
+/* ===== 2026-12-09(사용자 지정 — 아티팩트 「V5 탭 · 2뎁스 — 마우스 반응 확인」 보고 「V5에 넣기」) =====
+   ① 2뎁스 선 위치(콘텐츠 목록 · 통합검색): 1뎁스 탭 줄 ↔ 선 8 → 4(spacing-2), 선 ↔ 2뎁스 상자 6 → 12(spacing-6)
+      = 1뎁스 글자 아래 끝 → 선 17.5 · 선 → 2뎁스 글자 21.5(전에는 21.5 · 6 → 상자가 선에 붙어 보였음)
+   ② 키보드 포커스 = 파란 바깥 테두리 하나로(전역 :focus-visible과 같은 brand-company-primary 2px · 바깥 2) — 알림 · 구매내역 · 나의 학습 · 학습 현황 기간 탭(검정 안쪽이라 글자를 가렸음) · 통합검색 모바일 탭 · 증명서 2뎁스(검정 1)
+      옆으로 밀리는 탭 줄(.pills.ut — overflow auto)은 바깥 테두리가 잘리지 않게 안쪽 4 + 바깥 −4(자리는 그대로)
+   ③ 관심(스크랩) 켜짐 = 호버보다 진하게: 호버 --fill(#F7F7F8), 켜짐 gray-400(#E1E2E4) · 다크 켜짐 gray-1300
+   ④ 1뎁스 글자만 탭 · 관심 버튼도 0.15초(2뎁스와 같은 속도) */
+.lhead .cat2.cat2,.sr-c2.sr-c2{margin-top:var(--spacing-2)}
+.lhead .cat2-in.cat2-in,.sr-c2 .cat2-in.cat2-in{padding-top:var(--spacing-6)}
+.pills.ut>.pill.pill:focus-visible,.pills.sr-tabs>.pill.pill:focus-visible{outline:var(--border-2) solid var(--brand-company-primary);outline-offset:var(--spacing-1);border-radius:var(--radius-xs)}
+.fd-sk-t .pill.sm.sm:focus-visible{outline:var(--border-2) solid var(--brand-company-primary);outline-offset:var(--spacing-1)}
+.pills.ut.pills.ut{padding:var(--spacing-2);margin:calc(var(--spacing-2) * -1)}
+.pills.ut.pills.ut[aria-label="학습 현황 기간"]{margin-top:var(--spacing-4)}
+.msa-lk.msa-lk.msa-lk.on,.msa-lk.msa-lk.msa-lk.on:hover{background:var(--color-gray-400);color:var(--ink)}
+[data-theme='dark'] .msa-lk.msa-lk.msa-lk.on,[data-theme='dark'] .msa-lk.msa-lk.msa-lk.on:hover{background:var(--color-gray-1300)}
+.pf-tabs button,.pills.ut>.pill.pill,.pills.sr-tabs>.pill.pill,.msa-f>.pills:not(.ut)>.pill.pill:not(.msa-lk),.pills.fd-sk-t:not(.ut):not(.cv-t)>.pill.pill:not(.msa-lk){transition:color .15s}
+.msa-lk.msa-lk.msa-lk{transition:background .15s,color .15s}
+/* ② 이어서: 포커스 테두리가 잘리던 가로 스크롤 줄 — 통합검색 탭(모바일) · 콘텐츠 1뎁스 · 2뎁스 줄도 안쪽 4 + 바깥 −4(2뎁스는 첫 상자 내밂 −8 유지 = 왼쪽 −12) */
+.pills.sr-tabs.pills.sr-tabs,.lhead .bar-f>.pills:first-child>.hs-in.hs-in{padding:var(--spacing-2);margin:calc(var(--spacing-2) * -1)}
+.cat2-in .hs-in.hs-in{padding:var(--spacing-2);margin:calc(var(--spacing-2) * -1) calc(var(--spacing-2) * -1) calc(var(--spacing-2) * -1) calc(var(--spacing-6) * -1)}

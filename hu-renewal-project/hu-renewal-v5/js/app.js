@@ -2297,7 +2297,9 @@ const plusPanel = ({ k, name, tag, url, feats, today: o }) => `<article class="h
   </a>
 </article>`;
 const plusSec = () => `<section class="sec">${secH('HU+ 구독서비스', '오늘 올라온 콘텐츠를 미리 보고, 각 서비스에서 이어서 보세요')}<div class="plus2">${PLUS.map(plusPanel).join('')}</div></section>
-  <section class="sec"><div class="mh"><div><h1>HU 멤버십으로 모든 스킬을 무제한으로</h1><p>멤버십 전용 콘텐츠와 HU+ 구독 서비스를 함께 볼 수 있어요</p></div><div class="r"><a class="btn ink" href="javascript:void 0">멤버십 가입하기</a></div></div></section>`;
+  <section class="sec hm-mb" aria-labelledby="hmMbT"><div class="hm-mb-in">${''/* 2026-12-09(사용자 지정): 홈 맨 아래 멤버십 안내 = 가운데 정렬 · 바탕 없이 제목 · 설명 · 버튼만(같은 날 파스텔 상자 · 반짝 아이콘 · 혜택 칩 → 「더 심플하게, 배경은 쓰지 말고」) */}
+    <h2 id="hmMbT">HU 멤버십으로 모든 스킬을 무제한으로</h2><p>멤버십 전용 콘텐츠와 HU+ 구독 서비스를 함께 볼 수 있어요</p>
+    <a class="btn ink" href="javascript:void 0">멤버십 가입하기</a></div></section>`;
 
 /* ---------- 오른쪽: 콘텐츠 목록 · 상세 ---------- */
 /* ---------- 31차: 콘텐츠 목록 = 인기 콘텐츠(관리자 배치) → 카테고리 · 필터 · 콘텐츠 유형 · 정렬 → 목록 ---------- */
@@ -2362,11 +2364,11 @@ function popClose(day) {
 function renderContents() {
   S.lq = '';   // 2026-12-09(사용자 지정 「콘텐츠 목록에서 검색 제거」): 목록 안 검색(「이 목록에서 검색」) 칸 없앰 — 정책서 §4-1 「목록 안 검색은 제공하지 않는다」와 같아짐. 검색은 위쪽 통합검색으로
   const pop = courses(...POP_PICKS);
-  view.innerHTML = `${mh(`<span class="mh-cat" id="cntC"></span><b id="cntN"></b> 콘텐츠`, '', '')}
+  view.innerHTML = `${''/* 2026-12-09(사용자 지정): 맨 위 제목 「N개 콘텐츠」 → 카테고리 · 필터 줄(.lhead) 맨 앞(.lh-n) — PC = 카테고리 앞(붙으면 감춤), 모바일 = 필터 · 정렬 버튼 왼쪽 */}
     ${popOff() ? '' : `<section class="sec forme pop"><div class="fm-box"><div class="sec-h"><div class="fm-h"><div><h2>이번 주 <b>인기 콘텐츠</b></h2><p>HU가 직접 고른 이번 주 가장 많이 보는 콘텐츠예요</p></div></div>
       <div class="sec-r"><span class="rail-nav"><button data-rail="-1" aria-label="이전">${I.left}</button><button data-rail="1" aria-label="다음">${I.right}</button></span><span class="pop-x"><button type="button" class="pop-day" data-popday>오늘 하루 안 보기</button><button type="button" class="pop-cls" data-popx aria-label="닫기" title="닫기">${I.x}</button></span></div></div>
       ${rail(pop.map((c, i) => card(c, { rank: i + 1, sub: esc(c.cat2) })))}</div></section>`}
-    <section class="sec list"><div class="lhead" id="lhead"><button type="button" class="fnd-btn" data-fndopen aria-label="필터" title="필터">${I.filter}<em hidden></em></button><div class="fnd-so" id="fndSo"></div><div class="bar-f">${pills(CATS, S.cat, 'data-cat')}<div class="pills flt-bar" id="fltBar"></div></div><div class="cat2" id="cat2" hidden></div></div><div class="flt-on" id="fltOn"></div>
+    <section class="sec list"><div class="lhead" id="lhead"><h1 class="lh-n" aria-live="polite"><span class="mh-cat" id="cntC"></span><span class="lh-c"><b id="cntN"></b> 콘텐츠</span></h1><button type="button" class="fnd-btn" data-fndopen aria-label="필터" title="필터">${I.filter}<em hidden></em></button><div class="fnd-so" id="fndSo"></div><div class="bar-f">${pills(CATS, S.cat, 'data-cat')}<div class="pills flt-bar" id="fltBar"></div></div><div class="cat2" id="cat2" hidden></div></div><div class="flt-on" id="fltOn"></div>
     <div id="clist"></div></section>`;
   view.querySelectorAll('[data-cat]').forEach(a => a.onclick = () => { const ch = S.cat !== a.dataset.cat; S.cat = a.dataset.cat; if (ch) S.cat2 = '전체'; S.shown = 24; view.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('on', b === a)); if (ch) cat2Part(true); listPart(); barTop(); });
   view.querySelector('[data-popday]')?.addEventListener('click', () => popClose(true));
@@ -2377,11 +2379,15 @@ function renderContents() {
 }
 /* 45차: 콘텐츠 목록을 내리면 카테고리 · 2뎁스 · 필터 줄(.lhead)이 위에 붙어 따라옴(sticky). 붙은 동안은 흐린 반투명 바탕 + 옅은 그림자로 떠 있게(.stuck) */
 function lheadSync() {
-  const h = document.getElementById('lhead'); if (!h) return;
+  const h = document.getElementById('lhead');
+  /* 2026-12-09(사용자 지정 — 모바일): 위쪽 바 가운데 떠 있는 카테고리(#tcat) = 화면의 카테고리 · 수 줄(.lhead)이 위쪽 바 아래로 지나간 뒤에만(.tcat-on).
+     양옆 햄버거 · 검색은 전처럼 내리자마자 — 이번 주 인기 콘텐츠가 있으면 가운데가 한참 늦게, 닫았으면 거의 바로 나옴 */
+  document.body.classList.toggle('tcat-on', !!h && vp() === 'mo' && h.getBoundingClientRect().bottom <= (document.getElementById('top')?.offsetHeight || 56));
+  if (!h) return;
   const mo = vp() === 'mo', top = parseFloat(getComputedStyle(h).top) || 0, base = mo ? 0 : mainEl.getBoundingClientRect().top + (parseFloat(getComputedStyle(mainEl).paddingTop) || 0);   // sticky 기준은 main 안쪽 여백 안쪽
   h.classList.toggle('stuck', (mo ? scrollY : mainEl.scrollTop) > 0 && h.getBoundingClientRect().top - base <= top + .5);
 }
-mainEl.addEventListener('scroll', lheadSync, { passive: true }); addEventListener('scroll', lheadSync, { passive: true }); addEventListener('resize', lheadSync);
+mainEl.addEventListener('scroll', lheadSync, { passive: true }); addEventListener('scroll', lheadSync, { passive: true }); addEventListener('resize', lheadSync); addEventListener('hashchange', () => setTimeout(lheadSync, 0));
 function barTop() {   // 33차: 분류·필터를 고르면 메뉴 줄이 보이는 영역 맨 위로 오게(데스크톱은 main이, 모바일은 창이 스크롤된다)
   const b = view.querySelector('.sec.list'), m = document.getElementById('main'); if (!b) return;   // 45차: 메뉴 줄이 따라붙으므로 목록 칸(.sec.list)의 맨 위를 기준으로
   if (m.scrollHeight > m.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(m).overflowY)) m.scrollTo({ top: m.scrollTop + b.getBoundingClientRect().top - m.getBoundingClientRect().top - 16, behavior: 'smooth' });
@@ -2497,7 +2503,7 @@ function fltRows(noType) {   // noType = 찾기 화면(콘텐츠 유형 줄을 �
     + fRow('난이도', fMulti('level', LEVELS.map(l => [l, l])))
     + fRow('직군 · 직무', `<div class="ft-w">${FAMS.map(f => fOpt(`data-fam="${esc(f)}"`, esc(f), D.fam === f)).join('')}</div>${D.fam ? `<div class="ft-job"><p class="ft-jh"><b>${esc(D.fam)}</b>${I.right}<span>직무</span></p><div class="ft-w">${famCareers.map(c => fOpt(`data-job="${esc(c.k)}"`, esc(c.k), D.job === c.k)).join('')}</div></div>` : ''}`, mine && D.job !== mine ? `<button type="button" class="flt-mine" data-mine>마이커리어</button>` : '')   // 2026-12-06(사용자 지정): 버튼 이름 '마이커리어로 채우기' → '마이커리어' · 2026-12-05: 직무 = 고른 직군 아래 옅은 상자(머리 '직군 › 직무') — 위계가 보이게
     + fRow('스킬', `<div id="fltSkO">${fltSkOpts()}</div>`)
-    + (S.auth ? fRow('관심 목록', fOpt('data-lk', `관심 목록만 보기<small class="num">${S.saved.size.toLocaleString()}</small>`, !!D.lk)) : '');   // 2026-12-09(사용자 지정): 맨 마지막 = 관심 목록만(핀으로 담은 콘텐츠) — 숫자 = 담은 수   // 2026-12-07(사용자 지정): 평점 줄 뺌 · 2026-12-05: 축 이름 아래 보조 글('하나만' · '판매가 · 무료 제외') 없앰(사용자 지정)
+    + (S.auth ? fRow('관심 목록', fOpt('data-lk', `<i class="fo-ic" aria-hidden="true">${I.heart}</i>관심 목록만 보기<small class="num">${S.saved.size.toLocaleString()}</small>`, !!D.lk)) : '');   // 2026-12-09(사용자 지정): 맨 마지막 = 관심 목록만(핀으로 담은 콘텐츠) — 숫자 = 담은 수 · 앞에 관심 아이콘(나의 학습 관심 버튼과 같은 것, 2026-12-09 사용자 지정)   // 2026-12-07(사용자 지정): 평점 줄 뺌 · 2026-12-05: 축 이름 아래 보조 글('하나만' · '판매가 · 무료 제외') 없앰(사용자 지정)
 }
 function drawFilter() {   // 2026-12-05(사용자 지정 — 스타일 A안 · 표 형태): 왼쪽 축 이름 열 + 오른쪽 옵션 줄. 옵션 = 고스트 버튼 16px(평소 테두리 · 면 없음, 오버 = 옅은 면, 고르면 면 + 굵게 + 그때만 ✕). 아래 '고른 조건' 줄은 두지 않음. 맨 위 콘텐츠 유형(필터바 드롭다운과 같은 값)
   const o = document.getElementById('fltOv'); if (!o) return;
@@ -2672,7 +2678,7 @@ function dtSumBar(cd, A) {
   const hero = A.querySelector(':scope > .dtp-h'), side = hero && hero.querySelector('.dtp-hs'); if (!side || S.dtSbX === cd) return;
   const q = sel => side.querySelector(sel), c = course(cd), ty = q('.pk-cps .pk-ty'), sum = q('.pk-sum'), meta = q('.pk-meta'), pr = q('.pk-price'), btn = q('.pk-act .btn.ink');
   const bar = document.createElement('aside'); bar.className = 'dt-sb'; bar.setAttribute('aria-label', '콘텐츠 요약'); bar.inert = true;
-  bar.innerHTML = `<div class="dt-sb-th">${thumb(c)}</div><div class="dt-sb-m"><b class="dt-sb-t">${esc((q('.pk-t') || {}).textContent || c.title)}</b><div class="dt-sb-c">${ty ? ty.outerHTML : ''}${sum ? sum.innerHTML : meta ? `<span class="dt-sb-mt">${meta.innerHTML}</span>` : ''}</div></div>${pr ? `<div class="dt-sb-p">${pr.innerHTML}</div>` : ''}<button type="button" class="dt-sb-x" data-dtsbx aria-label="요약 닫기">${I.close}</button>`;
+  bar.innerHTML = `<div class="dt-sb-th">${thumb(c)}</div><div class="dt-sb-m"><b class="dt-sb-t">${esc((q('.pk-t') || {}).textContent || c.title)}</b><div class="dt-sb-c">${ty ? ty.outerHTML : ''}${sum ? sum.innerHTML : meta ? `<span class="dt-sb-mt">${meta.innerHTML}</span>` : ''}</div></div>${pr ? `<div class="dt-sb-p${/\d/.test(pr.textContent) ? '' : ' tx'}">${pr.innerHTML}</div>` : ''}<button type="button" class="dt-sb-x" data-dtsbx aria-label="요약 닫기">${I.close}</button>`;
   if (btn) bar.querySelector('.dt-sb-x').before(btn.cloneNode(true));
   view.appendChild(bar);
   const chips = [...bar.querySelectorAll('.dt-sb-c>span:not(.pk-ty)')], cw = bar.querySelector('.dt-sb-c');
@@ -3747,17 +3753,21 @@ const PK_CORE_IC = [   // 핵심 요약 세 칸 제목 앞 아이콘(사용자 �
   ic('<circle cx="9.5" cy="8" r="3.5" fill="currentColor" fill-opacity=".14"/><path d="M3 19.5c.6-3.3 3.2-5.5 6.5-5.5 1.4 0 2.6.4 3.6 1"/><path d="m15.5 17.5 2 2 4-4"/>', 18).replace('<svg', '<svg style="color:#12A26B"'),
   ic('<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z" fill="currentColor" fill-opacity=".14"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="currentColor" fill-opacity=".14"/>', 18).replace('<svg', '<svg style="color:#E8890C"')];
 const pkCore = c => `<div class="pk-s"><div class="lbl">핵심 요약</div><div class="pk-core">${[['이런 것들을 배울 수 있어요', `${c.cat3 || c.cat2} 업무에서 바로 쓰는 기본기와 순서`], ['이런 분들에게 추천해요', `${c.cat2} 업무를 처음 맡았거나 다시 정리하고 싶은 분`], ['이런 점이 특별해요', '짧은 개념 설명 뒤 실제 업무 장면으로 바로 적용해 봐요']].map(([t, d], i) => `<div><b>${PK_CORE_IC[i]}${t}</b><p>${esc(d)}</p></div>`).join('')}</div></div>`;
-const pkTeacher = (nm, org, lab = '강사 정보', intro = '') => { const p = personOf(nm); return `<div class="pk-s"><div class="lbl">${lab}</div><div class="prof pk-prof">${p ? `<img class="av" src="img/people/${p[0]}.jpg" alt="${esc(nm)} 사진">` : `<span class="av">${esc(nm)[0]}</span>`}<div><b>${esc(nm)}</b>${org ? `<small>${esc(org)}</small>` : ''}</div></div>${intro ? `<p class="pk-txt pk-tintro">${esc(intro)}</p>` : ''}</div>`; };
+const pkTeacher = (nm, org, lab = '강사 정보', intro = '', car = '') => { const p = personOf(nm); return `<div class="pk-s"><div class="lbl">${lab}</div><div class="prof pk-prof">${p ? `<img class="av" src="img/people/${p[0]}.jpg" alt="${esc(nm)} 사진">` : `<span class="av">${esc(nm)[0]}</span>`}<div><b>${esc(nm)}</b>${org ? `<small>${esc(org)}</small>` : ''}</div></div>${intro ? `<p class="pk-txt pk-tintro">${esc(intro)}</p>` : ''}${car}</div>`; };
 /* 강사 소개 글(정책서 콘텐츠 상세 §2-3 '저서 · 소개 — 없으면 감춤', 2026-12-06 사용자 지정): 일부 콘텐츠만 소개 글이 있는 예시. 실제 인물 이력은 지어내지 않고 분야 · 강의 방식만 */
 const hasIntro = cd => hash(cd + '강사소개') % 3 === 0;
 const tIntro = (cd, c) => hasIntro(cd) ? `${c.cat2} 분야 강의를 맡고 있어요. 현장에서 자주 만나는 상황을 예로 들어 개념을 짧게 설명하고, 바로 써 볼 수 있는 방법으로 정리해 드려요.` : '';
+/* 강사 경력(2026-12-09 사용자 지정 — 목업): 소개 글 아래(소개가 없으면 이름 아래) 줄바꿈만으로 3줄, 앞 블릿 없음. 강사는 실제 인물 사진 · 이름이라
+   지어낸 회사 · 학력 대신 화면에 이미 있는 소속 · 직함 · 분야로만 만듦 — 1줄 = 現 소속 직함, 2줄 = 휴넷CEO 아티클 기고(사진 출처), 3줄 = 이 콘텐츠 분야 강의 */
+const tCareer = (p, c) => { const role = p[1].split(' ').slice(1).join(' '), cur = /(교수|기자)$/.test(p[2]) ? p[2] : `${p[2]} ${role}`;
+  return `<p class="pk-txt pk-tintro pk-tcar">${[`現 ${cur}`, '휴넷CEO 아티클 기고', `${c.cat2} 분야 기업 강의 · 워크숍 진행`].map(esc).join('<br>')}</p>`; };
 /* 강사 여러 명(2026-12-08 사용자 지정 — 강사 N명 시안 A안 「모두 보여 주기」): 과정 · 시리즈 일부는 강사 2 · 3 · 5명(예시 데이터). 첫 강사 = teacherOf(교재 저자와 같음).
    정보 패널 · 크게 보기 「강사 정보 N명」 = 1명일 때 모양(사진 · 이름 · 소속 · 소개)을 사람 수만큼 쌓고, 4명부터는 3명만 + 「강사 N명 더 보기」(S.tchOpen = 펼친 콘텐츠). 소개 글은 콘텐츠마다(hasIntro) 있거나 없음 */
 const T_INTRO2 = ['핵심 개념 부분을 맡고 있어요. 어려운 개념을 일상 예시로 풀어 바로 이해되게 정리해 드려요.', '실무 사례 부분을 맡고 있어요. 현장에서 바로 쓰는 도구와 순서를 짧게 보여 드려요.', '흐름 읽기를 맡고 있어요. 뉴스로만 보던 변화가 우리 일에 어떻게 닿는지 사례로 짚어 드려요.', '정리와 실습을 맡고 있어요. 배운 내용을 내 업무 계획으로 바꿔 보는 시간을 함께해요.'];
 const tchN = cd => { const t = (info(cd) || {}).type; if (t !== '과정' && t !== '시리즈') return 1; const r = hash(cd + '강사수') % 20; return r < 1 ? 5 : r < 3 ? 3 : r < 6 ? 2 : 1; };
 const teachersOf = cd => { const i0 = PEOPLE.indexOf(teacherOf(cd)); return Array.from({ length: tchN(cd) }, (_, j) => PEOPLE[(i0 + j) % PEOPLE.length]); };
-const pkT = (cd, c) => { const ts = teachersOf(cd); if (ts.length < 2) return pkTeacher(ts[0][1], ts[0][2], '강사 정보', tIntro(cd, c));
-  const it = hasIntro(cd), open = S.tchOpen === cd, row = (p, j) => `<div class="pk-ti${j >= 3 ? ' pk-tx' : ''}"><div class="prof pk-prof"><img class="av" src="img/people/${p[0]}.jpg" alt="${esc(p[1])} 사진"><div><b>${esc(p[1])}</b><small>${esc(p[2])}</small></div></div>${it ? `<p class="pk-txt pk-tintro">${esc(j ? T_INTRO2[(j - 1) % T_INTRO2.length] : tIntro(cd, c))}</p>` : ''}</div>`;
+const pkT = (cd, c) => { const ts = teachersOf(cd); if (ts.length < 2) return pkTeacher(ts[0][1], ts[0][2], '강사 정보', tIntro(cd, c), tCareer(ts[0], c));
+  const it = hasIntro(cd), open = S.tchOpen === cd, row = (p, j) => `<div class="pk-ti${j >= 3 ? ' pk-tx' : ''}"><div class="prof pk-prof"><img class="av" src="img/people/${p[0]}.jpg" alt="${esc(p[1])} 사진"><div><b>${esc(p[1])}</b><small>${esc(p[2])}</small></div></div>${it ? `<p class="pk-txt pk-tintro">${esc(j ? T_INTRO2[(j - 1) % T_INTRO2.length] : tIntro(cd, c))}</p>` : ''}${tCareer(p, c)}</div>`;
   return `<div class="pk-s"><div class="lbl">강사 정보<small>${ts.length}명</small></div><div class="pk-tl${it ? '' : ' pk-tl-ni'}${open ? ' open' : ''}">${ts.map(row).join('')}</div>${ts.length > 3 ? `<button type="button" class="pk-more pk-tchm" data-tmore="${cd}" aria-expanded="${open}">${open ? '접기' : `강사 ${ts.length - 3}명 더 보기`}${I.down}</button>` : ''}</div>`; };
 document.addEventListener('click', e => { const b = e.target.closest('[data-tmore]'); if (!b) return; const l = b.previousElementSibling, on = !l.classList.contains('open');   // 강사 더 보기 · 접기(다시 그리지 않고 이 구역만)
   S.tchOpen = on ? b.dataset.tmore : null; l.classList.toggle('open', on); b.setAttribute('aria-expanded', on); b.firstChild.textContent = on ? '접기' : `강사 ${l.children.length - 3}명 더 보기`; });
@@ -4033,7 +4043,7 @@ function peekContent(cd) {
   /* 카드뉴스 — 카드 뷰어(좌우 넘김) → 메타 → 댓글 → 추천. 비멤버 = 앞 4장 + 잠금 카드 */
   if (f.type === '카드뉴스') { const [im, ttl, sl = 12] = cnCover(cd), free = use ? sl : Math.min(4, sl - 1), st = S.cnLk && !use ? free : 0; S.cnLk = false;   // st = 처음 보이는 카드(다이렉트 네비 「잠금」 = 잠금 카드부터, 2026-12-09)
     const slides = Array.from({ length: use ? sl : free + 1 }, (_, i) => i === 0 ? `<div class="cnv-s${st === 0 ? ' on' : ''}"><img src="img/cardnews/${im}.jpg" alt="${esc(ttl)} 표지"></div>` : i < free || use ? `<div class="cnv-s"><div class="cnv-pg"><span class="cnv-lg">휴넷CEO</span><b>${i + 1}</b><i></i><i></i><i class="s"></i></div></div>` : `<div class="cnv-s lk${st === i ? ' on' : ''}">${pkLock('볼')}</div>`).join('');
-    return `<div class="cnv" data-cnv data-n="${sl}" data-free="${use ? sl : free}"><div class="cnv-v">${slides}</div><div class="cnv-nav"><button type="button" class="cnv-a l" data-cnnav="-1" aria-label="이전 카드"${st ? '' : ' disabled'}>${I.left}</button><span class="cnv-n num"><b>${st + 1}</b> / ${sl}</span><button type="button" class="cnv-a r" data-cnnav="1" aria-label="다음 카드"${st ? ' disabled' : ''}>${I.right}</button></div></div>`   // 2026-12-06(사용자 지정): 넘김 버튼 · 쪽 표시 = 카드 위가 아니라 카드 아래 한 줄
+    return `<div class="cnv" data-cnv data-n="${sl}" data-free="${use ? sl : free}"><div class="cnv-v">${slides}<button type="button" class="cnv-fs" data-cnfs aria-label="카드뉴스 전체 보기" title="전체 보기">${ic('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', 18)}</button></div><div class="cnv-nav"><button type="button" class="cnv-a l" data-cnnav="-1" aria-label="이전 카드"${st ? '' : ' disabled'}>${I.left}</button><span class="cnv-n num"><b>${st + 1}</b> / ${sl}</span><button type="button" class="cnv-a r" data-cnnav="1" aria-label="다음 카드"${st ? ' disabled' : ''}>${I.right}</button></div></div>`   // 2026-12-06(사용자 지정): 넘김 버튼 · 쪽 표시 = 카드 위가 아니라 카드 아래 한 줄
       + `
       ${pkChips(f, c)}<h3 class="pk-t">${esc(ttl)}</h3><p class="pk-meta">총 ${sl}장</p>
       ${pkComments(cd)}${pkRecs(c, f, cd)}
@@ -4087,6 +4097,26 @@ function peekContent(cd) {
 const cmtWhy = bx => { if (!S.auth) return lgGate({ sel: '[data-cin]', focus: true }); const w = bx.nextElementSibling; if (!w || !w.classList.contains('cmt-why')) return; w.innerHTML = `${esc(bx.dataset.cblock)}${S.auth ? '' : '<button type="button" class="btn line sm" data-cwhylg>로그인</button>'}`; w.hidden = false; };   // 쓸 수 없는 상태에서 입력칸 · 별을 누르면 그 아래 안내
 document.addEventListener('focusin', e => { const ta = e.target.closest && e.target.closest('#pkCmt [data-cin]'); if (!ta) return; const bx = ta.closest('.cmt-in'); if (bx.dataset.cblock) { ta.blur(); cmtWhy(bx); } });
 document.addEventListener('click', e => { if (S.cmtEpO && !e.target.closest('.cmt-epd')) { const cd = S.cmtEpO; S.cmtEpO = null; cmtRedraw(cd); } if (S.cmtSoO && !e.target.closest('.cmt-sod')) { const cd = S.cmtSoO; S.cmtSoO = null; cmtRedraw(cd); } }, true);   // 회차 고르기 · 리뷰 정렬 팝오버 = 바깥을 누르면 닫힘   // 회차 고르기 팝오버 = 바깥을 누르면 닫힘
+/* 2026-12-09(사용자 지정 — 추가 기능, 다음 「변경 사항 검수 정리」에 넣을 것): 카드뉴스 전체 보기 — 정보 패널 · 크게 보기 화면 카드 오른쪽 위 버튼 → 화면 전체 검정 + 가운데 카드 + 카드 아래 쪽 표시(넘김 버튼은 카드 양옆),
+   줄이기 버튼 = 화면(뷰포트) 오른쪽 위. 패널의 카드 뷰어를 그대로 옮겨 와 보던 쪽이 이어지고, 닫으면 패널 제자리로 돌아감. Esc · ←/→ · 모바일 옆으로 밀기, 주소가 바뀌면 닫힘 */
+function cnFsOpen(btn) {
+  const v = btn.closest('[data-cnv]'); if (!v || document.getElementById('cnFs')) return;
+  const ph = document.createElement('div'); ph.hidden = true; v.before(ph);
+  const o = document.createElement('div'); o.id = 'cnFs'; o.className = 'cnfs'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', '카드뉴스 전체 보기');
+  o.innerHTML = `<button type="button" class="cnfs-x" data-cnfx aria-label="전체 보기 닫기" title="작게 보기">${ic('<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>', 20)}</button>`;
+  o.appendChild(v); document.body.appendChild(o); document.body.classList.add('cnfs-on');
+  const nav = d => { const b = v.querySelector(`[data-cnnav="${d}"]`); if (b && !b.disabled) b.click(); };
+  const key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.altKey && !e.metaKey && !e.ctrlKey) { e.preventDefault(); e.stopPropagation(); nav(e.key === 'ArrowLeft' ? -1 : 1); } };
+  let sx = null, sy = 0;
+  o.addEventListener('touchstart', e => { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } else sx = null; }, { passive: true });
+  o.addEventListener('touchend', e => { if (sx == null) return; const c = e.changedTouches[0], dx = c.clientX - sx, dy = c.clientY - sy; sx = null; if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5) nav(dx < 0 ? 1 : -1); }, { passive: true });
+  const close = () => { if (!o.isConnected) return; document.removeEventListener('keydown', key, true); removeEventListener('hashchange', close); if (ph.parentNode) ph.replaceWith(v); o.remove(); document.body.classList.remove('cnfs-on'); v.querySelector('[data-cnfs]')?.focus({ preventScroll: true }); };
+  o.querySelector('[data-cnfx]').onclick = close;
+  o.addEventListener('click', e => { if (e.target.closest('.pk-lock button, .pk-lock a')) close(); }, true);   // 잠금 카드의 가입 · 무료체험 · 로그인 = 전체 보기를 닫고 그 다음 화면으로
+  document.addEventListener('keydown', key, true); addEventListener('hashchange', close);
+  o.querySelector('[data-cnfx]').focus({ preventScroll: true });
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-cnfs]'); if (b) cnFsOpen(b); });
 /* 정보 패널 안 동작(2026-12-05): 카드뉴스 넘기기 · 영상 재생 · 무료체험 시작(로그아웃이면 로그인으로) · 포함 과정 바로가기 · 공유 */
 document.addEventListener('click', e => {
   const nv = e.target.closest('[data-cnnav]'); if (nv) { const v = nv.closest('[data-cnv]'), sl = [...v.querySelectorAll('.cnv-s')], cur = sl.findIndex(x => x.classList.contains('on')), nx = Math.max(0, Math.min(sl.length - 1, cur + +nv.dataset.cnnav));
@@ -4604,7 +4634,7 @@ function mbChg() {
     ${ok || M.busy ? '' : '<p class="mb-why r">필수 약관에 동의해야 멤버십을 바꿀 수 있어요</p>'}</div></div>`;
 }
 /* 정기결제 해지 = 따로 페이지(#profile/quit — 사용자 지정 2026-12-03, 전에는 카드 안에서 펼침). 폭은 알림 목록과 같은 .msg, 해지 내용만:
-   ← 멤버십 · 제목 · 안내 · 지금 멤버십 · 이용 가능일 · (변경 예약 취소 안내) · 해지 사유(선택, 하나) · 상세 의견(선택) → [해지 안 함] [해지하기] */
+   ← 멤버십 · 제목 · 안내 · 지금 멤버십 · 이용 가능일 · (변경 예약 취소 안내) · 해지 사유(선택, 하나) · 상세 사유(선택 — 2026-12-09 「상세 의견」에서 이름 바꿈, 탈퇴 · 환불과 같게) → [해지 안 함] [해지하기] */
 function renderMbQuit() {
   const M = S.mb, p = MB_P[M.plan];
   view.innerHTML = `<article class="msg mbq"><a class="msg-back" href="#profile">${I.left}<span>멤버십</span></a>
@@ -4613,7 +4643,7 @@ function renderMbQuit() {
     <dl class="mb-sum mbq-sum"><div><dt>멤버십</dt><dd><b>${mbName(M.plan)}</b><span>${won(p.won)} / ${p.per}</span></dd></div><div><dt>이용 가능일</dt><dd><b>${M.end}까지</b></dd></div></dl>
     ${M.rsv ? '<p class="mb-info warn mbq-w">해지하면 월간 멤버십 변경 예약도 함께 취소돼요</p>' : ''}
     <div class="mb-fs mbq-fs"><p class="mb-l" id="mbWhyT">해지 사유 <small>선택</small></p><div class="mb-whys" role="radiogroup" aria-labelledby="mbWhyT">${MB_WHY.map((t, i) => `<button type="button" class="mb-ro${M.why === i ? ' on' : ''}" role="radio" aria-checked="${M.why === i}" data-mb="why:${i}"><i class="mb-rd" aria-hidden="true"></i>${t}</button>`).join('')}</div></div>
-    <label class="mb-fs mbq-fs"><span class="mb-l">상세 의견 <small>선택</small></span><textarea class="mb-ta" data-mbopn maxlength="500" rows="4" placeholder="서비스를 더 낫게 만드는 데 참고할게요">${esc(M.opn)}</textarea></label>
+    <label class="mb-fs mbq-fs"><span class="mb-l">상세 사유 <small>선택</small></span><textarea class="mb-ta" data-mbopn maxlength="500" rows="4" placeholder="서비스를 더 낫게 만드는 데 참고할게요">${esc(M.opn)}</textarea></label>
     <div class="mbq-act"><button type="button" class="btn line" data-mb="close">해지 안 함</button><button type="button" class="btn ink" data-mb="quit">해지하기</button></div></article>`;
 }
 /* 회원 탈퇴 = 따로 페이지(#profile/leave — 사용자 지정 2026-12-03): 정기결제 해지 페이지(.mbq)와 같은 결. 정책서 「(완)회원탈퇴」 §2 · §4 · §6 단계(2026-12-04 채움):
@@ -4654,7 +4684,7 @@ function lvSum() {   // 차단 안내 아래 지금 멤버십(구독중 · 결�
   const M = S.mb; if (!mbMem()) return '';
   const bd = M.st === 'pay' ? mbBd('pay', '결제 확인 필요') : M.st === 'quit' ? mbBd('blue', '해지예약') : mbBd('on', '구독중');
   const [dt, dd] = M.st === 'on' ? ['다음 결제일', M.next] : [M.st === 'pay' ? '서비스 이용 가능일' : '이용 가능일', M.end + '까지'];
-  return `<dl class="mb-sum mbq-sum lvq-sum"><div><dt>멤버십</dt><dd><span class="lvq-ms">${bd}<b>${mbName(M.plan)}</b></span></dd></div><div><dt>${dt}</dt><dd><b>${dd}</b></dd></div></dl>`;
+  return `<dl class="mb-sum mbq-sum lvq-sum"><div><dt>멤버십</dt><dd><span class="lvq-ms"><b>${mbName(M.plan)}</b>${bd}</span></dd></div><div><dt>${dt}</dt><dd><b>${dd}</b></dd></div></dl>`;
 }
 const lvReady = L => L.why !== null && (L.sns || !!L.pw);
 function renderLeave() {
@@ -4798,7 +4828,9 @@ document.addEventListener('click', e => {
 /* 현재 플랜 정보 — 상태별 카드(정책서 §5-1): 미구독 · 구독 만료 · 무료체험 중 · 구독중(변경예약 · 변경 당일) · 결제 확인 필요 · 해지예약 */
 function mbCard() {
   const M = S.mb, p = MB_P[M.plan];
-  const top = (bd, nm, sub, right = '') => `<div class="mb-top"><span class="mb-logo" aria-hidden="true">${HU_APP}</span><div class="mb-nm">${bd ? `<span class="mb-bds">${bd}</span>` : ''}<b>${nm}</b>${sub ? `<small>${sub}</small>` : ''}</div>${right}</div>`;
+  /* 2026-12-09(사용자 지정 · 모든 기기): 상태 칩 = 카드 맨 오른쪽 위(이름 줄 끝, 구독중 + 변경예약은 함께), 멤버십명 · 가격 · 날짜(다음 결제일 · 이용 가능일 · 만료일) = 로고 옆 같은 왼쪽 선에 차례로.
+     전에는 칩이 이름 위, 날짜는 PC 오른쪽 크게 · 모바일 카드 왼쪽 끝 — 날짜가 두드러질 필요 없어 PC도 모바일처럼 왼쪽 아래 */
+  const top = (bd, nm, sub, dates = '') => `<div class="mb-top"><span class="mb-logo" aria-hidden="true">${HU_APP}</span><div class="mb-nm"><div class="mb-nh"><b>${nm}</b>${bd ? `<span class="mb-bds">${bd}</span>` : ''}</div>${sub ? `<small>${sub}</small>` : ''}${dates}</div></div>`;
   const rows = r => `<dl class="mb-rows">${r.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const note = (t, btn, cls = '') => `<div class="mb-note ${cls}"><p>${t}</p>${btn ? `<div class="mb-nb">${btn}</div>` : ''}</div>`;
   const ask = (q, no, yes, act) => `<div class="mb-note ask" role="group"><p>${q}</p><div class="mb-nb"><button type="button" class="btn line sm" data-mb="no">${no}</button><button type="button" class="btn ink sm" data-mb="${act}">${yes}</button></div></div>`;
@@ -4806,11 +4838,11 @@ function mbCard() {
   if (M.st === 'none') h = top('', '이용 중인 멤버십이 없어요', `월 ${won(MB_P.m.won)}부터 마이크로러닝을 무제한으로 학습할 수 있어요`) + mbJoin(false, false);   // 미구독 = 가입 창을 펼친 모습이 기본(사용자 지정 2026-12-03 — 버튼만 있으면 어색해서)
   else if (M.st === 'exp') h = top(mbBd('off', '구독 만료'), mbName(M.plan), '', rows([['만료일', M.end]]))
     + (M.open === 'join' ? mbJoin() : note('이용 중인 멤버십이 없어요<small>다시 시작하면 멈춘 곳부터 이어서 볼 수 있어요</small>', '<button type="button" class="btn ink sm" data-mb="open:join">멤버십 다시 시작하기</button>'));
-  else if (M.st === 'trial') h = top(mbBd('trial', '무료체험 중'), '무료체험', `${M.end}까지 이용할 수 있어요`, `<span class="mb-dd">D-${M.dday}</span>`)
-    + (M.open === 'join' ? mbJoin(true) : '<div class="mb-act"><button type="button" class="btn ink sm" data-mb="open:join">멤버십 가입하기</button></div>');
+  else if (M.st === 'trial') h = top(mbBd('trial', `무료체험 중<span class="mb-dd">D-${M.dday}</span>`), '무료체험', `${M.end}까지 이용할 수 있어요`)   // D-day = 칩 안(2026-12-09 사용자 지정)
+    + (M.open === 'join' ? mbJoin(true) : '<div class="mb-act end"><button type="button" class="btn ink sm" data-mb="open:join">멤버십 가입하기</button></div>');   // [멤버십 가입하기] = 오른쪽 끝
   else {
     const bd = M.st === 'pay' ? mbBd('pay', '결제 확인 필요') : M.st === 'quit' ? mbBd('blue', '해지예약') : mbBd('on', '구독중') + (M.rsv ? mbBd('blue', '변경예약') : '');
-    h = top(bd, mbName(M.plan), `${won(p.won)} / ${p.per}`, rows([M.st === 'pay' ? ['서비스 이용 가능일', M.end] : M.st === 'quit' ? ['이용 가능일', M.end] : ['다음 결제일', M.next]]));   // 날짜 = 위 줄 오른쪽(사용자 지정 2026-12-04 — 오른쪽 빈 공간 활용, 카드 한 줄 줄어듦)
+    h = top(bd, mbName(M.plan), `${won(p.won)} / ${p.per}`, rows([M.st === 'pay' ? ['서비스 이용 가능일', M.end] : M.st === 'quit' ? ['이용 가능일', M.end] : ['다음 결제일', M.next]]));   // 날짜 = 가격 아래 같은 왼쪽 선(2026-12-09 — 12-04의 PC 오른쪽 큰 날짜에서 옮김)
     if (M.st === 'pay') h += note(`결제가 되지 않았어요. ${M.end}까지 이용할 수 있어요. 결제 수단을 확인해 주세요.<small>${M.tries}</small>`, '<button type="button" class="btn ink sm" data-mb="card">결제 수단 확인</button>', 'warn');
     else if (M.st === 'quit') h += M.ask === 'unquit' ? ask('해지 예약을 취소할까요?', '아니요', '해지 예약 취소', 'unquit') : note('다음 결제일부터 결제되지 않아요<small>이용 가능일까지 혜택은 그대로 유지돼요</small>', '<button type="button" class="btn line sm" data-mb="ask:unquit">해지 예약 취소</button>');
     else if (M.rsv) h += note('연간 멤버십 만료일에 월간 멤버십으로 바뀌어요', '<button type="button" class="btn line sm" data-mb="unrsv">예약 취소</button>');
@@ -5208,7 +5240,7 @@ function renderSettings(arg) {   // 109차: 설정 = 별도 화면 — 알림 �
   S.pwFrom = null;
   if (S.alAsk) { S.alAsk = false; requestAnimationFrame(autoAsk); }   // 다이렉트 네비 '자동 로그인 켜기 확인'
   if (arg === 'security') return S.app ? renderSecurity() : go('settings');   // 보안설정 = 앱 화면에만(웹은 설정 › 로그인 구역 그대로)
-  view.innerHTML = `<article class="msg pf st">${mcBack('settings') || (S.setFrom ? `<a class="msg-back" href="#noti">${I.left}<span>알림</span></a>` : '')}<h1>설정</h1><p class="st-intro">알림 · 로그인 · 화면 설정을 바꿀 수 있어요. 회원정보는 <a class="pf-txt" href="#profile">회원정보</a>에서 바꿔요.</p>${pfSettings()}</article>`;
+  view.innerHTML = `<article class="msg pf st">${mcBack('settings') || (S.setFrom ? `<a class="msg-back" href="#noti">${I.left}<span>알림</span></a>` : '')}<h1>설정</h1>${''/* 2026-12-09(사용자 지정): 제목 아래 부가 설명(st-intro) 없앰 — 설정 · 보안설정 · 구매내역 모두, PC · 모바일 모두 */}${pfSettings()}</article>`;
 }
 const pfRe = () => current[0] === 'settings' ? renderSettings(current[1]) : renderProfile();
 
@@ -5220,7 +5252,7 @@ const snsVia = () => { const w = LV_SNS.includes(lgLast()) ? lgLast() : '카카�
 const PK_ERR = { fail: '패스키를 등록하지 못했어요. 다시 시도해 주세요.', none: '기기에 등록된 패스키가 없어요. 기기 설정에서 패스키를 먼저 등록해 주세요.' };
 function renderSecurity() {
   const lock = S.pk === 'on', au = !!S.set.auto, sns = pfSns();
-  view.innerHTML = `<article class="msg pf st sec"><a class="msg-back" href="#settings">${I.left}<span>설정</span></a><h1>보안설정</h1><p class="st-intro">로그인 방법과 비밀번호를 관리해요</p>
+  view.innerHTML = `<article class="msg pf st sec"><a class="msg-back" href="#settings">${I.left}<span>설정</span></a><h1>보안설정</h1>
     <h2 class="pf-sub">로그인</h2>
     <div class="st-nt st-q">
       <div class="st-qr"><div><b>자동 로그인</b><small id="secAuD">${lock ? '패스키를 쓰는 동안에는 바꿀 수 없어요' : au ? '로그아웃하기 전까지 로그인 상태가 유지돼요' : '켜 두면 다음에도 로그인 상태가 유지돼요'}</small></div><button type="button" class="st-sw" data-sta="auto" role="switch" aria-checked="${au}" aria-label="자동 로그인" aria-describedby="secAuD"${lock ? ' disabled' : ''}><span class="sw ${au ? 'on' : ''}" aria-hidden="true"></span></button></div>
@@ -5805,8 +5837,7 @@ function renderPurchases(arg) {
     : `${tabs}<div class="msa-hd no-t od-lh"><p class="msa-sum">주문 <b class="num">${L.length}</b></p><div class="msa-hr">${ddPill('odper', per === '전체' ? '전체 기간' : per, OD_PER.map(t => [t, t === '전체' ? '전체 기간' : t]), per, per !== '전체', true)}</div></div>
     ${per === '기간 직접 선택' ? `<div class="od-rg"><input type="date" class="od-in" data-odrg="0" value="${rg[0]}" aria-label="시작일"><span aria-hidden="true">~</span><input type="date" class="od-in" data-odrg="1" value="${rg[1]}" aria-label="종료일"></div>` : ''}
     ${L.length ? `<div class="nl-box od-list">${rows}</div>${L.length > n ? `<div class="more"><button type="button" class="btn line od-more" data-odmore>더보기 <span class="num">${n} / ${L.length}</span></button></div>` : ''}` : `<p class="od-none">${per === '전체' ? `${tab} 구매 내역이 없어요` : '선택한 기간에 구매 내역이 없어요'}</p>`}`;
-  view.innerHTML = `<article class="msg msa od od-pl"><a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a><h1>구매내역</h1>
-    <p class="st-intro">${esc(NAME)}님, 내 콘텐츠와 결제 내역을 확인할 수 있어요</p>${body}</article>`;
+  view.innerHTML = `<article class="msg msa od od-pl"><a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a><h1>구매내역</h1>${body}</article>`;
 }
 function odListRe(sel) { const y = mainEl.scrollTop; renderPurchases(''); mainEl.scrollTop = y; if (sel) document.querySelector('#view ' + sel)?.focus({ preventScroll: true }); }
 DD_SET.odper = v => { S.odPer = v; S.odShown = 20; odListRe(v === '기간 직접 선택' ? '[data-odrg="0"]' : ''); };
