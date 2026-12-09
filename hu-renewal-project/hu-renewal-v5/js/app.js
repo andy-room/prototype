@@ -573,12 +573,13 @@ const secH = (t, p = '', link) => `<div class="sec-h"><div><h2>${t}</h2>${p ? `<
 const NORES = (m = '') => `<div class="nores${m ? ' ' + m : ''}" role="status"><span class="nores-ic">${I.search}</span><b>찾는 결과가 없어요</b><p>다른 검색어나 조건으로 다시 찾아보세요</p></div>`;
 const mh = (title, sub = '', right = '', cls = '') => `<div class="mh ${cls}"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${right ? `<div class="r">${right}</div>` : ''}</div>`;
 const PT = t => `<span class="pt" data-t="${esc(String(t))}">${t}</span>`;   // 39차: 고른 항목을 굵게 해도 옆 항목이 밀리지 않게 굵은 글자 폭을 미리 잡아 둠
-const pills = (items, on, attr, grp = '') => `<div class="pills"${grp}>${items.map(t => `<button class="pill ${t === on ? 'on' : ''}" ${attr}="${esc(t)}">${PT(t)}</button>`).join('')}</div>`;
+const pills = (items, on, attr, grp = '', cls = '') => `<div class="pills${cls ? ' ' + cls : ''}"${grp}>${items.map(t => `<button class="pill ${t === on ? 'on' : ''}" ${attr}="${esc(t)}">${PT(t)}</button>`).join('')}</div>`;
 
 /* 2026-12-07(사용자 지정 — 모바일 767 이하만): 분류 알약 줄 → 「고른 값 ▾」 버튼 하나 + 아래 시트(3번 드롭다운).
    알약 묶음(.pills)에 data-mdd="시트 제목"을 달면, 묶음 맨 앞에 버튼을 넣고(모바일에서만 보임 — 알약은 숨김) 고른 항목을 그대로 비춤.
    시트에서 고르면 원래 알약을 누른 것과 같게(그 화면의 기존 동작 그대로). 태블릿 · PC는 지금 알약 그대로.
-   적용: 알림 목록 · 마이클래스 마이 스킬 · 나의 학습 · 나의 학습 전체 · 마이 스킬 전체 */
+   적용: 알림 목록 · 마이클래스 마이 스킬 · 나의 학습 · 나의 학습 전체 · 마이 스킬 전체
+   2026-12-09(사용자 지정): 알림 목록만 밑줄 탭(.pills.ut — 회원정보 「기본 정보 · 멤버십」 탭 크기)으로 바꿔 data-mdd를 뗌, 나머지 네 곳은 그대로 */
 const mddSplit = b => { const t = b.textContent.trim(), m = t.match(/^(.*\S)\s+(\d[\d,]*)$/); return m ? [m[1], m[2]] : [t, '']; };   // '학습 중 20' → ['학습 중', '20']
 const mddIc = b => { const g = b.querySelector(':scope > svg'); return g ? g.outerHTML : ''; };   // 알약 앞 아이콘(커리어) 그대로
 function mddSync() {
@@ -1223,8 +1224,8 @@ function renderNotiList() {   // 104차: 알림 목록 = 가운데 콘텐츠 구
   const all = notiOf(S.nf), k = unread(), pages = Math.max(1, Math.ceil(all.length / NL_N)), p = S.nlPage = Math.min(Math.max(1, S.nlPage || 1), pages);
   const list = all.slice((p - 1) * NL_N, p * NL_N);
   const pager = `<nav class="nl-pg" aria-label="알림 페이지"><button data-nlpg="${p - 1}" ${p === 1 ? 'disabled' : ''} aria-label="이전 페이지">${I.left}</button>${Array.from({ length: pages }, (_, i) => i + 1).map(i => `<button class="${i === p ? 'on' : ''}" data-nlpg="${i}" ${i === p ? 'aria-current="page"' : ''}>${i}</button>`).join('')}<button data-nlpg="${p + 1}" ${p === pages ? 'disabled' : ''} aria-label="다음 페이지">${I.right}</button></nav>`;
-  view.innerHTML = `<article class="msg nl"><div class="nl-h"><span class="nl-hl"><h1>알림${k ? `<em class="nl-cnt">${k}</em>` : ''}</h1>${k ? '<button type="button" class="nl-gb" data-nlread>모두 읽음</button>' : ''}</span><a class="nl-gb nl-set" href="#settings" aria-label="알림 설정">${I.gear}<span>설정</span></a></div>
-    <div class="nl-f">${pills(NL_F, S.nf, 'data-nlf', ' data-mdd="알림 분류"')}<button type="button" class="nl-ur st-sw" data-nlur role="switch" aria-checked="${!!S.nUr}"><span>안 읽음</span><span class="sw ${S.nUr ? 'on' : ''}" aria-hidden="true"></span></button></div>
+  view.innerHTML = `<article class="msg nl">${mcBack('noti')}<div class="nl-h"><span class="nl-hl"><h1>알림${k ? `<em class="nl-cnt">${k}</em>` : ''}</h1>${k ? '<button type="button" class="nl-gb" data-nlread>모두 읽음</button>' : ''}</span><a class="nl-gb nl-set" href="#settings" aria-label="알림 설정">${I.gear}<span>설정</span></a></div>
+    <div class="nl-f">${pills(NL_F, S.nf, 'data-nlf', ' role="group" aria-label="알림 분류"', 'ut')}<button type="button" class="nl-ur st-sw" data-nlur role="switch" aria-checked="${!!S.nUr}"><span>안 읽음</span><span class="sw ${S.nUr ? 'on' : ''}" aria-hidden="true"></span></button></div>
     ${list.length ? `<div class="nl-box">${list.map(n => `<a class="nl-it ${n.read ? '' : 'unread'}" href="#noti/${n.id}"><span class="nl-b"><b>${esc(n.title)}</b><small>${notiCat(n)} · ${n.time}</small></span>${n.read ? '' : '<i class="dot" aria-label="안 읽음"></i>'}${I.right}</a>`).join('')}</div>${pager}` : `<div class="nores nl-none" role="status"><span class="nores-ic">${I.bell}</span><b>알림이 없어요</b><p>새 알림이 오면 여기에 보여 드릴게요</p></div>`}</article>`;   // 비었을 때 = 분류 · 안 읽음 관계없이 같은 안내 하나
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-dtgx]'); if (b) gxWarp(b.dataset.dtgx, false); });
@@ -1240,6 +1241,7 @@ document.addEventListener('click', e => {   // 108차: 마이 스킬 목록 ↔ 
 document.addEventListener('click', e => {   // 프로필 줄 오른쪽 아이콘: 기본 정보 = 회원정보 '기본 정보' 탭, 설정 = 설정 화면
   if (e.target.closest('[data-goinfo]')) { S.pfTab = 'info'; S.pfEdit = null; S.dov = false; S.mcFrom = 'profile'; return go('profile'); }   // 2026-12-07(사용자 지정): 마이클래스에서 들어오면 위에 「‹ 마이클래스」(구매내역과 같게)
   if (e.target.closest('[data-goset]')) { S.dov = false; S.mcFrom = 'settings'; return go('settings'); }
+  if (e.target.closest('[data-mcnoti]')) { S.mcFrom = 'noti'; S.nlPage = 1; }   // 2026-12-09(사용자 지정): 마이클래스 「읽지 않은 알림」에서 알림 목록으로 = 위에 「‹ 마이클래스」(기본 정보 · 설정 · 구매내역과 같게), 알림 글을 열었다 돌아와도 그대로
   if (e.target.closest('[data-gobuy]')) { S.dov = false; return go('purchases'); }   // 2026-12-06: 구매내역 = 마이클래스 프로필 상자 아이콘(기본 정보 · 구매내역 · 설정)
 });
 document.addEventListener('click', e => {   // 106차: 마이클래스 이름 아래 멤버십 칩 → 회원정보 '멤버십 · 구독' 탭
@@ -1271,8 +1273,8 @@ let nudgeT;
 function notiBox() {
   const n = unread(), last = NOTI.find(x => !x.read);
   // 다 읽었으면 한 줄(사용자 지정 2026-12-04 — '지난 알림은 알림함에서 …'은 정보 중복): 종 · '읽지 않은 알림이 없어요' · 오른쪽 '알림함 ›'(누르면 알림함)
-  if (!n) return `<a class="pn none" href="#noti"><span class="pn-ic">${I.bell}</span><span class="pn-b"><b>읽지 않은 알림이 없어요</b></span><span class="pn-go">알림함</span>${I.right}</a>`;
-  return `<a class="pn" href="#noti"><span class="pn-ic">${I.bell}<i></i></span><span class="pn-b"><b>읽지 않은 알림 <em>${n}</em></b><small>${esc(last.title)}</small></span>${I.right}</a>`;
+  if (!n) return `<a class="pn none" href="#noti" data-mcnoti><span class="pn-ic">${I.bell}</span><span class="pn-b"><b>읽지 않은 알림이 없어요</b></span><span class="pn-go">알림함</span>${I.right}</a>`;
+  return `<a class="pn" href="#noti" data-mcnoti><span class="pn-ic">${I.bell}<i></i></span><span class="pn-b"><b>읽지 않은 알림 <em>${n}</em></b><small>${esc(last.title)}</small></span>${I.right}</a>`;
 }
 function nudgeHTML() {
   const n = unread(); if (!n) return '';
@@ -1614,7 +1616,7 @@ const CV_ST = { '발행완료': 'iss', '수령완료': 'got', '만료': 'exp' };
 const cvToday = () => { const d = new Date(2026, 11, 4); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`; };   // PDF 발급일 = 열람(생성) 시점(§2 · §8)
 /* 증명서 줄(알림 목록 줄) · 수강증/오픈배지 고스트 탭 — 나의 학습 전체 · 마이클래스 상자 '증명서' 탭이 같이 씀(2026-12-04 · 2026-12-07 사용자 지정: 나의 학습 전체도 오른쪽 「수강증 ▾」 필터 대신 왼쪽 고스트 탭 — 공통) */
 const cvSubTabs = B => `<div class="pills fd-sk-t cv-t" role="group" aria-label="증명서 종류">${[['pdf', '수강증', CERT_PDF.length], ['badge', '오픈배지', CERT_BADGE.length]].map(([v, t, n]) => `<button type="button" class="pill sm${(v === 'badge') === B ? ' on' : ''}" data-cvt="${v}" aria-pressed="${(v === 'badge') === B}">${PT(`${t} ${n}`)}</button>`).join('')}</div>`;
-const cvPdfRow = x => { const c = course(x.cd); return `<button type="button" class="nl-it cv-it cv-pdf" data-cvgo="${x.cd}">${c ? thumb(c, 'cv-th') : ''}<span class="nl-b"><b><span class="cv-n">${esc(c ? c.title : x.cd)}</span></b><small>완료일 <span class="num">${x.to}</span></small></span><span class="cv-go">열람하기</span>${I.right}</button>`; };
+const cvPdfRow = x => { const c = course(x.cd); return `<button type="button" class="nl-it cv-it cv-pdf" data-cvgo="${x.cd}" aria-label="${esc(c ? c.title : x.cd)} 수강증 열람하기">${c ? thumb(c, 'cv-th') : ''}<span class="nl-b"><b><span class="cv-n">${esc(c ? c.title : x.cd)}</span></b><small>완료일 <span class="num">${x.to}</span></small></span><span class="cv-go" title="열람하기" aria-hidden="true">${I.docL}</span></button>`; };   // 2026-12-09(사용자 지정): 「열람하기 ›」 → 증명서 문서 아이콘 20(PC · 태블릿 · 모바일 같음, 마이클래스 상자 · 나의 학습 전체 증명서 같은 줄)
 const cvBdRow = x => `<a class="nl-it cv-it" href="https://openbadge.hunet.co.kr" target="_blank" rel="noopener" aria-label="${esc(x.b)} 상세보기(새 창)"><span class="cv-bd ${CV_ST[x.st]}" aria-hidden="true">${ic('<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6"/>', 20)}</span><span class="nl-b"><b><span class="cv-n">${esc(x.b)}</span><em class="cv-st ${CV_ST[x.st]}">${x.st}</em></b><small>${esc(x.nm)} · 발행일 <span class="num">${x.at}</span>${x.exp ? ` · 유효기간 <span class="num">${x.exp}</span>까지` : ''}</small></span><span class="cv-go">상세보기</span>${ic('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>', 16)}</a>`;
 /* 2뎁스 필터 · 정렬 = 콘텐츠 목록 [콘텐츠 유형] · [인기순]과 같은 팝오버 버튼(.pill.sm 34, 2026-12-06 사용자 지정) — 나의 학습 · 증명서 · 구매내역이 같이 씀.
    1뎁스(학습 중 · 학습 완료 · 증명서 / 전체 · 과정 · 멤버십 / 알림 분류 / 커리어 스킬 · 그 외 스킬) = .pill 40, 관심(핀) 버튼 = .msa-lk 40 */
@@ -1745,7 +1747,7 @@ function renderDash(syncLp = true) {
       <section class="fbox mc-box" id="mcBox">${mcBoxHTML()}</section>
       <div class="logout-row">${logoutBtn}</div></div>`;
   } else {
-    el.innerHTML = `${mpg ? mh('마이클래스', '', '', 'fd-mph') : `<div class="dh fd-dh"><b>마이클래스</b><span class="dh-r">${dclose}</span></div>`}
+    el.innerHTML = `${mpg ? '' /* 2026-12-09(사용자 지정): 모바일 마이클래스 맨 위 「마이클래스」 타이틀 없음 — 프로필 상자부터 */ : `<div class="dh fd-dh"><b>마이클래스</b><span class="dh-r">${dclose}</span></div>`}
       <div class="fd fd2 one fd-dr${mpg ? ' fd-mp' : ''}${rdCls}"><div class="fd-main">${hero}${skBox}</div>${stBox}${mpg ? `<section class="fbox mc-box" id="mcBox">${mcBoxHTML()}</section>` : ''}
       <div class="logout-row">${logoutBtn}</div></div>`;
   }
@@ -2247,34 +2249,37 @@ function wisdomArt() {
 }
 /* ---------- 31차: HU+ 구독서비스 = 휴넷CEO · 리더십저니 좌우 반반 ----------
    두 칸 모두 같은 틀: 로고(휴넷 육각형 마크 + 서비스 이름) · 한 줄 소개 · 서비스 메뉴 글자 링크 4개(각 페이지로) · 오늘의 콘텐츠(사진 왼쪽 · 내용 오른쪽, 글이 흐려지며 끊김). 누르면 그 서비스 사이트로 이동(궁금증만 남기는 미끼).
-   특징 출처: 컨플루언스 AHS '휴넷CEO'·'리더십저니' 소개 페이지, '[정책] HU fam 멤버십 소개'(카드 등록 없이 1개월 무료 체험). 오늘의 콘텐츠는 두 서비스의 실제 아티클 화면(사용자 제공)에서 가져옴 */
+   특징 출처: 컨플루언스 AHS '휴넷CEO'·'리더십저니' 소개 페이지, '[정책] HU fam 멤버십 소개'(카드 등록 없이 1개월 무료 체험). 오늘의 콘텐츠는 두 서비스의 실제 아티클 화면(사용자 제공)에서 가져옴.
+   2026-12-09(사용자 지정): 오늘의 콘텐츠 = 사용자가 준 두 서비스의 실제 영상 페이지 — 휴넷CEO 인사이트 클립 Y00408047 · 리더십저니 리더십 라이브러리 영상 Y00406982(제목 · 분류 · 소개 · 재생 수 · 좋아요 · 썸네일 그대로, 썸네일은 그 페이지의 img.hunet.co.kr 주소).
+   영상이면(plays) 썸네일 가운데 재생 표시 + 「재생 N」, 누르면 그 영상 페이지로(새 창) */
 Object.assign(I, {
   eye: ic('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', 16),
   thumb: ic('<path d="M7 10v10H4V10zM7 10l4-7a2 2 0 0 1 3 2l-1 5h5.5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.3 20H7"/>', 16),
   lock: ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', 16),
   audio: ic('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>', 16),
+  vplay: ic('<path d="M7 4.8v14.4L19 12z"/>', 16),
 });
 const HUNET_MARK = '<svg viewBox="0 0 26 28" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M25.55 9.783a5.37 5.37 0 0 0-2.708-4.656L15.483.909a5.45 5.45 0 0 0-5.416 0L2.708 5.127A5.37 5.37 0 0 0 0 9.783v8.434a5.37 5.37 0 0 0 2.708 4.656l7.359 4.217c1.676.96 3.74.96 5.416 0l7.359-4.217a5.37 5.37 0 0 0 2.708-4.656z"/><path fill="#131415" fill-rule="evenodd" d="M18.557 21.64h-2.554V14l-6.478 7.64H6.971V6.36h2.554v12.733l6.478-7.64h2.554zM15.928 8.858h2.525V6.36h-2.525z"/></svg>';   // 휴넷 육각형 마크 — ceo.hunet.co.kr · leadership.hunet.co.kr 머리글과 같은 모양
 const PLUS = [
   { k: 'ceo', name: '휴넷CEO', tag: '경영자를 위한 구독형 싱크탱크', url: 'https://ceo.hunet.co.kr/',
     feats: [['비즈니스 리뷰', 'https://ceo.hunet.co.kr/membership/business-review'], ['인사이트 클립', 'https://ceo.hunet.co.kr/membership/insight-clip'], ['CEO 리포트', 'https://ceo.hunet.co.kr/membership/report'], ['북클럽', 'https://ceo.hunet.co.kr/membership/book-club']],
-    today: { img: 'data/plus-today-ceo.webp', eb: '비즈니스 리뷰 · 양면독서', t: '[양면독서] 인간의 일은 어디로 가는가?',
-      d: 'AI가 신입의 일을 대신하면서 기업의 생산성은 높아진다. 그러나 당장의 효율 뒤에는 미래의 전문가를 키울 기회가 사라지는 역설이 있다. 《스킬 코드》와 《긱 웨이》, 두 책이 공통으로 던지는 질문이다.', views: 2017, like: 8 } },
+    today: { img: 'https://img.hunet.co.kr/Files/mall/imagine/261013155452619.jpg', u: 'https://ceo.hunet.co.kr/membership/insight-clip/Y00408047', eb: '인사이트 클립 · 인문', t: '니체, 무너진 가치 속에서 나만의 의미를 세우다',
+      d: '급변하는 시대일수록 기존의 가치관을 돌아보고 새로운 삶의 기준을 세우는 능력이 중요해진다. 니체는 \'신은 죽었다\'라는 선언을 통해 절대적인 가치 체계의 붕괴를 이야기하며, 이를 새로운 가치를 창조할 기회로 바라보았다. 그가 강조한 건강성은 단순한 신체적 건강이 아니라 삶을 긍정하고 주체적으로 살아가는 힘을 의미한다.', plays: 477, like: 5 } },
   { k: 'lj', name: '리더십저니', tag: '팀장 전용 리더십 성장 솔루션', url: 'https://leadership.hunet.co.kr/journey/intro',
     feats: [['리더십 라이브러리', 'https://leadership.hunet.co.kr/journey/library'], ['리더스 라운지', 'https://leadership.hunet.co.kr/journey/lounge'], ['리더십 코칭', 'https://leadership.hunet.co.kr/journey/coaching?pageIndex=1'], ['리더십 북클럽', 'https://leadership.hunet.co.kr/journey/book-club']],
-    today: { img: 'data/plus-today-lj.webp', credit: '사진 갤러리현대 제공', eb: '인문 · 12분 읽기', t: '물방울로 완성한 고통의 미학, 한국 현대미술의 거장 김창열',
-      d: '한국 미술에 조금이라도 관심이 있다면 ‘물방울 작가’ 김창열(1929~2021)의 그림을 한 번쯤 본 적이 있을 것이다. 그는 1980년대 소위 ‘있는 집’ 거실에 걸려 있던 물방울 그림의 주인공이기도 하다.', views: 181, like: 4, audio: true } },
+    today: { img: 'https://img.hunet.co.kr/Files/mall/imagine/260923062145017_6ec40d97bcc547b38bc8031f00dc31f0.jpg', u: 'https://leadership.hunet.co.kr/journey/library/video/Y00406982', eb: '리더십 라이브러리 · 관계', t: '팀원들 간의 관계가 \'팀 다이나믹\'을 만든다',
+      d: '팀 분위기가 겉으로 평온하다고 해서 팀원들 사이의 관계까지 건강하다고 볼 수는 없다. 리더가 놓치기 쉬운 건 조직도에 드러나지 않는 미묘한 거리감과 영향력, 협업의 흐름이며, 이런 관계의 조합이 팀의 에너지와 성과를 좌우한다.', plays: 288, like: 10 } },
 ];
 const plusPanel = ({ k, name, tag, url, feats, today: o }) => `<article class="hp hp-${k}">
   <header class="hp-h"><span class="hp-logo">${HUNET_MARK}</span><div><b>${name}</b><small>${tag}</small></div><a class="hp-more" href="${url}" target="_blank" rel="noopener" aria-label="${name} 서비스 소개"><span>서비스 소개</span>${I.out}</a></header>
   <nav class="hp-links" aria-label="${name} 바로 가기">${feats.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</nav>
-  <a class="hp-today" href="${url}" target="_blank" rel="noopener" aria-label="${esc(o.t)} — ${name}에서 보기(새 창)">
-    <div class="hp-media"><img src="${o.img}" alt="" loading="lazy" decoding="async">${o.credit ? `<small class="hp-credit">${o.credit}</small>` : ''}</div>
+  <a class="hp-today" href="${o.u || url}" target="_blank" rel="noopener" aria-label="${esc(o.t)} — ${name}에서 보기(새 창)">
+    <div class="hp-media"><img src="${o.img}" alt="" loading="lazy" decoding="async">${o.plays ? `<span class="hp-play" aria-hidden="true">${I.vplay}</span>` : ''}${o.credit ? `<small class="hp-credit">${o.credit}</small>` : ''}</div>
     <div class="hp-c"><span class="hp-eb">${o.eb}</span><h3>${esc(o.t)}</h3><p>${esc(o.d)}</p>
-      <div class="hp-meta"><span>${I.eye}${o.views.toLocaleString()}</span><span>${I.thumb}${o.like}</span>${o.audio ? `<span class="hp-au">${I.audio}팟캐스트</span>` : ''}</div></div>
+      <div class="hp-meta">${o.plays ? `<span>${I.vplay}재생 ${o.plays.toLocaleString()}</span>` : `<span>${I.eye}${o.views.toLocaleString()}</span>`}<span>${I.thumb}${o.like}</span>${o.audio ? `<span class="hp-au">${I.audio}팟캐스트</span>` : ''}</div></div>
   </a>
 </article>`;
-const plusSec = () => `<section class="sec">${secH('HU+ 구독서비스', '오늘 올라온 콘텐츠를 미리 보고, 각 서비스에서 이어 읽어 보세요')}<div class="plus2">${PLUS.map(plusPanel).join('')}</div></section>
+const plusSec = () => `<section class="sec">${secH('HU+ 구독서비스', '오늘 올라온 콘텐츠를 미리 보고, 각 서비스에서 이어서 보세요')}<div class="plus2">${PLUS.map(plusPanel).join('')}</div></section>
   <section class="sec"><div class="mh"><div><h1>HU 멤버십으로 모든 스킬을 무제한으로</h1><p>멤버십 전용 콘텐츠와 HU+ 구독 서비스를 함께 볼 수 있어요</p></div><div class="r"><a class="btn ink" href="javascript:void 0">멤버십 가입하기</a></div></div></section>`;
 
 /* ---------- 오른쪽: 콘텐츠 목록 · 상세 ---------- */
@@ -2862,6 +2867,7 @@ const MC_TABS = ['학습 중', '학습 완료', '관심 목록', '증명서'];
 const MC_T3 = ['학습 중', '학습 완료', '증명서'];
 const MC_N = 12;   // 학습 중 · 학습 완료 = 12개씩 + [더 보기](학습관리 정책서 §4-1 — 눌러야 다음 12개, 탭을 바꾸면 처음부터)
 I.doc = ic('<path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4M9 12h6M9 16h4"/>', 16);
+I.docL = ic('<path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4M9 12h6M9 16h4"/>', 20);   // 같은 문서 아이콘 20 — 증명서 수강증 줄 오른쪽(열람하기)
 const mcDone = cd => `<span class="mc-dn"><span class="mc-date">${MC_DATE[cd] || ''} 완료</span></span>`;   // 학습 완료 카드 아래 줄 = 완료일만
 const mcDocBtn = cd => `<button type="button" class="mc-cvb" data-cvgo="${cd}" aria-label="수강증 보기" title="수강증">${I.doc}</button>`;   // 강의명 오른쪽 문서 아이콘(강의명 두 줄 높이) → 그 강의 수강증 보기(사용자 지정 2026-12-04 — 전에는 완료일 옆)
 const mcDoneCard = (x, p) => card(x, { prog: p, right: mcDone(x.cd) }).replace('<article class="card ', '<article class="card mc-dc ');   // 2026-12-04: 학습 완료 썸네일은 옅게(딤)   // 2026-12-04: 강의명 오른쪽 문서 아이콘 뺌(강의명이 칸을 꽉 채움) · 진도 막대는 카드 맨 아래(썸네일 아래로 올렸다가 되돌림)
@@ -3716,7 +3722,7 @@ const tchN = cd => { const t = (info(cd) || {}).type; if (t !== '과정' && t !=
 const teachersOf = cd => { const i0 = PEOPLE.indexOf(teacherOf(cd)); return Array.from({ length: tchN(cd) }, (_, j) => PEOPLE[(i0 + j) % PEOPLE.length]); };
 const pkT = (cd, c) => { const ts = teachersOf(cd); if (ts.length < 2) return pkTeacher(ts[0][1], ts[0][2], '강사 정보', tIntro(cd, c));
   const it = hasIntro(cd), open = S.tchOpen === cd, row = (p, j) => `<div class="pk-ti${j >= 3 ? ' pk-tx' : ''}"><div class="prof pk-prof"><img class="av" src="img/people/${p[0]}.jpg" alt="${esc(p[1])} 사진"><div><b>${esc(p[1])}</b><small>${esc(p[2])}</small></div></div>${it ? `<p class="pk-txt pk-tintro">${esc(j ? T_INTRO2[(j - 1) % T_INTRO2.length] : tIntro(cd, c))}</p>` : ''}</div>`;
-  return `<div class="pk-s"><div class="lbl">강사 정보<small>${ts.length}명</small></div><div class="pk-tl${it ? '' : ' ni'}${open ? ' open' : ''}">${ts.map(row).join('')}</div>${ts.length > 3 ? `<button type="button" class="pk-more pk-tchm" data-tmore="${cd}" aria-expanded="${open}">${open ? '접기' : `강사 ${ts.length - 3}명 더 보기`}${I.down}</button>` : ''}</div>`; };
+  return `<div class="pk-s"><div class="lbl">강사 정보<small>${ts.length}명</small></div><div class="pk-tl${it ? '' : ' pk-tl-ni'}${open ? ' open' : ''}">${ts.map(row).join('')}</div>${ts.length > 3 ? `<button type="button" class="pk-more pk-tchm" data-tmore="${cd}" aria-expanded="${open}">${open ? '접기' : `강사 ${ts.length - 3}명 더 보기`}${I.down}</button>` : ''}</div>`; };
 document.addEventListener('click', e => { const b = e.target.closest('[data-tmore]'); if (!b) return; const l = b.previousElementSibling, on = !l.classList.contains('open');   // 강사 더 보기 · 접기(다시 그리지 않고 이 구역만)
   S.tchOpen = on ? b.dataset.tmore : null; l.classList.toggle('open', on); b.setAttribute('aria-expanded', on); b.firstChild.textContent = on ? '접기' : `강사 ${l.children.length - 3}명 더 보기`; });
 /* 댓글(사용자 지정 2026-12-05 · 리뷰 정책 §5-1 · 콘텐츠 상세 §5-4): 영상 · 아티클 · 카드뉴스 · 시리즈(과정은 리뷰).
@@ -3989,9 +3995,9 @@ function peekContent(cd) {
       ${pkTeacher(by, org, '작성자')}${pkComments(cd)}${pkRecs(c, f, cd)}
       <div class="pk-act">${pkHeart(cd)}${pkShare}</div>`; }
   /* 카드뉴스 — 카드 뷰어(좌우 넘김) → 메타 → 댓글 → 추천. 비멤버 = 앞 4장 + 잠금 카드 */
-  if (f.type === '카드뉴스') { const [im, ttl, sl = 12] = cnCover(cd), free = use ? sl : Math.min(4, sl - 1);
-    const slides = Array.from({ length: use ? sl : free + 1 }, (_, i) => i === 0 ? `<div class="cnv-s on"><img src="img/cardnews/${im}.jpg" alt="${esc(ttl)} 표지"></div>` : i < free || use ? `<div class="cnv-s"><div class="cnv-pg"><span class="cnv-lg">휴넷CEO</span><b>${i + 1}</b><i></i><i></i><i class="s"></i></div></div>` : `<div class="cnv-s lk">${pkLock('볼')}</div>`).join('');
-    return `<div class="cnv" data-cnv data-n="${sl}" data-free="${use ? sl : free}"><div class="cnv-v">${slides}</div><div class="cnv-nav"><button type="button" class="cnv-a l" data-cnnav="-1" aria-label="이전 카드" disabled>${I.left}</button><span class="cnv-n num"><b>1</b> / ${sl}</span><button type="button" class="cnv-a r" data-cnnav="1" aria-label="다음 카드">${I.right}</button></div></div>`   // 2026-12-06(사용자 지정): 넘김 버튼 · 쪽 표시 = 카드 위가 아니라 카드 아래 한 줄
+  if (f.type === '카드뉴스') { const [im, ttl, sl = 12] = cnCover(cd), free = use ? sl : Math.min(4, sl - 1), st = S.cnLk && !use ? free : 0; S.cnLk = false;   // st = 처음 보이는 카드(다이렉트 네비 「잠금」 = 잠금 카드부터, 2026-12-09)
+    const slides = Array.from({ length: use ? sl : free + 1 }, (_, i) => i === 0 ? `<div class="cnv-s${st === 0 ? ' on' : ''}"><img src="img/cardnews/${im}.jpg" alt="${esc(ttl)} 표지"></div>` : i < free || use ? `<div class="cnv-s"><div class="cnv-pg"><span class="cnv-lg">휴넷CEO</span><b>${i + 1}</b><i></i><i></i><i class="s"></i></div></div>` : `<div class="cnv-s lk${st === i ? ' on' : ''}">${pkLock('볼')}</div>`).join('');
+    return `<div class="cnv" data-cnv data-n="${sl}" data-free="${use ? sl : free}"><div class="cnv-v">${slides}</div><div class="cnv-nav"><button type="button" class="cnv-a l" data-cnnav="-1" aria-label="이전 카드"${st ? '' : ' disabled'}>${I.left}</button><span class="cnv-n num"><b>${st + 1}</b> / ${sl}</span><button type="button" class="cnv-a r" data-cnnav="1" aria-label="다음 카드"${st ? ' disabled' : ''}>${I.right}</button></div></div>`   // 2026-12-06(사용자 지정): 넘김 버튼 · 쪽 표시 = 카드 위가 아니라 카드 아래 한 줄
       + `
       ${pkChips(f, c)}<h3 class="pk-t">${esc(ttl)}</h3><p class="pk-meta">총 ${sl}장</p>
       ${pkComments(cd)}${pkRecs(c, f, cd)}
@@ -4324,8 +4330,8 @@ function closePeek(sec) {
 function stepPeek(d) { if (!PK || PK.i < 0) return; const j = PK.i + d; if (j < 0 || j >= PK.keys.length) return; PK.i = j; PK.key = PK.keys[j]; peekDraw(); }
 addEventListener('keydown', e => {
   if (!PK || !PK.sec.isConnected || e.target.closest('input,textarea') || document.body.classList.contains('flt-lock')) return;   // 창(모달)이 떠 있으면 뒤 패널은 방향키 · Esc에 반응하지 않음
-  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); stepPeek(1); }
-  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); stepPeek(-1); }
+  if (e.key === 'ArrowDown') { e.preventDefault(); stepPeek(1); }   // 2026-12-09: 정보 패널 넘기기 = ↑/↓만 — ←/→는 다이렉트 네비 이전 · 다음 화면(dnArrow, 네비가 닫혀 있어도)
+  else if (e.key === 'ArrowUp') { e.preventDefault(); stepPeek(-1); }
   else if (e.key === 'Escape') closePeek(PK.sec);
 });
 const savedOn = k => k.startsWith('s:') ? S.liked.has(k.slice(2)) : k.startsWith('k:') ? S.careers.includes(k.slice(2)) : S.saved.has(k);
@@ -5466,7 +5472,7 @@ document.addEventListener('click', e => {
 document.getElementById('scrim').onclick = () => { if (S.dov) dovSet(false); if (PK && PK.sec.isConnected) closePeek(PK.sec); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && S.dov) dovSet(false); });
 /* 다이렉트 네비(프로토타입 도구 · V5 4차, 예전 버전 전환 막대를 대신함): 마우스를 브라우저 아래 끝에 0.5초 머물면 아래에서 올라옴(사용자 지정 — 전에는 1.5초)(터치 화면은 '바로 가기' 손잡이).
-   화면을 묶음별 · 순서대로 바로 열어 봄 — 로그인 단계처럼 주소가 같은 화면은 그 상태를 만들어 그림. ‹ › 또는 ← → = 이전 · 다음 화면, Esc = 닫기.
+   화면을 묶음별 · 순서대로 바로 열어 봄 — 로그인 단계처럼 주소가 같은 화면은 그 상태를 만들어 그림. ‹ › 또는 ← → = 이전 · 다음 화면(← →는 네비가 닫혀 있어도, 2026-12-09), Esc = 닫기.
    묶음 · 항목은 DN에 한 줄씩 더하면 됨: [이름, '#주소'] 또는 [이름, 로그인 단계, 준비(L), 그린 뒤(), 맞는지()] */
 const DN_MEM = 'kim.hunet@example.com', DN_NEW = 'new.user@example.com';
 const dnType = (sel, v) => { const i = document.querySelector('#lgStep ' + sel); if (i) { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); } };
@@ -5486,6 +5492,7 @@ const dnS = (ty, f, st, t = () => true) => { let cd = null; const pick = () => c
   return [() => { st(pick()); S.reopen = { key: `c/${pick()}`, top: 0 }; }, null, () => !!(PK && PK.key === `c/${pick()}` && PK.sec.classList.contains('peeking')) && t(pick())]; };
 const dnRst = () => { S.auth = true; S.done = new Set(); S.ended = new Set(); S.mb = mbFresh('none'); };
 const isMem = cd => info(cd).pr.t === 'mem', notFree = cd => info(cd).pr.t !== 'free';
+const dnLkCd = ty => (ALL.find(x => x.type === ty && notFree(x.cd)) || ALL.find(x => x.type === ty) || {}).cd;   // 다이렉트 네비 크게 보기: 그 유형의 멤버십 전용(잠기는) 콘텐츠
 /* 다이렉트 네비 콘텐츠 상태(2026-12-06): out = 로그아웃 · gen = 일반 회원(로그인 · 멤버십 없음) · mem = 멤버십 회원 */
 const dnA = k => { dnRst(); S.pmSt = {}; S.pmOwn = {}; S.curCase = null; if (k === 'out') S.auth = false; if (k === 'mem') S.mb = mbFresh('y'); };
 const dnT = k => k === 'out' ? !S.auth : k === 'gen' ? S.auth && !mbMem() : S.auth && mbMem();
@@ -5739,7 +5746,7 @@ const odAll = () => { if (!S.orders) S.orders = odSeed(); return [...S.orders, .
 const odFind = no => odAll().find(o => o.no === no);
 const odBd = o => `${o.kind === 'mb' ? '<em class="ms-st trial">멤버십</em>' : ''}<em class="ms-st ${OD_ST[o.st][1]}">${OD_ST[o.st][0]}</em>`;
 const OD_PER = ['전체', '최근 3개월', '최근 6개월', '기간 직접 선택'];
-const OD_WON = ic('<path d="M4 4.5l4 15 4-11.5 4 11.5 4-15"/><path d="M2.75 10.25h18.5M2.75 14h18.5"/>', 20);   // 2026-12-08(사용자 지정): 마이클래스 프로필 오른쪽 구매내역 아이콘 = 한화 원(₩)
+const OD_WON = ic('<circle cx="12" cy="12" r="9.5"/><path stroke-width="1.5" d="M7.75 7.5l2 9 2.25-6.25 2.25 6.25 2-9M6.9 10.85h10.2M6.9 13.55h10.2"/>', 20);   // 2026-12-08(사용자 지정): 마이클래스 프로필 오른쪽 구매내역 아이콘 = 한화 원(₩). 2026-12-09(사용자 지정): ₩를 동그라미 안에(동전 모양, 안쪽 ₩는 선 1.5로 가늘게 — 20px에서 두 줄이 뭉치지 않게)
 const OD_RCPT = ic('<path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>', 20);
 /* 구매내역 목록(#purchases) — 마이클래스 '나의 학습 전체' · 증명서 목록과 같은 틀: ← 마이클래스 · 제목 → 인사 배너 → 머리 줄(고스트 탭 전체 · 과정 · 멤버십 | 기간 드롭다운 · 최신순)
    → 게시판형 줄. 기간 = 콘텐츠 목록 [인기순]과 같은 드롭다운(전체 · 최근 3개월 · 최근 6개월 · 기간 직접 선택 — 직접 선택이면 날짜 두 칸) */
@@ -5753,7 +5760,7 @@ function renderPurchases(arg) {
     && (!cut || o.ord >= cut) && (per !== '기간 직접 선택' || (o.ord.slice(0, 10) >= rg[0].replace(/-/g, '.') && o.ord.slice(0, 10) <= rg[1].replace(/-/g, '.'))));
   const n = S.odShown || 20, rows = L.slice(0, n).map(o => `<button type="button" class="nl-it od-it" data-odgo="${o.no}">${o.kind === 'mb' ? `<span class="od-tb mb" aria-hidden="true">${HU_APP}</span>` : `<span class="od-tb"><img src="${odImg(o.cd)}" alt="" loading="lazy"></span>`}
       <span class="nl-b"><b>${esc(o.title)}</b><small><span class="num">${o.ord.slice(0, 10)}</span><i aria-hidden="true">·</i><span class="num">${won(o.amt)}</span></small></span><span class="od-bds">${odBd(o)}${o.acctErr && o.st === 'rfing' ? '<span class="od-sub">계좌 확인 필요</span>' : ''}</span>${I.right}</button>`).join('');
-  const tabs = `<div class="msa-f"><div class="pills od-tabs" role="group" aria-label="구매내역 종류">${['전체', '과정', '멤버십'].map(t => `<button type="button" class="pill${tab === t ? ' on' : ''}" data-odtab="${t}" aria-pressed="${tab === t}">${t}</button>`).join('')}</div></div>`;
+  const tabs = `<div class="msa-f"><div class="pills od-tabs ut" role="group" aria-label="구매내역 종류">${['전체', '과정', '멤버십'].map(t => `<button type="button" class="pill${tab === t ? ' on' : ''}" data-odtab="${t}" aria-pressed="${tab === t}">${t}</button>`).join('')}</div></div>`;
   const body = !all.length ? `<div class="od-empty"><span class="nores-ic">${OD_RCPT}</span><b>구매 내역이 없어요</b><a class="btn line" href="#contents">콘텐츠 둘러보기</a></div>`
     : `${tabs}<div class="msa-hd no-t od-lh"><p class="msa-sum">주문 <b class="num">${L.length}</b></p><div class="msa-hr">${ddPill('odper', per === '전체' ? '전체 기간' : per, OD_PER.map(t => [t, t === '전체' ? '전체 기간' : t]), per, per !== '전체', true)}</div></div>
     ${per === '기간 직접 선택' ? `<div class="od-rg"><input type="date" class="od-in" data-odrg="0" value="${rg[0]}" aria-label="시작일"><span aria-hidden="true">~</span><input type="date" class="od-in" data-odrg="1" value="${rg[1]}" aria-label="종료일"></div>` : ''}
@@ -6003,20 +6010,21 @@ const DN = [
   /* 2026-12-06(사용자 지정): 콘텐츠 = 로그아웃 · 일반 회원(로그인 · 멤버십 없음) · 멤버십 회원 세 묶음으로 나눠, 같은 화면을 상태별로 봄 */
   ['콘텐츠 · 로그아웃', [['콘텐츠 목록', '#contents', () => { dnA('out'); S.popOff = false; try { localStorage.removeItem(POP_OFF_K); } catch (e) {} }, null, () => dnT('out') && !popOff()], ['콘텐츠 목록 · 인기 콘텐츠 닫음', '#contents', () => { dnA('out'); S.popOff = true; }, null, () => dnT('out') && popOff()], ['찾기(모바일 전체 화면)', '#contents', () => { dnA('out'); S.fndOpen = true; }, null, () => dnT('out') && !!document.getElementById('fnd')],
     ['정보 패널 · 영상', '#contents', ...dnC('out', '영상', notFree)], ['정보 패널 · 과정', '#contents', ...dnC('out', '과정', cd => info(cd).showRate && hasBook(cd))], ['정보 패널 · 시리즈', '#contents', ...dnC('out', '시리즈')], ['정보 패널 · 아티클(잠금 · 로그인하기)', '#contents', ...dnC('out', '아티클', notFree)], ['정보 패널 · 아티클(무료 · 전문)', '#contents', ...dnC('out', '아티클', cd => info(cd).pr.t === 'free')], ['정보 패널 · 카드뉴스(잠금)', '#contents', ...dnC('out', '카드뉴스', notFree)],
-    ['정보 패널 · 프리미엄(신청하기)', '#premium', ...dnP('out', 'HLAP20396')], ['정보 패널 · 프리미엄(정원 마감)', '#premium', ...dnP('out', 'HLSP82939')], ['크게 보기 · 과정', '#c/HLSP91107', () => dnA('out'), null, () => dnT('out') && current[0] === 'c' && current[1] === 'HLSP91107'], ['크게 보기 · 프리미엄', '#c/HLAP01992', () => dnA('out'), null, () => dnT('out') && current[0] === 'c' && current[1] === 'HLAP01992'], ['크게 보기 · 아티클(잠금 · 로그인하기)', `#c/${(ALL.find(x => x.type === '아티클' && notFree(x.cd)) || {}).cd}`, () => dnA('out'), null, () => dnT('out') && current[0] === 'c' && info(current[1]).type === '아티클']]],   // 2026-12-08(사용자 지정): 로그아웃 아티클 잠금 = 로그인하기
+    ['정보 패널 · 프리미엄(신청하기)', '#premium', ...dnP('out', 'HLAP20396')], ['정보 패널 · 프리미엄(정원 마감)', '#premium', ...dnP('out', 'HLSP82939')], ['크게 보기 · 과정', '#c/HLSP91107', () => dnA('out'), null, () => dnT('out') && current[0] === 'c' && current[1] === 'HLSP91107'], ['크게 보기 · 프리미엄', '#c/HLAP01992', () => dnA('out'), null, () => dnT('out') && current[0] === 'c' && current[1] === 'HLAP01992'], ['크게 보기 · 아티클(잠금 · 로그인하기)', `#c/${(ALL.find(x => x.type === '아티클' && notFree(x.cd)) || {}).cd}`, () => dnA('out'), null, () => dnT('out') && current[0] === 'c' && info(current[1]).type === '아티클'], ['크게 보기 · 카드뉴스(잠금 · 로그인하기)', `#c/${dnLkCd('카드뉴스')}`, () => { dnA('out'); S.cnLk = true; }, null, () => dnT('out') && current[0] === 'c' && info(current[1]).type === '카드뉴스']]],   // 2026-12-09(사용자 지정): 카드뉴스 크게 보기도 다이렉트 네비에(로그아웃 · 일반 회원 · 멤버십 회원)   // 2026-12-08(사용자 지정): 로그아웃 아티클 잠금 = 로그인하기
   ['콘텐츠 · 일반 회원', [['콘텐츠 목록', '#contents', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'contents' && !document.querySelector('.sec.peeking')],
     ['정보 패널 · 영상 · 멤버십 전용(무료체험 전)', '#contents', ...dnC('gen', '영상', isMem, null, () => !trialDone())], ['정보 패널 · 영상 · 멤버십 전용(무료체험 사용함)', '#contents', ...dnC('gen', '영상', isMem, () => { S.mb.trUsed = true; }, () => trialDone())], ['정보 패널 · 영상 · 판매 종료', '#contents', ...dnC('gen', '영상', isMem, cd => S.ended.add(cd), isEnded)], ['정보 패널 · 영상 · 포함 과정(가격)', '#contents', ...dnC('gen', '영상', notFree, null, () => !!document.getElementById('pkInc'))],
     ['정보 패널 · 과정(구매하기)', '#contents', ...dnC('gen', '과정', cd => info(cd).showRate && hasBook(cd))], ['정보 패널 · 과정(교재 없음)', '#contents', ...dnC('gen', '과정', cd => info(cd).showRate && !hasBook(cd))], ['정보 패널 · 과정 · 커리큘럼 주제 있음', '#contents', ...dnC('gen', '과정', cd => cd === CC_TP_CD)], ['정보 패널 · 과정 · 강사 2명', '#contents', ...dnC('gen', '과정', cd => cd === T2_CD)], ['정보 패널 · 과정 · 강사 5명(3명 + 더 보기)', '#contents', ...dnC('gen', '과정', cd => cd === T5_CD, () => { S.tchOpen = null; }, () => S.tchOpen !== T5_CD)], ['정보 패널 · 과정 · 강사 5명 펼침', '#contents', ...dnC('gen', '과정', cd => cd === T5_CD, cd => { S.tchOpen = cd; }, cd => S.tchOpen === cd)], ['크게 보기 · 과정 · 커리큘럼 주제 있음', `#c/${CC_TP_CD}`, () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === CC_TP_CD], ['정보 패널 · 과정 · 판매 종료', '#contents', ...dnC('gen', '과정', cd => info(cd).showRate, cd => S.ended.add(cd), isEnded)],
     ['정보 패널 · 시리즈', '#contents', ...dnC('gen', '시리즈')], ['정보 패널 · 시리즈(6편 이상 · 목록 스크롤)', '#contents', ...dnC('gen', '시리즈', cd => srEps(cd).length >= 6)], ['정보 패널 · 시리즈(스킬 3줄 넘음 · 더보기)', '#contents', ...dnC('gen', '시리즈', (() => { let mx; return cd => srSks(cd).length >= (mx = mx || Math.max(...ALL.filter(x => info(x.cd).type === '시리즈').map(x => srSks(x.cd).length))); })())],   // 2026-12-08(사용자 지정): 스킬이 3줄을 넘어 「+N개 더보기」가 나오는 시리즈를 바로 보게 — 스킬이 가장 많은 시리즈
     ['정보 패널 · 아티클 · 잠금(무료체험 전)', '#contents', ...dnC('gen', '아티클', notFree, null, () => !trialDone())], ['정보 패널 · 아티클 · 잠금(무료체험 사용함)', '#contents', ...dnC('gen', '아티클', notFree, () => { S.mb.trUsed = true; }, () => trialDone())], ['정보 패널 · 카드뉴스 · 잠금(무료체험 전)', '#contents', ...dnC('gen', '카드뉴스', notFree, null, () => !trialDone())], ['정보 패널 · 카드뉴스 · 잠금(무료체험 사용함)', '#contents', ...dnC('gen', '카드뉴스', notFree, () => { S.mb.trUsed = true; }, () => trialDone())],
     ['정보 패널 · 프리미엄 · 모집 중(구매하기)', '#premium', ...dnP('gen', 'HLAP20396')], ['정보 패널 · 프리미엄 · 마감 임박', '#premium', ...dnP('gen', 'HLSP87152')], ['정보 패널 · 프리미엄 · 온·오프(오프라인 차시)', '#premium', ...dnP('gen', 'HLAP01992')], ['정보 패널 · 프리미엄 · 모집 예정', '#premium', ...dnP('gen', 'HLAP20396', 'pre')], ['정보 패널 · 프리미엄 · 모집 마감', '#premium', ...dnP('gen', 'HLAP20396', 'closed')], ['정보 패널 · 프리미엄 · 정원 마감', '#premium', ...dnP('gen', 'HLSP82939')], ['정보 패널 · 프리미엄 · 신청 완료(개강 대기)', '#premium', ...dnP('gen', 'HLAP20396', null, 'wait')], ['정보 패널 · 프리미엄 · 개강 후(학습하기)', '#premium', ...dnP('gen', 'HLAP20396', null, 'learn')],
-    ['크게 보기 · 과정', '#c/HLSP91107', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === 'HLSP91107'], ['크게 보기 · 과정 · 강사 5명', `#c/${T5_CD}`, () => { dnA('gen'); S.tchOpen = null; }, null, () => dnT('gen') && current[0] === 'c' && current[1] === T5_CD], ['크게 보기 · 프리미엄', '#c/HLAP01992', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === 'HLAP01992']]],
+    ['크게 보기 · 과정', '#c/HLSP91107', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === 'HLSP91107'], ['크게 보기 · 과정 · 강사 5명', `#c/${T5_CD}`, () => { dnA('gen'); S.tchOpen = null; }, null, () => dnT('gen') && current[0] === 'c' && current[1] === T5_CD], ['크게 보기 · 프리미엄', '#c/HLAP01992', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === 'HLAP01992'],
+    ...['아티클', '카드뉴스'].flatMap(ty => [false, true].map(u => [`크게 보기 · ${ty} · 잠금(무료체험 ${u ? '사용함' : '전'})`, `#c/${dnLkCd(ty)}`, () => { dnA('gen'); if (u) S.mb.trUsed = true; if (ty === '카드뉴스') S.cnLk = true; }, null, () => dnT('gen') && current[0] === 'c' && info(current[1]).type === ty && trialDone() === u]))]],   // 2026-12-09(사용자 지정): 아티클 · 카드뉴스 크게 보기 잠금(무료체험 전 = [무료체험 시작하기] · 사용함 = [멤버십 가입하기])
   ['콘텐츠 · 멤버십 회원', [['콘텐츠 목록', '#contents', () => dnA('mem'), null, () => dnT('mem') && current[0] === 'contents' && !document.querySelector('.sec.peeking')],
     ['정보 패널 · 영상(본편 재생)', '#contents', ...dnC('mem', '영상', isMem)], ['정보 패널 · 영상 · 학습 완료', '#contents', ...dnC('mem', '영상', isMem, cd => S.done.add(cd), isDone)], ['정보 패널 · 영상 · 강사 소개 있음', '#contents', ...dnC('mem', '영상', cd => hasIntro(cd))], ['정보 패널 · 영상 · 시리즈 회차(지금 보는 편)', '#contents', ...dnC('mem', '영상', cd => { const v = epSeries(cd); return !!v && v.pos >= 2; })], ['정보 패널 · 영상 · 포함 과정 6개 이상(더보기)', '#contents', ...dnC('mem', '영상', cd => incOf(cd).length >= 6, null, () => !!document.querySelector('#pkInc [data-pkmore]'))],
     ['정보 패널 · 과정(학습 중 · 진도)', '#contents', ...dnC('mem', '과정', cd => info(cd).showRate && info(cd).pr.t === 'mem')], ['정보 패널 · 과정 · 학습 완료', '#contents', ...dnC('mem', '과정', cd => info(cd).showRate && info(cd).pr.t === 'mem', cd => S.done.add(cd), isDone)], ['정보 패널 · 스킬 · 학습 기록(학습 완료 과정에서 스킬 누름)', '#contents', ...dnSkH()], ['정보 패널 · 과정 · 커리큘럼 주제 있음(학습 중 · 진도)', '#contents', ...dnC('mem', '과정', cd => info(cd).showRate && info(cd).pr.t === 'mem' && ccHasTp(cd))],
     ['정보 패널 · 유료 과정(멤버십도 구매)', '#contents', ...dnC('mem', '과정', cd => info(cd).pr.t === 'paid' && !pmOf(cd) && info(cd).showRate)],   // 2026-12-08: 유료(단건) 과정 = 멤버십 대상 아님
     ['정보 패널 · 시리즈', '#contents', ...dnC('mem', '시리즈')], ['정보 패널 · 아티클(전문)', '#contents', ...dnC('mem', '아티클', notFree)], ['정보 패널 · 카드뉴스(전체)', '#contents', ...dnC('mem', '카드뉴스', notFree)],
-    ['정보 패널 · 프리미엄(멤버십도 따로 구매)', '#premium', ...dnP('mem', 'HLAP20396')], ['크게 보기 · 과정', '#c/HLSP91107', () => dnA('mem'), null, () => dnT('mem') && current[0] === 'c' && current[1] === 'HLSP91107'], ['크게 보기 · 아티클', `#c/${ALL.find(x => x.type === '아티클').cd}`, () => dnA('mem'), null, () => dnT('mem') && current[0] === 'c' && info(current[1]).type === '아티클']]],   // 2026-12-05(사용자 지정): 콘텐츠 화면들 = 주요 화면에서 빼서 따로 묶음
+    ['정보 패널 · 프리미엄(멤버십도 따로 구매)', '#premium', ...dnP('mem', 'HLAP20396')], ['크게 보기 · 과정', '#c/HLSP91107', () => dnA('mem'), null, () => dnT('mem') && current[0] === 'c' && current[1] === 'HLSP91107'], ['크게 보기 · 아티클', `#c/${ALL.find(x => x.type === '아티클').cd}`, () => dnA('mem'), null, () => dnT('mem') && current[0] === 'c' && info(current[1]).type === '아티클'], ['크게 보기 · 카드뉴스(전체)', `#c/${dnLkCd('카드뉴스')}`, () => dnA('mem'), null, () => dnT('mem') && current[0] === 'c' && info(current[1]).type === '카드뉴스']]],   // 2026-12-05(사용자 지정): 콘텐츠 화면들 = 주요 화면에서 빼서 따로 묶음
   /* 2026-12-08(사용자 지정): 과정 커리큘럼 C안 — CASE마다 정보 패널 · 크게 보기. CASE 4(시험 · 과제 · 설문 — 장 이름 = 유형 이름이면 제목 없는 카드)는 데이터로 판단할 수 있는지 개발과 확인할 것 */
   ['커리큘럼', [['c1', 'CASE 1 · 기본(학습 › 장 › 절 + 시험 · 과제 · 설문)'], ['c2a', 'CASE 2-A · 절이 없을 때'], ['c2b', 'CASE 2-B · 장 · 절이 모두 없을 때'], ['c3', 'CASE 3 · 주제가 있는 과정'], ['c4a', 'CASE 4-A · 시험 · 과제 · 설문(이름 반복 = 제목 없는 카드)'], ['c4b', 'CASE 4-B · 시험 · 과제 · 설문(장 이름 따로)']].flatMap(([k, t]) => [
     [`정보 패널 · ${t}`, '#contents', ...dnCc(k)], [`크게 보기 · ${t}`, `#c/${CC_CD}`, () => { dnA('gen'); S.curCase = { cd: CC_CD, k }; }, null, () => dnT('gen') && current[0] === 'c' && current[1] === CC_CD && !!S.curCase && S.curCase.k === k]])],
@@ -6092,7 +6100,19 @@ const DN = [
     ['환불 신청 · 가상계좌(환불 받을 계좌)', '#purchases/refund/HU-20261203-640218', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/HU-20261203-640218'],
     ['환불 신청 · 연간 멤버십 잔여 환불', '#purchases/refund/' + OD_MBY[0], odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/' + OD_MBY[0]]]]
 ];
+/* 2026-12-09(사용자 지정 — 콘텐츠 구역 항목이 많아져 보기 어려움): 콘텐츠 · 로그아웃 / 일반 회원 / 멤버십 회원 = 콘텐츠 유형별 줄(목록 · 영상 · 과정 · 스킬 · 시리즈 · 아티클 · 카드뉴스 · 프리미엄).
+   줄 안은 정보 패널 먼저 · 크게 보기 뒤. 칩 = 줄 이름과 겹치는 앞말을 뺀 짧은 이름(전체 이름은 마우스를 올리면). 커리큘럼 = CASE별 줄(정보 패널 · 크게 보기 + 설명).
+   항목 이름(n)은 그대로라 링크 복사 아이디(DN_ID) · 이름으로 찾는 코드는 같음. 번호 · ←/→ 순서도 이 줄 순서를 따름 */
+const DN_ROW = ['목록', '영상', '과정', '스킬', '시리즈', '아티클', '카드뉴스', '프리미엄'];
+const dnRowed = g => g.startsWith('콘텐츠 · ') || g === '커리큘럼';
+const dnSec = (g, n) => { if (g === '커리큘럼') return (n.match(/CASE \S+/) || [''])[0]; if (/^(콘텐츠 목록|찾기)/.test(n)) return '목록';
+  const b = n.replace(/^(정보 패널|크게 보기) · /, ''); return DN_ROW.find(t => t !== '목록' && t !== '과정' && b.startsWith(t)) || '과정'; };
+const dnShort = (g, n, sec) => { const big = n.startsWith('크게 보기'); if (g === '커리큘럼') return big ? '크게 보기' : '정보 패널'; if (sec === '목록') return n.replace(/^콘텐츠 목록( · )?/, '') || '기본';
+  let b = n.replace(/^(정보 패널|크게 보기) · /, ''); if (b.startsWith(sec)) b = b.slice(sec.length); b = b.replace(/^ · /, ''); if (/^\(.*\)$/.test(b)) b = b.slice(1, -1);
+  return big ? (b ? `크게 보기 · ${b}` : '크게 보기') : b || '기본'; };
+DN.forEach(([g, a]) => { if (!dnRowed(g) || g === '커리큘럼') return; const o = it => { const sec = dnSec(g, it[0]); return DN_ROW.indexOf(sec) * 3 + (!it[0].startsWith('크게 보기') ? 0 : dnShort(g, it[0], sec) === '크게 보기' ? 1 : 2); };   /* 정보 패널 → 크게 보기(기본) → 크게 보기 · 상태 */ a.sort((x, y) => o(x) - o(y)); });
 const DNI = DN.flatMap(([g, a], gi) => a.map(([n, to, prep, after, test], k) => ({ gi, k, n, h: to.startsWith('#') ? to : '', s: to.startsWith('#') ? '' : to, prep, after, test })));
+DNI.forEach(it => { const g = DN[it.gi][0]; if (!dnRowed(g)) return; it.sec = dnSec(g, it.n); it.sn = dnShort(g, it.n, it.sec); if (g === '커리큘럼') it.d = it.n.replace(/^(정보 패널|크게 보기) · CASE \S+ · /, ''); });
 let dnCur = -1, dnG = 0, dnLast = -1, dnAt = 0;
 /* 다이렉트 네비 링크 복사(2026-12-08 사용자 지정): 항목마다 링크 아이콘 → 「주소?dn=아이디#화면」 복사. 아이디 = 묶음 이름 + 항목 이름으로 만든 짧은 값(순서가 바뀌어도 그대로, 이름을 바꾸면 달라짐).
    그 링크로 들어오면 그 항목을 바로 엶(로그인 · 멤버십 · 정보 패널 같은 상태까지) — 연 뒤 주소의 ?dn은 뺌 */
@@ -6106,7 +6126,12 @@ const dnOn = it => { const h = location.hash || '#guest', base = s => s.split('/
 function dnList() {
   const dn = document.getElementById('dn'); if (!dn) return;
   dn.querySelectorAll('[data-dng]').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.dng === dnG)));
-  dn.querySelector('.dn-l').innerHTML = DNI.map((it, i) => it.gi !== dnG ? '' : `<span class="dn-it${i === dnCur ? ' on' : ''}"><button type="button" data-dni="${i}"${i === dnCur ? ' aria-current="true"' : ''}><span class="dn-k">${it.k + 1}</span><span class="dn-nm">${it.n}</span></button><button type="button" class="dn-cp" data-dncp="${i}" aria-label="${it.n} 링크 복사" title="링크 복사">${ic(GL.link, 15)}</button></span>`).join('');
+  const chip = i => { const it = DNI[i]; return `<span class="dn-it${i === dnCur ? ' on' : ''}"><button type="button" data-dni="${i}"${i === dnCur ? ' aria-current="true"' : ''}${it.sn ? ` title="${it.n}" aria-label="${it.n}"` : ''}><span class="dn-k">${it.k + 1}</span><span class="dn-nm">${it.sn || it.n}</span></button><button type="button" class="dn-cp" data-dncp="${i}" aria-label="${it.n} 링크 복사" title="링크 복사">${ic(GL.link, 15)}</button></span>`; };
+  const ids = DNI.map((it, i) => it.gi === dnG ? i : -1).filter(i => i >= 0), ll0 = dn.querySelector('.dn-l'), rowed = ids.length && DNI[ids[0]].sec;
+  ll0.classList.toggle('rows', !!rowed);
+  if (!rowed) ll0.innerHTML = ids.map(chip).join('');
+  else { const rows = []; ids.forEach(i => { const r = rows[rows.length - 1]; if (r && r.sec === DNI[i].sec) r.ids.push(i); else rows.push({ sec: DNI[i].sec, ids: [i] }); });   // 유형별 줄(2026-12-09)
+    ll0.innerHTML = rows.map(r => `<div class="dn-row" role="group" aria-label="${r.sec}"><span class="dn-sl">${r.sec}</span><div class="dn-rc">${r.ids.map(chip).join('')}${DNI[r.ids[0]].d ? `<span class="dn-d">${DNI[r.ids[0]].d}</span>` : ''}</div></div>`).join(''); }
   const c = dn.querySelector('.dn-n'); if (c) c.textContent = dnCur < 0 ? '' : `${dnCur + 1} / ${DNI.length}`;
   const gl = dn.querySelector('.dn-g'), gs = gl.querySelector('[aria-selected="true"]'); if (gs && gl.scrollWidth > gl.clientWidth) gl.scrollLeft = Math.max(0, gs.offsetLeft - (gl.clientWidth - gs.offsetWidth) / 2);   // 2026-12-07: 모바일 묶음 줄 = 가로 스크롤, 고른 묶음을 가운데로
   const ll = dn.querySelector('.dn-l'), lo = ll.querySelector('.on'); if (ll.scrollHeight > ll.clientHeight) { if (!lo) ll.scrollTop = 0; else if (lo.offsetTop < ll.scrollTop || lo.offsetTop + lo.offsetHeight > ll.scrollTop + ll.clientHeight) ll.scrollTop = Math.max(0, lo.offsetTop - 6); }   // 모바일 목록 = 세로 스크롤, 고른 항목이 보이게
@@ -6127,6 +6152,19 @@ function dnGo(i) {
   else { location.hash = '#login/email'; let n = 0; const wait = () => { if (document.getElementById('lgStep')) run(); else if (n++ < 40) setTimeout(wait, 25); }; setTimeout(wait, 0); }
   dnList();
 }
+/* 2026-12-09(사용자 지정): 키보드 ←/→ = 다이렉트 네비 순서대로 이전 · 다음 화면 — 네비가 닫혀(사라져) 있어도 같게(전에는 네비가 열려 있고 마우스가 그 위에 있을 때만).
+   그대로 두는 것: 입력칸 · 선택 상자에서 누를 때, ⌘ · Ctrl · Alt · Shift와 함께 누를 때, 갤럭시 이용 안내(gxIntro)의 ←/→, ←/→를 먼저 쓰는 부품(이벤트 팝업 넘기기 · 인증번호 칸 등 — preventDefault한 것).
+   정보 패널 넘기기는 ↑/↓. 앱 폰 틀(iframe) 안에서 누르면 바깥 페이지 네비로 넘김. 지금 화면이 네비 항목이 아니면 마지막으로 연 항목에서 이어 감 */
+const dnStep = d => { const c = dnCur >= 0 ? dnCur : dnLast; dnGo(Math.min(DNI.length - 1, Math.max(0, c + d))); };
+if (!INAPP) window.dnStep = dnStep;
+const dnArrow = e => {
+  if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.isComposing) return false;
+  if (e.target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])') || document.getElementById('gxIntro')) return false;
+  const d = e.key === 'ArrowLeft' ? -1 : 1, top = INAPP ? window.parent : window;
+  if (typeof top.dnStep !== 'function') return false;
+  e.preventDefault(); top.dnStep(d); return true;
+};
+if (INAPP) addEventListener('keydown', dnArrow);
 (function dnInit() {
   if (INAPP) return;   // 앱 폰 틀 안에는 다이렉트 네비 없음(바깥에서만)
   const dn = document.createElement('div'); dn.id = 'dn'; dn.className = 'dn'; dn.setAttribute('role', 'navigation'); dn.setAttribute('aria-label', '바로 가기');
@@ -6167,9 +6205,9 @@ function dnGo(i) {
     if (armed) show(true);
   });
   addEventListener('keydown', e => {
+    if (dnArrow(e)) return;   // ←/→ = 네비가 열려 있든 닫혀 있든 이전 · 다음 화면
     if (!shown()) return;
     if (e.key === 'Escape' && !document.querySelector('.flt-ov')) { armed = false; return show(false); }
-    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && (dn.matches(':hover') || dn.contains(document.activeElement))) { e.preventDefault(); dnGo(Math.min(DNI.length - 1, Math.max(0, dnCur + (e.key === 'ArrowLeft' ? -1 : 1)))); }
   });
 })();
 /* 사이트 톤 — 기본(지금) · 레드 · 블루 · 보라(다이렉트 네비 안 점) */

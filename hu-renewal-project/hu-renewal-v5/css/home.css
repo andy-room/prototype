@@ -1335,6 +1335,8 @@ body.boot .top,body.boot .app{visibility:hidden}   /* 화면을 그리기 전 �
 .hp-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,.9,.25,1)}
 .hp-today:hover .hp-media img{transform:scale(1.04)}
 .hp-badge{position:absolute;left:10px;top:10px;padding:var(--spacing-1) var(--spacing-4);border-radius:var(--radius-full);background:rgba(17,17,20,.72);color:var(--static-white);font-size:var(--fs-s);font-weight:var(--font-medium);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hp-play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;pointer-events:none}   /* 2026-12-09: 오늘의 콘텐츠가 영상이면 썸네일 가운데 재생 표시 */
+.hp-play svg{width:20px;height:20px;margin-left:2px;fill:currentColor;stroke:none}
 .hp-credit{position:absolute;right:8px;bottom:6px;font-size:var(--fs-s);color:rgba(255,255,255,.8);text-shadow:0 1px 2px rgba(0,0,0,.45);white-space:nowrap}
 .hp-c{display:flex;flex-direction:column;min-width:0;padding:var(--spacing-8) var(--spacing-10)}
 .hp-eb{font-size:var(--fs-s);color:var(--typography-black-60)}
@@ -3287,6 +3289,13 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .dn-it.on .dn-cp{color:rgba(23,23,25,.5)}
 .dn-it.on .dn-cp:hover{background:rgba(23,23,25,.08);color:#171719}
 .dn-cp svg{width:15px;height:15px}
+/* 2026-12-09(사용자 지정): 콘텐츠 묶음 · 커리큘럼 = 유형별 줄 — 왼쪽 줄 이름(목록 · 영상 · 과정 … / CASE N) + 그 줄 칩, 커리큘럼은 칩 뒤 설명 */
+.dn-l.rows{flex-direction:column;flex-wrap:nowrap;gap:var(--spacing-2)}
+.dn-row{display:flex;align-items:flex-start;gap:var(--spacing-4)}
+.dn-row+.dn-row{padding-top:var(--spacing-2);border-top:var(--border-1) solid rgba(255,255,255,.07)}
+.dn-sl{flex:none;display:flex;align-items:center;width:72px;height:34px;padding-left:var(--spacing-2);font-size:var(--fs-s);font-weight:var(--font-bold);color:rgba(255,255,255,.5);white-space:nowrap}
+.dn-rc{display:flex;flex-wrap:wrap;gap:var(--spacing-2);flex:1;min-width:0}
+.dn-d{display:inline-flex;align-items:center;min-height:34px;padding:0 var(--spacing-2);font-size:var(--fs-s);color:rgba(255,255,255,.45)}
 .dn :focus-visible{outline:var(--border-2) solid #fff;outline-offset:2px}
 .dn-tab{display:none;position:fixed;left:12px;bottom:12px;z-index:199;height:32px;padding:0 var(--spacing-6);border:0;border-radius:var(--radius-full);background:rgba(23,23,25,.85);color:var(--static-white);font-size:var(--fs-s);font-weight:var(--font-bold)}
 @media (hover:none){ .dn-tab{display:block} }
@@ -3320,6 +3329,7 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
   .dn-g{order:9;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:var(--spacing-3);padding:var(--spacing-1);border-radius:var(--radius-sm)}
   .dn-g button{height:26px;padding:0 var(--spacing-4);font-size:var(--text-14)}
   .dn-l{gap:var(--spacing-2);max-height:min(32vh,260px);margin-top:var(--spacing-3);padding:0;overflow-y:auto;overscroll-behavior:contain}
+  .dn-row{flex-direction:column;gap:var(--spacing-1)}.dn-sl{width:auto;height:auto;padding:0 0 0 var(--spacing-1)}.dn-d{min-height:28px}   /* 모바일: 줄 이름을 칩 위 한 줄로 */
   .dn-it{height:28px}.dn-l [data-dni]{padding:0 var(--spacing-1) 0 var(--spacing-4);gap:var(--spacing-2);font-size:var(--text-14)}.dn-cp{margin-right:var(--spacing-2);opacity:.6}   /* 모바일: 마우스 오버가 없어 링크 아이콘을 늘 보임 */
   [data-theme='dark'] body .lnb .lnb-dn::before{background:rgba(255,255,255,.14)}
   [data-theme='dark'] body .lnb .lnb-dn[aria-expanded="true"]{background:rgba(255,255,255,.1)}
@@ -3805,7 +3815,8 @@ html:has(.pk-dock.rz){user-select:none;cursor:col-resize}
 button.nl-it{width:100%;text-align:left;font:inherit;cursor:pointer}
 .cv-it .nl-b b{display:flex;align-items:center;gap:var(--spacing-4);font-weight:var(--font-medium);color:var(--ink)}
 .cv-it .nl-b b{white-space:nowrap}
-.cv-it .cv-go{flex:none;font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-60);transition:color .15s}
+.cv-it .cv-go{flex:none;display:flex;align-items:center;justify-content:center;width:20px;height:20px;color:var(--typography-black-60);transition:color .15s}   /* 2026-12-09(사용자 지정): 「열람하기 ›」 → 문서 아이콘 20 */
+.cv-it .cv-go svg{width:20px;height:20px}
 .cv-it:hover .cv-go{color:var(--ink)}
 .cv-it>svg{margin-left:calc(var(--spacing-3) * -1)}
 .cv-bd{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-md);background:var(--tfff4e0);color:#B7791F}
@@ -4018,6 +4029,7 @@ html[data-ac]{--key:var(--ac);--key-text:var(--ac-text)}
 @media (prefers-reduced-motion:reduce){ .evp-tr{transition:none} }
 .evp-wrap>.evp{flex:none;width:min(360px,calc(100vw - 40px))}   /* 캐러셀 안 이미지 3장 폭이 묶음 폭으로 잡히지 않게 팝업 폭을 고정 */
 @media (max-height:640px){ .evp-wrap>.evp{width:min(300px,calc(100vw - 40px))} }
+@media (max-width:767px){ .evp-wrap>.evp{width:min(280px,calc(100vw - 80px))} .evp-ar{display:none} .evp-wrap{width:100%;justify-content:center} }   /* 2026-12-09(사용자 지정): 모바일 홈 이벤트 팝업 = 한 단계 작게(폭 360 · 화면 - 40 → 280 · 화면 - 80, 375 폭에서 328 → 280) + 좌우 버튼 없음(넘기기는 끌기 · 4초마다 저절로) — 전에는 520 이하 · 터치에서만 버튼을 숨겨 521~767 폭에서 보였음 */
 /* 이벤트 팝업 다듬기(사용자 지정 2026-12-04): 번호 = 가운데가 아니라 [닫기] 바로 왼쪽(오른쪽으로 모음), 좌우 버튼 = 평소 안 보이고 팝업에 마우스를 올리면 화살표 + 반투명 원이 함께 나타남 */
 .evp-f{grid-template-columns:1fr auto auto}
 .evp-n{padding-right:var(--spacing-2)}
@@ -5165,8 +5177,8 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
   .od-lh{flex-wrap:wrap}
   .od-it .od-tb{width:56px}
   .od-it{flex-wrap:wrap}
-  .od-bds{order:3;width:100%;padding-left:var(--spacing-32)}
-  .odd-card,.odd-box,.odd-note{padding:var(--spacing-10)}
+  .od-it>.od-bds{order:3;width:100%;padding-left:calc(56px + var(--spacing-6))}   /* 구매내역 목록 줄만(배지 = 썸네일 56 + 사이 12 = 제목 왼쪽 선, 전에는 64라 4px 어긋남). 2026-12-09: 주문 상세 · 환불 신청 윗 상자(.odd-top)에 새어 배지가 64 들여 써지던 것 고침 */
+  .odd-card,.odd-box,.odd-note{padding:var(--spacing-8)}   /* 2026-12-09 모바일 마이페이지 여백 정리: 한 겹 상자 안쪽 여백 20 → 16 */
 }
 .od-pgl{display:block;margin-bottom:var(--spacing-4)}
 .od-pg .pg-l{font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-80)}
@@ -5887,6 +5899,18 @@ html:not([data-ac])[data-theme='dark']{--ac-dark:#D9DADD}   /* 검정(다크에�
   .mdd-o:active{opacity:.6}
   .mdd-o:focus-visible{outline:var(--border-2) solid var(--ink);outline-offset:-2px;border-radius:var(--radius-sm)}
 }
+/* 2026-12-09(사용자 지정): 분류 탭 = 밑줄 탭(.pills.ut) — 회원정보 「기본 정보 · 멤버십」 탭(.pf-tabs)과 같은 크기 · 모양
+   (글자 16 · 높이 40 · 탭 사이 24, 고른 탭 = 검정 볼드 + 아래 2px 선(끝 둥글게), 안 고른 탭 = 옅은 회색). PC · 태블릿 · 모바일 모두 같음 — 넘치면 가로 스크롤.
+   적용: 알림 분류(모바일 「고른 값 ▾」 시트 대신) · 구매내역 종류. 학습 현황 기간 · 마이 스킬 · 나의 학습 · 통합검색 탭은 전 모양 그대로(같은 날 사용자 지정으로 되돌림) */
+.pills.ut{flex-wrap:nowrap;gap:var(--spacing-12);overflow-x:auto;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
+.pills.ut::-webkit-scrollbar{display:none}
+.pills.ut>.pill.pill{position:relative;flex:none;height:40px;padding:0;border-radius:0;background:none;box-shadow:none;font-size:var(--fs-m);font-weight:var(--font-normal);color:var(--typography-black-45)}
+.pills.ut>.pill.pill:hover{color:var(--ink);background:none;box-shadow:none}
+.pills.ut>.pill.pill.on{color:var(--ink);font-weight:var(--font-bold)}
+.pills.ut>.pill.pill.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:var(--radius-full);background:var(--ink)}
+.pills.ut>.pill.pill:focus-visible{outline:var(--border-2) solid var(--ink);outline-offset:-2px;border-radius:var(--radius-xs)}
+.msa-f:has(>.pills.ut),.nl-f:has(>.pills.ut){align-items:center}
+[data-theme='dark'] .pills.ut>.pill.pill:hover{background:transparent}
 /* 2026-12-07(사용자 지정): 이메일로 로그인 화면 [다음] 아래 링크 줄(왼쪽 휴넷 아이디를 잊으셨나요? · 오른쪽 회원가입 → 단계형 가입) */
 .lg-sub.lg-sub-b{margin-top:var(--spacing-10)}
 .lg-sub .lg-join{color:var(--ink);font-weight:var(--font-medium)}
@@ -6008,8 +6032,8 @@ a.st-lk:focus-visible{outline:var(--border-2) solid var(--ink);outline-offset:-2
 .cc-tps{display:flex;flex-direction:column;gap:var(--spacing-12)}
 .cc-tp{display:flex;flex-direction:column;gap:var(--spacing-6)}
 .cc-tph{display:flex;align-items:baseline;gap:var(--spacing-4);margin:0;padding:var(--spacing-2) var(--spacing-2) 0;min-width:0}
-.cc-tph em{flex:none;font-style:normal;font-size:var(--text-18);font-weight:var(--font-bold);color:var(--key-text)}   /* 「주제 N」 = 프라이머리 키 색 · 주제 이름과 같은 크기(2026-12-08 사용자 지정) */
-.cc-tph b{min-width:0;font-size:var(--text-18);font-weight:var(--font-bold);color:var(--ink)}
+.cc-tph em{flex:none;font-style:normal;font-size:var(--text-16);font-weight:var(--font-bold);color:var(--key-text)}   /* 「주제 N」 = 프라이머리 키 색 · 주제 이름과 같은 크기(2026-12-08 사용자 지정). 2026-12-09: 주제 제목 한 단계 작게 — 정보 패널 18 → 16 · 크게 보기 20 → 18 · 모바일 크게 보기 18 → 16(사용자 지정) */
+.cc-tph b{min-width:0;font-size:var(--text-16);font-weight:var(--font-bold);color:var(--ink)}
 .dtp .pk-cc{padding:var(--spacing-6) var(--spacing-6) var(--spacing-8);border-radius:var(--radius-lg);background:var(--nf6f6f7)}
 .dtp .cc-gl{padding:var(--spacing-4) var(--spacing-2) 0}
 .dtp .cc-ch summary{min-height:60px;padding:0 var(--spacing-12)}
@@ -6017,15 +6041,15 @@ a.st-lk:focus-visible{outline:var(--border-2) solid var(--ink);outline-offset:-2
 .dtp .cc-nt{padding:var(--spacing-3) var(--spacing-12)}
 .dtp .pk-cc li{font-size:var(--text-16)}
 .dtp .pk-cc .pk-ci svg{width:18px;height:18px}
-.dtp .cc-tph em,.dtp .cc-tph b{font-size:var(--text-20)}
-@media (max-width:767px){.dtp .pk-cc{padding:var(--spacing-4) var(--spacing-4) var(--spacing-6)}.dtp .cc-ch summary{min-height:56px;padding:0 var(--spacing-8)}.dtp .cc-bd{margin:0 var(--spacing-8)}.dtp .cc-nt{padding:var(--spacing-3) var(--spacing-8)}.dtp .cc-tph em,.dtp .cc-tph b{font-size:var(--text-18)}}   /* 모바일 크게 보기 = 카드 안 여백 16 */
+.dtp .cc-tph em,.dtp .cc-tph b{font-size:var(--text-18)}
+@media (max-width:767px){.dtp .pk-cc{padding:var(--spacing-4) var(--spacing-4) var(--spacing-6)}.dtp .cc-ch summary{min-height:56px;padding:0 var(--spacing-8)}.dtp .cc-bd{margin:0 var(--spacing-8)}.dtp .cc-nt{padding:var(--spacing-3) var(--spacing-8)}.dtp .cc-tph em,.dtp .cc-tph b{font-size:var(--text-16)}}   /* 모바일 크게 보기 = 카드 안 여백 16 */
 /* 2026-12-08(사용자 지정 — 태블릿 세로만): 마이클래스 마이 스킬 목록 = 2열(3열이면 스킬 이름이 한두 글자로 잘림). 스파이더 오른쪽 목록 · 서랍(.fd-dr)은 그대로 */
 @media (min-width:768px) and (max-width:1199px) and (orientation:portrait){
   .fd:not(.fd-dr) .fd-sk .msk-l:not(.rd-sl){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* 강사 여러 명(2026-12-08 사용자 지정 — 강사 N명 시안 A안): 1명 모양(사진 56 · 이름 · 소속 · 소개)을 쌓고, 4명부터는 3명만 + 「강사 N명 더 보기」 · 「강사 정보」 옆 인원 */
 .pk-tl{display:flex;flex-direction:column;gap:var(--spacing-12)}
-.pk-tl.ni{gap:var(--spacing-8)}   /* 소개 글이 없으면 사진 줄끼리만 */
+.pk-tl.pk-tl-ni{gap:var(--spacing-8)}   /* 소개 글이 없으면 사진 줄끼리만. 2026-12-09: 이름 ni → pk-tl-ni — 왼쪽 메뉴 아이콘 .ni(24×24 고정)와 겹쳐 목록 폭이 24로 줄고 이름 · 소속이 줄바꿈되며 아래 이수증과 겹치던 것 */
 .pk-tl:not(.open) .pk-tx{display:none}
 .pk-tchm{width:100%;margin-top:var(--spacing-10);padding:var(--spacing-3) 0;border:0;background:none;font-family:inherit;cursor:pointer}
 .pk-tchm svg{transition:transform .2s}
@@ -6083,3 +6107,25 @@ body.app-host .top,body.app-host .lnb,body.app-host .dash,body.app-host .ft{disp
 @media (max-width:767px){ .dt-sb{display:none} .dtp:has(~.dt-sb){padding-bottom:0} }
 /* 2026-12-08(사용자 지정): 스킬 정보 패널 학습 기록 「이 스킬 이렇게 학습했어요」 — 제목 앞 내 프로필 사진(24 동그라미), 줄은 「이 스킬을 키우는 콘텐츠」와 같은 pk-mini */
 .pk-av{flex:none;width:24px;height:24px;margin-right:var(--spacing-4);border-radius:var(--radius-full);object-fit:cover;background:var(--nf2f3f5)}
+/* 2026-12-09(사용자 승인) 모바일 마이페이지 여백 정리 — 「상자는 한 겹만」: 화면 여백 16 안에 상자 · 그 안에 또 상자가 겹쳐 글 폭이 좁아지던 것(390 폭 254~318 → 326~358).
+   ① 마이클래스: 흰 카드 → 화면 폭 흰 섹션(좌우 16 = 화면 여백), 섹션 사이 8 회색 띠
+   ② 회원정보 › 기본 정보: 회색 상자 걷어 냄 → 그 자리 아래 8 회색 띠(마이클래스와 같게), 항목 사이 구분선, 멤버십 가입하기 줄 · 비밀번호 변경 버튼만 회색 면
+   ③ 회원정보 › 멤버십: 회색 상자 · 흰 상자 걷어 냄 → 고르는 카드(월간 · 연간)만 상자
+   ④ 구매내역 › 주문 상세: 한 겹 상자 안쪽 여백 20 → 16(위 주문 칸 모바일 블록)
+   PC · 태블릿 그대로. 설정 · 보안설정(.msg.pf.st, 같은 pf-grid)은 앱 화면이라 그대로 둠. 시안 = 아티팩트 「모바일 마이페이지 여백 정리」 */
+@media (max-width:767px){
+  body.dash-full .dash{padding-left:0;padding-right:0;padding-top:0}
+  .fd-mp,.fd-mp .fd-main{gap:var(--spacing-4)!important;row-gap:var(--spacing-4)!important}
+  .fd-mp .fbox{border-radius:0;box-shadow:none;padding:var(--spacing-10) var(--spacing-8)}
+  .fd-mp .mc-box{padding:var(--spacing-10) var(--spacing-8)}
+  .fd-mp .logout-row{padding-left:var(--spacing-8);padding-right:var(--spacing-8)}
+  .msg.pf:not(.st) .pf-head{background:none;border-radius:0;margin-inline:calc(var(--spacing-8) * -1);padding:0 var(--spacing-8) var(--spacing-10);border-bottom:8px solid var(--canvas)}
+  .msg.pf:not(.st) .pf-head .pf-mb{background:var(--fill)}
+  .msg.pf:not(.st) .pf-grid{background:none;border-radius:0;margin-inline:calc(var(--spacing-8) * -1);padding:0 var(--spacing-8) var(--spacing-4);border-bottom:8px solid var(--canvas)}
+  .msg.pf:not(.st) .pf-sub{margin-top:var(--spacing-12)}
+  .msg.pf:not(.st) .pf-grid>*{padding-left:0;padding-right:0;border-radius:0}
+  .msg.pf:not(.st) .pf-grid .pf-pwb{background:var(--fill)}
+  .msg.pf:not(.st) .pf-grid>*+*{box-shadow:inset 0 1px 0 var(--line)}
+  .mb-card{background:none;padding:0;border-radius:0}
+  .mb-pane{background:none;padding:0;box-shadow:none;border-radius:0}
+}
