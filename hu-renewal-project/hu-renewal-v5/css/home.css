@@ -6691,15 +6691,14 @@ body.cnfs-on{overflow:hidden}
   .cat2-in.hs.hs .hs-b.hs-b{display:none}
   .cat2-in.hs{--hs-cut:0px;--hs-fade:40px}
 }
-/* ② 필터 직군 · 직무 = 앞에 커리어 아이콘(산 + 깃발 16) + 이름. 모바일 필터 화면(.fnd)은 줄글 대신 같은 폭 3열 — PC 상세 필터(.flt)는 그대로(아이콘 감춤) */
+/* ② 필터 직군 · 직무 = 앞에 커리어 아이콘(산 + 깃발 16) + 이름(PC 상세 필터 .flt 직군은 아이콘 감춤). 모바일 같은 폭 3열은 같은 날 사용자 지정으로 취소 — 글자 길이만큼 줄글 */
 .ft-fj .fo em{font-style:normal}
 .ft-fj .fo .ci{flex:none;width:16px;height:16px}
 .flt .ft-fj .fo .ci{display:none}
-.fnd .ft-fj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-2)}
-.fnd .ft-fj>.fo{display:flex;width:100%;min-width:0;min-height:40px;justify-content:flex-start;align-items:center}
+/* 하위 세션(같은 날 「필터 칩 = 고스트 알약」)이 쓰던 직군 · 직무 칩 안쪽 모양은 그대로 — 아이콘 ↔ 글자 4 · ✕ 자리 · 글자 행간 */
+.fnd .ft-fj>.fo{min-width:0;justify-content:flex-start;align-items:center}
 .fnd .ft-fj>.fo>span{flex:1 1 auto;display:flex;align-items:center;gap:var(--spacing-2);min-width:0}
-.fnd .ft-fj>.fo,.fnd .ft-fj>.fo em{white-space:normal}
-.fnd .ft-fj>.fo em{min-width:0;word-break:keep-all;overflow-wrap:anywhere;line-height:var(--lh-heading);text-align:left}   /* 칸보다 긴 이름(프로젝트 매니저 등)은 띄어쓰기에서 두 줄로 */
+.fnd .ft-fj>.fo em{min-width:0;word-break:keep-all;overflow-wrap:anywhere;line-height:var(--lh-heading);text-align:left}
 .fnd .ft-fj>.fo .fo-x{flex:none;margin-left:auto}
 /* ③ 모바일 프리미엄 썸네일 위 칩(온라인 · 온·오프 · 마감 임박 D-N) 글자 14 → 12(사용자 지정 예외) · 안쪽 여백도 한 단계 줄임 */
 @media (max-width:767px){
@@ -6765,3 +6764,5 @@ body.cnfs-on{overflow:hidden}
 @media (min-width:768px) and (max-width:1199px) and (orientation:portrait){
   .dtp .dtp-hs .pk-t,.peek .pk-nm .pk-t{font-size:var(--text-20);line-height:var(--lh-heading);letter-spacing:var(--tracking-tighter)}
 }
+/* 2026-12-09(사용자 지정 「내부 패딩 값 한단계 축소」): 크게 보기 아래 요약 바(.dt-sb) 안쪽 여백 = 사방 16 → 12(HDS 간격 한 단계 아래 --spacing-6) */
+.dt-sb.dt-sb{padding:var(--spacing-6)}
