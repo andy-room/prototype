@@ -6212,3 +6212,49 @@ body.app-host .top,body.app-host .lnb,body.app-host .dash,body.app-host .ft{disp
   .pills.sr-tabs>.pill.pill.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:var(--radius-full);background:var(--ink)}
   .pills.sr-tabs>.pill.pill:focus-visible{outline:var(--border-2) solid var(--ink);outline-offset:-2px;border-radius:var(--radius-xs)}
 }
+
+/* 2026-12-09(사용자 지정 — 홈 묶음 정리)
+   ① 카드 가로 목록으로 끝나는 묶음(지금 뜨고 있는 콘텐츠 · 무료 콘텐츠) = 아래 선 위 여백에서 카드 안 여백(카드 6 + 글 칸 아래)을 뺌
+      → 선 ↔ 위 마지막 글줄 = 선 ↔ 아래 묶음 제목(전에는 카드 안 빈 곳 때문에 위가 더 넓었음). PC · 태블릿 32 → 16(카드 안 16), 모바일 24 → 8(카드 안 14)
+   ② 프리미엄 과정 제목 ↔ 세로 썸네일 = 다른 묶음 제목 ↔ 썸네일과 같게(+6 = 콘텐츠 카드 안 위 여백만큼, 전에는 6 가까웠음)
+   ③ 모바일: 묶음 머리(제목 · 설명 · 오른쪽 화살표) 전체 = 「전체보기」 누르는 곳 하나(전에는 화살표 32 칸만) */
+body[data-page="home"] #view>.sec:not(.forme):has(>.rail>.rail-track>.card),body[data-page="guest"] #view>.sec:not(.forme):has(>.rail>.rail-track>.card){padding-bottom:var(--spacing-8)}
+.sec.pm>.rail{padding-top:var(--spacing-3)}   /* margin이면 제목 줄 아래 margin과 겹쳐(collapse) 안 벌어짐 */
+@media (max-width:767px){
+  body[data-page="home"] #view>.sec:not(.forme):has(>.rail>.rail-track>.card),body[data-page="guest"] #view>.sec:not(.forme):has(>.rail>.rail-track>.card){padding-bottom:var(--spacing-4)}
+  .sec-h:has(a.sec-all){position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .sec-h:has(a.sec-all) .sec-r,.sec-h a.sec-all{position:static}
+  .sec-h a.sec-all::after{content:"";position:absolute;inset:0}
+  .sec-h:has(a.sec-all) :is(a,button):not(.sec-all){position:relative;z-index:1}
+  .sec-h:has(a.sec-all:active) a.sec-all{color:var(--ink)}
+}
+
+/* 2026-12-09(사용자 지정 — 오픈배지 상태 후보 A 결정 + 댓글 「아이콘 구역 안에 상태, 아이콘 색이 상태를 따라 — 수령 노랑 · 발행 파랑 계열」)
+   오픈배지 아이콘 칸 = 아이콘 24 + 아래 상태 글자 14 볼드(발행 · 수령 · 만료). 칸 바탕 · 아이콘 · 글자 색 = 상태 색. 제목 옆 상태 칩(.cv-st)은 안 씀 */
+.cv-it>.cv-bd{flex-direction:column;gap:var(--spacing-1);width:56px;height:auto;padding:var(--spacing-4) 0;border-radius:var(--radius-sm)}
+.cv-bd .cv-bdt{font-size:var(--fs-s);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--tracking-tight);white-space:nowrap}
+.cv-bd.iss{background:var(--teef4ff);color:var(--c1f5fd6)}
+.cv-bd.got{background:var(--tfff4e0);color:#B7791F}
+.cv-bd.exp{background:var(--fill);color:var(--typography-black-45)}
+.cv-it:has(>.cv-bd){align-items:center}
+/* 2026-12-09(추가 제안): 콘텐츠 목록 「관심 목록만」 버튼(핀 + 담은 수) — PC = 필터 줄 맨 오른쪽(옆 [필터] · [콘텐츠 유형] · [인기순]과 같은 34 높이), 모바일 = 필터 · 정렬 버튼 옆 40 */
+.lk-o{display:none}
+#fltBar .lk-only{height:34px}
+@media (max-width:767px){ .lk-o{display:block} .lk-o .lk-only{height:40px} }
+
+/* 2026-12-09(사용자 지정 — 모바일 콘텐츠 목록): 내려서 위쪽 바가 올라가고 햄버거 · 검색이 떠 있을 때 가운데 = 지금 카테고리(「전체」 · 「리더십 › 리더십 일반」)
+   높이 = 양옆 떠 있는 버튼과 같은 44 · 같은 줄(위 10) · 같은 유리 모양(흰 62% + 흐림 + 선 + 그림자). 바가 내려오면 사라짐. 넘치면 2뎁스부터 말줄임
+   폭 = 글자가 짧아도 양옆 버튼 사이를 꽉 채움(양옆 8씩 띄움) · 글자 왼쪽 정렬(같은 날 사용자 지정 「짧아도 왼쪽 정렬로 fill」) */
+.tcat{display:none}
+@media (max-width:767px){
+  .top .tcat:not(:empty){position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:flex-start;gap:var(--spacing-1);width:calc(100% - 2 * (10px + 44px + 8px));height:44px;padding:0 var(--spacing-8);border-radius:var(--radius-full);
+    font-size:var(--fs-m);font-weight:var(--font-bold);line-height:1;color:var(--ink);letter-spacing:var(--tracking-tight);white-space:nowrap;
+    background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);box-shadow:0 0 0 var(--border-1) rgba(17,17,26,.08),var(--shadow-md);
+    opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-50%);transition:transform .32s cubic-bezier(.22,.9,.25,1),opacity .2s,visibility .2s}
+  .top .tcat>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .top .tcat>span:first-child:not(:last-child){flex:none;max-width:120px}   /* 2뎁스가 있을 때만 1뎁스 최대 120(% 값은 상자 폭이 글자에 따라 정해져 「전체」도 잘렸음) */
+  .top .tcat>i{flex:none;display:flex;color:var(--typography-black-45)}
+  .top .tcat>i svg{width:16px;height:16px}
+  [data-theme='dark'] .top .tcat:not(:empty){background:rgba(36,37,41,.6);box-shadow:0 0 0 var(--border-1) rgba(255,255,255,.12),var(--shadow-md)}
+  body.top-hide .top .tcat:not(:empty){opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,calc(-50% + var(--top) + 4px))}
+}
