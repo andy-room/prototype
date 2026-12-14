@@ -2680,7 +2680,8 @@ body.pk-instant .peek,body.pk-instant .pk-rz{transition:none!important}
 .lv2-cr .t{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .lv2 dd small.lv2-of{margin-left:0}
 .lv2-of i{margin:0 var(--spacing-2);font-style:normal}
-.lv2 dd.lv2-rk,.lv2 dd.lv2-cr{font-size:var(--text-20);line-height:calc(var(--text-24) * var(--lh-heading));letter-spacing:var(--tracking-tighter)}   /* 2026-12-14(사용자 지정 「서비스 기획자 타이틀과 상위 18% 사이즈가 너무 큼」): 목표 커리어 이름 · 상위 % 24 → 20, 커리어 아이콘 24 → 20 — 숫자(보유 스킬 · 나의 스킬 포인트)는 24 그대로, 줄 높이는 옆 24 숫자와 같게(라벨 줄이 맞게) */   /* 2026-12-09(사용자 지정 「나의 스킬 포인트 · 상위 % 숫자 좀 더 키워 — 목표 커리어 · 보유 스킬도 같은 수준」): 네 값 모두 PC 20(상위 % 18) → 24, 커리어 아이콘 20 → 24 · 모바일 16(상위 % 14) → 20 */   /* 줄 높이 = 왼쪽 20 값(20 × HDS 제목 행간)과 같게 — 위 이름 줄 높이가 맞음 */
+.lv2 dd.lv2-rk{font-size:var(--text-20);line-height:calc(var(--text-24) * var(--lh-heading));letter-spacing:var(--tracking-tighter)}
+.lv2 dd.lv2-cr,.lv2 dd.lv2-own{font-size:var(--text-20);line-height:var(--lh-heading);letter-spacing:var(--tracking-tighter)}   /* 2026-12-14(사용자 지정 「보유값 24 → 20」): 윗줄 목표 커리어 · 보유 스킬 값 모두 20 — 같은 20이라 줄 높이는 기본, 아랫줄 상위 %만 옆 24 숫자(나의 스킬 포인트)에 맞춘 줄 높이 */   /* 2026-12-14(사용자 지정 「서비스 기획자 타이틀과 상위 18% 사이즈가 너무 큼」): 목표 커리어 이름 · 상위 % 24 → 20, 커리어 아이콘 24 → 20 — 숫자(보유 스킬 · 나의 스킬 포인트)는 24 그대로, 줄 높이는 옆 24 숫자와 같게(라벨 줄이 맞게) */   /* 2026-12-09(사용자 지정 「나의 스킬 포인트 · 상위 % 숫자 좀 더 키워 — 목표 커리어 · 보유 스킬도 같은 수준」): 네 값 모두 PC 20(상위 % 18) → 24, 커리어 아이콘 20 → 24 · 모바일 16(상위 % 14) → 20 */   /* 줄 높이 = 왼쪽 20 값(20 × HDS 제목 행간)과 같게 — 위 이름 줄 높이가 맞음 */
 .lv-pt-box>.lv2+.lv-note{margin-top:calc(var(--spacing-4) * -1)}
 /* 106차: 나의 강의 = 콘텐츠 카드(학습 중 · 학습 완료는 아래 진행 막대 유지) */
 .mc-cards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
@@ -2901,7 +2902,7 @@ body[data-page="settings"] #view{max-width:1800px}
 .st-qr>.st-sw{grid-column:3;justify-self:center}
 .st-qt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-4);padding:0 var(--spacing-8) var(--spacing-6)}
 .st-qt span{font-size:var(--fs-m);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
-.st-qt select{height:40px;padding:0 var(--spacing-16) 0 var(--spacing-6);border:0;border-radius:var(--radius-sm);background:var(--bg-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171719' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;box-shadow:inset 0 0 0 var(--border-1) var(--line);font:inherit;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);-webkit-appearance:none;appearance:none;cursor:pointer;letter-spacing:var(--tracking-tight)}
+.st-qt select{height:40px;padding:0 var(--spacing-16) 0 var(--spacing-6);border:0;border-radius:var(--radius-sm);background:var(--bg-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171719' stroke-opacity='0.8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;box-shadow:inset 0 0 0 var(--border-1) var(--line);font:inherit;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);-webkit-appearance:none;appearance:none;cursor:pointer;letter-spacing:var(--tracking-tight)}
 .st-qt select:hover{box-shadow:inset 0 0 0 var(--border-1) var(--line-strong)}
 .st-qt select:focus-visible{outline:none;box-shadow:inset 0 0 0 1.5px var(--ink-bg)}
 .st-note{display:flex;gap:var(--spacing-3);margin-top:var(--spacing-6);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
@@ -5430,7 +5431,7 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .mh-hero h1{font-size:var(--text-20);letter-spacing:var(--tracking-tighter)}
   .card .rk{font-size:var(--text-18);letter-spacing:var(--tracking-tight)}
   .peek .pk-nm .pk-t,.pk-stats dd,.cv-dt,.cnv-pg b,.gg-card h2{font-size:var(--text-18)}
-  .lv2 dd,.lv2 dd.lv2-rk,.lv2 dd.lv2-cr{font-size:var(--text-20);line-height:var(--lh-heading);letter-spacing:var(--tracking-tighter)}
+  .lv2 dd,.lv2 dd.lv2-rk,.lv2 dd.lv2-cr,.lv2 dd.lv2-own{font-size:var(--text-20);line-height:var(--lh-heading);letter-spacing:var(--tracking-tighter)}
   .lv2-cr .cr-ic svg{width:20px;height:20px}
   .fd-sk-h h3,.pk-gr b,.skc-pt,.fd-dh>b,.flt-h b,.gi-tx h2,.gc-h h2,.pm-tt strong,.mb-ttl{font-size:var(--text-16);letter-spacing:var(--tracking-tight)}
   .crl-n{font-size:var(--text-16);letter-spacing:var(--tracking-tight)}
@@ -5688,7 +5689,7 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .mn-i .ni svg{display:block;width:20px;height:20px}   /* 아이콘 24 → 20(한 단계 낮춤) */
   .mn-i .ni .f{display:none}
   .mn-i.on .ni .l{display:none}
-  .mn-i.on .ni .f{display:block;opacity:1;transform:none}   /* 지금 화면 = 채운 아이콘(왼쪽 메뉴와 같음 — 콘텐츠는 초록) */
+  .mn-i.on .ni .f{display:block;opacity:1;transform:none}   /* 지금 화면 = 고른 아이콘(왼쪽 메뉴와 같음 — 2026-12-14부터 스킬갤럭시 · 콘텐츠 · 프리미엄은 HDS solid 채운 아이콘, 색 = 글자색) */
   .mn-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mn-o{flex:none;display:flex;color:var(--typography-black-45)}
   .mn-o svg{width:12px;height:12px}
@@ -6189,7 +6190,7 @@ body.app-host .top,body.app-host .lnb,body.app-host .dash,body.app-host .ft{disp
   .fd-mp .fbox{border-radius:0;box-shadow:none;padding:var(--spacing-10) var(--spacing-8)}
   .fd-mp .mc-box{padding:var(--spacing-10) var(--spacing-8)}
   .fd-mp .logout-row{padding-left:var(--spacing-8);padding-right:var(--spacing-8)}
-  .fd-mp .lv2 dd,.fd-mp .lv2 dd.lv2-rk,.fd-mp .lv2 dd.lv2-cr{font-size:var(--text-20);line-height:var(--lh-heading);letter-spacing:var(--tracking-tighter)}
+  .fd-mp .lv2 dd,.fd-mp .lv2 dd.lv2-rk,.fd-mp .lv2 dd.lv2-cr,.fd-mp .lv2 dd.lv2-own{font-size:var(--text-20);line-height:var(--lh-heading);letter-spacing:var(--tracking-tighter)}
   .fd-mp .lv2-cr .cr-ic svg{width:20px;height:20px}
   .fd-mp .fd-sk-h h3{font-size:var(--text-16);letter-spacing:var(--tracking-tight)}
   .fd-mp .fd-sk-all{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;margin-right:calc(var(--spacing-6) * -1);padding:0;gap:0;border-radius:var(--radius-sm);font-size:0;line-height:0;color:var(--typography-black-60)}
@@ -6718,6 +6719,12 @@ body.cnfs-on{overflow:hidden}
   .lhead .bar-f>.hs.hs .hs-b.hs-b,.cat2-in.hs.hs .hs-b.hs-b{display:none}
   .lhead .bar-f>.hs.hs,.cat2-in.hs.hs{--hs-cut:0px;--hs-fade:40px}
 }
+/* 2026-12-14(사용자 지정 「모바일 가로에서 카테고리 좌우 화살표 안 나오게」): 화면 폭으로는 768 아래 · 768~1023 모두 이미 화살표 없음 — 화살표는 1024 이상에서만 나오므로,
+   가로로 눕힌 폰 · 태블릿처럼 폭이 1024 이상이어도 손가락으로 넘기는 터치 화면(마우스 호버 없음)이면 똑같이 화살표 없이 양 끝 흐림만 */
+@media (hover:none) and (pointer:coarse){
+  .lhead .bar-f>.hs.hs .hs-b.hs-b,.cat2-in.hs.hs .hs-b.hs-b{display:none}
+  .lhead .bar-f>.hs.hs,.cat2-in.hs.hs{--hs-cut:0px;--hs-fade:40px}
+}
 /* 2026-12-09(사용자 지정): 모바일 설정 구역 사이 1px 선 → 마이클래스와 같은 8px 디바이더(화면 폭 회색 띠, --canvas) */
 @media (max-width:767px){
   .msg.st h2.pf-sub,.msg.st .st-nt+.st-nt{border-top:8px solid var(--canvas)}
@@ -6885,3 +6892,20 @@ body.cnfs-on{overflow:hidden}
 @media (min-width:768px){
   .top .ac-box.focus{left:var(--border-1);right:var(--border-1)}
 }
+
+/* ===== 2026-12-14(사용자 지정 「v5 아이콘 컬러에 타이포 컬러가 들어감 → 모두 HDS 아이콘 기본 컬러로, solid뿐 아니라 line도」) =====
+   HDS 기준: 피그마 Icon 페이지의 line · duocolor · duotone · solid 아이콘은 모두 색 = typography/black80(#171719 80%), 선 2. 깃 토큰은 같은 값의 --icon-solid
+   (라이트 rgba(23,23,25,.8) · 다크 rgba(247,247,248,.75)) — 아이콘 색은 이 토큰.
+   V5 아이콘은 currentColor라 옆 글자색(--ink 100% · black-80 · 60 · 45 · 25)을 그대로 받았음(전 화면 조사: 아이콘 13,181곳 중 80%는 992곳뿐).
+   규칙: 아이콘이 받은 색이 「글자(타이포) 검정 계열」이면 HDS 아이콘 기본색으로 바꾸고, 그 밖의 색(검정 면 위 흰색 · 사이트 톤 강조 · 관심 하트 · 별점 · 상태 색 ·
+   갤럭시 흰색 · 체크박스 같은 부품 색)은 그대로 — 호버 · 고름 상태도 자동으로 같은 규칙. CSS 상대 색(rgb(from currentColor …))으로 받은 색의 r · g · b가
+   타이포 값인지 계산(T = 1이면 타이포, 0이면 그 밖). svg 안 도형에 적용해 svg에 직접 준 색 규칙(정보 패널 요약 · 펼침 화살표 등 19곳)도 함께.
+   로고(.lg-mark)만 제외 — 비활성 버튼은 버튼 전체 투명도(.3)로 흐리게 하므로 아이콘도 같은 기본색에서 흐려짐 */
+:root:not([data-theme='dark']) :where(svg.ic, svg[stroke="currentColor"], svg[fill="currentColor"], .ni>svg):not(.lg-mark) *{
+  color:rgb(from currentColor r g b / calc(alpha + (0.8 - alpha) * clamp(0, 1 - (max(r - 23, 23 - r) + max(g - 23, 23 - g) + max(b - 25, 25 - b)), 1)))
+}
+/* 다크: 글자 검정 계열 = black-100 #F4F4F5 · 나머지 rgba(247,247,248,a) → --icon-solid 다크 rgba(247,247,248,.75) */
+[data-theme='dark'] :where(svg.ic, svg[stroke="currentColor"], svg[fill="currentColor"], .ni>svg):not(.lg-mark) *{
+  color:rgb(from currentColor calc(r + (247 - r) * clamp(0, 1 - min(max(r - 247, 247 - r) + max(g - 247, 247 - g) + max(b - 248, 248 - b), max(r - 244, 244 - r) + max(g - 244, 244 - g) + max(b - 245, 245 - b)), 1)) calc(g + (247 - g) * clamp(0, 1 - min(max(r - 247, 247 - r) + max(g - 247, 247 - g) + max(b - 248, 248 - b), max(r - 244, 244 - r) + max(g - 244, 244 - g) + max(b - 245, 245 - b)), 1)) calc(b + (248 - b) * clamp(0, 1 - min(max(r - 247, 247 - r) + max(g - 247, 247 - g) + max(b - 248, 248 - b), max(r - 244, 244 - r) + max(g - 244, 244 - g) + max(b - 245, 245 - b)), 1)) / calc(alpha + (0.75 - alpha) * clamp(0, 1 - min(max(r - 247, 247 - r) + max(g - 247, 247 - g) + max(b - 248, 248 - b), max(r - 244, 244 - r) + max(g - 244, 244 - g) + max(b - 245, 245 - b)), 1)))
+}
+[data-theme='dark'] .st-qt select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7F7F8' stroke-opacity='0.75' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
