@@ -1,0 +1,10648 @@
+[
+ {
+  "id": "cs",
+  "group": "기능",
+  "label": "고객행복센터(마이크 달린 헤드셋)",
+  "needsPick": true,
+  "keys": [
+   "I.cs"
+  ],
+  "uses": [
+   {
+    "line": 945,
+    "context": "navIco · nav · .pc · 「고객」",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 1028,
+    "context": "navIco · row · .mn-end",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 218,
+    "name": "I.cs",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M4.5 13.5V12a7.5 7.5 0 0 1 15 0v1.5\"/><rect x=\"3\" y=\"12.5\" width=\"4\" height=\"6.5\" rx=\"1.6\"/><rect x=\"17\" y=\"12.5\" width=\"4\" height=\"6.5\" rx=\"1.6\"/><path d=\"M19 19a3.5 3.5 0 0 1-3.5 2.5H13\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Headphones02",
+  "hdsKebab": "headphones-02",
+  "alts": [
+   "Headphones02",
+   "LifeBuoy01",
+   "MessageQuestionCircle",
+   "PhoneCall01"
+  ],
+  "altsKebab": [
+   "headphones-02",
+   "life-buoy-01",
+   "message-question-circle",
+   "phone-call-01"
+  ],
+  "note": "Untitled 무료판에 마이크 달린 헤드셋이 없음"
+ },
+ {
+  "id": "fnd",
+  "group": "기능",
+  "label": "찾기(목록 줄 + 돋보기)",
+  "needsPick": true,
+  "keys": [
+   "I.fnd"
+  ],
+  "uses": [
+   {
+    "line": 941,
+    "context": "renderLnb · 왼쪽 메뉴 · 모바일 아래 메뉴 「찾기」",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 650,
+    "name": "I.fnd",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M21 6H3\"/><path d=\"M10 12H3\"/><path d=\"M10 18H3\"/><circle cx=\"17\" cy=\"15\" r=\"3\"/><path d=\"m21 19-1.9-1.9\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "SearchMd",
+  "hdsKebab": "search-md",
+  "alts": [
+   "SearchMd",
+   "FileSearch02",
+   "SearchRefraction",
+   "FilterLines"
+  ],
+  "altsKebab": [
+   "search-md",
+   "file-search-02",
+   "search-refraction",
+   "filter-lines"
+  ],
+  "note": "줄 + 돋보기를 합친 모양이 Untitled에 없음"
+ },
+ {
+  "id": "skViewRadar",
+  "group": "기능",
+  "label": "스파이더 차트로 보기(오각형 안 오각형)",
+  "needsPick": true,
+  "keys": [
+   "L1756"
+  ],
+  "uses": [
+   {
+    "line": 1756,
+    "context": "skBox · .fd-sk-vt · 「스파이더 차트로 보기」",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M12 3 20.5 9.2 17.3 19.2H6.7L3.5 9.2Z\"/><path d=\"M12 8 15.6 10.6 14.2 15H9.8L8.4 10.6Z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Pentagon",
+  "hdsKebab": "pentagon",
+  "alts": [
+   "Pentagon",
+   "Hexagon01",
+   "PieChart03",
+   "BarChartCircle01"
+  ],
+  "altsKebab": [
+   "pentagon",
+   "hexagon-01",
+   "pie-chart-03",
+   "bar-chart-circle-01"
+  ],
+  "note": "Untitled에 레이더(스파이더) 차트 아이콘이 없음"
+ },
+ {
+  "id": "ttsPause",
+  "group": "기능",
+  "label": "듣기(TTS) 일시정지(채운 막대 둘, 22)",
+  "needsPick": true,
+  "keys": [
+   "L3981"
+  ],
+  "uses": [
+   {
+    "line": 3981,
+    "context": "아티클 듣기 플레이어 · .tts-pp 일시정지",
+    "size": 22,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [],
+  "current": "<rect x=\"7\" y=\"5\" width=\"3.5\" height=\"14\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"13.5\" y=\"5\" width=\"3.5\" height=\"14\" rx=\"1\" fill=\"currentColor\" stroke=\"none\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 22,
+  "hdsSize": 20,
+  "strokes": [],
+  "hds": "PauseCircle",
+  "hdsKebab": "pause-circle",
+  "alts": [
+   "PauseCircle",
+   "PauseSquare",
+   "Stop",
+   "StopCircle"
+  ],
+  "altsKebab": [
+   "pause-circle",
+   "pause-square",
+   "stop",
+   "stop-circle"
+  ],
+  "note": "Untitled에 동그라미 없는 「일시정지」가 없고 채운 아이콘도 없음 — 재생(ttsPlay)과 짝을 맞춰 고를 것(PlayCircle ↔ PauseCircle)"
+ },
+ {
+  "id": "ttsPlay",
+  "group": "기능",
+  "label": "듣기(TTS) 재생(채운 삼각형, 22)",
+  "needsPick": true,
+  "keys": [
+   "L3981"
+  ],
+  "uses": [
+   {
+    "line": 3981,
+    "context": "아티클 듣기 플레이어 · .tts-pp 재생",
+    "size": 22,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M8 5.5v13l11-6.5z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 22,
+  "hdsSize": 20,
+  "strokes": [],
+  "hds": "PlayCircle",
+  "hdsKebab": "play-circle",
+  "alts": [
+   "PlayCircle",
+   "Play",
+   "PlaySquare"
+  ],
+  "altsKebab": [
+   "play-circle",
+   "play",
+   "play-square"
+  ],
+  "note": "채운 아이콘 없음 — 일시정지와 짝(PauseCircle이면 PlayCircle)"
+ },
+ {
+  "id": "openBadge",
+  "group": "기능",
+  "label": "오픈배지 발급 조건(육각형 + 체크)",
+  "needsPick": true,
+  "keys": [
+   "L4037"
+  ],
+  "uses": [
+   {
+    "line": 4037,
+    "context": "btn · .pk-cert",
+    "size": 22,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M12 2.5 20 7v10l-8 4.5L4 17V7z\"/><path d=\"m8.5 12 2.5 2.5 4.5-5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 22,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "CheckVerified01",
+  "hdsKebab": "check-verified-01",
+  "alts": [
+   "CheckVerified01",
+   "CheckVerified02",
+   "ShieldTick",
+   "Award03"
+  ],
+  "altsKebab": [
+   "check-verified-01",
+   "check-verified-02",
+   "shield-tick",
+   "award-03"
+  ],
+  "note": "Untitled에 육각형 + 체크가 없음"
+ },
+ {
+  "id": "arFont",
+  "group": "기능",
+  "label": "아티클 글자 크기 바꾸기(가A)",
+  "needsPick": true,
+  "keys": [
+   "L4063"
+  ],
+  "uses": [
+   {
+    "line": 4063,
+    "context": "아티클 도구 · 「글자 크기」 버튼",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.6h4.2\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Type01",
+  "hdsKebab": "type-01",
+  "alts": [
+   "Type01",
+   "Type02",
+   "Heading01",
+   "LetterSpacing01"
+  ],
+  "altsKebab": [
+   "type-01",
+   "type-02",
+   "heading-01",
+   "letter-spacing-01"
+  ],
+  "note": "Untitled에 「글자 크기」(큰 A 작은 A) 아이콘이 없음"
+ },
+ {
+  "id": "OD_WON",
+  "group": "기능",
+  "label": "구매내역(원화 ₩ 동그라미)",
+  "needsPick": true,
+  "keys": [
+   "OD_WON"
+  ],
+  "uses": [
+   {
+    "line": 1530,
+    "context": "etc · .prof-ic · \"구매내역\"",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 5862,
+    "name": "OD_WON",
+    "size": 20
+   }
+  ],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path stroke-width=\"1.5\" d=\"M7.75 7.5l2 9 2.25-6.25 2.25 6.25 2-9M6.9 10.85h10.2M6.9 13.55h10.2\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   },
+   {
+    "from": 1.5,
+    "grid24": 1.5,
+    "to": 1
+   }
+  ],
+  "hds": "CurrencyDollarCircle",
+  "hdsKebab": "currency-dollar-circle",
+  "alts": [
+   "CurrencyDollarCircle",
+   "BankNote01",
+   "CoinsStacked01",
+   "Wallet02"
+  ],
+  "altsKebab": [
+   "currency-dollar-circle",
+   "bank-note-01",
+   "coins-stacked-01",
+   "wallet-02"
+  ],
+  "note": "Untitled에 원화(₩) 아이콘이 없음. 안쪽 ₩ 선은 1.5(→ 규칙상 1)"
+ },
+ {
+  "id": "sbSignal",
+  "group": "기능",
+  "label": "폰 틀 상태 표시줄 신호(채운 막대 넷)",
+  "needsPick": true,
+  "keys": [
+   "L6394"
+  ],
+  "uses": [
+   {
+    "line": 6394,
+    "context": "AH_SB · .ah-sb",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M3 17h2v3H3zM8 14h2v6H8zM13 11h2v9h-2zM18 7h2v13h-2z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [],
+  "hds": "BarChart05",
+  "hdsKebab": "bar-chart-05",
+  "alts": [
+   "BarChart05",
+   "BarChart02",
+   "Signal02"
+  ],
+  "altsKebab": [
+   "bar-chart-05",
+   "bar-chart-02",
+   "signal-02"
+  ],
+  "note": "앱 화면 폰 틀의 가짜 상태 표시줄(목업 그림) — HDS 교체 대상에서 빼도 됨"
+ },
+ {
+  "id": "NAV_FILL.orbit",
+  "group": "기능",
+  "label": "고른 메뉴 「스킬갤럭시」(굵은 궤도 + 채운 가운데)",
+  "needsPick": true,
+  "keys": [
+   "NAV_FILL.orbit"
+  ],
+  "uses": [
+   {
+    "line": 1019,
+    "context": "navIco · row · .mn-nt",
+    "size": 24,
+    "hdsSize": 24
+   },
+   {
+    "line": 941,
+    "context": "renderLnb · 고른 메뉴 「스킬갤럭시」",
+    "size": 24,
+    "hdsSize": 24
+   }
+  ],
+  "defs": [
+   {
+    "line": 642,
+    "name": "NAV_FILL.orbit",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M11.9995 11.9997H12.0095M15.535 15.5352C10.8488 20.2215 5.46685 22.4376 3.51423 20.4849C1.56161 18.5323 3.77769 13.1504 8.46398 8.46412C13.1503 3.77783 18.5322 1.56175 20.4848 3.51437C22.4374 5.46699 20.2213 10.8489 15.535 15.5352ZM15.535 8.46394C20.2213 13.1502 22.4374 18.5321 20.4848 20.4848C18.5321 22.4374 13.1502 20.2213 8.46394 15.535C3.77765 10.8487 1.56157 5.46681 3.51419 3.51419C5.46681 1.56157 10.8487 3.77765 15.535 8.46394ZM12.4995 11.9997C12.4995 12.2758 12.2757 12.4997 11.9995 12.4997C11.7234 12.4997 11.4995 12.2758 11.4995 11.9997C11.4995 11.7235 11.7234 11.4997 11.9995 11.4997C12.2757 11.4997 12.4995 11.7235 12.4995 11.9997Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"12\" r=\"2.3\" fill=\"currentColor\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 2.2,
+    "grid24": 2.2,
+    "to": 2
+   }
+  ],
+  "hds": "Atom02",
+  "hdsKebab": "atom-02",
+  "alts": [
+   "Atom02",
+   "Atom01",
+   "Globe04"
+  ],
+  "altsKebab": [
+   "atom-02",
+   "atom-01",
+   "globe-04"
+  ],
+  "note": "Untitled 무료판에는 채운(solid) 아이콘이 없음 — 고른 상태를 선 아이콘 그대로(색 · 굵기만) 쓸지, 닫힌 모양을 채울지 정해야 함"
+ },
+ {
+  "id": "NAV_FILL.home",
+  "group": "기능",
+  "label": "고른 메뉴 「홈」(채운 집)",
+  "needsPick": true,
+  "keys": [
+   "NAV_FILL.home"
+  ],
+  "uses": [
+   {
+    "line": 941,
+    "context": "renderLnb · 고른 메뉴 「홈」",
+    "size": 24,
+    "hdsSize": 24
+   }
+  ],
+  "defs": [
+   {
+    "line": 642,
+    "name": "NAV_FILL.home",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.5,
+    "grid24": 1.5,
+    "to": 1
+   }
+  ],
+  "hds": "Home02",
+  "hdsKebab": "home-02",
+  "alts": [
+   "Home02",
+   "Home01",
+   "Home05"
+  ],
+  "altsKebab": [
+   "home-02",
+   "home-01",
+   "home-05"
+  ],
+  "note": "solid 없음. Home02는 선 그대로 · Home01은 닫힌 바깥선이라 fill로 채울 수 있음"
+ },
+ {
+  "id": "NAV_FILL.myclass",
+  "group": "기능",
+  "label": "고른 메뉴 「마이클래스」(채운 책) — 지금 쓰는 곳 없음",
+  "needsPick": true,
+  "keys": [
+   "NAV_FILL.myclass"
+  ],
+  "uses": [],
+  "defs": [
+   {
+    "line": 643,
+    "name": "NAV_FILL.myclass",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M5.6 17a2.6 2.6 0 0 1 2.6-2.6H16\" fill=\"none\" stroke=\"#F3F3F5\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.5,
+    "grid24": 1.5,
+    "to": 1
+   },
+   {
+    "from": 1.6,
+    "grid24": 1.6,
+    "to": 2
+   }
+  ],
+  "hds": "BookClosed",
+  "hdsKebab": "book-closed",
+  "alts": [
+   "BookClosed",
+   "BookOpen01"
+  ],
+  "altsKebab": [
+   "book-closed",
+   "book-open-01"
+  ],
+  "note": "solid 없음. BookClosed는 닫힌 모양이라 채울 수 있음"
+ },
+ {
+  "id": "NAV_FILL.premium",
+  "group": "기능",
+  "label": "고른 메뉴 「프리미엄」(채운 트로피)",
+  "needsPick": true,
+  "keys": [
+   "NAV_FILL.premium"
+  ],
+  "uses": [
+   {
+    "line": 1021,
+    "context": "navIco · row · .mn-sub · \"콘텐츠 카테고리 보기\"",
+    "size": 24,
+    "hdsSize": 24
+   },
+   {
+    "line": 941,
+    "context": "renderLnb · 고른 메뉴 「프리미엄」",
+    "size": 24,
+    "hdsSize": 24
+   }
+  ],
+  "defs": [
+   {
+    "line": 644,
+    "name": "NAV_FILL.premium",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M7 4h10v5a5 5 0 0 1-10 0z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.5,
+    "grid24": 1.5,
+    "to": 1
+   },
+   {
+    "from": 2,
+    "grid24": 2,
+    "to": 2
+   }
+  ],
+  "hds": "Trophy01",
+  "hdsKebab": "trophy-01",
+  "alts": [
+   "Trophy01",
+   "Trophy02"
+  ],
+  "altsKebab": [
+   "trophy-01",
+   "trophy-02"
+  ],
+  "note": "solid 없음. 컵 부분이 닫힌 모양이라 채울 수 있음"
+ },
+ {
+  "id": "NAV_FILL.bell",
+  "group": "기능",
+  "label": "고른 메뉴 「알림」(채운 종)",
+  "needsPick": true,
+  "keys": [
+   "NAV_FILL.bell"
+  ],
+  "uses": [
+   {
+    "line": 938,
+    "context": "위쪽 바 · .tbiz 「기업교육」",
+    "size": 24,
+    "hdsSize": 24
+   }
+  ],
+  "defs": [
+   {
+    "line": 645,
+    "name": "NAV_FILL.bell",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M6 16V11a6 6 0 0 1 12 0v5l2 2H4z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M10 20a2 2 0 0 0 4 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.5,
+    "grid24": 1.5,
+    "to": 1
+   },
+   {
+    "from": 2,
+    "grid24": 2,
+    "to": 2
+   }
+  ],
+  "hds": "Bell01",
+  "hdsKebab": "bell-01",
+  "alts": [
+   "Bell01",
+   "Bell02"
+  ],
+  "altsKebab": [
+   "bell-01",
+   "bell-02"
+  ],
+  "note": "solid 없음. 종 몸통이 닫힌 모양이라 채울 수 있음"
+ },
+ {
+  "id": "NAV_FILL.gear",
+  "group": "기능",
+  "label": "고른 메뉴 「설정」(채운 톱니 + 흰 구멍)",
+  "needsPick": true,
+  "keys": [
+   "NAV_FILL.gear"
+  ],
+  "uses": [
+   {
+    "line": 944,
+    "context": "navIco · nav · .lnb-dot · 「설정」",
+    "size": 24,
+    "hdsSize": 24
+   },
+   {
+    "line": 1027,
+    "context": "navIco · row · .mn-end",
+    "size": 24,
+    "hdsSize": 24
+   }
+  ],
+  "defs": [
+   {
+    "line": 646,
+    "name": "NAV_FILL.gear",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#F3F3F5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.5,
+    "grid24": 1.5,
+    "to": 1
+   }
+  ],
+  "hds": "Settings01",
+  "hdsKebab": "settings-01",
+  "alts": [
+   "Settings01",
+   "Settings02"
+  ],
+  "altsKebab": [
+   "settings-01",
+   "settings-02"
+  ],
+  "note": "solid 없음. 톱니와 가운데 원이 따로라 바깥만 채우고 구멍은 바탕색으로 덮어야 함"
+ },
+ {
+  "id": "NAV_FILL.fnd",
+  "group": "기능",
+  "label": "고른 메뉴 「찾기」(굵은 선 2.4)",
+  "needsPick": true,
+  "keys": [
+   "NAV_FILL.fnd"
+  ],
+  "uses": [
+   {
+    "line": 941,
+    "context": "renderLnb · 고른 메뉴 「찾기」",
+    "size": 24,
+    "hdsSize": 24
+   }
+  ],
+  "defs": [
+   {
+    "line": 651,
+    "name": "NAV_FILL.fnd",
+    "size": 24
+   }
+  ],
+  "current": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 6H3\"/><path d=\"M10 12H3\"/><path d=\"M10 18H3\"/><circle cx=\"17\" cy=\"15\" r=\"3\"/><path d=\"m21 19-1.9-1.9\"/></g>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 2.4,
+    "grid24": 2.4,
+    "to": 2
+   }
+  ],
+  "hds": "SearchMd",
+  "hdsKebab": "search-md",
+  "alts": [
+   "SearchMd",
+   "FileSearch02",
+   "SearchRefraction"
+  ],
+  "altsKebab": [
+   "search-md",
+   "file-search-02",
+   "search-refraction"
+  ],
+  "note": "채움 없이 선만 굵게(2.4 → 규칙상 2). I.fnd와 같은 것을 고르면 됨"
+ },
+ {
+  "id": "star(rating)",
+  "group": "기능",
+  "label": "평점 별(채운 별)",
+  "needsPick": true,
+  "keys": [
+   "I.star"
+  ],
+  "uses": [
+   {
+    "line": 143,
+    "context": "rvStarH · .rv-star",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 143,
+    "context": "rvStarH · .rv-stars",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 483,
+    "context": "rt · .star",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3832,
+    "context": "epDD · .rv-pick · \"별점\"",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 221,
+    "name": "I.star",
+    "size": 16
+   }
+  ],
+  "current": "<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [],
+  "hds": "Star01",
+  "hdsKebab": "star-01",
+  "alts": [
+   "Star01",
+   "Star02",
+   "Star03"
+  ],
+  "altsKebab": [
+   "star-01",
+   "star-02",
+   "star-03"
+  ],
+  "note": "평점은 채운 별이 필요 — solid 없음. Star01은 닫힌 모양이라 fill로 채울 수 있음"
+ },
+ {
+  "id": "LG_CLR",
+  "group": "기능",
+  "label": "입력 지우기(채운 원 + 흰 X, 20 격자)",
+  "needsPick": true,
+  "keys": [
+   "LG_CLR"
+  ],
+  "uses": [
+   {
+    "line": 937,
+    "context": "now · .tclr · \"검색어 지우기\"",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 3190,
+    "context": "clr · .lg-clr",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 3283,
+    "context": "clr · .lg-clr",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 3407,
+    "context": "rsPwField · .lg-clr · \"비밀번호 보기\"",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 3418,
+    "context": "fdF · .lg-clr",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 3424,
+    "context": "rs1 · .lg-clr · \"이메일 지우기\" · 「올바른 이메일 형식이 아니에요」",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 3430,
+    "context": "cv1 · .lg-clr · \"이메일 지우기\" · 「올바른 이메일 형식이 아니에요」",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 3440,
+    "context": "fd · .lg-clr · \"휴대폰 번호 지우기\"",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 4740,
+    "context": "id · .lg-clr · \"비밀번호 지우기\"",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 4820,
+    "context": "fld · .lg-clr · \"비밀번호 보기\"",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 5152,
+    "context": "pfFld · .lg-clr",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 3113,
+    "name": "LG_CLR",
+    "size": 20
+   }
+  ],
+  "current": "<circle cx=\"10\" cy=\"10\" r=\"10\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M7 7l6 6M13 7l-6 6\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>",
+  "viewBox": "0 0 20 20",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.6,
+    "grid24": 1.92,
+    "to": 2
+   }
+  ],
+  "hds": "XCircle",
+  "hdsKebab": "x-circle",
+  "alts": [
+   "XCircle",
+   "XClose",
+   "X"
+  ],
+  "altsKebab": [
+   "x-circle",
+   "x-close",
+   "x"
+  ],
+  "note": "solid 없음. XCircle은 원과 X가 한 패스라 채우면 X가 안 보임 — 채운 동그라미 + 흰 X 모양을 유지하려면 HDS 밖 그대로 두거나 XClose만 쓰기"
+ },
+ {
+  "id": "DN_ICO",
+  "group": "기능",
+  "label": "바로 가기(다이렉트 네비) 열기 — 네모 넷",
+  "needsPick": false,
+  "keys": [
+   "DN_ICO"
+  ],
+  "uses": [
+   {
+    "line": 946,
+    "context": "nav · .lnb-dn · \"바로 가기 열기\"",
+    "size": 22,
+    "hdsSize": 20
+   },
+   {
+    "line": 6293,
+    "context": "tab · .dn-l · \"화면\" · 「바로 가기」",
+    "size": 22,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 7,
+    "name": "DN_ICO",
+    "size": 22
+   }
+  ],
+  "current": "<rect x=\"4\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.8\"/><rect x=\"13.5\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.8\"/><rect x=\"4\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.8\"/><rect x=\"13.5\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.8\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 22,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Grid01",
+  "hdsKebab": "grid-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": "I.grid와 같은 HDS로 합쳐짐. 크기 22는 HDS 눈금(16 · 20 · 24 · 32 · 40) 밖"
+ },
+ {
+  "id": "check",
+  "group": "기능",
+  "label": "체크(선택됨 · 완료 · 토스트)",
+  "needsPick": false,
+  "keys": [
+   "I.check",
+   "L3122",
+   "L4781",
+   "L5329"
+  ],
+  "uses": [
+   {
+    "line": 605,
+    "context": "o.innerHTML · .mdd-ck",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1032,
+    "context": "ct · .mn-cg",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1032,
+    "context": "ct · .mn-cg",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1641,
+    "context": "ddPill · .sck",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2426,
+    "context": "el.innerHTML · .tck",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2428,
+    "context": "el.innerHTML · .sck",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2542,
+    "context": "el.innerHTML · .sck · \"정렬\"",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2635,
+    "context": "L.innerHTML · .ft-skck",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2641,
+    "context": "k",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2876,
+    "context": "sel · .srs-ock · \"커리어로 나눠 보기\"",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3830,
+    "context": "epDD · .sck",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3831,
+    "context": "epDD · .sck",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 5092,
+    "context": "row · .crp-ck",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 5263,
+    "context": "Q · .st-al",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 5700,
+    "context": "exp · .od-ck · \"간편결제 고르기\"",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3122,
+    "context": "lgChk",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 4781,
+    "context": "view.innerHTML · .lvq-ic",
+    "size": 28,
+    "hdsSize": 24
+   },
+   {
+    "line": 5329,
+    "context": "S.set.mkt",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 9,
+    "name": "I.check",
+    "size": 16
+   }
+  ],
+  "current": "<path d=\"m5 12.5 4.5 4.5L19 7.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Check",
+  "hdsKebab": "check",
+  "alts": [],
+  "altsKebab": [],
+  "note": "28(완료 화면) · 18 · 20 · 16에서 씀 — 28은 HDS 눈금 밖"
+ },
+ {
+  "id": "home",
+  "group": "기능",
+  "label": "홈(왼쪽 메뉴 · 모바일 아래 메뉴)",
+  "needsPick": false,
+  "keys": [
+   "I.home"
+  ],
+  "uses": [
+   {
+    "line": 941,
+    "context": "renderLnb · 왼쪽 메뉴 · 모바일 아래 메뉴 「홈」",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 10,
+    "name": "I.home",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Home02",
+  "hdsKebab": "home-02",
+  "alts": [],
+  "altsKebab": [],
+  "note": "문이 바닥까지 뚫린 모양이 Home02와 같음. HDS 스토리북 기본 예시는 Home01"
+ },
+ {
+  "id": "grid",
+  "group": "기능",
+  "label": "네모 넷(통합검색 커리어 결과 아이콘)",
+  "needsPick": false,
+  "keys": [
+   "I.grid"
+  ],
+  "uses": [
+   {
+    "line": 2890,
+    "context": "srCrIc · .srs-oi",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 11,
+    "name": "I.grid",
+    "size": 20
+   }
+  ],
+  "current": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Grid01",
+  "hdsKebab": "grid-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": "DN_ICO와 같은 HDS"
+ },
+ {
+  "id": "career",
+  "group": "기능",
+  "label": "커리어(서류 가방) — 지금 쓰는 곳 없음",
+  "needsPick": false,
+  "keys": [
+   "I.career"
+  ],
+  "uses": [],
+  "defs": [
+   {
+    "line": 12,
+    "name": "I.career",
+    "size": 20
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Briefcase01",
+  "hdsKebab": "briefcase-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": "정의만 있고 화면에 안 나옴"
+ },
+ {
+  "id": "skill",
+  "group": "기능",
+  "label": "스킬(번개) — 지금 쓰는 곳 없음",
+  "needsPick": false,
+  "keys": [
+   "I.skill"
+  ],
+  "uses": [],
+  "defs": [
+   {
+    "line": 13,
+    "name": "I.skill",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M13 3 5 14h6l-1 7 8-11h-6z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Zap",
+  "hdsKebab": "zap",
+  "alts": [],
+  "altsKebab": [],
+  "note": "정의만 있고 화면에 안 나옴. 왼쪽 메뉴 스킬 기호(NAV_D)는 도메인 기호라 제외"
+ },
+ {
+  "id": "myclass",
+  "group": "기능",
+  "label": "마이클래스(책) — 지금 쓰는 곳 없음",
+  "needsPick": false,
+  "keys": [
+   "I.myclass"
+  ],
+  "uses": [],
+  "defs": [
+   {
+    "line": 14,
+    "name": "I.myclass",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z\"/><path d=\"M5 17a3 3 0 0 1 3-3h9\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "BookClosed",
+  "hdsKebab": "book-closed",
+  "alts": [],
+  "altsKebab": [],
+  "note": "정의만 있음(NAV_FILL.myclass도 같음)"
+ },
+ {
+  "id": "premium",
+  "group": "기능",
+  "label": "프리미엄(트로피)",
+  "needsPick": false,
+  "keys": [
+   "I.premium"
+  ],
+  "uses": [
+   {
+    "line": 1021,
+    "context": "navIco · row · .mn-sub · \"콘텐츠 카테고리 보기\"",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 941,
+    "context": "renderLnb · 왼쪽 메뉴 · 모바일 아래 메뉴 「프리미엄」",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 15,
+    "name": "I.premium",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Trophy01",
+  "hdsKebab": "trophy-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "bell",
+  "group": "기능",
+  "label": "알림(종)",
+  "needsPick": false,
+  "keys": [
+   "I.bell"
+  ],
+  "uses": [
+   {
+    "line": 1244,
+    "context": "view.innerHTML · .nores-ic · \"안 읽음\"",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 1292,
+    "context": "n · .pn-ic · 「알림함」",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 1293,
+    "context": "n · .pn-ic",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 1298,
+    "context": "last · .nn-ic",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 938,
+    "context": "위쪽 바 · .tbiz 「기업교육」",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 16,
+    "name": "I.bell",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M6 16V11a6 6 0 0 1 12 0v5l2 2H4z\"/><path d=\"M10 20a2 2 0 0 0 4 0\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Bell01",
+  "hdsKebab": "bell-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "gear",
+  "group": "기능",
+  "label": "설정(톱니)",
+  "needsPick": false,
+  "keys": [
+   "I.gear"
+  ],
+  "uses": [
+   {
+    "line": 1242,
+    "context": "view.innerHTML · .nl-gb · \"알림 설정\" · 「설정」",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 1530,
+    "context": "etc · .prof-ic · \"설정\"",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 944,
+    "context": "navIco · nav · .lnb-dot · 「설정」",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 1027,
+    "context": "navIco · row · .mn-end",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 17,
+    "name": "I.gear",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Settings01",
+  "hdsKebab": "settings-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": "지금 모양은 Lucide settings(둥근 톱니). 둥근 느낌은 Settings02가 더 가까움 — 둘 중 하나"
+ },
+ {
+  "id": "search",
+  "group": "기능",
+  "label": "검색(돋보기)",
+  "needsPick": false,
+  "keys": [
+   "I.search"
+  ],
+  "uses": [
+   {
+    "line": 574,
+    "context": "NORES · .nores-ic",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 869,
+    "context": "box · .gg-srch · \"목표 커리어 고르기\"",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 937,
+    "context": "now · .tsearch · \"휴넷 유니버시티 홈\"",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 938,
+    "context": "위쪽 바 · .tbiz 「기업교육」",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 997,
+    "context": "box.innerHTML · .clamp1",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 2611,
+    "context": "fltSkOpts · .ft-w",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 3665,
+    "context": "view.innerHTML · .srch",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 5087,
+    "context": "o.innerHTML · .ft-skq · \"닫기\"",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 5165,
+    "context": "o.innerHTML · .pc-q · \"검색\"",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 18,
+    "name": "I.search",
+    "size": 20
+   }
+  ],
+  "current": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 4 4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "SearchMd",
+  "hdsKebab": "search-md",
+  "alts": [],
+  "altsKebab": [],
+  "note": "HDS 컴포넌트(통합검색)가 SearchMd를 씀"
+ },
+ {
+  "id": "down",
+  "group": "기능",
+  "label": "아래 화살촉(펼치기 · 셀렉트)",
+  "needsPick": false,
+  "keys": [
+   "I.down",
+   "I.chev"
+  ],
+  "uses": [
+   {
+    "line": 591,
+    "context": "html · .mdd-n",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 924,
+    "context": "tplusHTML · .tplus-b",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1536,
+    "context": "etc · .msk-more",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1538,
+    "context": "etc · .msk-more",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1593,
+    "context": "view.innerHTML · .num",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1641,
+    "context": "ddPill",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2425,
+    "context": "el.innerHTML · .tdd",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2876,
+    "context": "sel · .srs-cl",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3794,
+    "context": "it · .pk-more",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3829,
+    "context": "epDD · .num · \"회차로 나눠 보기\"",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3831,
+    "context": "epDD · .cmt-sob",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3833,
+    "context": "epDD · .num",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3838,
+    "context": "pkMore · .num",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3935,
+    "context": "chap · .cc-ch",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 4024,
+    "context": "cur · .pk-ch",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 4556,
+    "context": "f.innerHTML · .ft-fam · \"푸터 메뉴\" · 「↗」",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 5124,
+    "context": "crChip · .chip",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 5714,
+    "context": "view.innerHTML · .od-rf",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1093,
+    "context": "fold · .lbl",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2900,
+    "file": "css/home.css",
+    "context": "CSS .st-qt select 셀렉트 화살표 data-URI(선 2)",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3192,
+    "file": "css/home.css",
+    "context": "CSS .fd-tel select 셀렉트 화살표 data-URI(선 2)",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 5126,
+    "file": "css/home.css",
+    "context": "CSS .od-sel 셀렉트 화살표 data-URI(선 1.8)",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 19,
+    "name": "I.down",
+    "size": 16
+   },
+   {
+    "line": 224,
+    "name": "I.chev",
+    "size": 18
+   }
+  ],
+  "current": "<path d=\"m6 9 6 6 6-6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "ChevronDown",
+  "hdsKebab": "chevron-down",
+  "alts": [],
+  "altsKebab": [],
+  "note": "I.chev와 같은 모양. CSS 셀렉트 화살표 data-URI 3곳(home.css)도 같은 모양 — 선 2 · 2 · 1.8"
+ },
+ {
+  "id": "x",
+  "group": "기능",
+  "label": "닫기 X(작은 것, 7~17)",
+  "needsPick": false,
+  "keys": [
+   "I.x"
+  ],
+  "uses": [
+   {
+    "line": 969,
+    "context": "box.innerHTML · .x",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1015,
+    "context": "row · .mn-x · \"메뉴 닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2377,
+    "context": "view.innerHTML · .pop-cls · \"닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2444,
+    "context": "el.innerHTML · .fon",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2478,
+    "context": "o.innerHTML · .flt-x · \"닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2503,
+    "context": "fOpt · .fo-x",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2555,
+    "context": "o.innerHTML · .flt-x · \"닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2608,
+    "context": "fltSkChip · .fo-x",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2611,
+    "context": "fltSkOpts · .ft-skqx · \"검색어 지우기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3055,
+    "context": "o.innerHTML · .flt-x · \"닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3164,
+    "context": "view.innerHTML · .flt-x · \"닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3978,
+    "context": "b.innerHTML · .tts-x · \"듣기 닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4928,
+    "context": "rc · .flt-x · \"닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4999,
+    "context": "o.innerHTML · .flt-x · \"닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5020,
+    "context": "o.innerHTML · .flt-x · \"닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5085,
+    "context": "o.innerHTML · .flt-x · \"닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5087,
+    "context": "o.innerHTML · .ft-skqx · \"검색어 지우기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5164,
+    "context": "o.innerHTML · .flt-x · \"닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5451,
+    "context": "el.innerHTML · .il-x · \"아이런 닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5749,
+    "context": "o.innerHTML · .flt-x · \"닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5946,
+    "context": "o.innerHTML · .flt-x · \"닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 6290,
+    "context": "dn.innerHTML · .dn-x · \"바로 가기 닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 20,
+    "name": "I.x",
+    "size": 18
+   }
+  ],
+  "current": "<path d=\"M7 7l10 10M17 7 7 17\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "X",
+  "hdsKebab": "x",
+  "alts": [],
+  "altsKebab": [],
+  "note": "Untitled X와 좌표까지 같음. HDS 컴포넌트(Tag · Chips)는 XClose를 써서 I.close와 하나로 합쳐도 됨"
+ },
+ {
+  "id": "out",
+  "group": "기능",
+  "label": "새 창으로(↗)",
+  "needsPick": false,
+  "keys": [
+   "I.out"
+  ],
+  "uses": [
+   {
+    "line": 924,
+    "context": "tplusHTML · .tplus-o",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1024,
+    "context": "row · .mn-o · \"콘텐츠 카테고리 보기\"",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1026,
+    "context": "row · .mn-o",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1028,
+    "context": "row · .mn-o",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2295,
+    "context": "plusPanel · .hp-more",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 4917,
+    "context": "mbOt · .btn",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 21,
+    "name": "I.out",
+    "size": 16
+   }
+  ],
+  "current": "<path d=\"M7 17 17 7M9 7h8v8\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "ArrowUpRight",
+  "hdsKebab": "arrow-up-right",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "filter",
+  "group": "기능",
+  "label": "필터(줄 셋)",
+  "needsPick": false,
+  "keys": [
+   "I.filter"
+  ],
+  "uses": [
+   {
+    "line": 938,
+    "context": "위쪽 바 · .tbiz 「기업교육」",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1201,
+    "context": "unread",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1236,
+    "context": "notiOf",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2379,
+    "context": "view.innerHTML · .fnd-btn · \"필터\"",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2424,
+    "context": "el.innerHTML",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 22,
+    "name": "I.filter",
+    "size": 16
+   }
+  ],
+  "current": "<path d=\"M4 6h16M7 12h10M10 18h4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "FilterLines",
+  "hdsKebab": "filter-lines",
+  "alts": [],
+  "altsKebab": [],
+  "note": "HDS Chips가 FilterLines를 씀 — 모양 같음"
+ },
+ {
+  "id": "bm",
+  "group": "기능",
+  "label": "북마크 — 지금 쓰는 곳 없음",
+  "needsPick": false,
+  "keys": [
+   "I.bm"
+  ],
+  "uses": [],
+  "defs": [
+   {
+    "line": 23,
+    "name": "I.bm",
+    "size": 16
+   }
+  ],
+  "current": "<path d=\"M7 4h10v16l-5-4-5 4z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Bookmark",
+  "hdsKebab": "bookmark",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "share",
+  "group": "기능",
+  "label": "공유(점 셋) — 지금 쓰는 곳 없음",
+  "needsPick": false,
+  "keys": [
+   "I.share"
+  ],
+  "uses": [],
+  "defs": [
+   {
+    "line": 24,
+    "name": "I.share",
+    "size": 20
+   }
+  ],
+  "current": "<circle cx=\"6\" cy=\"12\" r=\"2.5\"/><circle cx=\"18\" cy=\"6\" r=\"2.5\"/><circle cx=\"18\" cy=\"18\" r=\"2.5\"/><path d=\"m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Share07",
+  "hdsKebab": "share-07",
+  "alts": [],
+  "altsKebab": [],
+  "note": "실제 공유 버튼은 pkShare(같은 HDS)"
+ },
+ {
+  "id": "heart(pin)",
+  "group": "기능",
+  "label": "관심 목록 · 마이커리어 담기(핀)",
+  "needsPick": false,
+  "keys": [
+   "I.heart"
+  ],
+  "uses": [
+   {
+    "line": 448,
+    "context": "heartBtn · \"저장\" · 「무료」",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 1516,
+    "context": "lkBtn",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 1517,
+    "context": "lkWrap · .lk-ic",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 1586,
+    "context": "lkb",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 1591,
+    "context": "view.innerHTML · .msa-ct · 「관심 스킬」",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 1664,
+    "context": "body · .msa-ct · 「관심 목록」",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 2054,
+    "context": "sec · .hu-pin · \"관심 목록\"",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 2464,
+    "context": "cc · .nores-ic",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 2517,
+    "context": "mine · .fo-ic",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 2817,
+    "context": "srLkBtn",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 2819,
+    "context": "srLkF",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 2930,
+    "context": "mcLkBtn",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 3767,
+    "context": "pkHeart · .btn · \"찜\"",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 4234,
+    "context": "pkTop · .pk-sub",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 2074,
+    "context": "갤럭시 iframe 주입 CSS · .heart mask data-URI(관심 핀, 누르면 채움)",
+    "size": 19,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 25,
+    "name": "I.heart",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M9.2 3.5h5.6l-.9 5.6 3.6 3.4v1.8H6.5v-1.8l3.6-3.4z\"/><path d=\"M12 14.3V21\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Pin01",
+  "hdsKebab": "pin-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": "이름은 heart지만 모양은 핀(102차). 갤럭시 iframe 주입 CSS의 핀(누르면 채움, 19)도 같은 모양 — Untitled 무료판에는 채운(solid) 아이콘이 없음"
+ },
+ {
+  "id": "orbit",
+  "group": "기능",
+  "label": "스킬갤럭시(궤도 둘 + 가운데 점)",
+  "needsPick": false,
+  "keys": [
+   "I.orbit",
+   "I.galaxy"
+  ],
+  "uses": [
+   {
+    "line": 1019,
+    "context": "navIco · row · .mn-nt",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 941,
+    "context": "renderLnb · 왼쪽 메뉴 · 모바일 아래 메뉴 「스킬갤럭시」",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 1530,
+    "context": "etc · .prof-gx · \"나의 갤럭시 보기\"",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1591,
+    "context": "view.innerHTML · .pk-gx · 「스킬갤럭시에서 보기」",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1842,
+    "context": "bf.innerHTML",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2705,
+    "context": "view.innerHTML · .pk-gx · \"갤럭시에서 이 콘텐츠를 가운데에 두고 보기\" · 「스킬갤럭시에서 보기」",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2753,
+    "context": "view.innerHTML · .btn",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3434,
+    "context": "cvdone · .au-gx",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 4314,
+    "context": "pk.innerHTML · .pk-gx · \"갤럭시에서 이 항목을 가운데에 두고 보기\" · 「스킬갤럭시에서 보기」",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 26,
+    "name": "I.orbit",
+    "size": 20
+   },
+   {
+    "line": 27,
+    "name": "I.galaxy",
+    "size": 16
+   }
+  ],
+  "current": "<path d=\"M11.9995 11.9997H12.0095M15.535 15.5352C10.8488 20.2215 5.46685 22.4376 3.51423 20.4849C1.56161 18.5323 3.77769 13.1504 8.46398 8.46412C13.1503 3.77783 18.5322 1.56175 20.4848 3.51437C22.4374 5.46699 20.2213 10.8489 15.535 15.5352ZM15.535 8.46394C20.2213 13.1502 22.4374 18.5321 20.4848 20.4848C18.5321 22.4374 13.1502 20.2213 8.46394 15.535C3.77765 10.8487 1.56157 5.46681 3.51419 3.51419C5.46681 1.56157 10.8487 3.77765 15.535 8.46394ZM12.4995 11.9997C12.4995 12.2758 12.2757 12.4997 11.9995 12.4997C11.7234 12.4997 11.4995 12.2758 11.4995 11.9997C11.4995 11.7235 11.7234 11.4997 11.9995 11.4997C12.2757 11.4997 12.4995 11.7235 12.4995 11.9997Z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Atom02",
+  "hdsKebab": "atom-02",
+  "alts": [],
+  "altsKebab": [],
+  "note": "Atom02가 궤도 둘 + 가운데 점으로 거의 같음. I.galaxy(16)도 같은 모양"
+ },
+ {
+  "id": "reset",
+  "group": "기능",
+  "label": "초기화 · 10초 뒤로(반시계 화살표)",
+  "needsPick": false,
+  "keys": [
+   "I.reset",
+   "L3981"
+  ],
+  "uses": [
+   {
+    "line": 2444,
+    "context": "el.innerHTML · .fon-reset",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2480,
+    "context": "o.innerHTML · .flt-reset · \"닫기\"",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2557,
+    "context": "o.innerHTML · .flt-reset · \"닫기\"",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3413,
+    "context": "otp · .rs-again",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3981,
+    "context": "아티클 듣기 플레이어 · 10초 뒤로",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 28,
+    "name": "I.reset",
+    "size": 16
+   }
+  ],
+  "current": "<path d=\"M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "RefreshCcw01",
+  "hdsKebab": "refresh-ccw-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": "TTS 「10초 뒤로」(20)도 같은 모양 — 그 자리만 ClockRewind로 바꾸는 것도 가능"
+ },
+ {
+  "id": "clock",
+  "group": "기능",
+  "label": "시계(4시 방향) — 지금 쓰는 곳 없음",
+  "needsPick": false,
+  "keys": [
+   "I.clock"
+  ],
+  "uses": [],
+  "defs": [
+   {
+    "line": 219,
+    "name": "I.clock",
+    "size": 20
+   }
+  ],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Clock",
+  "hdsKebab": "clock",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "navPointer",
+  "group": "기능",
+  "label": "위치 화살(종이비행기 모양) — 지금 쓰는 곳 없음",
+  "needsPick": false,
+  "keys": [
+   "I.pin"
+  ],
+  "uses": [],
+  "defs": [
+   {
+    "line": 220,
+    "name": "I.pin",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M20 4 4 11l7 2 2 7z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "NavigationPointer01",
+  "hdsKebab": "navigation-pointer-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": "이름은 pin이지만 모양은 위치 화살"
+ },
+ {
+  "id": "time",
+  "group": "기능",
+  "label": "시간(3시 방향) · 「총 N강」「총 학습시간」",
+  "needsPick": false,
+  "keys": [
+   "I.time",
+   "pkSum.총 강수",
+   "pkSum2.총 학습시간"
+  ],
+  "uses": [
+   {
+    "line": 4021,
+    "context": "pkSeries · .pk-sum 「총 강수」",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 4109,
+    "context": "pkCourse · .pk-sum 「총 학습시간」",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 222,
+    "name": "I.time",
+    "size": 20
+   }
+  ],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12h4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Clock",
+  "hdsKebab": "clock",
+  "alts": [],
+  "altsKebab": [],
+  "note": "I.clock과 같은 HDS로 합쳐짐"
+ },
+ {
+  "id": "up",
+  "group": "기능",
+  "label": "위 화살촉(접기)",
+  "needsPick": false,
+  "keys": [
+   "I.up"
+  ],
+  "uses": [
+   {
+    "line": 1093,
+    "context": "fold · .lbl",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 223,
+    "name": "I.up",
+    "size": 18
+   }
+  ],
+  "current": "<path d=\"m6 15 6-6 6 6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "ChevronUp",
+  "hdsKebab": "chevron-up",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "left",
+  "group": "기능",
+  "label": "왼쪽 화살촉(이전 · 뒤로)",
+  "needsPick": false,
+  "keys": [
+   "I.left"
+  ],
+  "uses": [
+   {
+    "line": 539,
+    "context": "secR · .rail-nav · \"이전\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 700,
+    "context": "heroHide · .gi-arr · \"이전\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 856,
+    "context": "b · .hu-back-btn · 「보던 화면으로」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1208,
+    "context": "panelHead · .pback · 「마이클래스」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1208,
+    "context": "panelHead · .dtog · \"패널 접기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1241,
+    "context": "pager · .nl-pg · \"이전 페이지\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1281,
+    "context": "view.innerHTML · .msg-back · 「알림 목록」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1308,
+    "context": "dashCtl · .dtog · \"마이클래스 접기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1427,
+    "context": "cal · .hs-arw · \"이전 기간\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1587,
+    "context": "view.innerHTML · .msg-back · 「마이클래스」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1670,
+    "context": "pager · .nl-pg · \"이전 페이지\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1676,
+    "context": "view.innerHTML · .msg-back · 「마이클래스」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1688,
+    "context": "view.innerHTML · .msg-back · 「수강증」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2062,
+    "context": "ob · .hu-back-btn · 「뒤로」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2229,
+    "context": "core · .rail-nav · \"이전\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2377,
+    "context": "view.innerHTML · .rail-nav · \"이전\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2667,
+    "context": "view.innerHTML · .msg-back · 「콘텐츠 상세」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2705,
+    "context": "view.innerHTML · .back",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2741,
+    "context": "view.innerHTML · .back",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2784,
+    "context": "view.innerHTML · .back",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2877,
+    "context": "view.innerHTML · .msg-back · 「검색 결과」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2914,
+    "context": "view.innerHTML · .msg-back · 「검색 결과」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3204,
+    "context": "el.innerHTML · .lg-back · \"이전 단계\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3284,
+    "context": "el.innerHTML · .lg-back · \"이전 단계\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3452,
+    "context": "el.innerHTML · .lg-back · \"이전 단계\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4072,
+    "context": "slides · .cnv-a · \"이전 카드\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4314,
+    "context": "pk.innerHTML · .pk-nav · \"이전 정보로 돌아가기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4680,
+    "context": "view.innerHTML · .msg-back · 「멤버십」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4731,
+    "context": "L · .msg-back · 「회원정보」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4821,
+    "context": "view.innerHTML · .msg-back",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5277,
+    "context": "mcBack · .msg-back · 「마이클래스」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5283,
+    "context": "view.innerHTML · .msg-back · 「알림」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5295,
+    "context": "view.innerHTML · .msg-back · 「설정」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5491,
+    "context": "inn · .hs-b · \"앞 메뉴 보기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5706,
+    "context": "view.innerHTML · .msg-back · 「이전 화면」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5881,
+    "context": "view.innerHTML · .msg-back · 「마이클래스」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5918,
+    "context": "view.innerHTML · .msg-back · 「구매내역」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5932,
+    "context": "view.innerHTML · .msg-back · 「주문 상세」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 6287,
+    "context": "dn.innerHTML · .dn-ar · \"이전 화면\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 6307,
+    "context": "f.innerHTML",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 225,
+    "name": "I.left",
+    "size": 18
+   }
+  ],
+  "current": "<path d=\"m14 6-6 6 6 6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "ChevronLeft",
+  "hdsKebab": "chevron-left",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "expand",
+  "group": "기능",
+  "label": "크게 보기(바깥 대각 화살표)",
+  "needsPick": false,
+  "keys": [
+   "I.expand"
+  ],
+  "uses": [
+   {
+    "line": 1308,
+    "context": "dashCtl · .dtog · \"마이클래스 크게 보기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1841,
+    "context": "bt.innerHTML",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4314,
+    "context": "pk.innerHTML · .pk-nav · \"상세 페이지로 크게 보기\"",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 226,
+    "name": "I.expand",
+    "size": 18
+   }
+  ],
+  "current": "<path d=\"M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Expand01",
+  "hdsKebab": "expand-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "shrink",
+  "group": "기능",
+  "label": "작게 보기(안쪽 대각 화살표)",
+  "needsPick": false,
+  "keys": [
+   "I.shrink"
+  ],
+  "uses": [
+   {
+    "line": 1307,
+    "context": "dashCtl · .dtog · \"마이클래스 기본 크기로\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1841,
+    "context": "bt.innerHTML",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5544,
+    "context": "S.dov · .btn · \"목록 옆 패널로 줄이기\"",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 227,
+    "name": "I.shrink",
+    "size": 18
+   }
+  ],
+  "current": "<path d=\"M4 14h6v6M20 10h-6V4M14 10l6.5-6.5M10 14l-6.5 6.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Minimize01",
+  "hdsKebab": "minimize-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "close",
+  "group": "기능",
+  "label": "닫기 X(큰 것, 6~18)",
+  "needsPick": false,
+  "keys": [
+   "I.close"
+  ],
+  "uses": [
+   {
+    "line": 889,
+    "context": "box · .gl-x · \"닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1098,
+    "context": "dclose · .dtog · \"마이클래스 닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1842,
+    "context": "bf.innerHTML",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2692,
+    "context": "bar.innerHTML · .dt-sb-x · \"요약 닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4314,
+    "context": "pk.innerHTML · .pk-nav · \"닫기\"",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 228,
+    "name": "I.close",
+    "size": 18
+   }
+  ],
+  "current": "<path d=\"M6 6l12 12M18 6 6 18\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "XClose",
+  "hdsKebab": "x-close",
+  "alts": [],
+  "altsKebab": [],
+  "note": "Untitled XClose와 좌표까지 같음"
+ },
+ {
+  "id": "right",
+  "group": "기능",
+  "label": "오른쪽 화살촉(다음 · 전체보기 ›)",
+  "needsPick": false,
+  "keys": [
+   "I.right"
+  ],
+  "uses": [
+   {
+    "line": 539,
+    "context": "secR · .rail-nav · \"다음\" · 「전체보기 ›」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 539,
+    "context": "secR · .sec-all · \"다음\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 571,
+    "context": "secH · .sec-all",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 700,
+    "context": "heroHide · .gi-arr · \"다음\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 726,
+    "context": "row · .gc-tx",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 730,
+    "context": "row · .btn",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 870,
+    "context": "box · .btn",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1020,
+    "context": "row · .mn-sub · \"콘텐츠 카테고리 보기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1118,
+    "context": "k · .num",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1147,
+    "context": "list · .gln",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1241,
+    "context": "pager · .nl-pg · \"다음 페이지\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1244,
+    "context": "view.innerHTML · .dot · \"안 읽음\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1292,
+    "context": "n · .pn-go",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1293,
+    "context": "n · .pn-b",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1298,
+    "context": "last · .nn-b",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1427,
+    "context": "cal · .hs-arw · \"다음 기간\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1530,
+    "context": "etc · .prof-nm · \"나의 갤럭시 보기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1553,
+    "context": "row · .fd-sk-all · \"나의 학습 나눠 보기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1670,
+    "context": "pager · \"다음 페이지\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1756,
+    "context": "skBox · .fd-sk-all",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1910,
+    "context": "el.innerHTML · .ad-row",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2027,
+    "context": "bk · .hu-thb · 「콘텐츠」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2229,
+    "context": "core · .rail-nav · \"다음\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2377,
+    "context": "view.innerHTML · .rail-nav · \"다음\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2460,
+    "context": "tc",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2461,
+    "context": "cc · .mh-sep",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2515,
+    "context": "mine · .ft-jh · 「직무」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2828,
+    "context": "srHead · .sr-more",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 2828,
+    "context": "srHead · .sr-more",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3198,
+    "context": "agree · .lg-view",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3885,
+    "context": "pkEpSeries · .pk-vst",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4072,
+    "context": "slides · .cnv-a · \"다음 카드\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4098,
+    "context": "endNote · .pk-inc",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4557,
+    "context": "f.innerHTML · .ft-pop · 「(주)휴넷 대표이사 : 조영탁」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4641,
+    "context": "it · .lg-view",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5130,
+    "context": "mbBtn",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5274,
+    "context": "opt · .st-qr",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5302,
+    "context": "view.innerHTML · .st-qr · \"패스키(생체 인증)\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5303,
+    "context": "view.innerHTML · .st-qr",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5491,
+    "context": "inn · .hs-b · \"뒤 메뉴 보기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5718,
+    "context": "view.innerHTML · .od-cs",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5875,
+    "context": "n · .od-sub",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 6287,
+    "context": "dn.innerHTML · .dn-ar · \"다음 화면\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 6307,
+    "context": "f.innerHTML",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 229,
+    "name": "I.right",
+    "size": 18
+   }
+  ],
+  "current": "<path d=\"m10 6 6 6-6 6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "ChevronRight",
+  "hdsKebab": "chevron-right",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "youtube",
+  "group": "기능",
+  "label": "유튜브 모양 재생 — 지금 쓰는 곳 없음",
+  "needsPick": false,
+  "keys": [
+   "I.play"
+  ],
+  "uses": [],
+  "defs": [
+   {
+    "line": 230,
+    "name": "I.play",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M21.58 7.2a2.53 2.53 0 0 0-1.76-1.82C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.53 2.53 0 0 0 2.42 7.24 26.4 26.4 0 0 0 2 12.05a26.4 26.4 0 0 0 .42 4.85 2.53 2.53 0 0 0 1.76 1.74c1.57.42 7.82.42 7.82.42s6.25 0 7.82-.42a2.53 2.53 0 0 0 1.76-1.82 26.4 26.4 0 0 0 .42-4.77 26.4 26.4 0 0 0-.42-4.85\"/><path d=\"M9.75 9.47c0-.48 0-.72.1-.85a.5.5 0 0 1 .36-.2c.17-.01.37.12.77.38l3.94 2.53c.35.22.52.34.58.48a.5.5 0 0 1 0 .39c-.06.14-.23.26-.58.48l-3.94 2.53c-.4.26-.6.39-.77.38a.5.5 0 0 1-.36-.2c-.1-.13-.1-.37-.1-.85z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Youtube",
+  "hdsKebab": "youtube",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "logout",
+  "group": "기능",
+  "label": "로그아웃",
+  "needsPick": false,
+  "keys": [
+   "I.logout"
+  ],
+  "uses": [
+   {
+    "line": 1305,
+    "context": "logoutBtn · .logout",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 231,
+    "name": "I.logout",
+    "size": 18
+   }
+  ],
+  "current": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "LogOut01",
+  "hdsKebab": "log-out-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "pencil",
+  "group": "기능",
+  "label": "고치기(연필)",
+  "needsPick": false,
+  "keys": [
+   "I.pencil"
+  ],
+  "uses": [
+   {
+    "line": 5122,
+    "context": "tile · .pf-ed",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 5128,
+    "context": "who · .pf-ned · \"닉네임 바꾸기\"",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 232,
+    "name": "I.pencil",
+    "size": 16
+   }
+  ],
+  "current": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Edit01",
+  "hdsKebab": "edit-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "user",
+  "group": "기능",
+  "label": "사람(기본 정보 · 닉네임 칸)",
+  "needsPick": false,
+  "keys": [
+   "I.user",
+   "L3193",
+   "L5126"
+  ],
+  "uses": [
+   {
+    "line": 1530,
+    "context": "etc · .prof-ic · \"기본 정보\"",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 3193,
+    "context": "clr · .lg-nrow",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 5126,
+    "context": "who · .lg-nrow · \"커리어 등록하기\"",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 233,
+    "name": "I.user",
+    "size": 16
+   }
+  ],
+  "current": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "User01",
+  "hdsKebab": "user-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "biz",
+  "group": "기능",
+  "label": "기업교육(건물)",
+  "needsPick": false,
+  "keys": [
+   "I.biz",
+   "L938"
+  ],
+  "uses": [
+   {
+    "line": 1026,
+    "context": "row · .ni",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 938,
+    "context": "위쪽 바 · .tbiz 「기업교육」",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 648,
+    "name": "I.biz",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16\"/><path d=\"M15 9h4a1 1 0 0 1 1 1v11\"/><path d=\"M3 21h18\"/><path d=\"M8 8h3M8 12h3M8 16h3\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Building05",
+  "hdsKebab": "building-05",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "menu",
+  "group": "기능",
+  "label": "햄버거 메뉴(글로벌 메뉴 열기)",
+  "needsPick": false,
+  "keys": [
+   "I.menu"
+  ],
+  "uses": [
+   {
+    "line": 936,
+    "context": "now · .tmenu",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 649,
+    "name": "I.menu",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M4 7h16\"/><path d=\"M4 12h16\"/><path d=\"M4 17h16\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Menu01",
+  "hdsKebab": "menu-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "moonTop",
+  "group": "기능",
+  "label": "다크로 보기(달, 위쪽 바)",
+  "needsPick": false,
+  "keys": [
+   "L847"
+  ],
+  "uses": [
+   {
+    "line": 847,
+    "context": "위쪽 바 테마 버튼 · 「다크로 보기」",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Moon01",
+  "hdsKebab": "moon-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": "다른 달 모양(moon)과 같은 HDS로 합쳐짐"
+ },
+ {
+  "id": "sun",
+  "group": "기능",
+  "label": "라이트 테마(해)",
+  "needsPick": false,
+  "keys": [
+   "L847",
+   "L6383",
+   "ST_THM.라이트"
+  ],
+  "uses": [
+   {
+    "line": 847,
+    "context": "위쪽 바 테마 버튼 · 「라이트로 보기」",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 6383,
+    "context": "thmB",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 5261,
+    "context": "settings · .st-thm 「라이트」(테마 고르기)",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Sun",
+  "hdsKebab": "sun",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "award",
+  "group": "기능",
+  "label": "증명서 · 이수증 · 오픈배지(메달)",
+  "needsPick": false,
+  "keys": [
+   "L1118",
+   "L1638",
+   "L4118",
+   "pkSum.오픈배지",
+   "pkSum2.이수증"
+  ],
+  "uses": [
+   {
+    "line": 1118,
+    "context": "k · .lv-cert · 「받은 증명서」",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 1638,
+    "context": "cvBdRow · .nl-it",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 4118,
+    "context": "cc · .pk-cert",
+    "size": 22,
+    "hdsSize": 20
+   },
+   {
+    "line": 4021,
+    "context": "pkSeries · .pk-sum 「오픈배지」",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 4109,
+    "context": "pkCourse · .pk-sum 「이수증」",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<circle cx=\"12\" cy=\"9\" r=\"5.5\"/><path d=\"M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Award02",
+  "hdsKebab": "award-02",
+  "alts": [],
+  "altsKebab": [],
+  "note": "15 · 18 · 20 · 22 여러 크기에서 씀"
+ },
+ {
+  "id": "skViewList",
+  "group": "기능",
+  "label": "마이 스킬 목록으로 보기(점 + 줄)",
+  "needsPick": false,
+  "keys": [
+   "L1756"
+  ],
+  "uses": [
+   {
+    "line": 1756,
+    "context": "skBox · .fd-sk-v · 「목록으로 보기」",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M8 6h12M8 12h12M8 18h12\"/><path d=\"M3.5 6h.01M3.5 12h.01M3.5 18h.01\" stroke-width=\"2.6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   },
+   {
+    "from": 2.6,
+    "grid24": 2.6,
+    "to": 3
+   }
+  ],
+  "hds": "List",
+  "hdsKebab": "list",
+  "alts": [],
+  "altsKebab": [],
+  "note": "점은 선 2.6(→ 규칙상 3)으로 그림 — List는 점이 지름 2 원"
+ },
+ {
+  "id": "eye",
+  "group": "기능",
+  "label": "보기 · 조회수 · 비밀번호 보이기(눈)",
+  "needsPick": false,
+  "keys": [
+   "I.eye",
+   "LG_EYE[1]"
+  ],
+  "uses": [
+   {
+    "line": 2300,
+    "context": "plusPanel · .hp-meta",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1585,
+    "context": "row · .msa-x",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3230,
+    "context": "inp.type (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3305,
+    "context": "eye.onclick (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3462,
+    "context": "eyeWire (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4252,
+    "context": "pkHideBtn (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4794,
+    "context": "eye (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4851,
+    "context": "eye (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 2277,
+    "name": "I.eye",
+    "size": 16
+   },
+   {
+    "line": 3111,
+    "name": "LG_EYE[1]",
+    "size": 18
+   }
+  ],
+  "current": "<path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Eye",
+  "hdsKebab": "eye",
+  "alts": [],
+  "altsKebab": [],
+  "note": "LG_EYE[1](18)도 같은 모양"
+ },
+ {
+  "id": "thumb",
+  "group": "기능",
+  "label": "좋아요 수(엄지)",
+  "needsPick": false,
+  "keys": [
+   "I.thumb"
+  ],
+  "uses": [
+   {
+    "line": 2300,
+    "context": "plusPanel · .hp-meta",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 2278,
+    "name": "I.thumb",
+    "size": 16
+   }
+  ],
+  "current": "<path d=\"M7 10v10H4V10zM7 10l4-7a2 2 0 0 1 3 2l-1 5h5.5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.3 20H7\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "ThumbsUp",
+  "hdsKebab": "thumbs-up",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "lock",
+  "group": "기능",
+  "label": "잠금(자물쇠)",
+  "needsPick": false,
+  "keys": [
+   "I.lock"
+  ],
+  "uses": [
+   {
+    "line": 3195,
+    "context": "clr · .lg-lock",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 2279,
+    "name": "I.lock",
+    "size": 16
+   }
+  ],
+  "current": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Lock01",
+  "hdsKebab": "lock-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": "HDS 컴포넌트가 Lock01을 씀"
+ },
+ {
+  "id": "audio",
+  "group": "기능",
+  "label": "오디오(헤드폰)",
+  "needsPick": false,
+  "keys": [
+   "I.audio"
+  ],
+  "uses": [
+   {
+    "line": 2300,
+    "context": "plusPanel · .hp-au",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 2280,
+    "name": "I.audio",
+    "size": 16
+   }
+  ],
+  "current": "<path d=\"M4 15v-3a8 8 0 0 1 16 0v3\"/><rect x=\"3\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.5\"/><rect x=\"17\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Headphones01",
+  "hdsKebab": "headphones-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "vplay",
+  "group": "기능",
+  "label": "재생(작은 삼각형, HU Plus 패널)",
+  "needsPick": false,
+  "keys": [
+   "I.vplay"
+  ],
+  "uses": [
+   {
+    "line": 2298,
+    "context": "plusPanel · .hp-play",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 2300,
+    "context": "plusPanel · .hp-meta",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 2281,
+    "name": "I.vplay",
+    "size": 16
+   }
+  ],
+  "current": "<path d=\"M7 4.8v14.4L19 12z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Play",
+  "hdsKebab": "play",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "I_SORT",
+  "group": "기능",
+  "label": "정렬(위아래 화살표)",
+  "needsPick": false,
+  "keys": [
+   "I_SORT"
+  ],
+  "uses": [
+   {
+    "line": 1641,
+    "context": "ddPill",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 2427,
+    "context": "el.innerHTML · .pill",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 2542,
+    "context": "el.innerHTML · .fnd-btn",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 2944,
+    "context": "view.innerHTML · .pill · \"정렬: 최근 학습순\" · 「최근 학습순」",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 2540,
+    "name": "I_SORT",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M8 4v16M4.5 16.5 8 20l3.5-3.5M16 20V4M12.5 7.5 16 4l3.5 3.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "SwitchVertical01",
+  "hdsKebab": "switch-vertical-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "doc",
+  "group": "기능",
+  "label": "문서(수강증 보기 · 열람)",
+  "needsPick": false,
+  "keys": [
+   "I.doc",
+   "I.docL"
+  ],
+  "uses": [
+   {
+    "line": 2926,
+    "context": "mcDocBtn · .mc-cvb · \"수강증 보기\"",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 1636,
+    "context": "cvPdfRow · .cv-go",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 1637,
+    "context": "cvCard · .mc-cvic",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 2923,
+    "name": "I.doc",
+    "size": 16
+   },
+   {
+    "line": 2924,
+    "name": "I.docL",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z\"/><path d=\"M14 3v4h4M9 12h6M9 16h4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "File06",
+  "hdsKebab": "file-06",
+  "alts": [],
+  "altsKebab": [],
+  "note": "I.docL(20)도 같은 모양"
+ },
+ {
+  "id": "eyeOff",
+  "group": "기능",
+  "label": "비밀번호 숨기기(눈 + 빗금)",
+  "needsPick": false,
+  "keys": [
+   "LG_EYE[0]"
+  ],
+  "uses": [
+   {
+    "line": 1517,
+    "context": "lkWrap · .lk-hd",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3191,
+    "context": "clr · .lg-eye · \"비밀번호 보기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3230,
+    "context": "inp.type (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3288,
+    "context": "el.innerHTML · .lg-eye · \"비밀번호 보기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3305,
+    "context": "eye.onclick (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3407,
+    "context": "rsPwField · .lg-eye · \"비밀번호 보기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 3462,
+    "context": "eyeWire (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4251,
+    "context": "pkHidMark · .pk-heart · \"숨긴 스킬이에요\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4252,
+    "context": "pkHideBtn (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4740,
+    "context": "id · .lg-eye · \"비밀번호 보기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4794,
+    "context": "eye (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4820,
+    "context": "fld · .lg-eye · \"비밀번호 보기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 4851,
+    "context": "eye (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 3110,
+    "name": "LG_EYE[0]",
+    "size": 18
+   }
+  ],
+  "current": "<path d=\"M10.6 5.1A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6\"/><path d=\"M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "EyeOff",
+  "hdsKebab": "eye-off",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "regen",
+  "group": "기능",
+  "label": "닉네임 다시 만들기(시계 방향 새로고침)",
+  "needsPick": false,
+  "keys": [
+   "LG_REGEN"
+  ],
+  "uses": [
+   {
+    "line": 3193,
+    "context": "clr · .lg-eye · \"닉네임 다시 만들기\"",
+    "size": 18,
+    "hdsSize": 16
+   },
+   {
+    "line": 5126,
+    "context": "who · .lg-eye · \"닉네임 다시 만들기\"",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 3112,
+    "name": "LG_REGEN",
+    "size": 18
+   }
+  ],
+  "current": "<path d=\"M21 12a9 9 0 1 1-2.64-6.36L21 8\"/><path d=\"M21 3v5h-5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "RefreshCw01",
+  "hdsKebab": "refresh-cw-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "mail",
+  "group": "기능",
+  "label": "이메일(봉투, 이메일 바꾸기 완료)",
+  "needsPick": false,
+  "keys": [
+   "L3433"
+  ],
+  "uses": [
+   {
+    "line": 3433,
+    "context": "cvdone · .cv-ic",
+    "size": 22,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [],
+  "current": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 22,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Mail01",
+  "hdsKebab": "mail-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "pkShare",
+  "group": "기능",
+  "label": "공유(정보 패널 버튼)",
+  "needsPick": false,
+  "keys": [
+   "L3766"
+  ],
+  "uses": [
+   {
+    "line": 3766,
+    "context": "pkShare · .btn · \"공유\"",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [],
+  "current": "<circle cx=\"18\" cy=\"5\" r=\"2.5\"/><circle cx=\"6\" cy=\"12\" r=\"2.5\"/><circle cx=\"18\" cy=\"19\" r=\"2.5\"/><path d=\"m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Share07",
+  "hdsKebab": "share-07",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "info85",
+  "group": "기능",
+  "label": "안내(i, 스킬 포인트 · 환불 금액 안내)",
+  "needsPick": false,
+  "keys": [
+   "L3770",
+   "L5896"
+  ],
+  "uses": [
+   {
+    "line": 3770,
+    "context": "pkSkills · .ip-b · \"스킬 포인트 안내\"",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 5896,
+    "context": "extra · .od-tip · \"환불 예상 금액 안내\"",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 11v5M12 8v.01\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "InfoCircle",
+  "hdsKebab": "info-circle",
+  "alts": [],
+  "altsKebab": [],
+  "note": "원 크기 · 점 쓰는 법만 다른 안내 아이콘이 셋(info85 · info85b · info9) — 모두 InfoCircle"
+ },
+ {
+  "id": "coreBook",
+  "group": "기능",
+  "label": "핵심 요약 「배울 수 있어요」(펼친 책, 파랑 + 옅은 면)",
+  "needsPick": false,
+  "keys": [
+   "PK_CORE_IC[0]"
+  ],
+  "uses": [
+   {
+    "line": 3778,
+    "context": "pkCore · .pk-core (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 3775,
+    "name": "PK_CORE_IC[0]",
+    "size": 18
+   }
+  ],
+  "current": "<path d=\"M12 6.5C10.3 5.3 8 4.8 4 5v13c4-.2 6.3.3 8 1.5 1.7-1.2 4-1.7 8-1.5V5c-4-.2-6.3.3-8 1.5z\" fill=\"currentColor\" fill-opacity=\".14\"/><path d=\"M12 6.5v13\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "BookOpen01",
+  "hdsKebab": "book-open-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": "옅은 면 채움(fill-opacity .14) · 고정 색은 HDS 아이콘에 없음 — 색만 입혀 씀"
+ },
+ {
+  "id": "coreUser",
+  "group": "기능",
+  "label": "핵심 요약 「추천해요」(사람 + 체크, 초록 + 옅은 면)",
+  "needsPick": false,
+  "keys": [
+   "PK_CORE_IC[1]"
+  ],
+  "uses": [
+   {
+    "line": 3778,
+    "context": "pkCore · .pk-core (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 3776,
+    "name": "PK_CORE_IC[1]",
+    "size": 18
+   }
+  ],
+  "current": "<circle cx=\"9.5\" cy=\"8\" r=\"3.5\" fill=\"currentColor\" fill-opacity=\".14\"/><path d=\"M3 19.5c.6-3.3 3.2-5.5 6.5-5.5 1.4 0 2.6.4 3.6 1\"/><path d=\"m15.5 17.5 2 2 4-4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "UserCheck01",
+  "hdsKebab": "user-check-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": "옅은 면 채움은 HDS에 없음"
+ },
+ {
+  "id": "coreSpark",
+  "group": "기능",
+  "label": "핵심 요약 「특별해요」(반짝임 둘, 주황 + 옅은 면)",
+  "needsPick": false,
+  "keys": [
+   "PK_CORE_IC[2]"
+  ],
+  "uses": [
+   {
+    "line": 3778,
+    "context": "pkCore · .pk-core (토글 · 상태에 따라 둘 중 하나)",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 3777,
+    "name": "PK_CORE_IC[2]",
+    "size": 18
+   }
+  ],
+  "current": "<path d=\"M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z\" fill=\"currentColor\" fill-opacity=\".14\"/><path d=\"M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z\" fill=\"currentColor\" fill-opacity=\".14\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Star06",
+  "hdsKebab": "star-06",
+  "alts": [],
+  "altsKebab": [],
+  "note": "큰 별 + 작은 별. Stars02도 비슷 — 옅은 면 채움은 HDS에 없음"
+ },
+ {
+  "id": "likeHeart",
+  "group": "기능",
+  "label": "댓글 좋아요(하트, 14)",
+  "needsPick": false,
+  "keys": [
+   "L3828"
+  ],
+  "uses": [
+   {
+    "line": 3828,
+    "context": "row · .fb-f",
+    "size": 14,
+    "hdsSize": 12
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 14,
+  "hdsSize": 12,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Heart",
+  "hdsKebab": "heart",
+  "alts": [],
+  "altsKebab": [],
+  "note": "14는 HDS 눈금 밖"
+ },
+ {
+  "id": "info85b",
+  "group": "기능",
+  "label": "안내(i, 교재 환불 안내)",
+  "needsPick": false,
+  "keys": [
+   "L3849"
+  ],
+  "uses": [
+   {
+    "line": 3849,
+    "context": "pkBook · .bk-note · \"교재 표지\"",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 11v5M12 8h.01\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "InfoCircle",
+  "hdsKebab": "info-circle",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "ttsFwd",
+  "group": "기능",
+  "label": "듣기(TTS) 10초 앞으로(시계 방향 화살표)",
+  "needsPick": false,
+  "keys": [
+   "L3981"
+  ],
+  "uses": [
+   {
+    "line": 3981,
+    "context": "아티클 듣기 플레이어 · 10초 앞으로",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "RefreshCw01",
+  "hdsKebab": "refresh-cw-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": "ClockFastForward도 가능"
+ },
+ {
+  "id": "vpPlay",
+  "group": "기능",
+  "label": "영상 가운데 재생 버튼(26)",
+  "needsPick": false,
+  "keys": [
+   "L4047",
+   "L4095"
+  ],
+  "uses": [
+   {
+    "line": 4047,
+    "context": "정보 패널 미디어 가운데 재생 버튼",
+    "size": 26,
+    "hdsSize": 24
+   },
+   {
+    "line": 4095,
+    "context": "정보 패널 미디어 가운데 재생 버튼",
+    "size": 26,
+    "hdsSize": 24
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M8 5.5v13l11-6.5z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 26,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Play",
+  "hdsKebab": "play",
+  "alts": [],
+  "altsKebab": [],
+  "note": "26은 HDS 눈금 밖(24 또는 32)"
+ },
+ {
+  "id": "arTts",
+  "group": "기능",
+  "label": "아티클 듣기(스피커)",
+  "needsPick": false,
+  "keys": [
+   "L4063"
+  ],
+  "uses": [
+   {
+    "line": 4063,
+    "context": "아티클 도구 · 「듣기」 버튼",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M4 9.5v5h3.5L12 18V6L7.5 9.5z\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "VolumeMax",
+  "hdsKebab": "volume-max",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "cnFull",
+  "group": "기능",
+  "label": "카드뉴스 전체 보기(바깥 모서리)",
+  "needsPick": false,
+  "keys": [
+   "L4072"
+  ],
+  "uses": [
+   {
+    "line": 4072,
+    "context": "slides · .cnv-fs · \"카드뉴스 전체 보기\"",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Maximize02",
+  "hdsKebab": "maximize-02",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "cnFullX",
+  "group": "기능",
+  "label": "카드뉴스 전체 보기 닫기(안쪽 모서리)",
+  "needsPick": false,
+  "keys": [
+   "L4132"
+  ],
+  "uses": [
+   {
+    "line": 4132,
+    "context": "o.innerHTML · .cnfs-x · \"전체 보기 닫기\"",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Minimize02",
+  "hdsKebab": "minimize-02",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "linkCopy",
+  "group": "기능",
+  "label": "링크 복사(사슬)",
+  "needsPick": false,
+  "keys": [
+   "L4204"
+  ],
+  "uses": [
+   {
+    "line": 4204,
+    "context": "el.innerHTML · .shp-ic",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Link01",
+  "hdsKebab": "link-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": "분류 GL.link(협상 스킬)와 같은 모양"
+ },
+ {
+  "id": "ftCert",
+  "group": "기능",
+  "label": "푸터 인증(방패 + 체크)",
+  "needsPick": false,
+  "keys": [
+   "L4560"
+  ],
+  "uses": [
+   {
+    "line": 4560,
+    "context": "f.innerHTML · .ft-cert",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6z\"/><path d=\"m9 12 2 2 4-4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "ShieldTick",
+  "hdsKebab": "shield-tick",
+  "alts": [],
+  "altsKebab": [],
+  "note": "분류 GL.shield와 같은 모양"
+ },
+ {
+  "id": "camera",
+  "group": "기능",
+  "label": "프로필 사진 바꾸기(카메라)",
+  "needsPick": false,
+  "keys": [
+   "I.camera"
+  ],
+  "uses": [
+   {
+    "line": 5132,
+    "context": "info · .pf-cam · \"프로필 사진 바꾸기\"",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 4576,
+    "name": "I.camera",
+    "size": 16
+   }
+  ],
+  "current": "<path d=\"M4 8.5h3.2l1.8-2.5h6l1.8 2.5H20V19H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Camera01",
+  "hdsKebab": "camera-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "I_CARD",
+  "group": "기능",
+  "label": "결제 수단(카드)",
+  "needsPick": false,
+  "keys": [
+   "I_CARD"
+  ],
+  "uses": [
+   {
+    "line": 4902,
+    "context": "btn · .mb-pmi",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 4637,
+    "name": "I_CARD",
+    "size": 20
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2.5\"/><path d=\"M3 10h18M7 15h3\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "CreditCard02",
+  "hdsKebab": "credit-card-02",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "info9",
+  "group": "기능",
+  "label": "안내(i, 설정 화면 안내 글)",
+  "needsPick": false,
+  "keys": [
+   "L5272",
+   "L5304"
+  ],
+  "uses": [
+   {
+    "line": 5272,
+    "context": "opt · .st-note · \"메일 받지 않는 시간 끝\"",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 5304,
+    "context": "view.innerHTML · .st-note",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5M12 8h.01\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "InfoCircle",
+  "hdsKebab": "info-circle",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "ilSend",
+  "group": "기능",
+  "label": "아이런 보내기(위 화살표)",
+  "needsPick": false,
+  "keys": [
+   "L5457"
+  ],
+  "uses": [
+   {
+    "line": 5457,
+    "context": "el.innerHTML · .il-send · \"보내기\"",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M12 19V5M6 11l6-6 6 6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "ArrowUp",
+  "hdsKebab": "arrow-up",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "OD_WARN",
+  "group": "기능",
+  "label": "주의(삼각형 !)",
+  "needsPick": false,
+  "keys": [
+   "OD_WARN"
+  ],
+  "uses": [
+   {
+    "line": 5691,
+    "context": "ban · .od-ban",
+    "size": 20,
+    "hdsSize": 20
+   },
+   {
+    "line": 5692,
+    "context": "ban · .od-ban",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 5659,
+    "name": "OD_WARN",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M12 3.5 2.5 20h19z\"/><path d=\"M12 10v4.5M12 17.2v.01\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "AlertTriangle",
+  "hdsKebab": "alert-triangle",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "OD_COPY",
+  "group": "기능",
+  "label": "복사(겹친 네모)",
+  "needsPick": false,
+  "keys": [
+   "OD_COPY"
+  ],
+  "uses": [
+   {
+    "line": 5810,
+    "context": "view.innerHTML · .btn",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 5893,
+    "context": "extra · .btn",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 5904,
+    "context": "sh · .btn",
+    "size": 16,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 5660,
+    "name": "OD_COPY",
+    "size": 16
+   }
+  ],
+  "current": "<rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Copy01",
+  "hdsKebab": "copy-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "OD_RCPT",
+  "group": "기능",
+  "label": "영수증(구매내역 빈 화면 · 영수증 보기)",
+  "needsPick": false,
+  "keys": [
+   "OD_RCPT"
+  ],
+  "uses": [
+   {
+    "line": 5877,
+    "context": "body · .nores-ic · \"구매내역 종류\"",
+    "size": 20,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 5863,
+    "name": "OD_RCPT",
+    "size": 20
+   }
+  ],
+  "current": "<path d=\"M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z\"/><path d=\"M9 8h6M9 11.5h6M9 15h3.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 20,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Receipt",
+  "hdsKebab": "receipt",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "moon",
+  "group": "기능",
+  "label": "다크 테마(달, 설정 · 바로 가기)",
+  "needsPick": false,
+  "keys": [
+   "L6383",
+   "ST_THM.다크"
+  ],
+  "uses": [
+   {
+    "line": 6383,
+    "context": "thmB",
+    "size": 16,
+    "hdsSize": 16
+   },
+   {
+    "line": 5261,
+    "context": "settings · .st-thm 「다크」(테마 고르기)",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 16,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Moon01",
+  "hdsKebab": "moon-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "sbWifi",
+  "group": "기능",
+  "label": "폰 틀 상태 표시줄 와이파이",
+  "needsPick": false,
+  "keys": [
+   "L6394"
+  ],
+  "uses": [
+   {
+    "line": 6394,
+    "context": "AH_SB · .ah-sb",
+    "size": 18,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M2.5 9a14 14 0 0 1 19 0M5.8 12.4a9.3 9.3 0 0 1 12.4 0M9.1 15.8a4.6 4.6 0 0 1 5.8 0\"/><circle cx=\"12\" cy=\"19\" r=\"1\" fill=\"currentColor\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 18,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Wifi",
+  "hdsKebab": "wifi",
+  "alts": [],
+  "altsKebab": [],
+  "note": "목업 그림 — 빼도 됨"
+ },
+ {
+  "id": "online",
+  "group": "기능",
+  "label": "정보 패널 요약 「온라인」(모니터)",
+  "needsPick": false,
+  "keys": [
+   "pkSum.유형(온라인)",
+   "pkSum2.온라인"
+  ],
+  "uses": [
+   {
+    "line": 4021,
+    "context": "pkSeries · .pk-sum 「유형(온라인)」",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 4109,
+    "context": "pkCourse · .pk-sum 「온라인」",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8.5 20h7M12 16.5V20\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Monitor01",
+  "hdsKebab": "monitor-01",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "period",
+  "group": "기능",
+  "label": "정보 패널 요약 「학습 N개월 · 기간 제한 없음」(달력)",
+  "needsPick": false,
+  "keys": [
+   "pkSum.학습 기간",
+   "pkSum2.기간 제한 없음"
+  ],
+  "uses": [
+   {
+    "line": 4021,
+    "context": "pkSeries · .pk-sum 「학습 기간」",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 4109,
+    "context": "pkCourse · .pk-sum 「기간 제한 없음」",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"2\"/><path d=\"M4 10h16M9 3v4M15 3v4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Calendar",
+  "hdsKebab": "calendar",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "bookGive",
+  "group": "기능",
+  "label": "정보 패널 요약 「교재 제공」(책)",
+  "needsPick": false,
+  "keys": [
+   "pkSum.교재 제공"
+  ],
+  "uses": [
+   {
+    "line": 4021,
+    "context": "pkSeries · .pk-sum 「교재 제공」",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "BookClosed",
+  "hdsKebab": "book-closed",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "level",
+  "group": "기능",
+  "label": "정보 패널 요약 「난이도」(오르는 막대 셋)",
+  "needsPick": false,
+  "keys": [
+   "pkSum2.난이도"
+  ],
+  "uses": [
+   {
+    "line": 4109,
+    "context": "pkCourse · .pk-sum 「난이도」",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [],
+  "current": "<path d=\"M6 19v-5M12 19V9M18 19V5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "BarChart02",
+  "hdsKebab": "bar-chart-02",
+  "alts": [],
+  "altsKebab": [],
+  "note": ""
+ },
+ {
+  "id": "evpNext",
+  "group": "기능",
+  "label": "이벤트 팝업 다음(›, 22 · 선 2.2)",
+  "needsPick": false,
+  "keys": [
+   "evpChev.next"
+  ],
+  "uses": [
+   {
+    "line": 4465,
+    "context": "evpOpen · 이벤트 팝업 다음",
+    "size": 22,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 4465,
+    "name": "chev(1)",
+    "size": 22
+   }
+  ],
+  "current": "<path d=\"M9 5l7 7-7 7\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 22,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 2.2,
+    "grid24": 2.2,
+    "to": 2
+   }
+  ],
+  "hds": "ChevronRight",
+  "hdsKebab": "chevron-right",
+  "alts": [],
+  "altsKebab": [],
+  "note": "I.right와 같은 HDS로 합쳐짐"
+ },
+ {
+  "id": "evpPrev",
+  "group": "기능",
+  "label": "이벤트 팝업 이전(‹, 22 · 선 2.2)",
+  "needsPick": false,
+  "keys": [
+   "evpChev.prev"
+  ],
+  "uses": [
+   {
+    "line": 4465,
+    "context": "evpOpen · 이벤트 팝업 이전",
+    "size": 22,
+    "hdsSize": 20
+   }
+  ],
+  "defs": [
+   {
+    "line": 4465,
+    "name": "chev(0)",
+    "size": 22
+   }
+  ],
+  "current": "<path d=\"M15 5l-7 7 7 7\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 22,
+  "hdsSize": 20,
+  "strokes": [
+   {
+    "from": 2.2,
+    "grid24": 2.2,
+    "to": 2
+   }
+  ],
+  "hds": "ChevronLeft",
+  "hdsKebab": "chevron-left",
+  "alts": [],
+  "altsKebab": [],
+  "note": "I.left와 같은 HDS로 합쳐짐"
+ },
+ {
+  "id": "TYPE_IC.영상",
+  "group": "분류",
+  "label": "콘텐츠 유형 「영상」(재생 삼각형)",
+  "needsPick": true,
+  "keys": [
+   "TYPE_IC.영상"
+  ],
+  "uses": [
+   {
+    "line": 464,
+    "context": "tm · .media",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 484,
+    "context": "rt · .star",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 488,
+    "context": "rt · .ms",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 4025,
+    "context": "cur · .pk-ci · 「오프라인」",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 3933,
+    "context": "row · .pk-ci · 「완료」",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 456,
+    "name": "TYPE_IC.영상",
+    "size": 15
+   }
+  ],
+  "current": "<path d=\"M7 5.5v13l11-6.5z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Play",
+  "hdsKebab": "play",
+  "alts": [
+   "Play",
+   "PlayCircle",
+   "PlaySquare",
+   "VideoRecorder"
+  ],
+  "altsKebab": [
+   "play",
+   "play-circle",
+   "play-square",
+   "video-recorder"
+  ],
+  "note": ""
+ },
+ {
+  "id": "TYPE_IC.아티클",
+  "group": "분류",
+  "label": "콘텐츠 유형 「아티클」(접힌 문서 + 줄)",
+  "needsPick": true,
+  "keys": [
+   "TYPE_IC.아티클"
+  ],
+  "uses": [
+   {
+    "line": 465,
+    "context": "tm · .media",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 485,
+    "context": "rt · .star",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 3933,
+    "context": "row · .pk-ci · 「완료」",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 457,
+    "name": "TYPE_IC.아티클",
+    "size": 15
+   }
+  ],
+  "current": "<path d=\"M6 3.5h8l4 4v13H6z\"/><path d=\"M14 3.5v4h4M9 12h6M9 15.5h6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "File06",
+  "hdsKebab": "file-06",
+  "alts": [
+   "File06",
+   "File05",
+   "File02",
+   "BookOpen01"
+  ],
+  "altsKebab": [
+   "file-06",
+   "file-05",
+   "file-02",
+   "book-open-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "TYPE_IC.카드뉴스",
+  "group": "분류",
+  "label": "콘텐츠 유형 「카드뉴스」(카드 뒤에 카드)",
+  "needsPick": true,
+  "keys": [
+   "TYPE_IC.카드뉴스"
+  ],
+  "uses": [
+   {
+    "line": 486,
+    "context": "rt · .star",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 497,
+    "context": "card · .ty-tm",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 3933,
+    "context": "row · .pk-ci · 「완료」",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 458,
+    "name": "TYPE_IC.카드뉴스",
+    "size": 15
+   }
+  ],
+  "current": "<rect x=\"5\" y=\"3.5\" width=\"11\" height=\"15\" rx=\"2\"/><path d=\"M19 6.5v12a2 2 0 0 1-2 2H9\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Copy06",
+  "hdsKebab": "copy-06",
+  "alts": [
+   "Copy06",
+   "Copy04",
+   "Image01",
+   "LayersTwo01"
+  ],
+  "altsKebab": [
+   "copy-06",
+   "copy-04",
+   "image-01",
+   "layers-two-01"
+  ],
+  "note": "지금은 뒤 카드가 오른쪽 아래로 보임 — Copy06은 오른쪽 위"
+ },
+ {
+  "id": "TYPE_IC.시리즈",
+  "group": "분류",
+  "label": "콘텐츠 유형 「시리즈」(묶음, 뒤 카드 오른쪽 위)",
+  "needsPick": true,
+  "keys": [
+   "TYPE_IC.시리즈"
+  ],
+  "uses": [
+   {
+    "line": 487,
+    "context": "rt · .star",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 3885,
+    "context": "pkEpSeries · .pk-vst",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 4098,
+    "context": "endNote · .pk-inc",
+    "size": 15,
+    "hdsSize": 16
+   },
+   {
+    "line": 3933,
+    "context": "row · .pk-ci · 「완료」",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 459,
+    "name": "TYPE_IC.시리즈",
+    "size": 15
+   }
+  ],
+  "current": "<rect x=\"3.5\" y=\"8\" width=\"13\" height=\"12\" rx=\"2\"/><path d=\"M7 5h11a2 2 0 0 1 2 2v9\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Copy06",
+  "hdsKebab": "copy-06",
+  "alts": [
+   "Copy06",
+   "LayersThree01",
+   "Copy04",
+   "Folder"
+  ],
+  "altsKebab": [
+   "copy-06",
+   "layers-three-01",
+   "copy-04",
+   "folder"
+  ],
+  "note": "Copy06과 모양이 거의 같음 — 카드뉴스와 같은 것을 고르지 않게"
+ },
+ {
+  "id": "CUR_IC.시험",
+  "group": "분류",
+  "label": "커리큘럼 「시험」(클립보드 + 체크)",
+  "needsPick": true,
+  "keys": [
+   "CUR_IC.시험"
+  ],
+  "uses": [
+   {
+    "line": 3933,
+    "context": "row · .pk-ci · 「완료」",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 3871,
+    "name": "CUR_IC.시험",
+    "size": 15
+   }
+  ],
+  "current": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4.5V3h6v1.5M9 12l2 2 4-4M9 17h6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "ClipboardCheck",
+  "hdsKebab": "clipboard-check",
+  "alts": [
+   "ClipboardCheck",
+   "FileCheck02",
+   "CheckSquare",
+   "Clipboard"
+  ],
+  "altsKebab": [
+   "clipboard-check",
+   "file-check-02",
+   "check-square",
+   "clipboard"
+  ],
+  "note": ""
+ },
+ {
+  "id": "CUR_IC.과제",
+  "group": "분류",
+  "label": "커리큘럼 「과제」(연필)",
+  "needsPick": true,
+  "keys": [
+   "CUR_IC.과제"
+  ],
+  "uses": [
+   {
+    "line": 3933,
+    "context": "row · .pk-ci · 「완료」",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 3872,
+    "name": "CUR_IC.과제",
+    "size": 15
+   }
+  ],
+  "current": "<path d=\"M14.5 4.5l5 5L9 20H4v-5z\"/><path d=\"M12.5 6.5l5 5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Edit01",
+  "hdsKebab": "edit-01",
+  "alts": [
+   "Edit01",
+   "PencilLine",
+   "Edit05",
+   "Pencil01"
+  ],
+  "altsKebab": [
+   "edit-01",
+   "pencil-line",
+   "edit-05",
+   "pencil-01"
+  ],
+  "note": "기능 I.pencil과 같은 것을 고르면 같은 아이콘이 둘 — 다른 것을 권함"
+ },
+ {
+  "id": "CUR_IC.퀴즈",
+  "group": "분류",
+  "label": "커리큘럼 「퀴즈」(동그라미 ?)",
+  "needsPick": true,
+  "keys": [
+   "CUR_IC.퀴즈"
+  ],
+  "uses": [
+   {
+    "line": 3933,
+    "context": "row · .pk-ci · 「완료」",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 3873,
+    "name": "CUR_IC.퀴즈",
+    "size": 15
+   }
+  ],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.4-2.5 2.4\"/><path d=\"M12 16.5h.01\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "HelpCircle",
+  "hdsKebab": "help-circle",
+  "alts": [
+   "HelpCircle",
+   "MessageQuestionCircle",
+   "HelpSquare",
+   "Lightbulb02"
+  ],
+  "altsKebab": [
+   "help-circle",
+   "message-question-circle",
+   "help-square",
+   "lightbulb-02"
+  ],
+  "note": ""
+ },
+ {
+  "id": "CUR_IC.설문",
+  "group": "분류",
+  "label": "커리큘럼 「설문」(막대 셋)",
+  "needsPick": true,
+  "keys": [
+   "CUR_IC.설문"
+  ],
+  "uses": [
+   {
+    "line": 3933,
+    "context": "row · .pk-ci · 「완료」",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 3874,
+    "name": "CUR_IC.설문",
+    "size": 15
+   }
+  ],
+  "current": "<path d=\"M6 20v-6\"/><path d=\"M12 20V4\"/><path d=\"M18 20v-10\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "BarChart01",
+  "hdsKebab": "bar-chart-01",
+  "alts": [
+   "BarChart01",
+   "BarChartSquare01",
+   "MessageQuestionSquare",
+   "Annotation"
+  ],
+  "altsKebab": [
+   "bar-chart-01",
+   "bar-chart-square-01",
+   "message-question-square",
+   "annotation"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.steps",
+  "group": "분류",
+  "label": "스킬 글리프 「논리적 사고」(계단)",
+  "needsPick": true,
+  "keys": [
+   "GL.steps"
+  ],
+  "uses": [
+   {
+    "line": 422,
+    "context": "SKX 스킬 「논리적 사고」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 373,
+    "name": "GL.steps",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M3 20h5v-5h5v-5h5V5h3\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "BarChart05",
+  "hdsKebab": "bar-chart-05",
+  "alts": [
+   "BarChart05",
+   "TrendUp01",
+   "Dataflow04",
+   "Lightbulb02"
+  ],
+  "altsKebab": [
+   "bar-chart-05",
+   "trend-up-01",
+   "dataflow-04",
+   "lightbulb-02"
+  ],
+  "note": "계단 아이콘 없음"
+ },
+ {
+  "id": "GL.target",
+  "group": "분류",
+  "label": "스킬 글리프 「문제 정의」(과녁)",
+  "needsPick": true,
+  "keys": [
+   "GL.target"
+  ],
+  "uses": [
+   {
+    "line": 422,
+    "context": "SKX 스킬 「문제 정의」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 373,
+    "name": "GL.target",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Target05",
+  "hdsKebab": "target-05",
+  "alts": [
+   "Target05",
+   "Target02",
+   "Target01",
+   "Target04"
+  ],
+  "altsKebab": [
+   "target-05",
+   "target-02",
+   "target-01",
+   "target-04"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.flask",
+  "group": "분류",
+  "label": "스킬 글리프 「가설 설정」(플라스크)",
+  "needsPick": true,
+  "keys": [
+   "GL.flask"
+  ],
+  "uses": [
+   {
+    "line": 422,
+    "context": "SKX 스킬 「가설 설정」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 374,
+    "name": "GL.flask",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3\"/><path d=\"M7.5 15h9\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Beaker02",
+  "hdsKebab": "beaker-02",
+  "alts": [
+   "Beaker02",
+   "Beaker01",
+   "Microscope",
+   "Atom01"
+  ],
+  "altsKebab": [
+   "beaker-02",
+   "beaker-01",
+   "microscope",
+   "atom-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.pen",
+  "group": "분류",
+  "label": "스킬 글리프 「디자인 씽킹」(펜촉)",
+  "needsPick": true,
+  "keys": [
+   "GL.pen"
+  ],
+  "uses": [
+   {
+    "line": 422,
+    "context": "SKX 스킬 「디자인 씽킹」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 374,
+    "name": "GL.pen",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"m12 19 7-7 3 3-7 7z\"/><path d=\"m18 13-1.5-7.5L2 2l3.5 14.5L13 18z\"/><circle cx=\"11\" cy=\"11\" r=\"2\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "PenTool01",
+  "hdsKebab": "pen-tool-01",
+  "alts": [
+   "PenTool01",
+   "PenTool02",
+   "Lightbulb05",
+   "Brush01"
+  ],
+  "altsKebab": [
+   "pen-tool-01",
+   "pen-tool-02",
+   "lightbulb-05",
+   "brush-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.bulb",
+  "group": "분류",
+  "label": "스킬 글리프 「아이디어 발상」(전구)",
+  "needsPick": true,
+  "keys": [
+   "GL.bulb"
+  ],
+  "uses": [
+   {
+    "line": 422,
+    "context": "SKX 스킬 「아이디어 발상」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 375,
+    "name": "GL.bulb",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2v.2h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Lightbulb03",
+  "hdsKebab": "lightbulb-03",
+  "alts": [
+   "Lightbulb03",
+   "Lightbulb01",
+   "Lightbulb02",
+   "Lightbulb05"
+  ],
+  "altsKebab": [
+   "lightbulb-03",
+   "lightbulb-01",
+   "lightbulb-02",
+   "lightbulb-05"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.search",
+  "group": "분류",
+  "label": "스킬 글리프 「비판적 사고」(돋보기)",
+  "needsPick": true,
+  "keys": [
+   "GL.search"
+  ],
+  "uses": [
+   {
+    "line": 422,
+    "context": "SKX 스킬 「비판적 사고」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 375,
+    "name": "GL.search",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 4.5 4.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "SearchMd",
+  "hdsKebab": "search-md",
+  "alts": [
+   "SearchMd",
+   "SearchRefraction",
+   "ZoomIn",
+   "Glasses01"
+  ],
+  "altsKebab": [
+   "search-md",
+   "search-refraction",
+   "zoom-in",
+   "glasses-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.chat",
+  "group": "분류",
+  "label": "스킬 글리프 「비즈니스 커뮤니케이션」(말풍선 + 글줄)",
+  "needsPick": true,
+  "keys": [
+   "GL.chat"
+  ],
+  "uses": [
+   {
+    "line": 423,
+    "context": "SKX 스킬 「비즈니스 커뮤니케이션」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 376,
+    "name": "GL.chat",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9.5h8M8 12.5h5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "MessageTextSquare01",
+  "hdsKebab": "message-text-square-01",
+  "alts": [
+   "MessageTextSquare01",
+   "MessageSquare01",
+   "MessageChatSquare",
+   "Annotation"
+  ],
+  "altsKebab": [
+   "message-text-square-01",
+   "message-square-01",
+   "message-chat-square",
+   "annotation"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.users",
+  "group": "분류",
+  "label": "스킬 글리프 「회의 퍼실리테이션」(사람 둘)",
+  "needsPick": true,
+  "keys": [
+   "GL.users"
+  ],
+  "uses": [
+   {
+    "line": 423,
+    "context": "SKX 스킬 「회의 퍼실리테이션」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 376,
+    "name": "GL.users",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Users01",
+  "hdsKebab": "users-01",
+  "alts": [
+   "Users01",
+   "Users03",
+   "UsersCheck",
+   "PresentationChart01"
+  ],
+  "altsKebab": [
+   "users-01",
+   "users-03",
+   "users-check",
+   "presentation-chart-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.link",
+  "group": "분류",
+  "label": "스킬 글리프 「협상」(사슬)",
+  "needsPick": true,
+  "keys": [
+   "GL.link"
+  ],
+  "uses": [
+   {
+    "line": 423,
+    "context": "SKX 스킬 「협상」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   },
+   {
+    "line": 6245,
+    "context": "chip · .dn-cp",
+    "size": 15,
+    "hdsSize": 16
+   }
+  ],
+  "defs": [
+   {
+    "line": 377,
+    "name": "GL.link",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 15,
+  "hdsSize": 16,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Link01",
+  "hdsKebab": "link-01",
+  "alts": [
+   "Link01",
+   "Link03",
+   "CoinsSwap01",
+   "SwitchHorizontal01"
+  ],
+  "altsKebab": [
+   "link-01",
+   "link-03",
+   "coins-swap-01",
+   "switch-horizontal-01"
+  ],
+  "note": "기능 linkCopy와 같은 모양"
+ },
+ {
+  "id": "GL.bolt",
+  "group": "분류",
+  "label": "스킬 글리프 「갈등 관리」(번개)",
+  "needsPick": true,
+  "keys": [
+   "GL.bolt"
+  ],
+  "uses": [
+   {
+    "line": 423,
+    "context": "SKX 스킬 「갈등 관리」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 377,
+    "name": "GL.bolt",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Zap",
+  "hdsKebab": "zap",
+  "alts": [
+   "Zap",
+   "Lightning01",
+   "ZapCircle",
+   "AlertTriangle"
+  ],
+  "altsKebab": [
+   "zap",
+   "lightning-01",
+   "zap-circle",
+   "alert-triangle"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.refresh",
+  "group": "분류",
+  "label": "스킬 글리프 「피드백」(돌아가는 화살표 둘)",
+  "needsPick": true,
+  "keys": [
+   "GL.refresh"
+  ],
+  "uses": [
+   {
+    "line": 423,
+    "context": "SKX 스킬 「피드백」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 378,
+    "name": "GL.refresh",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4\"/><path d=\"M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "RefreshCw02",
+  "hdsKebab": "refresh-cw-02",
+  "alts": [
+   "RefreshCw02",
+   "RefreshCw05",
+   "Repeat04",
+   "MessageCheckSquare"
+  ],
+  "altsKebab": [
+   "refresh-cw-02",
+   "refresh-cw-05",
+   "repeat-04",
+   "message-check-square"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.apps",
+  "group": "분류",
+  "label": "스킬 글리프 「협업 툴 활용」(네모 넷)",
+  "needsPick": true,
+  "keys": [
+   "GL.apps"
+  ],
+  "uses": [
+   {
+    "line": 423,
+    "context": "SKX 스킬 「협업 툴 활용」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 378,
+    "name": "GL.apps",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"4\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"4\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Grid01",
+  "hdsKebab": "grid-01",
+  "alts": [
+   "Grid01",
+   "LayoutGrid01",
+   "DotsGrid",
+   "PuzzlePiece01"
+  ],
+  "altsKebab": [
+   "grid-01",
+   "layout-grid-01",
+   "dots-grid",
+   "puzzle-piece-01"
+  ],
+  "note": "기능 DN_ICO · grid와 같은 Grid01이 겹침"
+ },
+ {
+  "id": "GL.sort",
+  "group": "분류",
+  "label": "스킬 글리프 「우선순위 관리」(줄어드는 줄 + 화살표)",
+  "needsPick": true,
+  "keys": [
+   "GL.sort"
+  ],
+  "uses": [
+   {
+    "line": 424,
+    "context": "SKX 스킬 「우선순위 관리」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 379,
+    "name": "GL.sort",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M4 6h16M4 12h11M4 18h6\"/><path d=\"m17 15 3 3-3 3\" transform=\"translate(0 -3)\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "SwitchVertical01",
+  "hdsKebab": "switch-vertical-01",
+  "alts": [
+   "SwitchVertical01",
+   "AlignLeft",
+   "ArrowsDown",
+   "FilterLines"
+  ],
+  "altsKebab": [
+   "switch-vertical-01",
+   "align-left",
+   "arrows-down",
+   "filter-lines"
+  ],
+  "note": "정렬 아이콘이 없음. AlignLeft는 GL.lines 추천과 겹침"
+ },
+ {
+  "id": "GL.clock",
+  "group": "분류",
+  "label": "스킬 글리프 「시간 관리」(시계)",
+  "needsPick": true,
+  "keys": [
+   "GL.clock"
+  ],
+  "uses": [
+   {
+    "line": 424,
+    "context": "SKX 스킬 「시간 관리」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 379,
+    "name": "GL.clock",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Clock",
+  "hdsKebab": "clock",
+  "alts": [
+   "Clock",
+   "ClockStopwatch",
+   "Hourglass01",
+   "AlarmClock"
+  ],
+  "altsKebab": [
+   "clock",
+   "clock-stopwatch",
+   "hourglass-01",
+   "alarm-clock"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.flag",
+  "group": "분류",
+  "label": "스킬 글리프 「OKR 설정」(깃발)",
+  "needsPick": true,
+  "keys": [
+   "GL.flag"
+  ],
+  "uses": [
+   {
+    "line": 424,
+    "context": "SKX 스킬 「OKR 설정」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 380,
+    "name": "GL.flag",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M5 21V4M5 4h11l-2 4 2 4H5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Flag01",
+  "hdsKebab": "flag-01",
+  "alts": [
+   "Flag01",
+   "Flag05",
+   "Flag03",
+   "Target04"
+  ],
+  "altsKebab": [
+   "flag-01",
+   "flag-05",
+   "flag-03",
+   "target-04"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.gear",
+  "group": "분류",
+  "label": "스킬 글리프 「업무 자동화」(톱니(살 여덟))",
+  "needsPick": true,
+  "keys": [
+   "GL.gear"
+  ],
+  "uses": [
+   {
+    "line": 424,
+    "context": "SKX 스킬 「업무 자동화」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 380,
+    "name": "GL.gear",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Settings02",
+  "hdsKebab": "settings-02",
+  "alts": [
+   "Settings02",
+   "Settings01",
+   "Dataflow01",
+   "Tool02"
+  ],
+  "altsKebab": [
+   "settings-02",
+   "settings-01",
+   "dataflow-01",
+   "tool-02"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.cal",
+  "group": "분류",
+  "label": "스킬 글리프 「일정 관리」(달력 + 날짜 점)",
+  "needsPick": true,
+  "keys": [
+   "GL.cal"
+  ],
+  "uses": [
+   {
+    "line": 424,
+    "context": "SKX 스킬 「일정 관리」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 381,
+    "name": "GL.cal",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"2\"/><path d=\"M4 10h16M9 3v4M15 3v4\"/><path d=\"M8.5 14h.01M12 14h.01M15.5 14h.01\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "CalendarDate",
+  "hdsKebab": "calendar-date",
+  "alts": [
+   "CalendarDate",
+   "Calendar",
+   "CalendarCheck01",
+   "CalendarPlus01"
+  ],
+  "altsKebab": [
+   "calendar-date",
+   "calendar",
+   "calendar-check-01",
+   "calendar-plus-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.book",
+  "group": "분류",
+  "label": "스킬 글리프 「학습 전략」(닫힌 책)",
+  "needsPick": true,
+  "keys": [
+   "GL.book"
+  ],
+  "uses": [
+   {
+    "line": 425,
+    "context": "SKX 스킬 「학습 전략」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 381,
+    "name": "GL.book",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z\"/><path d=\"M5 18a2 2 0 0 1 2-2h12\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "BookClosed",
+  "hdsKebab": "book-closed",
+  "alts": [
+   "BookClosed",
+   "BookOpen01",
+   "GraduationHat01",
+   "Lightbulb02"
+  ],
+  "altsKebab": [
+   "book-closed",
+   "book-open-01",
+   "graduation-hat-01",
+   "lightbulb-02"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.pulse",
+  "group": "분류",
+  "label": "스킬 글리프 「스트레스 관리」(하트 + 맥박)",
+  "needsPick": true,
+  "keys": [
+   "GL.pulse"
+  ],
+  "uses": [
+   {
+    "line": 425,
+    "context": "SKX 스킬 「스트레스 관리」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 382,
+    "name": "GL.pulse",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M20.5 8.5A4.5 4.5 0 0 0 12 6a4.5 4.5 0 0 0-8.5 2.5C3.5 14 12 20 12 20s8.5-6 8.5-11.5z\"/><path d=\"M7 12h2.5l1.5-2.5 2 5 1.5-2.5H17\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "ActivityHeart",
+  "hdsKebab": "activity-heart",
+  "alts": [
+   "ActivityHeart",
+   "Activity",
+   "Heart",
+   "Thermometer01"
+  ],
+  "altsKebab": [
+   "activity-heart",
+   "activity",
+   "heart",
+   "thermometer-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.route",
+  "group": "분류",
+  "label": "스킬 글리프 「커리어 설계」(경로)",
+  "needsPick": true,
+  "keys": [
+   "GL.route"
+  ],
+  "uses": [
+   {
+    "line": 425,
+    "context": "SKX 스킬 「커리어 설계」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 382,
+    "name": "GL.route",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"18\" cy=\"6\" r=\"2\"/><path d=\"M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Route",
+  "hdsKebab": "route",
+  "alts": [
+   "Route",
+   "Map01",
+   "Compass03",
+   "Flag01"
+  ],
+  "altsKebab": [
+   "route",
+   "map-01",
+   "compass-03",
+   "flag-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.star",
+  "group": "분류",
+  "label": "스킬 글리프 「셀프 브랜딩」(별)",
+  "needsPick": true,
+  "keys": [
+   "GL.star"
+  ],
+  "uses": [
+   {
+    "line": 425,
+    "context": "SKX 스킬 「셀프 브랜딩」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 383,
+    "name": "GL.star",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Star01",
+  "hdsKebab": "star-01",
+  "alts": [
+   "Star01",
+   "Stars02",
+   "Award02",
+   "Star06"
+  ],
+  "altsKebab": [
+   "star-01",
+   "stars-02",
+   "award-02",
+   "star-06"
+  ],
+  "note": "skSvg의 기본값(GL.star)이기도 함"
+ },
+ {
+  "id": "GL.file",
+  "group": "분류",
+  "label": "스킬 글리프 「보고서 작성」(문서 + 줄)",
+  "needsPick": true,
+  "keys": [
+   "GL.file"
+  ],
+  "uses": [
+   {
+    "line": 426,
+    "context": "SKX 스킬 「보고서 작성」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 383,
+    "name": "GL.file",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M14 3H6v18h12V7z\"/><path d=\"M14 3v4h4M9 12h6M9 16h6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "File06",
+  "hdsKebab": "file-06",
+  "alts": [
+   "File06",
+   "File05",
+   "FileCheck02",
+   "File02"
+  ],
+  "altsKebab": [
+   "file-06",
+   "file-05",
+   "file-check-02",
+   "file-02"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.clip",
+  "group": "분류",
+  "label": "스킬 글리프 「기획서 작성」(클립보드 + 줄)",
+  "needsPick": true,
+  "keys": [
+   "GL.clip"
+  ],
+  "uses": [
+   {
+    "line": 426,
+    "context": "SKX 스킬 「기획서 작성」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 384,
+    "name": "GL.clip",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 3h6v3H9zM9 11h6M9 15h4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Clipboard",
+  "hdsKebab": "clipboard",
+  "alts": [
+   "Clipboard",
+   "File02",
+   "ClipboardCheck",
+   "PresentationChart01"
+  ],
+  "altsKebab": [
+   "clipboard",
+   "file-02",
+   "clipboard-check",
+   "presentation-chart-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.mail",
+  "group": "분류",
+  "label": "스킬 글리프 「비즈니스 이메일」(봉투)",
+  "needsPick": true,
+  "keys": [
+   "GL.mail"
+  ],
+  "uses": [
+   {
+    "line": 426,
+    "context": "SKX 스킬 「비즈니스 이메일」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 384,
+    "name": "GL.mail",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Mail01",
+  "hdsKebab": "mail-01",
+  "alts": [
+   "Mail01",
+   "Mail02",
+   "Mail03",
+   "Send01"
+  ],
+  "altsKebab": [
+   "mail-01",
+   "mail-02",
+   "mail-03",
+   "send-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.lines",
+  "group": "분류",
+  "label": "스킬 글리프 「핵심 요약」(줄어드는 글줄)",
+  "needsPick": true,
+  "keys": [
+   "GL.lines"
+  ],
+  "uses": [
+   {
+    "line": 426,
+    "context": "SKX 스킬 「핵심 요약」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 385,
+    "name": "GL.lines",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M4 6h16M4 10h16M4 14h10M4 18h7\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "AlignLeft",
+  "hdsKebab": "align-left",
+  "alts": [
+   "AlignLeft",
+   "Menu03",
+   "LeftIndent01",
+   "Dotpoints01"
+  ],
+  "altsKebab": [
+   "align-left",
+   "menu-03",
+   "left-indent-01",
+   "dotpoints-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.present",
+  "group": "분류",
+  "label": "스킬 글리프 「발표 자료 작성」(발표 화면 + 그래프)",
+  "needsPick": true,
+  "keys": [
+   "GL.present"
+  ],
+  "uses": [
+   {
+    "line": 426,
+    "context": "SKX 스킬 「발표 자료 작성」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 385,
+    "name": "GL.present",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1.5\"/><path d=\"M12 16v4M8 20h8M7 12l3-3 2 2 4-4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "PresentationChart01",
+  "hdsKebab": "presentation-chart-01",
+  "alts": [
+   "PresentationChart01",
+   "PresentationChart02",
+   "PresentationChart03",
+   "Monitor01"
+  ],
+  "altsKebab": [
+   "presentation-chart-01",
+   "presentation-chart-02",
+   "presentation-chart-03",
+   "monitor-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.feather",
+  "group": "분류",
+  "label": "스킬 글리프 「스토리텔링」(깃털)",
+  "needsPick": true,
+  "keys": [
+   "GL.feather"
+  ],
+  "uses": [
+   {
+    "line": 426,
+    "context": "SKX 스킬 「스토리텔링」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 386,
+    "name": "GL.feather",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M4 20 15 9\"/><path d=\"M20 4c-6 0-11 4-11 10v1h1c6 0 10-5 10-11z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Feather",
+  "hdsKebab": "feather",
+  "alts": [
+   "Feather",
+   "PenTool02",
+   "BookOpen01",
+   "Edit03"
+  ],
+  "altsKebab": [
+   "feather",
+   "pen-tool-02",
+   "book-open-01",
+   "edit-03"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.compass",
+  "group": "분류",
+  "label": "스킬 글리프 「코칭」(나침반)",
+  "needsPick": true,
+  "keys": [
+   "GL.compass"
+  ],
+  "uses": [
+   {
+    "line": 427,
+    "context": "SKX 스킬 「코칭」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 386,
+    "name": "GL.compass",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Compass03",
+  "hdsKebab": "compass-03",
+  "alts": [
+   "Compass03",
+   "Compass",
+   "Compass01",
+   "Target01"
+  ],
+  "altsKebab": [
+   "compass-03",
+   "compass",
+   "compass-01",
+   "target-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.chats",
+  "group": "분류",
+  "label": "스킬 글리프 「1on1 미팅」(말풍선 둘)",
+  "needsPick": true,
+  "keys": [
+   "GL.chats"
+  ],
+  "uses": [
+   {
+    "line": 427,
+    "context": "SKX 스킬 「1on1 미팅」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 387,
+    "name": "GL.chats",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M3 4h12v8H7l-4 3z\"/><path d=\"M9 15h8l4 3v-9h-3\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "MessageChatSquare",
+  "hdsKebab": "message-chat-square",
+  "alts": [
+   "MessageChatSquare",
+   "MessageChatCircle",
+   "Users01",
+   "MessageSquare02"
+  ],
+  "altsKebab": [
+   "message-chat-square",
+   "message-chat-circle",
+   "users-01",
+   "message-square-02"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.fire",
+  "group": "분류",
+  "label": "스킬 글리프 「동기 부여」(불꽃)",
+  "needsPick": true,
+  "keys": [
+   "GL.fire"
+  ],
+  "uses": [
+   {
+    "line": 427,
+    "context": "SKX 스킬 「동기 부여」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 387,
+    "name": "GL.fire",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.5.6-2.6 1.5-3.5.3 1.5 1 2.3 2 2.5-.5-2.5 0-5 .5-7.5z\"/><path d=\"M6 14a6 6 0 0 0 12 0\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Rocket02",
+  "hdsKebab": "rocket-02",
+  "alts": [
+   "Rocket02",
+   "Zap",
+   "Lightning02",
+   "TrendUp01"
+  ],
+  "altsKebab": [
+   "rocket-02",
+   "zap",
+   "lightning-02",
+   "trend-up-01"
+  ],
+  "note": "Untitled 무료판에 불꽃 아이콘이 없음"
+ },
+ {
+  "id": "GL.shield",
+  "group": "분류",
+  "label": "스킬 글리프 「신뢰 구축」(방패 + 체크)",
+  "needsPick": true,
+  "keys": [
+   "GL.shield"
+  ],
+  "uses": [
+   {
+    "line": 427,
+    "context": "SKX 스킬 「신뢰 구축」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 388,
+    "name": "GL.shield",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6z\"/><path d=\"m9 12 2 2 4-4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "ShieldTick",
+  "hdsKebab": "shield-tick",
+  "alts": [
+   "ShieldTick",
+   "Shield01",
+   "HeartHand",
+   "CheckVerified01"
+  ],
+  "altsKebab": [
+   "shield-tick",
+   "shield-01",
+   "heart-hand",
+   "check-verified-01"
+  ],
+  "note": "기능 ftCert와 같은 모양"
+ },
+ {
+  "id": "GL.share",
+  "group": "분류",
+  "label": "스킬 글리프 「위임」(점 셋(공유))",
+  "needsPick": true,
+  "keys": [
+   "GL.share"
+  ],
+  "uses": [
+   {
+    "line": 427,
+    "context": "SKX 스킬 「위임」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 388,
+    "name": "GL.share",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"6\" cy=\"12\" r=\"2.5\"/><circle cx=\"18\" cy=\"6\" r=\"2.5\"/><circle cx=\"18\" cy=\"18\" r=\"2.5\"/><path d=\"M8.3 11 15.7 7M8.3 13l7.4 4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Share07",
+  "hdsKebab": "share-07",
+  "alts": [
+   "Share07",
+   "Dataflow01",
+   "UserRight01",
+   "Send01"
+  ],
+  "altsKebab": [
+   "share-07",
+   "dataflow-01",
+   "user-right-01",
+   "send-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.bars",
+  "group": "분류",
+  "label": "스킬 글리프 「성과 관리」(바닥선 + 막대 셋)",
+  "needsPick": true,
+  "keys": [
+   "GL.bars"
+  ],
+  "uses": [
+   {
+    "line": 428,
+    "context": "SKX 스킬 「성과 관리」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 389,
+    "name": "GL.bars",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M4 20h16M7 16v-5M12 16V7M17 16v-8\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "BarChart07",
+  "hdsKebab": "bar-chart-07",
+  "alts": [
+   "BarChart07",
+   "BarChart10",
+   "BarChart02",
+   "BarChartSquare02"
+  ],
+  "altsKebab": [
+   "bar-chart-07",
+   "bar-chart-10",
+   "bar-chart-02",
+   "bar-chart-square-02"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.check",
+  "group": "분류",
+  "label": "스킬 글리프 「목표 합의」(동그라미 체크)",
+  "needsPick": true,
+  "keys": [
+   "GL.check"
+  ],
+  "uses": [
+   {
+    "line": 428,
+    "context": "SKX 스킬 「목표 합의」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 389,
+    "name": "GL.check",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "CheckCircle",
+  "hdsKebab": "check-circle",
+  "alts": [
+   "CheckCircle",
+   "CheckCircleBroken",
+   "CheckVerified01",
+   "Target04"
+  ],
+  "altsKebab": [
+   "check-circle",
+   "check-circle-broken",
+   "check-verified-01",
+   "target-04"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.clipcheck",
+  "group": "분류",
+  "label": "스킬 글리프 「평가 면담」(클립보드 + 체크)",
+  "needsPick": true,
+  "keys": [
+   "GL.clipcheck"
+  ],
+  "uses": [
+   {
+    "line": 428,
+    "context": "SKX 스킬 「평가 면담」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 390,
+    "name": "GL.clipcheck",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 3h6v3H9z\"/><path d=\"m9 13 2 2 4-4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "ClipboardCheck",
+  "hdsKebab": "clipboard-check",
+  "alts": [
+   "ClipboardCheck",
+   "FileCheck02",
+   "CheckSquare",
+   "CheckDone01"
+  ],
+  "altsKebab": [
+   "clipboard-check",
+   "file-check-02",
+   "check-square",
+   "check-done-01"
+  ],
+  "note": "CUR_IC.시험과 모양이 가까움"
+ },
+ {
+  "id": "GL.tree",
+  "group": "분류",
+  "label": "스킬 글리프 「의사결정」(갈래(점 셋 + 가지))",
+  "needsPick": true,
+  "keys": [
+   "GL.tree"
+  ],
+  "uses": [
+   {
+    "line": 428,
+    "context": "SKX 스킬 「의사결정」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 390,
+    "name": "GL.tree",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\" cy=\"19\" r=\"2\"/><circle cx=\"18\" cy=\"8\" r=\"2\"/><path d=\"M6 7v10M18 10a6 6 0 0 1-6 6H6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "GitBranch01",
+  "hdsKebab": "git-branch-01",
+  "alts": [
+   "GitBranch01",
+   "Dataflow04",
+   "GitMerge",
+   "Dataflow01"
+  ],
+  "altsKebab": [
+   "git-branch-01",
+   "dataflow-04",
+   "git-merge",
+   "dataflow-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.brief",
+  "group": "분류",
+  "label": "스킬 글리프 「사업 기획」(서류 가방)",
+  "needsPick": true,
+  "keys": [
+   "GL.brief"
+  ],
+  "uses": [
+   {
+    "line": 429,
+    "context": "SKX 스킬 「사업 기획」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 391,
+    "name": "GL.brief",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Briefcase01",
+  "hdsKebab": "briefcase-01",
+  "alts": [
+   "Briefcase01",
+   "Briefcase02",
+   "PresentationChart01",
+   "Building05"
+  ],
+  "altsKebab": [
+   "briefcase-01",
+   "briefcase-02",
+   "presentation-chart-01",
+   "building-05"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.pie",
+  "group": "분류",
+  "label": "스킬 글리프 「경영 분석」(떨어진 조각 원 그래프)",
+  "needsPick": true,
+  "keys": [
+   "GL.pie"
+  ],
+  "uses": [
+   {
+    "line": 429,
+    "context": "SKX 스킬 「경영 분석」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 391,
+    "name": "GL.pie",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M12 3v9h9A9 9 0 1 1 12 3z\"/><path d=\"M15 3.5A9 9 0 0 1 20.5 9H15z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "PieChart01",
+  "hdsKebab": "pie-chart-01",
+  "alts": [
+   "PieChart01",
+   "PieChart02",
+   "PieChart03",
+   "BarChartCircle01"
+  ],
+  "altsKebab": [
+   "pie-chart-01",
+   "pie-chart-02",
+   "pie-chart-03",
+   "bar-chart-circle-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.globe",
+  "group": "분류",
+  "label": "스킬 글리프 「시장 조사」(지구)",
+  "needsPick": true,
+  "keys": [
+   "GL.globe"
+  ],
+  "uses": [
+   {
+    "line": 429,
+    "context": "SKX 스킬 「시장 조사」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 392,
+    "name": "GL.globe",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Globe02",
+  "hdsKebab": "globe-02",
+  "alts": [
+   "Globe02",
+   "Globe01",
+   "Globe03",
+   "Globe06"
+  ],
+  "altsKebab": [
+   "globe-02",
+   "globe-01",
+   "globe-03",
+   "globe-06"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.gauge",
+  "group": "분류",
+  "label": "스킬 글리프 「KPI 설계」(계기판)",
+  "needsPick": true,
+  "keys": [
+   "GL.gauge"
+  ],
+  "uses": [
+   {
+    "line": 429,
+    "context": "SKX 스킬 「KPI 설계」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 392,
+    "name": "GL.gauge",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M4 16a8 8 0 1 1 16 0\"/><path d=\"m12 16 4-5\"/><circle cx=\"12\" cy=\"16\" r=\"1.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Speedometer03",
+  "hdsKebab": "speedometer-03",
+  "alts": [
+   "Speedometer03",
+   "Speedometer04",
+   "Speedometer01",
+   "Target04"
+  ],
+  "altsKebab": [
+   "speedometer-03",
+   "speedometer-04",
+   "speedometer-01",
+   "target-04"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.wallet",
+  "group": "분류",
+  "label": "스킬 글리프 「예산 관리」(지갑(띠 + 짧은 줄))",
+  "needsPick": true,
+  "keys": [
+   "GL.wallet"
+  ],
+  "uses": [
+   {
+    "line": 429,
+    "context": "SKX 스킬 「예산 관리」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 393,
+    "name": "GL.wallet",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18M16 15h2\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Wallet03",
+  "hdsKebab": "wallet-03",
+  "alts": [
+   "Wallet03",
+   "Wallet02",
+   "CreditCard02",
+   "Wallet01"
+  ],
+  "altsKebab": [
+   "wallet-03",
+   "wallet-02",
+   "credit-card-02",
+   "wallet-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.idcard",
+  "group": "분류",
+  "label": "스킬 글리프 「채용 면접」(신분증)",
+  "needsPick": true,
+  "keys": [
+   "GL.idcard"
+  ],
+  "uses": [
+   {
+    "line": 430,
+    "context": "SKX 스킬 「채용 면접」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 393,
+    "name": "GL.idcard",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"11\" r=\"2.5\"/><path d=\"M5.5 17a3.5 3.5 0 0 1 7 0M15 10h3M15 14h3\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "UserSquare",
+  "hdsKebab": "user-square",
+  "alts": [
+   "UserSquare",
+   "Passport",
+   "UserCircle",
+   "UserCheck01"
+  ],
+  "altsKebab": [
+   "user-square",
+   "passport",
+   "user-circle",
+   "user-check-01"
+  ],
+  "note": "신분증 아이콘 없음"
+ },
+ {
+  "id": "GL.door",
+  "group": "분류",
+  "label": "스킬 글리프 「온보딩 설계」(문으로 들어가는 화살표)",
+  "needsPick": true,
+  "keys": [
+   "GL.door"
+  ],
+  "uses": [
+   {
+    "line": 430,
+    "context": "SKX 스킬 「온보딩 설계」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 394,
+    "name": "GL.door",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M14 4h5v16h-5M10 8l4 4-4 4M14 12H3\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "LogIn01",
+  "hdsKebab": "log-in-01",
+  "alts": [
+   "LogIn01",
+   "LogIn02",
+   "LogIn04",
+   "UserPlus01"
+  ],
+  "altsKebab": [
+   "log-in-01",
+   "log-in-02",
+   "log-in-04",
+   "user-plus-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.cap",
+  "group": "분류",
+  "label": "스킬 글리프 「교육 기획」(학사모)",
+  "needsPick": true,
+  "keys": [
+   "GL.cap"
+  ],
+  "uses": [
+   {
+    "line": 430,
+    "context": "SKX 스킬 「교육 기획」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 394,
+    "name": "GL.cap",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"m2 9 10-5 10 5-10 5z\"/><path d=\"M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "GraduationHat01",
+  "hdsKebab": "graduation-hat-01",
+  "alts": [
+   "GraduationHat01",
+   "GraduationHat02",
+   "BookOpen01",
+   "PresentationChart01"
+  ],
+  "altsKebab": [
+   "graduation-hat-01",
+   "graduation-hat-02",
+   "book-open-01",
+   "presentation-chart-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.scale",
+  "group": "분류",
+  "label": "스킬 글리프 「노무 관리」(저울)",
+  "needsPick": true,
+  "keys": [
+   "GL.scale"
+  ],
+  "uses": [
+   {
+    "line": 430,
+    "context": "SKX 스킬 「노무 관리」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 395,
+    "name": "GL.scale",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M12 4v16M7 20h10M5 8h14M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Scales02",
+  "hdsKebab": "scales-02",
+  "alts": [
+   "Scales02",
+   "Scales01",
+   "Bank",
+   "ShieldTick"
+  ],
+  "altsKebab": [
+   "scales-02",
+   "scales-01",
+   "bank",
+   "shield-tick"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.home",
+  "group": "분류",
+  "label": "스킬 글리프 「조직 문화」(집)",
+  "needsPick": true,
+  "keys": [
+   "GL.home"
+  ],
+  "uses": [
+   {
+    "line": 430,
+    "context": "SKX 스킬 「조직 문화」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 395,
+    "name": "GL.home",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M4 21V9l8-6 8 6v12\"/><path d=\"M9 21v-6h6v6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Home02",
+  "hdsKebab": "home-02",
+  "alts": [
+   "Home02",
+   "Home03",
+   "Users03",
+   "HeartHand"
+  ],
+  "altsKebab": [
+   "home-02",
+   "home-03",
+   "users-03",
+   "heart-hand"
+  ],
+  "note": "기능 home과 같은 Home02가 겹침"
+ },
+ {
+  "id": "GL.receipt",
+  "group": "분류",
+  "label": "스킬 글리프 「재무제표 분석」(영수증)",
+  "needsPick": true,
+  "keys": [
+   "GL.receipt"
+  ],
+  "uses": [
+   {
+    "line": 431,
+    "context": "SKX 스킬 「재무제표 분석」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 396,
+    "name": "GL.receipt",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Receipt",
+  "hdsKebab": "receipt",
+  "alts": [
+   "Receipt",
+   "ReceiptCheck",
+   "File03",
+   "BarChartSquare02"
+  ],
+  "altsKebab": [
+   "receipt",
+   "receipt-check",
+   "file-03",
+   "bar-chart-square-02"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.coins",
+  "group": "분류",
+  "label": "스킬 글리프 「원가 관리」(쌓인 동전)",
+  "needsPick": true,
+  "keys": [
+   "GL.coins"
+  ],
+  "uses": [
+   {
+    "line": 431,
+    "context": "SKX 스킬 「원가 관리」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 396,
+    "name": "GL.coins",
+    "size": 24
+   }
+  ],
+  "current": "<ellipse cx=\"9\" cy=\"7\" rx=\"5\" ry=\"2.5\"/><path d=\"M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7\"/><path d=\"M10 15.5c.6.6 2 1 4 1 2.8 0 5-1.1 5-2.5V10c0-1.4-2.2-2.5-5-2.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "CoinsStacked02",
+  "hdsKebab": "coins-stacked-02",
+  "alts": [
+   "CoinsStacked02",
+   "CoinsStacked01",
+   "Coins03",
+   "Coins01"
+  ],
+  "altsKebab": [
+   "coins-stacked-02",
+   "coins-stacked-01",
+   "coins-03",
+   "coins-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.percent",
+  "group": "분류",
+  "label": "스킬 글리프 「세무 기초」(퍼센트)",
+  "needsPick": true,
+  "keys": [
+   "GL.percent"
+  ],
+  "uses": [
+   {
+    "line": 431,
+    "context": "SKX 스킬 「세무 기초」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 397,
+    "name": "GL.percent",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M19 5 5 19\"/><circle cx=\"7\" cy=\"7\" r=\"2.5\"/><circle cx=\"17\" cy=\"17\" r=\"2.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Percent02",
+  "hdsKebab": "percent-02",
+  "alts": [
+   "Percent02",
+   "Percent01",
+   "Percent03",
+   "Calculator"
+  ],
+  "altsKebab": [
+   "percent-02",
+   "percent-01",
+   "percent-03",
+   "calculator"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.cash",
+  "group": "분류",
+  "label": "스킬 글리프 「자금 관리」(지폐)",
+  "needsPick": true,
+  "keys": [
+   "GL.cash"
+  ],
+  "uses": [
+   {
+    "line": 431,
+    "context": "SKX 스킬 「자금 관리」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 397,
+    "name": "GL.cash",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M6 9v.01M18 15v.01\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "BankNote01",
+  "hdsKebab": "bank-note-01",
+  "alts": [
+   "BankNote01",
+   "BankNote02",
+   "BankNote03",
+   "Wallet02"
+  ],
+  "altsKebab": [
+   "bank-note-01",
+   "bank-note-02",
+   "bank-note-03",
+   "wallet-02"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.calc",
+  "group": "분류",
+  "label": "스킬 글리프 「재무 모델링」(계산기)",
+  "needsPick": true,
+  "keys": [
+   "GL.calc"
+  ],
+  "uses": [
+   {
+    "line": 431,
+    "context": "SKX 스킬 「재무 모델링」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 398,
+    "name": "GL.calc",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01M16 18h.01\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Calculator",
+  "hdsKebab": "calculator",
+  "alts": [
+   "Calculator",
+   "Table",
+   "LineChartUp02",
+   "BarChartSquare01"
+  ],
+  "altsKebab": [
+   "calculator",
+   "table",
+   "line-chart-up-02",
+   "bar-chart-square-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.db",
+  "group": "분류",
+  "label": "스킬 글리프 「SQL」(데이터베이스)",
+  "needsPick": true,
+  "keys": [
+   "GL.db"
+  ],
+  "uses": [
+   {
+    "line": 432,
+    "context": "SKX 스킬 「SQL」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 398,
+    "name": "GL.db",
+    "size": 24
+   }
+  ],
+  "current": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"7\" ry=\"2.5\"/><path d=\"M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Database01",
+  "hdsKebab": "database-01",
+  "alts": [
+   "Database01",
+   "Database02",
+   "Database03",
+   "Server01"
+  ],
+  "altsKebab": [
+   "database-01",
+   "database-02",
+   "database-03",
+   "server-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.code",
+  "group": "분류",
+  "label": "스킬 글리프 「파이썬 데이터 분석」(코드 < / >)",
+  "needsPick": true,
+  "keys": [
+   "GL.code"
+  ],
+  "uses": [
+   {
+    "line": 432,
+    "context": "SKX 스킬 「파이썬 데이터 분석」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 399,
+    "name": "GL.code",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Code02",
+  "hdsKebab": "code-02",
+  "alts": [
+   "Code02",
+   "Code01",
+   "CodeSquare01",
+   "FileCode01"
+  ],
+  "altsKebab": [
+   "code-02",
+   "code-01",
+   "code-square-01",
+   "file-code-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.linechart",
+  "group": "분류",
+  "label": "스킬 글리프 「통계 분석」(축 + 꺾은선)",
+  "needsPick": true,
+  "keys": [
+   "GL.linechart"
+  ],
+  "uses": [
+   {
+    "line": 432,
+    "context": "SKX 스킬 「통계 분석」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 399,
+    "name": "GL.linechart",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M4 4v16h16\"/><path d=\"m7 14 4-4 3 3 5-6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "LineChartUp01",
+  "hdsKebab": "line-chart-up-01",
+  "alts": [
+   "LineChartUp01",
+   "LineChartUp02",
+   "BarLineChart",
+   "TrendUp01"
+  ],
+  "altsKebab": [
+   "line-chart-up-01",
+   "line-chart-up-02",
+   "bar-line-chart",
+   "trend-up-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.nodes",
+  "group": "분류",
+  "label": "스킬 글리프 「머신러닝 기초」(점 잇기(네트워크))",
+  "needsPick": true,
+  "keys": [
+   "GL.nodes"
+  ],
+  "uses": [
+   {
+    "line": 432,
+    "context": "SKX 스킬 「머신러닝 기초」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 400,
+    "name": "GL.nodes",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"5\" cy=\"6\" r=\"2\"/><circle cx=\"5\" cy=\"18\" r=\"2\"/><circle cx=\"19\" cy=\"12\" r=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M7 6.8 10.3 11M7 17.2l3.3-4.2M14 12h3\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Dataflow01",
+  "hdsKebab": "dataflow-01",
+  "alts": [
+   "Dataflow01",
+   "Dataflow03",
+   "Dataflow02",
+   "Share07"
+  ],
+  "altsKebab": [
+   "dataflow-01",
+   "dataflow-03",
+   "dataflow-02",
+   "share-07"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.server",
+  "group": "분류",
+  "label": "스킬 글리프 「데이터 엔지니어링」(서버 두 칸)",
+  "needsPick": true,
+  "keys": [
+   "GL.server"
+  ],
+  "uses": [
+   {
+    "line": 432,
+    "context": "SKX 스킬 「데이터 엔지니어링」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 400,
+    "name": "GL.server",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"6\" rx=\"1.5\"/><rect x=\"4\" y=\"14\" width=\"16\" height=\"6\" rx=\"1.5\"/><path d=\"M8 7h.01M8 17h.01M12 10v4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Server01",
+  "hdsKebab": "server-01",
+  "alts": [
+   "Server01",
+   "Server02",
+   "Server03",
+   "Database01"
+  ],
+  "altsKebab": [
+   "server-01",
+   "server-02",
+   "server-03",
+   "database-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.donut",
+  "group": "분류",
+  "label": "스킬 글리프 「데이터 시각화」(도넛 그래프)",
+  "needsPick": true,
+  "keys": [
+   "GL.donut"
+  ],
+  "uses": [
+   {
+    "line": 432,
+    "context": "SKX 스킬 「데이터 시각화」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 401,
+    "name": "GL.donut",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3.5\"/><path d=\"M12 4v4.5M15.5 12H20\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "PieChart04",
+  "hdsKebab": "pie-chart-04",
+  "alts": [
+   "PieChart04",
+   "PieChart03",
+   "BarChartCircle01",
+   "Target05"
+  ],
+  "altsKebab": [
+   "pie-chart-04",
+   "pie-chart-03",
+   "bar-chart-circle-01",
+   "target-05"
+  ],
+  "note": "도넛 그래프 아이콘 없음"
+ },
+ {
+  "id": "GL.spark",
+  "group": "분류",
+  "label": "스킬 글리프 「생성형 AI 업무 활용」(반짝임 둘)",
+  "needsPick": true,
+  "keys": [
+   "GL.spark"
+  ],
+  "uses": [
+   {
+    "line": 433,
+    "context": "SKX 스킬 「생성형 AI 업무 활용」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 401,
+    "name": "GL.spark",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Star06",
+  "hdsKebab": "star-06",
+  "alts": [
+   "Star06",
+   "Stars02",
+   "MagicWand01",
+   "Stars01"
+  ],
+  "altsKebab": [
+   "star-06",
+   "stars-02",
+   "magic-wand-01",
+   "stars-01"
+  ],
+  "note": "기능 coreSpark와 모양이 가까움"
+ },
+ {
+  "id": "GL.layers",
+  "group": "분류",
+  "label": "스킬 글리프 「AI 서비스 기획」(겹친 판 둘)",
+  "needsPick": true,
+  "keys": [
+   "GL.layers"
+  ],
+  "uses": [
+   {
+    "line": 433,
+    "context": "SKX 스킬 「AI 서비스 기획」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 402,
+    "name": "GL.layers",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"m12 3 9 5-9 5-9-5z\"/><path d=\"m3 13 9 5 9-5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "LayersTwo01",
+  "hdsKebab": "layers-two-01",
+  "alts": [
+   "LayersTwo01",
+   "LayersTwo02",
+   "LayersThree01",
+   "LayerSingle"
+  ],
+  "altsKebab": [
+   "layers-two-01",
+   "layers-two-02",
+   "layers-three-01",
+   "layer-single"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.eye",
+  "group": "분류",
+  "label": "스킬 글리프 「AI 윤리」(눈)",
+  "needsPick": true,
+  "keys": [
+   "GL.eye"
+  ],
+  "uses": [
+   {
+    "line": 433,
+    "context": "SKX 스킬 「AI 윤리」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 402,
+    "name": "GL.eye",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Eye",
+  "hdsKebab": "eye",
+  "alts": [
+   "Eye",
+   "Scales01",
+   "ShieldTick",
+   "Glasses01"
+  ],
+  "altsKebab": [
+   "eye",
+   "scales-01",
+   "shield-tick",
+   "glasses-01"
+  ],
+  "note": "기능 eye와 같은 모양"
+ },
+ {
+  "id": "GL.chip",
+  "group": "분류",
+  "label": "스킬 글리프 「LLM 이해」(칩)",
+  "needsPick": true,
+  "keys": [
+   "GL.chip"
+  ],
+  "uses": [
+   {
+    "line": 433,
+    "context": "SKX 스킬 「LLM 이해」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 403,
+    "name": "GL.chip",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"2\"/><path d=\"M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "CpuChip01",
+  "hdsKebab": "cpu-chip-01",
+  "alts": [
+   "CpuChip01",
+   "CpuChip02",
+   "Atom02",
+   "Dataflow03"
+  ],
+  "altsKebab": [
+   "cpu-chip-01",
+   "cpu-chip-02",
+   "atom-02",
+   "dataflow-03"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.gpt",
+  "group": "분류",
+  "label": "스킬 글리프 「ChatGPT 활용」(말풍선 + 반짝임)",
+  "needsPick": true,
+  "keys": [
+   "GL.gpt"
+  ],
+  "uses": [
+   {
+    "line": 433,
+    "context": "SKX 스킬 「ChatGPT 활용」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 403,
+    "name": "GL.gpt",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M12 7.5l.9 1.6 1.6.9-1.6.9-.9 1.6-.9-1.6-1.6-.9 1.6-.9z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "MessageDotsSquare",
+  "hdsKebab": "message-dots-square",
+  "alts": [
+   "MessageDotsSquare",
+   "MessageSquare01",
+   "Stars02",
+   "MagicWand01"
+  ],
+  "altsKebab": [
+   "message-dots-square",
+   "message-square-01",
+   "stars-02",
+   "magic-wand-01"
+  ],
+  "note": "말풍선 + 반짝임 아이콘 없음"
+ },
+ {
+  "id": "GL.term",
+  "group": "분류",
+  "label": "스킬 글리프 「프롬프트 엔지니어링」(터미널 창)",
+  "needsPick": true,
+  "keys": [
+   "GL.term"
+  ],
+  "uses": [
+   {
+    "line": 433,
+    "context": "SKX 스킬 「프롬프트 엔지니어링」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 404,
+    "name": "GL.term",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"m7 9 3 3-3 3M12 15h5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "TerminalSquare",
+  "hdsKebab": "terminal-square",
+  "alts": [
+   "TerminalSquare",
+   "TerminalBrowser",
+   "Terminal",
+   "CodeBrowser"
+  ],
+  "altsKebab": [
+   "terminal-square",
+   "terminal-browser",
+   "terminal",
+   "code-browser"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.kanban",
+  "group": "분류",
+  "label": "스킬 글리프 「프로젝트 관리」(칸반 보드)",
+  "needsPick": true,
+  "keys": [
+   "GL.kanban"
+  ],
+  "uses": [
+   {
+    "line": 434,
+    "context": "SKX 스킬 「프로젝트 관리」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 404,
+    "name": "GL.kanban",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 4v16M15 4v16M5.5 8h1.5M11 8h2M17 8h1.5M11 12h2\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Columns03",
+  "hdsKebab": "columns-03",
+  "alts": [
+   "Columns03",
+   "Columns02",
+   "LayoutGrid01",
+   "Dataflow03"
+  ],
+  "altsKebab": [
+   "columns-03",
+   "columns-02",
+   "layout-grid-01",
+   "dataflow-03"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.cycle",
+  "group": "분류",
+  "label": "스킬 글리프 「애자일 스크럼」(시계 방향 순환)",
+  "needsPick": true,
+  "keys": [
+   "GL.cycle"
+  ],
+  "uses": [
+   {
+    "line": 434,
+    "context": "SKX 스킬 「애자일 스크럼」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 405,
+    "name": "GL.cycle",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "RefreshCw01",
+  "hdsKebab": "refresh-cw-01",
+  "alts": [
+   "RefreshCw01",
+   "RefreshCw04",
+   "Repeat04",
+   "Repeat03"
+  ],
+  "altsKebab": [
+   "refresh-cw-01",
+   "refresh-cw-04",
+   "repeat-04",
+   "repeat-03"
+  ],
+  "note": "기능 regen과 모양이 가까움"
+ },
+ {
+  "id": "GL.listcheck",
+  "group": "분류",
+  "label": "스킬 글리프 「요구사항 정의」(체크 목록)",
+  "needsPick": true,
+  "keys": [
+   "GL.listcheck"
+  ],
+  "uses": [
+   {
+    "line": 434,
+    "context": "SKX 스킬 「요구사항 정의」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 405,
+    "name": "GL.listcheck",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"m4 7 2 2 3-3M4 15l2 2 3-3M12 8h8M12 16h8\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "CheckDone01",
+  "hdsKebab": "check-done-01",
+  "alts": [
+   "CheckDone01",
+   "Dotpoints01",
+   "FileCheck02",
+   "ClipboardCheck"
+  ],
+  "altsKebab": [
+   "check-done-01",
+   "dotpoints-01",
+   "file-check-02",
+   "clipboard-check"
+  ],
+  "note": "체크 목록 아이콘 없음"
+ },
+ {
+  "id": "GL.alert",
+  "group": "분류",
+  "label": "스킬 글리프 「리스크 관리」(경고 삼각형)",
+  "needsPick": true,
+  "keys": [
+   "GL.alert"
+  ],
+  "uses": [
+   {
+    "line": 434,
+    "context": "SKX 스킬 「리스크 관리」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 406,
+    "name": "GL.alert",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M12 3 2 20h20z\"/><path d=\"M12 10v4M12 17h.01\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "AlertTriangle",
+  "hdsKebab": "alert-triangle",
+  "alts": [
+   "AlertTriangle",
+   "AlertCircle",
+   "AlertOctagon",
+   "AlertHexagon"
+  ],
+  "altsKebab": [
+   "alert-triangle",
+   "alert-circle",
+   "alert-octagon",
+   "alert-hexagon"
+  ],
+  "note": "기능 OD_WARN과 같은 HDS"
+ },
+ {
+  "id": "GL.map",
+  "group": "분류",
+  "label": "스킬 글리프 「로드맵 수립」(접힌 지도)",
+  "needsPick": true,
+  "keys": [
+   "GL.map"
+  ],
+  "uses": [
+   {
+    "line": 434,
+    "context": "SKX 스킬 「로드맵 수립」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 406,
+    "name": "GL.map",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Map01",
+  "hdsKebab": "map-01",
+  "alts": [
+   "Map01",
+   "Map02",
+   "Route",
+   "Flag05"
+  ],
+  "altsKebab": [
+   "map-01",
+   "map-02",
+   "route",
+   "flag-05"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.usersearch",
+  "group": "분류",
+  "label": "스킬 글리프 「UX 리서치」(사람 + 돋보기)",
+  "needsPick": true,
+  "keys": [
+   "GL.usersearch"
+  ],
+  "uses": [
+   {
+    "line": 435,
+    "context": "SKX 스킬 「UX 리서치」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 407,
+    "name": "GL.usersearch",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"10\" cy=\"8\" r=\"3.5\"/><path d=\"M3.5 20a6.5 6.5 0 0 1 9.5-5.8\"/><circle cx=\"17\" cy=\"16\" r=\"3\"/><path d=\"m19.2 18.2 2.3 2.3\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "SearchRefraction",
+  "hdsKebab": "search-refraction",
+  "alts": [
+   "SearchRefraction",
+   "User01",
+   "UserCheck01",
+   "FaceSmile"
+  ],
+  "altsKebab": [
+   "search-refraction",
+   "user-01",
+   "user-check-01",
+   "face-smile"
+  ],
+  "note": "사람 + 돋보기 아이콘 없음"
+ },
+ {
+  "id": "GL.layout",
+  "group": "분류",
+  "label": "스킬 글리프 「UI 디자인」(화면 틀(머리 + 옆칸))",
+  "needsPick": true,
+  "keys": [
+   "GL.layout"
+  ],
+  "uses": [
+   {
+    "line": 435,
+    "context": "SKX 스킬 「UI 디자인」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 407,
+    "name": "GL.layout",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9h18M9 9v11\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "LayoutAlt01",
+  "hdsKebab": "layout-alt-01",
+  "alts": [
+   "LayoutAlt01",
+   "LayoutAlt02",
+   "LayoutLeft",
+   "Browser"
+  ],
+  "altsKebab": [
+   "layout-alt-01",
+   "layout-alt-02",
+   "layout-left",
+   "browser"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.brush",
+  "group": "분류",
+  "label": "스킬 글리프 「브랜드 디자인」(붓)",
+  "needsPick": true,
+  "keys": [
+   "GL.brush"
+  ],
+  "uses": [
+   {
+    "line": 435,
+    "context": "SKX 스킬 「브랜드 디자인」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 408,
+    "name": "GL.brush",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M14 4l6 6-8.5 8.5a3 3 0 0 1-2 .9L5 20l.6-4.5a3 3 0 0 1 .9-2z\"/><path d=\"m12.5 5.5 6 6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Brush01",
+  "hdsKebab": "brush-01",
+  "alts": [
+   "Brush01",
+   "PaintPour",
+   "Palette",
+   "PenTool01"
+  ],
+  "altsKebab": [
+   "brush-01",
+   "paint-pour",
+   "palette",
+   "pen-tool-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.play",
+  "group": "분류",
+  "label": "스킬 글리프 「모션 그래픽」(네모 + 재생)",
+  "needsPick": true,
+  "keys": [
+   "GL.play"
+  ],
+  "uses": [
+   {
+    "line": 435,
+    "context": "SKX 스킬 「모션 그래픽」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 408,
+    "name": "GL.play",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m10 9 5 3-5 3z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "PlaySquare",
+  "hdsKebab": "play-square",
+  "alts": [
+   "PlaySquare",
+   "Youtube",
+   "Film02",
+   "Clapperboard"
+  ],
+  "altsKebab": [
+   "play-square",
+   "youtube",
+   "film-02",
+   "clapperboard"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.comps",
+  "group": "분류",
+  "label": "스킬 글리프 「디자인 시스템」(마름모 넷(컴포넌트))",
+  "needsPick": true,
+  "keys": [
+   "GL.comps"
+  ],
+  "uses": [
+   {
+    "line": 435,
+    "context": "SKX 스킬 「디자인 시스템」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 409,
+    "name": "GL.comps",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"m12 2 4 4-4 4-4-4zM6 8l4 4-4 4-4-4zM18 8l4 4-4 4-4-4zM12 14l4 4-4 4-4-4z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "PuzzlePiece01",
+  "hdsKebab": "puzzle-piece-01",
+  "alts": [
+   "PuzzlePiece01",
+   "Cube01",
+   "LayoutGrid02",
+   "Figma"
+  ],
+  "altsKebab": [
+   "puzzle-piece-01",
+   "cube-01",
+   "layout-grid-02",
+   "figma"
+  ],
+  "note": "컴포넌트 아이콘 없음(Figma는 브랜드 로고)"
+ },
+ {
+  "id": "GL.funnel",
+  "group": "분류",
+  "label": "스킬 글리프 「퍼포먼스 마케팅」(깔때기)",
+  "needsPick": true,
+  "keys": [
+   "GL.funnel"
+  ],
+  "uses": [
+   {
+    "line": 436,
+    "context": "SKX 스킬 「퍼포먼스 마케팅」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 409,
+    "name": "GL.funnel",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M3 4h18l-7 8v7l-4 2v-9z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "FilterFunnel01",
+  "hdsKebab": "filter-funnel-01",
+  "alts": [
+   "FilterFunnel01",
+   "FilterFunnel02",
+   "TrendUp01",
+   "BarChartSquareUp"
+  ],
+  "altsKebab": [
+   "filter-funnel-01",
+   "filter-funnel-02",
+   "trend-up-01",
+   "bar-chart-square-up"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.heart",
+  "group": "분류",
+  "label": "스킬 글리프 「CRM 마케팅」(하트)",
+  "needsPick": true,
+  "keys": [
+   "GL.heart"
+  ],
+  "uses": [
+   {
+    "line": 436,
+    "context": "SKX 스킬 「CRM 마케팅」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 410,
+    "name": "GL.heart",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M20.5 8.5A4.5 4.5 0 0 0 12 6a4.5 4.5 0 0 0-8.5 2.5C3.5 14 12 20 12 20s8.5-6 8.5-11.5z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Heart",
+  "hdsKebab": "heart",
+  "alts": [
+   "Heart",
+   "HeartRounded",
+   "HeartHand",
+   "Hearts"
+  ],
+  "altsKebab": [
+   "heart",
+   "heart-rounded",
+   "heart-hand",
+   "hearts"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.building",
+  "group": "분류",
+  "label": "스킬 글리프 「B2B 영업」(건물(높은 동 + 낮은 동))",
+  "needsPick": true,
+  "keys": [
+   "GL.building"
+  ],
+  "uses": [
+   {
+    "line": 436,
+    "context": "SKX 스킬 「B2B 영업」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 410,
+    "name": "GL.building",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M4 21V5l8-2v18M12 9h8v12M3 21h18M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Building05",
+  "hdsKebab": "building-05",
+  "alts": [
+   "Building05",
+   "Building07",
+   "Building01",
+   "Briefcase01"
+  ],
+  "altsKebab": [
+   "building-05",
+   "building-07",
+   "building-01",
+   "briefcase-01"
+  ],
+  "note": "기능 biz와 같은 Building05가 겹침"
+ },
+ {
+  "id": "GL.rocket",
+  "group": "분류",
+  "label": "스킬 글리프 「그로스 해킹」(로켓)",
+  "needsPick": true,
+  "keys": [
+   "GL.rocket"
+  ],
+  "uses": [
+   {
+    "line": 436,
+    "context": "SKX 스킬 「그로스 해킹」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 411,
+    "name": "GL.rocket",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2\"/><path d=\"M9 15 6 12l1.5-4.5L16 3h5v5l-4.5 8.5L12 18z\"/><circle cx=\"15\" cy=\"9\" r=\"1.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Rocket01",
+  "hdsKebab": "rocket-01",
+  "alts": [
+   "Rocket01",
+   "Rocket02",
+   "TrendUp01",
+   "Zap"
+  ],
+  "altsKebab": [
+   "rocket-01",
+   "rocket-02",
+   "trend-up-01",
+   "zap"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.segments",
+  "group": "분류",
+  "label": "스킬 글리프 「시장 세분화」(세 조각 원 그래프)",
+  "needsPick": true,
+  "keys": [
+   "GL.segments"
+  ],
+  "uses": [
+   {
+    "line": 436,
+    "context": "SKX 스킬 「시장 세분화」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 411,
+    "name": "GL.segments",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3v9l7.8 4.5M12 12 4.2 16.5\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "PieChart03",
+  "hdsKebab": "pie-chart-03",
+  "alts": [
+   "PieChart03",
+   "PieChart01",
+   "PieChart04",
+   "Target01"
+  ],
+  "altsKebab": [
+   "pie-chart-03",
+   "pie-chart-01",
+   "pie-chart-04",
+   "target-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.mega",
+  "group": "분류",
+  "label": "스킬 글리프 「광고 기획」(확성기)",
+  "needsPick": true,
+  "keys": [
+   "GL.mega"
+  ],
+  "uses": [
+   {
+    "line": 436,
+    "context": "SKX 스킬 「광고 기획」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 412,
+    "name": "GL.mega",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M3 10v4h3l7 4V6L6 10z\"/><path d=\"M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Announcement01",
+  "hdsKebab": "announcement-01",
+  "alts": [
+   "Announcement01",
+   "Announcement02",
+   "Announcement03",
+   "VolumeMax"
+  ],
+  "altsKebab": [
+   "announcement-01",
+   "announcement-02",
+   "announcement-03",
+   "volume-max"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.news",
+  "group": "분류",
+  "label": "스킬 글리프 「콘텐츠 전략」(신문)",
+  "needsPick": true,
+  "keys": [
+   "GL.news"
+  ],
+  "uses": [
+   {
+    "line": 436,
+    "context": "SKX 스킬 「콘텐츠 전략」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 412,
+    "name": "GL.news",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 8h10M7 12h4M7 16h4M14 12h3v4h-3z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "LayoutAlt04",
+  "hdsKebab": "layout-alt-04",
+  "alts": [
+   "LayoutAlt04",
+   "File02",
+   "Browser",
+   "NotificationText"
+  ],
+  "altsKebab": [
+   "layout-alt-04",
+   "file-02",
+   "browser",
+   "notification-text"
+  ],
+  "note": "신문 아이콘 없음"
+ },
+ {
+  "id": "GL.headset",
+  "group": "분류",
+  "label": "스킬 글리프 「고객 응대」(헤드셋)",
+  "needsPick": true,
+  "keys": [
+   "GL.headset"
+  ],
+  "uses": [
+   {
+    "line": 437,
+    "context": "SKX 스킬 「고객 응대」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 413,
+    "name": "GL.headset",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M4 14v-2a8 8 0 0 1 16 0v2\"/><rect x=\"3\" y=\"13\" width=\"4\" height=\"6\" rx=\"1.5\"/><rect x=\"17\" y=\"13\" width=\"4\" height=\"6\" rx=\"1.5\"/><path d=\"M19 19a3 3 0 0 1-3 3h-2\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Headphones02",
+  "hdsKebab": "headphones-02",
+  "alts": [
+   "Headphones02",
+   "Headphones01",
+   "PhoneCall01",
+   "MessageSmileSquare"
+  ],
+  "altsKebab": [
+   "headphones-02",
+   "headphones-01",
+   "phone-call-01",
+   "message-smile-square"
+  ],
+  "note": "기능 cs와 같은 고민(마이크 헤드셋 없음)"
+ },
+ {
+  "id": "GL.inbox",
+  "group": "분류",
+  "label": "스킬 글리프 「VOC 분석」(받은 편지함)",
+  "needsPick": true,
+  "keys": [
+   "GL.inbox"
+  ],
+  "uses": [
+   {
+    "line": 437,
+    "context": "SKX 스킬 「VOC 분석」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 413,
+    "name": "GL.inbox",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M3 13h5l2 3h4l2-3h5\"/><path d=\"M5 5h14l2 8v6H3v-6z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Inbox01",
+  "hdsKebab": "inbox-01",
+  "alts": [
+   "Inbox01",
+   "Inbox02",
+   "MessageAlertSquare",
+   "Annotation"
+  ],
+  "altsKebab": [
+   "inbox-01",
+   "inbox-02",
+   "message-alert-square",
+   "annotation"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.flow",
+  "group": "분류",
+  "label": "스킬 글리프 「CS 프로세스 설계」(네모 → 네모 흐름)",
+  "needsPick": true,
+  "keys": [
+   "GL.flow"
+  ],
+  "uses": [
+   {
+    "line": 437,
+    "context": "SKX 스킬 「CS 프로세스 설계」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 414,
+    "name": "GL.flow",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"3\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"15\" y=\"15\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M6 9v3a3 3 0 0 0 3 3h6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Dataflow03",
+  "hdsKebab": "dataflow-03",
+  "alts": [
+   "Dataflow03",
+   "Dataflow02",
+   "Dataflow04",
+   "GitBranch02"
+  ],
+  "altsKebab": [
+   "dataflow-03",
+   "dataflow-02",
+   "dataflow-04",
+   "git-branch-02"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.trend",
+  "group": "분류",
+  "label": "스킬 글리프 「수요 예측」(오르는 추세선)",
+  "needsPick": true,
+  "keys": [
+   "GL.trend"
+  ],
+  "uses": [
+   {
+    "line": 438,
+    "context": "SKX 스킬 「수요 예측」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 414,
+    "name": "GL.trend",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M15 7h6v6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "TrendUp01",
+  "hdsKebab": "trend-up-01",
+  "alts": [
+   "TrendUp01",
+   "LineChartUp02",
+   "TrendUp02",
+   "LineChartUp01"
+  ],
+  "altsKebab": [
+   "trend-up-01",
+   "line-chart-up-02",
+   "trend-up-02",
+   "line-chart-up-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.box",
+  "group": "분류",
+  "label": "스킬 글리프 「재고 관리」(상자(입체))",
+  "needsPick": true,
+  "keys": [
+   "GL.box"
+  ],
+  "uses": [
+   {
+    "line": 438,
+    "context": "SKX 스킬 「재고 관리」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 415,
+    "name": "GL.box",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"m12 3 9 5v8l-9 5-9-5V8z\"/><path d=\"m3 8 9 5 9-5M12 13v8\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Package",
+  "hdsKebab": "package",
+  "alts": [
+   "Package",
+   "Cube01",
+   "Box",
+   "PackageCheck"
+  ],
+  "altsKebab": [
+   "package",
+   "cube-01",
+   "box",
+   "package-check"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.cart",
+  "group": "분류",
+  "label": "스킬 글리프 「구매 협상」(장바구니)",
+  "needsPick": true,
+  "keys": [
+   "GL.cart"
+  ],
+  "uses": [
+   {
+    "line": 438,
+    "context": "SKX 스킬 「구매 협상」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 415,
+    "name": "GL.cart",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"9\" cy=\"20\" r=\"1.5\"/><circle cx=\"18\" cy=\"20\" r=\"1.5\"/><path d=\"M2 3h3l2.5 12h11L21 7H6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "ShoppingCart01",
+  "hdsKebab": "shopping-cart-01",
+  "alts": [
+   "ShoppingCart01",
+   "ShoppingCart02",
+   "ShoppingCart03",
+   "ShoppingBag01"
+  ],
+  "altsKebab": [
+   "shopping-cart-01",
+   "shopping-cart-02",
+   "shopping-cart-03",
+   "shopping-bag-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.edit",
+  "group": "분류",
+  "label": "스킬 글리프 「콘텐츠 기획」(밑줄 + 연필)",
+  "needsPick": true,
+  "keys": [
+   "GL.edit"
+  ],
+  "uses": [
+   {
+    "line": 439,
+    "context": "SKX 스킬 「콘텐츠 기획」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 416,
+    "name": "GL.edit",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M4 20h16\"/><path d=\"m14 4 4 4-9 9H5v-4z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "PencilLine",
+  "hdsKebab": "pencil-line",
+  "alts": [
+   "PencilLine",
+   "Edit03",
+   "Edit04",
+   "Edit05"
+  ],
+  "altsKebab": [
+   "pencil-line",
+   "edit-03",
+   "edit-04",
+   "edit-05"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.scissors",
+  "group": "분류",
+  "label": "스킬 글리프 「영상 편집」(가위)",
+  "needsPick": true,
+  "keys": [
+   "GL.scissors"
+  ],
+  "uses": [
+   {
+    "line": 439,
+    "context": "SKX 스킬 「영상 편집」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 416,
+    "name": "GL.scissors",
+    "size": 24
+   }
+  ],
+  "current": "<circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M8.5 7.5 20 18M8.5 16.5 20 6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Scissors01",
+  "hdsKebab": "scissors-01",
+  "alts": [
+   "Scissors01",
+   "Scissors02",
+   "ScissorsCut01",
+   "Film01"
+  ],
+  "altsKebab": [
+   "scissors-01",
+   "scissors-02",
+   "scissors-cut-01",
+   "film-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.type",
+  "group": "분류",
+  "label": "스킬 글리프 「카피라이팅」(글자 T)",
+  "needsPick": true,
+  "keys": [
+   "GL.type"
+  ],
+  "uses": [
+   {
+    "line": 439,
+    "context": "SKX 스킬 「카피라이팅」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 417,
+    "name": "GL.type",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M4 7V5h16v2M12 5v14M9 19h6\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Type01",
+  "hdsKebab": "type-01",
+  "alts": [
+   "Type01",
+   "Type02",
+   "TypeSquare",
+   "Heading01"
+  ],
+  "altsKebab": [
+   "type-01",
+   "type-02",
+   "type-square",
+   "heading-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.table",
+  "group": "분류",
+  "label": "스킬 글리프 「교수 설계」(표)",
+  "needsPick": true,
+  "keys": [
+   "GL.table"
+  ],
+  "uses": [
+   {
+    "line": 440,
+    "context": "SKX 스킬 「교수 설계」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 417,
+    "name": "GL.table",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18M9 21V9M13 13h4M13 17h4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Table",
+  "hdsKebab": "table",
+  "alts": [
+   "Table",
+   "LayoutGrid02",
+   "Rows01",
+   "Columns01"
+  ],
+  "altsKebab": [
+   "table",
+   "layout-grid-02",
+   "rows-01",
+   "columns-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.monitor",
+  "group": "분류",
+  "label": "스킬 글리프 「이러닝 콘텐츠 개발」(모니터 + 재생)",
+  "needsPick": true,
+  "keys": [
+   "GL.monitor"
+  ],
+  "uses": [
+   {
+    "line": 440,
+    "context": "SKX 스킬 「이러닝 콘텐츠 개발」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 418,
+    "name": "GL.monitor",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/><path d=\"m10.5 8 4 2-4 2z\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Monitor01",
+  "hdsKebab": "monitor-01",
+  "alts": [
+   "Monitor01",
+   "PlaySquare",
+   "Tv03",
+   "Laptop01"
+  ],
+  "altsKebab": [
+   "monitor-01",
+   "play-square",
+   "tv-03",
+   "laptop-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.mic",
+  "group": "분류",
+  "label": "스킬 글리프 「강의 스킬」(마이크)",
+  "needsPick": true,
+  "keys": [
+   "GL.mic"
+  ],
+  "uses": [
+   {
+    "line": 440,
+    "context": "SKX 스킬 「강의 스킬」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 418,
+    "name": "GL.mic",
+    "size": 24
+   }
+  ],
+  "current": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Microphone01",
+  "hdsKebab": "microphone-01",
+  "alts": [
+   "Microphone01",
+   "Microphone02",
+   "Podcast",
+   "Announcement01"
+  ],
+  "altsKebab": [
+   "microphone-01",
+   "microphone-02",
+   "podcast",
+   "announcement-01"
+  ],
+  "note": ""
+ },
+ {
+  "id": "GL.steth",
+  "group": "분류",
+  "label": "스킬 글리프 「헬스케어 서비스 기획」(청진기)",
+  "needsPick": true,
+  "keys": [
+   "GL.steth"
+  ],
+  "uses": [
+   {
+    "line": 441,
+    "context": "SKX 스킬 「헬스케어 서비스 기획」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 419,
+    "name": "GL.steth",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M5 3v6a5 5 0 0 0 10 0V3\"/><path d=\"M10 14v2a5 5 0 0 0 10 0v-2\"/><circle cx=\"20\" cy=\"12\" r=\"2\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "MedicalCircle",
+  "hdsKebab": "medical-circle",
+  "alts": [
+   "MedicalCircle",
+   "MedicalCross",
+   "ActivityHeart",
+   "HeartHand"
+  ],
+  "altsKebab": [
+   "medical-circle",
+   "medical-cross",
+   "activity-heart",
+   "heart-hand"
+  ],
+  "note": "청진기 아이콘 없음"
+ },
+ {
+  "id": "GL.activity",
+  "group": "분류",
+  "label": "스킬 글리프 「의료 데이터 이해」(맥박선)",
+  "needsPick": true,
+  "keys": [
+   "GL.activity"
+  ],
+  "uses": [
+   {
+    "line": 441,
+    "context": "SKX 스킬 「의료 데이터 이해」(데이터만 · 화면에 안 그림)",
+    "size": 24,
+    "hdsSize": 24,
+    "dataOnly": true
+   }
+  ],
+  "defs": [
+   {
+    "line": 419,
+    "name": "GL.activity",
+    "size": 24
+   }
+  ],
+  "current": "<path d=\"M3 12h4l3-8 4 16 3-8h4\"/>",
+  "viewBox": "0 0 24 24",
+  "mainSize": 24,
+  "hdsSize": 24,
+  "strokes": [
+   {
+    "from": 1.8,
+    "grid24": 1.8,
+    "to": 2
+   }
+  ],
+  "hds": "Activity",
+  "hdsKebab": "activity",
+  "alts": [
+   "Activity",
+   "ActivityHeart",
+   "LineChartUp01",
+   "HeartRounded"
+  ],
+  "altsKebab": [
+   "activity",
+   "activity-heart",
+   "line-chart-up-01",
+   "heart-rounded"
+  ],
+  "note": ""
+ }
+]
