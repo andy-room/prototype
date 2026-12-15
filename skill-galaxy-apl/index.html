@@ -1325,28 +1325,9 @@ function action(label){
 
 /* ---------- nudge ---------- */
 function hideNudge(){$('nudge').classList.remove('show')}
-function checkNudge(){
-  if(S.noNudge)return;
-  const mv=S.log.filter(x=>!x.act).map(x=>x.id);const m=mv.length;
-  if(m-S.nudgeAt<3)return;
-  const l4=mv.slice(-4);
-  if(l4.length===4&&l4[0]===l4[2]&&l4[1]===l4[3]&&l4[0]!==l4[1]){
-    const a=byId.get(l4[0]),b=byId.get(l4[1]);
-    const best=NODES.filter(n=>n.d==='content'&&n.id!==a.id&&n.id!==b.id).map(n=>({n,s:rel(a,n)+rel(b,n)})).sort((x,y)=>y.s-x.s)[0];
-    showNudge('같은 두 곳을 오가고 있어요',`두 곳을 함께 다루는 콘텐츠로 이어가 보세요. ${best.n.name}`,'이 콘텐츠로 이동',()=>go(best.n.id,'추천'));
-    S.nudgeAt=m;return;
-  }
-  if(m-S.actionAt>=7){
-    const cnt={};mv.forEach(id=>{if(byId.get(id).d==='skill')cnt[id]=(cnt[id]||0)+1});
-    let top=Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x])[0];
-    if(!top)top=(neighbors(S.center,'skill')[0]||{n:{id:S.root}}).n.id;
-    const sk=byId.get(top);
-    showNudge(`${m}곳을 둘러봤어요`,`가장 자주 지나간 스킬은 ${j(sk.name,'이에요','예요')}. 이 스킬을 배울 수 있는 콘텐츠부터 볼까요?`,'콘텐츠 보기',()=>{
-      if(S.center!==sk.id)go(sk.id,'추천');S.tab='content';S.tabFor=sk.id;renderPanel();openSheet(true);S.actionAt=moves();
-    });
-    S.nudgeAt=m;
-  }
-}
+/* 2026-12-15(사용자 지정 「이건 나오지 않게」): 탐색 중 왼쪽 위에 뜨던 안내 상자(nudge) 끔 — 「같은 두 곳을 오가고 있어요」(두 노드를 번갈아 오가면 · 두 곳을 함께 다루는 콘텐츠로 이동)와
+   같은 자리 · 같은 모양으로 이어 뜨는 「N곳을 둘러봤어요」(7곳 넘게 둘러보면 · 가장 자주 지나간 스킬의 콘텐츠 보기) 둘 다. 되살리려면 커밋 a5101a5의 checkNudge를 쓴다 */
+function checkNudge(){}
 function showNudge(title,body,btn,fn){
   const el=$('nudge');
   el.innerHTML=`<b>${esc(title)}</b><p>${esc(body)}</p><div class="row"><button class="btn primary" id="nGo">${btn}</button><button class="btn soft" id="nNo">계속 둘러볼게요</button></div><button class="linkbtn nmute" id="nMute">다시 보지 않기</button>`;

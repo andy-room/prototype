@@ -1915,7 +1915,7 @@ addEventListener('resize', () => { if (vp() !== wasVp) { wasVp = vp(); wasWide =
 /* ---------- 스킬 갤럭시(iframe) — skill-galaxy-apl/index.html#me 를 그대로 넣고, 갤럭시 패널의 변화를 대시보드로 받아 온다 ----------
    2026-12-14(사용자 지정): V5 전용 새 갤럭시 폴더 skill-galaxy-apl(= skill-galaxy-v2 복사본, APL 데모 기준으로 바꿔 갈 곳)을 쓴다.
    skill-galaxy-v2는 V3 · V4 · v5-backup이 계속 쓰므로 그대로 둔다(= 지금 갤럭시 백업). 저장 키도 나눔(skill-galaxy-apl-*) */
-const GX_SRC = '../../skill-galaxy-apl/index.html?v=13#me', GX_SKEY = 'skill-galaxy-apl-settings-v1';
+const GX_SRC = '../../skill-galaxy-apl/index.html?v=14#me', GX_SKEY = 'skill-galaxy-apl-settings-v1';
 const GX = { cur: null, me: null };
 try { Object.assign(GX, JSON.parse(localStorage.getItem('hu-v5-gx') || '{}')); } catch (e) {}
 let gxMode = null;
@@ -3148,7 +3148,7 @@ const LG_MEMBERS = ['kim.hunet@example.com', 'hana.lee@example.com', 'hunet1234'
 /* 휴넷 아이디 전환(「HU 회원 전환 플로우」 5402362238) 동작 메모(화면에는 안 보임): 기존 아이디 → 이름 · 가입할 때 등록한 이메일.
    hunet5678의 이메일은 이미 HU 계정이 있어 쓸 수 없음(used — 정책 T-07), 표에 없는 아이디는 hunet1234 값을 씀 */
 const LG_LEGACY = { hunet1234: { name: '김휴넷', mail: 'kimhunet90@example.com' }, hunet5678: { name: '이하나', mail: 'hana.lee@example.com', used: true } };
-const LG_AGREE = [['req', '휴넷 유니버시티 이용약관'], ['req', '개인정보 수집 · 이용 동의'], ['req', '만 14세 이상이에요'], ['opt', '마케팅 정보 수신 동의(이메일 · 문자)']];
+const LG_AGREE = [['req', '휴넷 유니버시티 이용약관'], ['req', '개인정보 수집 · 이용 동의'], ['req', '만 14세 이상이에요'], ['opt', '마케팅 정보 수신 동의(이메일)']];   // 2026-12-15(기획 댓글): HU는 문자 발송 채널이 없어 「문자」 뺌 — 가입 · SNS 가입 · 전환 약관 공통
 /* 약관 보기(동의 단계 항목 오른쪽 ›): 필터 창과 같은 틀(.flt-ov · .flt — PC 가운데 창, 모바일 아래에서 올라오는 시트) + 약관 본문(더미 문구).
    아래 [동의하기] = 그 항목을 체크하고 닫음(이미 체크했으면 [확인]). 닫기 · 바깥 · Esc는 체크를 바꾸지 않음. 문서가 없는 '만 14세 이상'에는 › 없음 */
 const LG_DOC_DATE = '2026년 12월 1일';
@@ -3172,11 +3172,11 @@ const LG_DOC = {
       <tr><td>접속 기록, 기기 정보</td><td>부정 이용 방지, 서비스 안정성 확보</td><td>3개월</td></tr></tbody></table>`)
     + lgA('2. 보유 및 이용 기간', lgP('회사는 회원 탈퇴 시 개인정보를 지체 없이 파기합니다. 다만 관련 법령에 따라 보존해야 하는 정보는 그 법령에서 정한 기간 동안 보관합니다.'))
     + lgA('3. 동의를 거부할 권리', lgP('개인정보 수집 · 이용에 동의하지 않을 수 있습니다. 다만 필수 항목에 동의하지 않으면 회원가입을 할 수 없습니다.')),
-  '마케팅 정보 수신 동의(이메일 · 문자)':
+  '마케팅 정보 수신 동의(이메일)':
     lgP('회사는 아래 목적으로 광고성 정보를 보내기 위해 동의를 받습니다.')
     + lgA('1. 이용 목적', lgP('새 콘텐츠, 이벤트, 할인 혜택 안내와 회원에게 맞춘 학습 정보 제공'))
-    + lgA('2. 수집 항목', lgP('이메일, 휴대전화 번호'))
-    + lgA('3. 받는 방법', lgP('이메일, 문자(SMS · 알림톡)'))
+    + lgA('2. 수집 항목', lgP('이메일'))
+    + lgA('3. 받는 방법', lgP('이메일'))
     + lgA('4. 보유 기간', lgP('동의를 철회하거나 회원 탈퇴 시까지'))
     + `<p class="note">동의하지 않아도 서비스는 그대로 이용할 수 있어요. 동의한 뒤에도 설정의 알림 받기에서 언제든지 철회할 수 있어요.</p>`
 };
@@ -5131,7 +5131,7 @@ const MB_DOC = [
 ];
 function mbDoc(k) {
   const M = S.mb, mkt = k === 'mkt', i = +k, n = mkt ? '마케팅 정보 수신 동의' : MB_TERMS[i];
-  const body = mkt ? LG_DOC['마케팅 정보 수신 동의(이메일 · 문자)'] : MB_DOC[i] || LG_DOC['휴넷 유니버시티 이용약관'];
+  const body = mkt ? LG_DOC['마케팅 정보 수신 동의(이메일)'] : MB_DOC[i] || LG_DOC['휴넷 유니버시티 이용약관'];
   const o = document.createElement('div'); o.className = 'flt-ov';
   o.innerHTML = `<div class="flt lg-doc" role="dialog" aria-modal="true" aria-labelledby="mbDocT">
     <header class="flt-h"><b id="mbDocT">${n}</b><button type="button" class="flt-x" data-dclose aria-label="닫기">${I.x}</button></header>
