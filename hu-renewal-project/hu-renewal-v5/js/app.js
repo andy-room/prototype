@@ -66,7 +66,8 @@ const CAREERS = [
   ['콘텐츠 기획자', 'journalism writing marketing'], ['교육 기획자', 'edu writing hr'], ['사내 강사', 'edu collab writing'],
   ['헬스케어 기획자', 'health data strategy'], ['카피라이터', 'writing journalism marketing'],
 ].map(([k, t]) => { const tags = t.split(' '); return { k, tags, fam: TAG[tags[0]], pool: [...new Set(tags.flatMap((g, i) => i ? SK[g].slice(0, 4) : SK[g]))] }; });
-const careerOf = k => CAREERS.find(c => c.k === k);
+const GXC = new Map();   // 2026-12-15: 갤럭시에만 있는 커리어(GX_NEAR.career 왼쪽 이름) — 아래 GX_NEAR에서 채움, careerOf로만 찾음(커리어 목록에는 없음)
+const careerOf = k => CAREERS.find(c => c.k === k) || GXC.get(k);
 const SKILLS = Object.entries(SK).flatMap(([g, ks]) => ks.map(k => ({ k, g, fam: TAG[g] }))).filter((s, i, a) => a.findIndex(x => x.k === s.k) === i);
 const SKILLS_BASE = SKILLS.slice();   // 커리어·추천이 쓰는 기본 94개
 /* 32차: 스킬 목록 데이터 늘리기 — hu.dev.hunet.com/skills 1,257개(data/skills-ref.js)에서 기본에 없는 것을 덧붙임(한글명·영문명·아이콘·색·갈래) */
@@ -760,9 +761,8 @@ function gxStart(d, name, fallback) {
   if (!api) { S.gxFocus = { t: d === 'career' ? 'careers' : 'skills', a: name }; return; }   // 갤럭시를 불러오는 중 — 다 불러오면(gxBridge → gxResume) 다시. 예전 상세로 가지 않음
   if (document.getElementById('gxIntro')) { S.gxIntroDone = true; gxIntro(false); }   // 이용 안내 중에 골랐으면 안내를 닫고 바로
   gxGoalPick(false);
-  let nm = name, id = api.find(d, name);
+  let nm = name, id = api.find(d, name, true) || gxAddNode(api, d, name);   // 2026-12-15: 같은 이름 노드 → 없으면 그 이름 그대로 노드를 넣음(이름이 비슷한 · 가까운 다른 노드를 가운데에 두면 정보 패널과 이름이 달라짐)
   if (!id) { const near = Object.entries((GX_NEAR || {})[d] || {}).find(([, v]) => v === name); if (near) { id = api.find(d, near[0]); nm = near[0]; } }
-  if (!id) id = gxAddNode(api, d, name);   // 갤럭시에 없으면 그 이름 그대로 노드를 넣음(가장 가까운 다른 이름으로 바꾸지 않음)
   if (!id && d === 'career') { const c = careerOf(name); for (const k of c ? c.pool : []) { id = api.find('skill', k); if (id) { nm = k; break; } } }
   if (!id) { toast(`‘${name}’${josa(name, '은', '는')} 갤럭시에서 아직 찾을 수 없어요`); return; }
   gxBegin(id);
@@ -817,7 +817,7 @@ function gxFocusRun() {
   if (t !== 'c' || !META.has(a)) return true;
   const ex = ALL.find(x => x.cd === a), nm = ex ? ex.name : course(a).title, inf = info(a);
   const like = inf.sks.map(k => api.find('skill', k) || api.find('skill', GX_NEAR.skill[k] || '') || (Object.entries(GX_NEAR.skill).find(([, v]) => v === k) || [])[0] && api.find('skill', Object.entries(GX_NEAR.skill).find(([, v]) => v === k)[0])).filter(Boolean);
-  const id = api.find('content', nm) || api.add('content', nm, like, inf.mins);
+  const id = api.find('content', nm, true) || api.add('content', nm, like, inf.mins);
   if (id) gxBegin(id); else if (like[0]) { gxBegin(like[0]); toast(`이 강의의 스킬 ‘${inf.sks[0]}’${josa(inf.sks[0], '을', '를')} 갤럭시 가운데에 놓았어요`); }
   return true;
 }
@@ -1915,7 +1915,7 @@ addEventListener('resize', () => { if (vp() !== wasVp) { wasVp = vp(); wasWide =
 /* ---------- 스킬 갤럭시(iframe) — skill-galaxy-apl/index.html#me 를 그대로 넣고, 갤럭시 패널의 변화를 대시보드로 받아 온다 ----------
    2026-12-14(사용자 지정): V5 전용 새 갤럭시 폴더 skill-galaxy-apl(= skill-galaxy-v2 복사본, APL 데모 기준으로 바꿔 갈 곳)을 쓴다.
    skill-galaxy-v2는 V3 · V4 · v5-backup이 계속 쓰므로 그대로 둔다(= 지금 갤럭시 백업). 저장 키도 나눔(skill-galaxy-apl-*) */
-const GX_SRC = '../../skill-galaxy-apl/index.html?v=12#me', GX_SKEY = 'skill-galaxy-apl-settings-v1';
+const GX_SRC = '../../skill-galaxy-apl/index.html?v=13#me', GX_SKEY = 'skill-galaxy-apl-settings-v1';
 const GX = { cur: null, me: null };
 try { Object.assign(GX, JSON.parse(localStorage.getItem('hu-v5-gx') || '{}')); } catch (e) {}
 let gxMode = null;
@@ -2079,6 +2079,25 @@ const GX_NEAR = {
     'ChatGPT의 기본 개념 및 핵심 스킬': 'HLSP91588', 'Generative AI가 만드는 마케팅 대전환': 'HLAP12799', '기사 한 줄로 독자를 붙잡는 리드 쓰기': 'HLSP88032', '탐사보도는 어떻게 시작되는가': 'HLAP05017',
     '숫자로 말하는 기사, 데이터 저널리즘 입문': 'HLSP88953', '카메라 앞에서 전달력 높이기': 'HLSP58803', '보도자료, 기자가 읽게 쓰는 법': 'HLSP48568', '숏폼 영상 편집 실무': 'HLAP21005',
     '브랜드 스토리텔링의 기술': 'HLSP69677', '팩트체크 실전, 가짜뉴스 가려내기': 'HLSP59277', '인터뷰 질문 설계법': 'HLSP85294', '검색에 걸리는 글쓰기': 'HLAP00052' },
+};
+/* 2026-12-15(사용자 지정 「갤럭시 노드 이름과 정보 패널 이름이 다른 것 고치기」 — 예: 「SEO 글쓰기」를 누르면 「키워드 리서치」 패널이 열렸음).
+   스킬 · 커리어: 갤럭시에만 있는 이름(GX_NEAR 왼쪽)을 가장 가까운 V5 것으로 바꿔 열지 않고 그 이름 그대로 정보 패널을 연다.
+   갈래 · 아이콘 · 필요 스킬 같은 바탕만 가까운 것(gx)에서 빌리고, 스킬 · 커리어 목록에는 넣지 않는다(skillOf · careerOf로만 찾음) */
+Object.entries(GX_NEAR.skill).forEach(([k, v]) => { const s = skillOf(v); if (s && !SKMAP.has(k)) SKMAP.set(k, { k, g: s.g, fam: s.fam, gx: v }); });
+Object.entries(GX_NEAR.career).forEach(([k, v]) => { const c = careerOf(v); if (c && !careerOf(k)) GXC.set(k, { ...c, k, gx: v }); });
+/* 콘텐츠: 갤럭시 콘텐츠는 가정 데이터(샘플 20개 + 「{스킬} 실무 입문」 같은 확장)라 V5에 같은 이름 강의가 없어, 누르면 늘 다른 이름의 강의 패널이 열렸다.
+   → 갤럭시가 데이터를 만들 때(HU 안에 넣었을 때만) 이 함수로 이름을 받아, 누르면 열리는 실제 강의명으로 바꿔 둔다.
+   샘플 = 대응표(GX_NEAR.content)의 강의, 확장 = 그 스킬의 추천 강의 중 아직 쓰지 않은 것(한 강의가 두 노드에 겹치지 않게).
+   아티클 · 카드뉴스 · 프리미엄은 패널 제목이 강의명과 달라 빼고, 한 번 정한 이름은 갤럭시를 다시 불러도 같다 */
+const GXN = new Map(), GXN_USED = new Set(); let GXN_CD = null;   // GXN_CD = 강의명 → 첫 과정코드(gxTarget이 이름으로 찾는 것과 같은 강의인지)
+window.HU_GX_NAME = (d, name) => {
+  if (d !== 'content') return null;
+  if (GXN.has(name)) return GXN.get(name);
+  const ok = c => { const t = c && course(c.cd) && course(c.cd).title; return !!t && META.has(c.cd) && !pmOf(c.cd) && !['아티클', '카드뉴스'].includes(info(c.cd).type) && !GXN_USED.has(t) && (GXN_CD || (GXN_CD = ALL.reduce((m, x) => (m.has(x.name) || m.set(x.name, x.cd), m), new Map()))).get(t) === c.cd; };
+  const sk0 = name.replace(/사례로 배우는|실무 입문|한 번에 정리|체크리스트|실전 워크숍/g, '').trim(), cd0 = GX_NEAR.content[name];
+  const pick = [cd0 && { cd: cd0 }, ...skillContents(sk0, 80)].find(ok) || POOL.find(ok), v = pick ? course(pick.cd).title : null;   // 그 스킬 · 갈래 강의를 다 썼으면 아무 강의라도(이름이 패널과 같게)
+  GXN.set(name, v); if (v) GXN_USED.add(v);
+  return v;
 };
 function gxTarget(dom, name) {   // → { route, note }
   if (dom === 'skill') { const v = skillOf(name) ? name : GX_NEAR.skill[name]; if (v && skillOf(v)) return { route: 'skills/' + encodeURIComponent(v), note: v !== name ? `‘${name}’${josa(name, '과', '와')} 가장 가까운 ‘${v}’ 스킬을 보여 드려요` : '' }; }
@@ -4394,7 +4413,7 @@ const skHistAll = () => {
 const skHist = k => skHistAll().m.get(k) || [];
 function peekSkill(k) {
   const s = skillOf(k); if (!s) return '';
-  const hs = skHist(s.k), hsCd = new Set(hs.map(h => h.c.cd)), crs = CAREERS.filter(c => c.pool.includes(s.k)), cs = skillContents(s.k, 3 + hs.length).filter(c => !hsCd.has(c.cd)).slice(0, 3);
+  const hs = skHist(s.k), hsCd = new Set(hs.map(h => h.c.cd)), crs = CAREERS.filter(c => c.pool.includes(s.gx || s.k)), cs = skillContents(s.k, 3 + hs.length).filter(c => !hsCd.has(c.cd)).slice(0, 3);
   return `${pkTop({ ico: FI(s.g, 34), c: FAM_COLOR[s.g] || '#6B7280', name: s.k, sub: `스킬 · ${s.fam}`, save: 's:' + s.k, on: S.liked.has(s.k), lab: '관심 스킬',
       desc: `${s.k}${josa(s.k, '은', '는')} ${s.fam} 영역의 스킬이에요. 업무에서 쓰면 판단이 빨라지고, 팀과 결과를 맞추기 쉬워져요.`,
       stats: [['스킬 보유자', `${(hash(s.k) % 900 + 120).toLocaleString()}명`], ['연관 콘텐츠', `${countFor(s.k).toLocaleString()}개`]], extra: pkHidMark(s.k) })}
@@ -4626,10 +4645,10 @@ function mgxApply(f) {
   if (!d || !api || !api.mine) return;
   const near = k => { const r = (Object.entries(GX_NEAR.skill).find(([, v]) => v === k) || [])[0]; return api.find('skill', GX_NEAR.skill[k] || '') || (r ? api.find('skill', r) : null); };
   const { sk, cs } = mgxData(), ids = [];
-  sk.forEach(k => { const id = api.find('skill', k) || gxAddNode(api, 'skill', k) || near(k); if (id && !ids.includes(id)) ids.push(id); });
+  sk.forEach(k => { const id = api.find('skill', k, true) || gxAddNode(api, 'skill', k) || near(k); if (id && !ids.includes(id)) ids.push(id); });
   cs.forEach(cd => { const ex = ALL.find(x => x.cd === cd), nm = ex ? ex.name : course(cd).title, inf = info(cd);
     const like = [...new Set(inf.sks.map(k => api.find('skill', k) || near(k)).filter(Boolean))];
-    const id = api.find('content', nm) || (like.length ? api.add('content', nm, like, inf.mins) : null);
+    const id = api.find('content', nm, true) || (like.length ? api.add('content', nm, like, inf.mins) : null);
     if (id && !ids.includes(id)) ids.push(id); });
   const ok = () => f.isConnected && current[0] === 'mygalaxy' && gxMode === 'mine';
   const run = () => { if (ok()) try { api.mine(ids, () => {}); } catch (e) {} };

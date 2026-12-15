@@ -929,6 +929,8 @@ Object.assign(TAG,{problem:'문제해결',collab:'협업',work:'업무관리',se
     careers.forEach(nm=>NODES.push({id:'xc'+(++ci),d:'career',name:nm,en:'',tags:[tag,...cross],pop:8+H(nm)%90,min:0}));
   });
 })();
+/* HU V5 안에 넣었을 때(2026-12-15): 콘텐츠 노드 이름 = 누르면 HU 정보 패널에 열리는 실제 강의명(HU가 window.HU_GX_NAME으로 알려 줌 — 가정 데이터 이름 그대로면 패널과 이름이 달랐음). 갤럭시 단독 화면에서는 그대로 */
+try{const f=window.parent!==window&&window.parent.HU_GX_NAME;if(typeof f==='function')NODES.forEach(n=>{const v=f(n.d,n.name);if(v)n.name=v})}catch(e){}
 
 const byId=new Map(NODES.map(n=>[n.id,n]));
 function tintOf(id){const n=byId.get(id),[lo,hi]=range[n.d],t=hi>lo?(Math.sqrt(n.pop)-lo)/(hi-lo):.5;return Math.round(10+Math.pow(t,1.1)*90)+'%'}
@@ -2930,7 +2932,7 @@ window.HU_GX={
   current(){const st=W.steps[wIdx()];return st?st.id:null},
   live(on){HU_LIVE=!!on},   // 노드를 누르는 순간 오른쪽 패널도 그 노드로(실시간 연동)   // 지금 가운데(마지막으로 옮겨 간 · 펼친) 노드
   used(){if(!HUL)return 0;let d=0;for(const m of W.nodes.values())d=Math.max(d,HUdepth(m.id));return HUL.base+Math.max(0,d-1)},   // 지금까지 바깥으로 뻗은 단계(시작 스킬 단계 뺌)
-  find(d,name){const L=NODES.filter(n=>n.d===d);const x=L.find(n=>n.name===name)||L.find(n=>n.name.includes(name)||name.includes(n.name));return x?x.id:null},
+  find(d,name,ex){const L=NODES.filter(n=>n.d===d);const x=L.find(n=>n.name===name)||(!ex&&L.find(n=>n.name.includes(name)||name.includes(n.name)));return x?x.id:null},   // ex = 같은 이름만(2026-12-15 — 비슷한 이름 노드를 고르면 HU 정보 패널과 이름이 달라짐)
   has(id){return byId.has(id)},
   add(d,name,like,min){const ex=NODES.find(n=>n.d===d&&n.name===name);if(ex)return ex.id;const tags=[...new Set((like||[]).flatMap(i=>byId.has(i)?byId.get(i).tags:[]))];if(!tags.length)return null;const n={id:'hu'+NODES.length,d,name,en:'',tags,pop:60,min:min||0};NODES.push(n);byId.set(n.id,n);relCache.clear();return n.id},   // V3 강의를 갤럭시에 콘텐츠 노드로 넣는다(태그 = 그 강의 스킬들의 태그) — 정보 패널 '갤럭시에서 보기'
   start(id,o){if(!byId.has(id))return false;o=o||{};
