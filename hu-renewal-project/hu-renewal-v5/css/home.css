@@ -6952,6 +6952,17 @@ body.cnfs-on{overflow:hidden}
   body.gx-pk #pkDock .pk-grip span{width:40px;height:4px;border-radius:var(--radius-full);background:rgba(255,255,255,.28)}
   body.gx-pk #pkDock .peek .pk-h{touch-action:none}
   body.gx-pk #pkDock.sh-lo .pk-foot{display:none}   /* 맨 아래 자리 = 제목 줄까지만 보이므로 주 버튼은 숨김(중간 · 맨 위에서 보임) */
+  /* 2026-12-15(사용자 지정 「모바일에서 ‹ · X 두 버튼을 패널 밖 플로팅으로 — 콘텐츠 목록 모바일 위쪽에 떠 있는 버튼처럼, 그러면 제목이 위로 붙게 · 올리면 그 모양 그대로 따라 올라오고 맨 위에서는 위쪽 바를 가리지 않게 그 아래에서 멈춤」):
+     머리(.pk-h)를 패널 위 바깥(패널 위 끝 - 56px)에 띄우고, 버튼은 콘텐츠 목록 모바일 떠 있는 버튼과 같은 44 동그라미(다크 반투명 · 흐림 · 그림자). 머리 자리가 빠져 제목이 손잡이 바로 아래로.
+     맨 위 자리는 떠 있는 버튼까지 위쪽 바 아래 8px에서 멈춤(gxShHts hi), 닫힌 패널은 떠 있는 버튼까지 화면 밖으로 */
+  body.gx-pk #pkDock .peek{overflow:visible;transform:translateY(calc(100% + 72px))}
+  body.gx-pk #pkDock.peeking .peek{transform:none}
+  body.gx-pk #pkDock .peek .pk-h{position:absolute;left:0;right:0;top:-56px;z-index:2;min-height:0;height:44px;padding:0 var(--spacing-6);background:none!important;border:0!important;box-shadow:none!important;pointer-events:none}
+  body.gx-pk #pkDock .peek .pk-h>:not(.sp){pointer-events:auto}
+  body.gx-pk #pkDock .peek .pk-h :is(.pk-nav,.pk-gx){width:44px;height:44px;padding:0;gap:0;border:0;border-radius:50%;color:#fff;background:rgba(36,37,42,.72);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 1px 4px -1px rgba(0,0,0,.3),0 4px 12px -2px rgba(0,0,0,.45)}
+  body.gx-pk #pkDock .peek .pk-h :is(.pk-nav,.pk-gx):active{background:rgba(56,57,63,.82)}
+  body.gx-pk #pkDock .peek .pk-h :is(.pk-nav,.pk-gx) svg{width:20px;height:20px}
+  body.gx-pk #pkDock .peek .pk-h .pk-gx span{display:none}
   body.gx-pk.pk-open .scrim{opacity:0;pointer-events:none}   /* 2026-12-15(사용자 지정 「모바일 아래로 내려온 정보 패널을 라이트 정보 패널과 같게」): 갤럭시 안 패널 대신 V5 정보 패널(다크 아래 시트) — 어두운 막 없이 위로 갤럭시를 보며 노드를 누를 수 있게 */
   body.gx-pk #pkDock .peek{top:auto;bottom:0;height:var(--gxsh,40dvh)!important;max-height:none;transition:transform .38s cubic-bezier(.22,.9,.25,1),height .46s cubic-bezier(.3,1.32,.5,1);padding-top:0;border-radius:var(--radius-xl) var(--radius-xl) 0 0;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 -16px 40px -12px rgba(0,0,0,.6)}   /* 내용은 라이트 정보 패널과 같고, 갤럭시에서는 화면 전체가 아니라 아래 시트(라이트 모바일 패널은 화면 전체 — 갤럭시를 가리지 않게) */
   body.gx-page .gx-cold{display:flex;flex-direction:column;gap:var(--spacing-8);position:absolute;left:0;right:0;bottom:0;z-index:10;max-height:56%;overflow-y:auto;overscroll-behavior:contain;padding:var(--spacing-10) var(--spacing-8) calc(var(--spacing-12) + env(safe-area-inset-bottom,0px));background:#18181B;border-top:var(--border-1) solid rgba(255,255,255,.08);border-radius:var(--radius-xl) var(--radius-xl) 0 0;color:#fff;box-shadow:0 -16px 40px -12px rgba(0,0,0,.6);animation:giIn .35s ease both}   /* 로그인 전 '처음 오셨나요?'(PC 오른쪽 패널) = 모바일 아래 시트 — '나중에 고를게요' 뒤 빈 갤럭시만 남지 않게 */

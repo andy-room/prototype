@@ -893,15 +893,15 @@ function gxPkMirror(d, force) {   // 갤럭시 안 패널(지금 노드)이 바�
   if (force && vp() === 'mo') gxShSet('lo');   // 2026-12-15(사용자 지정): 모바일에서 노드를 누르면 바로 올라오지 않고 맨 아래 자리로
 }
 /* 2026-12-15(사용자 지정 「모바일 갤럭시 아래 정보 패널 — 위 가운데 손잡이(이전 버전에 있던 것), 누르면 맨 아래 · 중간 · 맨 위 세 자리로, 끌어 놓아도 그 자리에서 가까운 자리에 자석처럼 붙게 · 노드를 누르면 바로 올라오지 말고 맨 아래 자리로」)
-   자리 = 패널 높이(#pkDock의 --gxsh): 맨 아래 = 손잡이 · 머리 · 제목 줄까지(주 버튼 숨김), 중간 = 갤럭시 칸의 절반, 맨 위 = 위쪽 바 바로 아래(8px 띄움).
+   자리 = 패널 높이(#pkDock의 --gxsh): 맨 아래 = 손잡이 · 제목 한 줄까지(주 버튼 숨김), 중간 = 갤럭시 칸의 절반, 맨 위 = 패널 위에 떠 있는 ‹ · X까지 위쪽 바 아래 8px.
    손잡이를 누르면 아래 → 중간 → 위 → 아래. 손잡이 · 머리(버튼 말고)를 끌면 높이가 손가락을 따라오고, 놓으면 가장 가까운 자리로(빠르게 튕기면 그 방향 다음 자리) 살짝 넘쳤다 붙는다 */
 const GXSH = ['lo', 'mid', 'hi'];
 const gxShOn = () => vp() === 'mo' && document.body.classList.contains('gx-pk') && gxPkOpenNow();
 function gxShHts() {
   const pk = document.querySelector('#pkDock > .peek'), avail = innerHeight - ((document.querySelector('.top') || {}).offsetHeight || 56);
   let lo = 160;
-  if (pk) { const b = pk.querySelector('.pk-b'), e = pk.querySelector('.pk-b .pk-sub') || pk.querySelector('.pk-b .pk-t'); if (b && e) { const t = pk.getBoundingClientRect().top, bt = b.getBoundingClientRect().top; lo = Math.round(bt - t + e.getBoundingClientRect().bottom - bt + b.scrollTop + 18); } }
-  const hi = avail - 8, mid = Math.round(avail * .5); lo = Math.max(132, Math.min(lo, 220, mid - 48));
+  if (pk) { const b = pk.querySelector('.pk-b'), e = pk.querySelector('.pk-b .pk-t'); if (b && e) { const t = pk.getBoundingClientRect().top, bt = b.getBoundingClientRect().top; lo = Math.round(bt - t + e.getBoundingClientRect().bottom - bt + b.scrollTop + 14); } }   // 같은 날 「최소값 더 아래로」: 맨 아래 = 손잡이 · 제목 한 줄까지만
+  const hi = avail - 64, mid = Math.round(avail * .5); lo = Math.max(64, Math.min(lo, 200, mid - 48));   // 맨 위 = 패널 위에 떠 있는 ‹ · X(44 + 12)까지 위쪽 바 아래 8px에서 멈춤
   return { lo, mid, hi };
 }
 function gxShSet(pos) {
