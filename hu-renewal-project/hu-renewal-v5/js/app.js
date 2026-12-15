@@ -1865,7 +1865,7 @@ addEventListener('resize', () => { if (vp() !== wasVp) { wasVp = vp(); wasWide =
 /* ---------- 스킬 갤럭시(iframe) — skill-galaxy-apl/index.html#me 를 그대로 넣고, 갤럭시 패널의 변화를 대시보드로 받아 온다 ----------
    2026-12-14(사용자 지정): V5 전용 새 갤럭시 폴더 skill-galaxy-apl(= skill-galaxy-v2 복사본, APL 데모 기준으로 바꿔 갈 곳)을 쓴다.
    skill-galaxy-v2는 V3 · V4 · v5-backup이 계속 쓰므로 그대로 둔다(= 지금 갤럭시 백업). 저장 키도 나눔(skill-galaxy-apl-*) */
-const GX_SRC = '../../skill-galaxy-apl/index.html?v=2#me', GX_SKEY = 'skill-galaxy-apl-settings-v1';
+const GX_SRC = '../../skill-galaxy-apl/index.html?v=3#me', GX_SKEY = 'skill-galaxy-apl-settings-v1';
 const GX = { cur: null, me: null };
 try { Object.assign(GX, JSON.parse(localStorage.getItem('hu-v5-gx') || '{}')); } catch (e) {}
 let gxMode = null;
