@@ -1746,7 +1746,7 @@ function phReset(){
   const k=phK();
   PH.sim=d3.forceSimulation([]).velocityDecay(.28).alphaDecay(.0228).alphaMin(.002)
     .force('charge',d3.forceManyBody().strength(p=>p.off||!p.on?0:-175*k*k))
-    .force('link',d3.forceLink([]).id(p=>p.id).distance(l=>k*(96-42*l.s)).strength(l=>l.source.off||l.target.off||!l.source.on||!l.target.on?0:.55*l.s*(l.x?.3:1)*(PH.drag?1.6:1)))   // 끄는 동안은 1.6배 팽팽하게
+    .force('link',d3.forceLink([]).id(p=>p.id).distance(l=>k*(96-42*l.s)).strength(l=>l.source.off||l.target.off||!l.source.on||!l.target.on?0:.55*l.s*(PH.drag?1.6:1)))   // 끄는 동안은 1.6배 팽팽하게
     .force('pull',phPull).force('box',phBox)
     .on('tick',phTick).on('end',()=>{PH.sim.velocityDecay(.28).alphaDecay(.0228)}).stop();
 }
@@ -1830,23 +1830,9 @@ function phExpand(n,list,delay0,first){   // 2026-12-15(사용자 지정 「방�
   });
   if(intro){phIntro(n.id,ids,delay0);return ids.length}
   const end=now+delay0+(G-1)*GAP+640,np=n.ph;
-  if(np&&!np.pin&&np.on&&!np.off){np.fx=np.x;np.fy=np.y;np.hold=Math.max(np.hold||0,end)}
-  phCross(n,ids);   // 다 뻗을 때까지 누른 노드도 그 자리에 — 둘레로 고르게 뻗는 모양이 한쪽으로 쏠리지 않게
+  if(np&&!np.pin&&np.on&&!np.off){np.fx=np.x;np.fy=np.y;np.hold=Math.max(np.hold||0,end)}   // 다 뻗을 때까지 누른 노드도 그 자리에 — 둘레로 고르게 뻗는 모양이 한쪽으로 쏠리지 않게
   phForces();phSlow(end);phRun(.8);
   return ids.length;
-}
-const T10=new Map();function top10(a,d){const k=a+'|'+d;if(!T10.has(k))T10.set(k,new Set(neighbors(a,d).slice(0,10).map(x=>x.n.id)));return T10.get(k)}   // APL 연관 그래프 = 갈래마다 상위 10
-function phCross(n,ids){   // 2026-12-15(사용자 지정 「APL처럼 새 노드를 연관 있는 지난 노드와도 선으로」): 새 노드 ↔ 화면에 이미 있던 연관 노드(새 노드마다 2개까지), 누른 노드 ↔ 이미 있어서 새로 안 나온 연관 노드(4개까지)
-  const NEW=new Set(ids),old=[...W.nodes.values()].filter(m=>!NEW.has(m.id)&&byId.has(m.id)),add=[];
-  const near=(a,b)=>top10(a,byId.get(b).d).has(b)||top10(b,byId.get(a).d).has(a);
-  ids.forEach(x=>{const X=W.nodes.get(x);if(!X||!byId.has(x))return;
-    old.filter(m=>m.id!==n.id&&near(x,m.id)).map(m=>({m,s:rel(byId.get(x),byId.get(m.id))})).sort((p,q)=>q.s-p.s).slice(0,2)
-      .forEach(({m})=>add.push([m.id,x,(X.delay||performance.now())+640]))});
-  if(byId.has(n.id)){const ds=new Set(ids.map(x=>byId.get(x)&&byId.get(x).d));
-    old.filter(m=>m.id!==n.id&&m.id!==n.parent&&m.parent!==n.id&&ds.has(m.d)&&top10(n.id,m.d).has(m.id)).slice(0,4).forEach(m=>add.push([n.id,m.id,performance.now()+300]))}
-  let c=0;for(const [a,b,at] of add){const k=a<b?a+'|'+b:b+'|'+a;if(W.edges.has(k))continue;W.edges.set(k,{a,b,kind:'cross',at});
-    const A=W.nodes.get(a),B=W.nodes.get(b);if(PH.sim&&A&&B&&A.ph&&B.ph)PH.links.push({source:a,target:b,s:phScore(a,b),x:true});c++}
-  return c;
 }
 function phIntro(rootId,ids,delay0){   // 처음 열 때: 120틱 미리 계산 → 가운데에서 가까운 노드부터 2~3개씩 + 살짝 줌인
   const R=W.nodes.get(rootId);if(!R)return;
@@ -2819,16 +2805,7 @@ const SKY={cam:{x:0,y:0}};
     }else if(W.steps.length){
       const focus=W.focus,pathSet=W.pathSet||new Set();
       for(const e of W.edges.values()){
-        if(e.kind==='cross'){   // 지난 노드와의 연관선(APL) — 새 노드가 다 뻗은 뒤 0.4초에 걸쳐 흐리게 나타난다, 지금 노드에 닿으면 갈래 색
-          const A=W.nodes.get(e.a),B=W.nodes.get(e.b),ea=W.els.get(e.a),eb=W.els.get(e.b);if(!A||!B||!ea||!eb||A.bloom||B.bloom)continue;
-          if(ea.classList.contains('hid')||eb.classList.contains('hid'))continue;
-          const fi=e.at?Math.min(1,Math.max(0,(performance.now()-e.at)/400)):1;if(fi<=0)continue;
-          const RA=rectOf(ea,sr),RB=rectOf(eb,sr);if(!RA||!RB)continue;
-          const live=e.a===focus||e.b===focus,hv=W.hov&&(e.a===W.hov||e.b===W.hov);
-          const o=Math.max(.35,Math.min(A.o,B.o))*fi*(live||hv?.8:.42);if(o<.01)continue;
-          L.push({A:RA,B:RB,ra:RA.r,rb:RB.r,c:v2?((live||hv)?dc((e.a===focus||e.a===W.hov?B:A).d):K.b):(live?K.l:K.b),o,w:live||hv?1.6:(v2?1:1.1)});
-          continue;
-        }
+        if(e.kind==='cross')continue;
         const A=W.nodes.get(e.a),B=W.nodes.get(e.b),ea=W.els.get(e.a),eb=W.els.get(e.b);if(!A||!B||!ea||!eb)continue;
         if(ea.classList.contains('hid')||eb.classList.contains('hid'))continue;   // 돋보기로 가려진 노드의 선도 그린다(렌즈 안팎에서 나눠 그림)
         const child=B.parent===A.id?B:A,par=child===B?A:B,grow=!!child.bloom;
