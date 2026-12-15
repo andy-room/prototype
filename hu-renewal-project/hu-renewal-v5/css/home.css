@@ -259,7 +259,7 @@ body.dash-full .main{visibility:hidden;padding:0}
 .auth{min-height:calc(100vh - 68px - 96px);display:flex;align-items:center;justify-content:center;padding:var(--spacing-20) var(--spacing-8);background:var(--fill)}
 .ob{width:100%;max-width:560px;border-radius:var(--radius-xl);background:var(--bg-surface);box-shadow:0 0 0 var(--border-1) var(--line-layout),var(--shadow-lg);padding:var(--spacing-16)}
 .ob.center{text-align:center}
-.ob .mark{width:56px;height:56px;margin:0 auto var(--spacing-8);border-radius:var(--radius-lg);background:var(--ink-bg);color:var(--typography-white-100);font-family:var(--font-number);font-weight:var(--font-bold);display:flex;align-items:center;justify-content:center}
+.ob .mark{width:56px;height:56px;margin:0 auto var(--spacing-8);border-radius:var(--radius-lg);background:var(--ink-bg);color:var(--on-ink);font-family:var(--font-number);font-weight:var(--font-bold);display:flex;align-items:center;justify-content:center}
 .ob .step{font-size:var(--fs-s);font-weight:var(--font-bold);color:var(--ac-text);letter-spacing:var(--tracking-tight)}
 .ob h2{margin-top:var(--spacing-4);font-size:var(--fs-xl);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--trk-xl)}
 .ob .sub{margin-top:var(--spacing-4);font-size:var(--fs-m);line-height:var(--lh-body);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
@@ -274,10 +274,10 @@ body.dash-full .main{visibility:hidden;padding:0}
 .fld small{display:block;font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
 .fld input{width:100%;margin-top:var(--spacing-2);border:0;outline:none;font-size:var(--fs-m);font-weight:var(--font-medium);background:none;letter-spacing:var(--tracking-tight)}
 .chk{display:flex;align-items:center;gap:var(--spacing-4);margin-top:var(--spacing-6);font-size:var(--fs-s);text-align:left;letter-spacing:var(--tracking-tight)}
-.chk i{width:18px;height:18px;border-radius:var(--radius-xs);background:var(--ink-bg);color:var(--typography-white-100);font-style:normal;font-size:var(--fs-s);display:flex;align-items:center;justify-content:center;letter-spacing:var(--tracking-tight)}
+.chk i{width:18px;height:18px;border-radius:var(--radius-xs);background:var(--ink-bg);color:var(--on-ink);font-style:normal;font-size:var(--fs-s);display:flex;align-items:center;justify-content:center;letter-spacing:var(--tracking-tight)}
 .links{display:flex;justify-content:center;gap:var(--spacing-6);margin-top:var(--spacing-10);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
 .picked{display:flex;flex-wrap:wrap;gap:var(--spacing-4);min-height:56px;padding:var(--spacing-4);border-radius:var(--radius-md);background:var(--fill)}
-.picked .p{display:inline-flex;align-items:center;gap:var(--spacing-3);height:40px;padding:0 var(--spacing-6);border-radius:var(--radius-sm);background:var(--ac);color:var(--typography-white-100);font-size:var(--fs-m);font-weight:var(--font-medium);letter-spacing:var(--tracking-tight)}
+.picked .p{display:inline-flex;align-items:center;gap:var(--spacing-3);height:40px;padding:0 var(--spacing-6);border-radius:var(--radius-sm);background:var(--ac);color:var(--on-ac);font-size:var(--fs-m);font-weight:var(--font-medium);letter-spacing:var(--tracking-tight)}
 .picked .e{display:inline-flex;align-items:center;height:40px;padding:0 var(--spacing-6);border-radius:var(--radius-sm);box-shadow:inset 0 0 0 1.5px var(--line-layout);color:var(--typography-black-45);font-size:var(--fs-s);letter-spacing:var(--tracking-tight)}
 .picked .p button{color:var(--typography-white-80);display:flex}
 .hint{margin-top:var(--spacing-4);font-size:var(--fs-s);color:var(--typography-black-60);text-align:left;letter-spacing:var(--tracking-tight)}
@@ -294,7 +294,7 @@ body.dash-full .main{visibility:hidden;padding:0}
 .gs{display:flex;align-items:center;gap:var(--spacing-6);height:48px;padding:0 var(--spacing-8);border-radius:var(--radius-sm);box-shadow:inset 0 0 0 var(--border-1) var(--line-layout);font-size:var(--fs-m);text-align:left;letter-spacing:var(--tracking-tight)}
 .gs .ck{width:20px;height:20px;border-radius:var(--radius-xs);box-shadow:inset 0 0 0 1.5px var(--line-strong);display:flex;align-items:center;justify-content:center;flex:none;color:transparent;font-size:var(--fs-s);letter-spacing:var(--tracking-tight)}
 .gs.on{background:var(--ac-tint);box-shadow:inset 0 0 0 var(--border-1) var(--ac);font-weight:var(--font-medium)}
-.gs.on .ck{background:var(--ac);box-shadow:none;color:var(--typography-white-100)}
+.gs.on .ck{background:var(--ac);box-shadow:none;color:var(--on-ac)}
 .cnt{margin-top:var(--spacing-10);font-size:var(--fs-s);color:var(--typography-black-60);text-align:left;letter-spacing:var(--tracking-tight)}
 .ring{width:72px;height:72px;margin:0 auto var(--spacing-8);border-radius:var(--radius-full);background:conic-gradient(var(--ac) var(--p,30%),var(--bg-ghost) 0);display:flex;align-items:center;justify-content:center;transition:--p .3s}
 .ring::after{content:"";width:56px;height:56px;border-radius:var(--radius-full);background:var(--bg-surface)}
@@ -3991,6 +3991,10 @@ html[data-ac] .cvc:hover .mc-cvb{background:var(--ac);color:var(--on-ac)}
 /* 키 컬러(사용자 지정 2026-12-04) — 게이지(강의 진도 막대 · 목표 커리어 막대 · 정보 패널 포인트 막대)와 내 스킬 포인트는 기본(흑백) 톤에서도 파랑을 유지.
    기본 = 학습 현황 그래프와 같은 사이트 블루 #0066FF(글자 #0057DB), 레드 · 블루 · 보라 톤을 고르면 그 톤의 프라이머리 색 */
 :root{--key:#0066FF;--key-text:#0057DB}
+[data-theme='dark']{--key-text:var(--color-blue-500)}   /* 2026-12-15: 다크에서 키 글자(나의 포인트 · 주제 N 등) = HDS blue-500 #66A3FF — #0057DB는 어두운 바탕 위 대비 2.9라 안 읽혔음. 톤 글자도 같은 방식(아래 --ac-text) */
+html[data-ac=red][data-theme='dark']{--ac-text:var(--color-red-500)}
+html[data-ac=blue][data-theme='dark']{--ac-text:var(--color-blue-500)}
+html[data-ac=violet][data-theme='dark']{--ac-text:var(--color-violet-500)}
 html[data-ac]{--key:var(--ac);--key-text:var(--ac-text)}
 .lv-bar i,.prog i,.pk-gbar i{background:var(--key)}
 .pk-gl.pk-me,.pk-gr:has(.pk-me) b{color:var(--key-text)}
@@ -5284,8 +5288,8 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .lnb .ni{display:grid;place-items:center}
 /* ===== 다크 모드(2026-12-06 사용자 지정 — 설정 › 화면 › 테마 「다크」 · 「시스템」) =====
    HDS 다크 토큰([data-theme='dark'])을 켜고, 고정값으로 칠한 곳만 아래에서 맞춤. 검정 면 위 흰 글자(var(--ink) 바탕) = --on-ink, 프라이머리 면 위 = --on-ac */
-:root{--on-ink:var(--typography-white-100);--on-ac:var(--typography-white-100)}   /* 검정 면 위 글자 = HDS 타이포 흰색(다크 #171719) */
-[data-theme='dark']{--on-ink:#171719;--on-ac:#171719;color-scheme:dark}
+:root{--on-ink:var(--typography-white-100);--on-ac:var(--typography-white-100)}   /* 검정 면 위 글자 = HDS 타이포 흰색 */
+[data-theme='dark']{--on-ink:var(--static-white);--on-ac:var(--static-white);color-scheme:dark}   /* 2026-12-15(사용자 지정 「다크 정보 패널에서 검정 글자가 그대로 검정이라 안 읽힘」): 다크의 검정 면(--ink-bg = HDS button-neutral)은 회색 #70737C라 그 위 글자 = 흰색(대비 4.7). 전에는 #171719 — 12-06에는 다크 검정 면이 밝은 색이라 맞는 짝이었는데, 12-09 --ink-bg로 바꾼 뒤에도 남아 회색 위 검정(대비 3.8)이 됐음: 정보 패널 종류 칩 · 구매하기 · 무료체험 시작하기 · 선택 칩 · 토스트 등 */
 html[data-ac][data-theme='dark']{--on-ac:#fff}
 :root{--nf6f6f8:#F6F6F8;--nf6f6f7:#F6F6F7;--nf4f4f5:#F4F4F5;--nf4f4f6:#F4F4F6;--nfafafb:#FAFAFB;--nf2f3f5:#F2F3F5;--nf1f2f4:#F1F2F4;--nf1f1f4:#F1F1F4;--nefeff1:#EFEFF1;--nededf0:#EDEDF0;--nececef:#ECECEF;--ne3e4e8:#E3E4E8}
 [data-theme='dark']{--nf6f6f8:var(--bg-ghost);--nf6f6f7:var(--bg-ghost);--nf4f4f5:var(--bg-ghost);--nf4f4f6:var(--bg-ghost);--nfafafb:var(--bg-ghost);--nf2f3f5:var(--bg-faint);--nf1f2f4:var(--bg-faint);--nf1f1f4:var(--bg-faint);--nefeff1:var(--bg-faint);--nededf0:var(--bg-faint);--nececef:var(--bg-faint);--ne3e4e8:#333438;--side:#141416}
@@ -6905,7 +6909,19 @@ body.cnfs-on{overflow:hidden}
   color:rgb(from currentColor r g b / calc(alpha + (0.8 - alpha) * clamp(0, 1 - (max(r - 23, 23 - r) + max(g - 23, 23 - g) + max(b - 25, 25 - b)), 1)))
 }
 /* 다크: 글자 검정 계열 = black-100 #F4F4F5 · 나머지 rgba(247,247,248,a) → --icon-solid 다크 rgba(247,247,248,.75) */
-[data-theme='dark'] :where(svg.ic, svg[stroke="currentColor"], svg[fill="currentColor"], .ni>svg):not(.lg-mark) *{
+:is(html, #pkDock)[data-theme='dark'] :where(svg.ic, svg[stroke="currentColor"], svg[fill="currentColor"], .ni>svg):not(.lg-mark) *{   /* 2026-12-15: 갤럭시에 올린 V5 정보 패널(#pkDock만 다크)에도 — :is 안 id로 라이트 규칙(:root:not(dark))보다 앞서게 */
   color:rgb(from currentColor calc(r + (247 - r) * clamp(0, 1 - min(max(r - 247, 247 - r) + max(g - 247, 247 - g) + max(b - 248, 248 - b), max(r - 244, 244 - r) + max(g - 244, 244 - g) + max(b - 245, 245 - b)), 1)) calc(g + (247 - g) * clamp(0, 1 - min(max(r - 247, 247 - r) + max(g - 247, 247 - g) + max(b - 248, 248 - b), max(r - 244, 244 - r) + max(g - 244, 244 - g) + max(b - 245, 245 - b)), 1)) calc(b + (248 - b) * clamp(0, 1 - min(max(r - 247, 247 - r) + max(g - 247, 247 - g) + max(b - 248, 248 - b), max(r - 244, 244 - r) + max(g - 244, 244 - g) + max(b - 245, 245 - b)), 1)) / calc(alpha + (0.75 - alpha) * clamp(0, 1 - min(max(r - 247, 247 - r) + max(g - 247, 247 - g) + max(b - 248, 248 - b), max(r - 244, 244 - r) + max(g - 244, 244 - g) + max(b - 245, 245 - b)), 1)))
 }
 [data-theme='dark'] .st-qt select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7F7F8' stroke-opacity='0.75' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+/* 2026-12-15(사용자 지정): 갤럭시 화면 오른쪽 = V5 정보 패널(#pkDock — 콘텐츠 목록 등과 같은 패널), 갤럭시에서는 다크(data-theme="dark"를 패널 자리에만).
+   갤럭시 안 패널과 같은 자리 · 같은 너비(위 · 아래 · 오른쪽 12px, 너비 = 함께 쓰는 S.pkw) — 본문을 밀지 않고 갤럭시 위 그 자리에, 태블릿의 어두운 막도 없음 */
+#pkDock[data-theme='dark']{color:var(--ink)}   /* 글자 색은 body에서 계산된 색을 물려받으므로 패널 자리에서 다시(다크 글자색) */
+@media (min-width:768px){
+  body.gx-pk.pk-open .main{padding-right:0}
+  body.gx-pk.pk-open .app{margin-right:0}
+  body.gx-pk.pk-open .scrim{opacity:0;pointer-events:none}
+  body.gx-pk #pkDock .peek{right:12px}
+  body.gx-pk #pkDock[data-theme='dark'] .peek{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px -24px rgba(0,0,0,.75)}
+  [data-theme='dark'] .peek:hover .pk-b{scrollbar-color:rgba(255,255,255,.22) transparent}
+  [data-theme='dark'] .peek:hover .pk-b::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22)}
+}
