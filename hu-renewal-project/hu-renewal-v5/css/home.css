@@ -3157,6 +3157,11 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .lg-lnk{padding:0;border:0;background:none;font-size:var(--fs-s);cursor:pointer;transition:color .15s;letter-spacing:var(--tracking-tight)}
 .lg-lnk:hover{color:var(--ink)}
 .lg-sub .lg-lnk:only-child{margin-left:auto}   /* 혼자 있으면 오른쪽(비밀번호 단계와 같은 자리) */
+/* 2026-12-15(기획 댓글 6번): 로그인 「이메일 저장」 — 비밀번호 칸 아래 줄 왼쪽, 체크 = 약관 동의와 같은 체크(꺼짐 옅은 회색 · 켜짐 톤 색), 아이콘 16 */
+.lg-save{display:inline-flex;align-items:center;gap:var(--spacing-3);margin-right:auto;padding:0;border:0;background:none;font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight);cursor:pointer;transition:color .15s}
+.lg-save:hover,.lg-save[aria-checked="true"]{color:var(--ink)}
+.lg-save .lg-ck{width:20px;height:20px}
+.lg-save .lg-ck svg{width:16px;height:16px}
 /* 비밀번호 재설정 — 인증번호 6칸 · 남은 시간 · 재발송 · 새 비밀번호 규칙 · 완료 · 미가입 모달 */
 .lg-back-sp{height:40px;margin-bottom:var(--spacing-12)}
 .lg-f .rs-otp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--spacing-4);margin-top:var(--spacing-6)}

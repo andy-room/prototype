@@ -3206,7 +3206,13 @@ function lgDoc(i) {
   requestAnimationFrame(() => o.querySelector('[data-dclose]').focus());
 }
 const LG_MKT = LG_AGREE.findIndex(([t]) => t === 'opt');   // 약관 동의의 [선택] 마케팅 정보 수신 동의
-const lgFresh = () => ({ step: 'email', email: '', nick: '', nickEd: false, pw: '', pw2: '', jvMail: '', agree: LG_AGREE.map(([t]) => t === 'req') });   // 아이디(이메일) 저장 없음(사용자 지정 2026-12-03) — 늘 빈 칸에서 시작
+const lgFresh = () => ({ step: 'email', email: '', nick: '', nickEd: false, pw: '', pw2: '', jvMail: '', agree: LG_AGREE.map(([t]) => t === 'req') });   // 저장한 이메일은 로그인 화면을 처음 그릴 때 채움(lgFormDraw — 2026-12-15 「이메일 저장」 되살림, 12-03 「저장 없음」은 되돌림)
+/* 2026-12-15(기획 댓글 6번): 「이메일 저장」 체크박스 — 비밀번호 칸 아래 줄 왼쪽(오른쪽은 「비밀번호를 잊으셨나요?」), 처음엔 해제.
+   체크하고 이메일로 로그인하면 그 이메일을 저장(다음에 로그인 화면을 열면 채워지고 체크된 채 · 커서는 비밀번호 칸), 해제하고 이메일로 로그인하면 지움.
+   휴넷 아이디로 로그인하면 저장하지 않음(전환하면 아이디가 이메일로 바뀜) */
+const LG_SAVE = 'hu-v5-saveid';   // 12-03 전에 쓰던 키 그대로(정책서 §4-4)
+const lgSaved = () => { try { return localStorage.getItem(LG_SAVE) || ''; } catch (e) { return ''; } };
+const lgSaveMail = L => { try { if (L.save) localStorage.setItem(LG_SAVE, L.email.trim()); else localStorage.removeItem(LG_SAVE); } catch (e) {} };
 S.lg = lgFresh();
 const LG_STEP = {   // 제목 · 열린 칸(위부터) · 도움말 · 버튼 · 이전 단계
   email: { t: '이메일 또는 휴넷 아이디로<br>로그인해 주세요', d: '휴넷 아이디로 로그인하면 이메일 계정으로 전환돼요', f: ['email', 'pw'], go: '로그인', back: null },   // 2026-12-08: 이메일 + 비밀번호 한 화면(lgFormDraw)   // 기존 휴넷 아이디 회원도 여기로(첫 화면 전환 버튼 대신, 사용자 지정)
@@ -3424,15 +3430,16 @@ const LG_DUP = '이미 가입된 이메일이에요. 비밀번호를 입력해 �
 function lgFormDraw(el, focus) {
   const L = S.lg, nw = !!L.pwNew, dupNow = () => !!L.dup && L.email.trim().toLowerCase() === L.dup, st = LG_STEP.email, [idLab, idType, idAc, idPh] = LG_F.email, pwLab = nw ? '새 비밀번호' : '비밀번호';
   const clr = (lab, v) => `<button type="button" class="lg-clr" data-lgclr aria-label="${lab} 지우기" ${v ? '' : 'hidden'}>${LG_CLR}</button>`;
+  if (!L.saveInit) { L.saveInit = true; const m = lgSaved(); L.save = !!m; if (m && !L.email) L.email = m; }   // 저장한 이메일 = 처음 그릴 때 한 번만 채움(이미 적힌 이메일은 그대로)
   el.innerHTML = `<button type="button" class="lg-back" data-lgback aria-label="이전 단계">${I.left}</button>
     <h1>${nw ? '비밀번호가 변경됐어요' : st.t}</h1><p class="lg-desc">${nw ? '새 비밀번호로 다시 로그인해 주세요' : st.d}</p>
     <div class="lg-fs">
-      <div class="lg-f cur lg-id"><small id="lgIdLab">${idLab}</small><div class="lg-nrow"><input data-lgin="email" type="${idType}" autocomplete="${idAc}" autocapitalize="none" spellcheck="false" aria-labelledby="lgIdLab" aria-describedby="lgErr" placeholder="${idPh}" value="${esc(L.email)}">${clr(idLab, L.email)}</div><span class="lg-err" id="lgErr" role="alert" hidden>올바른 이메일 형식이 아니에요</span></div>
+      <div class="lg-f cur lg-id"><small id="lgIdLab">${idLab}</small><div class="lg-nrow"><input data-lgin="email" type="${idType}" autocomplete="${idAc}" autocapitalize="none" spellcheck="false" aria-labelledby="lgIdLab" aria-describedby="lgIdHint lgErr" placeholder="${idPh}" value="${esc(L.email)}">${clr(idLab, L.email)}</div><p class="pwc-hint" id="lgIdHint">전환한 회원은 이메일로 로그인해요</p><span class="lg-err" id="lgErr" role="alert" hidden>올바른 이메일 형식이 아니에요</span></div>
       <div class="lg-f cur lg-pw"><small id="lgPwLab">${pwLab}</small><div class="lg-nrow"><input data-lgin="pw" type="password" autocomplete="current-password" aria-labelledby="lgPwLab" aria-describedby="lgPwErr" placeholder="${pwLab}" value="${esc(L.pw)}"><button type="button" class="lg-eye" data-lgeye aria-label="비밀번호 보기" aria-pressed="false">${LG_EYE[0]}</button>${clr(pwLab, L.pw)}</div><span class="lg-err" id="lgPwErr" role="alert" hidden></span></div>
     </div>
-    ${nw ? '' : '<div class="lg-sub"><button type="button" class="lg-lnk" data-lgreset>비밀번호를 잊으셨나요?</button></div>'}
+    <div class="lg-sub"><button type="button" class="lg-save" role="checkbox" aria-checked="${!!L.save}" data-lgsave>${lgChk(L.save)}이메일 저장</button>${nw ? '' : '<button type="button" class="lg-lnk" data-lgreset>비밀번호를 잊으셨나요?</button>'}</div>
     <button type="button" class="btn au-go lg-next" id="lgNext" ${lgCan() ? '' : 'disabled'}>${st.go}</button>
-    ${nw ? '' : '<div class="lg-sub lg-sub-b"><button type="button" class="lg-lnk" data-lgfind>휴넷 아이디를 잊으셨나요?</button><button type="button" class="lg-lnk lg-join" data-lgjoin>회원가입</button></div>'}`;
+    ${nw ? '' : '<div class="lg-sub lg-sub-b"><button type="button" class="lg-lnk lg-join" data-lgjoin>회원가입</button></div>'}`;   // 2026-12-15(기획 댓글 7번): 아래 「휴넷 아이디를 잊으셨나요?」 뺌 — 휴넷 계정 찾기는 「비밀번호를 잊으셨나요?」 → 위 탭
   const ie = el.querySelector('[data-lgin="email"]'), ip = el.querySelector('[data-lgin="pw"]'), nb = document.getElementById('lgNext'), fe = document.getElementById('lgErr'), fp = document.getElementById('lgPwErr');
   const fmt = on => { const d = dupNow(), v = on || d; fe.textContent = d ? LG_DUP : '올바른 이메일 형식이 아니에요'; fe.hidden = !v; ie.closest('.lg-f').classList.toggle('err', v); };   // 이메일 형식(칸을 벗어날 때) · 가입된 이메일(이메일을 고칠 때까지)
   const fail = on => { if (on) fp.textContent = L.pwBadMsg || LG_FAIL.mail; fp.hidden = !on; ip.closest('.lg-f').classList.toggle('err', on); };
@@ -3450,8 +3457,8 @@ function lgFormDraw(el, focus) {
   el.onclick = e => {
     if (e.target.closest('[data-lgback]')) { if (L.sns) { L.step = 'snsq'; return lgDraw(); } return go('login'); }   // 휴넷 계정 확인에서 「휴넷 아이디가 있어요」로 왔으면 다시 확인 화면
     if (e.target.closest('#lgNext')) return lgNext();
-    if (e.target.closest('[data-lgfind]')) return fdStart({});
-    if (e.target.closest('[data-lgjoin]')) { L.join = true; L.idBad = ''; L.pwBad = ''; if (!rsMailOk(L.email)) L.email = ''; L.pw = ''; return lgDraw(); }   // 가입 = 가입할 이메일부터(적어 둔 이메일은 그대로)
+    const sv = e.target.closest('[data-lgsave]'); if (sv) { L.save = !L.save; sv.setAttribute('aria-checked', String(L.save)); sv.querySelector('.lg-ck').classList.toggle('on', L.save); return; }   // 다시 그리지 않음(입력 · 커서 그대로)
+    if (e.target.closest('[data-lgjoin]')) { L.join = true; L.idBad = ''; L.pwBad = ''; if (!rsMailOk(L.email) || (L.email && L.email.trim() === lgSaved())) L.email = ''; L.pw = ''; return lgDraw(); }   // 저장해 둔 이메일(가입된 이메일)은 가입으로 넘기지 않음   // 가입 = 가입할 이메일부터(적어 둔 이메일은 그대로)
     if (e.target.closest('[data-lgreset]')) { if (!L.email.trim() || L.email.includes('@')) rsStart(); else fdStart({ mode: 'pw', id: L.email.trim() }); }   // 기존 휴넷 아이디는 휴넷 계정 찾기(비밀번호 찾기)
   };
   if (focus !== false) requestAnimationFrame(() => { const f = lgIdOk(L.email) ? ip : ie; f.focus(); const n = f.value.length; try { f.setSelectionRange(n, n); } catch (x) {} });   // 아이디가 채워져 있으면 비밀번호 칸부터
@@ -3482,7 +3489,7 @@ function lgNext() {
     return setTimeout(() => {
       if (S.lg !== L || L.step !== 'email' || L.join) return;
       const id = L.email.trim().toLowerCase(), mail = id.includes('@');
-      if (LG_MEMBERS.includes(id) && lgPwOk(L.pw)) return mail ? lgDone('로그인했어요', '이메일') : cvStart();   // 동작 메모: 가입한 계정(LG_MEMBERS) + 가입 규칙(영문 · 숫자 8자 이상)에 맞는 비밀번호 = 맞는 것으로 봄
+      if (LG_MEMBERS.includes(id) && lgPwOk(L.pw)) { if (mail) lgSaveMail(L); return mail ? lgDone('로그인했어요', '이메일') : cvStart(); }   // 이메일 저장 = 이메일로 로그인했을 때만(휴넷 아이디는 저장하지 않음)   // 동작 메모: 가입한 계정(LG_MEMBERS) + 가입 규칙(영문 · 숫자 8자 이상)에 맞는 비밀번호 = 맞는 것으로 봄
       L.pwBad = lgPwKey(L); L.pwBadMsg = LG_FAIL[mail ? 'mail' : 'id'];   // 없는 계정 · 틀린 비밀번호 = 같은 안내, 고칠 때까지 [로그인] 꺼 둠
       const pe = document.getElementById('lgPwErr'), pin = document.querySelector('#lgStep [data-lgin="pw"]');
       if (pe) { pe.textContent = L.pwBadMsg; pe.hidden = false; pe.closest('.lg-f').classList.add('err'); }
@@ -6185,13 +6192,15 @@ const odAt = () => current[0] === 'order' && !!S.od && !current[1].includes('/')
 
 S.bought = S.bought || new Set();
 const DN = [
-  /* 2026-12-08(사용자 지정): 묶음 순서 = 주요 화면 → 계정(로그인 · 가입 · 휴넷 아이디 전환 · 비밀번호 재설정 · 휴넷 계정 찾기 · 마이클래스 · 회원정보 · 설정 · 회원 탈퇴) → 콘텐츠 · 커리큘럼 · 모달 → 멤버십 · 결제 */
-  ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); }, null, () => !homeLater() && !document.querySelector('.evp-ov')], ['로그인 홈 · 이벤트 팝업', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.evSeen = false; document.querySelector('.evp-ov [data-evx]')?.click(); try { localStorage.removeItem(EVP_KEY); } catch (e) {} }, null, () => !!document.querySelector('.evp-ov')], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater], ['로그인 홈 · 커리어 선택하기(취소)', '#pickcareer', () => { S.careers = []; S.later = true; }],   ['프리미엄', '#premium'], ['통합검색 · 결과 많음', `#search/${encodeURIComponent('기획')}`, () => { S.srTab = '전체'; }, null, () => current[0] === 'search' && S.srTab === '전체' && S.q === '기획'], ['통합검색 · 결과 적음', `#search/${encodeURIComponent('예산')}`, () => { S.srTab = '전체'; }, null, () => current[0] === 'search' && S.srTab === '전체' && S.q === '예산'], ['통합검색 · 콘텐츠 탭(유형 칩)', `#search/${encodeURIComponent('리더십')}`, () => { S.srTab = '콘텐츠'; S.srTy = '전체'; }, null, () => current[0] === 'search' && S.srTab === '콘텐츠'], ['통합검색 · 스킬 전체보기', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !S.srOwn && !S.srCr && !S.srLk], ['통합검색 · 스킬 전체보기 · 보유 스킬', `#srskills/${encodeURIComponent('디자인')}`, () => { S.auth = true; S.srOwn = true; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !!S.srOwn && !S.srCr], ['통합검색 · 스킬 전체보기 · 커리어 고름', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = 'UX 디자이너'; S.srLk = false; S.srY = 0; }, null, () => !!S.srCr], ['통합검색 · 커리어 전체보기', `#srcareers/${encodeURIComponent('기획')}`, () => { S.srY = 0; }], ['통합검색 · 스킬 전체보기 · 관심 스킬만', `#srskills/${encodeURIComponent('데이터')}`, () => { S.auth = true; S.srOwn = false; S.srCr = ''; S.srLk = true; S.srLkQ = '데이터'; S.srY = 0; }, null, () => !!S.srLk]]],
+  /* 2026-12-08(사용자 지정): 묶음 순서 = 주요 화면 → 계정(로그인 · 가입 · 휴넷 아이디 전환 · 비밀번호 재설정 · 휴넷 계정 찾기 · 마이클래스 · 회원정보 · 설정 · 회원 탈퇴) → 콘텐츠 · 커리큘럼 · 모달 → 멤버십 · 결제
+     2026-12-15(사용자 지정 「다이렉트 네비 순서 정리」): 묶음 순서는 그대로, 묶음 안 = 화면이 나오는 차례 · 갈래 화면은 갈라지는 화면 바로 뒤 — 통합검색 관심 스킬만 = 스킬 전체보기 갈래 뒤, 비밀번호 변경 = 현재와 같음 → 새 비밀번호 확인 → 현재 비밀번호 틀림, 멤버십 = 가입 → 결제창 → 실패 → 완료 → 구독중 · 무료체험 → 변경 → 해지 → 결제 확인 필요 → 만료, 모달 = 뜨는 화면의 묶음 순서 */
+  ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); }, null, () => !homeLater() && !document.querySelector('.evp-ov')], ['로그인 홈 · 이벤트 팝업', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.evSeen = false; document.querySelector('.evp-ov [data-evx]')?.click(); try { localStorage.removeItem(EVP_KEY); } catch (e) {} }, null, () => !!document.querySelector('.evp-ov')], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater], ['로그인 홈 · 커리어 선택하기(취소)', '#pickcareer', () => { S.careers = []; S.later = true; }],   ['프리미엄', '#premium'], ['통합검색 · 결과 많음', `#search/${encodeURIComponent('기획')}`, () => { S.srTab = '전체'; }, null, () => current[0] === 'search' && S.srTab === '전체' && S.q === '기획'], ['통합검색 · 결과 적음', `#search/${encodeURIComponent('예산')}`, () => { S.srTab = '전체'; }, null, () => current[0] === 'search' && S.srTab === '전체' && S.q === '예산'], ['통합검색 · 콘텐츠 탭(유형 칩)', `#search/${encodeURIComponent('리더십')}`, () => { S.srTab = '콘텐츠'; S.srTy = '전체'; }, null, () => current[0] === 'search' && S.srTab === '콘텐츠'], ['통합검색 · 스킬 전체보기', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !S.srOwn && !S.srCr && !S.srLk], ['통합검색 · 스킬 전체보기 · 보유 스킬', `#srskills/${encodeURIComponent('디자인')}`, () => { S.auth = true; S.srOwn = true; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !!S.srOwn && !S.srCr], ['통합검색 · 스킬 전체보기 · 커리어 고름', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = 'UX 디자이너'; S.srLk = false; S.srY = 0; }, null, () => !!S.srCr], ['통합검색 · 스킬 전체보기 · 관심 스킬만', `#srskills/${encodeURIComponent('데이터')}`, () => { S.auth = true; S.srOwn = false; S.srCr = ''; S.srLk = true; S.srLkQ = '데이터'; S.srY = 0; }, null, () => !!S.srLk], ['통합검색 · 커리어 전체보기', `#srcareers/${encodeURIComponent('기획')}`, () => { S.srY = 0; }]]],
   ['로그인 · 가입', [   // 2026-12-08(사용자 지정): 유저 흐름 순서 — 방법 고르기 → SNS → 이메일 로그인 → 회원가입(이메일 → 인증 → 비밀번호 → 닉네임 → 약관) → 온보딩 → 마이커리어 → 갤럭시 만들기. 갈래 화면은 갈라지는 화면 바로 뒤
     ['방법 고르기', '#login'],
     ['SNS · 휴넷 계정 확인', 'snsq', L => snsPrep(L, '카카오')],
     ['SNS 가입(닉네임 · 약관)', 'sns', L => snsPrep(L, '카카오')],
-    ['이메일 로그인', 'email', null, null, () => !S.lg.join && !S.lg.dup && !S.lg.pwNew && !S.lg.pwBad && (!S.lg.email || S.lg.email.includes('@'))],
+    ['이메일 로그인', 'email', L => { L.saveInit = true; }, null, () => !S.lg.join && !S.lg.dup && !S.lg.pwNew && !S.lg.pwBad && !S.lg.save && (!S.lg.email || S.lg.email.includes('@'))],
+    ['이메일 로그인 · 이메일 저장', 'email', L => { L.saveInit = true; L.save = true; L.email = DN_MEM; }, null, () => !S.lg.join && !S.lg.dup && !S.lg.pwNew && !S.lg.pwBad && !!S.lg.save],   // 2026-12-15: 저장한 이메일이 채워지고 체크된 채
     ['이메일 로그인 · 실패', 'email', L => { L.email = DN_MEM; }, () => { dnType('[data-lgin="pw"]', 'hunet12'); lgNext(); }, () => !S.lg.join && !!S.lg.pwBad && S.lg.email.includes('@')],
     ['회원가입', 'email', L => { L.join = true; }, null, () => !!S.lg.join],
     ['회원가입 · 가입된 이메일', 'email', L => { L.email = DN_MEM; L.dup = DN_MEM; }, null, () => !S.lg.join && !!S.lg.dup],
@@ -6253,9 +6262,9 @@ const DN = [
     ['기본 정보', '#profile', () => pfDn('info'), null, () => current[1] !== 'pw' && S.pfTab !== 'ms' && !S.pfEdit && !pfSns()],
     ['기본 정보(소셜 계정)', '#profile', () => pfDn('info', null, { sns: true }), null, () => current[1] !== 'pw' && S.pfTab !== 'ms' && !S.pfEdit && pfSns()],
     ['비밀번호 변경', '#profile/pw', () => pfDn('info'), null, () => current[0] === 'profile' && current[1] === 'pw' && !!S.pw && !S.pw.c && !S.pw.err.cur && !S.pw.err.np],
+    ['비밀번호 변경 · 현재와 같음', '#profile/pw', () => { pfDn('info'); S.pw = pwFresh({ cur: 'hunet2026', np: 'hunet2026', err: { np: PW_SAME } }); }, null, () => current[1] === 'pw' && !!S.pw && !!S.pw.err.np],
     ['비밀번호 변경 · 새 비밀번호 확인', '#profile/pw', () => { pfDn('info'); S.pw = pwFresh({ cur: 'hunet2026', np: 'hunet2027', c: true }); }, null, () => current[1] === 'pw' && !!S.pw && !!S.pw.c && !S.pw.err.cur],   // 2026-12-15: [다음] → 확인 칸이 맨 위에 추가
     ['비밀번호 변경 · 현재 비밀번호 틀림', '#profile/pw', () => { pfDn('info'); S.pw = pwFresh({ cur: 'hunet12', np: 'hunet2027', np2: 'hunet2027', c: true, err: { cur: PW_BAD } }); }, null, () => current[1] === 'pw' && !!S.pw && !!S.pw.err.cur],
-    ['비밀번호 변경 · 현재와 같음', '#profile/pw', () => { pfDn('info'); S.pw = pwFresh({ cur: 'hunet2026', np: 'hunet2026', err: { np: PW_SAME } }); }, null, () => current[1] === 'pw' && !!S.pw && !!S.pw.err.np],
     ['닉네임 바꾸기', '#profile', () => pfDn('info', 'nick'), null, () => S.pfTab !== 'ms' && S.pfEdit === 'nick'],
     ['이름 등록', '#profile', () => pfDn('info', 'name'), null, () => S.pfTab !== 'ms' && S.pfEdit === 'name' && !pfErrOn()],
     ['이름 형식 오류', '#profile', () => pfDn('info', 'name', { v: '김휴넷1' }), null, () => S.pfTab !== 'ms' && S.pfEdit === 'name' && pfErrOn()],
@@ -6310,21 +6319,22 @@ const DN = [
   ['커리큘럼', [['c1', 'CASE 1 · 기본(학습 › 장 › 절 + 시험 · 과제 · 설문)'], ['c2a', 'CASE 2-A · 절이 없을 때'], ['c2b', 'CASE 2-B · 장 · 절이 모두 없을 때'], ['c3', 'CASE 3 · 주제가 있는 과정'], ['c4a', 'CASE 4-A · 시험 · 과제 · 설문(이름 반복 = 제목 없는 카드)'], ['c4b', 'CASE 4-B · 시험 · 과제 · 설문(장 이름 따로)']].flatMap(([k, t]) => [
     [`정보 패널 · ${t}`, '#contents', ...dnCc(k)], [`크게 보기 · ${t}`, `#c/${CC_CD}`, () => { dnA('gen'); S.curCase = { cd: CC_CD, k }; }, null, () => dnT('gen') && current[0] === 'c' && current[1] === CC_CD && !!S.curCase && S.curCase.k === k]])],
   ['모달', [   // 2026-12-06(사용자 지정): 확인 창(.rs-nf) 8개를 한곳에서 — 각 창이 실제로 뜨는 화면 위에 띄움
-    ['로그인 유도(로그아웃 · 학습하기)', '#contents', () => { S.auth = false; S.mb = mbFresh('none'); dnPk('시리즈')[0](); setTimeout(() => { if (!document.querySelector('.lgg')) lgGate({ sel: '.peek .pk-act [data-apply]' }); }, 900); }, null, () => !!document.querySelector('.lgg')],
     ['마이커리어 바꾸기', '#home', () => { S.auth = true; S.later = false; S.careers = [...CR_DEF]; setTimeout(() => { if (!document.getElementById('crxT')) crAsk('UX 디자이너', null); }, 900); }, null, () => !!document.getElementById('crxT')],
-    ['가입한 계정 없음', 'rs1', L => { dnRs(L); L.rs.email = DN_NEW; }, () => rsNext(), () => !!document.getElementById('rsNfT')],
     ['회원 전환 나가기', 'cv1', dnCv(), () => cvExit(), () => !!document.getElementById('cvXT')],
-    ['탈퇴 확인', '#profile/leave', lvDn('none', { why: 0, pw: 'hunet2026', ask: true }), null, () => !!document.querySelector('.lv-x')],
+    ['가입한 계정 없음', 'rs1', L => { dnRs(L); L.rs.email = DN_NEW; }, () => rsNext(), () => !!document.getElementById('rsNfT')],
+    ['수강증 이름 확인', '#mycourses', () => { S.auth = true; S.careers = [...CR_DEF]; S.mcTab = '증명서'; S.cvT = 'pdf'; setTimeout(() => document.querySelector('[data-cvgo]')?.click(), 900); }, null, () => !!document.querySelector('.cvn')],
     ['자동 로그인 켜기', '#settings', () => { S.auth = true; S.app = false; S.set.auto = false; S.alAsk = true; }, null, () => !!document.getElementById('alT')],
     ['마케팅 수신 동의', '#settings', () => { S.auth = true; S.app = false; S.set.mkt = false; setTimeout(() => { if (!document.getElementById('mkT')) mktAsk(); }, 900); }, null, () => !!document.getElementById('mkT')],
-    ['수강증 이름 확인', '#mycourses', () => { S.auth = true; S.careers = [...CR_DEF]; S.mcTab = '증명서'; S.cvT = 'pdf'; setTimeout(() => document.querySelector('[data-cvgo]')?.click(), 900); }, null, () => !!document.querySelector('.cvn')]]],
+    ['탈퇴 확인', '#profile/leave', lvDn('none', { why: 0, pw: 'hunet2026', ask: true }), null, () => !!document.querySelector('.lv-x')],
+    ['로그인 유도(로그아웃 · 학습하기)', '#contents', () => { S.auth = false; S.mb = mbFresh('none'); dnPk('시리즈')[0](); setTimeout(() => { if (!document.querySelector('.lgg')) lgGate({ sel: '.peek .pk-act [data-apply]' }); }, 900); }, null, () => !!document.querySelector('.lgg')]]],
   ['멤버십', [   // V5 4차: 정책서 「(완)멤버십」 상태 · 동작을 한 페이지에서
     ['미구독 · 가입', '#profile', mbDn('none'), null, () => S.pfTab === 'ms' && mbKey() === 'none'],
-    ['구독중', '#profile', mbDn('y'), null, () => S.pfTab === 'ms' && mbKey() === 'on'],
     ['결제창', '#profile', mbDn('none', { ag: [true, true, true, true], busy: true, pgAuto: 'join' }), null, () => S.pfTab === 'ms' && mbKey() === 'none-pg'],
     ['결제 실패', '#profile', mbDn('none', { fail: true }), null, () => S.pfTab === 'ms' && mbKey() === 'none-fail'],
     ['가입 완료', '#profile', () => { mbDn('y', { done: true, since: '2026년 12월 3일', next: '2027년 12월 3일', end: '2027년 12월 2일', card: '국민카드 **** 7310', hist: [['연간', '2026.12.03 ~ 2027.12.02', 1]] })(); S.mbFrom = null; }, null, () => S.pfTab === 'ms' && mbKey() === 'on-done' && !S.mbFrom],
     ['가입 완료 · 콘텐츠에서 가입(이어서 학습하기 = 보던 콘텐츠로)', '#profile', () => { mbDn('y', { done: true, since: '2026년 12월 8일', next: '2027년 12월 8일', end: '2027년 12월 7일', card: '국민카드 **** 7310', hist: [['연간', '2026.12.08 ~ 2027.12.07', 1]] })(); const cd = (ALL.find(x => info(x.cd).type === '과정' && info(x.cd).pr.t === 'mem' && info(x.cd).showRate) || {}).cd; S.mbFrom = { from: 'contents', key: 'c/' + cd, top: 0, cd }; }, null, () => S.pfTab === 'ms' && mbKey() === 'on-done' && !!S.mbFrom],
+    ['구독중', '#profile', mbDn('y'), null, () => S.pfTab === 'ms' && mbKey() === 'on'],
+    ['무료체험 중', '#profile', mbDn('trial'), null, () => S.pfTab === 'ms' && mbKey().startsWith('trial')],
     ['멤버십 변경(월간 → 연간)', '#profile', mbDn('m', { open: 'chg' }), null, () => S.pfTab === 'ms' && mbKey() === 'on-chg' && S.mb.plan === 'm'],
     ['멤버십 변경(연간 → 월간)', '#profile', mbDn('y', { open: 'chg' }), null, () => S.pfTab === 'ms' && mbKey() === 'on-chg' && S.mb.plan === 'y'],
     ['변경 당일(되돌리기)', '#profile', mbDn('y', { up: true, next: '2027년 12월 3일', end: '2027년 12월 2일', prev: { plan: 'm', next: '2026년 12월 21일', end: '2026년 12월 20일', hist: MB_SCN.m.hist }, hist: [['연간', '2026.12.03 ~ 2027.12.02', 1], ['월간', '2026.11.21 ~ 2026.12.03'], ['월간', '2026.10.21 ~ 2026.11.20']] }), null, () => S.pfTab === 'ms' && mbKey().startsWith('on-up')],
@@ -6333,7 +6343,6 @@ const DN = [
     ['해지예약', '#profile', mbDn('y', { st: 'quit', from: 'on' }), null, () => S.pfTab === 'ms' && mbKey() === 'quit'],
     ['결제 확인 필요', '#profile', mbDn('pay'), null, () => S.pfTab === 'ms' && mbKey().startsWith('pay')],
     ['구독 만료', '#profile', mbDn('exp'), null, () => S.pfTab === 'ms' && mbKey().startsWith('exp')],
-    ['무료체험 중', '#profile', mbDn('trial'), null, () => S.pfTab === 'ms' && mbKey().startsWith('trial')],
     ...(MB_OT_ON ? [['다른 멤버십 조회 실패', '#profile', mbDn('y', { otFail: ['lj'] }), null, () => S.pfTab === 'ms' && mbKey().endsWith('-otfail')]] : [])]],
   ['결제', [   // 2026-12-06: 정책서 「(완)결제화면」 · 「(완) 구매내역」 — 주문서 → 결제창 → 완료 · 입금 대기 · 실패 / 구매내역 → 주문 상세 → 환불 신청
     ['주문서 · 결제 수단 고르기 전', '#order/' + OD_DEMO.c, odDn('c'), null, () => odAt() && S.od.cd === OD_DEMO.c && !S.od.pay && !S.od.err && !S.od.ban],
