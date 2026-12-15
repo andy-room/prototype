@@ -845,7 +845,7 @@ function gxWarpBack() { const f = S.gxFrom; if (!f) return; S.gxFrom = null;
    갤럭시 안 패널(iframe #panel)은 숨겨 두고 지금 노드 정보만 읽는다 — 노드를 누르면 그 노드의 V5 패널(‹ = 이전 정보), 메뉴 · 배너로 바로 들어오면 가운데 노드의 패널.
    패널을 닫으면(X · Esc) 갤럭시가 오른쪽 끝까지 넓어지고, 노드를 누르면 다시 열림. PC · 태블릿만(모바일은 갤럭시 전체 화면이라 갤럭시 안 패널 그대로),
    로그인 전 「처음 오셨나요?」 패널이 떠 있는 동안(탐색 전)도 그대로. 나의 갤럭시(#mygalaxy)는 그대로 */
-const gxPkOn = () => current[0] === 'galaxy' && vp() !== 'mo' && (S.auth || !!S.gxFrom || !!document.querySelector('#gx.gx-exon'));
+const gxPkOn = () => current[0] === 'galaxy' && (S.auth || !!S.gxFrom || !!document.querySelector('#gx.gx-exon'));
 const gxPkOpenNow = () => { const dk = document.getElementById('pkDock'); return !!(dk && PK && PK.sec === dk && dk.classList.contains('peeking')); };
 const gxPkKey = (dom, name) => { if (dom === 'me') dom = 'career'; const t = ['skill', 'career', 'content'].includes(dom) && gxTarget(dom, name); return t && /^(c|skills|careers)\//.test(t.route) ? t.route : null; };   // 갤럭시 노드 → V5 정보 패널 키(검색으로 가는 것은 빼고). 가운데 나(me) 노드 = 그 이름(목표 커리어)의 커리어 패널
 /* 패널 자리에만 다크: :root에서 다른 변수로 만든 변수(--ink = --typography-black-100 등)는 아래에서 다시 계산되지 않아 글자가 라이트 색으로 남는다 →
@@ -865,7 +865,7 @@ function gxPkSync() {
   const on = gxPkOn(), dk = document.getElementById('pkDock');
   document.body.classList.toggle('gx-pk', on);
   if (dk) { if (on && !S.gxLight) { gxPkVars(dk); dk.dataset.theme = 'dark'; } else if (dk.dataset.theme) delete dk.dataset.theme; }
-  if (!on && current[0] === 'galaxy' && gxPkOpenNow()) closePeek(dk);   // 모바일 폭으로 줄이면 갤럭시 안 패널로
+  if (!on && current[0] === 'galaxy' && gxPkOpenNow()) closePeek(dk);   // 탐색 전(로그인 전 처음 오셨나요)으로 돌아가면 닫음 · 2026-12-15(사용자 지정 「모바일 아래 정보 패널도 라이트 정보 패널과 같게」): 모바일도 V5 정보 패널(아래 시트)
   gxRzSync();
 }
 function gxPkOpen(key, o = {}) {   // o: instant(미끄러짐 없이 그 자리에) · top(읽던 위치) · hist(이전 기록) · push(지금 것을 이전 기록에)
@@ -873,7 +873,7 @@ function gxPkOpen(key, o = {}) {   // o: instant(미끄러짐 없이 그 자리�
   if (gxPkOpenNow()) { if (PK.key !== key) { if (o.push) (PK.hist = PK.hist || []).push(PK.key); PK.key = key; PK.i = -1; peekDraw(); } gxPkSync(); return; }
   if (!S.gxLight) { gxPkVars(d); d.dataset.theme = 'dark'; }   // 들어오기 전에 다크로(밝은 패널이 잠깐 보이지 않게)
   if (o.instant) document.body.classList.add('pk-instant');
-  openPeek(d, key);
+  openPeek(d, key); if (vp() === 'mo') gxShSet('lo');   // 2026-12-15: 모바일 아래 시트는 처음 열 때 맨 아래 자리
   if (PK && PK.sec === d) { if (o.hist && o.hist.length) { PK.hist = [...o.hist]; peekDraw(); } const pb = d.querySelector(':scope > .peek .pk-b'); if (pb && o.top) pb.scrollTop = o.top; }
   if (o.instant) setTimeout(() => document.body.classList.remove('pk-instant'), 120);
   gxPkSync();
@@ -890,7 +890,57 @@ function gxPkMirror(d, force) {   // 갤럭시 안 패널(지금 노드)이 바�
   const c = gxCurOf(d), k = c && gxPkKey(c.dom, c.name); if (!k) return;
   if (!force && gxPkOpenNow() && PK.key === k) return;
   gxPkOpen(k, { push: !!S.gxPick });
+  if (force && vp() === 'mo') gxShSet('lo');   // 2026-12-15(사용자 지정): 모바일에서 노드를 누르면 바로 올라오지 않고 맨 아래 자리로
 }
+/* 2026-12-15(사용자 지정 「모바일 갤럭시 아래 정보 패널 — 위 가운데 손잡이(이전 버전에 있던 것), 누르면 맨 아래 · 중간 · 맨 위 세 자리로, 끌어 놓아도 그 자리에서 가까운 자리에 자석처럼 붙게 · 노드를 누르면 바로 올라오지 말고 맨 아래 자리로」)
+   자리 = 패널 높이(#pkDock의 --gxsh): 맨 아래 = 손잡이 · 머리 · 제목 줄까지(주 버튼 숨김), 중간 = 갤럭시 칸의 절반, 맨 위 = 위쪽 바 바로 아래(8px 띄움).
+   손잡이를 누르면 아래 → 중간 → 위 → 아래. 손잡이 · 머리(버튼 말고)를 끌면 높이가 손가락을 따라오고, 놓으면 가장 가까운 자리로(빠르게 튕기면 그 방향 다음 자리) 살짝 넘쳤다 붙는다 */
+const GXSH = ['lo', 'mid', 'hi'];
+const gxShOn = () => vp() === 'mo' && document.body.classList.contains('gx-pk') && gxPkOpenNow();
+function gxShHts() {
+  const pk = document.querySelector('#pkDock > .peek'), avail = innerHeight - ((document.querySelector('.top') || {}).offsetHeight || 56);
+  let lo = 160;
+  if (pk) { const b = pk.querySelector('.pk-b'), e = pk.querySelector('.pk-b .pk-sub') || pk.querySelector('.pk-b .pk-t'); if (b && e) { const t = pk.getBoundingClientRect().top, bt = b.getBoundingClientRect().top; lo = Math.round(bt - t + e.getBoundingClientRect().bottom - bt + b.scrollTop + 18); } }
+  const hi = avail - 8, mid = Math.round(avail * .5); lo = Math.max(132, Math.min(lo, 220, mid - 48));
+  return { lo, mid, hi };
+}
+function gxShSet(pos) {
+  const dk = document.getElementById('pkDock'); if (!dk) return;
+  S.gxSh = pos; GXSH.forEach(p => dk.classList.toggle('sh-' + p, p === pos));
+  if (vp() !== 'mo') { dk.style.removeProperty('--gxsh'); return; }
+  dk.style.setProperty('--gxsh', gxShHts()[pos] + 'px');
+}
+let gxShEat = false;
+(function gxShDrag() {
+  let g = null;
+  document.addEventListener('pointerdown', e => {
+    if (!gxShOn()) return; const pk = e.target.closest('#pkDock > .peek'), h = pk && e.target.closest('.pk-grip, .pk-h'); if (!h) return;
+    if (e.target.closest('button, a') && !e.target.closest('.pk-grip')) return;   // 머리의 버튼(이전 · 닫기 등)은 그대로 누름
+    g = { id: e.pointerId, y0: e.clientY, h0: pk.offsetHeight, pk, el: h, moved: false, t: [[e.timeStamp, e.clientY]] };
+  });
+  document.addEventListener('pointermove', e => {
+    if (!g || e.pointerId !== g.id) return; const dy = e.clientY - g.y0;
+    if (!g.moved) { if (Math.abs(dy) < 6) return; g.moved = true; g.pk.classList.add('drag'); try { g.el.setPointerCapture(g.id); } catch (er) {} }
+    const H = gxShHts(); let h = g.h0 - dy; if (h > H.hi) h = H.hi + (h - H.hi) * .25; if (h < H.lo) h = H.lo - (H.lo - h) * .25;   // 끝을 넘으면 고무줄처럼 조금만
+    document.getElementById('pkDock').style.setProperty('--gxsh', Math.round(h) + 'px');
+    g.t.push([e.timeStamp, e.clientY]); if (g.t.length > 5) g.t.shift();
+  });
+  const end = e => {
+    if (!g || e.pointerId !== g.id) return; const s = g; g = null; if (!s.moved) return;
+    gxShEat = true; setTimeout(() => { gxShEat = false; }, 0);
+    const H = gxShHts(), h = s.pk.offsetHeight, a = s.t[0], b = s.t[s.t.length - 1], v = b[0] > a[0] ? (a[1] - b[1]) / (b[0] - a[0]) : 0;   // 위로 튕길수록 +(px/ms)
+    let to = GXSH.reduce((best, p) => Math.abs(H[p] - h) < Math.abs(H[best] - h) ? p : best, 'lo');
+    if (v > .9) to = GXSH.find(p => H[p] > h + 4) || 'hi'; else if (v < -.9) to = [...GXSH].reverse().find(p => H[p] < h - 4) || 'lo';
+    s.pk.classList.remove('drag'); gxShSet(to);
+  };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+  document.addEventListener('click', e => {
+    const gp = e.target.closest('#pkDock .pk-grip'); if (!gp) return; e.preventDefault();
+    if (gxShEat) { gxShEat = false; return; }
+    gxShSet(GXSH[(GXSH.indexOf(S.gxSh || 'lo') + 1) % GXSH.length]);
+  });
+  addEventListener('resize', () => { if (gxShOn()) gxShSet(S.gxSh || 'lo'); });
+})();
 /* 110차: 갤럭시 왼쪽 위 기능 버튼에 '라이트로 보기' ↔ '다크로 보기'(갤럭시 원본의 배경 설정 light/space를 그대로 씀) — 갤럭시 화면에서만, 다른 화면(홈 배너 등)은 늘 다크.
    '보기 설정' 버튼은 숨김(V3 주입 CSS) */
 function gxTheme() {
@@ -1865,7 +1915,7 @@ addEventListener('resize', () => { if (vp() !== wasVp) { wasVp = vp(); wasWide =
 /* ---------- 스킬 갤럭시(iframe) — skill-galaxy-apl/index.html#me 를 그대로 넣고, 갤럭시 패널의 변화를 대시보드로 받아 온다 ----------
    2026-12-14(사용자 지정): V5 전용 새 갤럭시 폴더 skill-galaxy-apl(= skill-galaxy-v2 복사본, APL 데모 기준으로 바꿔 갈 곳)을 쓴다.
    skill-galaxy-v2는 V3 · V4 · v5-backup이 계속 쓰므로 그대로 둔다(= 지금 갤럭시 백업). 저장 키도 나눔(skill-galaxy-apl-*) */
-const GX_SRC = '../../skill-galaxy-apl/index.html?v=4#me', GX_SKEY = 'skill-galaxy-apl-settings-v1';
+const GX_SRC = '../../skill-galaxy-apl/index.html?v=12#me', GX_SKEY = 'skill-galaxy-apl-settings-v1';
 const GX = { cur: null, me: null };
 try { Object.assign(GX, JSON.parse(localStorage.getItem('hu-v5-gx') || '{}')); } catch (e) {}
 let gxMode = null;
@@ -1883,7 +1933,7 @@ function mountGalaxy(show, warm) {   // warm: 숨긴 채로 갤럭시만 미리 
   box.hidden = !show;
   if (!show && !warm) { if (GXV.fs || GXV.tall) { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); if (GXV.tall) document.getElementById('gxF').style.height = gxPrevH; GXV.fs = GXV.tall = false; gxSync(); } return; }
   const mode = S.auth ? (current[0] === 'mygalaxy' ? 'mine' : 'member') : 'guest';   // 나의 갤럭시는 같은 갤럭시 칸을 '나 + 가진 스킬 + 학습한 강의'로 다시 불러옴(갤럭시 화면 · 홈으로 가면 다시 원래대로)
-  if (gxMode === mode && box.querySelector('iframe')) return;   // 같은 상태면 다시 불러오지 않는다(탐색 위치 유지)
+  if (gxMode === mode && box.querySelector('iframe')) { gxSync(); return; }   // 홈 미리보기 ↔ 갤럭시 화면을 오가면 미리보기 여부만 다시 · 같은 상태면 다시 불러오지 않는다(탐색 위치 유지)
   gxMode = mode; gxPreset(S.auth); box.classList.toggle('gx-guest', !S.auth);
   document.getElementById('gxF').style.height = GX_BAN + 'px';   // 94차: 배너 높이 300 → 350 · 72차: 로그인 전 · 후 모두 홈 위는 배너(로그인 후 오른쪽 그림 = '나' 가운데의 작은 갤럭시). 크게 보는 것은 왼쪽 메뉴 '갤럭시' 화면
   { const fr = document.getElementById('gxF'), old = fr.querySelector('iframe'); if (old) old.remove(); fr.insertAdjacentHTML('afterbegin', `<iframe src="${GX_SRC}" title="스킬 갤럭시"></iframe>`); }
@@ -1901,7 +1951,7 @@ function gxSync() {
   const mini = box.classList.contains('gx-mini'), bt = box.querySelector('[data-gx="tall"]'), bf = box.querySelector('[data-gx="fs"]');
   bt.innerHTML = GXV.tall ? `${I.shrink}작게 보기` : `${I.expand}크게 보기`; bt.hidden = GXV.fs || mini;
   bf.innerHTML = GXV.fs ? `${I.close}${vp() === 'mo' ? '닫기' : '전체 화면 닫기'}` : `${I.galaxy}${vp() === 'mo' ? '탐색하기' : '전체 화면'}`;
-  const prev = vp() === 'mo' && !GXV.fs; box.classList.toggle('gx-prev', prev);
+  const prev = vp() === 'mo' && !GXV.fs && !document.body.classList.contains('gx-page'); box.classList.toggle('gx-prev', prev);   // 2026-12-15(사용자 지정): 모바일 갤럭시 화면은 미리보기가 아니라 위쪽 바 아래 전체에서 바로 탐색
   try { const d = box.querySelector('iframe').contentDocument; d.documentElement.classList.toggle('hu-prev', prev); d.documentElement.classList.toggle('hu-mo', vp() === 'mo'); } catch (e) {}
   if (typeof gxRzSync === 'function') gxRzSync();   // 배너 ↔ 펼침이 바뀌면 너비 손잡이도 다시
 }
@@ -2137,8 +2187,8 @@ function gxBridge(f) {
     + '.node.center:not([data-id="me"]) .lab{font-size:15px!important;font-weight:700!important;padding:3px 10px!important;max-width:200px!important}.stage:not(.treeview) .node.center:not([data-id="me"]) .lab{top:calc(var(--s) / 2 + 12px)!important}'   // 50차: 고른 노드 제목 22 → 15px(너무 커서 주변 노드를 가리던 것), 노드와 사이도 좁힘
     + '.p-top{padding:22px 20px 16px!important}.p-head{gap:10px;align-items:center}.p-ico{width:34px;height:34px;border-radius:10px}.p-ico svg{width:18px;height:18px}.p-name h2{font-size:16px}.p-name .sub{font-size:12px;margin-top:1px}'
     + '.stats{display:flex!important;gap:6px;margin:10px 0!important}.stat{flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:7px 10px;border-radius:9px}.stat dd{margin:0!important;font-size:14px}.cta{height:36px;font-size:13px;border-radius:9px}.tabs{padding:10px 16px 0!important}'   // 오른쪽 패널 윗부분을 낮게
-    + 'html.hu-mini .top,html.hu-mini .trailbar,html.hu-mini #panel,html.hu-mini .legend,html.hu-mini .hint,html.hu-mini .viewseg,html.hu-mini .tidybtn,html.hu-mini .gauge,html.hu-mini .nudge,html.hu-mini .resume,html.hu-mini .hero,html.hu-mini .tiltbadge{display:none!important}'
-    + 'html.hu-prev #panel,html.hu-prev .trailbar,html.hu-prev .hint,html.hu-prev .viewseg,html.hu-prev .tidybtn,html.hu-prev .nudge,html.hu-prev .resume,html.hu-prev .tip{display:none!important}html.hu-prev .app{grid-template-rows:minmax(0,1fr)!important}html.hu-prev .stage{height:100%!important}html.hu-prev .legend{pointer-events:none}'   // 모바일 미리보기: 패널·도구 없이 지도와 범례만(누르면 전체 화면)
+    + 'html.hu-mini .top,html.hu-mini .trailbar,html.hu-mini #panel,html.hu-mini .legend,html.hu-mini .hint,html.hu-mini .viewseg,html.hu-mini .brtog,html.hu-mini .tidybtn,html.hu-mini .gauge,html.hu-mini .nudge,html.hu-mini .resume,html.hu-mini .hero,html.hu-mini .tiltbadge{display:none!important}'
+    + 'html.hu-prev #panel,html.hu-prev .trailbar,html.hu-prev .hint,html.hu-prev .viewseg,html.hu-prev .brtog,html.hu-prev .tidybtn,html.hu-prev .nudge,html.hu-prev .resume,html.hu-prev .tip{display:none!important}html.hu-prev .app{grid-template-rows:minmax(0,1fr)!important}html.hu-prev .stage{height:100%!important}html.hu-prev .legend{pointer-events:none}'   // 모바일 미리보기: 패널·도구 없이 지도와 범례만(누르면 전체 화면)
     + 'html.hu-mo .hint{top:100px!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.hu-mo .legend{left:12px!important;right:12px!important}html.hu-mo .chip{height:28px!important;padding:0 10px!important;font-size:12px!important}html.hu-mo .trailbar{padding:8px 12px!important}html.hu-mo .panel{height:min(78dvh,calc(100% - 56px))!important}';   // 모바일 전체 화면: 안내 문구는 정리하기 줄 아래로(노드를 가리지 않게), 범례 칩은 작게
   st.textContent += 'html.hu-intro .app.guest .hero{opacity:0!important;pointer-events:none}'   // 71차: 이용 가이드가 떠 있는 동안 가운데 로그인 문구 숨김
     + 'html.hu-gpanel .app.guest .hero{display:none!important}'   // 74차: 갤럭시 화면(로그인 전)에서는 갤럭시 자체 안내 문구(스킬이 쌓이는 방식 · 로그인하고 시작하기)를 아예 없앰 — 이용 안내 → 커리어 고르기 사이에 잠깐 비치던 것
@@ -4378,6 +4428,7 @@ function peekDraw() {
   const gxB = inGx ? (gxw ? `<button class="pk-gx" data-pk="gxback" title="${gxw}${josa(gxw, '으로', '로')} 돌아가기" aria-label="${gxw}${josa(gxw, '으로', '로')} 돌아가기">${I.left}<span>보던 화면으로</span></button>` : '') : key.startsWith('c/') && noGx(key.slice(2)) ? '' : `<button class="pk-gx" data-pk="gx" aria-label="갤럭시에서 이 항목을 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button>`;
   pk.innerHTML = `<div class="pk-h">${PK.hist && PK.hist.length ? `<button class="pk-nav pk-back" data-pk="back" title="이전 정보로" aria-label="이전 정보로 돌아가기">${I.left}</button>` : ''}${gxB}<span class="sp"></span>${key.startsWith('c/') ? `<button class="pk-nav" data-pk="full" title="상세 페이지로 크게 보기" aria-label="상세 페이지로 크게 보기">${I.expand}</button>` : ''}<button class="pk-nav" data-pk="x" aria-label="닫기">${I.close}</button></div><div class="pk-b">${peekBody(key)}</div>`;
   const act0 = pk.querySelector('.pk-b .pk-act'), act = key.startsWith('c/') ? dtpActIcons(pk.querySelector('.pk-b'), act0) : act0; if (act) { const f = act.cloneNode(true); f.classList.add('pk-foot'); pk.appendChild(f); }   // 주 버튼은 패널 아래에 고정(찜 · 공유는 칩 줄 오른쪽 아이콘 — 2026-12-06)
+  if (inGx) pk.insertAdjacentHTML('afterbegin', '<button type="button" class="pk-grip" aria-label="정보 패널 위치 바꾸기" title="맨 아래 · 중간 · 맨 위"><span></span></button>');   // 2026-12-15: 모바일 갤럭시 아래 시트 손잡이(모바일에서만 보임 — gxShDrag)
   pk.scrollTop = 0;
   const pb = pk.querySelector('.pk-b'); if (pb) pb.onscroll = () => pk.classList.toggle('scrolled', pb.scrollTop > 4);
   tagClamp(pk); vsrScroll(pk); if (TTS.on) ttsStop();   // 2026-12-07: 모바일 정보 패널 = 화면 전체(아래로 끌어 닫기 · 끌어 키우기 없음 — pkSwipe 뺌)   // 스킬 · 커리어 태그 3줄 + 더 보기

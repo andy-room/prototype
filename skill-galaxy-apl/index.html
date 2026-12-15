@@ -193,13 +193,18 @@ svg{display:block}
 .viewseg{position:absolute;right:18px;top:16px;z-index:6;display:flex;gap:2px;background:var(--surface-3);border-radius:11px;padding:3px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
 .viewseg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--text-2);font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .viewseg .vs-l{display:inline-flex;align-items:center;padding:0 6px 0 10px;font-size:14px;color:var(--text-2)}.brseg button{font-size:14px}.viewseg[hidden]{display:none}
+.brtog{position:absolute;right:18px;top:16px;z-index:6;height:36px;padding:0 10px 0 14px;border:1px solid var(--line-2);border-radius:11px;background:var(--surface-2);color:var(--text-2);font-size:14px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-family:inherit}   /* 2026-12-15(사용자 지정 「일반 사용자 말로, 보기 · 숨기기는 토글로」): V5 설정 토글(40×22)과 같은 모양 */
+.brtog:hover{color:var(--text)}.brtog[hidden]{display:none}
+.brtog .bt-sw{position:relative;flex:none;width:40px;height:22px;border-radius:999px;background:#4A4B52;transition:background .2s}
+.brtog .bt-sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .2s}
+.brtog[aria-checked="true"]{color:var(--text)}.brtog[aria-checked="true"] .bt-sw{background:var(--accent)}.brtog[aria-checked="true"] .bt-sw::after{left:21px}
 .viewseg button[aria-checked="true"]{background:#fff;color:var(--text);font-weight:700;box-shadow:0 1px 2px rgba(20,24,40,.12)}
 .stage.treeview #rings,.stage.treeview #sectors{display:none}
 .stage.treeview .node .lab,.stage.treeview .node.center .lab{left:calc(var(--s) / 2 + 10px) !important;top:0 !important;bottom:auto !important;transform:translateY(-50%) !important;text-align:left;max-width:190px;-webkit-line-clamp:2}
 .stage.treeview .node.center .lab{font-size:17px;max-width:220px;left:calc(var(--s) / 2 + 22px) !important}
 .stage.treeview #wNodes .node.faded .lab{opacity:.8}
 .stage.treeview #wNodes .node.faded .dot{opacity:.85}
-@media (max-width:760px){.viewseg{top:56px;right:12px}.stage.treeview .node .lab{max-width:120px}}
+@media (max-width:760px){.viewseg,.brtog{top:56px;right:12px}.stage.treeview .node .lab{max-width:120px}}
 .stars{display:none}
 .sky{position:absolute;inset:0;pointer-events:none}
 .sedges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -506,6 +511,14 @@ html.v2 .stage.space .lens{border-color:rgba(255,255,255,.45);background:radial-
 /* 노드: 단색 도형(스킬 육각형 · 커리어 둥근 네모 · 콘텐츠 원) — 아이콘 대신 모양으로 갈래를 구분 */
 html.v2 .node .dot,html.v2 .node:hover .dot,html.v2 .node.hl .dot,html.v2 .node.center .dot{background:none;box-shadow:none;color:var(--c)}
 html.v2 .node .dot svg.shp{width:100%;height:100%;color:inherit;overflow:visible}
+/* 2026-12-15(사용자 지정 「무언가를 누르면 고른 노드에 그 노드 모양대로 파장, 계속, 너무 빠르지 않게, 이징」 → 같은 날 「너무 방대해 — 짧고 간결하게」 · 「그라데이션 말고 보더로」):
+   고른 노드(.center) 둘레에 같은 모양(스킬 육각형 · 커리어 둥근 네모 · 콘텐츠 · 나 원)의 갈래 색 얇은 테두리(약 1px — 같은 날 「더 얇게」) 2겹이 1초 간격으로 1 → 1.45배까지 퍼지며 사라진다
+   (한 겹 2초, 처음 빠르고 끝에 느려지는 이징) — ripSync가 노드 앞(.bb 첫 자식)에 넣고 빼므로 도형 · 아바타 뒤에 깔린다 */
+.node .rip{position:absolute;width:var(--s);height:var(--s);left:calc(var(--s) / -2);top:calc(var(--s) / -2);pointer-events:none;color:var(--c)}
+.node .rip svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;transform-origin:50% 50%;animation:huRip 2s cubic-bezier(.22,.61,.36,1) infinite;will-change:transform,opacity}
+.node .rip svg:nth-child(2){animation-delay:1s}
+@keyframes huRip{0%{transform:scale(1);opacity:0}15%{opacity:.9}100%{transform:scale(1.45);opacity:0}}
+@media (prefers-reduced-motion: reduce){.node .rip svg{animation:none;opacity:.45;transform:scale(1.2)}.node .rip svg+svg{display:none}}
 html.v2 .node .dot>svg{grid-area:1/1}   /* 도형과 아이콘을 같은 칸에 겹쳐 놓는다 */
 html.v2 .node .dot svg:not(.shp){position:relative;z-index:1;width:48%;height:48%;color:#fff;opacity:.74;filter:drop-shadow(0 1px 1.3px rgba(0,0,0,.32));transition:opacity 160ms ease}
 html.v2 .node:hover .dot svg:not(.shp),html.v2 .node.hl .dot svg:not(.shp),html.v2 .node:focus-visible .dot svg:not(.shp){opacity:1}
@@ -569,7 +582,7 @@ html.v1 .stage.space .lens{border-color:rgba(200,215,255,.6);background:radial-g
 .trailbar{max-height:64px;transition:max-height 460ms ease,padding 460ms ease,opacity 360ms ease}
 .app.guest .trailbar{max-height:0;padding-top:0;padding-bottom:0;border-bottom-width:0;opacity:0;overflow:hidden}
 .legend,.gauge,.viewseg,.tidybtn{transition:opacity 420ms ease 220ms}
-.app.guest .legend,.app.guest .gauge,.app.guest .tidybtn,.app.guest .viewseg,.app.guest .hint{opacity:0 !important;pointer-events:none !important}
+.app.guest .legend,.app.guest .gauge,.app.guest .tidybtn,.app.guest .viewseg,.app.guest .brtog,.app.guest .hint{opacity:0 !important;pointer-events:none !important}
 @keyframes heroOut{to{opacity:0;transform:translate(-50%,-16px)}}
 .app.guest.launching .hero{animation:heroOut 380ms ease forwards}   /* 소개 문구는 위로 살짝 올라가며 사라진다 */
 @media (max-width:760px){.app.guest .panel{display:none !important}}
@@ -681,10 +694,10 @@ html.v2.dark .g-back{color:var(--text-3)}
             <button role="radio" data-m="expand">펼쳐 나가기</button>
           </div>
           <p id="modeNote"></p>
-          <div class="pop-row" style="margin-top:18px"><label id="branchLbl">보이는 가지</label></div>
+          <div class="pop-row" style="margin-top:18px"><label id="branchLbl">펼쳐 본 것</label></div>
           <div class="seg" role="radiogroup" aria-labelledby="branchLbl">
             <button role="radio" data-b="all">모두 보기</button>
-            <button role="radio" data-b="focus">지금 노드의 가지만</button>
+            <button role="radio" data-b="focus">지금 흐름만</button>
           </div>
           <p id="branchNote"></p>
           <div class="pop-row" style="margin-top:18px"><label id="pickLbl">뻗을 방향 고르기</label></div>
@@ -731,7 +744,7 @@ html.v2.dark .g-back{color:var(--text-3)}
         </div>
       </div>
       <button class="tidybtn" id="tidyBtn" title="중심 노드 기준으로 한 번에 정리해요"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="2.4"/><circle cx="10" cy="10" r="7"/><path d="M10 3v2M10 15v2M3 10h2M15 10h2"/></svg>정리하기</button>
-      <div class="viewseg brseg" role="radiogroup" aria-label="지난 노드"><span class="vs-l" aria-hidden="true">지난 노드</span><button role="radio" data-b="all">보기</button><button role="radio" data-b="focus">숨기기</button></div>
+      <button type="button" class="brtog" id="brTog" role="switch" aria-checked="true" title="켜면 펼쳐 본 것을 모두, 끄면 지금 흐름만 보여 줘요"><span class="bt-l">전체 보기</span><span class="bt-sw" aria-hidden="true"></span></button>
       <div class="lens" id="lens" aria-hidden="true"><span>돋보기</span></div>
       <div class="picker" id="picker" aria-label="펼칠 갈래 고르기"></div>
       <svg class="uilayer" id="uiLayer" aria-hidden="true"><g id="ringG"></g><g id="pullG"></g></svg>
@@ -965,7 +978,13 @@ const ICON={
 const C=d=>`var(--${d})`;
 /* 노드 모양: 스킬 육각형 · 커리어 둥근 네모 · 콘텐츠 원 (색과 함께 갈래를 두 번 알려 준다) */
 const SHP={skill:'<polygon points="27.5,11 72.5,11 95,50 72.5,89 27.5,89 5,50"/>',career:'<rect x="8" y="8" width="84" height="84" rx="14"/>',content:'<circle cx="50" cy="50" r="45"/>',me:'<circle cx="50" cy="50" r="45"/>'};
-const SHAPE=d=>`<svg class="shp" viewBox="0 0 100 100" aria-hidden="true">${SHP[d]||SHP.content}</svg>`;   // 납작한 단색 도형(볼록한 명암 없음)
+const SHAPE=d=>`<svg class="shp" viewBox="0 0 100 100" aria-hidden="true">${SHP[d]||SHP.content}</svg>`;
+function ripSync(el,on){   // 2026-12-15: 고른 노드 파장(위 .rip, 테두리 2겹) — 고른 노드에만 넣고, 고름이 풀리면 뺀다
+  const bb=el.firstChild,r=bb&&bb.querySelector(':scope>.rip');if(!bb)return;
+  if(!on){if(r)r.remove();return}if(r)return;
+  const n=byId.get(el.dataset.id),w=`<svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${SHP[n&&n.d]||SHP.content}</g></svg>`;
+  bb.insertAdjacentHTML('afterbegin',`<span class="rip" aria-hidden="true">${w}${w}</span>`);
+}   // 납작한 단색 도형(볼록한 명암 없음)
 const SW=d=>`<svg class="sw shp" viewBox="0 0 100 100" aria-hidden="true">${SHP[d]}</svg>`;
 const SWI=d=>`<span class="swi" aria-hidden="true">${SHAPE(d)}${ICON[d]}</span>`;   // 필터 버튼용: 노드와 같은 도형 + 아이콘
 const PAL={skill:[242,140,0],career:[47,123,255],content:[23,178,106],me:[201,205,214]};   // 선 색 섞기용(CSS 색과 같게)
@@ -1077,7 +1096,7 @@ function renderMap(animate){
   for(const [id,p] of map){
     let el=els.get(id);
     if(!el){el=mkNode(id);els.set(id,el);el.style.transition='none';el.firstChild.style.opacity='0';el.style.transform=`translate(${g.cx}px,${g.cy}px) scale(.35)`;fresh.push([el,p]);}
-    el.classList.toggle('center',p.role==='center');
+    el.classList.toggle('center',p.role==='center');ripSync(el,p.role==='center');
     el.classList.toggle('prev',id===prev&&p.role!=='center');
     el.classList.toggle('visited',visited.has(id)&&p.role!=='center');
     el.classList.toggle('quiet',!!p.quiet);
@@ -1413,7 +1432,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drawer').classList.contai
 const SKEY='skill-galaxy-apl-settings-v1';
 S.tiltDeg=38;S.mode='expand';S.pick='icons';S.treeView=false;S.branch='all';S.bg='space';S.lens=true;S.style='v2';S.auth=false;S.owned=[];S.avatar='default';S.avatarData=null;
 try{const v=JSON.parse(localStorage.getItem(SKEY)||'null');if(v&&v.per>=1&&v.per<=10)S.per=v.per;if(v&&v.tilt>=0&&v.tilt<=60)S.tiltDeg=v.tilt;if(v&&(v.mode==='dive'||v.mode==='expand'))S.mode=v.mode;if(v&&v.noNudge)S.noNudge=true;if(v&&v.tree)S.treeView=true;if(v&&v.goal)S.goal=v.goal;if(v&&(v.branch==='all'||v.branch==='focus'))S.branch=v.branch;if(v&&(v.bg==='space'||v.bg==='light'))S.bg=v.bg;if(v&&(v.style==='v1'||v.style==='v2'))S.style=v.style;if(v&&v.auth)S.auth=true;if(v&&Array.isArray(v.owned))S.owned=v.owned.filter(id=>byId.has(id));if(v&&['default','photo','custom'].includes(v.avatar))S.avatar=v.avatar;if(v&&typeof v.avatarData==='string')S.avatarData=v.avatarData}catch(e){}
-S.treeView=false;   // 2026-12-15: 트리 보기 없앰(물리 배치와 맞지 않음, 그 자리에 '지난 노드 보기 / 숨기기')
+S.treeView=false;   // 2026-12-15: 트리 보기 없앰(물리 배치와 맞지 않음, 그 자리에 '펼쳐 본 것 모두 보기' 토글)
 if(!S.auth)S.mode='expand';   // 처음 방문은 펼쳐 나가기 화면에서 시작
 const setBtn=$('setBtn'),setPop=$('setPop'),perIn=$('per'),perOut=$('perOut');
 const PICKNOTE={icons:'노드에 마우스를 올리거나 누르면 스킬·커리어·콘텐츠 세 갈래가 떠요. 노드를 누르기만 해서는 옮겨 가지 않고, 갈래를 하나 골라야 그 노드로 옮겨 가며 펼쳐요. 같은 갈래도 남은 노드가 있으면 계속 더 펼칠 수 있어요. 꺼 둔 갈래를 고르면 다시 켜고 펼쳐요.',all:'노드를 누르면 스킬·커리어·콘텐츠를 한꺼번에 펼쳐요.',ring:'노드에 마우스를 올리면 도메인별 고리가 나타나요. 고리 길이는 연관 개수예요. 고리에 올리면 펼칠 자리를 미리 보여 주고, 누르면 그 방향으로 그 도메인만 펼쳐요.',pull:'노드를 잡고 바깥으로 당겨요. 당기는 방향이 도메인(위 스킬, 오른쪽 아래 커리어, 왼쪽 아래 콘텐츠), 당긴 길이가 개수예요. 노드 위치 이동은 Alt+드래그예요.',combo:'노드에 올리면 고리가 나타나요. 고리를 누르면 기본 개수로, 고리를 잡고 당기면 당긴 방향과 길이만큼 펼쳐요.'};
@@ -1439,10 +1458,11 @@ document.querySelectorAll('.seg button[data-sty]').forEach(b=>b.onclick=()=>{if(
 document.querySelectorAll('.seg button[data-lens]').forEach(b=>b.onclick=()=>{const on=b.dataset.lens==='on';if(on===S.lens)return;S.lens=on;saveSet();syncLook();toast(on?'돋보기를 켰어요. 최대로 축소하면 커서 주변을 크게 보여 줘요':'돋보기를 껐어요')});
 applyBg();
 /* 보이는 가지: 모두 보기 / 지금 노드의 가지만(지나온 중심 노드는 길로 남기고, 거기서 뻗었던 다른 가지는 숨긴다) */
-const BRANCHNOTE={all:'펼친 노드를 모두 남겨 보여 줘요.',focus:'출발 노드에서 지금 노드까지 이어진 경로와 지금 노드, 지금 노드에서 뻗은 노드만 보여요. 나머지 지난 노드는 숨겨요.'};
-function syncBranch(){{const b=document.querySelector('.brseg');if(b)b.hidden=!!HU_MINE}document.querySelectorAll('.seg button[data-b],.viewseg button[data-b]').forEach(b=>b.setAttribute('aria-checked',b.dataset.b===S.branch));$('branchNote').textContent=BRANCHNOTE[S.branch]+(S.mode!=='expand'?' 펼쳐 나가기 방식에서 동작해요.':'')}
-function applyBranch(v){S.branch=v;saveSet();syncBranch();if(S.mode==='expand'&&W.steps.length){W.camHold=null;wClasses();wKick()}toast(v==='focus'?'지나온 경로와 지금 노드만 보여 줘요':'지난 노드를 모두 보여 줘요')}
-document.querySelectorAll('.seg button[data-b],.viewseg button[data-b]').forEach(b=>b.onclick=()=>{if(b.dataset.b!==S.branch)applyBranch(b.dataset.b)});
+const BRANCHNOTE={all:'지금까지 펼쳐 본 것을 모두 보여 줘요',focus:'처음부터 지금까지 따라온 길과 지금 보고 있는 것에서 뻗은 것만 보여 줘요'};   // 2026-12-15: '노드' 같은 관리자 말 대신 일반 사용자 말로
+function syncBranch(){{const b=$('brTog');if(b){b.hidden=!!HU_MINE;b.setAttribute('aria-checked',S.branch!=='focus')}}document.querySelectorAll('.seg button[data-b]').forEach(b=>b.setAttribute('aria-checked',b.dataset.b===S.branch));$('branchNote').textContent=BRANCHNOTE[S.branch]+(S.mode!=='expand'?'. 펼쳐 나가기 방식에서 동작해요.':'')}
+function applyBranch(v){S.branch=v;saveSet();syncBranch();if(S.mode==='expand'&&W.steps.length){W.camHold=null;wClasses();wKick()}toast(v==='focus'?'따라온 길과 지금 보고 있는 것만 보여 줘요':'펼쳐 본 것을 모두 보여 줘요')}
+document.querySelectorAll('.seg button[data-b]').forEach(b=>b.onclick=()=>{if(b.dataset.b!==S.branch)applyBranch(b.dataset.b)});
+{const t=$('brTog');if(t)t.onclick=()=>applyBranch(S.branch==='focus'?'all':'focus')}   // 오른쪽 위 토글: 켜짐 = 펼쳐 본 것 모두 보기
 syncBranch();
 
 /* ---------- dive (z-axis) ---------- */
@@ -1623,6 +1643,7 @@ function resetPan(){if(S.panX||S.panY){S.panX=0;S.panY=0;$('scene').style.transi
     d={x:e.clientX,y:e.clientY,t0:S.tiltDeg,px:S.panX,py:S.panY,tilt:e.shiftKey,moved:false,id:e.pointerId};
   });
   stage.addEventListener('pointermove',e=>{
+    if(d&&S.pinch){if(d.moved){stage.classList.remove('dragging','tilting');$('scene').style.transition=''}d=null;return}   // 두 손가락 확대 · 축소 중에는 화면 이동을 멈춘다
     if(!d||e.pointerId!==d.id)return;
     const dx=e.clientX-d.x,dy=e.clientY-d.y;
     if(!d.moved){if(Math.hypot(dx,dy)<4)return;d.moved=true;stage.setPointerCapture(d.id);stage.classList.add('dragging');stage.classList.toggle('tilting',d.tilt);$('scene').style.transition='none';if(hoverId)hover(hoverId,false)}
@@ -1645,6 +1666,32 @@ function resetPan(){if(S.panX||S.panY){S.panX=0;S.panY=0;$('scene').style.transi
   stage.addEventListener('dblclick',e=>{if(!blocked(e.target)){resetView();toast('화면을 원래 위치와 크기로 되돌렸어요')}});
   stage.addEventListener('dblclick',e=>{const el=e.target.closest('#wNodes .node');if(!el||S.mode!=='expand'||S.guest||!W.steps.length)return;const m=W.nodes.get(el.dataset.id);if(!m)return;   // 2026-12-15: 노드 더블클릭 = 화면만 그 노드로(APL)
     resetPan();W.camHold={idx:wIdx(),x:m.tx,y:m.ty};wKick()});
+})();
+
+/* 2026-12-15(사용자 지정 「모바일에서 두 손가락 확대 · 축소」): 터치 두 손가락 — 벌리면 확대 · 오므리면 축소(휠과 같은 0.4~2.5배), 두 손가락 가운데를 기준으로 하고 가운데를 옮기면 화면도 따라 옮겨진다.
+   그동안 한 손가락 화면 이동 · 노드 끌기는 멈춘다(S.pinch). 처음 방문 화면(S.guest)은 고정 */
+S.pinch=false;
+(function(){
+  const P=new Map(),badge=$('tiltBadge');let z=null;
+  const mid=()=>{const [a,b]=[...P.values()],r=stage.getBoundingClientRect();return {x:(a.x+b.x)/2-r.left-r.width/2,y:(a.y+b.y)/2-r.top-r.height/2,d:Math.hypot(a.x-b.x,a.y-b.y)||1,cx:(a.x+b.x)/2-r.left,cy:(a.y+b.y)/2-r.top}};
+  stage.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='touch'||S.guest)return;
+    P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size===2){const m=mid();z={d0:m.d,v0:S.vz,qx:(m.x-S.panX)/S.vz,qy:(m.y-S.panY)/S.vz};S.pinch=true;$('scene').style.transition='none';if(hoverId)hover(hoverId,false)}
+  },true);
+  stage.addEventListener('pointermove',e=>{
+    if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(!z||P.size<2)return;
+    const m=mid(),v1=Math.max(.4,Math.min(2.5,z.v0*m.d/z.d0));
+    S.vz=v1;S.panX=m.x-v1*z.qx;S.panY=m.y-v1*z.qy;applyPan();
+    badge.textContent=`${Math.round(v1*100)}%`;badge.style.left=(m.cx+16)+'px';badge.style.top=(m.cy-40)+'px';badge.classList.add('show');
+  },true);
+  const end=e=>{
+    if(!P.delete(e.pointerId))return;
+    if(z&&P.size<2){z=null;$('scene').style.transition='';setTimeout(()=>badge.classList.remove('show'),260)}
+    if(!P.size)setTimeout(()=>{S.pinch=false},0);   // 두 손가락을 다 뗀 뒤에 다시 한 손가락 이동 · 노드 끌기
+  };
+  stage.addEventListener('pointerup',end,true);stage.addEventListener('pointercancel',end,true);
 })();
 
 /* ---------- 노드 드래그: 펼쳐진 노드를 잡아서 원하는 자리로 옮긴다 ----------
@@ -1676,6 +1723,7 @@ S.pins={};
     nd={id,x0:e.clientX,y0:e.clientY,moved:false,pid:e.pointerId};
   },true);
   stage.addEventListener('pointermove',e=>{
+    if(nd&&S.pinch){if(nd.moved){stage.classList.remove('dragging');if(S.mode==='expand')phDrag(false)}nd=null;return}   // 두 손가락이 닿으면 노드 끌기는 그만
     if(!nd||e.pointerId!==nd.pid)return;
     const dx=e.clientX-nd.x0,dy=e.clientY-nd.y0;
     if(!nd.moved){
@@ -1978,6 +2026,9 @@ function planFan(n,fresh,base,cx,cy,sc,self=true,ctx=null){
   }
   return out;
 }
+/* 2026-12-15(사용자 지정 「무엇을 누르든 그 노드에서 펼쳐지는 스킬은 최대 10개」): 한 노드에서 뻗은 스킬 = 몇 번을 펼쳐도 합쳐서 10개까지(다른 갈래는 그대로) */
+const SK_MAX=10;let skCap=false;
+const skRoom=id=>Math.max(0,SK_MAX-[...W.nodes.values()].filter(m=>m.parent===id&&m.d==='skill').length);
 function wExpand(id,delay0,opts,canMove){
   opts=opts||{};const n=W.nodes.get(id);n.doneD=n.doneD||new Set();
   const act=ORDER.filter(d=>S.filters[d]);
@@ -1988,6 +2039,7 @@ function wExpand(id,delay0,opts,canMove){
   const src=id==='me'&&S.goal?S.goal:id;   // '나'는 고른 목표 커리어 그 자체 — 그 커리어의 연관으로 펼친다
   if(opts.ids)opts.ids.filter(x=>byId.has(x)&&!W.nodes.has(x)&&x!==src).forEach(x=>{const nn=byId.get(x);fresh.push({n:nn,d:nn.d,why:'내가 가진 스킬',isNew:true})});   // 처음 고른 가진 스킬
   else ds.forEach(d=>neighbors(src,d).filter(it=>!W.nodes.has(it.n.id)&&it.n.id!==src).slice(0,k).forEach(it=>fresh.push({...it,d,isNew:true})));
+  skCap=false;{let room=skRoom(id);for(let i=0;i<fresh.length;i++)if(fresh[i].d==='skill'){if(room>0)room--;else{fresh.splice(i--,1);skCap=true}}}   // 스킬은 이 노드에서 합쳐 10개까지
   let base=opts.angle!==undefined?opts.angle:null;
   if(base===null&&n.parent){const p=W.nodes.get(n.parent);base=Math.atan2(n.ty-p.ty,n.tx-p.tx)}
   const kk=fresh.length;
@@ -2081,7 +2133,7 @@ function wClasses(){
   const map=new Map();
   // 부모가 꺼지면 그 아래 가지도 함께 꺼진다 — 선 없이 떠 있는 노드가 생기지 않게
   const hidMemo=new Map();
-  const br=S.branch==='focus'&&!HU_MINE,anc=new Set();   // 2026-12-15 '지난 노드 숨기기': 경로 = 출발 노드에서 지금 노드까지 이어진 줄기(형제를 눌렀던 기록은 경로가 아님)
+  const br=S.branch==='focus'&&!HU_MINE,anc=new Set();   // 2026-12-15 '펼쳐 본 것 모두 보기' 끔: 경로 = 출발 노드에서 지금 노드까지 이어진 줄기(형제를 눌렀던 기록은 경로가 아님)
   if(br)for(let x=W.nodes.get(focus),t=0;x&&t<999;x=x.parent&&W.nodes.get(x.parent),t++)anc.add(x.id);
   const isHid=m=>{if(hidMemo.has(m.id))return hidMemo.get(m.id);hidMemo.set(m.id,false);
     const keep=m.id===focus||(br?anc.has(m.id):trail.has(m.id));   // 지금 노드와 지나온 길(숨기기에서는 경로 줄기)은 항상 보인다
@@ -2091,7 +2143,7 @@ function wClasses(){
     const el=W.els.get(m.id),isF=m.id===focus,inPath=pathSet.has(m.id);
     m.ts=isF?g.cs:m.sb;
     const hid=isHid(m);
-    el.classList.toggle('center',isF);el.classList.toggle('prev',m.id===prev);
+    el.classList.toggle('center',isF);ripSync(el,isF);el.classList.toggle('prev',m.id===prev);
     el.classList.toggle('visited',inPath&&!isF&&m.id!==prev);
     el.classList.toggle('faded',!near.has(m.id)&&!trail.has(m.id));el.classList.toggle('hid',hid);el.classList.toggle('owned',!!(S.owned&&S.owned.includes(m.id)));
     el.querySelector('.mark').textContent=m.id===prev?'왔던 곳':'지나옴';
@@ -2178,7 +2230,7 @@ function expandGo(id,how,opts){
   resetPan();W.camHold=null;
   const i=wIdx(),k=W.steps.findIndex(s=>s.id===id);
   if(hoverId)hover(hoverId,false);
-  const none=()=>{if(pickAfter)return;const d=opts&&opts.domains&&opts.domains[0];toast(d?`더 펼칠 ${j(DOM[d].label,'이','가')} 없어요`:'더 펼칠 노드가 없어요')};
+  const none=()=>{if(pickAfter)return;if(skCap){skCap=false;toast('스킬은 한 노드에서 10개까지 펼쳐요');return}const d=opts&&opts.domains&&opts.domains[0];toast(d?`더 펼칠 ${j(DOM[d].label,'이','가')} 없어요`:'더 펼칠 노드가 없어요')};
   if(id===W.steps[i].id){if(opts){if(!wExpand(id,60,opts))none();wClasses();wKick()}return}
   if(k>=0){W.tt=k;S.log.push({id,how,t:Date.now()});if(opts&&!wExpand(id,380,opts))none();wCommit(false);return}
   if(!W.nodes.has(id)){
@@ -2217,7 +2269,7 @@ function applyMode(m,boot){
 const RING_ORDER=['skill','career','content'];
 const ringG=$('ringG'),pullG=$('pullG');
 let RG={id:null,hideT:0,hov:null,built:null};
-function freshCount(id,d){const src=id==='me'&&S.goal?S.goal:id;return neighbors(src,d).filter(it=>!W.nodes.has(it.n.id)&&it.n.id!==src).length}
+function freshCount(id,d){const src=id==='me'&&S.goal?S.goal:id,c=neighbors(src,d).filter(it=>!W.nodes.has(it.n.id)&&it.n.id!==src).length;return d==='skill'?Math.min(c,skRoom(id)):c}
 function ringOpen(id){if(S.mode!=='expand'||!['ring','combo'].includes(S.pick))return;const m=W.nodes.get(id);if(!m||m.bloom)return;clearTimeout(RG.hideT);if(RG.id!==id){RG.id=id;RG.hov=null;RG.built=null}}
 function ringClose(){clearTimeout(RG.hideT);RG.hideT=setTimeout(()=>{if(!PL){RG.id=null;RG.hov=null;RG.built=null;ringG.innerHTML=''}},320)}
 function ringHideNow(){RG.id=null;RG.hov=null;RG.built=null;ringG.innerHTML=''}
@@ -2351,7 +2403,7 @@ function pickOpen(id,pin){
   pickHideNow();PK.id=id;PK.pinned=!!pin;W.els.get(id).classList.add('picking');
   const box=$('picker');
   box.innerHTML=RING_ORDER.map(d=>{const cnt=freshCount(id,d),done=!!(m.doneD&&m.doneD.has(d));const off=cnt===0;   // 남은 노드가 있으면 늘 고를 수 있다 — 숫자가 있는데 꺼져 있는 일이 없게(꺼 둔 갈래도 누르면 다시 켜고 펼친다)
-    const why=cnt===0?`더 펼칠 ${j(DOM[d].label,'이','가')} 없어요`:`${DOM[d].label} ${Math.min(cnt,perE())}개 ${done?'더 ':''}펼치기${S.filters[d]?'':' · 꺼 둔 갈래를 다시 켜요'}`;
+    const why=cnt===0?(d==='skill'&&!skRoom(id)?'스킬은 한 노드에서 10개까지 펼쳐요':`더 펼칠 ${j(DOM[d].label,'이','가')} 없어요`):`${DOM[d].label} ${Math.min(cnt,perE())}개 ${done?'더 ':''}펼치기${S.filters[d]?'':' · 꺼 둔 갈래를 다시 켜요'}`;
     return `<button class="pk${off?' off':''}" data-d="${d}" style="--c:${C(d)}" aria-label="${why}" ${off?'aria-disabled="true"':''}>${ICON[d]}${cnt?`<span class="cnt">${cnt}</span>`:''}<span class="tipl">${why}</span></button>`}).join('');
   PK.built=id;
   box.querySelectorAll('.pk').forEach((b,i)=>{
@@ -2760,6 +2812,10 @@ const SKY={cam:{x:0,y:0}};
     return P.f*h;
   }
   const opOf=el=>{const b=el.firstChild;return b?parseFloat(getComputedStyle(b).opacity):1};
+  const TW=[.75,1.75,3.2],TO=[.4,.7,1];   // 2026-12-15(사용자 지정 「두께를 세 단계로 — 연관도가 가까우면 두껍게, 가장 먼 것은 얇게」 → 「두께 차이를 더 크게, 투명도도 차이 나게」): 낮음 · 중간 · 높음 두께와 진하기 배율
+  const split=(i,n)=>{const c=Math.ceil(n/3);return i<c?2:i>=n-c?0:1};   // 같이 펼친 것 중 연관도 순위 — 위 1/3 두껍게 · 아래 1/3 얇게 · 나머지 중간(점수 기준은 갈래마다 몰려 한 번 펼칠 때 한두 단계만 보였음)
+  const tierOf=(par,id,d)=>{const sib=[...W.nodes.values()].filter(m=>m.parent===par&&m.d===d).map(m=>({id:m.id,s:phScore(par,m.id)})).sort((x,y)=>y.s-x.s||(x.id<y.id?-1:1));
+    if(sib.length<2){const s=phScore(par,id);return s>=.5?2:s>=.3?1:0}return split(sib.findIndex(x=>x.id===id),sib.length)};   // 하나만 펼쳤으면 연관도 점수(.5 · .3)로
   function seg(A,B,ra,rb,lp){
     const dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
     const da=bound(A,ra,ux,uy),db=bound(B,rb,-ux,-uy);   // 간격 없이 도형 가장자리에서 시작 · 끝
@@ -2800,7 +2856,7 @@ const SKY={cam:{x:0,y:0}};
         if(A)for(const [id,p] of lastLayout.map){
           if(p.role==='center')continue;const el=els.get(id);if(!el)continue;const B=rectOf(el,sr);if(!B)continue;
           const strong=p.rank<3,f=(cHover||hoverId===id)?1:hovering?.22:.6,o=opOf(el)*f;if(o<.01)continue;
-          L.push({A,B,ra:A.r,rb:B.r,c:strong?(v2?dc(p.d):K.l):K.b,o,w:strong?(v2?2.4:2.6):1.2});
+          const sd=[...lastLayout.map.values()].filter(q=>q.role!=='center'&&q.d===p.d).length,ti=split(p.rank,sd);L.push({A,B,ra:A.r,rb:B.r,c:strong?(v2?dc(p.d):K.l):K.b,o:o*TO[ti],w:TW[ti]});
         }}
     }else if(W.steps.length){
       const focus=W.focus,pathSet=W.pathSet||new Set();
@@ -2815,7 +2871,8 @@ const SKY={cam:{x:0,y:0}};
         const base=grow?Math.max(.0,par.o)*Math.min(1,child.o*1.5):Math.max(.35,Math.min(A.o,B.o));
         const o=base*(onPath?1:live?1:.8)*(onPath||hv||grow?1:.6);if(o<.01)continue;
         const rc=grow&&child.s>0?RC.r*(child.sb/child.s):RC.r;   // 펼치는 중엔 다 커졌을 때의 가장자리까지만
-        L.push({A:RA,B:RC,ra:RA.r,rb:RC.r,c:v2?(onPath?K.p:(live||hv)?dc(child.d):K.b):(onPath?K.p:live?K.l:K.b),o,w:onPath?2.4:live?2:(v2?1.1:1.2)});
+        const tk=par.id+'|'+(par.id==='me'?S.goal:'')+'|'+W.nodes.size;if(child._tk!==tk){child._tk=tk;child._ti=tierOf(par.id,child.id,child.d)}   // 두께 · 진하기 = 연관도 3단계(지나온 길 · 지금 노드는 색으로 구분)
+        L.push({A:RA,B:RC,ra:RA.r,rb:RC.r,c:v2?(onPath?K.p:(live||hv)?dc(child.d):K.b):(onPath?K.p:live?K.l:K.b),o:o*TO[child._ti],w:TW[child._ti]});
       }
     }
     const at=(e,k)=>`stroke="${e.c}" stroke-opacity="${e.o.toFixed(3)}" stroke-width="${(e.w*k).toFixed(2)}" stroke-linecap="round"`;
