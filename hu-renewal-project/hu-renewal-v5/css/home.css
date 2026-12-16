@@ -7217,7 +7217,7 @@ body.cnfs-on{overflow:hidden}
 }
 
 /* 2026-12-16(사용자 지정 「모바일 타블렛에서 gnb는 로고와 휴넷플러스만 유지 · 플로팅은 아니고 스크롤하면 그냥 위로 올라감 — 페이지에 붙어있음 · 서브도 gnb 모두 제거」):
-   모바일 · 태블릿(~1023) = 위쪽 바(.top) 안 씀 — 메인(홈 · 콘텐츠) 맨 위에만 로고 + HU Plus 줄(#mlogo, #main 첫 줄이라 페이지와 같이 올라감, 선 없음),
+   모바일 · 태블릿(~1023) = 위쪽 바(.top) 안 씀 — 홈 맨 위에만(같은 날 「컨텐츠 페이지 지엔비 삭제」로 콘텐츠 뺌) 로고 + HU Plus 줄(#mlogo, #main 첫 줄이라 페이지와 같이 올라감, 선 없음),
    스킬갤럭시 · 마이클래스 · 서브 화면은 그 줄도 없음. --top = 0(위에 붙는 것들이 화면 맨 위에). .top은 검색(m-search)일 때 검색 칸으로만, 평소에는 콘텐츠 카테고리 알약(#tcat)만 띄우는 빈 틀.
    기업교육 = 푸터 첫 메뉴(아이콘과 함께), 알림 = 바텀 메뉴 프로필 숫자, 바로 가기(다이렉트 네비) = 모바일은 바텀 메뉴 길게 누르기 */
 .mlogo,.ft-nav>.ft-mo{display:none}
@@ -7250,3 +7250,25 @@ body.cnfs-on{overflow:hidden}
   .mlogo{height:64px;margin:calc(-1 * var(--spacing-16)) calc(-1 * var(--spacing-16)) var(--spacing-16);padding:0 var(--spacing-16)}   /* #main 안쪽 여백 32만큼 */
 }
 
+/* 2026-12-16(사용자 지정 「모바일에서 좌우 버튼은 없애줘」): 모바일 메뉴 줄(콘텐츠 분류 · 2뎁스 등 .hs) = 좌우 화살표(.hs-b) 없음 — 손가락으로 밀기만, 넘칠 때 양 끝 흐림(40)만 남김(버튼 자리 비우던 --hs-cut 0) */
+@media (max-width:767px){
+  .hs.hs .hs-b.hs-b{display:none}
+  .hs.hs{--hs-cut:0px;--hs-fade:40px}
+}
+/* 2026-12-16(사용자 지정 「모바일 정보패널 덮을 때 양쪽 버튼 리퀴드화 시키기」): 모바일(~767) 정보 패널(화면을 덮는 전체 패널, 갤럭시 안 아래 시트 제외) 위 두 버튼
+   (왼쪽 「갤럭시에서 보기」 .pk-gx · 「보던 화면으로」 · 오른쪽 닫기 .pk-nav) = 바텀 메뉴와 같은 리퀴드 글래스 44 동그라미(흰 62% + 흐림 24 · 채도 180% + 안쪽 빛 + 그림자, 다크 = 어두운 유리).
+   머리 줄(.pk-h)은 바탕 · 선 없이 내용 위에 떠 있고, 내용(.pk-b)이 그 아래로 지나감 — 처음 위치는 버튼 아래(위 8 + 44 + 8) */
+@media (max-width:767px){
+  body:not(.gx-pk) .peek .pk-h{position:absolute;top:0;left:0;right:0;z-index:3;min-height:0;padding:var(--spacing-4) var(--spacing-8) 0;background:none;border:0;box-shadow:none;pointer-events:none}   /* 좌우 16 = 바텀 메뉴 · 본문 선 */
+  body:not(.gx-pk) .peek .pk-h>:not(.sp){pointer-events:auto}
+  body:not(.gx-pk) .peek .pk-b{padding-top:calc(var(--spacing-4) + 44px + var(--spacing-4))}
+  body:not(.gx-pk) .peek .pk-h :is(.pk-nav,.pk-gx){width:44px;height:44px;padding:0;gap:0;border:0;border-radius:var(--radius-full);color:var(--icon-solid);
+    background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.5),0 0 0 .5px rgba(0,0,0,.06),var(--shadow-lg);-webkit-tap-highlight-color:transparent;transition:transform .2s}
+  body:not(.gx-pk) .peek .pk-h :is(.pk-nav,.pk-gx):active{transform:scale(.92)}
+  body:not(.gx-pk) .peek .pk-h :is(.pk-nav,.pk-gx) svg{width:20px;height:20px;color:inherit}
+  body:not(.gx-pk) .peek .pk-h .pk-gx::before,body:not(.gx-pk) .peek .pk-h .pk-gx::after{display:none}
+  body:not(.gx-pk) .peek .pk-h .pk-gx span{display:none}
+  body:not(.gx-pk) .peek .pk-h .pk-gx:hover svg{transform:none}
+  [data-theme='dark'] body:not(.gx-pk) .peek .pk-h :is(.pk-nav,.pk-gx){color:rgba(247,247,248,.75);background:rgba(27,28,30,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 16px 32px -4px rgba(0,0,0,.5)}
+}
