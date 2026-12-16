@@ -3010,12 +3010,16 @@ body.has-ft .main{padding-bottom:0}
 .ft-mid{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--spacing-16);margin-top:var(--spacing-12)}
 .ft-info{margin:0;line-height:var(--lh-body);color:var(--typography-black-45)}
 .ft-info i{display:inline-block;width:1px;height:12px;margin:0 var(--spacing-6);background:var(--line-outline);vertical-align:-1px}
-.ft-info button{margin-left:var(--spacing-6);padding:0;font-size:var(--fs-s);color:var(--typography-black-60);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-outline);letter-spacing:var(--tracking-tight)}
-.ft-info button:hover{color:var(--ink);text-decoration-color:currentColor}
+.ft-info button,.ft-info .ft-biz{margin-left:var(--spacing-6);padding:0;font-size:var(--fs-s);color:var(--typography-black-60);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-outline);letter-spacing:var(--tracking-tight)}
+.ft-info button:hover,.ft-info .ft-biz:hover{color:var(--ink);text-decoration-color:currentColor}
+/* 2026-12-16: 전체 푸터 사업자정보확인 = 공정위 사업자정보 공개페이지 새 창(전자상거래법 시행규칙 제7조 ② — 초기 화면에 연결, 전에는 준비 중 안내) */
 .ft-sns{display:flex;gap:var(--spacing-4);flex:none}
-.ft-sns a,.ft-sns button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:var(--typography-black-60);transition:background .15s,color .15s}
-.ft-sns a:hover,.ft-sns button:hover{background:var(--bg-faint);color:var(--ink)}
-.ft-sns svg{width:18px;height:18px}
+/* 2026-12-16: SNS = HDS sns 아이콘 모노톤(HU-Library hu/footer-sns) — 32 원 background/bg-page + 기호 icon/solid, 사이 8 */
+.ft-sns a,.ft-sns button{width:32px;height:32px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--bg-page);color:var(--icon-solid);transition:background .15s}
+/* 호버 · 누름 = HDS 인터랙션(role/hover 3% · role/pressed 5% 덮개)을 원 위에 얹어 살짝 어둡게(다크는 HDS 값대로 살짝 밝게) */
+.ft-sns a:hover,.ft-sns button:hover{background:linear-gradient(var(--role-hover),var(--role-hover)),var(--bg-page)}
+.ft-sns a:active,.ft-sns button:active{background:linear-gradient(var(--role-pressed),var(--role-pressed)),var(--bg-page)}
+.ft-sns svg{width:32px;height:32px}
 .ft-bot{display:flex;justify-content:space-between;align-items:center;gap:var(--spacing-8);flex-wrap:wrap;margin-top:var(--spacing-12);padding-top:var(--spacing-10);border-top:var(--border-1) solid var(--line)}
 .ft-cert{display:flex;flex-wrap:wrap;gap:var(--spacing-4)}
 .ft-cert li{display:inline-flex;align-items:center;gap:var(--spacing-3);height:30px;padding:0 var(--spacing-6) 0 var(--spacing-4);border-radius:var(--radius-full);box-shadow:inset 0 0 0 var(--border-1) var(--line);color:var(--typography-black-60);font-size:var(--fs-s);letter-spacing:var(--tracking-tight)}
@@ -3208,8 +3212,6 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .rs-nf-b{padding:var(--spacing-16) var(--spacing-12) var(--spacing-2)}
 .rs-nf-b h2{font-size:var(--fs-l);font-weight:var(--font-bold);color:var(--ink);letter-spacing:var(--trk-l)}
 .rs-nf-b p{margin-top:var(--spacing-4);font-size:var(--fs-m);line-height:var(--lh-body);color:var(--typography-black-60);word-break:keep-all;letter-spacing:var(--tracking-tight)}
-.rs-nf-mail{margin-top:var(--spacing-8);padding:var(--spacing-8);border-radius:var(--radius-md);background:var(--fill);font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);overflow-wrap:anywhere;letter-spacing:var(--tracking-tight)}
-.rs-nf-b p.rs-nf-old{margin-top:var(--spacing-6);font-size:var(--fs-s);color:var(--typography-black-45);letter-spacing:var(--tracking-tight)}
 .rs-nf .flt-f{display:grid;grid-template-columns:1fr 1fr;padding-top:var(--spacing-10)}
 .lg-next{margin-top:var(--spacing-20)}
 .lg-next:disabled{background:var(--bg-faint);color:var(--typography-black-45);box-shadow:none;cursor:default}
@@ -5049,9 +5051,13 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .pk-cps-act .btn.hb.on{color:var(--heart)}
 /* 2026-12-06(사용자 지정 · 시안 A 줄 정리형): 축약 푸터 — 링크 줄 + 저작권(양 끝) / 회사 정보 세 줄. 항목 사이 세로선 1px · 11, 넘치면 항목째 다음 줄 */
 .ft.ft-sm{line-height:var(--lh-body)}
-.ft-a-top{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-8);flex-wrap:wrap}
-.ft-a-top small{font-size:var(--fs-s);color:var(--typography-black-45);letter-spacing:var(--tracking-tight)}
-.ft-a-info{margin-top:var(--spacing-6);display:grid;gap:var(--spacing-2);color:var(--typography-black-45)}
+/* 2026-12-16(사용자 지정): 축약 푸터 = 왼쪽 위 링크 줄 · 왼쪽 아래 저작권, 오른쪽 끝 SNS는 링크 줄과 위를 맞춤(그리드, PC · 태블릿) — 회사 정보 세 줄 뺌.
+   모바일(~767)은 한 칸으로 SNS(맨 윗줄) → 링크 줄 → 저작권 차례(12-16 이어서 사용자 지정 — 폭이 모자라 링크 옆에 둘 수 없음) */
+.ft-a-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"links sns" "copy sns";column-gap:var(--spacing-8);row-gap:var(--spacing-6);align-items:start}
+.ft-a-grid>.ft-sep{grid-area:links}
+.ft-a-grid>small{grid-area:copy;font-size:var(--fs-s);color:var(--typography-black-45);letter-spacing:var(--tracking-tight)}
+.ft-a-grid>.ft-sns{grid-area:sns}
+@media (max-width:767px){.ft-a-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"sns" "links" "copy"}.ft-a-grid>.ft-sns{justify-self:start;margin-bottom:var(--spacing-4)}}   /* 12-16 이어서: SNS ↔ 링크 줄 = 12 + 8 = 20(사용자 지정 「간격을 좀더」), 링크 ↔ 저작권은 12 */
 .ft-sep{display:flex;flex-wrap:wrap;align-items:center;row-gap:var(--spacing-1);margin:0}
 .ft-sep>*{position:relative;padding:0 var(--spacing-6);word-break:keep-all}
 .ft-sep>*:first-child{padding-left:0}
@@ -5059,7 +5065,8 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .ft-sep a{color:var(--typography-black-80);font-weight:var(--font-medium)}
 .ft-sep a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .ft-sep a b{font-weight:var(--font-bold);color:var(--ink)}
-@media (max-width:767px){.ft-a-top{flex-direction:column;align-items:flex-start;gap:var(--spacing-4)}.ft-sep>*{padding:0 var(--spacing-4)}.ft-sep>*:first-child{padding-left:0}}
+.ft-sep a span{margin-left:var(--spacing-1);color:var(--typography-black-45)}
+@media (max-width:767px){.ft-sep>*{padding:0 var(--spacing-4)}.ft-sep>*:first-child{padding-left:0}}
 /* ===== 결제 · 구매내역(2026-12-06 사용자 지정 — 톤 = 설정 · 회원정보 · 마이클래스: .msg 페이지 · 옅은 회색 면 상자 · 상태 배지 .ms-st · 고스트 탭 · 게시판형 줄) =====
    주문서 = 한 칸(폭 640), 섹션은 카드를 겹치지 않고 구분선으로 나눔(정책서 §2-1) · 모바일은 결제 금액 + 결제하기가 아래에 붙음 */
 .msg.od{max-width:640px}
@@ -5537,7 +5544,7 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .btn svg{width:16px;height:16px}
   .pill,.sugg button,.lg-pill,.lg-all,.od-pm,.od-ezi,.srs-cb,.pf-mb,.ft-more,.gg-list button,.pk-tags .sk-tag.lg,.sk-tag.lg,.dtp .pk-tags .sk-tag,.msa-lk,.msa-hd .msa-lk,.msa-f .msa-lk,.fm-later .sec-h a.fm-go{font-size:var(--fs-s);letter-spacing:var(--tracking-tight)}
   /* 모달 본문 — 확인 창 설명 · 이메일 상자, 상세 필터 항목 이름, 주소 검색 안내 · 결과, 결제내역 값, 목표 커리어 고르기 설명 */
-  .rs-nf-b p,.rs-nf-mail,.ft-l,.pc-tip p,.pc-tip dt,.pc-tip dd,.pc-a,.pc-none,.mb-bl dd,.gg-sub{font-size:var(--fs-s);letter-spacing:var(--tracking-tight)}
+  .rs-nf-b p,.ft-l,.pc-tip p,.pc-tip dt,.pc-tip dd,.pc-a,.pc-none,.mb-bl dd,.gg-sub{font-size:var(--fs-s);letter-spacing:var(--tracking-tight)}
 }
 /* 2026-12-07(사용자 지정 — 모바일 아래 메뉴 · 찾기): 모바일(767 이하)만 — 태블릿 · PC(데스크톱) 화면은 그대로 */
 .fnd-btn{display:none}   /* 콘텐츠 목록 위 찾기 버튼 = 모바일만 */
@@ -5661,10 +5668,7 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .tmenu{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
   .tmenu svg{width:24px;height:24px}
   .tmenu:active{background:var(--fill)}
-  .tmenu-dot{position:absolute;top:9px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--heart);box-shadow:0 0 0 2px var(--bg-surface);pointer-events:none}
-  .tmenu-dot[hidden]{display:none}
   body.gx-page .top .tmenu{color:#fff}
-  body.gx-page .top .tmenu-dot{box-shadow:0 0 0 2px #17171A}
   /* 전체 메뉴 = 화면 전체(어두운 막 없음), 왼쪽에서 밀려 들어옴 */
   .mnav{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);background:var(--bg-surface);color:var(--ink);transform:translateX(-100%);transition:transform .28s cubic-bezier(.22,.9,.25,1)}
   .mnav[hidden]{display:none}
@@ -5759,7 +5763,6 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   body.top-hide .top .tmenu,body.top-hide .top .tm[data-msearch]{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);
     box-shadow:0 0 0 var(--border-1) rgba(17,17,26,.08),var(--shadow-md)}
   [data-theme='dark'] body.top-hide .top .tmenu,[data-theme='dark'] body.top-hide .top .tm[data-msearch]{background:rgba(36,37,41,.6);box-shadow:0 0 0 var(--border-1) rgba(255,255,255,.12),var(--shadow-md)}
-  body.top-hide .top .tmenu-dot{box-shadow:none}
   /* 홈 묶음 사이: 선 위아래 32 → 24로 좁혀 일정하게(갤럭시 ↔ 추천 상자 ↔ 첫 섹션 24, 섹션 ↔ 섹션 = 24 · 선 · 24) */
   body[data-page="home"] #view>.sec,body[data-page="guest"] #view>.sec{padding-top:var(--spacing-12);padding-bottom:var(--spacing-12)}
   body[data-page="home"] #view>.sec.forme,body[data-page="guest"] #view>.sec.forme{padding-top:0;padding-bottom:0}
@@ -5792,7 +5795,6 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .top .tmenu,.top .tm{width:44px;height:44px}   /* 2026-12-07(사용자 지정): 누르는 영역 40 → 44(iOS 최소 터치 크기), 아이콘 22/20 → 24 — 위쪽 바 높이 48은 그대로 */
   .top .tmenu svg{width:24px;height:24px}
   .top .tm .ic{width:24px;height:24px}
-  .tmenu-dot{top:9px;right:8px}
   body.m-search .top .tsearch,body.m-search .tcancel{height:40px}
   body.m-search .top .tsearch{min-width:0}
   body.m-search .top .tsearch.open{box-shadow:inset 0 0 0 var(--border-1) var(--line)}   /* 2026-12-09(사용자 지정): 모바일 검색 입력 = 그림자 없이 선만 */
@@ -6951,7 +6953,7 @@ body.cnfs-on{overflow:hidden}
   body.gx-page .top .tmenu,body.gx-page .top .tm{color:#fff}
   body.gx-page .top .tright>a.tbiz.tbiz{color:rgba(255,255,255,.85)}
   body.gx-page .top .tmenu:active,body.gx-page .top .tm:active{background:rgba(255,255,255,.08)}
-  body.gx-page .top .tmenu-dot,body.gx-page .top .nbadge{box-shadow:0 0 0 2px #17171A}
+  body.gx-page .top .nbadge{box-shadow:0 0 0 2px #17171A}
   body.gx-pk #pkDock .peek.drag{transition:transform .38s cubic-bezier(.22,.9,.25,1)}   /* 2026-12-15(사용자 지정 「손잡이 — 누르면 맨 아래 · 중간 · 맨 위, 끌어 놓으면 가까운 자리에 자석처럼」): 끄는 동안은 높이가 손가락을 바로 따라오고, 놓으면 살짝 넘쳤다 붙는 움직임(위 height 전환) */
   body.gx-pk #pkDock .pk-grip{display:flex;flex:none;justify-content:center;align-items:center;width:100%;height:20px;margin:0;padding:8px 0 0;border:0;background:none;cursor:grab;touch-action:none}
   body.gx-pk #pkDock .pk-grip span{width:40px;height:4px;border-radius:var(--radius-full);background:rgba(255,255,255,.28)}

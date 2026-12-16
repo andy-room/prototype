@@ -1044,7 +1044,7 @@ document.addEventListener('keydown', e => { const w = document.querySelector('.t
 function renderChrome(page) {
   const authed = S.auth, on = SECTION[page] || '';
   const now = new Date(), hhmm = now.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
-  document.getElementById('top').innerHTML = `<button type="button" class="tmenu" data-mnav aria-label="${mnavLbl()}" aria-haspopup="dialog" aria-expanded="false" aria-controls="mnav">${I.menu}<i class="tmenu-dot" aria-hidden="true" ${authed && unread() ? '' : 'hidden'}></i></button><a class="brand" href="#${authed ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}${HU_MARK}</a>
+  document.getElementById('top').innerHTML = `<button type="button" class="tmenu" data-mnav aria-label="${mnavLbl()}" aria-haspopup="dialog" aria-expanded="false" aria-controls="mnav">${I.menu}</button><a class="brand" href="#${authed ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}${HU_MARK}</a>
     <label class="tsearch">${I.search}<input id="gq" placeholder="원하는 콘텐츠를 검색해 보세요" autocomplete="off" value="${page === 'search' || page === 'srskills' || page === 'srcareers' ? esc(S.q) : ''}"><button type="button" class="tclr" data-gclr aria-label="검색어 지우기" title="검색어 지우기">${LG_CLR}</button><div class="ac-box" id="acBox"></div></label><button class="tcancel" data-mcancel>취소</button>
     <div class="tright">${tplusHTML()}<a class="pc tbiz" href="javascript:void 0">${ic('<path d="M13 11h4.8c1.1201 0 1.6802 0 2.108.218.3763.1917.6823.4977.874.874.218.4278.218.9879.218 2.108V21m-8 0V6.2c0-1.1201 0-1.6802-.218-2.108a2 2 0 0 0-.874-.874C11.4802 3 10.9201 3 9.8 3H6.2c-1.1201 0-1.6802 0-2.108.218a2 2 0 0 0-.874.874C3 4.5198 3 5.08 3 6.2V21m19 0H2M6.5 7h3m-3 4h3m-3 4h3"/>', 16)}<span>기업교육</span></a><button class="tm" data-msearch aria-label="검색">${I.search}</button>${authed ? `<button class="tm" data-mpanel="noti" aria-label="${ntLbl()}">${navIco('bell')}<em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em><i class="tm-dot" aria-hidden="true" ${unread() ? '' : 'hidden'}></i></button><button class="tm tm-av" data-mdash aria-label="마이클래스"><img src="${AV}" alt=""></button>` : `<a class="btn ink sm" href="#login">로그인</a>`}</div><button type="button" class="tcat" id="tcat" aria-label="콘텐츠 카테고리 바꾸기" aria-haspopup="dialog"></button><button type="button" class="tcat-f" id="tcatF" aria-label="필터" aria-haspopup="dialog" hidden>${I.filter}<em hidden></em></button>`;   // 비로그인: 로그인 버튼이 맨 오른쪽
   // 63차: 왼쪽 메뉴(모바일 아래 메뉴)에서 커리어 · 스킬을 뺌 — 스킬 · 커리어 상세는 스킬 갤럭시 패널 · 홈 · 검색 · 상세 페이지 안 링크로 들어감(목록 화면 #skills · #careers는 그대로 있음)
@@ -1118,8 +1118,9 @@ function renderChrome(page) {
    위쪽 바 HU Plus · 기업교육은 모바일 · 태블릿 세로에서 이 메뉴 안으로(태블릿 가로 · PC는 위쪽 바 그대로).
    콘텐츠 = 이름을 누르면 콘텐츠 목록, 오른쪽 ›를 누르면 왼쪽 칸이 좁아지며 오른쪽 칸에 카테고리 세로 목록 — 고르면 그 카테고리 콘텐츠 목록(지금 콘텐츠 화면)으로 바로 */
 function mnavOn() { return matchMedia('(max-width:1023px)').matches; }
-function mnavLbl() { const n = S.auth ? unread() : 0; return `전체 메뉴 열기${n ? ` · 안 읽은 알림 ${n}개` : ''}`; }
-function mnavDot() { const n = S.auth ? unread() : 0; document.querySelectorAll('.top [data-mnav]').forEach(b => { b.setAttribute('aria-label', mnavLbl()); const d = b.querySelector('.tmenu-dot'); if (d) d.hidden = !n; }); }
+/* 2026-12-16(사용자 지정 「모바일 시 로고 왼쪽 햄버거에 알림 표시 dot 제거」): 햄버거 위 빨간 점 · 이름의 '안 읽은 알림 N개' 뺌 — 안 읽은 알림은 글로벌 메뉴 안 알림 항목에서 */
+function mnavLbl() { return '전체 메뉴 열기'; }
+function mnavDot() { document.querySelectorAll('.top [data-mnav]').forEach(b => b.setAttribute('aria-label', mnavLbl())); }
 function mnavHTML() {
   const a = S.auth, page = current[0] || '', sec = SECTION[page] || '', n = a ? unread() : 0, meOn = sec === 'me' && page !== 'settings' && page !== 'noti';
   const row = (on, href, ico, label, cls = '', extra = '', attrs = '') => `<a class="mn-i ${cls} ${on ? 'on' : ''}" href="${href}" ${on ? 'aria-current="page"' : ''} ${attrs}>${ico}<span class="mn-t">${label}</span>${extra}</a>`;
@@ -3540,7 +3541,7 @@ const fdMask = s => s.slice(0, 4) + '*'.repeat(Math.max(1, s.length - 4));   // 
 const fdKey = F => [F.mode, F.via, F.id.trim(), F.name.trim(), F.mail.trim().toLowerCase(), F.pre, F.tel].join('|');   // 일치 계정이 없던 입력 묶음
 const fdCan = () => { const F = S.lg.fd; return (F.mode === 'id' || FD_ID.test(F.id)) && !!F.name.trim() && (F.via === 'mail' ? rsMailOk(F.mail) : /^\d{7,8}$/.test(F.tel)) && F.miss !== fdKey(F); };   // §4-2 [확인] 활성
 // 누른 뒤 막힌 값(가입되지 않은 이메일 · 일치 계정 없음 · 이미 가입된 이메일)은 고칠 때까지 버튼을 꺼 두고, 같은 값으로 돌아오면 안내를 다시 보임
-const RS_LOCK = { rs1: '가입되지 않은 이메일이에요. 다시 확인해 주세요.', fd: '입력한 정보와 일치하는 계정이 없어요. 다시 확인해 주세요.', cv1: '이미 가입된 이메일이에요. 다른 이메일을 입력해 주세요.' };
+const RS_LOCK = { rs1: '확인할 수 없는 이메일이에요. 다시 입력해 주세요.', fd: '입력한 정보와 일치하는 계정이 없어요. 다시 확인해 주세요.', cv1: '이미 가입된 이메일이에요. 다른 이메일을 입력해 주세요.' };
 const rsLocked = () => { const L = S.lg, R = L.rs || {}, F = L.fd, C = L.cv; return L.step === 'rs1' ? !!R.bad && (R.email || '').trim().toLowerCase() === R.bad : L.step === 'fd' ? !!F && !!F.miss && F.miss === fdKey(F) : L.step === 'cv1' ? !!C && C.pick === 'new' && !!C.dup && C.email.trim().toLowerCase() === C.dup : false; };
 const rsCan = () => { const L = S.lg, R = L.rs || {}; return L.step === 'rs1' ? rsMailOk(R.email || '') && !rsLocked() : L.step === 'rs3' || L.step === 'cv3' ? rsPwOk(R.np || '') && (R.c ? R.np === R.np2 : L.step !== 'rs3' || R.np !== R.oldHit) : L.step === 'fd' ? fdCan() : L.step === 'cv1' ? cvCan() : true; };
 const rsFreshR = L => ({ email: L.email.includes('@') ? L.email.trim() : '', code: '', tries: 0, exp: 0, cool: 0, np: '', np2: '' });
@@ -3719,10 +3720,10 @@ function rsBusy(on, label) {
 function rsNext() {
   const L = S.lg, R = L.rs, F = L.fd; if (!rsCan() || document.getElementById('lgNext')?.hasAttribute('aria-busy')) return;
   if (L.step === 'rs1') {
-    if (!LG_MEMBERS.includes(R.email.trim().toLowerCase())) {   // 미가입 = 안내 모달 + 칸 아래 안내, 고칠 때까지 [인증번호 보내기] 꺼 둠
+    if (!LG_MEMBERS.includes(R.email.trim().toLowerCase())) {   // 미가입 = 칸 아래 안내만(가입 여부를 말하지 않는 문구), 고칠 때까지 [인증번호 보내기] 꺼 둠 — 2026-12-15(사용자 지정 · 「(완) 비밀번호 재설정」 §2 · §6 같은 날 갱신): 「가입한 계정이 없어요」 모달(다시 확인하기 · 회원가입하기)은 쓰지 않음
       R.bad = R.email.trim().toLowerCase(); const nb = document.getElementById('lgNext'), er = document.getElementById('rsErr');
       if (nb) nb.disabled = true; if (er) { er.textContent = RS_LOCK.rs1; er.hidden = false; er.closest('.lg-f').classList.add('err'); }
-      return rsNoAcct(R.email.trim());
+      const inp = document.querySelector('#lgStep [data-rs="email"]'); if (inp) inp.focus(); return;
     }
     rsBusy(true, '보내는 중…');
     return setTimeout(() => { if (S.lg !== L || L.step !== 'rs1') return; rsSend(); L.step = 'rs2'; lgDraw(); }, 500);
@@ -3768,28 +3769,6 @@ function rsNext() {
     if (id && !LG_MEMBERS.includes(id.toLowerCase())) LG_MEMBERS.push(id.toLowerCase());
     L.email = id; L.pw = ''; L.step = 'email'; return lgDraw();   // 이메일 또는 휴넷 아이디 단계로
   }
-}
-function rsNoAcct(mail) {   // 정책서 §6 미가입 이메일 = 모달(탈퇴 · 소셜만 가입도 같은 안내) — 본문 · 이메일 카드 · 기존 회원 안내 한 줄
-  const o = document.createElement('div'); o.className = 'flt-ov';
-  o.innerHTML = `<div class="flt rs-nf" role="alertdialog" aria-modal="true" aria-labelledby="rsNfT" aria-describedby="rsNfD">
-    <div class="rs-nf-b"><h2 id="rsNfT">가입한 계정이 없어요</h2><p id="rsNfD">이 이메일로 가입한 계정이 없어요. 지금 회원가입하고 시작해요.</p><div class="rs-nf-mail">${esc(mail)}</div><p class="rs-nf-old">기존 휴넷 아이디 회원이라면 「휴넷 계정 찾기」 탭에서 아이디 · 비밀번호를 찾아 주세요</p></div>
-    <footer class="flt-f"><button type="button" class="btn line" data-nfback>다시 확인하기</button><button type="button" class="btn ink" data-nfjoin>회원가입하기</button></footer></div>`;
-  document.body.appendChild(o); document.body.classList.add('flt-lock');
-  const key = e => { if (e.key === 'Escape') close(false); };
-  const close = join => {
-    o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key);
-    if (join) {   // 회원가입(이메일은 그대로 → 이메일 인증 → 비밀번호 만들기), 이미 인증한 같은 이메일이면 인증은 건너뜀
-      const L = S.lg; L.email = mail; L.pw = '';
-      if (L.jvMail === mail.toLowerCase()) L.step = 'newpw'; else { L.jv = {}; rsSend(L.jv); L.step = 'verify'; }
-      return lgDraw();
-    }
-    const i = document.querySelector('[data-rs="email"]'); if (i) i.focus();
-  };
-  o.onclick = e => { if (e.target === o) close(false); };
-  o.querySelector('[data-nfback]').onclick = () => close(false);
-  o.querySelector('[data-nfjoin]').onclick = () => close(true);
-  document.addEventListener('keydown', key);
-  requestAnimationFrame(() => o.querySelector('[data-nfback]').focus());
 }
 function cvExit() {   // HU 회원 전환 플로우 T-28 — 전환 첫 화면에서 뒤로 = 나갈지 묻기 → [나가기] = 로그인 첫 화면(로그인 안 된 상태)
   const o = document.createElement('div'); o.className = 'flt-ov';
@@ -4690,13 +4669,16 @@ function renderDashPage() { view.innerHTML = ''; }   // 67차: 태블릿도 화�
    콘텐츠 칸(.main) 맨 아래에 붙어 함께 스크롤. 갤럭시 화면 · 로그인 흐름(bare: 로그인 · 온보딩 · 마이커리어 · 준비 중)에는 없음 */
 const FT_LOGO = '<svg class="ft-logo-svg" width="62" height="22" viewBox="0 0 69 24" fill="none" aria-hidden="true"><path d="M24.959 17.9387C24.959 19.769 23.3608 21.2059 21.3175 21.2059C19.2741 21.2059 17.7445 19.769 17.7445 17.9387V7.62933H15.0391V18.1439C15.0391 21.4283 17.7959 23.9999 21.3175 23.9999C24.8391 23.9999 27.6473 21.4283 27.6473 18.1439V7.62933H24.959V17.9444V17.9387Z" fill="currentColor"/><path d="M36.3575 6.85952C32.8359 6.85952 30.0791 9.43115 30.0791 12.7155V23.4411H32.7845V12.9208C32.7845 11.0904 34.3541 9.65353 36.3575 9.65353C38.3609 9.65353 39.999 11.0904 39.999 12.9208V23.4411H42.6873V12.7155C42.6873 9.43115 39.9077 6.85952 36.3575 6.85952Z" fill="currentColor"/><path d="M62.8695 1.38581C62.8695 0.621736 62.2645 0.0230197 61.4997 0.0344238C60.7519 0.045828 60.1641 0.684458 60.1641 1.43143V5.06364H62.8695V1.38581Z" fill="currentColor"/><path d="M67.681 20.7783H65.0783C63.6743 20.7783 62.8695 19.8089 62.8695 18.1268V10.0128L62.8581 10.0014H67.7039C68.4344 10.0014 69.0109 9.42549 68.9995 8.68993C68.9881 7.97147 68.3717 7.41267 67.6582 7.41267H60.1698V7.42977H60.1641V18.3435C60.1641 21.4739 61.9448 23.4126 64.8044 23.4126H67.681C68.4116 23.4126 68.9995 22.8253 68.9995 22.0955C68.9995 21.3656 68.4059 20.7783 67.681 20.7783Z" fill="currentColor"/><path d="M6.27842 7.41268H2.70543V1.3685C2.70543 0.58732 2.12325 7.62939e-06 1.35271 7.62939e-06C0.58218 7.62939e-06 0 0.598724 0 1.3685V23.4412H2.70543V10.0128H6.27842C8.32175 10.0128 9.9199 11.4497 9.9199 13.2801V23.4412H12.6082V13.2687C12.6082 9.98431 9.82857 7.41268 6.27842 7.41268Z" fill="currentColor"/><path d="M51.3976 6.86539C47.8759 6.86539 45.1191 9.43702 45.1191 12.7214V18.1384C45.1191 21.4227 47.8988 23.9944 51.4489 23.9944C53.966 23.9944 56.095 22.6772 57.0995 20.7271C57.5104 19.9288 57.0595 18.9538 56.1863 18.7428C55.5813 18.5945 54.9363 18.8625 54.6452 19.4156C54.0687 20.4876 52.8701 21.2118 51.4489 21.2118C49.4056 21.2118 47.8074 19.7748 47.8246 17.9445V16.7927H56.3975H57.7216V12.7271C57.7216 9.44272 54.942 6.87109 51.3918 6.87109L51.3976 6.86539ZM47.8246 12.9153C47.8246 11.0849 49.3942 9.64799 51.3976 9.64799C53.4009 9.64799 55.039 11.0849 55.0219 12.9153V14.2039H47.8246V12.9153Z" fill="currentColor"/></svg>';
 const FT_FAMILY = [['행복한성공', 'https://www.happyceo.or.kr'], ['탤런트뱅크', 'https://www.talentbank.co.kr'], ['쉬플리코리아', 'http://shipleywins.co.kr/'], ['휴넷이지런', 'https://hunetezl.co.kr/']];
-const FT_SNS = [   // [이름, 주소(없으면 시안 안내), 선 기호]
-  ['휴넷 유튜브', 'https://www.youtube.com/user/hunetstory', '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.2 9.3 4.6 2.7-4.6 2.7z" fill="currentColor"/>'],
-  ['휴넷 블로그', 'https://blog.naver.com/hunetstory', '<path d="M4.5 4.5h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-4.6L12 20.4l-2.9-2.9H4.5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><path d="M9 7.8v5.9"/><circle cx="11.1" cy="11.6" r="2.1"/>'],
-  ['휴넷 페이스북', 'https://www.facebook.com/hunet', '<path d="M13.6 21v-7.6h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.4 0-4 1.4-4 4.1v2h-2.6v3h2.6V21"/>'],
-  ['휴넷 링크드인', '', '<rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M8 10.6V16.5M8 7.6v.01M11.6 16.5v-5.9M11.6 13.2c0-1.7 1-2.7 2.4-2.7s2.2.9 2.2 2.7v3.3"/>'],
-  ['휴넷 인스타그램', 'https://www.instagram.com/hunet_official/', '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><path d="M16.9 7.1v.01"/>'],
-  ['휴넷 카카오톡', '', '<path d="M12 4.3c-5 0-9 3.2-9 7.1 0 2.5 1.7 4.7 4.3 6l-.9 3.3 3.9-2.6c.5.1 1.1.1 1.7.1 5 0 9-3.2 9-7.1S17 4.3 12 4.3z"/>']];
+/* 2026-12-16(사용자 지정): SNS = HDS sns/*-color-round 아이콘 모양을 모노톤으로(HU-Library hu/footer-sns와 같음) — 원 = background/bg-page, 기호 = icon/solid. 기호는 32 격자 채움 도형 */
+const FT_SNS = [   // [이름, 주소(없으면 준비 중 안내), HDS sns 기호(32 격자)]
+  ['휴넷 유튜브', 'https://www.youtube.com/user/hunetstory', '<path fill-rule="evenodd" clip-rule="evenodd" d="M14.3013 18.5716L14.3008 13.4287L18.5508 16.009L14.3013 18.5716ZM24.33 12.5885C24.33 12.5885 24.1637 11.4129 23.6542 10.8952C23.0077 10.2154 22.2831 10.2122 21.9511 10.1727C19.5721 10 16.0037 10 16.0037 10H15.9963C15.9963 10 12.4279 10 10.0489 10.1727C9.71638 10.2122 8.99228 10.2154 8.34522 10.8952C7.83575 11.4129 7.67 12.5885 7.67 12.5885C7.67 12.5885 7.5 13.9694 7.5 15.3498V16.6443C7.5 18.0252 7.67 19.4056 7.67 19.4056C7.67 19.4056 7.83575 20.5812 8.34522 21.0989C8.99228 21.7787 9.84175 21.7574 10.22 21.8283C11.58 21.9595 16 22 16 22C16 22 19.5721 21.9947 21.9511 21.8219C22.2831 21.7819 23.0077 21.7787 23.6542 21.0989C24.1637 20.5812 24.33 19.4056 24.33 19.4056C24.33 19.4056 24.5 18.0252 24.5 16.6443V15.3498C24.5 13.9694 24.33 12.5885 24.33 12.5885Z"/>'],
+  ['휴넷 블로그', 'https://blog.naver.com/hunetstory', '<path fill-rule="evenodd" clip-rule="evenodd" d="M10.5202 14.9219C10.3082 14.9219 10.1268 15.0007 9.97608 15.1575C9.82544 15.3146 9.75 15.505 9.75 15.7288C9.75 15.9522 9.82544 16.1424 9.97608 16.2994C10.1268 16.4565 10.3082 16.5353 10.5202 16.5353C10.7353 16.5353 10.9193 16.4565 11.0728 16.2994C11.2266 16.1424 11.3028 15.9522 11.3028 15.7288C11.3028 15.505 11.2266 15.3146 11.0728 15.1575C10.9193 15.0007 10.7353 14.9219 10.5202 14.9219Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M16.5507 15.1508C16.3999 15.3077 16.3241 15.4982 16.3241 15.7214C16.3241 15.9452 16.3999 16.135 16.5507 16.2926C16.701 16.4496 16.8825 16.5283 17.0943 16.5283C17.3096 16.5283 17.4938 16.4496 17.6472 16.2926C17.8009 16.135 17.8774 15.9452 17.8774 15.7214C17.8774 15.4982 17.8009 15.3077 17.6472 15.1508C17.4938 14.9931 17.3096 14.915 17.0943 14.915C16.8825 14.915 16.701 14.9931 16.5507 15.1508Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M20.933 15.1575C20.7827 15.3146 20.707 15.505 20.707 15.7288C20.707 15.9522 20.7827 16.1424 20.933 16.2994C21.084 16.4565 21.2654 16.5353 21.4772 16.5353C21.6921 16.5353 21.8767 16.4565 22.0299 16.2994C22.1831 16.1424 22.2601 15.9522 22.2601 15.7288C22.2601 15.505 22.1831 15.3146 22.0299 15.1575C21.8767 15.0007 21.6921 14.9219 21.4772 14.9219C21.2654 14.9219 21.084 15.0007 20.933 15.1575Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M23.3552 16.9329C23.3552 17.8081 23.1932 18.3413 22.8121 18.7123C22.3591 19.1529 21.7135 19.1838 21.1699 19.1044V18.1996C21.6236 18.2461 22.2476 17.9403 22.2466 17.3381V17.1062H22.233C21.9782 17.4656 21.6069 17.5968 21.1132 17.5968C20.6552 17.5968 20.2582 17.4235 19.9894 17.1006C19.7203 16.7785 19.5859 16.3459 19.5859 15.8036C19.5859 15.196 19.7356 14.7134 20.0353 14.356C20.3345 13.9984 20.7611 13.832 21.2498 13.832C21.6875 13.832 21.9627 13.9405 22.233 14.1921H22.2466V13.9191H23.3552V16.9329ZM18.8801 16.4383C18.784 16.6615 18.6456 16.8608 18.462 17.036C18.281 17.2088 18.0738 17.3417 17.8391 17.4338C17.6046 17.5258 17.3567 17.5725 17.0956 17.5725C16.8395 17.5725 16.5951 17.5258 16.3637 17.4338C16.1309 17.3417 15.9235 17.2088 15.74 17.036C15.5515 16.8538 15.4096 16.6526 15.3128 16.4314C15.2163 16.2108 15.1681 15.976 15.1681 15.7289C15.1681 15.4812 15.2163 15.2465 15.3128 15.0259C15.4096 14.8055 15.5515 14.6035 15.74 14.4213C15.9235 14.2479 16.1309 14.1157 16.3637 14.0229C16.5951 13.9308 16.8395 13.8847 17.0956 13.8847C17.3567 13.8847 17.6046 13.9308 17.8391 14.0229C18.0738 14.1157 18.281 14.2479 18.462 14.4213C18.6456 14.5965 18.784 14.7959 18.8801 15.0189C18.9755 15.2423 19.0229 15.4786 19.0229 15.7289C19.0229 15.9789 18.9755 16.2154 18.8801 16.4383ZM14.4171 17.3835H13.2795V14.2998C13.2795 13.5879 12.7305 13.4944 12.7305 13.4944V12.2607C12.7305 12.2607 14.3248 12.3603 14.4171 14.339V17.3835ZM12.0207 16.9452C11.727 17.2852 11.2752 17.4281 10.7833 17.4281C10.339 17.4281 10.0144 17.2913 9.77424 17.1041H9.76007V17.3461H8.64453V12.3633H9.76007V14.268H9.77424C10.076 14.0038 10.4765 13.9144 10.9495 13.8986C11.3534 13.8847 11.774 14.1437 12.0263 14.4421C12.2774 14.7397 12.4608 15.2063 12.4608 15.7227C12.4608 16.2838 12.315 16.6059 12.0207 16.9452ZM23.4286 9H8.57141C7.43198 9 6.5 9.95556 6.5 11.1217V19.7282C6.5 20.8948 7.43198 21.8499 8.57141 21.8499H14.4053C14.4053 21.8499 15.5318 25 15.9423 25C16.3536 25 17.572 21.8499 17.572 21.8499H23.4286C24.5679 21.8499 25.5 20.8948 25.5 19.7282V11.1217C25.5 9.95556 24.5679 9 23.4286 9Z"/>'],
+  ['휴넷 페이스북', 'https://www.facebook.com/hunet', '<path fill-rule="evenodd" clip-rule="evenodd" d="M19.4103 17.0485L19.8767 13.8155H16.9589V11.7175C16.9589 10.833 17.3665 9.97087 18.6734 9.97087H20V7.21845C20 7.21845 18.796 7 17.645 7C15.2419 7 13.6712 8.54835 13.6712 11.3515V13.8155H11V17.0485H13.6712V24.8641C14.2069 24.9534 14.7558 25 15.3151 25C15.8743 25 16.4233 24.9534 16.9589 24.8641V17.0485H19.4103Z"/>'],
+  ['휴넷 링크드인', '', '<path fill-rule="evenodd" clip-rule="evenodd" d="M9.09375 22.9998H11.8414V13.0869H9.09375V22.9998ZM9.4267 11.3996C9.14226 11.1191 9 10.7877 9 10.4056C9 10.0171 9.14226 9.6858 9.4267 9.41147C9.71114 9.13713 10.0596 9 10.4722 9C10.8848 9 11.2318 9.13713 11.513 9.41147C11.7943 9.6858 11.9351 10.0171 11.9351 10.4056C11.9351 10.7877 11.7943 11.1191 11.513 11.3996C11.2318 11.6801 10.8848 11.8204 10.4722 11.8204C10.0596 11.8204 9.71114 11.6801 9.4267 11.3996Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M22.9983 23.0001H20.2602V17.1653C20.2602 16.518 20.1054 16.0155 19.7959 15.6579C19.4867 15.3003 19.0256 15.1216 18.4129 15.1216C18.0066 15.1216 17.6534 15.214 17.3532 15.3991C17.0532 15.584 16.8202 15.8398 16.6546 16.1665C16.4889 16.4933 16.4061 16.8724 16.4061 17.304V23.0001H13.668V13.0872H16.4061V14.7148H16.4625C16.7251 14.1476 17.1126 13.7007 17.6251 13.374C18.1379 13.0472 18.7722 12.8839 19.5289 12.8839C20.6351 12.8839 21.4901 13.212 22.0934 13.8686C22.6967 14.5251 22.9983 15.436 22.9983 16.601"/>'],
+  ['휴넷 인스타그램', 'https://www.instagram.com/hunet_official/', '<path fill-rule="evenodd" clip-rule="evenodd" d="M16 7C13.5558 7 13.2492 7.01036 12.2893 7.05416C11.3313 7.09785 10.6771 7.25001 10.1046 7.47251C9.51283 7.70247 9.01089 8.01021 8.51055 8.51055C8.01018 9.01092 7.70247 9.51283 7.47247 10.1046C7.24997 10.6771 7.09785 11.3313 7.05412 12.2893C7.01032 13.2493 7 13.5557 7 16C7 18.4443 7.01032 18.7507 7.05412 19.7107C7.09785 20.6686 7.24997 21.3229 7.47247 21.8953C7.70247 22.4871 8.01018 22.9891 8.51055 23.4894C9.01089 23.9898 9.51283 24.2975 10.1046 24.5275C10.6771 24.75 11.3313 24.9021 12.2893 24.9459C13.2492 24.9896 13.5558 25 16 25C18.4443 25 18.7507 24.9896 19.7107 24.9459C20.6686 24.9021 21.3229 24.75 21.8954 24.5275C22.4872 24.2975 22.9891 23.9898 23.4894 23.4894C23.9898 22.9891 24.2975 22.4872 24.5275 21.8953C24.75 21.3229 24.9022 20.6686 24.9459 19.7107C24.9897 18.7507 25 18.4443 25 16C25 13.5557 24.9897 13.2493 24.9459 12.2893C24.9022 11.3313 24.75 10.6771 24.5275 10.1046C24.2975 9.51283 23.9898 9.01092 23.4894 8.51055C22.9891 8.01021 22.4872 7.70247 21.8954 7.47251C21.3229 7.25001 20.6686 7.09785 19.7107 7.05416C18.7507 7.01036 18.4443 7 16 7ZM15.9995 8.62207C18.4026 8.62207 18.6872 8.63122 19.6362 8.67452C20.5137 8.71456 20.9903 8.86118 21.3074 8.98443C21.7275 9.1477 22.0273 9.34273 22.3423 9.65765C22.6572 9.9726 22.8522 10.2724 23.0155 10.6925C23.1387 11.0096 23.2853 11.4862 23.3254 12.3637C23.3687 13.3127 23.3778 13.5974 23.3778 16.0004C23.3778 18.4036 23.3687 18.6882 23.3254 19.6372C23.2853 20.5147 23.1387 20.9913 23.0155 21.3084C22.8522 21.7285 22.6572 22.0283 22.3423 22.3432C22.0273 22.6582 21.7275 22.8532 21.3074 23.0165C20.9903 23.1397 20.5137 23.2863 19.6362 23.3264C18.6874 23.3697 18.4028 23.3788 15.9995 23.3788C13.5962 23.3788 13.3116 23.3697 12.3627 23.3264C11.4852 23.2863 11.0086 23.1397 10.6915 23.0165C10.2714 22.8532 9.97159 22.6582 9.65667 22.3432C9.34175 22.0283 9.14669 21.7285 8.98342 21.3084C8.86021 20.9913 8.71359 20.5147 8.67354 19.6372C8.63024 18.6882 8.62109 18.4036 8.62109 16.0004C8.62109 13.5974 8.63024 13.3127 8.67354 12.3637C8.71359 11.4862 8.86021 11.0096 8.98342 10.6925C9.14669 10.2724 9.34175 9.9726 9.65667 9.65768C9.97159 9.34273 10.2714 9.1477 10.6915 8.98443C11.0086 8.86118 11.4852 8.71456 12.3627 8.67452C13.3117 8.63122 13.5963 8.62207 15.9995 8.62207Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M16 19C14.3432 19 13 17.6568 13 16C13 14.3431 14.3432 13 16 13C17.6569 13 19 14.3431 19 16C19 17.6568 17.6569 19 16 19ZM16.0005 11.3779C13.4481 11.3779 11.3789 13.4471 11.3789 15.9995C11.3789 18.552 13.4481 20.6212 16.0005 20.6212C18.553 20.6212 20.6222 18.552 20.6222 15.9995C20.6222 13.4471 18.553 11.3779 16.0005 11.3779Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21.8846 11.1962C21.8846 11.7927 21.4011 12.2762 20.8046 12.2762C20.2082 12.2762 19.7246 11.7927 19.7246 11.1962C19.7246 10.5997 20.2082 10.1162 20.8046 10.1162C21.4011 10.1162 21.8846 10.5997 21.8846 11.1962Z"/>'],
+  ['휴넷 카카오톡', '', '<path fill-rule="evenodd" clip-rule="evenodd" d="M16 9C11.5816 9 8 11.8893 8 15.454C8 17.774 9.51756 19.8072 11.7952 20.9448C11.6279 21.5824 11.1893 23.2545 11.1013 23.6122C10.993 24.0562 11.2609 24.0502 11.4363 23.9306C11.5738 23.8371 13.6285 22.4119 14.5151 21.7966C14.9961 21.8693 15.4924 21.908 16 21.908C20.4183 21.908 24 19.0181 24 15.454C24 11.8893 20.4183 9 16 9"/>']];
+const ftSns = () => `<ul class="ft-sns">${FT_SNS.map(([n, h, d]) => { const g = `<svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">${d}</svg>`;
+  return `<li>${h ? `<a href="${h}" target="_blank" rel="noopener noreferrer" aria-label="${n}" title="${n}">${g}</a>` : `<button type="button" data-ftx="${n}" aria-label="${n}" title="${n}">${g}</button>`}</li>`; }).join('')}</ul>`;
 const FT_CERT = ['ISMS 정보보호 관리체계 인증', 'ADL SCORM 2004 인증 학습관리시스템', '인적자원개발 우수기관 인증'];
 const FT_HIDE = ['galaxy', 'mygalaxy', 'login', 'onboard', 'mycareer', 'pickcareer', 'building'];
 const ftLink = (href, body, cls = '') => `<a ${cls ? `class="${cls}" ` : ''}href="${href}" target="_blank" rel="noopener noreferrer">${body}</a>`;
@@ -4704,9 +4686,11 @@ const ftLink = (href, body, cls = '') => `<a ${cls ? `class="${cls}" ` : ''}href
    · 없음 = 로그인 · 가입 · 온보딩(마이커리어 · 갤럭시 만들기 포함)과 갤럭시 전체 화면(FT_HIDE). 회사 정보는 법정 표시 사항이라 축약에도 남김(§4.4 · §8) */
 const FT_FULL = ['home', 'guest'];
 const FT_MAIL = 'hcenter@hunet.co.kr', FT_HOURS = '평일 09:00~18:00';   // 전자우편주소 = 휴넷 개인정보처리방침의 고객센터 이메일 · 상담 가능 시간 = 정책 §6 값(둘 다 확정 값 받으면 교체, §7.1)
-/* 2026-12-06(사용자 지정 · 시안 A 줄 정리형): 축약 푸터 = 위 링크 줄(이용약관 · 개인정보 처리방침 · 찾아오시는 길) + 오른쪽 끝 저작권, 아래 회사 정보는 성격별 세 줄(회사 · 사업자 / 주소 / 고객행복센터 · 이메일 · 상담 시간) */
-const ftMini = () => `<div class="ft-a-top"><nav class="ft-sep" aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a><a href="javascript:void 0" data-ftx="찾아오시는 길">찾아오시는 길</a></nav><small>Ⓒ HUNET Corp.</small></div>`
-  + `<div class="ft-a-info"><p class="ft-sep"><span>(주)휴넷 대표이사 조영탁</span><span>사업자등록번호 214-86-38356</span><span>통신판매업신고 제 2008-서울 구로-0308호</span></p><p class="ft-sep"><span>(08389) 서울시 구로구 디지털로 26길 5 에이스하이엔드타워 1차 8층</span></p><p class="ft-sep"><span>고객행복센터 1588-6559</span><span>이메일 ${FT_MAIL}</span><span>상담 시간 ${FT_HOURS}</span></p></div>`;
+/* 2026-12-06(사용자 지정 · 시안 A 줄 정리형): 축약 푸터 = 위 링크 줄 + 오른쪽 끝 저작권, 아래 회사 정보 세 줄
+   → 2026-12-16(사용자 지정 · 모바일 웹 서브 시안 수준으로 축약): 위 = 이용약관 · 개인정보 처리방침(굵게) · 사업자정보확인 ↗(공정위 사업자정보 새 창),
+   왼쪽 아래 = 저작권, 오른쪽 끝 = SNS(전체 푸터와 같은 모노톤 — PC · 태블릿은 링크 줄과 위를 맞춤, 모바일은 맨 윗줄). 찾아오시는 길 · 회사 정보 세 줄은 뺌(회사 정보는 전체 푸터 · 사업자정보확인에서) */
+const FT_BIZ = 'https://www.ftc.go.kr/bizCommPop.do?wrkr_no=2148638356';
+const ftMini = () => `<div class="ft-a-grid"><nav class="ft-sep" aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a>${ftLink(FT_BIZ, '사업자정보확인<span aria-hidden="true">↗</span>')}</nav><small>Ⓒ HUNET Corp.</small>${ftSns()}</div>`;   // 12-16 이어서(사용자 지정): 왼쪽 = 링크 줄 · 그 아래 저작권, 오른쪽 끝 SNS = 링크 줄과 위를 맞춤(모바일은 SNS 맨 윗줄 → 링크 → 저작권)
 function ftShow(page) {
   const f = document.getElementById('ft'); if (!f) return;
   const on = !FT_HIDE.includes(page); f.hidden = !on; document.body.classList.toggle('has-ft', on);
@@ -4719,8 +4703,8 @@ function ftShow(page) {
     f.innerHTML = `<div class="ft-top"><a class="ft-logo" href="#guest" data-ftlogo aria-label="휴넷">${FT_LOGO}</a>
       <nav class="ft-nav" aria-label="푸터 메뉴">${ftLink('https://hunet.co.kr/', '휴넷 서비스')}<div class="ft-fam"><button type="button" data-ftfam aria-haspopup="true" aria-expanded="false">휴넷 패밀리${I.down}</button><div class="ft-pop" role="menu" hidden>${FT_FAMILY.map(([n, h]) => ftLink(h, `${n}<span>↗</span>`)).join('')}</div></div><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a></nav>
       ${ftLink('https://www.hunet.co.kr/CustomerCenter/Index', `<span>고객행복센터</span><b>1588-6559</b>${I.right}`, 'ft-cs')}</div>
-    <div class="ft-mid"><p class="ft-info"><span>(주)휴넷 대표이사 : 조영탁</span><i></i><span>사업자등록번호 : 214-86-38356</span><i></i><span>통신판매업신고 : 제 2008-서울 구로-0308호<button type="button" data-ftx="사업자정보확인">사업자정보확인</button></span><br><span>(08389) 서울시 구로구 디지털로 26길 5 (구로3동 235-2) 에이스하이엔드타워 1차 8층 (주)휴넷</span><br><span>고객행복센터 : 1588-6559</span><i></i><span>이메일 : ${FT_MAIL}</span><i></i><span>상담 시간 : ${FT_HOURS}<button type="button" data-ftx="찾아오시는 길">찾아오시는 길</button></span></p>
-      <ul class="ft-sns">${FT_SNS.map(([n, h, d]) => `<li>${h ? `<a href="${h}" target="_blank" rel="noopener noreferrer" aria-label="${n}" title="${n}">${ic(d)}</a>` : `<button type="button" data-ftx="${n}" aria-label="${n}" title="${n}">${ic(d)}</button>`}</li>`).join('')}</ul></div>
+    <div class="ft-mid"><p class="ft-info"><span>(주)휴넷 대표이사 : 조영탁</span><i></i><span>사업자등록번호 : 214-86-38356</span><i></i><span>통신판매업신고 : 제 2008-서울 구로-0308호${ftLink(FT_BIZ, '사업자정보확인', 'ft-biz')}</span><br><span>(08389) 서울시 구로구 디지털로 26길 5 (구로3동 235-2) 에이스하이엔드타워 1차 8층 (주)휴넷</span><br><span>고객행복센터 : 1588-6559</span><i></i><span>이메일 : ${FT_MAIL}</span><i></i><span>상담 시간 : ${FT_HOURS}<button type="button" data-ftx="찾아오시는 길">찾아오시는 길</button></span></p>
+      ${ftSns()}</div>
     <div class="ft-bot"><ul class="ft-cert">${FT_CERT.map(t => `<li>${ic('<path d="m9 11.4999 2 2 4.5-4.5m4.5 3c0 4.9084-5.354 8.4784-7.302 9.6148-.2214.1292-.3321.1938-.4883.2273-.1213.026-.2981.026-.4194 0-.1562-.0335-.2669-.0981-.4883-.2273C9.354 20.4783 4 16.9083 4 11.9999V7.2175c0-.7995 0-1.1993.1308-1.543a2 2 0 0 1 .5469-.7891c.2758-.243.6501-.3834 1.3987-.6642l5.3618-2.0107c.2079-.078.3118-.1169.4188-.1324a1 1 0 0 1 .286 0c.107.0155.2109.0545.4188.1324l5.3618 2.0107c.7486.2808 1.1229.4211 1.3987.6642.2437.2148.4314.4856.5469.7892C20 6.0182 20 6.418 20 7.2175z"/>', 16)}${t}</li>`).join('')}</ul><small>Ⓒ HUNET Corp.</small></div>`;
   }
   if (!f.dataset.bound) {
@@ -4974,9 +4958,10 @@ document.addEventListener('click', e => {
    동작 메모(화면에는 안 보임): 로그인 · 탈퇴와 같이 가입 규칙에 맞으면 맞는 현재 비밀번호로 봄 */
 const pfSns = () => S.pfSns ?? LV_SNS.includes(lgLast());   // 소셜 전용 계정(마지막 로그인 수단으로 봄 — 회원 탈퇴와 같은 기준)
 const pwFresh = (o = {}) => Object.assign({ cur: '', np: '', np2: '', c: false, err: {}, busy: false }, o);
-/* 2026-12-15(사용자 지정 — 가입 · 전환 · 재설정과 같게): 새 비밀번호 한 칸 → [다음](현재 비밀번호 + 규칙 충족 + 현재와 다름) → 「새 비밀번호 확인」 칸이 새 비밀번호 위에 추가(P.c) → [비밀번호 변경](두 칸이 같을 때).
-   아래로 내려간 새 비밀번호 칸(••••)을 누르면 다시 고침(확인 칸 비움) */
-const pwReady = P => !!P.cur && lgPwOk(P.np) && (P.c ? P.np === P.np2 : P.np !== P.cur);
+/* 2026-12-15(사용자 지정 — 가입 · 전환 · 재설정과 같게): 새 비밀번호 한 칸 → [다음](현재 비밀번호 + 규칙 충족 + 현재와 다름) → 「새 비밀번호 확인」 칸이 추가(P.c) → [비밀번호 변경](두 칸이 같을 때).
+   2026-12-16(사용자 지정 「비밀번호 재확인하는 부분이 비밀번호 최초입력 폼 아래로」): 확인 칸은 새 비밀번호 칸 **아래**에 추가 — 새 비밀번호 칸은 그 자리에 그대로(접히지 않고 바로 고칠 수 있음, 고치면 확인 칸과 다시 비교).
+   전에는 확인 칸이 맨 위에 생기고 새 비밀번호 칸이 ••••로 접혀 아래로 내려갔음(누르면 다시 고침) */
+const pwReady = P => !!P.cur && lgPwOk(P.np) && P.np !== P.cur && (!P.c || P.np === P.np2);
 /* 새 비밀번호 조건 = 칸 아래 회색 안내 한 줄 + 틀릴 때만 빨간 오류(2026-12-05 사용자 지정 — 확인 칸 아래 체크 목록 3줄 대신, A안). 오류는 칸을 벗어날 때 처음 보이고, 그 뒤로는 입력할 때마다 다시 판단 */
 const PW_HINT = PW_HINT_DIFF;
 const pwNpMsg = P => pwRuleMsg(P.np) || (P.np && P.np === P.cur ? PW_SAME : '');
@@ -4989,7 +4974,7 @@ function renderPw() {
     <p class="mbq-d"><b>${esc(NAME)}</b> 님, 새 비밀번호를 만들어요.<br>변경 후에는 새 비밀번호로 로그인할 수 있어요.</p>
     <p class="pwc-at">마지막 변경 ${S.me.pwAt}</p>
     <div class="lg-fs">${fld('cur', '현재 비밀번호', 'current-password')}</div>
-    <div class="lg-fs pwc-new">${P.c ? `${fld('np2', '새 비밀번호 확인', 'new-password')}<label class="lg-f prev" data-pwnp><small>새 비밀번호</small><input readonly tabindex="-1" type="text" value="••••••••"></label>` : fld('np', '새 비밀번호', 'new-password', `<p class="pwc-hint" id="pwRule">${PW_HINT}</p>`)}</div>
+    <div class="lg-fs pwc-new">${fld('np', '새 비밀번호', 'new-password', `<p class="pwc-hint" id="pwRule">${PW_HINT}</p>`)}${P.c ? fld('np2', '새 비밀번호 확인', 'new-password') : ''}</div>
     <div class="mbq-act"><a class="btn line" href="#profile">취소</a><button type="button" class="btn ink" data-pwgo${pwReady(P) && !P.busy ? '' : ' disabled'}>${P.c ? '비밀번호 변경' : '다음'}</button></div></article>`;
 }
 function pwErr(k, m) {   // 칸 아래 오류 — 다시 입력하면 지움
@@ -5017,10 +5002,9 @@ document.addEventListener('click', e => {
   if (eye) { const inp = eye.parentElement.querySelector('[data-pwc]'), show = inp.type === 'password', a = inp.selectionStart, b = inp.selectionEnd; inp.type = show ? 'text' : 'password'; eye.innerHTML = LG_EYE[show ? 1 : 0]; eye.setAttribute('aria-pressed', String(show)); eye.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기'); inp.focus(); try { inp.setSelectionRange(a, b); } catch (x) {} return; }
   const clr = e.target.closest('[data-pwclr]');
   if (clr) { const inp = clr.parentElement.querySelector('[data-pwc]'); inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus(); return; }
-  if (e.target.closest('[data-pwnp]')) { S.pw.c = false; S.pw.np2 = ''; S.pw.err.np2 = ''; renderPw(); const i = document.querySelector('[data-pwc="np"]'); if (i) { i.focus(); const n = i.value.length; try { i.setSelectionRange(n, n); } catch (x) {} } return; }   // 새 비밀번호 다시 고치기
   const g = e.target.closest('[data-pwgo]'); if (!g) return;
   const P = S.pw; if (P.busy || !pwReady(P)) return;
-  if (!P.c) { P.c = true; P.np2 = ''; P.err.np2 = ''; renderPw(); document.querySelector('[data-pwc="np2"]')?.focus(); return; }   // [다음] → 확인 칸이 맨 위에
+  if (!P.c) { P.c = true; P.np2 = ''; P.err.np2 = ''; renderPw(); document.querySelector('[data-pwc="np2"]')?.focus(); return; }   // [다음] → 확인 칸이 새 비밀번호 아래에(12-16)
   P.busy = true; g.disabled = true; g.setAttribute('aria-busy', 'true'); g.textContent = '바꾸는 중…';
   setTimeout(() => {
     P.busy = false;
@@ -6227,7 +6211,7 @@ const DN = [
     ['전환 완료', 'cvdone', dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM })]]],
   ['비밀번호 재설정', [
     ['이메일 입력', 'rs1', dnRs],
-    ['가입 안 된 이메일', 'rs1', L => { dnRs(L); L.rs.email = DN_NEW; }, () => rsNext()],   // 버튼을 누른 것처럼(안내 창 + 칸 아래 안내 + 버튼 꺼짐)
+    ['가입 안 된 이메일', 'rs1', L => { dnRs(L); L.rs.email = DN_NEW; }, () => rsNext()],   // 버튼을 누른 것처럼(칸 아래 안내 + 버튼 꺼짐)
     ['인증번호', 'rs2', L => { dnRs(L); rsSend(L.rs); }],
     ['새 비밀번호', 'rs3', dnRs, null, () => !S.lg.rs?.c && !S.lg.rs?.oldHit],
     ['같은 비밀번호', 'rs3', L => { dnRs(L); L.rs.np = RS_OLD; }, () => rsNext(), () => !S.lg.rs?.c && !!S.lg.rs?.oldHit],   // 2026-12-15: 새 비밀번호 칸에서 [다음]을 누를 때 확인
@@ -6263,7 +6247,7 @@ const DN = [
     ['기본 정보(소셜 계정)', '#profile', () => pfDn('info', null, { sns: true }), null, () => current[1] !== 'pw' && S.pfTab !== 'ms' && !S.pfEdit && pfSns()],
     ['비밀번호 변경', '#profile/pw', () => pfDn('info'), null, () => current[0] === 'profile' && current[1] === 'pw' && !!S.pw && !S.pw.c && !S.pw.err.cur && !S.pw.err.np],
     ['비밀번호 변경 · 현재와 같음', '#profile/pw', () => { pfDn('info'); S.pw = pwFresh({ cur: 'hunet2026', np: 'hunet2026', err: { np: PW_SAME } }); }, null, () => current[1] === 'pw' && !!S.pw && !!S.pw.err.np],
-    ['비밀번호 변경 · 새 비밀번호 확인', '#profile/pw', () => { pfDn('info'); S.pw = pwFresh({ cur: 'hunet2026', np: 'hunet2027', c: true }); }, null, () => current[1] === 'pw' && !!S.pw && !!S.pw.c && !S.pw.err.cur],   // 2026-12-15: [다음] → 확인 칸이 맨 위에 추가
+    ['비밀번호 변경 · 새 비밀번호 확인', '#profile/pw', () => { pfDn('info'); S.pw = pwFresh({ cur: 'hunet2026', np: 'hunet2027', c: true }); }, null, () => current[1] === 'pw' && !!S.pw && !!S.pw.c && !S.pw.err.cur],   // 2026-12-15: [다음] → 확인 칸 추가(12-16부터 새 비밀번호 아래)
     ['비밀번호 변경 · 현재 비밀번호 틀림', '#profile/pw', () => { pfDn('info'); S.pw = pwFresh({ cur: 'hunet12', np: 'hunet2027', np2: 'hunet2027', c: true, err: { cur: PW_BAD } }); }, null, () => current[1] === 'pw' && !!S.pw && !!S.pw.err.cur],
     ['닉네임 바꾸기', '#profile', () => pfDn('info', 'nick'), null, () => S.pfTab !== 'ms' && S.pfEdit === 'nick'],
     ['이름 등록', '#profile', () => pfDn('info', 'name'), null, () => S.pfTab !== 'ms' && S.pfEdit === 'name' && !pfErrOn()],
@@ -6318,10 +6302,9 @@ const DN = [
   /* 2026-12-08(사용자 지정): 과정 커리큘럼 C안 — CASE마다 정보 패널 · 크게 보기. CASE 4(시험 · 과제 · 설문 — 장 이름 = 유형 이름이면 제목 없는 카드)는 데이터로 판단할 수 있는지 개발과 확인할 것 */
   ['커리큘럼', [['c1', 'CASE 1 · 기본(학습 › 장 › 절 + 시험 · 과제 · 설문)'], ['c2a', 'CASE 2-A · 절이 없을 때'], ['c2b', 'CASE 2-B · 장 · 절이 모두 없을 때'], ['c3', 'CASE 3 · 주제가 있는 과정'], ['c4a', 'CASE 4-A · 시험 · 과제 · 설문(이름 반복 = 제목 없는 카드)'], ['c4b', 'CASE 4-B · 시험 · 과제 · 설문(장 이름 따로)']].flatMap(([k, t]) => [
     [`정보 패널 · ${t}`, '#contents', ...dnCc(k)], [`크게 보기 · ${t}`, `#c/${CC_CD}`, () => { dnA('gen'); S.curCase = { cd: CC_CD, k }; }, null, () => dnT('gen') && current[0] === 'c' && current[1] === CC_CD && !!S.curCase && S.curCase.k === k]])],
-  ['모달', [   // 2026-12-06(사용자 지정): 확인 창(.rs-nf) 8개를 한곳에서 — 각 창이 실제로 뜨는 화면 위에 띄움
+  ['모달', [   // 2026-12-06(사용자 지정): 확인 창(.rs-nf)을 한곳에서 — 각 창이 실제로 뜨는 화면 위에 띄움(2026-12-15 「가입한 계정 없음」 뺌 → 7개)
     ['마이커리어 바꾸기', '#home', () => { S.auth = true; S.later = false; S.careers = [...CR_DEF]; setTimeout(() => { if (!document.getElementById('crxT')) crAsk('UX 디자이너', null); }, 900); }, null, () => !!document.getElementById('crxT')],
     ['회원 전환 나가기', 'cv1', dnCv(), () => cvExit(), () => !!document.getElementById('cvXT')],
-    ['가입한 계정 없음', 'rs1', L => { dnRs(L); L.rs.email = DN_NEW; }, () => rsNext(), () => !!document.getElementById('rsNfT')],
     ['수강증 이름 확인', '#mycourses', () => { S.auth = true; S.careers = [...CR_DEF]; S.mcTab = '증명서'; S.cvT = 'pdf'; setTimeout(() => document.querySelector('[data-cvgo]')?.click(), 900); }, null, () => !!document.querySelector('.cvn')],
     ['자동 로그인 켜기', '#settings', () => { S.auth = true; S.app = false; S.set.auto = false; S.alAsk = true; }, null, () => !!document.getElementById('alT')],
     ['마케팅 수신 동의', '#settings', () => { S.auth = true; S.app = false; S.set.mkt = false; setTimeout(() => { if (!document.getElementById('mkT')) mktAsk(); }, 900); }, null, () => !!document.getElementById('mkT')],
