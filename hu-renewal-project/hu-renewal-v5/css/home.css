@@ -7377,3 +7377,23 @@ body.cnfs-on{overflow:hidden}
 @media (max-width:767px){
   .ft-top>.ft-sns{order:-1;margin-bottom:var(--spacing-2)}
 }
+
+/* 2026-12-16(사용자 지정 「모바일 콘텐츠 카테고리 부분에서 카테고리 1뎁스 2뎁스 폰트 사이즈와 웨이트를 한 눈금 올려 (hds 기준) · gnb가 사라지면서 헤더 공간을 조금 줄여 · 모바일에서 카테고리 구역 아래에 디바이더로 구분 — 디바이더는 마이클래스 모바일에서 사용중」): 모바일(~767) 콘텐츠 목록만(body[data-page="contents"])
+   ① 굵기만 한 눈금 — 1뎁스 레귤러 → 미디엄, 고른 1뎁스 = 볼드 그대로(HDS 다음 굵기 눈금이 블랙 900이라), 2뎁스 레귤러 → 미디엄 · 고른 2뎁스 미디엄 → 세미볼드(숫자는 레귤러 그대로 — 폭이 바뀌지 않게).
+     글자 크기는 그대로(1뎁스 16 · 2뎁스 14 — 같은 날 18 · 16으로 올렸다가 「폰트 사이즈는 기존 사이즈로 웨이트만 조정하자」로 되돌림)
+   ② 인기 콘텐츠 ↔ 카테고리 사이(목록 위 여백) 48 → 32
+   ③ 카테고리 구역(1뎁스 · 2뎁스 줄) 아래 = 화면 폭 8 회색 띠(--canvas — 마이클래스 모바일 섹션 사이 띠와 같은 것) → 그 아래 콘텐츠 수 · 필터 · 정렬 줄.
+     1뎁스 아래 = 1뎁스 ↔ 2뎁스 구분선 12 → 6 · 구분선 ↔ 2뎁스 칩 13 → 9(같은 날 「모바일 1뎁스 아래 간격도 좀 더 줄여줘」).
+     띠 위 = 12(2뎁스 칩 아래 — .cat2 아래 여백 12를 0으로), 띠 아래 = 24(같은 날 「2뎁스 아래는 줄이고 디바이더 아래 공간은 늘리고」 — 처음 28 · 16).
+     .lhead(flex 줄바꿈)의 ::after를 order -1로 2뎁스(.cat2, order -1) 바로 뒤 · 제목 줄(order 0) 앞에 둠, 2뎁스가 없는 「전체」면 1뎁스 바로 아래 */
+@media (max-width:767px){
+  body[data-page="contents"] #view>.sec.forme.pop+.sec.list{padding-top:var(--spacing-16)}   /* 48(#view>.sec.forme+.sec = --spacing-24) → 32 */
+  body[data-page="contents"] .sec.list .bar-f>.pills:first-child .pill{font-weight:var(--font-medium)}
+  body[data-page="contents"] .sec.list .bar-f>.pills:first-child .pill.on{font-weight:var(--font-bold)}
+  body[data-page="contents"] .sec.list .c2.c2.c2{font-weight:var(--font-medium)}
+  body[data-page="contents"] .sec.list .c2.c2.c2.on{font-weight:var(--font-semibold)}
+  body[data-page="contents"] .sec.list .c2.c2.c2 small{font-weight:var(--font-normal)}
+  body[data-page="contents"] .sec.list .lhead>.cat2{margin-top:calc(var(--spacing-3) * -1);margin-bottom:0}   /* 1뎁스 아래 줄이기: 1뎁스 ↔ 구분선 12 → 6 */
+  body[data-page="contents"] .sec.list .lhead>.cat2 .cat2-in{padding-top:var(--spacing-4)}   /* 구분선 ↔ 2뎁스 칩 13 → 9 */
+  body[data-page="contents"] .sec.list .lhead::after{content:'';order:-1;flex:none;width:calc(100% + var(--spacing-8) * 2);height:var(--spacing-4);margin:var(--spacing-2) calc(var(--spacing-8) * -1) var(--spacing-8);background:var(--canvas)}
+}
