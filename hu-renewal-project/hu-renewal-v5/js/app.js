@@ -1360,9 +1360,9 @@ const notiCat = n => NOTI_CAT[n.type] || '학습';
    iframe 안(INAPP)은 웹 위쪽 바 · 왼쪽 메뉴 · 푸터 · 다이렉트 네비 없이 같은 화면을 375 폭으로 — 설정 · 회원정보 밖으로 가면 바깥 주소를 바꿔 틀을 닫음 */
 const INAPP = new URLSearchParams(location.search).has('inapp') && window.parent !== window;
 if (INAPP) document.body.classList.add('inapp');
-/* 2026-12-16(사용자 지정 — 앱 결제 · 패스키): 폰 틀 안 화면 = 설정 · 회원정보 + 콘텐츠 상세(크게 보기 #c — 앱 [구매하기] → 확인 바텀시트) + 로그인(패스키로 로그인).
+/* 2026-12-16(사용자 지정 — 앱 결제 · 패스키): 폰 틀 안 화면 = 설정 · 회원정보 + 콘텐츠 상세(크게 보기 #c) + 주문서 · 결제 완료(#order — 같은 날 「페이지로 바꾸기」, 전에는 확인 바텀시트) + 로그인(패스키로 로그인).
    S.os = 'ios' | 'aos' — 스토어 결제 시트 · 패스키 OS 창 · 폰 틀 상태 표시줄이 갈림(틀 안에는 ?os=로 넘김) */
-const APP_PG = ['settings', 'profile', 'c', 'login'];
+const APP_PG = ['settings', 'profile', 'c', 'order', 'login'];
 S.app = INAPP; S.os = new URLSearchParams(location.search).get('os') === 'aos' ? 'aos' : 'ios'; S.osSim = ''; S.appDn = null; S.pk = 'not'; S.pkErr = ''; S.pkSim = ''; S.pwFrom = null;   // 2026-12-07: 앱 보안설정(#settings/security) · osSim = 'fail'이면 다음 스토어 · 패스키 창이 실패(다이렉트 네비 흉내)
 S.panel = 'dash'; S.nf = '전체'; S.set = { remind: true, rec: true, point: true, mkt: false, daily: '30분', autoplay: true, caption: false, theme: '라이트', font: '보통', open: true, mailLearn: true, mailMb: true, mailMkt: false, quiet: true, qFrom: 21, qTo: 8, auto: (() => { try { return localStorage.getItem('hu-v5-autologin') === '1'; } catch (e) { return false; } })() };   // auto = 이 기기에서 자동 로그인(기기마다 따로 — 이 브라우저에 저장)
 const unread = () => NOTI.filter(n => !n.read).length;
@@ -4787,7 +4787,12 @@ const FT_MAIL = 'hcenter@hunet.co.kr', FT_HOURS = '평일 09:00~18:00';   // 전
    → 2026-12-16(사용자 지정 · 모바일 웹 서브 시안 수준으로 축약): 위 = 이용약관 · 개인정보 처리방침(굵게) · 사업자정보확인 ↗(공정위 사업자정보 새 창),
    왼쪽 아래 = 저작권, 오른쪽 끝 = SNS(전체 푸터와 같은 모노톤 — PC · 태블릿은 링크 줄과 위를 맞춤, 모바일은 맨 윗줄). 찾아오시는 길 · 회사 정보 세 줄은 뺌(회사 정보는 전체 푸터 · 사업자정보확인에서) */
 const FT_BIZ = 'https://www.ftc.go.kr/bizCommPop.do?wrkr_no=2148638356';
-const ftMini = () => `<div class="ft-a-grid"><nav class="ft-sep" aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a>${ftLink(FT_BIZ, '사업자정보확인<span aria-hidden="true">↗</span>')}</nav><small>Ⓒ HUNET Corp.</small>${ftSns()}</div>`;   // 12-16 이어서(사용자 지정): 왼쪽 = 링크 줄 · 그 아래 저작권, 오른쪽 끝 SNS = 링크 줄과 위를 맞춤(모바일은 SNS 맨 윗줄 → 링크 → 저작권)
+/* 2026-12-16(사용자 지정 「약식푸터에 고객행복센터는 항상 보여줘 · 사업자정보확인 다음줄에 우측 화살표 있는 텍스트 버튼 형태로만 · 모바일에서 전화번호를 클릭하면 전화가 걸리게 · 그 외 구역 클릭 시 페이지 이동」):
+   링크 줄 다음 줄 = 「고객행복센터 1588-6559 ›」 글자 버튼(전체 푸터의 회색 알약 아님). 줄 전체 = 고객행복센터 페이지(새 창, .ft-csl-go::after가 줄을 덮음),
+   모바일(~767)만 전화번호 = tel: 링크(그 위로 올라옴) — PC · 태블릿은 번호도 줄 전체와 같이 페이지 이동 */
+const FT_CS = 'https://www.hunet.co.kr/CustomerCenter/Index', FT_TEL = '1588-6559';
+const ftCsLine = () => `<div class="ft-csl"><a class="ft-csl-go" href="${FT_CS}" target="_blank" rel="noopener noreferrer" title="고객행복센터(새 창)">고객행복센터</a><a class="ft-csl-tel num" href="tel:${FT_TEL.replace(/-/g, '')}" aria-label="고객행복센터 전화 걸기 ${FT_TEL}">${FT_TEL}</a>${I.right}</div>`;
+const ftMini = () => `<div class="ft-a-grid"><nav class="ft-sep" aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a>${ftLink(FT_BIZ, '사업자정보확인<span aria-hidden="true">↗</span>')}</nav>${ftCsLine()}<small>Ⓒ HUNET Corp.</small>${ftSns()}</div>`;   // 12-16 이어서(사용자 지정): 왼쪽 = 링크 줄 · 그 아래 저작권, 오른쪽 끝 SNS = 링크 줄과 위를 맞춤(모바일은 SNS 맨 윗줄 → 링크 → 저작권)
 function ftShow(page) {
   const f = document.getElementById('ft'); if (!f) return;
   const on = !FT_HIDE.includes(page); f.hidden = !on; document.body.classList.toggle('has-ft', on);
@@ -5942,20 +5947,23 @@ function renderOrder(arg) {
   if (!S.auth) return go('login');
   const [cd, step] = String(arg || '').split('/'), P = odProd(cd);
   if (!P) return go('contents');
+  if (S.app && !step && appNoBuy(cd)) return go('c/' + cd);   // 앱에서 살 수 없는 것(프리미엄 · 50만 원 초과)
   if (!S.od || S.od.cd !== cd) S.od = odFresh(cd);
   const O = S.od;
   if (step === 'done' || step === 'vbank') return O.res ? (step === 'done' ? odDoneView(P, O.res) : odVbView(P, O.res)) : go('order/' + cd);
   if (P.p) { const st = pmSt(P.p); if (!['open', 'soon'].includes(st)) O.ban = st; else if (OD_BLOCK.includes(O.ban)) O.ban = null; }   // 프리미엄 = 모집 중 · 마감 임박만
   else if (isEnded(cd)) O.ban = 'ended';
-  const block = OD_BLOCK.includes(O.ban), off = !O.pay || (O.pay === 'easy' && !O.easy) || block || O.busy;
-  const ban = O.err ? `<div class="od-ban" role="alert">${OD_WARN}<div><b>결제에 실패했어요. 다시 시도해 주세요.</b><p>${OD_FAIL[O.err]}</p></div></div>`
+  const app = S.app, st = app ? appStore() : '';   // 2026-12-16(사용자 지정 「페이지로 바꾸기」): 앱 = 같은 주문서에서 결제 수단 칸만 빼고 [결제하기] → 스토어 결제 시트
+  const block = OD_BLOCK.includes(O.ban), off = app ? block || O.busy : !O.pay || (O.pay === 'easy' && !O.easy) || block || O.busy;
+  const ban = O.err === 'app' ? `<div class="od-ban" role="alert">${OD_WARN}<div><b>결제가 완료되지 않았어요. 다시 시도해 주세요.</b></div></div>`
+    : O.err ? `<div class="od-ban" role="alert">${OD_WARN}<div><b>결제에 실패했어요. 다시 시도해 주세요.</b><p>${OD_FAIL[O.err]}</p></div></div>`
     : O.ban ? `<div class="od-ban${block ? ' end' : ''}" role="alert">${OD_WARN}<div><b>${OD_BAN[O.ban]}</b></div></div>` : '';
   const sh = O.ship, se = O.sErr || {}, fld = (k, l, attr, v, ph) => `<label class="od-fl"><span class="mb-l">${l}</span><input class="od-in${se[k] ? ' bad' : ''}" data-odf="${k}" ${attr} value="${esc(v)}" placeholder="${ph}" aria-invalid="${!!se[k]}">${se[k] ? `<small class="od-er">${se[k]}</small>` : ''}</label>`;
   const ship = !P.book ? '' : `<section class="od-s"><h2 class="od-h">교재 배송지</h2>
       <div class="od-fs">${fld('name', '받는 사람', 'type="text" maxlength="40" autocomplete="name"', sh.name, '이름을 입력해 주세요')}${fld('tel', '연락처', 'type="tel" inputmode="numeric" maxlength="13" autocomplete="tel-national"', sh.tel, '휴대폰 번호를 입력해 주세요')}
         <div class="od-fl"><span class="mb-l">주소</span><div class="od-ad"><button type="button" class="od-in od-adb${se.addr ? ' bad' : ''}" data-odaddr aria-invalid="${!!se.addr}">${sh.base ? `<span class="od-zip num">${sh.zip}</span><span>${esc(sh.base)}</span>` : '<span class="ph">주소를 검색해 주세요</span>'}</button><button type="button" class="btn line od-adf" data-odaddr>주소 찾기</button></div>${se.addr ? `<small class="od-er">${se.addr}</small>` : ''}</div>
         ${fld('det', '상세 주소', 'type="text" maxlength="50" autocomplete="address-line2"', sh.det, '동 · 호수 등 상세 주소를 입력해 주세요')}</div>
-      <p class="mb-info od-sn">${P.p ? '교재는 개강일에 맞춰 보내 드려요. 받으신 뒤 취소하면 교재비를 뺀 금액이 환불돼요.' : '교재는 결제가 끝나면 보내 드려요. 받으신 뒤 취소하면 교재비를 뺀 금액이 환불돼요.'}</p></section>`;
+      <p class="mb-info od-sn">${app ? '교재는 결제가 끝나면 보내 드려요' : P.p ? '교재는 개강일에 맞춰 보내 드려요. 받으신 뒤 취소하면 교재비를 뺀 금액이 환불돼요.' : '교재는 결제가 끝나면 보내 드려요. 받으신 뒤 취소하면 교재비를 뺀 금액이 환불돼요.'}</p></section>`;
   const exp = O.pay === 'card' ? '<p class="mb-info od-x">카드사 · 할부 · 카드번호는 결제창에서 입력해요. HU에는 저장되지 않아요.</p>'
     : O.pay === 'easy' ? `<div class="od-ez" role="radiogroup" aria-label="간편결제 고르기">${OD_EASY.map(([k, n, m]) => `<button type="button" class="od-ezi${O.easy === k ? ' on' : ''}" role="radio" aria-checked="${O.easy === k}" data-odez="${k}"><span class="od-lg ${k}" aria-hidden="true">${m}</span>${n}${O.easy === k ? `<i class="od-ck">${I.check}</i>` : ''}</button>`).join('')}</div>`
     : O.pay === 'vbank' ? `<p class="mb-info od-x">은행 선택, 입금자명, 현금영수증은 결제창에서 입력해요. 발급일 다음 날 밤 12시까지 입금하시면 학습이 열려요.</p>` : '';
@@ -5967,11 +5975,11 @@ function renderOrder(arg) {
     <h1>주문/결제</h1>${ban}
     <section class="od-s od-s1"><h2 class="od-h">주문 상품</h2><div class="od-prod"><span class="od-th${P.p ? ' pm' : ''}"><img src="${odImg(cd)}" alt="" decoding="async"></span><div class="od-pi"><b>${esc(P.title)}</b>${P.lines.map(t => `<span>${t}</span>`).join('')}<strong class="num">${won(P.amt)}</strong></div></div></section>
     ${ship}
-    <section class="od-s"><h2 class="od-h" id="odPayT">결제 수단</h2>
-      <div class="od-pays" role="radiogroup" aria-labelledby="odPayT">${OD_PAY.map(([k, t]) => `<button type="button" class="od-pm${O.pay === k ? ' on' : ''}" role="radio" aria-checked="${O.pay === k}" data-odpm="${k}"${O.busy ? ' disabled' : ''}>${t}</button>`).join('')}</div>${exp}</section>
+    ${app ? '' : `<section class="od-s"><h2 class="od-h" id="odPayT">결제 수단</h2>
+      <div class="od-pays" role="radiogroup" aria-labelledby="odPayT">${OD_PAY.map(([k, t]) => `<button type="button" class="od-pm${O.pay === k ? ' on' : ''}" role="radio" aria-checked="${O.pay === k}" data-odpm="${k}"${O.busy ? ' disabled' : ''}>${t}</button>`).join('')}</div>${exp}</section>`}
     ${cr}
     <section class="od-s"><h2 class="od-h">안내사항</h2><p class="mb-info">만 19세 미만 미성년자의 계약은 법정대리인의 동의 없이 체결된 경우 취소될 수 있어요</p>
-      <details class="od-rf"><summary>환불 안내<span>자세히 보기${I.down}</span></summary><ul>${OD_RFTXT[P.p ? 'prem' : P.book ? 'book' : 'course'].map(t => `<li>${t}</li>`).join('')}</ul></details></section>
+      <details class="od-rf"><summary>환불 안내<span>자세히 보기${I.down}</span></summary><ul>${(app ? ['학습을 시작하면 청약철회가 제한돼요', `환불은 ${st}에서 신청할 수 있어요`] : OD_RFTXT[P.p ? 'prem' : P.book ? 'book' : 'course']).map(t => `<li>${t}</li>`).join('')}</ul></details></section>
     <div class="od-bar"><div class="od-tot"><span>결제 금액</span><b class="num">${won(P.amt)}</b></div>
       <p class="od-ag">주문 내용을 확인했고 <button type="button" class="od-lk" data-oddoc>취소·환불 정책</button>에 동의합니다</p>
       <button type="button" class="btn ink od-go" data-odpay${off ? ' disabled' : ''}>${O.busy ? mbSpin('결제 진행 중입니다') : '결제하기'}</button></div>
@@ -5990,7 +5998,7 @@ function odPay() {
   if (P.book) { O.sErr = odShipErr(O.ship); const k = Object.keys(O.sErr)[0]; if (k) { odRe(k === 'addr' ? '.od-adb' : `[data-odf="${k}"]`); toast(k === 'addr' || k === 'det' ? '교재를 받을 주소를 입력해 주세요' : O.sErr[k]); return; } }
   if (odAll().some(o => o.cd === O.cd && o.st === 'wait')) return odPending();   // 결제대기 주문이 있는 상품 = 결제창을 열지 않음(정책서 §9)
   O.busy = true; O.err = null; if (O.ban === 'policy' || O.ban === 'terms') O.ban = null; odRe();
-  setTimeout(() => { if (current[0] === 'order' && S.od === O) odPG(); }, 300);
+  setTimeout(() => { if (current[0] === 'order' && S.od === O) (S.app ? apPay : odPG)(); }, 300);   // 앱 = 스토어 결제 시트 · 웹 = 결제창(KCP)
 }
 function odAsk({ t, d = '', no = '취소', ok, onOk, opener, cls = '' }) {   // 확인 창(.flt.rs-nf) — 결제 · 구매내역 공용
   const o = document.createElement('div'); o.className = 'flt-ov';
@@ -6062,7 +6070,7 @@ function odDoneView(P, r) {   // 결제화면 §3 — 결과 + 주문 요약 다
   const pre = r.kind === 'prem';
   view.innerHTML = `<article class="msg od od-res"><div class="od-rh"><h1>결제가 완료됐어요</h1><b class="od-amt num">${won(r.amt)}</b></div>
     <dl class="od-dl">${odRow('주문번호', `<span class="num">${r.no}</span>`)}${odRow('상품명', esc(r.title))}${odRow('결제 수단', r.pay)}${odRow('결제 일시', `<span class="num">${r.at}</span>`)}${odRow('결제 금액', `<b class="num">${won(r.amt)}</b>`)}</dl>
-    <p class="mb-info od-mail">${pre ? '결제 내역을 가입하신 이메일로 보냈어요' : '결제 내역을 가입하신 이메일로 보냈어요. 영수증은 구매내역에서 볼 수 있어요.'}</p>
+    <p class="mb-info od-mail">${pre ? '결제 내역을 가입하신 이메일로 보냈어요' : `결제 내역을 가입하신 이메일로 보냈어요. 영수증은 ${r.src === 'app' ? odSt(r) : '구매내역'}에서 볼 수 있어요.`}</p>
     <div class="od-cta">${pre ? `<button type="button" class="btn ink" data-odgo="${r.no}">신청 내역 보기</button>` : `<button type="button" class="btn ink" data-odlearn>학습 시작하기</button><button type="button" class="btn line" data-odgo="">구매내역 보기</button>`}</div></article>`;
 }
 function odVbView(P, r) {   // 결제화면 §4 — 완료 화면이 아님(성공 문구 · 학습 시작 없음)
@@ -6072,66 +6080,30 @@ function odVbView(P, r) {   // 결제화면 §4 — 완료 화면이 아님(성�
     <div class="od-cta"><button type="button" class="btn ink" data-odback>확인</button></div></article>`;
 }
 /* ----- 앱 결제 · 패스키 OS 창(2026-12-16 사용자 지정 — 결제화면 §6 플랫폼 분기, 디자인은 V5 부품 그대로) -----
-   iOS = 애플 인앱결제 · AOS = 구글 인앱결제. 앱 단건 = 주문서 없이 상세 [구매하기] → 확인 바텀시트 「결제 전 확인해 주세요」
-   (주문 상품 · 교재 배송지(교재 있는 과정, 웹 주문서와 같은 칸 · 규칙) · 안내사항 · 결제 금액 + 동의 한 줄 + [결제하기]) → [결제하기] = 바텀시트를 닫고 스토어 결제 시트
-   → 됨 = 보던 상세 그대로(가격 = 구매 완료 · 버튼 = 학습하기) + 토스트 「구매가 완료됐어요」(정책서는 결제 완료 화면 — V5는 상세 유지, 사용자 지정)
-   바텀시트 닫기 · 스토어 취소 = 상세 그대로(주문 없음, 입력한 배송지는 버림) / 스토어 실패 = 상세 + 토스트 「결제가 완료되지 않았어요. 다시 시도해 주세요.」
+   iOS = 애플 인앱결제 · AOS = 구글 인앱결제. 같은 날 사용자 지정 「페이지로 바꾸기」(전에는 확인 바텀시트 「결제 전 확인해 주세요」 + 상세 그대로 + 토스트):
+   앱 단건 = 상세 [구매하기] → 웹과 같은 주문서 페이지(#order — 주문 상품 · 교재 배송지 · 안내사항 · 결제 금액 + 동의 + [결제하기], 결제 수단 · 현금영수증 칸 없음, 환불 안내 = 청약철회 · 스토어 환불)
+   → [결제하기] = 스토어 결제 시트 → 됨 = 결제 완료 페이지(웹과 같음, 결제 수단 = App Store · Google Play, 영수증은 스토어에서) — 정책서의 결제 완료 화면과 같음(확인 단계가 주문서인 것은 정책서와 다름)
+   스토어 취소 = 주문서 그대로 + 토스트(웹 결제창 취소와 같음) / 스토어 실패 = 주문서 위 배너 「결제가 완료되지 않았어요. 다시 시도해 주세요.」(입력값 유지)
    앱에서 살 수 없는 것 = 프리미엄(결제화면 핵심 요약) · 50만 원 초과(결제 정책 §10) → 버튼 자리에 「앱에서 구매할 수 없어요」(막힘)
    OS 창(.os-ov) = 스토어 결제 · 구독 시트, 패스키 등록 · 로그인 창, 생체 인증(iOS Face ID · AOS 지문) — 기기 화면 흉내라 시스템 글꼴 · OS 색, 로고 그림 없이 글자만 */
 const APP_MAX = 500000;
 const appStore = () => S.os === 'aos' ? 'Google Play' : 'App Store';
 const odSt = o => /google/i.test(o.pay || '') ? 'Google Play' : 'App Store';   // 앱 결제 건의 스토어(주문 상세 · 결제내역 문구)
 const appNoBuy = cd => { if (!S.app) return false; if (pmOf(cd)) return true; const P = odProd(cd); return !!P && P.amt > APP_MAX; };
-function apBuy(cd) {
-  const P = odProd(cd); if (!P || appNoBuy(cd)) return;
-  document.querySelectorAll('.ab-ov').forEach(x => x.remove());
-  const A = { sErr: {}, ship: odFresh(cd).ship }, opener = document.activeElement, st = appStore();   // 열 때마다 회원정보 주소로 다시 채움(닫으면 버림 — §6)
-  const o = document.createElement('div'); o.className = 'flt-ov ab-ov';
-  const draw = sel => {
-    const sh = A.ship, se = A.sErr, fld = (k, l, attr, v, ph) => `<label class="od-fl"><span class="mb-l">${l}</span><input class="od-in${se[k] ? ' bad' : ''}" data-abf="${k}" ${attr} value="${esc(v)}" placeholder="${ph}" aria-invalid="${!!se[k]}">${se[k] ? `<small class="od-er">${se[k]}</small>` : ''}</label>`;
-    o.innerHTML = `<div class="flt ab" role="dialog" aria-modal="true" aria-labelledby="abT">
-      <header class="flt-h"><b id="abT">결제 전 확인해 주세요</b><button type="button" class="flt-x" data-abx aria-label="닫기">${I.x}</button></header>
-      <div class="flt-b">
-        <section><div class="od-prod"><span class="od-th"><img src="${odImg(cd)}" alt="" decoding="async"></span><div class="od-pi"><b>${esc(P.title)}</b>${P.lines.map(t => `<span>${t}</span>`).join('')}<strong class="num">${won(P.amt)}</strong></div></div></section>
-        ${P.book ? `<section><h4>교재 배송지</h4><div class="od-fs">${fld('name', '받는 사람', 'type="text" maxlength="40" autocomplete="name"', sh.name, '이름을 입력해 주세요')}${fld('tel', '연락처', 'type="tel" inputmode="numeric" maxlength="13" autocomplete="tel-national"', sh.tel, '휴대폰 번호를 입력해 주세요')}
-          <div class="od-fl"><span class="mb-l">주소</span><div class="od-ad"><button type="button" class="od-in od-adb${se.addr ? ' bad' : ''}" data-abaddr aria-invalid="${!!se.addr}">${sh.base ? `<span class="od-zip num">${sh.zip}</span><span>${esc(sh.base)}</span>` : '<span class="ph">주소를 검색해 주세요</span>'}</button><button type="button" class="btn line od-adf" data-abaddr>주소 찾기</button></div>${se.addr ? `<small class="od-er">${se.addr}</small>` : ''}</div>
-          ${fld('det', '상세 주소', 'type="text" maxlength="50" autocomplete="address-line2"', sh.det, '동 · 호수 등 상세 주소를 입력해 주세요')}</div>
-          <p class="mb-info od-sn">교재는 결제 후 보내 드려요</p></section>` : ''}
-        <section><h4>안내사항</h4><ul class="ab-nt"><li>학습을 시작하면 청약철회가 제한돼요</li><li>환불은 ${st}에서 신청할 수 있어요</li><li>만 19세 미만 미성년자의 계약은 법정대리인의 동의 없이 체결된 경우 취소될 수 있어요</li></ul></section></div>
-      <footer class="flt-f ab-f"><div class="od-tot"><span>결제 금액</span><b class="num">${won(P.amt)}</b></div>
-        <p class="od-ag">주문 내용을 확인했고 <button type="button" class="od-lk" data-abdoc>취소·환불 정책</button>에 동의합니다</p>
-        <button type="button" class="btn ink" data-abpay>결제하기</button></footer></div>`;
-    if (sel) o.querySelector(sel)?.focus();
-  };
-  const key = e => { if (e.key === 'Escape' && !document.querySelector('.pc-ov, .lg-doc, .os-ov')) close(); };
-  const shut = () => { o.remove(); document.removeEventListener('keydown', key); if (!document.querySelector('.flt-ov')) document.body.classList.remove('flt-lock'); };
-  const close = () => { shut(); if (opener && opener.isConnected) opener.focus(); };
-  o.onclick = e => {
-    const t = e.target;
-    if (t === o || t.closest('[data-abx]')) return close();
-    if (t.closest('[data-abdoc]')) return odDoc();
-    if (t.closest('[data-abaddr]')) return pfAddrModal('', r => { A.ship.zip = r[0]; A.ship.base = r[1]; delete A.sErr.addr; draw('[data-abf="det"]'); });   // 주소 검색 = 바텀시트 위에 열고 고르면 돌아옴
-    const b = t.closest('[data-abpay]'); if (!b || b.disabled) return;
-    if (P.book) { A.sErr = odShipErr(A.ship); const k = Object.keys(A.sErr)[0]; if (k) { draw(k === 'addr' ? '.od-adb' : `[data-abf="${k}"]`); toast(k === 'addr' || k === 'det' ? '교재를 받을 주소를 입력해 주세요' : A.sErr[k]); return; } }
-    b.disabled = true; b.innerHTML = mbSpin('결제 진행 중입니다');
-    setTimeout(() => { shut(); osPay({ title: P.title, amt: P.amt, onDone: () => apOk(P, A.ship), onCancel: () => { if (opener && opener.isConnected) opener.focus(); }, onFail: () => toast('결제가 완료되지 않았어요. 다시 시도해 주세요.') }); }, 400);   // 바텀시트를 닫고 스토어 결제 시트를 엶
-  };
-  o.oninput = e => { const f = e.target.closest('[data-abf]'); if (!f) return; const k = f.dataset.abf;
-    if (k === 'tel') f.value = odTel(f.value); A.ship[k] = f.value;
-    if (A.sErr[k]) { delete A.sErr[k]; f.classList.remove('bad'); f.removeAttribute('aria-invalid'); f.parentElement.querySelector('.od-er')?.remove(); } };
-  o.addEventListener('focusin', () => document.body.classList.add('flt-lock'));   // 주소 검색 창이 닫히며 풀린 스크롤 잠금을 바텀시트로 돌아올 때 다시
-  draw(); document.body.appendChild(o); document.body.classList.add('flt-lock'); document.addEventListener('keydown', key);
-  requestAnimationFrame(() => o.querySelector('.flt-x').focus());
+function apPay() {   // 주문서 [결제하기](앱) → 스토어 결제 시트. 취소 = 주문서 그대로 + 토스트(웹 결제창 취소와 같음) · 실패 = 주문서 위 배너
+  const O = S.od, P = odProd(O.cd);
+  osPay({ title: P.title, amt: P.amt, onDone: () => apOk(P, O.ship),
+    onCancel: () => { O.busy = false; odRe('[data-odpay]'); toast('결제를 취소했어요. 이어서 진행할 수 있어요.'); },
+    onFail: () => { O.busy = false; O.err = 'app'; odRe(); mainEl.scrollTop = 0; } });
 }
-function apOk(P, sh) {   // 스토어 결제 성공 → 주문 기록(앱 결제 · 환불은 스토어) + 보던 상세 다시 그림 + 토스트
-  const now = new Date(), at = ymd(now, 1), no = `HU-${ymd(now).replace(/\./g, '')}-${100000 + hash(P.cd + now.getTime()) % 900000}`;
-  odAll();
-  S.orders.unshift({ no, cd: P.cd, kind: 'course', title: P.title, amt: P.amt, ord: at, at, st: 'paid', rf: 'app', src: 'app', pay: appStore(), open: '',
-    ship: P.book ? { st: 'ready', book: odBook(P.cd), name: sh.name, tel: sh.tel, addr: `(${sh.zip}) ${sh.base} ${sh.det}`.trim() } : null });
-  (S.bought = S.bought || new Set()).add(P.cd);
-  if (current[0] === 'c') render(); else if (PK) peekDraw();
-  toast('구매가 완료됐어요');
+function apRes(P, sh) {   // 앱 결제 주문 기록(앱 결제 · 환불은 스토어) — 결제 완료 화면 · 구매내역에 씀
+  const O = S.od, now = new Date(), at = ymd(now, 1), no = `HU-${ymd(now).replace(/\./g, '')}-${100000 + hash(P.cd + now.getTime()) % 900000}`;
+  odAll(); O.busy = false;
+  O.res = { no, cd: P.cd, kind: 'course', title: P.title, amt: P.amt, ord: at, at, st: 'paid', rf: 'app', src: 'app', pay: appStore(), open: '',
+    ship: P.book ? { st: 'ready', book: odBook(P.cd), name: sh.name, tel: sh.tel, addr: `(${sh.zip}) ${sh.base} ${sh.det}`.trim() } : null };
+  S.orders.unshift(O.res); (S.bought = S.bought || new Set()).add(P.cd);
 }
+function apOk(P, sh) { apRes(P, sh); location.replace(`#order/${P.cd}/done`); }   // 스토어 결제 성공 → 결제 완료(웹과 같은 화면, 결제 수단 = App Store · Google Play)
 /* OS 창 공통 — iOS = 떠 있는 둥근 시트(X로 닫음) · AOS = 머티리얼 바텀시트(바깥을 눌러 닫음). 생체 인증 = iOS Face ID(가운데, 저절로) · AOS 지문(센서를 누름) */
 const OS_IC = {
   key: '<path d="M17 9a1.994 1.994 0 0 0-.5858-1.4142A1.994 1.994 0 0 0 15 7m0 8c3.3137 0 6-2.6863 6-6s-2.6863-6-6-6-6 2.6863-6 6c0 .2737.0183.543.0538.807.0584.4342.0876.6513.068.7886-.0206.1431-.0466.2201-.1171.3463-.0677.1211-.187.2404-.4256.479l-5.1105 5.1105c-.173.1729-.2594.2594-.3212.3603a1 1 0 0 0-.1198.2891C3 17.2959 3 17.4182 3 17.6627V19.4c0 .5601 0 .8401.109 1.054a1 1 0 0 0 .437.437C3.76 21 4.04 21 4.6 21H7v-2h2v-2h2l1.5791-1.5791c.2386-.2386.3579-.3579.479-.4256.1262-.0705.2032-.0966.3463-.117.1373-.0197.3544.0095.7886.0679A6.05 6.05 0 0 0 15 15"/>',
@@ -6365,7 +6337,7 @@ const odCopy = (v, t) => { try { navigator.clipboard.writeText(v).catch(() => {}
 /* 결제 · 구매내역 화면 안 동작 */
 document.addEventListener('click', e => {
   const t = e.target;
-  if (t.closest('[data-buy]')) { const b = t.closest('[data-buy]'); e.preventDefault(); if (!S.auth) { lgGate({ sel: b.closest('.peek') ? '.peek .pk-act [data-buy]' : '.dtp .pk-act [data-buy]' }); return; } if (S.app) return apBuy(b.dataset.buy); odStart(b.dataset.buy); return; }   // 2026-12-16: 앱 = 주문서 없이 확인 바텀시트
+  if (t.closest('[data-buy]')) { const b = t.closest('[data-buy]'); e.preventDefault(); if (!S.auth) { lgGate({ sel: b.closest('.peek') ? '.peek .pk-act [data-buy]' : '.dtp .pk-act [data-buy]' }); return; } odStart(b.dataset.buy); return; }   // 2026-12-16: 앱도 웹과 같은 주문서(페이지) — 결제 수단 칸 없이 스토어 결제
   if (!t.closest('#view .od')) return;
   const q = s => t.closest(s);
   if (q('[data-odback]')) { e.preventDefault(); return odBack(); }
@@ -6435,15 +6407,16 @@ const apMb = (os, o = {}, go) => () => { mbDn('none', o)(); S.app = true; S.os =
 const apPk = (os, go, err) => () => { S.auth = false; S.app = true; S.os = os; S.pk = 'on'; S.pkErr = ''; S.osSim = ''; S.lgPkErr = !!err; S.lgRet = { from: 'c/' + AP_DEMO.c, sel: '#view .pk-act [data-buy]' }; S.lgArm = true; if (INAPP && go) setTimeout(go, 600); };   // 로그인하면 보던 상세로 돌아와 [구매하기]를 이어서 누름
 const apDnItems = () => [['iOS', 'ios'], ['AOS', 'aos']].flatMap(([X, os]) => {
   const { c, b } = AP_DEMO, pm = OD_DEMO.p, at = cd => S.app && S.os === os && current[0] === 'c' && current[1] === cd;
-  const buy = () => document.querySelector('#view .pk-act [data-buy]')?.click(), pay = () => { buy(); setTimeout(() => document.querySelector('.ab-ov [data-abpay]')?.click(), 450); };
+  const buy = () => document.querySelector('#view .pk-act [data-buy]')?.click(), pay = () => { buy(); setTimeout(() => document.querySelector('#view [data-odpay]')?.click(), 450); };
+  const ord = (cd, st) => S.app && S.os === os && current[0] === 'order' && current[1] === cd + (st ? '/' + st : '');
   const mb = k => S.app && S.os === os && S.pfTab === 'ms' && mbKey() === k, lg = () => S.app && S.os === os && current[0] === 'login';
   return [
-    [`${X} · 결제 · 상세(구매하기)`, '#c/' + c, apDn(os), null, () => at(c) && !S.bought.has(c) && !S.osSim && !appQ('.ab-ov, .os-ov')],
-    [`${X} · 결제 · 확인 바텀시트`, '#c/' + c, apDn(os, { go: buy }), null, () => at(c) && !!appQ('.ab-ov')],
-    [`${X} · 결제 · 확인 바텀시트(교재 배송지)`, '#c/' + b, apDn(os, { go: buy }), null, () => at(b) && !!appQ('.ab-ov')],
-    [`${X} · 결제 · 스토어 결제 시트`, '#c/' + c, apDn(os, { go: pay }), null, () => at(c) && !S.osSim && !!appQ('.os-pay')],
-    [`${X} · 결제 · 스토어 결제 실패(측면 버튼 · 1-탭 구매를 누르면)`, '#c/' + c, apDn(os, { go: pay, fail: true }), null, () => at(c) && S.osSim === 'fail'],
-    [`${X} · 결제 · 구매 완료(상세 + 토스트)`, '#c/' + c, apDn(os, { bought: c, go: () => toast('구매가 완료됐어요') }), null, () => at(c) && S.bought.has(c)],
+    [`${X} · 결제 · 상세(구매하기)`, '#c/' + c, apDn(os), null, () => at(c) && !S.bought.has(c) && !S.osSim && !appQ('.os-ov')],
+    [`${X} · 결제 · 주문서`, '#c/' + c, apDn(os, { go: buy }), null, () => ord(c) && !appQ('.os-ov') && !(S.od && S.od.err)],
+    [`${X} · 결제 · 주문서(교재 배송지)`, '#c/' + b, apDn(os, { go: buy }), null, () => ord(b) && !appQ('.os-ov')],
+    [`${X} · 결제 · 스토어 결제 시트`, '#c/' + c, apDn(os, { go: pay }), null, () => ord(c) && !S.osSim && !!appQ('.os-pay')],
+    [`${X} · 결제 · 스토어 결제 실패(측면 버튼 · 1-탭 구매를 누르면)`, '#c/' + c, apDn(os, { go: pay, fail: true }), null, () => ord(c) && (S.osSim === 'fail' || !!(S.od && S.od.err === 'app'))],
+    [`${X} · 결제 · 결제 완료`, `#order/${c}/done`, () => { apDn(os)(); S.od = odFresh(c); S.od.from = 'c/' + c; apRes(odProd(c), S.od.ship); }, null, () => ord(c, 'done')],
     [`${X} · 결제 · 앱에서 구매할 수 없어요(프리미엄 · 50만 원 초과)`, '#c/' + pm, apDn(os), null, () => at(pm)],
     [`${X} · 결제 · 멤버십 가입`, '#profile', apMb(os), null, () => mb('none') && !appQ('.os-ov')],
     [`${X} · 결제 · 멤버십 스토어 구독 시트`, '#profile', apMb(os, { ag: [true, true, true, true] }, () => document.querySelector('#view [data-mb="pay"]')?.click()), null, () => S.app && S.os === os && S.pfTab === 'ms' && !!appQ('.os-pay')],
