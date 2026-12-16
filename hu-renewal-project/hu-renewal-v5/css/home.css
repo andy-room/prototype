@@ -7311,7 +7311,7 @@ body.cnfs-on{overflow:hidden}
   .tcn-c{white-space:nowrap}
   .tcn-c>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
   .tcn-c.cur{color:var(--ink)}
-  .tcn-c.cur::after{content:'';flex:none;width:6px;height:6px;border-radius:var(--radius-full);background:var(--ac)}   /* 지금 보고 있는 1뎁스 = 점 */
+  /* 2026-12-16(사용자 지정 「여기 점 불필요」): 지금 보고 있는 1뎁스 옆 점(.tcn-c.cur::after) 뺌 — 고른 1뎁스는 흰 바탕 + 굵게(.on)만 */
   .tcn-c.on{background:var(--bg-surface);color:var(--ink);font-weight:var(--font-bold);box-shadow:0 0 0 var(--border-1) rgba(17,17,26,.06)}
   .tcn-s{color:var(--ink)}
   .tcn-s>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
