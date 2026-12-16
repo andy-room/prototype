@@ -1074,7 +1074,7 @@ function renderChrome(page) {
   const top = document.getElementById('top');   // 모바일 위쪽 바: 검색(누르면 바 전체가 검색 칸) · 알림 · 프로필(마이 대시보드 서랍)
   top.querySelector('[data-mnav]').onclick = mnavOpen;   // 2026-12-07: 햄버거 = 전체 메뉴
   top.querySelector('#tcatF').onclick = () => openFinder();   // 2026-12-09(사용자 지정): 떠 있는 카테고리 알약 오른쪽 끝 필터 = 목록 위 필터 버튼과 같은 창
-  top.querySelector('#tcat').onclick = () => current[0] === 'search' ? top.querySelector('[data-msearch]').click() : scrollTo({ top: 0, behavior: 'smooth' });   /* 2026-12-16(바텀 메뉴): 글로벌 메뉴가 없어져 알약을 누르면 = 목록 맨 위 카테고리 칩 줄로 */   // 2026-12-09(사용자 지정): 검색 결과에서 떠 있는 제목을 누르면 = 검색 칸(검색어가 든 채로 — 바로 고쳐 찾기)   // 2026-12-09(사용자 지정): 모바일 콘텐츠 목록 떠 있는 가운데 카테고리를 누르면 = 글로벌 메뉴(콘텐츠 화면이라 카테고리 칸을 펼친 채로 · 고른 카테고리가 보이게)
+  top.querySelector('#tcat').onclick = () => current[0] === 'search' ? top.querySelector('[data-msearch]').click() : tcatNav(!document.getElementById('tcatNav'));   /* 2026-12-16(사용자 지정 「카테고리 구역을 누르면 아래로 카테고리 네비가 뜨고 거기서 선택 · 필터쪽 누르면 필터」): 콘텐츠 목록 = 알약 아래 카테고리 네비(tcatNav), 검색 결과 = 검색 칸(그대로). 전에는 목록 맨 위로 */
   top.querySelector('[data-msearch]').onclick = () => { topHide(false); document.body.classList.add('m-search'); document.getElementById('gq').focus({ preventScroll: true }); if (scrollX) scrollTo(0, scrollY); };   // 2026-12-07: 검색 칸으로 화면이 가로로 밀리지 않게
   top.querySelector('[data-mcancel]').onclick = () => { document.body.classList.remove('m-search'); document.getElementById('acBox').classList.remove('on'); };
   top.querySelectorAll('[data-mpanel]').forEach(b => b.onclick = () => openPanel(b.dataset.mpanel));
@@ -2645,7 +2645,7 @@ function listPart() {
     list.splice(0, list.length, ...out); }
   document.getElementById('cntN').innerHTML = `<span class="num">${list.length.toLocaleString()}</span>개`;   // 2026-12-09(사용자 지정): 결과 수 숫자 = HDS 숫자 글꼴(SUIT)
   const tf = document.getElementById('tcatF'); if (tf) tf.hidden = false;   // 2026-12-09(사용자 지정): 떠 있는 카테고리 알약 안 필터 = 콘텐츠 목록에서만(검색 결과 제목일 때는 없음)
-  const tc = document.getElementById('tcat'); if (tc) tc.innerHTML = `<span>${esc(S.cat)}</span>${S.cat !== '전체' && S.cat2 !== '전체' ? `<i aria-hidden="true">${I.right}</i><span>${esc(S.cat2)}</span>` : ''}`;   // 2026-12-09(사용자 지정): 모바일 위쪽 바가 올라가 햄버거 · 검색이 떠 있을 때 가운데 = 지금 카테고리(같은 높이 44 · 같은 유리 모양)
+  const tc = document.getElementById('tcat'); if (tc) { const c2 = S.cat !== '전체' && S.cat2 !== '전체'; tc.innerHTML = `<span${c2 ? ' class="c1"' : ''}>${esc(S.cat)}</span>${c2 ? `<i aria-hidden="true">${I.right}</i><span>${esc(S.cat2)}</span>` : ''}<i class="tcat-dd" aria-hidden="true">${I.down}</i>`; tc.setAttribute('aria-label', '콘텐츠 카테고리 바꾸기'); }   // 2026-12-16(사용자 지정 「1뎁스는 레귤러 · 누르면 아래로 카테고리 네비」): 2뎁스가 있으면 1뎁스(.c1) 레귤러, 끝에 ⌄   // 2026-12-09(사용자 지정): 모바일 위쪽 바가 올라가 햄버거 · 검색이 떠 있을 때 가운데 = 지금 카테고리(같은 높이 44 · 같은 유리 모양)
   const cc = document.getElementById('cntC'); if (cc) { cc.innerHTML = S.cat !== '전체' ? `<span>${esc(S.cat)}</span>${S.cat2 !== '전체' ? `<i class="mh-sep" aria-hidden="true">${I.right}</i><span>${esc(S.cat2)}</span>` : ''}` : ''; cc.parentElement.classList.toggle('has-cat', S.cat !== '전체'); }   // 2026-12-07(모바일): 고른 카테고리 이름 = 제목(1뎁스 › 2뎁스, 개수는 그 아래 작게)
   fltBar(); fltOn(); fndBtnSync(); fndSo();
   document.getElementById('clist').innerHTML = list.length ? `<div class="cards">${list.slice(0, S.shown).map(x => card(course(x.cd))).join('')}</div>${list.length > S.shown ? `<div class="more"><button class="btn line" id="more">더보기 <span class="num">${S.shown} / ${list.length.toLocaleString()}</span></button></div>` : ''}`
@@ -2655,15 +2655,15 @@ function listPart() {
 }
 document.addEventListener('click', e => { if ((S.tdd || S.sdd) && !e.target.closest('.tdd')) { S.tdd = false; S.sdd = false; fltBar(); } });
 
-/* 상세 필터 — 고르는 동안은 임시 값(D)에 담고 'N개 콘텐츠 보기'로 적용. 직군 → 직무 → 그 직무 스킬(여러 개)을 차례로 연다(스킬 검색 대신)
+/* 상세 필터(창 제목 = 「필터」 — 2026-12-16 사용자 지정 「타이틀은 디바이스 모두 상세필터 → 필터로 통일」) — 고르는 동안은 임시 값(D)에 담고 'N개 콘텐츠 보기'로 적용. 직군 → 직무 → 그 직무 스킬(여러 개)을 차례로 연다(스킬 검색 대신)
    33차: 창(.flt)은 열 때 한 번만 만들고, 고를 때마다 본문(.flt-b)과 적용 버튼 글자만 바꾼다 — 전에는 창을 통째로 다시 만들어 열림 효과가 매번 되풀이돼 화면이 튀었다.
    모양: 둥근 알약 버튼·체크박스 없이 글자만 있는 칸(1뎁스 메뉴와 같은 톤) — 고르면 회색 면 + 오른쪽 X(다시 누르면 해제). 칸 너비가 고정이라 X가 붙어도 옆 칸이 밀리지 않음 */
 let D = null;
 function openFilter() {
   D = fltCopy(S.flt); if (!D.fam && D.job) D.fam = careerOf(D.job).fam;
   const o = document.createElement('div'); o.id = 'fltOv'; o.className = 'flt-ov';
-  o.innerHTML = `<div class="flt" role="dialog" aria-modal="true" aria-label="상세 필터">
-    <header class="flt-h"><b>상세 필터</b><button class="flt-x" data-fclose aria-label="닫기">${I.x}</button></header>
+  o.innerHTML = `<div class="flt" role="dialog" aria-modal="true" aria-label="필터">
+    <header class="flt-h"><b>필터</b><button class="flt-x" data-fclose aria-label="닫기">${I.x}</button></header>
     <div class="flt-b"></div>
     <footer class="flt-f"><button class="flt-reset" data-freset>${I.reset}초기화</button><button class="btn ink" data-fapply></button></footer></div>`;
   document.body.appendChild(o); document.body.classList.add('flt-lock');
@@ -3959,6 +3959,35 @@ const pkChips = (f, c) => { const a = ALL.find(x => x.cd === c.cd), c1 = (a && a
   return `<div class="pk-cps"><span class="pk-ty">${f.type}</span><span class="pk-cat"><button type="button" data-gocat="${esc(c1)}">${esc(c1)}</button><i>›</i><button type="button" data-gocat="${esc(c1)}" data-gosub="${ar ? '' : esc(c2)}">${esc(c2)}</button></span></div>`; };
 document.addEventListener('click', e => { const b = e.target.closest('[data-gocat]'); if (!b) return; e.stopPropagation(); S.cat = CATS.includes(b.dataset.gocat) ? b.dataset.gocat : '전체'; S.cat2 = b.dataset.gosub && SUBS[S.cat] && SUBS[S.cat].o.includes(b.dataset.gosub) ? b.dataset.gosub : '전체'; S.shown = 24; S.reopen = null;
   if (PK && PK.sec.isConnected) closePeek(PK.sec); if (current[0] === 'contents') { render(); window.scrollTo(0, 0); mainEl.scrollTop = 0; } else go('contents'); }, true);
+/* 2026-12-16(사용자 지정 「카테고리 구역을 누르면 아래로 카테고리 네비가 뜨고 거기서 선택할 수 있게 · 필터쪽 누르면 필터」): 모바일 콘텐츠 목록 떠 있는 카테고리 알약(#tcat)을 누르면
+   알약 바로 아래로 카테고리 네비(#tcatNav) — 왼쪽 1뎁스(지금 카테고리 = 점) · 오른쪽 그 1뎁스의 2뎁스(「전체」 + 세부 분류, 숫자 = 콘텐츠 수, 지금 것 = 굵게 + ✓).
+   왼쪽을 누르면 오른쪽만 바뀌고(「전체」는 바로 적용), 오른쪽을 누르면 그 카테고리로 목록을 바꾸고 닫힘([data-gocat] 처리 그대로 — 목록 맨 위로).
+   바깥 누름 · 알약 다시 누름 · Esc · 화면을 40 넘게 스크롤하면 닫힘. 필터(#tcatF)는 그대로 필터 화면 */
+let tcnPv = null, tcnY = 0;
+function tcatNavDraw() {
+  const n = document.getElementById('tcatNav'); if (!n) return;
+  const pv = tcnPv, m = SUBS[pv], subs = m ? ['전체', ...m.o.filter(t => SUBN[`${pv}>${t}`])] : [];
+  n.innerHTML = `<div class="tcn-l" role="group" aria-label="1뎁스 카테고리">${CATS.map(c => { const cls = `tcn-c${S.cat === c ? ' cur' : ''}${pv === c ? ' on' : ''}`;
+      return c === '전체' ? `<button type="button" class="${cls}" data-gocat="전체"><span>전체</span></button>` : `<button type="button" class="${cls}" data-tcn1="${esc(c)}" aria-pressed="${pv === c}"><span>${esc(c)}</span></button>`; }).join('')}</div>
+    <div class="tcn-r" role="group" aria-label="${esc(pv)} 세부 분류">${subs.map(t => { const on = S.cat === pv && S.cat2 === t, k = t === '전체' ? pv : `${pv}>${t}`;
+      return `<button type="button" class="tcn-s${on ? ' on' : ''}" data-gocat="${esc(pv)}"${t === '전체' ? '' : ` data-gosub="${esc(t)}"`}${on ? ' aria-current="true"' : ''}><span>${esc(t)}</span><small class="num">${(SUBN[k] || 0).toLocaleString()}</small>${on ? I.check : ''}</button>`; }).join('')}</div>`;
+  n.querySelector('.tcn-r').scrollTop = 0;
+}
+function tcatNav(open) {
+  const tc = document.getElementById('tcat'); let n = document.getElementById('tcatNav');
+  if (!open) { if (n) n.remove(); tc?.setAttribute('aria-expanded', 'false'); document.body.classList.remove('tcn-open'); return; }
+  if (!n) { n = document.createElement('div'); n.id = 'tcatNav'; n.className = 'tcn'; n.setAttribute('role', 'dialog'); n.setAttribute('aria-label', '콘텐츠 카테고리'); document.body.append(n);
+    n.addEventListener('click', e => { const b = e.target.closest('[data-tcn1]'); if (b) { tcnPv = b.dataset.tcn1; tcatNavDraw(); } }); }
+  tcnPv = S.cat === '전체' ? CATS[1] : S.cat; tcnY = scrollY; tcatNavDraw();
+  tc?.setAttribute('aria-expanded', 'true'); document.body.classList.add('tcn-open');
+  n.querySelector('.tcn-c.on')?.scrollIntoView({ block: 'nearest' });
+}
+document.addEventListener('click', e => { if (document.getElementById('tcatNav') && e.target.closest('#tcatNav [data-gocat]')) tcatNav(false); }, true);   // 고르면 닫힘(목록 바꾸기는 위 [data-gocat] 처리)
+addEventListener('pointerdown', e => { const n = document.getElementById('tcatNav'); if (n && !n.contains(e.target) && !e.target.closest('#tcat')) tcatNav(false); }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('tcatNav')) { tcatNav(false); document.getElementById('tcat')?.focus(); } });
+addEventListener('scroll', () => { if (document.getElementById('tcatNav') && Math.abs(scrollY - tcnY) > 40) tcatNav(false); }, { passive: true });   // 손으로 40 넘게 내렸을 때만(이미지가 늦게 들어와 화면이 조금 밀리는 것으로는 닫히지 않게)
+addEventListener('hashchange', () => tcatNav(false));
+addEventListener('resize', () => { if (vp() !== 'mo') tcatNav(false); });
 const pkShare = '<button type="button" class="btn line hb" data-share aria-label="공유">' + ic('<path d="m8.59 13.51 6.83 3.98m-.01-10.98-6.82 3.98M21 5c0 1.6569-1.3431 3-3 3s-3-1.3431-3-3 1.3431-3 3-3 3 1.3432 3 3M9 12c0 1.6569-1.3431 3-3 3s-3-1.3431-3-3 1.3431-3 3-3 3 1.3431 3 3m12 7c0 1.6569-1.3431 3-3 3s-3-1.3431-3-3 1.3431-3 3-3 3 1.3431 3 3"/>', 20) + '</button>';
 const pkHeart = cd => `<button class="btn line hb ${S.saved.has(cd) ? 'on' : ''}" data-save="${cd}" aria-label="찜">${I.heart}</button>`;
 /* 2026-12-06(사용자 지정 · 추가 제안): 스킬 구역 제목 오른쪽 ⓘ → 스킬 포인트 간단 설명 팝오버(스킬 획득 정책서 §4.1 — 완료하면 스킬마다 따로 적립 · 관련도에 따라 다름 · 과정은 콘텐츠 완료마다) */

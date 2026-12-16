@@ -5576,7 +5576,7 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   /* ④ 찾기 = 화면에 꽉 찬 한 장(어두운 막 · 둥근 창 없음), 위 제목 + X, 아래 초기화 · 적용하기(위 구분선 없음) */
   .fnd{position:fixed;inset:0;z-index:92;display:flex;flex-direction:column;background:var(--bg-surface);animation:fndIn .22s ease}
   html:has(body.fnd-lock),body.fnd-lock{overflow:hidden}
-  .fnd-h{flex:none;display:flex;align-items:center;justify-content:space-between;height:var(--top);margin-top:env(safe-area-inset-top,0px);padding:0 var(--spacing-6) 0 var(--spacing-10)}
+  .fnd-h{flex:none;display:flex;align-items:center;justify-content:space-between;height:56px;margin-top:env(safe-area-inset-top,0px);padding:0 var(--spacing-6) 0 var(--spacing-10)}
   .fnd-h b{font-size:var(--fs-l);font-weight:var(--font-bold);letter-spacing:var(--trk-l)}
   .fnd-b{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--spacing-2) var(--spacing-10) 0}
   .fnd-q{display:flex;align-items:center;gap:var(--spacing-4);height:44px;margin:0 0 var(--spacing-6);padding:0 var(--spacing-6);border-radius:var(--radius-md);background:var(--fill)}
@@ -5674,7 +5674,7 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .mnav[hidden]{display:none}
   .mnav.on{transform:none}
   html:has(body.mnav-open),body.mnav-open{overflow:hidden}
-  .mn-h{flex:none;display:flex;align-items:center;justify-content:space-between;height:var(--top);padding:0 var(--spacing-3) 0 var(--spacing-8);border-bottom:var(--border-1) solid var(--line)}
+  .mn-h{flex:none;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 var(--spacing-3) 0 var(--spacing-8);border-bottom:var(--border-1) solid var(--line)}
   .mn-brand{display:flex;align-items:center;height:44px}
   .mn-brand svg{display:block;width:auto;height:22px}
   .mn-brand .lg-m{fill:#FF0019}
@@ -7271,4 +7271,47 @@ body.cnfs-on{overflow:hidden}
   body:not(.gx-pk) .peek .pk-h .pk-gx span{display:none}
   body:not(.gx-pk) .peek .pk-h .pk-gx:hover svg{transform:none}
   [data-theme='dark'] body:not(.gx-pk) .peek .pk-h :is(.pk-nav,.pk-gx){color:rgba(247,247,248,.75);background:rgba(27,28,30,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 16px 32px -4px rgba(0,0,0,.5)}
+}
+/* 2026-12-16(사용자 지정 「콘텐츠 필터가 화면을 벗어나는 상황 발생, 방어해줘」): 모바일 · 태블릿 위쪽 바를 없애며 --top = 0이 되자 그 값을 높이로 쓰던 머리 줄이 0으로 접혀
+   필터(#fnd) 「필터 ⌃」 줄이 화면 위로 넘쳤음 → 필터 머리(.fnd-h) · 지난 글로벌 메뉴 머리(.mn-h) 높이 = 56 고정(위 규칙에서 고침). 아래는 방어:
+   필터 창은 화면 높이(dvh) 안에서 머리 · 버튼 줄은 줄지 않고 가운데 목록만 스크롤 */
+@media (max-width:767px){
+  .fnd{max-height:100dvh}
+  .fnd-h,.fnd-f{flex-shrink:0}
+  .fnd-b{min-height:0}
+}
+
+/* 2026-12-16(사용자 지정 「1뎁스는 레귤러 웨이트로 · 카테고리 구역을 누르면 아래로 카테고리 네비가 뜨고 거기서 선택 · 필터쪽 누르면 필터」): 모바일 떠 있는 카테고리 알약(#tcat)
+   ① 2뎁스가 있으면 1뎁스(.c1) = 레귤러(2뎁스 = 굵게 그대로) ② 글자 끝 ⌄(.tcat-dd, 네비 열리면 뒤집힘) ③ 누르면 알약 아래 8에 카테고리 네비(#tcatNav):
+   좌우 16 · 알약과 같은 유리(조금 더 불투명 — 글자 읽기) · 왼쪽 1뎁스 열(144, 한 줄) + 오른쪽 2뎁스 목록, 줄 높이 44, 높이 = 바텀 메뉴 위 16까지(각 열 안 스크롤) */
+.tcn{display:none}
+@media (max-width:767px){
+  .top .tcat>.c1{font-weight:var(--font-regular);color:var(--typography-black-80)}
+  .top .tcat>span:first-child:not(.c1){flex:0 1 auto;max-width:none}
+  .top .tcat>i.tcat-dd{margin-left:var(--spacing-1);transition:transform .2s}
+  .top .tcat[aria-expanded="true"]>i.tcat-dd{transform:rotate(180deg)}
+  .tcn{position:fixed;top:62px;left:var(--spacing-8);right:var(--spacing-8);z-index:31;display:grid;grid-template-columns:144px minmax(0,1fr);
+    max-height:min(440px,calc(100dvh - 62px - var(--tab) - var(--spacing-8)));border-radius:var(--radius-lg);overflow:hidden;
+    background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 var(--border-1) rgba(17,17,26,.08),var(--shadow-xl);animation:tcnIn .22s cubic-bezier(.22,.9,.25,1)}
+  @keyframes tcnIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){ .tcn{animation:none} }
+  .tcn-l,.tcn-r{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--spacing-2);scrollbar-width:none}
+  .tcn-l{background:rgba(17,17,26,.035)}
+  .tcn-c,.tcn-s{display:flex;align-items:center;gap:var(--spacing-2);width:100%;min-height:44px;margin:0;padding:var(--spacing-2) var(--spacing-6);border:0;border-radius:var(--radius-sm);
+    background:none;font:inherit;font-size:var(--fs-m);font-weight:var(--font-regular);line-height:1.4;letter-spacing:var(--tracking-tight);text-align:left;color:var(--typography-black-60);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tcn-c{white-space:nowrap}
+  .tcn-c>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .tcn-c.cur{color:var(--ink)}
+  .tcn-c.cur::after{content:'';flex:none;width:6px;height:6px;border-radius:var(--radius-full);background:var(--ac)}   /* 지금 보고 있는 1뎁스 = 점 */
+  .tcn-c.on{background:var(--bg-surface);color:var(--ink);font-weight:var(--font-bold);box-shadow:0 0 0 var(--border-1) rgba(17,17,26,.06)}
+  .tcn-s{color:var(--ink)}
+  .tcn-s>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tcn-s small{flex:none;font-size:var(--fs-s);color:var(--typography-black-45)}
+  .tcn-s svg{flex:none;width:16px;height:16px;color:var(--ac-text)}
+  .tcn-s.on{font-weight:var(--font-bold)}
+  .tcn-c:active,.tcn-s:active{background:var(--role-pressed,rgba(0,0,0,.08))}
+  [data-theme='dark'] .tcn{background:rgba(36,37,41,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 var(--border-1) rgba(255,255,255,.1),0 16px 32px -4px rgba(0,0,0,.5)}
+  [data-theme='dark'] .tcn-l{background:rgba(255,255,255,.04)}
+  [data-theme='dark'] .tcn-c.on{background:rgba(255,255,255,.1)}
 }
