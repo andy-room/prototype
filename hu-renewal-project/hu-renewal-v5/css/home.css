@@ -6134,6 +6134,115 @@ body.app-host .top,body.app-host .lnb,body.app-host .dash,body.app-host .ft{disp
   .ah-sc{border-radius:0}
   .ah-sb{display:none}
 }
+/* 2026-12-16(사용자 지정 — 앱 결제 · 패스키, 결제화면 §6 플랫폼 분기): AOS 폰 틀 = 상태 표시줄 가운데 카메라 구멍(iOS는 그대로) */
+.ah-sb{position:relative}
+.ah-cam{position:absolute;left:50%;top:var(--spacing-8);width:12px;height:12px;border-radius:var(--radius-full);background:var(--static-black);transform:translateX(-50%)}
+/* 확인 바텀시트(.flt.ab) — 웹 주문서 부품 그대로(.od-prod · .od-fl · .od-ad · .od-tot · .od-ag), 앱 화면(375)에서는 모바일 바텀시트 */
+.flt.ab{width:min(480px,100%);height:auto}
+.ab .od-th{width:112px}
+.ab-nt{margin:0;padding:var(--spacing-6) var(--spacing-6) var(--spacing-6) var(--spacing-16);border-radius:var(--radius-md);background:var(--fill);font-size:var(--fs-s);line-height:var(--lh-body);color:var(--typography-black-60);word-break:keep-all;letter-spacing:var(--tracking-tight)}
+.ab-nt li+li{margin-top:var(--spacing-2)}
+.ab-nt li::marker{color:var(--typography-black-45)}
+.flt-f.ab-f{flex-direction:column;align-items:stretch;gap:var(--spacing-4)}
+.ab-f .btn.ink{flex:none;width:100%}
+/* 앱 로그인 [패스키로 로그인] — 이 기기에 패스키가 켜져 있을 때만, 「또는」 아래 이메일보다 먼저(채운 알약) */
+.lg-pill.lg-pk{gap:var(--spacing-3);width:100%;margin-bottom:var(--spacing-4);background:var(--ink-bg);color:var(--on-ink);cursor:pointer}
+.lg-pill.lg-pk:hover{background:var(--ink-bg-hover)}
+.lg-pke{margin:calc(var(--spacing-2) * -1) 0 var(--spacing-4);text-align:center}
+/* OS 창(.os-ov) — 스토어 결제 · 구독 시트, 패스키 등록 · 로그인 창, 생체 인증. 기기 화면 흉내라 HU 토큰이 아닌 시스템 글꼴 · OS 색(로고 그림 없이 글자만) */
+.os-ov{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.4);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Roboto,"Noto Sans KR",sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased;animation:fltFade .2s ease}
+.os-ov.os-bio{background:rgba(0,0,0,.2)}
+.os-sh{position:relative;width:100%;max-width:430px;animation:osUp .34s cubic-bezier(.22,.9,.25,1)}
+.os-sh.gone{visibility:hidden}
+@keyframes osUp{from{transform:translateY(100%)}}
+.os-hd{display:flex;align-items:center;justify-content:space-between;min-height:32px}
+.os-app{display:flex;align-items:center;gap:12px}
+.os-ic{flex:none;width:56px;height:56px;border-radius:13px;overflow:hidden}
+.os-ic svg{display:block;width:100%;height:100%}
+.os-at{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.os-at b{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:16px;font-weight:600;line-height:1.3;word-break:keep-all}
+.os-at span,.os-at small{font-size:14px;color:#8E8E93}
+.os-btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;border-radius:14px;background:#007AFF;color:#fff;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.os-st{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;font-size:15px;color:#3C3C43}
+.os-st.ok{color:#007AFF;font-weight:600}
+.os-spin{width:20px;height:20px;border:2px solid rgba(0,0,0,.15);border-top-color:currentColor;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.os-t{display:block;font-size:20px;font-weight:600;line-height:1.35;text-align:center;word-break:keep-all}
+.os-d{margin-top:8px;font-size:14px;line-height:1.5;color:#6C6C70;text-align:center;word-break:keep-all}
+.os-pa{display:flex;align-items:center;gap:12px;margin:20px 0;padding:12px 16px;border-radius:12px;background:#fff;color:#8E8E93}
+.os-pa div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.os-pa b{overflow:hidden;font-size:16px;font-weight:500;color:#000;white-space:nowrap;text-overflow:ellipsis}
+.os-pa small{font-size:13px}
+.os-key{display:flex;justify-content:center;margin:4px 0 12px;color:#007AFF}
+/* iOS — 떠 있는 둥근 시트 · X로 닫음, 결제 = 「측면 버튼을 두 번 눌러 결제」(오른쪽 가장자리 측면 버튼 자리가 깜빡임) → Face ID → 완료 */
+.os-ios .os-sh{margin:0 8px 8px;padding:16px 20px 20px;border-radius:36px;background:#F2F2F7;color:#000;box-shadow:0 8px 32px rgba(0,0,0,.18)}
+.os-ios .os-hd b{font-size:20px;font-weight:700}
+.os-x{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E3E3E8;color:#8E8E93;cursor:pointer}
+.os-x svg{width:16px;height:16px}
+.os-ios .os-app{margin:16px 0 12px}
+.os-dl{margin:0;border-top:1px solid #C6C6C8}
+.os-dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #C6C6C8;font-size:14px}
+.os-dl dt{flex:none;color:#8E8E93}
+.os-dl dd{margin:0;text-align:right;word-break:keep-all}
+.os-dl .os-pr dd{font-size:17px;font-weight:600}
+.os-go{margin-top:16px}
+.os-side-t{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:8px 0;font:inherit;font-size:15px;color:#000;cursor:pointer}
+.os-side-t i{position:relative;width:20px;height:32px;border:2px solid currentColor;border-radius:5px}
+.os-side-t i::after{content:"";position:absolute;right:-5px;top:5px;width:3px;height:10px;border-radius:2px;background:#007AFF}
+.os-side{position:absolute;right:0;top:112px;width:24px;height:88px;cursor:pointer}
+.os-side::after{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;border-radius:6px 0 0 6px;background:#0A84FF;animation:osSide 1.1s ease-in-out infinite}
+@keyframes osSide{50%{opacity:.35;transform:scaleX(.6);transform-origin:right}}
+.os-ios .os-sh.pk{padding-bottom:24px}
+.os-fid{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:150px;height:150px;border-radius:32px;background:rgba(242,242,247,.94);color:#000;font-size:15px;font-weight:500;transform:translate(-50%,-50%);box-shadow:0 8px 32px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.os-fid svg{animation:osScan 1s ease-in-out infinite}
+.os-fid.ok svg{color:#007AFF;animation:none}
+@keyframes osScan{50%{opacity:.45;transform:scale(.9)}}
+/* AOS — 머티리얼 바텀시트 · 바깥을 눌러 닫음. 결제 = 「1-탭 구매」(구독 = 「구독」) → 처리 중 → 결제 완료 · 패스키 = 인증 관리자 창 → 지문 */
+.os-aos .os-sh{padding:0 24px 24px;border-radius:28px 28px 0 0;background:#fff;color:#1F1F1F}
+.os-grab{display:block;width:32px;height:4px;margin:12px auto 16px;border-radius:2px;background:#79747E;opacity:.4}
+.os-aos .os-hd b{font-size:16px;font-weight:500;color:#444746}
+.os-aos .os-app{margin:16px 0}
+.os-aos .os-ic{width:48px;height:48px;border-radius:12px}
+.os-amt{flex:none;font-size:16px;font-weight:500}
+.os-sub{margin:-8px 0 12px;font-size:14px;color:#444746}
+.os-pm{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid #E1E3E1;font-size:14px;color:#1F1F1F}
+.os-acc{padding-top:4px;font-size:12px;color:#444746}
+.os-aos .os-go{margin-top:20px}
+.os-aos .os-btn{height:40px;border-radius:20px;background:#0B57D0;font-size:14px;font-weight:500}
+.os-aos.os-pay .os-btn{background:#01875F}
+.os-aos .os-st{min-height:40px;font-size:14px;color:#444746}
+.os-aos .os-st.ok{color:#01875F}
+.os-aos .os-key{margin:4px 0 16px;color:#0B57D0}
+.os-aos .os-t{font-size:22px;font-weight:400}
+.os-aos .os-d{color:#444746}
+.os-aos .os-pa{margin:20px 0 24px;border-radius:16px;background:#F0F4F9;color:#444746}
+.os-ft{display:flex;justify-content:flex-end;gap:8px}
+.os-ft .os-btn{width:auto;padding:0 24px}
+.os-tb{height:40px;padding:0 16px;border-radius:20px;font:inherit;font-size:14px;font-weight:500;color:#0B57D0;cursor:pointer}
+.os-tb:hover{background:rgba(11,87,208,.08)}
+.os-sh.fp{text-align:center}
+.os-fp{display:flex;align-items:center;justify-content:center;width:72px;height:72px;margin:24px auto 12px;border-radius:50%;background:#D3E3FD;color:#0B57D0;cursor:pointer;transition:background .2s,color .2s}
+.os-fp.on{animation:osScan .45s ease-in-out}
+.os-fp.ok{background:#C4EED0;color:#146C2E}
+.os-hint{margin-bottom:16px;font-size:14px;color:#444746}
+.os-sh.fp .os-ft{justify-content:center}
+[data-theme='dark'] .os-ios .os-sh{background:#1C1C1E;color:#fff}
+[data-theme='dark'] .os-ios .os-dl,[data-theme='dark'] .os-ios .os-dl div{border-color:#38383A}
+[data-theme='dark'] .os-x{background:#2C2C2E;color:#8E8E93}
+[data-theme='dark'] .os-side-t,[data-theme='dark'] .os-pa b{color:#fff}
+[data-theme='dark'] .os-pa{background:#2C2C2E}
+[data-theme='dark'] .os-st{color:#EBEBF5}
+[data-theme='dark'] .os-fid{background:rgba(44,44,46,.94);color:#fff}
+[data-theme='dark'] .os-aos .os-sh{background:#1F1F1F;color:#E3E3E3}
+[data-theme='dark'] .os-aos .os-hd b,[data-theme='dark'] .os-aos .os-d,[data-theme='dark'] .os-sub,[data-theme='dark'] .os-acc,[data-theme='dark'] .os-hint,[data-theme='dark'] .os-aos .os-st{color:#C4C7C5}
+[data-theme='dark'] .os-pm{border-color:#444746;color:#E3E3E3}
+[data-theme='dark'] .os-aos .os-pa{background:#2A2A2A;color:#C4C7C5}
+[data-theme='dark'] .os-aos .os-btn{background:#A8C7FA;color:#062E6F}
+[data-theme='dark'] .os-aos.os-pay .os-btn{background:#01875F;color:#fff}
+[data-theme='dark'] .os-tb{color:#A8C7FA}
+[data-theme='dark'] .os-aos .os-key{color:#A8C7FA}
+[data-theme='dark'] .os-fp{background:#0842A0;color:#D3E3FD}
+[data-theme='dark'] .os-fp.ok{background:#0F5223;color:#C4EED0}
 .sec.list>.pv-grid:first-child{margin-top:0}   /* 2026-12-08: 프리미엄 목록 위쪽 칩 · 정렬 줄을 없애 카드가 첫 줄 — 제목 → 카드 = 전의 제목 → 칩 간격(44) 그대로 */
 
 /* 2026-12-08(사용자 지정): 크게 보기 요약 바 — 위쪽 종합 정보가 화면 위로 지나가면 아래에서 살짝 올라옴(썸네일 · 강의명 / 유형 + 요약 칩 · 가격 · 주 버튼 · 닫기). 폭 = 크게 보기 본문 폭(JS로 맞춤) */
@@ -6976,3 +7085,125 @@ body.cnfs-on{overflow:hidden}
   body.gx-page .gx.gx-exon .gx-cold{display:none}
 }
 
+
+/* ===== 2026-12-16(사용자 지정 「햄버거 메뉴를 모두 바텀 메뉴로 — 홈 · 갤럭시 · 콘텐츠 · 마이클래스 + 오른쪽 검색, 아티팩트 B 리퀴드 글래스형」) =====
+   모바일 · 태블릿(1023 이하, PC는 그대로): 위쪽 바 햄버거(.tmenu) · 돋보기 · 글로벌 메뉴(.mnav) 대신 화면 아래 떠 있는 바텀 메뉴(#bnav, app.js bnavSync).
+   - 알약(.bn-cap) 높이 52 · 안쪽 4(고른 칸 44 = 최소 터치 크기) · 유리(흰 62% + 흐림 24 · 채도 180%) + 오른쪽 따로 검색 동그라미(.bn-sr 52) — 같은 날 사용자 지정 「전체 높이 · 아이콘 안쪽 여백 줄이기」로 64 · 6에서 줄임 — 둘 사이 8. 글자 없이 아이콘 24(HDS, 색 = --icon-solid)
+   - 아래 여백 = 아티팩트 24 → 12(사용자 지정 「바텀 마진 살짝 줄여」, HDS --spacing-6 — 홈 인디케이터가 있으면 그 높이). 양옆 16
+   - 마이클래스 사진 24 → 28(사용자 지정 「조금 더 키워」), 고름 = 사이트 톤 링 1.5 · 평소 line-strong 1(PC 왼쪽 메뉴 프로필과 같음), 안 읽은 알림 = PC와 같은 빨간 배지(사진 오른쪽 아래)
+   - 고른 칸 뒤 렌즈(.bn-lens)가 다음 칸으로 미끄러져 따라감(스프링 .55s — 움직이는 동안 가로 1.18 · 세로 .84로 눌리던 것은 같은 날 사용자 지정 「찌그러지며 이동하는 것 없애기」로 뺌)
+   - 태블릿 = 꽉 채우지 않고 최대 480(알약 + 검색) 가운데. 모바일은 화면 폭 - 32
+   - 숨김: 입력칸을 누른 동안(키보드) · 전체 화면 검색 · 자기 아래 고정 버튼이 있는 화면(body.bn-off — 콘텐츠 크게 보기 · 주문 · 결제 · 환불 신청 · 탈퇴 · 해지 · 수강증 · 로그인 등 bare)
+   - 설정 맨 아래 「고객센터」 줄(.st-cs — 글로벌 메뉴에 있던 것, PC는 왼쪽 메뉴 맨 아래 고객행복센터라 숨김)
+   - --tab = 바텀 메뉴가 차지하는 아래 높이(64 + 아래 여백) → 푸터 · 본문 아래 여백 · 토스트가 그 위로 */
+.bnav{display:none}
+@media (min-width:1024px){ .st-cs{display:none!important} }
+@media (max-width:1023px){
+  :root{--bn-h:52px;--bn-p:var(--spacing-2);--bn-b:max(var(--spacing-6),env(safe-area-inset-bottom,0px));--tab:calc(var(--bn-h) + var(--bn-b))}
+  body.bn-off{--tab:0px}
+  .bnav{position:fixed;left:0;right:0;bottom:var(--bn-b);z-index:61;display:flex;align-items:center;gap:var(--spacing-4);width:min(calc(100% - 2 * var(--spacing-8)),480px);margin:0 auto;
+    transition:transform .24s cubic-bezier(.22,.9,.25,1),visibility 0s}   /* 숨김 .18s · 나옴 .24s — 같은 날 사용자 지정 「더 빠르게 숨고 더 빠르게 나오게」(전 .32 · .38) */
+  /* 사라질 때 = 아래로 내려가며 화면 밖으로(투명해지지 않음, 2026-12-16 사용자 지정 「아래로 내려가면서 사라지는 것으로」) — 그림자까지 바닥 밖으로 나간 뒤 숨김, 다시 나올 때는 아래에서 올라옴 */
+  body.bn-off .bnav,
+  body.m-search .bnav,
+  body:has(:is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file]),textarea,[contenteditable="true"]):focus) .bnav{transform:translateY(calc(100% + var(--bn-b) + var(--spacing-24)));visibility:hidden;pointer-events:none;transition:transform .18s cubic-bezier(.4,0,.9,.6),visibility 0s .18s}
+  @media (prefers-reduced-motion:reduce){ .bnav{transition:none!important} }
+  .bn-cap{position:relative;flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:var(--bn-h);padding:var(--bn-p);box-sizing:border-box;border-radius:var(--radius-full)}
+  .bn-cap,.bn-sr{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.5),0 0 0 .5px rgba(0,0,0,.06),var(--shadow-lg)}
+  .bn-lens{position:absolute;top:var(--bn-p);left:var(--bn-p);width:calc((100% - 2 * var(--bn-p)) / 4);height:calc(100% - 2 * var(--bn-p));border-radius:var(--radius-full);
+    background:rgba(23,23,25,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);pointer-events:none;
+    transform:translateX(calc(var(--i,0) * 100%));transition:transform .55s cubic-bezier(.3,1.45,.5,1),opacity .2s}
+  .bn-lens.off{opacity:0}
+  .bn-lens.nt{transition:none}
+  .bn-t{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-width:0;height:100%;border-radius:var(--radius-full);color:var(--ink);-webkit-tap-highlight-color:transparent;transition:transform .2s}
+  .bn-t:active{transform:scale(.9)}
+  .bn-t:focus-visible,.bn-sr:focus-visible{outline:var(--border-2) solid var(--ac);outline-offset:-2px}
+  .bn-t .ni,.bn-t .ni svg{width:24px;height:24px}
+  .bn-t .ni .f{opacity:0;transform:scale(.6)}
+  .bn-t.on .ni .l{opacity:0;transform:scale(1.2)}
+  .bn-t.on .ni .f{opacity:1;transform:none}
+  .bn-me{position:relative;z-index:1;display:flex;min-width:0}
+  .bn-me>.bn-t{flex:1}
+  .bn-av{display:block;width:28px;height:28px;border-radius:var(--radius-full);object-fit:cover;outline:var(--border-1) solid var(--line-strong);outline-offset:2px;transition:outline-color .2s}
+  .bn-t.on .bn-av{outline:1.5px solid var(--ac)}
+  .bnav .bn-nt.nbadge{top:calc(50% + 2px);left:calc(50% + 6px);min-width:20px;height:20px;margin:0;padding:0 var(--spacing-3);border:0;border-radius:var(--radius-full);font-family:var(--font-number);font-size:var(--text-12);line-height:20px;box-shadow:0 0 0 2px var(--bg-surface);cursor:pointer;letter-spacing:var(--tracking-tight)}
+  .bn-sr{flex:none;display:grid;place-items:center;width:var(--bn-h);height:var(--bn-h);margin:0;padding:0;border:0;border-radius:var(--radius-full);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s}
+  .bn-sr:active{transform:scale(.92)}
+  .bn-sr svg{width:24px;height:24px}
+  /* 다크 · 갤럭시 화면(어두운 화면) = 어두운 유리 */
+  [data-theme='dark'] .bn-cap,[data-theme='dark'] .bn-sr,body.gx-page .bn-cap,body.gx-page .bn-sr{background:rgba(27,28,30,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 16px 32px -4px rgba(0,0,0,.5)}
+  [data-theme='dark'] .bn-lens,body.gx-page .bn-lens{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+  body.gx-page .bn-t,body.gx-page .bn-sr{color:rgba(247,247,248,.75)}
+  body.gx-page .bn-av{outline-color:rgba(255,255,255,.3)}
+  body.gx-page .bn-t.on .bn-av{outline-color:#fff}
+  [data-theme='dark'] .bnav .bn-nt.nbadge{box-shadow:0 0 0 2px var(--bg-surface)}
+  body.gx-page .bnav .bn-nt.nbadge{box-shadow:0 0 0 2px #1B1C1E}
+  /* 위쪽 바: 햄버거 · 돋보기 없앰(검색 = 바텀 메뉴 오른쪽 동그라미가 같은 m-search를 엶). 로고 · 기업교육 · 알림 종은 그대로 */
+  .top .tmenu,.top .tm[data-msearch]{display:none}
+}
+/* 모바일: 로고를 본문과 같은 16 선에(햄버거가 빠진 자리), 바로 가기(다이렉트 네비 — 프로토타입 도구) 아래 동그라미 · 마우스 열기는 없음(키보드 ← · → · 옆으로 밀기는 그대로).
+   같은 날 사용자 지정 「모바일에서는 다이렉트 네비가 gnb 기업교육 누르면 나오게」: 위쪽 바 「기업교육」을 누르면 바로 가기 목록이 위쪽 바 바로 아래(8)에서 내려옴 · 다시 누르거나 바깥을 누르면 닫힘(app.js dnInit).
+   위쪽 바가 숨은 동안(내린 상태)은 화면 위 8 */
+@media (max-width:767px){
+  .top .brand{margin-left:calc(var(--spacing-8) - var(--spacing-3))}
+  body.m-search .top{padding-left:var(--spacing-8)}   /* 검색 칸도 본문 16 선에서 시작(전에는 왼쪽에 햄버거가 있었음) */
+  .dn-tab,body.bare .dn-tab{display:none!important}
+  .dn{top:calc(var(--top) + var(--spacing-4));bottom:auto!important;transform:translateY(calc(-100% - var(--top) - var(--spacing-8)))}
+  .dn.show{transform:none}
+  body.top-hide .dn{top:var(--spacing-4)}
+}
+/* 태블릿: 로고를 본문과 같은 32 선에(햄버거가 빠진 자리), 바로 가기 목록은 바텀 메뉴 위로 */
+@media (min-width:768px) and (max-width:1023px){
+  .top .brand{margin-left:calc(var(--spacing-16) - var(--spacing-6))}
+  .dn{bottom:calc(var(--tab) + var(--spacing-10))}
+}
+/* 2026-12-16(사용자 지정 「해당 메뉴 우측 패딩 너무 타이트함 — 왼쪽 로고와 맞추기」): 위쪽 바 오른쪽 끝 = 로고 왼쪽과 같은 거리(모바일 16 · 태블릿 32).
+   돋보기(.tm[data-msearch] — 아이콘 둘레 10)가 바텀 메뉴로 옮겨 가며 끝이 바뀐 것: 로그인 전 = 「기업교육」 글자 끝(모바일 6 · 태블릿 24였음), 로그인 = 종 아이콘 끝(태블릿 34였음) */
+@media (max-width:767px){
+  .top .tright:not(:has(>.tm[data-mpanel="noti"]))>a.tbiz{margin-right:calc(var(--spacing-8) - var(--spacing-3))}
+}
+@media (min-width:768px) and (max-width:1023px){
+  .top .tright:not(:has(>.tm[data-mpanel="noti"]))>a.tbiz{margin-right:var(--spacing-4)}
+  .top .tright>.tm[data-mpanel="noti"]{margin-right:calc(-1 * var(--spacing-1))}
+}
+/* 2026-12-16(바텀 메뉴 — 모바일 콘텐츠 목록): 글로벌 메뉴 「콘텐츠 ›」 카테고리 대신 목록 맨 위에 카테고리 줄(1뎁스 · 고르면 2뎁스, 태블릿 · PC와 같은 줄 — 12-07에 숨겼던 것을 다시 보임).
+   위에 붙지 않음(목록과 함께 올라감). 내려서 위쪽 바가 숨으면 떠 있는 알약(#tcat)이 고른 카테고리를 보여 주고, 누르면 맨 위(이 줄)로 */
+@media (max-width:767px){
+  .lhead{flex-wrap:wrap}
+  .lhead .bar-f{display:block!important;order:-2;flex:1 1 100%;min-width:0;margin:0 0 var(--spacing-4)}
+  .lhead .bar-f .flt-bar{display:none}
+  #lhead .bar-f .hs-in{margin:0;padding:var(--spacing-2) var(--spacing-8);scroll-padding-inline:var(--spacing-8)}   /* 줄은 화면 끝까지 넘기고, 첫 칸은 본문과 같은 16 선 */
+  .lhead .bar-f .hs-b{display:none}
+  .lhead .cat2:not([hidden]){display:block!important;order:-1;flex:1 1 100%;min-width:0;margin:0 0 var(--spacing-6)}
+}
+/* 2026-12-16(바텀 메뉴 — 모바일 갤럭시 화면): 아래 정보 시트(z62)는 화면 바닥까지 그대로 두고 바텀 메뉴를 시트 위에 띄움(지도 앱처럼) —
+   시트 높이 = 고른 자리(--gxsh) + 바텀 메뉴 자리, 시트 안 아래 여백 = 바텀 메뉴 자리(제목 · 주 버튼이 메뉴 위에 보이게). 처음 이용 안내(.gx-cold)도 메뉴 위까지 */
+@media (max-width:767px){
+  body.gx-pk .bnav{z-index:63}
+  body.gx-pk #pkDock .peek{height:calc(var(--gxsh,40dvh) + var(--tab))!important;padding-bottom:var(--tab)}
+  body.gx-page .gx-cold{padding-bottom:calc(var(--spacing-12) + var(--tab))}
+}
+/* 2026-12-16(바텀 메뉴 — 태블릿 검색): 바텀 메뉴 돋보기 = 모바일과 같은 전체 화면 검색(사용자 지정 「검색은 전체 화면 풀로」) —
+   위쪽 바 전체가 검색 칸(본문 32 선에서 시작), 그 아래 최근 · 추천 · 인기 검색어 · 자동완성이 화면 전체(흰 바탕, 뒤 화면 가림). 12-10의 「붙은 상자」 모양은 쓰지 않음 */
+@media (min-width:768px) and (max-width:1023px){
+  body.m-search .top{padding-left:var(--spacing-16)}
+  body.m-search .top .tsearch.open{border-radius:var(--radius-md);box-shadow:inset 0 0 0 var(--border-1) var(--line)}
+  body.m-search .top .ac-box,body.m-search .top .ac-box.focus,body.m-search .top .ac-box:not(.focus){position:fixed;left:0;right:0;top:var(--top);bottom:auto;width:auto;max-height:calc(100dvh - var(--top));margin:0;padding:var(--spacing-10) var(--spacing-16);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;border-radius:0;box-shadow:none;clip-path:none}
+  body.m-search:has(#acBox.on)::after{content:"";position:fixed;left:0;right:0;top:-100vh;bottom:-100vh;z-index:29;background:var(--bg-surface)}
+  html:has(body.m-search .top .ac-box.on){overflow:hidden}
+}
+/* 모바일도 같은 전체 화면 — 빈 칸 상자(.focus) 아래 둥근 모서리 · 그림자를 빼서 화면이 끝까지 한 장(전에는 상자 아래가 둥글게 떠 보였음) */
+@media (max-width:767px){
+  body.m-search .top .ac-box.focus{border-radius:0;box-shadow:none;clip-path:none;max-height:calc(100dvh - var(--top))}
+}
+/* 2026-12-16(바텀 메뉴 — 정보 패널과 겹침): 정보 패널을 연 동안(모바일 = 화면 전체, 태블릿 = 오른쪽 떠 있는 카드)은 바텀 메뉴를 아래로 내림 — 패널을 닫으면 다시 올라옴.
+   갤럭시 화면(패널이 늘 열려 있음)은 예외: 태블릿은 패널 아래 끝을 바텀 메뉴 위로 올리고(위 · 오른쪽 12와 같게 메뉴 위 12), 갤럭시(iframe)도 메뉴 위까지만(아래 왼쪽 범례 · 안내가 메뉴에 가리지 않게 — 별 배경은 메뉴 뒤까지) */
+@media (max-width:1023px){
+  body.pk-open:not(.gx-pk) .bnav{transform:translateY(calc(100% + var(--bn-b) + var(--spacing-24)));visibility:hidden;pointer-events:none;transition:transform .18s cubic-bezier(.4,0,.9,.6),visibility 0s .18s}
+}
+@media (min-width:768px) and (max-width:1023px){
+  body.gx-pk .bnav{z-index:63}
+  body.gx-pk #pkDock .peek{bottom:calc(var(--tab) + var(--spacing-6))}
+  body.gx-page .gx-f>iframe{height:calc(100% - var(--tab))}
+}

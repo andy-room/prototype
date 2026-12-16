@@ -246,10 +246,10 @@ let toastT;
 function toastFloor() {   // 모바일: 아래쪽에 붙은 것(아래 메뉴 · 정보 패널 아래 버튼 · 모달 아래 버튼 · 키보드) 중 가장 높은 윗선 → 화면 아래에서 그 높이(px)
   const H = innerHeight, vv = window.visualViewport;
   let floor = vv ? Math.min(H, vv.offsetTop + vv.height) : H;   // 키보드가 올라와 있으면 키보드 위
-  document.querySelectorAll('.lnb, .peek .pk-foot, .flt-f, .dt .act').forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.top > H / 2 && r.top < floor && getComputedStyle(e).visibility !== 'hidden') floor = r.top; });
+  document.querySelectorAll('.lnb, #bnav, .peek .pk-foot, .flt-f, .dt .act').forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.top > H / 2 && r.top < floor && getComputedStyle(e).visibility !== 'hidden') floor = r.top; });
   return Math.max(0, Math.round(H - floor));
 }
-const toast = (m, note) => { const t = document.getElementById('toast'); t.className = 'toast' + (note ? ' tn' : ''); if (note) t.innerHTML = m; else t.textContent = m; if (innerWidth <= 767) t.style.setProperty('--tb', toastFloor() + 'px'); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), note ? 3600 : 2400); };   // note = 처리 결과 고지(체크 아이콘 + HTML, 조금 더 오래)
+const toast = (m, note) => { const t = document.getElementById('toast'); t.className = 'toast' + (note ? ' tn' : ''); if (note) t.innerHTML = m; else t.textContent = m; if (innerWidth <= 1023) t.style.setProperty('--tb', toastFloor() + 'px'); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), note ? 3600 : 2400); };   // note = 처리 결과 고지(체크 아이콘 + HTML, 조금 더 오래)
 const TOTAL = ALL.length;
 const PREM = ALL.filter(x => x.cat2 === 'MBA' || /MBA/.test(x.name)).filter(x => !/도서/.test(x.name)).slice(0, 12).map(x => x.cd);
 const premInfo = cd => { const h = META.get(cd).h; const st = ['모집중', '마감임박 D-2', '모집예정'][h % 3]; return { st, price: [1250000, 900000, 2500000, 700000, 1000000][h % 5], months: h % 5 + 2, lect: h % 10 + 12, period: ['10.05~10.19 · 10.26 개강', '11.02~11.16 · 11.23 개강', '12.01~12.14 · 12.21 개강'][h % 3] }; };
@@ -897,8 +897,9 @@ function gxPkMirror(d, force) {   // 갤럭시 안 패널(지금 노드)이 바�
    손잡이를 누르면 아래 → 중간 → 위 → 아래. 손잡이 · 머리(버튼 말고)를 끌면 높이가 손가락을 따라오고, 놓으면 가장 가까운 자리로(빠르게 튕기면 그 방향 다음 자리) 살짝 넘쳤다 붙는다 */
 const GXSH = ['lo', 'mid', 'hi'];
 const gxShOn = () => vp() === 'mo' && document.body.classList.contains('gx-pk') && gxPkOpenNow();
+const bnSpace = () => { const n = document.getElementById('bnav'); if (!n || !n.getClientRects().length || document.body.classList.contains('bn-off')) return 0; return Math.max(0, Math.round(innerHeight - n.getBoundingClientRect().top + 8)); };   // 바텀 메뉴가 차지하는 아래 높이(+ 사이 8)
 function gxShHts() {
-  const pk = document.querySelector('#pkDock > .peek'), avail = innerHeight - ((document.querySelector('.top') || {}).offsetHeight || 56);
+  const pk = document.querySelector('#pkDock > .peek'), avail = innerHeight - ((document.querySelector('.top') || {}).offsetHeight || 56) - bnSpace();   // 2026-12-16: 바텀 메뉴 위까지
   let lo = 160;
   if (pk) { const b = pk.querySelector('.pk-b'), e = pk.querySelector('.pk-b .pk-t'); if (b && e) { const t = pk.getBoundingClientRect().top, bt = b.getBoundingClientRect().top; lo = Math.round(bt - t + e.getBoundingClientRect().bottom - bt + b.scrollTop + 14); } }   // 같은 날 「최소값 더 아래로」: 맨 아래 = 손잡이 · 제목 한 줄까지만
   const hi = avail - 64, mid = Math.round(avail * .5); lo = Math.max(64, Math.min(lo, 200, mid - 48));   // 맨 위 = 패널 위에 떠 있는 ‹ · X(44 + 12)까지 위쪽 바 아래 8px에서 멈춤
@@ -1064,12 +1065,12 @@ function renderChrome(page) {
   const top = document.getElementById('top');   // 모바일 위쪽 바: 검색(누르면 바 전체가 검색 칸) · 알림 · 프로필(마이 대시보드 서랍)
   top.querySelector('[data-mnav]').onclick = mnavOpen;   // 2026-12-07: 햄버거 = 전체 메뉴
   top.querySelector('#tcatF').onclick = () => openFinder();   // 2026-12-09(사용자 지정): 떠 있는 카테고리 알약 오른쪽 끝 필터 = 목록 위 필터 버튼과 같은 창
-  top.querySelector('#tcat').onclick = () => current[0] === 'search' ? top.querySelector('[data-msearch]').click() : mnavOpen();   // 2026-12-09(사용자 지정): 검색 결과에서 떠 있는 제목을 누르면 = 검색 칸(검색어가 든 채로 — 바로 고쳐 찾기)   // 2026-12-09(사용자 지정): 모바일 콘텐츠 목록 떠 있는 가운데 카테고리를 누르면 = 글로벌 메뉴(콘텐츠 화면이라 카테고리 칸을 펼친 채로 · 고른 카테고리가 보이게)
+  top.querySelector('#tcat').onclick = () => current[0] === 'search' ? top.querySelector('[data-msearch]').click() : scrollTo({ top: 0, behavior: 'smooth' });   /* 2026-12-16(바텀 메뉴): 글로벌 메뉴가 없어져 알약을 누르면 = 목록 맨 위 카테고리 칩 줄로 */   // 2026-12-09(사용자 지정): 검색 결과에서 떠 있는 제목을 누르면 = 검색 칸(검색어가 든 채로 — 바로 고쳐 찾기)   // 2026-12-09(사용자 지정): 모바일 콘텐츠 목록 떠 있는 가운데 카테고리를 누르면 = 글로벌 메뉴(콘텐츠 화면이라 카테고리 칸을 펼친 채로 · 고른 카테고리가 보이게)
   top.querySelector('[data-msearch]').onclick = () => { topHide(false); document.body.classList.add('m-search'); document.getElementById('gq').focus({ preventScroll: true }); if (scrollX) scrollTo(0, scrollY); };   // 2026-12-07: 검색 칸으로 화면이 가로로 밀리지 않게
   top.querySelector('[data-mcancel]').onclick = () => { document.body.classList.remove('m-search'); document.getElementById('acBox').classList.remove('on'); };
   top.querySelectorAll('[data-mpanel]').forEach(b => b.onclick = () => openPanel(b.dataset.mpanel));
   top.querySelectorAll('[data-mdash]').forEach(b => b.onclick = () => { if (S.dov && S.panel === 'dash') return dovSet(false); S.panel = 'dash'; renderDash(); dovSet(true); });
-  syncTopM();
+  syncTopM(); bnavSync(page, current[1]);
   document.getElementById('lpBtn').onclick = () => { if (!S.auth) return go('login'); S.panel = 'dash'; go('dashboard'); };   // 67차: 펼치는 동작 없이 마이 대시보드 화면으로 이동(PC · 태블릿)   // 66차: 왼쪽 맨 위 프로필 = 마이 대시보드를 크게 펼친 화면(#dashboard, 태블릿은 대시보드 서랍). 회원정보는 대시보드 이름 옆 연필
   const gq = document.getElementById('gq'), box = document.getElementById('acBox');
   const mark = (t, q) => { const i = t.indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(q) + '</mark>' + esc(t.slice(i + q.length)); };
@@ -1219,6 +1220,54 @@ function dovSet(on) {   // 태블릿·모바일: 마이 대시보드 서랍 열�
 const lockSync = () => { const b = document.body; document.documentElement.classList.toggle('lock', vp() === 'mo' && (b.classList.contains('pk-open') || b.classList.contains('dov-open') || b.classList.contains('gx-big'))); };   // 모바일: 시트·서랍·갤럭시 전체 화면이 열리면 뒤 페이지는 멈춘다
 /* 2026-12-09(사용자 지정 — 모바일 위쪽 바 알림 종 + 새 알림 점): 종 = 로그인했을 때만, 안 읽은 알림이 있으면 오른쪽 위 빨간 점(.tm-dot — 모바일은 숫자 대신 점, 태블릿 · PC는 숫자 그대로) */
 const ntLbl = () => { const k = S.auth ? unread() : 0; return k ? `알림 — 안 읽은 알림 ${k}개` : '알림'; };
+/* ===== 2026-12-16(사용자 지정 「햄버거 메뉴 → 바텀 메뉴」 — 모바일 · 태블릿 1023 이하, PC는 그대로) =====
+   화면 아래 떠 있는 리퀴드 글래스 바텀 메뉴(#bnav) = 알약(홈 · 스킬갤럭시 · 콘텐츠 · 마이클래스 — 글자 없이 아이콘만) + 오른쪽 따로 검색 동그라미.
+   아이콘 = V5 HDS 아이콘(navIco — 평소 line, 고름 = HDS solid · 홈은 PC 왼쪽 메뉴처럼 line 그대로), 색 = --icon-solid.
+   고른 칸 뒤 바탕(렌즈 .bn-lens)이 다음 칸으로 미끄러져 따라감 — 스프링 + 움직이는 동안 살짝 눌림(가로 1.18 · 세로 .84, 180ms). 누르는 즉시 옮겨 감(화면이 바뀌기 전).
+   마이클래스 = PC 왼쪽 메뉴 프로필과 같은 사진(28) · 고르면 사이트 톤 링 · 안 읽은 알림 수 배지(누르면 알림), 로그인 전 = 기본 사진 → 로그인.
+   검색 = 위쪽 바 전체가 검색 칸 + 화면 전체(전에 위쪽 바 돋보기가 열던 m-search 그대로). 위쪽 바 햄버거 · 돋보기 · 글로벌 메뉴는 쓰지 않음.
+   바텀 메뉴를 숨기는 화면(자기 아래 고정 버튼 · 결제 같은 한 줄기 흐름) = bnOff */
+const BN_K = ['home', 'galaxy', 'contents', 'me'];
+const bnOff = (p, a) => document.body.classList.contains('bare') || INAPP || ['c', 'order', 'bye'].includes(p) || (p === 'purchases' && /^refund\//.test(a || '')) || (p === 'profile' && (a === 'leave' || a === 'quit')) || (p === 'mycourses' && !!a);
+let bnIdx = -1;
+function bnavHTML() {
+  const au = S.auth, n = au ? unread() : 0;
+  const t = (k, h, ico, l) => `<a class="bn-t" href="${h}" data-bn="${k}" aria-label="${l}">${navIco(ico)}</a>`;
+  return `<div class="bn-cap"><span class="bn-lens" aria-hidden="true"></span>${t('home', '#' + (au ? 'home' : 'guest'), 'home', '홈')}${t('galaxy', '#galaxy', 'orbit', '스킬갤럭시')}${t('contents', '#contents', 'cplay', '콘텐츠')}`
+    + `<span class="bn-me"><a class="bn-t" href="#${au ? 'dashboard' : 'login'}" data-bn="me" aria-label="${au ? '마이클래스' : '로그인'}"><img class="bn-av" src="${au ? AV : AV_DEF}" alt=""></a>${au ? `<button type="button" class="bn-nt nbadge" data-bnnoti aria-label="안 읽은 알림 ${n}개 보기" ${n ? '' : 'hidden'}>${n > 99 ? '99+' : n}</button>` : ''}</span></div>`
+    + `<button type="button" class="bn-sr" data-bnsearch aria-label="검색">${I.search}</button>`;
+}
+function bnavSync(page, arg) {
+  let nv = document.getElementById('bnav');
+  if (!nv) {
+    nv = document.createElement('nav'); nv.id = 'bnav'; nv.className = 'bnav'; nv.setAttribute('aria-label', '주 메뉴'); document.body.appendChild(nv);
+    nv.addEventListener('click', e => {
+      if (e.target.closest('[data-bnnoti]')) { e.preventDefault(); openPanel('noti'); return; }
+      if (e.target.closest('[data-bnsearch]')) { document.querySelector('.top [data-msearch]')?.click(); return; }   // 위쪽 바 전체가 검색 칸 + 화면 전체
+      const t = e.target.closest('[data-bn]'); if (!t) return;
+      if (t.classList.contains('on') && location.hash === t.getAttribute('href')) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); return; }   // 지금 화면의 칸을 다시 누르면 맨 위로
+      bnMove(BN_K.indexOf(t.dataset.bn));
+    });
+  }
+  const key = `${S.auth}|${S.auth ? AV : AV_DEF}`;
+  if (nv.dataset.k !== key) { nv.innerHTML = bnavHTML(); nv.dataset.k = key; bnIdx = -1; }
+  document.body.classList.toggle('bn-off', bnOff(page, arg));
+  bnMove(BN_K.indexOf(SECTION[page] || '')); bnavBadge();
+}
+function bnMove(i) {
+  const nv = document.getElementById('bnav'); if (!nv) return;
+  nv.querySelectorAll('[data-bn]').forEach((a, j) => { a.classList.toggle('on', j === i); if (j === i) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const L = nv.querySelector('.bn-lens'); if (!L || i === bnIdx) return;
+  const was = bnIdx; bnIdx = i;
+  if (i < 0) { L.classList.add('off'); return; }
+  if (was < 0) { L.classList.add('nt'); L.style.setProperty('--i', i); L.classList.remove('off'); void L.offsetWidth; L.classList.remove('nt'); return; }   // 처음 · 고른 칸이 없던 화면에서 = 그 자리에 바로
+  L.style.setProperty('--i', i);   // 미끄러져 따라감만(움직이는 동안 찌그러지던 것은 12-16 사용자 지정으로 뺌)
+}
+function bnavBadge() {
+  const b = document.querySelector('#bnav .bn-nt'); if (!b) return;
+  const n = S.auth ? unread() : 0; b.hidden = !n; b.textContent = n > 99 ? '99+' : n; b.setAttribute('aria-label', `안 읽은 알림 ${n}개 보기`);
+  const a = document.querySelector('#bnav [data-bn="me"]'); if (a) a.setAttribute('aria-label', S.auth ? `마이클래스${n ? ` · 안 읽은 알림 ${n}개` : ''}` : '로그인');
+}
 function syncTopM() { document.querySelectorAll('.top [data-mpanel]').forEach(b => b.classList.toggle('on', !!S.dov && S.panel === b.dataset.mpanel)); const n = document.querySelector('.top .nbadge'); if (n) { const k = unread(); n.textContent = k; n.hidden = !k; } const nb = document.querySelector('.top [data-mpanel="noti"]'); if (nb) { nb.setAttribute('aria-label', ntLbl()); const d = nb.querySelector('.tm-dot'); if (d) d.hidden = !unread(); } }
 /* 프로필 아래 '지금 수준' — 레벨·포인트·상위 % + 스킬 갤럭시의 목표 커리어·가진 스킬(갤럭시와 연동) */
 const crNew = k => !!(S.crNew && S.crNew.has(k));   // 마이커리어 추가 창에서 막 담은 커리어 = 아직 학습 기록 없음 → 목표 커리어 구역 · 마이 스킬이 0부터(사용자 지정 2026-12-04)
@@ -1308,7 +1357,10 @@ const notiCat = n => NOTI_CAT[n.type] || '학습';
    iframe 안(INAPP)은 웹 위쪽 바 · 왼쪽 메뉴 · 푸터 · 다이렉트 네비 없이 같은 화면을 375 폭으로 — 설정 · 회원정보 밖으로 가면 바깥 주소를 바꿔 틀을 닫음 */
 const INAPP = new URLSearchParams(location.search).has('inapp') && window.parent !== window;
 if (INAPP) document.body.classList.add('inapp');
-S.app = INAPP; S.appDn = null; S.pk = 'not'; S.pkErr = ''; S.pkSim = ''; S.pwFrom = null;   // 2026-12-07: 앱 보안설정(#settings/security)
+/* 2026-12-16(사용자 지정 — 앱 결제 · 패스키): 폰 틀 안 화면 = 설정 · 회원정보 + 콘텐츠 상세(크게 보기 #c — 앱 [구매하기] → 확인 바텀시트) + 로그인(패스키로 로그인).
+   S.os = 'ios' | 'aos' — 스토어 결제 시트 · 패스키 OS 창 · 폰 틀 상태 표시줄이 갈림(틀 안에는 ?os=로 넘김) */
+const APP_PG = ['settings', 'profile', 'c', 'login'];
+S.app = INAPP; S.os = new URLSearchParams(location.search).get('os') === 'aos' ? 'aos' : 'ios'; S.osSim = ''; S.appDn = null; S.pk = 'not'; S.pkErr = ''; S.pkSim = ''; S.pwFrom = null;   // 2026-12-07: 앱 보안설정(#settings/security) · osSim = 'fail'이면 다음 스토어 · 패스키 창이 실패(다이렉트 네비 흉내)
 S.panel = 'dash'; S.nf = '전체'; S.set = { remind: true, rec: true, point: true, mkt: false, daily: '30분', autoplay: true, caption: false, theme: '라이트', font: '보통', open: true, mailLearn: true, mailMb: true, mailMkt: false, quiet: true, qFrom: 21, qTo: 8, auto: (() => { try { return localStorage.getItem('hu-v5-autologin') === '1'; } catch (e) { return false; } })() };   // auto = 이 기기에서 자동 로그인(기기마다 따로 — 이 브라우저에 저장)
 const unread = () => NOTI.filter(n => !n.read).length;
 function openPanel(p) {   // 104차: 알림 · 설정은 옆 칸(목록을 밀어내는 패널) · 서랍을 쓰지 않고 화면으로 — 알림 = 가운데 알림 목록(#noti), 설정 = 회원정보(#profile, 계정 아래 설정 항목)
@@ -1316,7 +1368,7 @@ function openPanel(p) {   // 104차: 알림 · 설정은 옆 칸(목록을 밀�
   S.panel = 'dash';
   if (p === 'noti') go('noti'); else go('settings');   // 109차: 설정 = 별도 화면
 }
-function syncLnbPanel() { mnavDot(); const lp = document.querySelector('.lp'); if (lp) lp.classList.toggle('cur', lpCur()); document.querySelectorAll('.lnb [data-panel]').forEach(a => a.classList.toggle('on', S.auth && current[0] === (a.dataset.panel === 'noti' ? 'noti' : 'settings'))); const b = document.querySelector('.lnb .nbadge'); if (b) { const n = unread(); b.textContent = n; b.hidden = !n || !S.auth; } const dt = document.querySelector('.lnb-dot'); if (dt) { const n = S.auth ? unread() : 0; dt.hidden = !n; dt.previousElementSibling.textContent = S.auth ? `프로필${n ? ` · 안 읽은 알림 ${n}개` : ''}` : '로그인'; } }   // 모바일 아래 메뉴 프로필 빨간 점
+function syncLnbPanel() { mnavDot(); bnavBadge(); const lp = document.querySelector('.lp'); if (lp) lp.classList.toggle('cur', lpCur()); document.querySelectorAll('.lnb [data-panel]').forEach(a => a.classList.toggle('on', S.auth && current[0] === (a.dataset.panel === 'noti' ? 'noti' : 'settings'))); const b = document.querySelector('.lnb .nbadge'); if (b) { const n = unread(); b.textContent = n; b.hidden = !n || !S.auth; } const dt = document.querySelector('.lnb-dot'); if (dt) { const n = S.auth ? unread() : 0; dt.hidden = !n; dt.previousElementSibling.textContent = S.auth ? `프로필${n ? ` · 안 읽은 알림 ${n}개` : ''}` : '로그인'; } }   // 모바일 아래 메뉴 프로필 빨간 점
 const panelHead = (t, right = '') => `${S.pfrom ? `<button class="pback" data-panel-go="dash">${I.left}<span>마이클래스</span></button>` : ''}<div class="dh"><div class="dh-l"><h2>${t}</h2></div><span class="dh-r">${right}${wide() ? `<button class="dtog" data-dmode="closed" title="접기" aria-label="패널 접기">${I.left}</button>` : dclose}</span></div>`;
 function notiPanel() {
   const F = NL_F, cur = current[0] === 'noti' ? (current[1] || NOTI[0].id) : '';
@@ -3301,15 +3353,19 @@ const lgSel = (el, attr) => { const v = el.getAttribute(attr); const q = `[${att
 function lgDone(how, via, joined) { try { localStorage.setItem(LG_LAST_KEY, via); } catch (e) {} S.auth = true; S.pfSns = null; S.dash = 'open'; saveDash(); S.joined = !!joined; if (how) toast(how); S.lg = lgFresh(); if (S.lgRet && !joined) lgBack(); else go('onboard'); }   // joined = 막 가입함 → 토스트 대신 온보딩 맨 위에 '가입이 완료되었어요'(사라지지 않게)
 function renderLogin(arg) {
   if (arg !== 'email') {   // ① 방법 고르기
-    S.lg = lgFresh(); const last = lgLast() || '카카오';   // 기록이 없어도 늘 한 곳에 표시(개발 참고용 기본값 = 카카오)
+    S.lg = lgFresh(); const pk = S.app && S.pk === 'on', last = (pk || lgLast() !== '패스키' ? lgLast() : '') || '카카오';   // 기록이 없어도 늘 한 곳에 표시(개발 참고용 기본값 = 카카오) · 2026-12-16: 앱 + 이 기기에 패스키가 켜져 있으면 [패스키로 로그인](최근 로그인 '패스키'는 이 버튼이 보일 때만)
     view.innerHTML = authShell(0, `<div class="lg lg-pick"><button type="button" class="flt-x lg-x" data-lgx aria-label="닫기">${I.x}</button><h1>오늘 배운 것이<br>내일의 커리어가 돼요</h1><p class="sub">로그인과 회원가입을 한 번에 할 수 있어요.<br>기존 휴넷 회원은 이메일로 전환해요.</p>
       <ul class="lg-sns">${LG_SNS.map(([k, n, svg]) => `<li><button type="button" class="lg-sb" data-lgsns="${n}" aria-label="${n}로 계속하기${last === n ? ' (최근 로그인)' : ''}">${last === n ? lgLastTag : ''}<span class="lg-${k}">${svg}</span><b>${n}</b></button></li>`).join('')}</ul>
       <div class="lg-or"><span>또는</span></div>
+      ${pk ? `<button type="button" class="lg-pill lg-pk" data-lgpk${last === '패스키' ? ' aria-label="패스키로 로그인 (최근 로그인)"' : ''}>${ic(OS_IC.key, 20)}패스키로 로그인${last === '패스키' ? lgLastTag : ''}</button>${S.lgPkErr ? '<p class="lg-err lg-pke" role="alert">패스키로 로그인하지 못했어요. 다시 시도하거나 다른 방법으로 로그인해 주세요.</p>' : ''}` : ''}
       <a class="lg-pill" href="#login/email"${last === '이메일' ? ' aria-label="이메일로 계속하기 (최근 로그인)"' : ''}>이메일로 계속하기${last === '이메일' ? lgLastTag : ''}</a>
       <div class="lg-foot"><a href="#guest">로그인 없이 둘러보기</a></div></div>`);
     view.querySelector('.au-card').classList.add('lg-c');
     view.querySelector('[data-lgx]').onclick = lgClose;   // 2026-12-07(모바일): X = 로그인하지 않고 들어오기 전 화면으로
-    view.querySelectorAll('[data-lgsns]').forEach(b => b.onclick = () => snsStart(b.dataset.lgsns));   // HU 소셜 로그인(기존 휴넷 아이디와는 매칭하지 않음) → 휴넷 계정 확인 → 닉네임 · 약관 단계 → 온보딩
+    view.querySelectorAll('[data-lgsns]').forEach(b => b.onclick = () => snsStart(b.dataset.lgsns));
+    const pkb = view.querySelector('[data-lgpk]');   // 패스키 OS 창(iOS = 저장된 패스키 · Face ID / AOS = 저장된 패스키 · 지문) → 됨 = 로그인 / 취소 = 그대로 / 안 됨 = 버튼 아래 안내
+    if (pkb) pkb.onclick = () => osPk('login', { onDone: () => { S.lgPkErr = false; lgDone('로그인했어요', '패스키'); }, onCancel: () => pkb.focus(), onFail: () => { S.lgPkErr = true; renderLogin(arg); view.querySelector('[data-lgpk]')?.focus(); } });
+    S.lgPkErr = false;   // HU 소셜 로그인(기존 휴넷 아이디와는 매칭하지 않음) → 휴넷 계정 확인 → 닉네임 · 약관 단계 → 온보딩
     return;
   }
   view.innerHTML = authShell(0, '<div class="lg lg-step" id="lgStep"></div>');
@@ -4160,7 +4216,7 @@ function peekPrem(cd, p) {
   const lt = p.lect, a = Math.max(2, Math.round(lt * .3)), cc = Math.max(2, Math.round(lt * .25)), d = 2, subj = [[`${p.cat} 핵심 이해`, a], ['실전 사례 학습', lt - a - cc - d], ['현업 적용 프로젝트', cc], ['성과 정리와 성장 계획', d]], hy = p.type === '온·오프';
   const cur = subj.map(([t, n], si) => `<details class="pk-ch"${si === 0 ? ' open' : ''}><summary><b>${t}</b><small>${n}강</small>${I.down}</summary><ul>${Array.from({ length: n }, (_, j) => { const offl = hy && ((si === 1 && j === n - 1) || (si === 2 && j === 0));
     return `<li><span class="pk-ci">${CUR_IC.영상}</span><span>${esc(t)} ${j + 1}</span><span class="cur-r">${offl ? '<span class="cur-st pm-off">오프라인</span>' : ''}<small>${offl ? '' : `${20 + hash(cd + t + j) % 4 * 5}분`}</small></span></li>`; }).join('')}</ul></details>`).join('');
-  const btn = own === 'wait' ? '<button class="btn ink" disabled>신청 완료 · 개강 대기</button>' : own === 'learn' ? '<button class="btn ink" data-apply>학습하기</button>' : buyable ? `<button class="btn ink" data-buy="${cd}">${S.auth ? '구매하기' : '신청하기'}</button>` : '';
+  const btn = own === 'wait' ? '<button class="btn ink" disabled>신청 완료 · 개강 대기</button>' : own === 'learn' ? '<button class="btn ink" data-apply>학습하기</button>' : buyable ? (appNoBuy(cd) ? '<button class="btn ink" disabled>앱에서 구매할 수 없어요</button>' : `<button class="btn ink" data-buy="${cd}">${S.auth ? '구매하기' : '신청하기'}</button>`) : '';   // 2026-12-16: 앱 50만 원 초과 = 버튼 자리에 「앱에서 구매할 수 없어요」(결제 정책 §10)
   return `<div class="pk-media pm-media${dim ? ' dim' : ''}"><img src="img/premium/${cd}.webp" alt="" decoding="async"><div class="pm-tt" aria-hidden="true"><span>${p.eb}</span><strong>${p.tt.replace(/<br>/g, ' ')}</strong></div>${dim && st !== 'full' ? `<span class="pm-dim">${stL}</span>` : ''}</div>
     <div class="pk-cps"><span class="pk-ty">프리미엄</span><span class="pk-cat">${esc(p.cat)}</span></div>
     <h3 class="pk-t">${esc(p.nm)}</h3>
@@ -4223,8 +4279,8 @@ function peekContent(cd) {
   const priceEl = bought || had ? '구매 완료' : f.pr.t === 'free' ? '무료' : use ? `${f.pr.t === 'paid' ? `<s>${won(f.pr.was)}</s>` : ''}무료(멤버십)` : f.pr.t === 'mem' ? '<span class="pk-mo">멤버십 전용</span>' : f.pr.off ? `${won(f.pr.now)}<s>${won(f.pr.was)}</s><em>${f.pr.off}%</em>` : won(f.pr.now);
   /* 학습/구매 버튼(정책서 콘텐츠 상세 §2-1, 2026-12-06): 판매 종료 = 버튼 막힘 + 안내 · 학습 완료 = 다시 학습하기 · 멤버십 전용 = 무료체험 안 씀 → 무료체험 시작하기 / 이미 씀 → 멤버십 가입하기 */
   const ended = isEnded(cd), lp = lrnP(cd), done = (isDone(cd) || lp === 100) && S.auth && use;   // 학습 완료 = 다이렉트 네비 예시 + 마이클래스 학습 완료(수강증)
-  const cta = !S.auth ? '학습하기' : use || f.pr.t === 'free' ? (done ? '다시 학습하기' : '학습하기') : f.pr.t === 'mem' ? (trialDone() ? '멤버십 가입하기' : '무료체험 시작하기') : '구매하기';
-  const ctaAttr = ended ? 'disabled' : cta === '무료체험 시작하기' ? 'data-trial' : cta === '멤버십 가입하기' ? 'data-goms' : cta === '구매하기' ? `data-buy="${cd}"` : 'data-apply';   // 구매하기 → 주문서(2026-12-06)
+  const cta = !S.auth ? '학습하기' : use || f.pr.t === 'free' ? (done ? '다시 학습하기' : '학습하기') : f.pr.t === 'mem' ? (trialDone() ? '멤버십 가입하기' : '무료체험 시작하기') : appNoBuy(cd) ? '앱에서 구매할 수 없어요' : '구매하기';   // 2026-12-16: 앱 50만 원 초과 = 「앱에서 구매할 수 없어요」(막힘)
+  const ctaAttr = ended || cta === '앱에서 구매할 수 없어요' ? 'disabled' : cta === '무료체험 시작하기' ? 'data-trial' : cta === '멤버십 가입하기' ? 'data-goms' : cta === '구매하기' ? `data-buy="${cd}"` : 'data-apply';   // 구매하기 → 주문서(2026-12-06)
   const endNote = ended ? '<p class="pk-end" role="status">판매가 종료된 상품이에요</p>' : '';
   /* 영상 — 멤버십 = 본편 재생 · 아니면 앞 1분 미리보기 */
   /* 포함 과정 카드(2026-12-06 사용자 지정): 'N개 중 M번째' 줄 뺌(몇 개 과정에 들어 있는지는 머리 숫자로) · 할인이면 할인율도 */
@@ -4449,7 +4505,8 @@ function peekBody(key) {
 function peekDraw() {
   const { sec, keys, i, key } = PK, pk = sec.querySelector(':scope > .peek');
   const inGx = sec.id === 'pkDock' && current[0] === 'galaxy', gxw = inGx && S.gxFrom ? gxwFromLabel(S.gxFrom.hash) : '';   // 2026-12-15: 갤럭시에 올린 패널 = 「스킬갤럭시에서 보기」 자리에 「보던 화면으로」(정보 패널에서 들어왔을 때만)
-  const gxB = inGx ? (gxw ? `<button class="pk-gx" data-pk="gxback" title="${gxw}${josa(gxw, '으로', '로')} 돌아가기" aria-label="${gxw}${josa(gxw, '으로', '로')} 돌아가기">${I.left}<span>보던 화면으로</span></button>` : '') : key.startsWith('c/') && noGx(key.slice(2)) ? '' : `<button class="pk-gx" data-pk="gx" aria-label="갤럭시에서 이 항목을 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button>`;
+  // 2026-12-16(사용자 지정 「갤럭시 뒤로가기에 갤럭시 스타일 빼줘 — 우측 엑스 버튼과 같게」): 보던 화면으로 = 닫기(X)와 같은 버튼(.pk-nav, 아이콘만 — 별 무늬 · 파란 빛 · 파란 화살표 · 「보던 화면으로」 글자 뺌, 이름은 title · aria-label)
+  const gxB = inGx ? (gxw ? `<button class="pk-nav" data-pk="gxback" title="${gxw}${josa(gxw, '으로', '로')} 돌아가기" aria-label="${gxw}${josa(gxw, '으로', '로')} 돌아가기">${I.left}</button>` : '') : key.startsWith('c/') && noGx(key.slice(2)) ? '' : `<button class="pk-gx" data-pk="gx" aria-label="갤럭시에서 이 항목을 가운데에 두고 보기">${I.galaxy}<span>스킬갤럭시에서 보기</span></button>`;
   pk.innerHTML = `<div class="pk-h">${PK.hist && PK.hist.length ? `<button class="pk-nav pk-back" data-pk="back" title="이전 정보로" aria-label="이전 정보로 돌아가기">${I.left}</button>` : ''}${gxB}<span class="sp"></span>${key.startsWith('c/') ? `<button class="pk-nav" data-pk="full" title="상세 페이지로 크게 보기" aria-label="상세 페이지로 크게 보기">${I.expand}</button>` : ''}<button class="pk-nav" data-pk="x" aria-label="닫기">${I.close}</button></div><div class="pk-b">${peekBody(key)}</div>`;
   const act0 = pk.querySelector('.pk-b .pk-act'), act = key.startsWith('c/') ? dtpActIcons(pk.querySelector('.pk-b'), act0) : act0; if (act) { const f = act.cloneNode(true); f.classList.add('pk-foot'); pk.appendChild(f); }   // 주 버튼은 패널 아래에 고정(찜 · 공유는 칩 줄 오른쪽 아이콘 — 2026-12-06)
   if (inGx) pk.insertAdjacentHTML('afterbegin', '<button type="button" class="pk-grip" aria-label="정보 패널 위치 바꾸기" title="맨 아래 · 중간 · 맨 위"><span></span></button>');   // 2026-12-15: 모바일 갤럭시 아래 시트 손잡이(모바일에서만 보임 — gxShDrag)
@@ -4632,7 +4689,7 @@ function evPopOpen() {
 }
 /* 크게 보기 「패널로 줄이기」 버튼 — 정보 패널에서 크게 보기로 들어온 동안만(107차: 상세 위 줄 오른쪽, 12-07: 아이콘 버튼). 2026-12-14(사용자 지정 「확장패널에서 스크랩을 하면 접는 아이콘 · 기능이 사라짐」): 스크랩처럼 renderAll로 다시 그려도 다시 붙임 */
 function dtShrink() { if (!S.fromPeek || location.hash.slice(1) !== S.fromPeek.key || view.querySelector('[data-shrink]')) return; const shrink = `<button class="btn line sm ic-only" data-shrink title="패널로 줄이기" aria-label="목록 옆 패널로 줄이기">${I.shrink}</button>`, dr = view.querySelector('.dt-top .dt-r'); if (dr) dr.insertAdjacentHTML('afterbegin', shrink); else view.insertAdjacentHTML('afterbegin', `<div class="dt-tools">${shrink}</div>`); }
-function renderAll() { const [page, arg] = current; if (S.setFrom && page !== 'settings') { if (page === 'noti' && S.setFrom.mc) S.mcFrom = 'noti'; S.setFrom = null; }   /* 설정 「‹ 알림」 · 브라우저 뒤로 가기 모두 */ if (S.mcFrom && S.mcFrom !== page) S.mcFrom = null; if (page !== 'settings' && page !== 'profile') { S.app = false; S.pwFrom = null; }   /* 앱 보안설정(다이렉트 네비) = 설정 · 회원정보 밖으로 나가면 웹 화면으로 */   /* 마이클래스에서 들어온 회원정보 · 설정 = 다른 화면으로 가면 「‹ 마이클래스」 없앰 */ document.body.classList.toggle('gx-page', gxPg(page)); document.body.dataset.page = page; renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); { const host = !INAPP && S.app && (page === 'settings' || page === 'profile'); document.body.classList.toggle('app-host', host); if (host) appHost(page, arg); else ROUTES[page](arg); }   /* 앱 상태 = 폰 틀 */ mountGalaxy(page === 'home' || page === 'guest' || gxPg(page)); const resumed = page === 'galaxy' && gxResume(); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone && !resumed); gxCold(page === 'galaxy' && !S.auth); gxRzSync(); gxBackBtn(); gxTheme(); ftShow(page); evPop(page); dtShrink(); }   // 72차: 이용 안내가 떠 있는 동안에도 오른쪽 '처음 오셨나요?' 패널
+function renderAll() { const [page, arg] = current; if (S.setFrom && page !== 'settings') { if (page === 'noti' && S.setFrom.mc) S.mcFrom = 'noti'; S.setFrom = null; }   /* 설정 「‹ 알림」 · 브라우저 뒤로 가기 모두 */ if (S.mcFrom && S.mcFrom !== page) S.mcFrom = null; if (!APP_PG.includes(page)) { S.app = false; S.pwFrom = null; }   /* 앱 보안설정(다이렉트 네비) = 설정 · 회원정보 밖으로 나가면 웹 화면으로 */   /* 마이클래스에서 들어온 회원정보 · 설정 = 다른 화면으로 가면 「‹ 마이클래스」 없앰 */ document.body.classList.toggle('gx-page', gxPg(page)); document.body.dataset.page = page; renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); { const host = !INAPP && S.app && APP_PG.includes(page); document.body.classList.toggle('app-host', host); if (host) appHost(page, arg); else ROUTES[page](arg); }   /* 앱 상태 = 폰 틀 */ mountGalaxy(page === 'home' || page === 'guest' || gxPg(page)); const resumed = page === 'galaxy' && gxResume(); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone && !resumed); gxCold(page === 'galaxy' && !S.auth); gxRzSync(); gxBackBtn(); gxTheme(); ftShow(page); evPop(page); dtShrink(); }   // 72차: 이용 안내가 떠 있는 동안에도 오른쪽 '처음 오셨나요?' 패널
 /* 2026-12-07(사용자 지정 — 추가 제안): 나의 갤럭시(#mygalaxy) — 마이클래스 프로필 사진의 갤럭시 버튼으로 들어옴.
    화면은 기존 갤럭시 화면(#galaxy) 그대로(전체 다크 · 왼쪽 메뉴까지 다크 · 왼쪽 위 도구 · 범례 · 갤럭시 오른쪽 패널 · 패널 너비 손잡이) — 같은 갤럭시 칸(#gx)을 씀.
    데이터만 다름: 가운데 '나' + 내가 가진 스킬 + 학습한 강의(학습 중 · 학습 완료)를 '나'에서 바로 이어 둠(HU_GX.mine).
@@ -4733,7 +4790,7 @@ const pfNorm = v => v.replace(/[\s,]+/g, '').toLowerCase();
 const pfFind = q => { const ts = q.split(/[\s,]+/).map(pfNorm).filter(Boolean); if (pfNorm(q).length < 2) return [];
   return PF_ADDR.filter(r => { const all = pfNorm(r.join(' ')); return all.includes(pfNorm(q)) || ts.every(t => all.includes(t)); }); };
 S.pfA = { pick: null, det: '' };   // 주소 칸 편집 중: 고른 기본 주소 { zip, base } + 상세 주소
-const secDn = (o = {}) => { S.auth = true; S.app = true; S.pwFrom = null; S.pfSns = !!o.sns; S.pk = o.pk || 'not'; S.pkErr = o.err || ''; S.pkSim = ''; };   // 다이렉트 네비: 앱 보안설정 상태
+const secDn = (o = {}) => { S.auth = true; S.app = true; S.os = 'ios'; S.pwFrom = null; S.pfSns = !!o.sns; S.pk = o.pk || 'not'; S.pkErr = o.err || ''; S.pkSim = ''; };   // 다이렉트 네비: 앱 보안설정 상태
 const pfDn = (tab, ed = null, o = {}) => { S.auth = true; S.app = false; S.pwFrom = null; S.pfTab = tab; S.pfEdit = ed; S.pfSns = o.sns ?? false; S.pw = null; S.pfA = { pick: o.pick || null, det: '' }; S.pfV = o.v ?? null; S.pfPc = o.pc ?? null; };   // 다이렉트 네비(v = 칸에 미리 넣을 값 · pc = 주소 검색 창 검색어)
 const PF_NICK_RULE = '한글 · 영문 · 숫자로 2~10자';
 const pfErrOn = () => !!document.querySelector('#pfErr:not([hidden])');
@@ -4802,9 +4859,9 @@ function mbJoin(trial = false, shut = true) {   // shut = [닫기](미구독은 
       <span class="mb-pn">${q.nm} 멤버십<small>${k === 'y' ? `<em>${MB_OFF}% 할인</em> · ` : ''}${q.cyc} 자동 결제</small></span><span class="mb-pp"><b>${won(q.won)}</b> / ${q.per}</span></button>`; };
   return `<div class="mb-pane mb-two" id="mbJoin"><div class="mb-col"><h3 class="mb-h3" id="mbPickT">멤버십 선택</h3>
       <div class="mb-plans" role="radiogroup" aria-labelledby="mbPickT">${plan('m')}${plan('y')}</div>
-      <p class="mb-info">신용·체크카드로 정기결제되고, 언제든 해지할 수 있어요</p>
+      ${S.app ? '' : '<p class="mb-info">신용·체크카드로 정기결제되고, 언제든 해지할 수 있어요</p>'}
       ${trial ? '<p class="mb-info warn">지금 가입하면 무료체험이 끝나요. 남은 체험 기간은 사라져요.</p>' : ''}</div>
-    <div class="mb-col">${M.fail ? '<div class="mb-fail" role="alert"><b>결제에 실패했어요. 다시 시도해 주세요.</b><span>카드 한도가 부족해요. 다른 카드로 결제하거나 카드사에 문의해 주세요.</span></div>' : ''}
+    <div class="mb-col">${M.fail ? (S.app ? '<div class="mb-fail" role="alert"><b>결제가 완료되지 않았어요. 다시 시도해 주세요.</b></div>' : '<div class="mb-fail" role="alert"><b>결제에 실패했어요. 다시 시도해 주세요.</b><span>카드 한도가 부족해요. 다른 카드로 결제하거나 카드사에 문의해 주세요.</span></div>') : ''}
       ${mbAgree()}${MB_MINOR}
       <div class="mb-pact">${shut ? '<button type="button" class="btn line sm" data-mb="close">닫기</button>' : ''}<button type="button" class="btn ink sm" data-mb="pay"${ok && !M.busy ? '' : ' disabled'}${M.busy ? ' aria-busy="true"' : ''}>${M.busy ? mbSpin('결제 중이에요') : `${won(p.won)} 결제하기`}</button></div>
       ${ok || M.busy ? '' : '<p class="mb-why r">필수 약관에 동의해야 멤버십을 시작할 수 있어요</p>'}</div></div>`;
@@ -5050,6 +5107,7 @@ function mbCard() {
 /* 결제 수단 — 구독중 · 변경예약 · 결제 확인 필요 · 해지예약에서만. [변경] = 바로 결제창(카드 등록). 해지예약은 [변경] 없음, 결제 확인 필요는 [삭제]도 */
 function mbPm() {
   const M = S.mb; if (!['on', 'pay', 'quit'].includes(M.st)) return '';
+  if (M.src === 'app') return `<h2 class="pf-sub">결제 수단</h2><div class="mb-pm"><div class="mb-pmr"><i class="mb-pmi">${I_CARD}</i><div class="mb-pmt"><b>${M.card}</b><small>${M.card} 정기결제 · 결제 수단은 ${M.card}에서 바꿀 수 있어요</small></div></div></div>`;   // 2026-12-16: 앱(스토어)에서 가입한 멤버십 = 스토어 이름만, [변경] 없음
   const btn = M.st === 'quit' || M.ask === 'del' ? '' : `<div class="mb-nb"><button type="button" class="btn line sm" data-mb="card">${M.card ? '변경' : '카드 등록'}</button>${M.st === 'pay' && M.card ? '<button type="button" class="btn line sm" data-mb="ask:del">삭제</button>' : ''}</div>`;
   return `<h2 class="pf-sub">결제 수단</h2><div class="mb-pm"><div class="mb-pmr"><i class="mb-pmi">${I_CARD}</i><div class="mb-pmt"><b>${M.card || '등록된 카드가 없어요'}</b><small>${M.st === 'quit' ? '해지 예약을 취소하면 바꿀 수 있어요' : M.card ? '신용·체크카드 정기결제' : '카드를 등록하면 바로 다시 결제해요'}</small></div>${btn}</div>
     ${M.ask === 'del' ? '<div class="mb-note ask"><p>카드 정보를 삭제할까요?</p><div class="mb-nb"><button type="button" class="btn line sm" data-mb="no">삭제 안 함</button><button type="button" class="btn ink sm" data-mb="del">삭제하기</button></div></div>' : ''}</div>`;
@@ -5115,12 +5173,12 @@ function mbPG(mode) {
   requestAnimationFrame(() => o.querySelector('[data-pgok]').focus());
 }
 function mbPGDone(mode, cn) {
-  const M = S.mb, card = `${cn} **** ${mode === 'join' ? '7310' : '4021'}`, past = M.hist.map(([n, p]) => [n, p]);
+  const M = S.mb, store = mode === 'join' && S.app, card = store ? appStore() : `${cn} **** ${mode === 'join' ? '7310' : '4021'}`, past = M.hist.map(h => h[3] ? [h[0], h[1], 0, h[3]] : [h[0], h[1]]);   // 2026-12-16: 앱 가입 = 결제 수단 · 결제 건이 스토어(src app)
   M.busy = false;
   if (mode === 'join') {   // 결제 성공 = 구독중(무료체험은 이때 끝남) + 맨 위 가입 완료
     const y = M.pick === 'y';
     Object.assign(M, { st: 'on', plan: M.pick, rsv: false, up: false, card, fail: false, done: true, open: null, ask: null, since: '2026년 12월 3일', next: y ? '2027년 12월 3일' : '2027년 1월 3일', end: y ? '2027년 12월 2일' : '2027년 1월 2일',
-      hist: [[MB_P[M.pick].nm, y ? '2026.12.03 ~ 2027.12.02' : '2026.12.03 ~ 2027.01.02', 1], ...past] });
+      src: store ? 'app' : 'web', hist: [[MB_P[M.pick].nm, y ? '2026.12.03 ~ 2027.12.02' : '2026.12.03 ~ 2027.01.02', 1, ...(store ? [{ src: 'app', pay: card }] : [])], ...past] });
     renderProfile(); renderDash(); document.querySelector('#view .mb-done .flt-x')?.focus({ preventScroll: true }); mainEl.scrollTop = 0; scrollTo(0, 0); mbMkt();
   } else if (mode === 'retry') {   // 결제 확인 필요에서 카드 등록 → 바로 재결제 성공 → 구독중(갱신일은 원래 날짜 기준)
     Object.assign(M, { st: 'on', card, ask: null, tries: null, next: '2026년 12월 21일', end: '2026년 12월 20일', hist: [['월간', '2026.11.21 ~ 2026.12.20', 1], ...past] });
@@ -5166,7 +5224,7 @@ function mbDoc(k) {
 function mbBill(i) {
   const d = odMb()[i], app = d.src !== 'web', R = (t, v) => `<div><dt>${t}</dt><dd>${v}</dd></div>`;
   const rf = d.st === 'rfing' ? R('환불 신청일', d.rfi.req) + R('환불 예상 금액', `<b>${won(d.rfi.amt)}</b>`)
-    : d.st === 'rfd' ? (d.rfi.store ? R('환불 방식', 'App Store 환불') : R('환불 신청일', d.rfi.req)) + R('환불 금액', `<b>${won(d.rfi.amt)}</b>`) + R('환불 처리일', d.rfi.done) : '';
+    : d.st === 'rfd' ? (d.rfi.store ? R('환불 방식', `${odSt(d)} 환불`) : R('환불 신청일', d.rfi.req)) + R('환불 금액', `<b>${won(d.rfi.amt)}</b>`) + R('환불 처리일', d.rfi.done) : '';
   const o = document.createElement('div'); o.className = 'flt-ov';
   o.innerHTML = `<div class="flt mb-bill" role="dialog" aria-modal="true" aria-labelledby="mbBillT">
     <header class="flt-h"><b id="mbBillT">결제내역</b><button type="button" class="flt-x" data-bx aria-label="닫기">${I.x}</button></header>
@@ -5174,7 +5232,7 @@ function mbBill(i) {
       <h3 class="mb-ttl">${d.title}</h3>
       <dl class="mb-bl">${R('멤버십 기간', d.mb.per)}${R('결제일', d.at)}${R('결제 수단', d.pay)}
         ${R('결제 금액', `<b>${won(d.amt)}</b>${d.chg ? '<small>월간 → 연간 변경 차액</small>' : ''}`)}${rf}</dl>
-      ${app ? '<p class="mb-info">앱에서 결제한 상품의 영수증은 App Store에서 볼 수 있어요</p>' : ''}</div>
+      ${app ? `<p class="mb-info">앱에서 결제한 상품의 영수증은 ${odSt(d)}에서 볼 수 있어요</p>` : ''}</div>
     <footer class="flt-f">${app ? '' : '<button type="button" class="btn line" data-brc>영수증 보기</button>'}<button type="button" class="btn ink" data-bx>확인</button><button type="button" class="mb-all" data-ball>구매내역에서 더보기</button></footer></div>`;
   document.body.appendChild(o); document.body.classList.add('flt-lock');
   const key = e => { if (e.key === 'Escape') return close(); if (e.key !== 'Tab') return; const f = [...o.querySelectorAll('button')], a = f[0], z = f[f.length - 1];
@@ -5191,7 +5249,7 @@ function mbAct(a, v) {
     case 'pick': M.pick = v; break;
     case 'ag': if (v === 'all') M.ag = M.ag.map(() => !ok); else if (v === 'mkt') M.mkt = !M.mkt; else M.ag[+v] = !M.ag[+v]; break;
     case 'doc': return mbDoc(v);
-    case 'pay': if (!ok || M.busy) return; M.busy = true; mbRe(); return mbPG('join');
+    case 'pay': if (!ok || M.busy) return; M.busy = true; M.fail = false; mbRe(); return S.app ? mbStore() : mbPG('join');   // 2026-12-16: 앱 = 스토어 구독 시트
     case 'open': if (v === 'quit') { Object.assign(M, { open: null, ask: null, why: null, opn: '' }); return go('profile/quit'); }
       M.open = M.open === v ? null : v; Object.assign(M, { ask: null, ag: [false, false, false, false], mkt: false, why: null, opn: '' }); mbRe();
       return document.querySelector('#mbPane, #mbJoin')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -5426,20 +5484,22 @@ function pfSettings() {
     ${S.app ? `<div class="st-nt st-q"><a class="st-qr st-lk" href="#settings/security"><div><b>보안설정</b><small>자동 로그인 · 패스키 · 비밀번호 변경</small></div>${I.right}</a></div>` : `<div class="st-nt st-q"><div class="st-qr"><div><b>이 기기에서 자동 로그인</b><small>${Q.auto ? '이 기기에서는 로그아웃하기 전까지 로그인 상태가 유지돼요. 다른 기기에는 적용되지 않아요.' : '이 기기에만 적용돼요. 켜 두면 로그아웃하기 전까지 다시 로그인하지 않아도 돼요.'}</small></div>${stSw('auto', '이 기기에서 자동 로그인', false, 'data-sta')}</div></div>`}
     <h2 class="pf-sub">화면</h2><div class="pf-grid st-one"><div class="pf-tile pf-pick"><span class="pf-l" id="stThmL">테마</span><div class="st-thm" role="radiogroup" aria-labelledby="stThmL">${ST_THM.map(([t, g]) => `<button type="button" class="${Q.theme === t ? 'on' : ''}" role="radio" aria-checked="${Q.theme === t}" data-thm="${t}">${g ? ic(g, 16) : ''}${t}</button>`).join('')}</div></div></div>`;
 }
+/* 2026-12-16(바텀 메뉴): 글로벌 메뉴의 「고객센터」 자리 = 설정 맨 아래 줄(모바일 · 태블릿만 — PC는 왼쪽 메뉴 맨 아래 고객행복센터) */
+const stCsHTML = () => `<h2 class="pf-sub st-cs">고객센터</h2><div class="st-nt st-q st-cs"><a class="st-qr st-lk" href="https://www.hunet.co.kr/CustomerCenter/Index" target="_blank" rel="noopener noreferrer" title="고객행복센터(새 창)"><div><b>고객행복센터</b><small>1588-6559</small></div>${I.out}</a></div>`;
 const mcBack = pg => S.mcFrom === pg ? `<a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a>` : '';   // 2026-12-07: 마이클래스 프로필 상자(기본 정보 · 멤버십 칩 · 설정)에서 들어왔을 때만
 function renderSettings(arg) {   // 109차: 설정 = 별도 화면 — 알림 받기 · 화면(2026-12-04 학습 · 개인정보 없앰)
   if (!S.auth) return go('login');
   S.pwFrom = null;
   if (S.alAsk) { S.alAsk = false; requestAnimationFrame(autoAsk); }   // 다이렉트 네비 '자동 로그인 켜기 확인'
   if (arg === 'security') return S.app ? renderSecurity() : go('settings');   // 보안설정 = 앱 화면에만(웹은 설정 › 로그인 구역 그대로)
-  view.innerHTML = `<article class="msg pf st">${mcBack('settings') || (S.setFrom ? `<a class="msg-back" href="#noti">${I.left}<span>알림</span></a>` : '')}<h1>설정</h1>${''/* 2026-12-09(사용자 지정): 제목 아래 부가 설명(st-intro) 없앰 — 설정 · 보안설정 · 구매내역 모두, PC · 모바일 모두 */}${pfSettings()}</article>`;
+  view.innerHTML = `<article class="msg pf st">${mcBack('settings') || (S.setFrom ? `<a class="msg-back" href="#noti">${I.left}<span>알림</span></a>` : '')}<h1>설정</h1>${''/* 2026-12-09(사용자 지정): 제목 아래 부가 설명(st-intro) 없앰 — 설정 · 보안설정 · 구매내역 모두, PC · 모바일 모두 */}${pfSettings()}${stCsHTML()}</article>`;
 }
 const pfRe = () => current[0] === 'settings' ? renderSettings(current[1]) : renderProfile();
 
 /* 2026-12-07: 앱 보안설정(「HU 계정·보안 설정 정책서」 §3 ~ §6 — 앱 화면에만 패스키 줄이 있어 웹과 갈림). 앱 설정 › 로그인 › 보안설정으로 들어옴.
    자동 로그인(켤 때 공용 기기 주의 확인 — 웹과 같은 창) · 패스키(생체 인증) · 비밀번호 변경(소셜 전용 계정은 숨기지 않고 꺼 둠 + 까닭).
    패스키가 켜져 있으면(ENABLED) 자동 로그인 스위치는 지금 값 그대로 잠그고 줄 아래에 까닭(§4).
-   패스키 켜기: 처음 = 기기 등록 창(OS — 앱 몫이라 여기서는 잠깐 기다림으로 대신) → 됨 = 켜짐 / 안 됨 = 줄 아래 안내 · 등록했다가 끈 것 = 기기 인증 → 켜짐. 끄기 = 바로 꺼짐 */
+   패스키 켜기: 처음 = 기기 등록 창(OS 창 osPk — iOS 「패스키를 저장하겠습니까?」 · AOS 「패스키를 만드시겠어요?」 → 생체 인증) → 됨 = 켜짐 / 안 됨 = 줄 아래 안내 / 취소 = 꺼진 채 · 등록했다가 끈 것 = 생체 인증만 → 켜짐. 끄기 = 바로 꺼짐 */
 const snsVia = () => { const w = LV_SNS.includes(lgLast()) ? lgLast() : '카카오'; return w + ((w.charCodeAt(w.length - 1) - 0xAC00) % 28 === 8 ? '로' : josa(w, '으로', '로')); };
 const PK_ERR = { fail: '패스키를 등록하지 못했어요. 다시 시도해 주세요.', none: '기기에 등록된 패스키가 없어요. 기기 설정에서 패스키를 먼저 등록해 주세요.' };
 function renderSecurity() {
@@ -5460,14 +5520,17 @@ function renderSecurity() {
 function pkToggle(btn) {
   if (btn.getAttribute('aria-busy')) return;
   if (S.pk === 'on') { S.pk = 'off'; S.pkErr = ''; renderSecurity(); document.querySelector('#view [data-pk]')?.focus(); return toast('패스키를 껐어요'); }
+  const first = S.pk === 'not', r = first ? S.pkSim : '';   // 동작 메모: 처음 등록만 실패 · 등록 없음을 흉내(다이렉트 네비)
   btn.setAttribute('aria-busy', 'true'); btn.querySelector('.sw').classList.add('on');   // 기기 등록 · 인증 창(OS)이 떠 있는 동안
-  setTimeout(() => {
+  const fin = res => {   // ok = 켜짐 · fail · none = 줄 아래 안내 · cancel = 꺼진 채 문구 없음
     if (current[0] !== 'settings' || current[1] !== 'security') return;
-    const r = S.pk === 'not' ? S.pkSim : '';   // 동작 메모: 처음 등록만 실패 · 등록 없음을 흉내(다이렉트 네비)
-    if (r) { S.pkErr = r; if (r === 'fail') S.pk = 'off'; S.pkSim = ''; renderSecurity(); document.querySelector('#view [data-pk]')?.focus(); return; }
-    const first = S.pk === 'not'; S.pk = 'on'; S.pkErr = ''; renderSecurity(); document.querySelector('#view [data-pk]')?.focus();
-    toast(first ? '패스키를 등록했어요' : '패스키를 켰어요');
-  }, 800);
+    S.pkSim = ''; S.pkErr = res === 'fail' || res === 'none' ? res : ''; if (res === 'ok') S.pk = 'on';
+    renderSecurity(); document.querySelector('#view [data-pk]')?.focus();
+    if (res === 'ok') toast(first ? '패스키를 등록했어요' : '패스키를 켰어요');
+  };
+  if (r === 'none') return setTimeout(() => fin('none'), 400);   // 기기에 생체 인증 · 화면 잠금이 없음 = OS 창이 뜨지 않음
+  if (r === 'fail') S.osSim = 'fail';
+  osPk(first ? 'reg' : 'verify', { onDone: () => fin('ok'), onFail: () => fin('fail'), onCancel: () => fin('cancel') });   // 2026-12-16: 잠깐 기다림 → 실제 OS 창(처음 = 등록 창 → 생체 인증 · 다시 켜기 = 생체 인증만)
 }
 /* 「(완) 알림설정」 §4-3 · §4-4 · §6: 마케팅 정보 수신 동의 토글은 켤 때 · 끌 때 모두 확인 팝업 → [동의하기]/[끄기] 하면 바뀌고
    처리 결과를 바로 알림(정보통신망법 §50⑧ — 전송자 HU · 처리 사실 · 처리 일시) = 토스트 + 같은 내용을 알림함 카드로(알림 정책서 A-08 · A-09) */
@@ -5666,7 +5729,7 @@ function render() {
     return;
   }
   const page = ROUTES[p] ? p : 'guest';
-  if (INAPP && page !== 'settings' && page !== 'profile') { try { parent.location.hash = location.hash; } catch (e) {} return; }   // 앱 폰 틀 안: 설정 · 회원정보 밖으로 가면 틀을 닫고 바깥(웹)에서 그 화면
+  if (INAPP && !APP_PG.includes(page)) { try { parent.location.hash = location.hash; } catch (e) {} return; }   // 앱 폰 틀 안: 앱 화면(APP_PG) 밖으로 가면 틀을 닫고 바깥(웹)에서 그 화면
   mnavClose();   // 2026-12-07: 전체 메뉴에서 화면을 고르면 메뉴는 닫힘
   closeFinder();   // 2026-12-07: 모바일 찾기 화면은 화면이 바뀌면 닫힘(아래 메뉴 「찾기」는 콘텐츠 목록을 그린 뒤 다시 엶)
   if (page !== 'building') { buildT.forEach(clearTimeout); buildT = []; }
@@ -5966,6 +6029,150 @@ function odVbView(P, r) {   // 결제화면 §4 — 완료 화면이 아님(성�
     <p class="mb-info warn od-due">${r.vb.due}까지 입금해 주세요. 기한까지 입금하지 않으면 자동으로 취소돼요. 입금 전에는 학습이 열리지 않아요.</p>
     <div class="od-cta"><button type="button" class="btn ink" data-odback>확인</button></div></article>`;
 }
+/* ----- 앱 결제 · 패스키 OS 창(2026-12-16 사용자 지정 — 결제화면 §6 플랫폼 분기, 디자인은 V5 부품 그대로) -----
+   iOS = 애플 인앱결제 · AOS = 구글 인앱결제. 앱 단건 = 주문서 없이 상세 [구매하기] → 확인 바텀시트 「결제 전 확인해 주세요」
+   (주문 상품 · 교재 배송지(교재 있는 과정, 웹 주문서와 같은 칸 · 규칙) · 안내사항 · 결제 금액 + 동의 한 줄 + [결제하기]) → [결제하기] = 바텀시트를 닫고 스토어 결제 시트
+   → 됨 = 보던 상세 그대로(가격 = 구매 완료 · 버튼 = 학습하기) + 토스트 「구매가 완료됐어요」(정책서는 결제 완료 화면 — V5는 상세 유지, 사용자 지정)
+   바텀시트 닫기 · 스토어 취소 = 상세 그대로(주문 없음, 입력한 배송지는 버림) / 스토어 실패 = 상세 + 토스트 「결제가 완료되지 않았어요. 다시 시도해 주세요.」
+   앱에서 살 수 없는 것 = 프리미엄(결제화면 핵심 요약) · 50만 원 초과(결제 정책 §10) → 버튼 자리에 「앱에서 구매할 수 없어요」(막힘)
+   OS 창(.os-ov) = 스토어 결제 · 구독 시트, 패스키 등록 · 로그인 창, 생체 인증(iOS Face ID · AOS 지문) — 기기 화면 흉내라 시스템 글꼴 · OS 색, 로고 그림 없이 글자만 */
+const APP_MAX = 500000;
+const appStore = () => S.os === 'aos' ? 'Google Play' : 'App Store';
+const odSt = o => /google/i.test(o.pay || '') ? 'Google Play' : 'App Store';   // 앱 결제 건의 스토어(주문 상세 · 결제내역 문구)
+const appNoBuy = cd => { if (!S.app) return false; if (pmOf(cd)) return true; const P = odProd(cd); return !!P && P.amt > APP_MAX; };
+function apBuy(cd) {
+  const P = odProd(cd); if (!P || appNoBuy(cd)) return;
+  document.querySelectorAll('.ab-ov').forEach(x => x.remove());
+  const A = { sErr: {}, ship: odFresh(cd).ship }, opener = document.activeElement, st = appStore();   // 열 때마다 회원정보 주소로 다시 채움(닫으면 버림 — §6)
+  const o = document.createElement('div'); o.className = 'flt-ov ab-ov';
+  const draw = sel => {
+    const sh = A.ship, se = A.sErr, fld = (k, l, attr, v, ph) => `<label class="od-fl"><span class="mb-l">${l}</span><input class="od-in${se[k] ? ' bad' : ''}" data-abf="${k}" ${attr} value="${esc(v)}" placeholder="${ph}" aria-invalid="${!!se[k]}">${se[k] ? `<small class="od-er">${se[k]}</small>` : ''}</label>`;
+    o.innerHTML = `<div class="flt ab" role="dialog" aria-modal="true" aria-labelledby="abT">
+      <header class="flt-h"><b id="abT">결제 전 확인해 주세요</b><button type="button" class="flt-x" data-abx aria-label="닫기">${I.x}</button></header>
+      <div class="flt-b">
+        <section><div class="od-prod"><span class="od-th"><img src="${odImg(cd)}" alt="" decoding="async"></span><div class="od-pi"><b>${esc(P.title)}</b>${P.lines.map(t => `<span>${t}</span>`).join('')}<strong class="num">${won(P.amt)}</strong></div></div></section>
+        ${P.book ? `<section><h4>교재 배송지</h4><div class="od-fs">${fld('name', '받는 사람', 'type="text" maxlength="40" autocomplete="name"', sh.name, '이름을 입력해 주세요')}${fld('tel', '연락처', 'type="tel" inputmode="numeric" maxlength="13" autocomplete="tel-national"', sh.tel, '휴대폰 번호를 입력해 주세요')}
+          <div class="od-fl"><span class="mb-l">주소</span><div class="od-ad"><button type="button" class="od-in od-adb${se.addr ? ' bad' : ''}" data-abaddr aria-invalid="${!!se.addr}">${sh.base ? `<span class="od-zip num">${sh.zip}</span><span>${esc(sh.base)}</span>` : '<span class="ph">주소를 검색해 주세요</span>'}</button><button type="button" class="btn line od-adf" data-abaddr>주소 찾기</button></div>${se.addr ? `<small class="od-er">${se.addr}</small>` : ''}</div>
+          ${fld('det', '상세 주소', 'type="text" maxlength="50" autocomplete="address-line2"', sh.det, '동 · 호수 등 상세 주소를 입력해 주세요')}</div>
+          <p class="mb-info od-sn">교재는 결제 후 보내 드려요</p></section>` : ''}
+        <section><h4>안내사항</h4><ul class="ab-nt"><li>학습을 시작하면 청약철회가 제한돼요</li><li>환불은 ${st}에서 신청할 수 있어요</li><li>만 19세 미만 미성년자의 계약은 법정대리인의 동의 없이 체결된 경우 취소될 수 있어요</li></ul></section></div>
+      <footer class="flt-f ab-f"><div class="od-tot"><span>결제 금액</span><b class="num">${won(P.amt)}</b></div>
+        <p class="od-ag">주문 내용을 확인했고 <button type="button" class="od-lk" data-abdoc>취소·환불 정책</button>에 동의합니다</p>
+        <button type="button" class="btn ink" data-abpay>결제하기</button></footer></div>`;
+    if (sel) o.querySelector(sel)?.focus();
+  };
+  const key = e => { if (e.key === 'Escape' && !document.querySelector('.pc-ov, .lg-doc, .os-ov')) close(); };
+  const shut = () => { o.remove(); document.removeEventListener('keydown', key); if (!document.querySelector('.flt-ov')) document.body.classList.remove('flt-lock'); };
+  const close = () => { shut(); if (opener && opener.isConnected) opener.focus(); };
+  o.onclick = e => {
+    const t = e.target;
+    if (t === o || t.closest('[data-abx]')) return close();
+    if (t.closest('[data-abdoc]')) return odDoc();
+    if (t.closest('[data-abaddr]')) return pfAddrModal('', r => { A.ship.zip = r[0]; A.ship.base = r[1]; delete A.sErr.addr; draw('[data-abf="det"]'); });   // 주소 검색 = 바텀시트 위에 열고 고르면 돌아옴
+    const b = t.closest('[data-abpay]'); if (!b || b.disabled) return;
+    if (P.book) { A.sErr = odShipErr(A.ship); const k = Object.keys(A.sErr)[0]; if (k) { draw(k === 'addr' ? '.od-adb' : `[data-abf="${k}"]`); toast(k === 'addr' || k === 'det' ? '교재를 받을 주소를 입력해 주세요' : A.sErr[k]); return; } }
+    b.disabled = true; b.innerHTML = mbSpin('결제 진행 중입니다');
+    setTimeout(() => { shut(); osPay({ title: P.title, amt: P.amt, onDone: () => apOk(P, A.ship), onCancel: () => { if (opener && opener.isConnected) opener.focus(); }, onFail: () => toast('결제가 완료되지 않았어요. 다시 시도해 주세요.') }); }, 400);   // 바텀시트를 닫고 스토어 결제 시트를 엶
+  };
+  o.oninput = e => { const f = e.target.closest('[data-abf]'); if (!f) return; const k = f.dataset.abf;
+    if (k === 'tel') f.value = odTel(f.value); A.ship[k] = f.value;
+    if (A.sErr[k]) { delete A.sErr[k]; f.classList.remove('bad'); f.removeAttribute('aria-invalid'); f.parentElement.querySelector('.od-er')?.remove(); } };
+  o.addEventListener('focusin', () => document.body.classList.add('flt-lock'));   // 주소 검색 창이 닫히며 풀린 스크롤 잠금을 바텀시트로 돌아올 때 다시
+  draw(); document.body.appendChild(o); document.body.classList.add('flt-lock'); document.addEventListener('keydown', key);
+  requestAnimationFrame(() => o.querySelector('.flt-x').focus());
+}
+function apOk(P, sh) {   // 스토어 결제 성공 → 주문 기록(앱 결제 · 환불은 스토어) + 보던 상세 다시 그림 + 토스트
+  const now = new Date(), at = ymd(now, 1), no = `HU-${ymd(now).replace(/\./g, '')}-${100000 + hash(P.cd + now.getTime()) % 900000}`;
+  odAll();
+  S.orders.unshift({ no, cd: P.cd, kind: 'course', title: P.title, amt: P.amt, ord: at, at, st: 'paid', rf: 'app', src: 'app', pay: appStore(), open: '',
+    ship: P.book ? { st: 'ready', book: odBook(P.cd), name: sh.name, tel: sh.tel, addr: `(${sh.zip}) ${sh.base} ${sh.det}`.trim() } : null });
+  (S.bought = S.bought || new Set()).add(P.cd);
+  if (current[0] === 'c') render(); else if (PK) peekDraw();
+  toast('구매가 완료됐어요');
+}
+/* OS 창 공통 — iOS = 떠 있는 둥근 시트(X로 닫음) · AOS = 머티리얼 바텀시트(바깥을 눌러 닫음). 생체 인증 = iOS Face ID(가운데, 저절로) · AOS 지문(센서를 누름) */
+const OS_IC = {
+  key: '<path d="M17 9a1.994 1.994 0 0 0-.5858-1.4142A1.994 1.994 0 0 0 15 7m0 8c3.3137 0 6-2.6863 6-6s-2.6863-6-6-6-6 2.6863-6 6c0 .2737.0183.543.0538.807.0584.4342.0876.6513.068.7886-.0206.1431-.0466.2201-.1171.3463-.0677.1211-.187.2404-.4256.479l-5.1105 5.1105c-.173.1729-.2594.2594-.3212.3603a1 1 0 0 0-.1198.2891C3 17.2959 3 17.4182 3 17.6627V19.4c0 .5601 0 .8401.109 1.054a1 1 0 0 0 .437.437C3.76 21 4.04 21 4.6 21H7v-2h2v-2h2l1.5791-1.5791c.2386-.2386.3579-.3579.479-.4256.1262-.0705.2032-.0966.3463-.117.1373-.0197.3544.0095.7886.0679A6.05 6.05 0 0 0 15 15"/>',
+  face: '<path d="M8 3h-.2c-1.6802 0-2.5202 0-3.162.327a3 3 0 0 0-1.311 1.311C3 5.2798 3 6.1198 3 7.8V8m5 13h-.2c-1.6802 0-2.5202 0-3.162-.327a3 3 0 0 1-1.311-1.311C3 18.7202 3 17.8802 3 16.2V16m18-8v-.2c0-1.6802 0-2.5202-.327-3.162a3 3 0 0 0-1.311-1.311C18.7202 3 17.8802 3 16.2 3H16m5 13v.2c0 1.6802 0 2.5202-.327 3.162a3 3 0 0 1-1.311 1.311C18.7202 21 17.8802 21 16.2 21H16M7.5 8v1.5m9-1.5v1.5M11 12.6001c.8 0 1.5-.7 1.5-1.5V8m2.7002 7.2c-1.8 1.8-4.7 1.8-6.5 0"/>',
+  fp: '<path d="M5.8069 18.5304a4 4 0 0 1 .0544-.0891C7.2158 16.2881 7.9999 13.7418 7.9999 11c0-2.2091 1.7909-4 4-4s4 1.7909 4 4c0 1.017-.0692 2.0186-.2033 3m-2.1174 6.8436A21.9 21.9 0 0 0 15.1707 17m3.839 1.132C19.6547 15.8657 20 13.4732 20 11c0-4.4183-3.5817-8-8-8-1.4571 0-2.8233.3896-4 1.0703M3 15.364c.6407-1.3186 1-2.7994 1-4.364 0-1.4572.3896-2.8233 1.0703-4m6.9296 4c0 3.5172-1.0088 6.7988-2.7528 9.5712"/>',
+  ok: '<path d="m7.5 12 3 3 6-6m5.5 3c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>',
+  card: '<path d="M22 10H2m9 4H6M2 8.2v7.6c0 1.1201 0 1.6802.218 2.108.1917.3763.4977.6823.874.874C3.5198 19 4.08 19 5.2 19h13.6c1.1201 0 1.6802 0 2.108-.218a2 2 0 0 0 .874-.874C22 17.4802 22 16.9201 22 15.8V8.2c0-1.1201 0-1.6802-.218-2.108a2 2 0 0 0-.874-.874C20.4802 5 19.9201 5 18.8 5H5.2c-1.1201 0-1.6802 0-2.108.218a2 2 0 0 0-.874.874C2 6.5198 2 7.08 2 8.2"/>' };
+const osAcct = () => S.os === 'aos' ? 'kim.hunet@gmail.com' : 'kim.hunet@icloud.com';
+const osWon = n => '₩' + n.toLocaleString();
+function osSheet(cls, inner, { onCancel } = {}) {
+  document.querySelectorAll('.os-ov').forEach(x => x.remove());
+  const opener = document.activeElement, o = document.createElement('div');
+  o.className = `os-ov os-${S.os === 'aos' ? 'aos' : 'ios'}${cls ? ' os-' + cls : ''}`; o.innerHTML = inner;
+  const key = e => { if (e.key === 'Escape') { e.stopPropagation(); cancel(); } };
+  const shut = () => { o.remove(); document.removeEventListener('keydown', key, true); if (!document.querySelector('.flt-ov')) document.body.classList.remove('flt-lock'); };
+  const cancel = () => { if (o.dataset.busy) return; shut(); if (onCancel) onCancel(); else if (opener && opener.isConnected) opener.focus(); };
+  o.addEventListener('click', e => { if (e.target.closest('[data-osx]') || (S.os === 'aos' && e.target === o)) cancel(); });
+  document.body.appendChild(o); document.body.classList.add('flt-lock'); document.addEventListener('keydown', key, true);
+  requestAnimationFrame(() => o.querySelector('[data-osok], [data-osfp], [data-osx]')?.focus());
+  return { o, shut };
+}
+function osBio(o, then) {   // then(ok) — 생체 인증이 끝남. osSim = 'fail'이면 한 번 실패(다이렉트 네비)
+  const fail = S.osSim === 'fail'; if (fail) S.osSim = '';
+  if (S.os !== 'aos') {
+    o.dataset.busy = '1'; o.querySelector('.os-sh.pk')?.classList.add('gone');   // 패스키 창은 Face ID 동안 비킴
+    const f = document.createElement('div'); f.className = 'os-fid'; f.setAttribute('role', 'status'); f.innerHTML = `${ic(OS_IC.face, 40)}<span>Face ID</span>`; o.appendChild(f);
+    setTimeout(() => { if (fail) return then(false); f.classList.add('ok'); f.innerHTML = `${ic(OS_IC.ok, 40)}<span>완료</span>`; setTimeout(() => { f.remove(); then(true); }, 550); }, 1000);
+    return;
+  }
+  let sh = o.querySelector('.os-sh'); if (!sh) { sh = document.createElement('div'); o.appendChild(sh); }
+  sh.className = 'os-sh fp'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-labelledby', 'osFpT');
+  sh.innerHTML = `<i class="os-grab" aria-hidden="true"></i><b class="os-t" id="osFpT">본인 확인</b><p class="os-d">지문을 사용하여 계속하세요</p>
+    <button type="button" class="os-fp" data-osfp aria-label="지문 센서 터치">${ic(OS_IC.fp, 40)}</button><p class="os-hint" role="status">지문 센서를 터치하세요</p>
+    <div class="os-ft"><button type="button" class="os-tb" data-osx>취소</button></div>`;
+  delete o.dataset.busy;
+  const fp = sh.querySelector('[data-osfp]'); fp.focus();
+  fp.onclick = () => { if (o.dataset.busy) return; o.dataset.busy = '1'; fp.classList.add('on');
+    setTimeout(() => { if (fail) return then(false); fp.classList.add('ok'); fp.innerHTML = ic(OS_IC.ok, 40); sh.querySelector('.os-hint').textContent = '확인됨'; setTimeout(() => then(true), 500); }, 450); };
+}
+function osPay({ title, amt, sub = null, onDone, onCancel, onFail }) {   // 스토어 결제 시트 — sub = { per, cyc }(멤버십 구독)
+  const ios = S.os !== 'aos', pr = osWon(amt) + (sub ? `/${sub.per}` : '');
+  const app = `<div class="os-app"><span class="os-ic">${HU_APP}</span><div class="os-at"><b>${esc(title)}</b><span>HU</span>${ios ? `<small>${sub ? '구독' : '인앱 구입'}</small>` : ''}</div>${ios ? '' : `<b class="os-amt">${pr}</b>`}</div>`;
+  const inner = ios
+    ? `<div class="os-sh" role="dialog" aria-modal="true" aria-labelledby="osT"><div class="os-hd"><b id="osT">App Store</b><button type="button" class="os-x" data-osx aria-label="취소">${I.x}</button></div>
+        ${app}<dl class="os-dl">${sub ? `<div><dt>갱신</dt><dd>취소하기 전까지 ${sub.cyc} 자동 갱신</dd></div>` : ''}<div><dt>계정</dt><dd>${osAcct()}</dd></div><div class="os-pr"><dt>가격</dt><dd>${pr}</dd></div></dl>
+        <div class="os-go"><button type="button" class="os-side-t" data-osok><i aria-hidden="true"></i>측면 버튼을 두 번 눌러 ${sub ? '구독' : '결제'}</button></div></div>
+       <button type="button" class="os-side" data-osok aria-label="측면 버튼 두 번 누르기"></button>`
+    : `<div class="os-sh" role="dialog" aria-modal="true" aria-labelledby="osT"><i class="os-grab" aria-hidden="true"></i><div class="os-hd"><b id="osT">Google Play</b></div>
+        ${app}${sub ? `<p class="os-sub">${sub.cyc} 자동 결제 · 언제든지 취소할 수 있습니다</p>` : ''}
+        <div class="os-pm">${ic(OS_IC.card, 20)}<span>Visa •••• 4021</span></div><p class="os-acc">${osAcct()}</p>
+        <div class="os-go"><button type="button" class="os-btn" data-osok>${sub ? '구독' : '1-탭 구매'}</button></div></div>`;
+  const h = osSheet('pay', inner, { onCancel });
+  h.o.addEventListener('click', e => {
+    if (!e.target.closest('[data-osok]') || h.o.dataset.busy) return;
+    h.o.dataset.busy = '1';
+    const go = h.o.querySelector('.os-go');
+    const end = ok => { if (!ok) { h.shut(); return onFail(); } go.innerHTML = `<p class="os-st ok" role="status">${ic(OS_IC.ok, 24)}${ios ? '완료' : '결제 완료'}</p>`; setTimeout(() => { h.shut(); onDone(); }, 700); };
+    if (ios) { h.o.querySelector('.os-side')?.remove(); go.innerHTML = `<p class="os-st" role="status">${ic(OS_IC.face, 24)}Face ID로 확인 중</p>`; osBio(h.o, end); }
+    else { go.innerHTML = '<p class="os-st" role="status"><i class="os-spin" aria-hidden="true"></i>처리 중</p>'; const fail = S.osSim === 'fail'; if (fail) S.osSim = ''; setTimeout(() => end(!fail), 900); }
+  });
+}
+function osPk(mode, { onDone, onCancel, onFail }) {   // 패스키 OS 창 — reg = 등록(처음 켜기) · login = 로그인 · verify = 생체 인증만(등록했다가 끈 것을 다시 켜기)
+  const ios = S.os !== 'aos', em = esc(S.me.email || DN_MEM);
+  const fin = ok => { h.shut(); if (ok) onDone(); else onFail(); };
+  if (mode === 'verify') { var h = osSheet('bio', '', { onCancel }); return osBio(h.o, fin); }
+  const T = ios ? { reg: ['HU에 사용할 패스키를 저장하겠습니까?', '패스키는 iCloud 키체인에 저장되며, Face ID로 이 계정에 로그인할 수 있습니다.'], login: ['저장된 패스키로 HU에 로그인하겠습니까?', ''] }
+    : { reg: ['HU의 패스키를 만드시겠어요?', '지문, 얼굴 인식 또는 화면 잠금으로 HU에 로그인할 수 있습니다.'], login: ['HU에 저장된 패스키를 사용할까요?', ''] };
+  const [t, d] = T[mode], acc = `<div class="os-pa">${ic(OS_IC.key, 20)}<div><b>${em}</b><small>${mode === 'reg' ? 'HU' : '패스키 · HU'}</small></div></div>`;
+  const inner = ios
+    ? `<div class="os-sh pk" role="dialog" aria-modal="true" aria-labelledby="osT"><div class="os-hd"><span></span><button type="button" class="os-x" data-osx aria-label="취소">${I.x}</button></div>
+        <i class="os-key" aria-hidden="true">${ic(OS_IC.key, 40)}</i><b class="os-t" id="osT">${t}</b>${d ? `<p class="os-d">${d}</p>` : ''}${acc}
+        <button type="button" class="os-btn" data-osok>계속</button></div>`
+    : `<div class="os-sh pk" role="dialog" aria-modal="true" aria-labelledby="osT"><i class="os-grab" aria-hidden="true"></i><i class="os-key" aria-hidden="true">${ic(OS_IC.key, 24)}</i>
+        <b class="os-t" id="osT">${t}</b>${d ? `<p class="os-d">${d}</p>` : ''}${acc}
+        <div class="os-ft"><button type="button" class="os-tb" data-osx>취소</button><button type="button" class="os-btn" data-osok>${mode === 'reg' ? '만들기' : '계속'}</button></div></div>`;
+  var h = osSheet('pk', inner, { onCancel });
+  h.o.addEventListener('click', e => { if (e.target.closest('[data-osok]') && !h.o.dataset.busy) osBio(h.o, fin); });
+}
+function mbStore() {   // 앱 멤버십 가입 = 스토어 구독 시트(취소 = 가입 창 그대로 · 실패 = 가입 창 안 안내)
+  const M = S.mb, p = MB_P[M.pick];
+  osPay({ title: `HU 멤버십 ${p.nm}`, amt: p.won, sub: { per: p.per, cyc: p.cyc },
+    onDone: () => mbPGDone('join'), onCancel: () => { M.busy = false; mbRe('[data-mb="pay"]'); }, onFail: () => { M.busy = false; M.fail = true; mbRe('[data-mb="pay"]'); } });
+}
 /* ----- 구매내역 ----- */
 function odSeed() {   // 예시 주문 — 정책서 주문 상태 5종 · 환불 판정 경우를 한 번씩
   const L = ALL.map(x => x.cd).filter(cd => { const f = info(cd); return f.type === '과정' && f.pr.t === 'paid' && !pmOf(cd); });
@@ -5984,6 +6191,8 @@ function odSeed() {   // 예시 주문 — 정책서 주문 상태 5종 · 환�
       ship: { st: 'sent', book: odBook(wb[0]), name: who, tel: '010-2468-1357', addr, sent: '2026.11.29', courier: 'CJ대한통운', inv: '682910345521' } }),
     mk(nb[3], { no: 'HU-20261120-118302', ord: '2026.11.20 13:15', at: '2026.11.20 13:15', st: 'paid', pay: '현대카드 **** 4410', rf: 'd7' }),
     mk(nb[7], { no: 'HU-20261115-402917', ord: '2026.11.15 22:41', at: '2026.11.15 22:41', st: 'paid', pay: 'App Store', src: 'app', rf: 'app' }),
+    mk(wb[1] || wb[0], { no: 'HU-20261112-725904', ord: '2026.11.12 20:14', at: '2026.11.12 20:14', st: 'paid', pay: 'Google Play', src: 'app', rf: 'app',   // 2026-12-16: AOS 인앱결제 · 교재 과정(바텀시트에서 받은 배송지)
+      ship: { st: 'sent', book: odBook(wb[1] || wb[0]), name: who, tel: '010-2468-1357', addr, sent: '2026.11.13', courier: 'CJ대한통운', inv: '682910377104' } }),
     mk(nb[4], { no: 'HU-20261110-876154', ord: '2026.11.10 08:55', at: '2026.11.10 08:55', st: 'rfd', pay: '네이버페이', rfi: { req: '2026.11.12', amt: A(nb[4]), done: '2026.11.14 14:00' } }),
     mk(nb[8], { no: 'HU-20261102-339470', ord: '2026.11.02 18:30', st: 'cxl', pay: '가상계좌(하나은행)', cxl: { why: '입금 기한 초과', at: '2026.11.04 00:00' } }),
     mk(nb[9], { no: 'HU-20260710-563208', ord: '2026.07.10 16:23', at: '2026.07.10 16:23', st: 'paid', pay: '삼성카드 **** 2087', rf: 'started' }),
@@ -6050,7 +6259,7 @@ function renderOdDetail(no) {   // 구매내역 §4 — 카드(상태 · 주문�
   if (o.st === 'rfing') extra += (o.acctErr ? `<div class="mb-info err odd-ae"><p>입력하신 계좌로 환불하지 못했어요. 은행·계좌번호·예금주를 확인하고 다시 입력해 주세요.</p><button type="button" class="btn line" data-odacct="${o.no}">계좌 다시 입력</button></div>` : '')
     + box('환불진행중', odRow('환불 신청일', `<span class="num">${o.rfi.req}</span>`) + odRow(`환불 예상 금액<button type="button" class="od-tip" data-odtip aria-expanded="false" aria-label="환불 예상 금액 안내">${ic('<path d="M12 16v-4m0-4h.01M22 12c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>', 16)}</button>`, `<b class="num">${won(o.rfi.amt)}</b>`),
       '<p class="od-tipb" hidden>실제 환불 금액은 검토 결과에 따라 달라질 수 있어요</p>');
-  if (o.st === 'rfd') extra += o.rfi.store ? box('환불완료', odRow('환불 방식', 'App Store 환불') + odRow('환불 금액', `<b class="num">${won(o.rfi.amt)}</b>`) + odRow('환불 처리일', `<span class="num">${o.rfi.done}</span>`), '<p class="mb-info">App Store에서 환불한 결제예요. 환불과 함께 멤버십 이용이 끝났어요.</p>')
+  if (o.st === 'rfd') extra += o.rfi.store ? box('환불완료', odRow('환불 방식', `${odSt(o)} 환불`) + odRow('환불 금액', `<b class="num">${won(o.rfi.amt)}</b>`) + odRow('환불 처리일', `<span class="num">${o.rfi.done}</span>`), `<p class="mb-info">${odSt(o)}에서 환불한 결제예요. 환불과 함께 멤버십 이용이 끝났어요.</p>`)
     : box('환불완료', odRow('환불 신청일', `<span class="num">${o.rfi.req}</span>`) + odRow('환불 금액', `<b class="num">${won(o.rfi.amt)}</b>`) + odRow('환불 처리일', `<span class="num">${o.rfi.done}</span>`), '<p class="mb-info">결제수단에 따라 실제 환불까지 며칠 더 걸릴 수 있어요</p>');
   if (o.st === 'cxl') extra += box('취소 정보', (o.cxl.why ? odRow('취소 사유', o.cxl.why) : '') + odRow('취소 일시', `<span class="num">${o.cxl.at}</span>`));
   const sh = o.ship;
@@ -6062,7 +6271,7 @@ function renderOdDetail(no) {   // 구매내역 §4 — 카드(상태 · 주문�
   const RF_NO = { started: '학습을 시작한 뒤에는 환불되지 않아요.', d7: '결제일로부터 7일이 지났어요.', d7p: '개강일로부터 7일이 지났어요.', none0: '환불할 금액이 없어요.' };
   let note = '', canRf = false;
   if (o.st === 'paid') {
-    if (!web) note = '<div class="odd-note"><p>앱에서 결제한 상품은 App Store에서 환불을 신청해 주세요</p><p>앱에서 결제한 상품의 영수증은 App Store에서 볼 수 있어요</p></div>';
+    if (!web) note = `<div class="odd-note"><p>앱에서 결제한 상품은 ${odSt(o)}에서 환불을 신청해 주세요</p><p>앱에서 결제한 상품의 영수증은 ${odSt(o)}에서 볼 수 있어요</p></div>`;   // 2026-12-16: App Store · Google Play
     else if (o.rf === 'ok') canRf = true;
     else if (o.rf === 'cs') note = `<div class="odd-note"><p>환불은 고객행복센터로 문의해 주세요</p>${odCsBtn()}</div>`;
     else if (RF_NO[o.rf]) note = `<div class="odd-note"><p><b>이 상품은 환불할 수 없어요.</b> ${RF_NO[o.rf]}</p>${odCsBtn()}</div>`;
@@ -6114,7 +6323,7 @@ const odCopy = (v, t) => { try { navigator.clipboard.writeText(v).catch(() => {}
 /* 결제 · 구매내역 화면 안 동작 */
 document.addEventListener('click', e => {
   const t = e.target;
-  if (t.closest('[data-buy]')) { const b = t.closest('[data-buy]'); e.preventDefault(); if (!S.auth) { lgGate({ sel: b.closest('.peek') ? '.peek .pk-act [data-buy]' : '.dtp .pk-act [data-buy]' }); return; } odStart(b.dataset.buy); return; }
+  if (t.closest('[data-buy]')) { const b = t.closest('[data-buy]'); e.preventDefault(); if (!S.auth) { lgGate({ sel: b.closest('.peek') ? '.peek .pk-act [data-buy]' : '.dtp .pk-act [data-buy]' }); return; } if (S.app) return apBuy(b.dataset.buy); odStart(b.dataset.buy); return; }   // 2026-12-16: 앱 = 주문서 없이 확인 바텀시트
   if (!t.closest('#view .od')) return;
   const q = s => t.closest(s);
   if (q('[data-odback]')) { e.preventDefault(); return odBack(); }
@@ -6175,6 +6384,33 @@ const OD_SHIP = { name: '김휴넷', tel: '010-2468-1357', zip: '08378', base: '
 const odAt = () => current[0] === 'order' && !!S.od && !current[1].includes('/');
 
 S.bought = S.bought || new Set();
+/* 2026-12-16(사용자 지정): 다이렉트 네비 「앱 결제 · 패스키」 — iOS · AOS × 결제(확인 바텀시트 · 스토어 시트 · 실패 · 완료 · 앱에서 구매할 수 없어요 · 멤버십) · 패스키(로그인 · OS 창 · 실패 · 등록 창).
+   prep은 바깥 페이지와 폰 틀 안(?dn=)에서 두 번 돎 — 창을 여는 동작(go)은 틀 안에서만 */
+const apFree = cd => !mcLearn().some(([x]) => x === cd) && !CERT_PDF.some(x => x.cd === cd) && !isEnded(cd);   // 상세 버튼이 [구매하기]인 과정
+const AP_DEMO = (() => { const L = ALL.map(x => x.cd).filter(cd => { const f = info(cd); return f.type === '과정' && f.pr.t === 'paid' && !pmOf(cd) && apFree(cd); }); return { c: L.find(cd => !hasBook(cd)), b: L.find(cd => hasBook(cd)) }; })();
+const apDn = (os, o = {}) => () => { dnA('gen'); S.app = true; S.os = os; S.osSim = o.fail ? 'fail' : ''; S.orders = null; S.bought = new Set(o.bought ? [o.bought] : []); if (INAPP && o.go) setTimeout(o.go, 600); };
+const apMb = (os, o = {}, go) => () => { mbDn('none', o)(); S.app = true; S.os = os; S.osSim = ''; if (INAPP && go) setTimeout(go, 600); };
+const apPk = (os, go, err) => () => { S.auth = false; S.app = true; S.os = os; S.pk = 'on'; S.pkErr = ''; S.osSim = ''; S.lgPkErr = !!err; S.lgRet = { from: 'c/' + AP_DEMO.c, sel: '#view .pk-act [data-buy]' }; S.lgArm = true; if (INAPP && go) setTimeout(go, 600); };   // 로그인하면 보던 상세로 돌아와 [구매하기]를 이어서 누름
+const apDnItems = () => [['iOS', 'ios'], ['AOS', 'aos']].flatMap(([X, os]) => {
+  const { c, b } = AP_DEMO, pm = OD_DEMO.p, at = cd => S.app && S.os === os && current[0] === 'c' && current[1] === cd;
+  const buy = () => document.querySelector('#view .pk-act [data-buy]')?.click(), pay = () => { buy(); setTimeout(() => document.querySelector('.ab-ov [data-abpay]')?.click(), 450); };
+  const mb = k => S.app && S.os === os && S.pfTab === 'ms' && mbKey() === k, lg = () => S.app && S.os === os && current[0] === 'login';
+  return [
+    [`${X} · 결제 · 상세(구매하기)`, '#c/' + c, apDn(os), null, () => at(c) && !S.bought.has(c) && !S.osSim && !appQ('.ab-ov, .os-ov')],
+    [`${X} · 결제 · 확인 바텀시트`, '#c/' + c, apDn(os, { go: buy }), null, () => at(c) && !!appQ('.ab-ov')],
+    [`${X} · 결제 · 확인 바텀시트(교재 배송지)`, '#c/' + b, apDn(os, { go: buy }), null, () => at(b) && !!appQ('.ab-ov')],
+    [`${X} · 결제 · 스토어 결제 시트`, '#c/' + c, apDn(os, { go: pay }), null, () => at(c) && !S.osSim && !!appQ('.os-pay')],
+    [`${X} · 결제 · 스토어 결제 실패(측면 버튼 · 1-탭 구매를 누르면)`, '#c/' + c, apDn(os, { go: pay, fail: true }), null, () => at(c) && S.osSim === 'fail'],
+    [`${X} · 결제 · 구매 완료(상세 + 토스트)`, '#c/' + c, apDn(os, { bought: c, go: () => toast('구매가 완료됐어요') }), null, () => at(c) && S.bought.has(c)],
+    [`${X} · 결제 · 앱에서 구매할 수 없어요(프리미엄 · 50만 원 초과)`, '#c/' + pm, apDn(os), null, () => at(pm)],
+    [`${X} · 결제 · 멤버십 가입`, '#profile', apMb(os), null, () => mb('none') && !appQ('.os-ov')],
+    [`${X} · 결제 · 멤버십 스토어 구독 시트`, '#profile', apMb(os, { ag: [true, true, true, true] }, () => document.querySelector('#view [data-mb="pay"]')?.click()), null, () => S.app && S.os === os && S.pfTab === 'ms' && !!appQ('.os-pay')],
+    [`${X} · 결제 · 멤버십 결제 실패`, '#profile', apMb(os, { fail: true }), null, () => mb('none-fail')],
+    [`${X} · 패스키 · 로그인(패스키로 로그인)`, '#login', apPk(os), null, () => lg() && !S.lgPkErr && !appQ('.os-ov')],
+    [`${X} · 패스키 · 로그인 OS 창`, '#login', apPk(os, () => document.querySelector('#view [data-lgpk]')?.click()), null, () => lg() && !!appQ('.os-pk')],
+    [`${X} · 패스키 · 로그인 실패`, '#login', apPk(os, null, true), null, () => lg() && S.lgPkErr],
+    [`${X} · 패스키 · 등록 창(보안설정 켜기)`, '#settings/security', () => { secDn(); S.os = os; if (INAPP) setTimeout(() => document.querySelector('#view [data-pk]')?.click(), 600); }, null, () => S.app && S.os === os && current[1] === 'security' && !!appQ('.os-pk')]];
+});
 const DN = [
   /* 2026-12-08(사용자 지정): 묶음 순서 = 주요 화면 → 계정(로그인 · 가입 · 휴넷 아이디 전환 · 비밀번호 재설정 · 휴넷 계정 찾기 · 마이클래스 · 회원정보 · 설정 · 회원 탈퇴) → 콘텐츠 · 커리큘럼 · 모달 → 멤버십 · 결제
      2026-12-15(사용자 지정 「다이렉트 네비 순서 정리」): 묶음 순서는 그대로, 묶음 안 = 화면이 나오는 차례 · 갈래 화면은 갈라지는 화면 바로 뒤 — 통합검색 관심 스킬만 = 스킬 전체보기 갈래 뒤, 비밀번호 변경 = 현재와 같음 → 새 비밀번호 확인 → 현재 비밀번호 틀림, 멤버십 = 가입 → 결제창 → 실패 → 완료 → 구독중 · 무료체험 → 변경 → 해지 → 결제 확인 필요 → 만료, 모달 = 뜨는 화면의 묶음 순서 */
@@ -6371,7 +6607,8 @@ const DN = [
     ['주문 상세 · 멤버십 잔여 환불 완료(환불완료)', ...odDnMb(OD_MBY[5])],
     ['환불 신청', '#purchases/refund/HU-20261205-384751', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/HU-20261205-384751'],
     ['환불 신청 · 가상계좌(환불 받을 계좌)', '#purchases/refund/HU-20261203-640218', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/HU-20261203-640218'],
-    ['환불 신청 · 연간 멤버십 잔여 환불', '#purchases/refund/' + OD_MBY[0], odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/' + OD_MBY[0]]]]
+    ['환불 신청 · 연간 멤버십 잔여 환불', '#purchases/refund/' + OD_MBY[0], odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/' + OD_MBY[0]]]],
+  ['앱 결제 · 패스키', apDnItems()]
 ];
 /* 2026-12-09(사용자 지정 — 콘텐츠 구역 항목이 많아져 보기 어려움): 콘텐츠 · 로그아웃 / 일반 회원 / 멤버십 회원 = 콘텐츠 유형별 줄(목록 · 영상 · 과정 · 스킬 · 시리즈 · 아티클 · 카드뉴스 · 프리미엄).
    줄 안은 정보 패널 먼저 · 크게 보기 뒤. 칩 = 줄 이름과 겹치는 앞말을 뺀 짧은 이름(전체 이름은 마우스를 올리면). 커리큘럼 = CASE별 줄(정보 패널 · 크게 보기 + 설명).
@@ -6380,13 +6617,13 @@ const DN_ROW = ['목록', '영상', '과정', '스킬', '시리즈', '아티클'
 /* 2026-12-09(사용자 지정 — 콘텐츠 구역처럼): 결제 = 단계별 줄(주문서 · 결제 · 구매내역 · 주문 상세 · 멤버십 주문 · 환불 신청). 항목 순서 · 이름은 그대로,
    칩 = 줄 이름 앞말을 뺀 짧은 이름(예 「주문서 · 가상계좌」 → 주문서 줄 「가상계좌」, 「주문 상세 · 멤버십 연간 환불진행중」 → 멤버십 주문 줄 「연간 환불진행중」, 앞말뿐이면 「기본」) */
 const DN_PAY = [['주문서', /^주문서/], ['구매내역', /^구매내역/], ['멤버십 주문', /^주문 상세 · 멤버십/], ['주문 상세', /^(주문 상세|주문 취소 확인|계좌 다시 입력)/], ['환불 신청', /^환불 신청/], ['결제', /./]];
-const dnRowed = g => g.startsWith('콘텐츠 · ') || g === '커리큘럼' || g === '결제';
-const dnSec = (g, n) => { if (g === '결제') return DN_PAY.find(([, re]) => re.test(n))[0]; if (g === '커리큘럼') return (n.match(/CASE \S+/) || [''])[0]; if (/^(콘텐츠 목록|찾기)/.test(n)) return '목록';
+const dnRowed = g => g.startsWith('콘텐츠 · ') || g === '커리큘럼' || g === '결제' || g === '앱 결제 · 패스키';   // 앱 결제 · 패스키 = iOS 결제 · iOS 패스키 · AOS 결제 · AOS 패스키 줄
+const dnSec = (g, n) => { if (g === '앱 결제 · 패스키') return n.split(' · ').slice(0, 2).join(' '); if (g === '결제') return DN_PAY.find(([, re]) => re.test(n))[0]; if (g === '커리큘럼') return (n.match(/CASE \S+/) || [''])[0]; if (/^(콘텐츠 목록|찾기)/.test(n)) return '목록';
   const b = n.replace(/^(정보 패널|크게 보기) · /, ''); return DN_ROW.find(t => t !== '목록' && t !== '과정' && b.startsWith(t)) || '과정'; };
-const dnShort = (g, n, sec) => { if (g === '결제') { const p = n.match(/^(주문서|구매내역|주문 상세 · 멤버십|주문 상세|환불 신청)( · | |$)/); return p ? n.slice(p[0].length) || '기본' : n; } const big = n.startsWith('크게 보기'); if (g === '커리큘럼') return big ? '크게 보기' : '정보 패널'; if (sec === '목록') return n.replace(/^콘텐츠 목록( · )?/, '') || '기본';
+const dnShort = (g, n, sec) => { if (g === '앱 결제 · 패스키') return n.split(' · ').slice(2).join(' · '); if (g === '결제') { const p = n.match(/^(주문서|구매내역|주문 상세 · 멤버십|주문 상세|환불 신청)( · | |$)/); return p ? n.slice(p[0].length) || '기본' : n; } const big = n.startsWith('크게 보기'); if (g === '커리큘럼') return big ? '크게 보기' : '정보 패널'; if (sec === '목록') return n.replace(/^콘텐츠 목록( · )?/, '') || '기본';
   let b = n.replace(/^(정보 패널|크게 보기) · /, ''); if (b.startsWith(sec)) b = b.slice(sec.length); b = b.replace(/^ · /, ''); if (/^\(.*\)$/.test(b)) b = b.slice(1, -1);
   return big ? (b ? `크게 보기 · ${b}` : '크게 보기') : b || '기본'; };
-DN.forEach(([g, a]) => { if (!dnRowed(g) || g === '커리큘럼' || g === '결제') return; const o = it => { const sec = dnSec(g, it[0]); return DN_ROW.indexOf(sec) * 3 + (!it[0].startsWith('크게 보기') ? 0 : dnShort(g, it[0], sec) === '크게 보기' ? 1 : 2); };   /* 정보 패널 → 크게 보기(기본) → 크게 보기 · 상태 */ a.sort((x, y) => o(x) - o(y)); });
+DN.forEach(([g, a]) => { if (!dnRowed(g) || g === '커리큘럼' || g === '결제' || g === '앱 결제 · 패스키') return; const o = it => { const sec = dnSec(g, it[0]); return DN_ROW.indexOf(sec) * 3 + (!it[0].startsWith('크게 보기') ? 0 : dnShort(g, it[0], sec) === '크게 보기' ? 1 : 2); };   /* 정보 패널 → 크게 보기(기본) → 크게 보기 · 상태 */ a.sort((x, y) => o(x) - o(y)); });
 const DNI = DN.flatMap(([g, a], gi) => a.map(([n, to, prep, after, test], k) => ({ gi, k, n, h: to.startsWith('#') ? to : '', s: to.startsWith('#') ? '' : to, prep, after, test })));
 DNI.forEach(it => { const g = DN[it.gi][0]; if (!dnRowed(g)) return; it.sec = dnSec(g, it.n); it.sn = dnShort(g, it.n, it.sec); if (g === '커리큘럼') it.d = it.n.replace(/^(정보 패널|크게 보기) · CASE \S+ · /, ''); });
 let dnCur = -1, dnG = 0, dnLast = -1, dnAt = 0;
@@ -6418,7 +6655,7 @@ function dnSync() {   // 지금 화면에 맞는 항목을 표시(눌러 연 항
   dnList();
 }
 function dnGo(i) {
-  const it = DNI[i]; if (!it) return; dnCur = dnLast = i; S.appDn = DN_ID[i]; dnG = it.gi; dnAt = Date.now();
+  const it = DNI[i]; if (!it) return; dnCur = dnLast = i; S.appDn = DN_ID[i]; dnG = it.gi; dnAt = Date.now(); S.app = INAPP; S.osSim = '';   // 2026-12-16: 앱 화면(폰 틀)은 그 항목 prep이 켬 — 콘텐츠 상세 · 로그인이 앱 화면이 된 뒤로 웹 항목이 틀에 남지 않게
   document.querySelectorAll('.flt-ov').forEach(o => { const x = o.querySelector('[data-nfback], .flt-x, [data-lggno], [data-crxno], [data-lvxno]'); if (x) x.click(); else o.remove(); });   // 열린 창은 닫고
   document.body.classList.remove('flt-lock'); clearInterval(RS_T); closeFinder();
   if (it.h) { if (it.prep) it.prep(); if (location.hash === it.h) render(); else location.hash = it.h; return dnList(); }
@@ -6453,9 +6690,9 @@ if (INAPP) addEventListener('keydown', dnArrow);
   const tab = document.createElement('button'); tab.type = 'button'; tab.className = 'dn-tab'; tab.innerHTML = `${DN_ICO}<span>바로 가기</span>`; tab.setAttribute('aria-label', '바로 가기 열기');
   document.body.appendChild(tab);
   const shown = () => dn.classList.contains('show');
-  const show = on => { dn.classList.toggle('show', on); tab.setAttribute('aria-expanded', String(on)); document.querySelectorAll('[data-dnopen]').forEach(b => b.setAttribute('aria-expanded', String(on))); if (on) dnSync(); };
+  const show = on => { dn.classList.toggle('show', on); tab.setAttribute('aria-expanded', String(on)); document.querySelectorAll('[data-dnopen]' + (MO() ? ', .top a.tbiz' : '')).forEach(b => b.setAttribute('aria-expanded', String(on))); if (on) dnSync(); };
   tab.onclick = () => { if (shown()) armed = false; show(!shown()); };
-  document.addEventListener('click', e => { if (!e.target.closest('[data-dnopen]')) return; e.preventDefault(); if (shown()) armed = false; show(!shown()); });   // 2026-12-07: 모바일 아래 메뉴 오른쪽 구석 아이콘(renderChrome이 다시 그려도 되게 위임)
+  document.addEventListener('click', e => { if (!e.target.closest('[data-dnopen]') && !(MO() && e.target.closest('.top a.tbiz'))) return; e.preventDefault(); if (shown()) armed = false; show(!shown()); });   // 2026-12-16(사용자 지정 「모바일에서는 다이렉트 네비가 gnb 기업교육 누르면 나오게」): 모바일은 위쪽 바 「기업교육」이 바로 가기 열기 · 닫기   // 2026-12-07: 모바일 아래 메뉴 오른쪽 구석 아이콘(renderChrome이 다시 그려도 되게 위임)
   const MO = () => innerWidth <= 767;
   /* 2026-12-09(사용자 지정): 모바일 테스트 — 화면 왼쪽 1/3의 빈 곳을 누르면 이전 화면, 오른쪽 1/3 = 다음 화면(다이렉트 네비 순서 · 키보드 ←/→와 같음), 가운데 1/3은 그대로.
      움직이지 않는 때: 누를 수 있는 것(링크 · 버튼 · 카드 · 입력칸 · 손가락 커서인 것)을 누를 때, 바로 가기 · 창 · 시트 · 글로벌 메뉴 · 펼친 메뉴가 열려 있을 때(그 누름은 닫기만), 끌거나 글자를 고를 때.
@@ -6506,7 +6743,7 @@ if (INAPP) addEventListener('keydown', dnArrow);
     if (Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 2 || Date.now() - p.t > 800 || String(getSelection()).trim()) return;
     const d = dx < 0 ? 1 : -1; dnStep(d); dnFx(d);
   }, { passive: true, capture: true });
-  addEventListener('pointerdown', e => { if (!shown() || !MO() || dn.contains(e.target) || e.target.closest('[data-dnopen], .dn-tab')) return; show(false); }, true);   // 모바일: 바깥을 누르면 닫힘(PC에서 마우스가 벗어나면 닫히는 것과 같은 역할)
+  addEventListener('pointerdown', e => { if (!shown() || !MO() || dn.contains(e.target) || e.target.closest('[data-dnopen], .dn-tab, .top a.tbiz')) return; show(false); }, true);   // 모바일: 바깥을 누르면 닫힘(PC에서 마우스가 벗어나면 닫히는 것과 같은 역할)
   dn.onclick = e => {
     const cp = e.target.closest('[data-dncp]'); if (cp) return dnCopy(+cp.dataset.dncp);
     const b = e.target.closest('[data-dni]'); if (b) return dnGo(+b.dataset.dni);
@@ -6554,8 +6791,8 @@ addEventListener('resize', ahFit);
 const AH_SB = `<div class="ah-sb" aria-hidden="true"><b>9:41</b><span>${ic('<path d="M3 17v4M15 8v13m-6-8v8M21 3v18"/>', 16)}${ic('<path d="M12 19.5h.01M22.8064 8.7008C19.9595 6.092 16.1656 4.5 11.9999 4.5S4.0402 6.092 1.1934 8.7008m3.5385 3.5422C6.6701 10.5357 9.2141 9.5 12 9.5s5.3299 1.0357 7.268 2.743m-3.5697 3.5321A5.974 5.974 0 0 0 11.9999 14.5a5.975 5.975 0 0 0-3.7445 1.3116"/>', 16)}<i class="ah-bt"><i></i></i></span></div>`;
 function appHost(page, arg) {
   S.alAsk = false;   // 「보안설정 · 자동 로그인 켜기 확인(앱)」 = 틀 안에서 띄움(바깥에 남으면 웹 설정에서 잘못 뜸)
-  const src = `index.html?inapp=1${S.appDn ? '&dn=' + S.appDn : ''}#${page}${arg ? '/' + encodeURIComponent(arg) : ''}`;
-  view.innerHTML = `<div class="ah"><div class="ah-ph"><div class="ah-sc">${AH_SB}<iframe class="ah-if" title="앱 화면" src="${src}"></iframe></div></div></div>`;
+  const aos = S.os === 'aos', src = `index.html?inapp=1${aos ? '&os=aos' : ''}${S.appDn ? '&dn=' + S.appDn : ''}#${page}${arg ? '/' + encodeURIComponent(arg) : ''}`;   // 2026-12-16: AOS = 상태 표시줄 가운데 카메라 구멍(.ah-cam), 틀 안에도 ?os=aos
+  view.innerHTML = `<div class="ah${aos ? ' aos' : ''}"><div class="ah-ph"><div class="ah-sc">${aos ? AH_SB.replace('<span>', '<i class="ah-cam"></i><span>') : AH_SB}<iframe class="ah-if" title="앱 화면" src="${src}"></iframe></div></div></div>`;
   ahFit();
 }
 addEventListener('hashchange', render);
