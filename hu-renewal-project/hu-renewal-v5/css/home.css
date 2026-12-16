@@ -2988,8 +2988,6 @@ body:is([data-page="home"],[data-page="guest"],[data-page="contents"],[data-page
 body.has-ft .main{padding-bottom:0}
 .ft ul{list-style:none;margin:0;padding:0}
 .ft-top{display:flex;align-items:center;gap:var(--spacing-12);flex-wrap:wrap}
-.ft-logo{display:flex;color:var(--typography-black-45);flex:none}
-.ft-logo:hover{color:var(--ink)}
 .ft-nav{display:flex;align-items:center;gap:var(--spacing-2);flex-wrap:wrap}
 .ft-nav>a,.ft-fam>button{height:32px;padding:0 var(--spacing-6);border-radius:var(--radius-sm);display:inline-flex;align-items:center;gap:var(--spacing-1);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-80);transition:background .15s,color .15s;letter-spacing:var(--tracking-tight)}
 .ft-nav>a:hover,.ft-fam>button:hover,.ft-fam.on>button{background:var(--role-hover);color:var(--ink)}
@@ -7326,8 +7324,12 @@ body.cnfs-on{overflow:hidden}
 .ft-mid{align-items:center}
 .ft-mid>.ft-cs{flex:none}
 .ft-bot{align-items:center}
-.ft-brand{display:flex;align-items:center;gap:var(--spacing-8)}
-.ft-brand .ft-logo svg{display:block}
+.ft-brand{display:flex;align-items:center;gap:var(--spacing-4)}
+/* 같은 날 「로고를 다시 넣는데 옆에 저작권 수준으로 작게」: 로고 높이 14(저작권 글자 크기) · 저작권과 같은 회색, 호버 = 진하게, 로고 ↔ Ⓒ 8 */
+.ft-brand .ft-logo{display:flex;flex:none;color:var(--typography-black-45);transition:color .15s}
+.ft-brand{align-items:baseline}   /* 같은 날 「저작권과 아래 그리드 맞추기 — 패딩 지우고」: 로고 바닥 = 저작권 글자 바닥 줄(baseline), 패딩 없음 */
+.ft-brand .ft-logo:hover{color:var(--ink)}
+.ft-brand .ft-logo svg{display:block;width:auto;height:19.25px}   /* 같은 날 「지금보단 10프로 크게」: 14 → 15.4 → 「지금보다 25프로 크게」: 19.25(55×19.25) */
 .ft-bot>.ft-cert{margin-left:auto;justify-content:flex-end}
 @media (max-width:1023px){
   .ft-mid{align-items:flex-start}
@@ -7347,33 +7349,21 @@ body.cnfs-on{overflow:hidden}
   body.bn-off .ft{padding-bottom:var(--spacing-20)}
   body.bn-off .ft.ft-sm{padding-bottom:var(--spacing-16)}
 }
-/* 2026-12-16(사용자 지정 「모바일 왼쪽 그리드 맞추기」 → 이어서 「푸터 축약 버전 & 모바일에서 중앙 정렬」): 모바일(~767) 푸터 = 전체 · 축약 모두 가운데 정렬.
-   전체: 메뉴(두 줄 각각 가운데) → SNS → 회사 정보(가운데 글) → 고객행복센터 → 로고 + Ⓒ → 인증 3개(한 줄씩 가운데). 축약: SNS → 링크 줄 → Ⓒ 가운데. 태블릿 · PC는 그대로 */
+/* 2026-12-16(사용자 지정 「푸터 축약 버전 & 모바일에서 중앙 정렬」 → 「타블렛도」 → 같은 날 바로잡음 「모바일 축약버전일 때 · 서브일 때 두 가지 모두 충족할 때만 중앙 정렬」):
+   가운데 정렬 = 모바일(~767) 축약 푸터(서브 화면)만 — SNS → 링크 줄 → Ⓒ 가운데. 전체 푸터(홈 · 모든 기기) · 태블릿 · PC 축약 푸터는 왼쪽 정렬 그대로 */
 @media (max-width:767px){
-  .ft-top{align-items:center}
-  .ft-top>.ft-nav{justify-content:center;width:100%;margin-left:0}
-  .ft-top>.ft-sns{margin:0}
-  .ft-mid{align-items:center}
-  .ft-info{text-align:center}
-  .ft-bot{align-items:center}
-  .ft-bot>.ft-cert{flex-direction:column;align-items:center}
   .ft-a-grid{justify-items:center;text-align:center}
   .ft-a-grid>.ft-sns{justify-self:center}
   .ft-sep{justify-content:center}
   .ft-sep>*:last-child{padding-right:0}
 }
-/* 2026-12-16(사용자 지정 「타블렛도 중앙 정렬」): 태블릿(768~1023) 푸터도 모바일처럼 가운데 —
-   전체: 메뉴(한 줄) → SNS → 회사 정보(글 가운데) → 고객행복센터 → 로고 + Ⓒ → 인증 3개(한 줄, 넘치면 다음 줄 가운데). 축약: SNS → 링크 줄 → Ⓒ(모바일처럼 쌓음). PC는 그대로 */
-@media (min-width:768px) and (max-width:1023px){
-  .ft-top{flex-direction:column;align-items:center;gap:var(--spacing-8)}
-  .ft-top>.ft-nav{justify-content:center;width:auto;margin-left:0}
-  .ft-top>.ft-sns{margin:0}
-  .ft-mid{align-items:center}
-  .ft-info{text-align:center}
-  .ft-bot{align-items:center}
-  .ft-bot>.ft-cert{justify-content:center}
-  .ft-a-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"sns" "links" "copy";justify-items:center;text-align:center}
-  .ft-a-grid>.ft-sns{justify-self:center;margin-bottom:var(--spacing-4)}
-  .ft-sep{justify-content:center}
-  .ft-sep>*:last-child{padding-right:0}
+/* 2026-12-16(사용자 지정 「모바일에서 로고와 저작권 부분 맨 아래로 · 타블렛도 · 위에 인증 삼형제와 간격 좀 띄우기」): 모바일 · 태블릿(~1023) 전체 푸터 맨 아래 =
+   인증 3개 → 로고 + Ⓒ(맨 끝). 인증 ↔ 로고 사이 = 24(줄 사이 16 + 8, 처음 32에서 줄임). PC는 그대로(로고 + Ⓒ 왼쪽 ↔ 인증 오른쪽) */
+@media (max-width:1023px){
+  .ft-bot>.ft-brand{order:2;margin-top:var(--spacing-4)}   /* 같은 날 「지금보단 줄이기」: 32 → 24(줄 사이 16 + 8) */
+}
+/* 2026-12-16(사용자 지정 「풀 정보에서 모바일 버전 SNS가 제일 위에 오게 — 서브와 같이」): 모바일(~767) 전체 푸터 = SNS 맨 위 → 메뉴 → 회사 정보 → 고객행복센터 → 인증 3개 → 로고 + Ⓒ.
+   SNS ↔ 메뉴 사이 = 20(축약 푸터 SNS ↔ 링크 줄과 같음 — 줄 사이 16 + 4). 태블릿 · PC는 그대로(메뉴 ↔ SNS 한 줄) */
+@media (max-width:767px){
+  .ft-top>.ft-sns{order:-1;margin-bottom:var(--spacing-2)}
 }
