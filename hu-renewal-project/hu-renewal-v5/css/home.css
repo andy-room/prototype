@@ -7397,9 +7397,9 @@ body.cnfs-on{overflow:hidden}
   body[data-page="contents"] .sec.list .c2.c2.c2 small{font-weight:var(--font-normal)}
   /* 띠 = 1뎁스 줄 바로 아래(1뎁스 글자 아래 ↔ 띠 15 — 같은 날 「디바이더 붙으면 아래 간격 좀더 벌려줘」로 7 → 15), 아래 24(16 + 줄 사이 8) */
   body[data-page="contents"] .sec.list .lhead::after{content:'';order:-1;flex:none;width:calc(100% + var(--spacing-8) * 2);height:var(--spacing-4);margin:calc(var(--spacing-2) * -1) calc(var(--spacing-8) * -1) var(--spacing-8);background:var(--canvas)}
-  /* 2뎁스가 열리면 = 띠가 2뎁스 바탕으로 넓어짐(띠는 따로 그리지 않음): 화면 폭 회색 면, 칩 위아래 8로 같게, 구분선 없음 */
+  /* 2뎁스가 열리면 = 띠가 2뎁스 바탕으로 넓어짐(띠는 따로 그리지 않음): 화면 폭 회색 면, 칩 위아래 12로 같게(같은 날 「2뎁스 상하간격 좀더 넓히자」로 8 → 12), 구분선 없음 */
   body[data-page="contents"] .sec.list .lhead:has(>.cat2:not([hidden]))::after{display:none}
-  body[data-page="contents"] .sec.list .lhead>.cat2{flex:none;width:calc(100% + var(--spacing-8) * 2);margin:calc(var(--spacing-2) * -1) calc(var(--spacing-8) * -1) var(--spacing-8);padding:var(--spacing-4) var(--spacing-8);background:var(--canvas)}
+  body[data-page="contents"] .sec.list .lhead>.cat2{flex:none;width:calc(100% + var(--spacing-8) * 2);margin:calc(var(--spacing-2) * -1) calc(var(--spacing-8) * -1) var(--spacing-8);padding:var(--spacing-6) var(--spacing-8);background:var(--canvas)}
   body[data-page="contents"] .sec.list .lhead>.cat2 .cat2-in{padding:0;border-top:0}
   /* 고른 2뎁스 = 띠보다 밝은 면(라이트 흰색 · 다크 한 단계 밝은 회색) */
   body[data-page="contents"] .sec.list .c2.c2.c2.on{background:var(--bg-surface)}
