@@ -7240,7 +7240,7 @@ body.cnfs-on{overflow:hidden}
   /* 콘텐츠 카테고리 알약 = 위쪽 바가 숨을 때가 아니라 화면의 카테고리 줄이 위로 지나가면 바로(위쪽 바가 없으니) */
   body.tcat-on:not(.m-search) .top .tcat:not(:empty){opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,calc(-50% + 4px))}
   body.tcat-on:not(.m-search) .top .tcat:not(:empty) + .tcat-f:not([hidden]){opacity:1;visibility:visible;pointer-events:auto;transform:translateY(calc(-50% + 4px))}
-  /* 푸터 메뉴 = 기업교육 · 휴넷 서비스 · 휴넷 패밀리 한 줄, 이용약관 · 개인정보 처리방침 다음 줄 */
+  /* 푸터 메뉴 = 기업교육 · 휴넷 패밀리 한 줄, 이용약관 · 개인정보 처리방침 다음 줄(12-16 휴넷 서비스 뺌) */
   .ft-nav>.ft-br{display:block;flex-basis:100%;height:0}
 }
 @media (min-width:768px) and (max-width:1023px){
