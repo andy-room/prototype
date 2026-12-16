@@ -3974,7 +3974,7 @@ function tcatNavDraw() {
   n.innerHTML = `<div class="tcn-l" role="group" aria-label="1뎁스 카테고리">${CATS.map(c => { const cls = `tcn-c${S.cat === c ? ' cur' : ''}${pv === c ? ' on' : ''}`;
       return c === '전체' ? `<button type="button" class="${cls}" data-gocat="전체"><span>전체</span></button>` : `<button type="button" class="${cls}" data-tcn1="${esc(c)}" aria-pressed="${pv === c}"><span>${esc(c)}</span></button>`; }).join('')}</div>
     <div class="tcn-r" role="group" aria-label="${esc(pv)} 세부 분류">${subs.map(t => { const on = S.cat === pv && S.cat2 === t, k = t === '전체' ? pv : `${pv}>${t}`;
-      return `<button type="button" class="tcn-s${on ? ' on' : ''}" data-gocat="${esc(pv)}"${t === '전체' ? '' : ` data-gosub="${esc(t)}"`}${on ? ' aria-current="true"' : ''}><span>${esc(t)}</span><small class="num">${(SUBN[k] || 0).toLocaleString()}</small>${on ? I.check : ''}</button>`; }).join('')}</div>`;
+      return `<button type="button" class="tcn-s${on ? ' on' : ''}" data-gocat="${esc(pv)}"${t === '전체' ? '' : ` data-gosub="${esc(t)}"`}${on ? ' aria-current="true"' : ''}><span>${esc(t)}</span><small class="num">${(SUBN[k] || 0).toLocaleString()}</small></button>`; }).join('')}</div>`;
   n.querySelector('.tcn-r').scrollTop = 0;
 }
 function tcatNav(open) {

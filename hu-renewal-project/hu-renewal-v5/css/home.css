@@ -7314,7 +7314,7 @@ body.cnfs-on{overflow:hidden}
   .tcn-s{color:var(--ink)}
   .tcn-s>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .tcn-s small{flex:none;font-size:var(--fs-s);color:var(--typography-black-45)}
-  .tcn-s svg{flex:none;width:16px;height:16px;color:var(--ac-text)}
+  /* 2026-12-16(사용자 지정 「체크 표시는 제외」): 고른 2뎁스 = 굵게만(오른쪽 ✓ 없앰 — app.js tcatNavDraw에서 I.check 뺌) */
   .tcn-s.on{font-weight:var(--font-bold)}
   .tcn-c:active,.tcn-s:active{background:var(--role-pressed,rgba(0,0,0,.08))}
   [data-theme='dark'] .tcn{background:rgba(36,37,41,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 var(--border-1) rgba(255,255,255,.1),0 16px 32px -4px rgba(0,0,0,.5)}
