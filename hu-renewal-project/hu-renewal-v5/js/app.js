@@ -899,7 +899,7 @@ const GXSH = ['lo', 'mid', 'hi'];
 const gxShOn = () => vp() === 'mo' && document.body.classList.contains('gx-pk') && gxPkOpenNow();
 const bnSpace = () => { const n = document.getElementById('bnav'); if (!n || !n.getClientRects().length || document.body.classList.contains('bn-off')) return 0; return Math.max(0, Math.round(innerHeight - n.getBoundingClientRect().top + 8)); };   // 바텀 메뉴가 차지하는 아래 높이(+ 사이 8)
 function gxShHts() {
-  const pk = document.querySelector('#pkDock > .peek'), avail = innerHeight - ((document.querySelector('.top') || {}).offsetHeight || 56) - bnSpace();   // 2026-12-16: 바텀 메뉴 위까지
+  const pk = document.querySelector('#pkDock > .peek'), avail = innerHeight - (document.querySelector('.top')?.offsetHeight ?? 56) - bnSpace();   // 2026-12-16: 바텀 메뉴 위까지
   let lo = 160;
   if (pk) { const b = pk.querySelector('.pk-b'), e = pk.querySelector('.pk-b .pk-t'); if (b && e) { const t = pk.getBoundingClientRect().top, bt = b.getBoundingClientRect().top; lo = Math.round(bt - t + e.getBoundingClientRect().bottom - bt + b.scrollTop + 14); } }   // 같은 날 「최소값 더 아래로」: 맨 아래 = 손잡이 · 제목 한 줄까지만
   const hi = avail - 64, mid = Math.round(avail * .5); lo = Math.max(64, Math.min(lo, 200, mid - 48));   // 맨 위 = 패널 위에 떠 있는 ‹ · X(44 + 12)까지 위쪽 바 아래 8px에서 멈춤
@@ -1036,18 +1036,27 @@ const SECTION = { mygalaxy: 'me', galaxy: 'galaxy', guest: 'home', home: 'home',
 const tplusHTML = () => `<div class="pc tplus"><button type="button" class="tplus-b" data-tplus aria-haspopup="true" aria-expanded="false">HU Plus${I.down}</button><div class="tplus-pop" role="menu" hidden><p class="tplus-h">HU+ 구독 서비스</p>${PLUS.map(p => `<a class="tplus-i hp-${p.k}" role="menuitem" href="${p.url}" target="_blank" rel="noopener noreferrer" title="${p.name}(새 창)"><span class="hp-logo">${HUNET_MARK}</span><span class="tplus-t"><b>${p.name}</b><small>${p.tag}</small></span><span class="tplus-o">${I.out}</span></a>`).join('')}</div></div>`;
 const tplusSet = (w, open) => { w.classList.toggle('on', open); w.querySelector('.tplus-pop').hidden = !open; w.querySelector('[data-tplus]').setAttribute('aria-expanded', open); };
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-tplus]'); const w = document.querySelector('.tplus');
+  const b = e.target.closest('[data-tplus]');
   if (b) { tplusSet(b.parentElement, !b.parentElement.classList.contains('on')); return; }
-  if (w && w.classList.contains('on') && (!w.contains(e.target) || e.target.closest('.tplus-i'))) tplusSet(w, false);
+  document.querySelectorAll('.tplus.on').forEach(w => { if (!w.contains(e.target) || e.target.closest('.tplus-i')) tplusSet(w, false); });   // 2026-12-16: 위쪽 바(PC) · 모바일 로고 줄 둘 다
 });
 document.addEventListener('keydown', e => { const w = document.querySelector('.tplus.on'); if (e.key === 'Escape' && w) { tplusSet(w, false); w.querySelector('[data-tplus]').focus(); } });
 
+const BIZ_ICO = () => ic('<path d="M13 11h4.8c1.1201 0 1.6802 0 2.108.218.3763.1917.6823.4977.874.874.218.4278.218.9879.218 2.108V21m-8 0V6.2c0-1.1201 0-1.6802-.218-2.108a2 2 0 0 0-.874-.874C11.4802 3 10.9201 3 9.8 3H6.2c-1.1201 0-1.6802 0-2.108.218a2 2 0 0 0-.874.874C3 4.5198 3 5.08 3 6.2V21m19 0H2M6.5 7h3m-3 4h3m-3 4h3"/>', 16);   // 기업교육 빌딩 아이콘 16 — 위쪽 바(PC) · 모바일 · 태블릿 푸터 같이 씀
+/* 2026-12-16(사용자 지정 「모바일 타블렛에서 gnb는 로고와 휴넷플러스만 유지 · 플로팅은 아니고 스크롤하면 그냥 위로 올라감 — 페이지에 붙어있음 · 서브도 gnb 모두 제거」):
+   모바일 · 태블릿(~1023)은 위쪽 바(.top)를 쓰지 않고 메인(홈 · 콘텐츠) 맨 위에만 로고 + HU Plus 줄(#mlogo) — 페이지와 같이 위로 올라가고(떠 있거나 다시 내려오지 않음),
+   맨 위로 올라가야 다시 보임. 선 없음. #main 첫 줄이라 모바일(창 스크롤) · 태블릿(#main 스크롤) 모두 같이 움직임. 스킬갤럭시 · 마이클래스 · 서브 화면은 이 줄도 없음(body.no-mlogo).
+   #main 안쪽 여백(모바일 16 · 태블릿 32)만큼 CSS로 당겨 위쪽 바가 있던 자리에 놓음. 기업교육은 푸터 첫 메뉴로, 알림은 바텀 메뉴 프로필 숫자로 */
+const MLOGO = ['home', 'guest', 'contents'];
 function renderChrome(page) {
   const authed = S.auth, on = SECTION[page] || '';
   const now = new Date(), hhmm = now.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
   document.getElementById('top').innerHTML = `<button type="button" class="tmenu" data-mnav aria-label="${mnavLbl()}" aria-haspopup="dialog" aria-expanded="false" aria-controls="mnav">${I.menu}</button><a class="brand" href="#${authed ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}${HU_MARK}</a>
     <label class="tsearch">${I.search}<input id="gq" placeholder="원하는 콘텐츠를 검색해 보세요" autocomplete="off" value="${page === 'search' || page === 'srskills' || page === 'srcareers' ? esc(S.q) : ''}"><button type="button" class="tclr" data-gclr aria-label="검색어 지우기" title="검색어 지우기">${LG_CLR}</button><div class="ac-box" id="acBox"></div></label><button class="tcancel" data-mcancel>취소</button>
-    <div class="tright">${tplusHTML()}<a class="pc tbiz" href="javascript:void 0">${ic('<path d="M13 11h4.8c1.1201 0 1.6802 0 2.108.218.3763.1917.6823.4977.874.874.218.4278.218.9879.218 2.108V21m-8 0V6.2c0-1.1201 0-1.6802-.218-2.108a2 2 0 0 0-.874-.874C11.4802 3 10.9201 3 9.8 3H6.2c-1.1201 0-1.6802 0-2.108.218a2 2 0 0 0-.874.874C3 4.5198 3 5.08 3 6.2V21m19 0H2M6.5 7h3m-3 4h3m-3 4h3"/>', 16)}<span>기업교육</span></a><button class="tm" data-msearch aria-label="검색">${I.search}</button>${authed ? `<button class="tm" data-mpanel="noti" aria-label="${ntLbl()}">${navIco('bell')}<em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em><i class="tm-dot" aria-hidden="true" ${unread() ? '' : 'hidden'}></i></button><button class="tm tm-av" data-mdash aria-label="마이클래스"><img src="${AV}" alt=""></button>` : `<a class="btn ink sm" href="#login">로그인</a>`}</div><button type="button" class="tcat" id="tcat" aria-label="콘텐츠 카테고리 바꾸기" aria-haspopup="dialog"></button><button type="button" class="tcat-f" id="tcatF" aria-label="필터" aria-haspopup="dialog" hidden>${I.filter}<em hidden></em></button>`;   // 비로그인: 로그인 버튼이 맨 오른쪽
+    <div class="tright">${tplusHTML()}<a class="pc tbiz" href="javascript:void 0">${BIZ_ICO()}<span>기업교육</span></a><button class="tm" data-msearch aria-label="검색">${I.search}</button>${authed ? `<button class="tm" data-mpanel="noti" aria-label="${ntLbl()}">${navIco('bell')}<em class="nbadge" ${unread() ? '' : 'hidden'}>${unread()}</em><i class="tm-dot" aria-hidden="true" ${unread() ? '' : 'hidden'}></i></button><button class="tm tm-av" data-mdash aria-label="마이클래스"><img src="${AV}" alt=""></button>` : `<a class="btn ink sm" href="#login">로그인</a>`}</div><button type="button" class="tcat" id="tcat" aria-label="콘텐츠 카테고리 바꾸기" aria-haspopup="dialog"></button><button type="button" class="tcat-f" id="tcatF" aria-label="필터" aria-haspopup="dialog" hidden>${I.filter}<em hidden></em></button>`;   // 비로그인: 로그인 버튼이 맨 오른쪽
+  let ml = document.getElementById('mlogo'); if (!ml) { ml = document.createElement('div'); ml.id = 'mlogo'; ml.className = 'mlogo'; mainEl.prepend(ml); }   // 2026-12-16: 모바일 · 태블릿 로고 줄(위 MLOGO 설명)
+  ml.innerHTML = `<a class="brand" href="#${authed ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}${HU_MARK}</a>${tplusHTML().replace('class="pc tplus"', 'class="tplus"')}`;
+  document.body.classList.toggle('no-mlogo', !MLOGO.includes(page));
   // 63차: 왼쪽 메뉴(모바일 아래 메뉴)에서 커리어 · 스킬을 뺌 — 스킬 · 커리어 상세는 스킬 갤럭시 패널 · 홈 · 검색 · 상세 페이지 안 링크로 들어감(목록 화면 #skills · #careers는 그대로 있음)
   // 64차: 홈을 빼고(로고가 홈) 맨 위에 '갤럭시'(#galaxy — 콘텐츠 칸을 스킬 갤럭시로 채운 화면). 마이클래스는 왼쪽 메뉴에서 빼고(맨 위 프로필이 마이클래스) 모바일 아래 메뉴에만(.mo)
   const nav = [['home', '#' + (authed ? 'home' : 'guest'), 'home', '홈'], ['galaxy', '#galaxy', 'orbit', '스킬갤럭시'], ['contents', '#contents', 'cplay', '콘텐츠'], ['premium', '#premium', 'premium', '프리미엄'], ['find', '#contents', 'fnd', '찾기']];
@@ -1194,13 +1203,7 @@ const acFit = () => {
 };
 window.visualViewport?.addEventListener('resize', acFit); window.visualViewport?.addEventListener('scroll', acFit);
 function topHide(on) { document.body.classList.toggle('top-hide', !!on); }
-let tbY = 0;
-addEventListener('scroll', () => {
-  const y = Math.max(0, scrollY), b = document.body;
-  if (vp() !== 'mo' || y < 8 || b.classList.contains('bare') || b.classList.contains('m-search') || b.classList.contains('mnav-open') || document.documentElement.classList.contains('lock')) { if (y < 8 || vp() !== 'mo') topHide(false); tbY = y; return; }
-  if (b.classList.contains('top-hide')) { if (y > tbY) tbY = y; else if (y < tbY - 8) { topHide(false); tbY = y; } }
-  else { if (y < tbY) tbY = y; else if (y > tbY + 8 && y > 56) { topHide(true); tbY = y; } }
-}, { passive: true });
+/* 2026-12-16(사용자 지정 「플로팅은 아니고 스크롤하면 그냥 위로 올라감 — 페이지에 붙어있음」): 모바일 위쪽 바가 스크롤 따라 숨었다 나오던 것(top-hide) 없앰 — 위쪽 바 자체를 안 씀(renderChrome 위 mlogo 설명) */
 
 /* ---------- 두 번째 패널: 마이 대시보드 (모든 페이지에서 고정) ---------- */
 const fold = (key, label, body, extra = '') => `<section class="ds ${S.open[key] ? '' : 'closed'} ${extra}"><div class="lbl fold" data-fold="${key}">${label}${S.open[key] ? I.up : I.chev}</div><div class="bd">${body}</div></section>`;
@@ -4758,7 +4761,7 @@ function ftShow(page) {
   if (mode === 'mini') f.innerHTML = ftMini();
   else {
     f.innerHTML = `<div class="ft-top"><a class="ft-logo" href="#guest" data-ftlogo aria-label="휴넷">${FT_LOGO}</a>
-      <nav class="ft-nav" aria-label="푸터 메뉴">${ftLink('https://hunet.co.kr/', '휴넷 서비스')}<div class="ft-fam"><button type="button" data-ftfam aria-haspopup="true" aria-expanded="false">휴넷 패밀리${I.down}</button><div class="ft-pop" role="menu" hidden>${FT_FAMILY.map(([n, h]) => ftLink(h, `${n}<span>↗</span>`)).join('')}</div></div><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a></nav>
+      <nav class="ft-nav" aria-label="푸터 메뉴"><a class="ft-mo ft-bz" href="javascript:void 0" data-ftx="기업교육">${BIZ_ICO()}기업교육</a>${ftLink('https://hunet.co.kr/', '휴넷 서비스')}<div class="ft-fam"><button type="button" data-ftfam aria-haspopup="true" aria-expanded="false">휴넷 패밀리${I.down}</button><div class="ft-pop" role="menu" hidden>${FT_FAMILY.map(([n, h]) => ftLink(h, `${n}<span>↗</span>`)).join('')}</div></div><i class="ft-br ft-mo" aria-hidden="true"></i><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a></nav>
       ${ftLink('https://www.hunet.co.kr/CustomerCenter/Index', `<span>고객행복센터</span><b>1588-6559</b>${I.right}`, 'ft-cs')}</div>
     <div class="ft-mid"><p class="ft-info"><span>(주)휴넷 대표이사 : 조영탁</span><i></i><span>사업자등록번호 : 214-86-38356</span><i></i><span>통신판매업신고 : 제 2008-서울 구로-0308호${ftLink(FT_BIZ, '사업자정보확인', 'ft-biz')}</span><br><span>(08389) 서울시 구로구 디지털로 26길 5 (구로3동 235-2) 에이스하이엔드타워 1차 8층 (주)휴넷</span><br><span>고객행복센터 : 1588-6559</span><i></i><span>이메일 : ${FT_MAIL}</span><i></i><span>상담 시간 : ${FT_HOURS}<button type="button" data-ftx="찾아오시는 길">찾아오시는 길</button></span></p>
       ${ftSns()}</div>
@@ -6690,9 +6693,9 @@ if (INAPP) addEventListener('keydown', dnArrow);
   const tab = document.createElement('button'); tab.type = 'button'; tab.className = 'dn-tab'; tab.innerHTML = `${DN_ICO}<span>바로 가기</span>`; tab.setAttribute('aria-label', '바로 가기 열기');
   document.body.appendChild(tab);
   const shown = () => dn.classList.contains('show');
-  const show = on => { dn.classList.toggle('show', on); tab.setAttribute('aria-expanded', String(on)); document.querySelectorAll('[data-dnopen]' + (MO() ? ', .top a.tbiz' : '')).forEach(b => b.setAttribute('aria-expanded', String(on))); if (on) dnSync(); };
+  const show = on => { dn.classList.toggle('show', on); tab.setAttribute('aria-expanded', String(on)); document.querySelectorAll('[data-dnopen]').forEach(b => b.setAttribute('aria-expanded', String(on))); if (on) dnSync(); };
   tab.onclick = () => { if (shown()) armed = false; show(!shown()); };
-  document.addEventListener('click', e => { if (!e.target.closest('[data-dnopen]') && !(MO() && e.target.closest('.top a.tbiz'))) return; e.preventDefault(); if (shown()) armed = false; show(!shown()); });   // 2026-12-16(사용자 지정 「모바일에서는 다이렉트 네비가 gnb 기업교육 누르면 나오게」): 모바일은 위쪽 바 「기업교육」이 바로 가기 열기 · 닫기   // 2026-12-07: 모바일 아래 메뉴 오른쪽 구석 아이콘(renderChrome이 다시 그려도 되게 위임)
+  document.addEventListener('click', e => { if (!e.target.closest('[data-dnopen]')) return; e.preventDefault(); if (shown()) armed = false; show(!shown()); });   // 2026-12-07: 모바일 아래 메뉴 오른쪽 구석 아이콘(renderChrome이 다시 그려도 되게 위임)
   const MO = () => innerWidth <= 767;
   /* 2026-12-09(사용자 지정): 모바일 테스트 — 화면 왼쪽 1/3의 빈 곳을 누르면 이전 화면, 오른쪽 1/3 = 다음 화면(다이렉트 네비 순서 · 키보드 ←/→와 같음), 가운데 1/3은 그대로.
      움직이지 않는 때: 누를 수 있는 것(링크 · 버튼 · 카드 · 입력칸 · 손가락 커서인 것)을 누를 때, 바로 가기 · 창 · 시트 · 글로벌 메뉴 · 펼친 메뉴가 열려 있을 때(그 누름은 닫기만), 끌거나 글자를 고를 때.
@@ -6743,7 +6746,16 @@ if (INAPP) addEventListener('keydown', dnArrow);
     if (Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 2 || Date.now() - p.t > 800 || String(getSelection()).trim()) return;
     const d = dx < 0 ? 1 : -1; dnStep(d); dnFx(d);
   }, { passive: true, capture: true });
-  addEventListener('pointerdown', e => { if (!shown() || !MO() || dn.contains(e.target) || e.target.closest('[data-dnopen], .dn-tab, .top a.tbiz')) return; show(false); }, true);   // 모바일: 바깥을 누르면 닫힘(PC에서 마우스가 벗어나면 닫히는 것과 같은 역할)
+  addEventListener('pointerdown', e => { if (!shown() || !MO() || dn.contains(e.target) || e.target.closest('[data-dnopen], .dn-tab')) return; show(false); }, true);
+  /* 2026-12-16(사용자 지정 「모바일과 패드에서 헤더 GNB를 쓰지 않을게」 — 같은 날 정한 「기업교육 누르면 바로 가기」는 기업교육이 푸터로 가며 바꿈):
+     모바일 바로 가기 = 바텀 메뉴를 0.5초 길게 누르면 열림(짧게 누르면 그 칸으로 이동 그대로, 길게 누른 뒤의 누름은 이동하지 않음) · 바깥을 누르면 닫힘 */
+  let lp = null;
+  const lpEnd = () => { if (lp && !lp.on) { clearTimeout(lp.t); lp = null; } };
+  addEventListener('pointerdown', e => { if (!MO() || !e.isPrimary || !(e.target instanceof Element) || !e.target.closest('#bnav')) return; lpEnd(); const p = { x: e.clientX, y: e.clientY, on: false }; p.t = setTimeout(() => { p.on = true; armed = false; show(true); }, 500); lp = p; }, true);
+  addEventListener('pointermove', e => { if (lp && !lp.on && Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > 10) { clearTimeout(lp.t); lp = null; } }, true);
+  addEventListener('pointerup', lpEnd, true); addEventListener('pointercancel', lpEnd, true);
+  document.addEventListener('click', e => { if (!lp || !lp.on) return; lp = null; if (e.target instanceof Element && e.target.closest('#bnav')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  addEventListener('contextmenu', e => { if (MO() && e.target instanceof Element && e.target.closest('#bnav')) e.preventDefault(); }, true);   // 모바일: 바깥을 누르면 닫힘(PC에서 마우스가 벗어나면 닫히는 것과 같은 역할)
   dn.onclick = e => {
     const cp = e.target.closest('[data-dncp]'); if (cp) return dnCopy(+cp.dataset.dncp);
     const b = e.target.closest('[data-dni]'); if (b) return dnGo(+b.dataset.dni);

@@ -6933,9 +6933,11 @@ body.cnfs-on{overflow:hidden}
   .ft-top{gap:var(--spacing-6)}
   .ft-nav{order:3;width:100%;margin-left:calc(-1 * var(--spacing-6))}
 }
-/* 이어서(모바일): 링크 4개를 한 줄에 — 안쪽 좌우 12 → 4, 줄 폭에 고르게 벌림(첫 글자 = 로고 왼쪽 끝, 끝 글자 = 전화 상자 오른쪽 끝). 360 폭까지 한 줄 */
+/* 이어서(모바일): 링크 4개를 한 줄에 — 안쪽 좌우 12 → 4(첫 글자 = 로고 왼쪽 끝).
+   2026-12-16(사용자 지정 「모바일 디바이스에서 푸터에 각 버튼이 이렇게 벌어지지 않게」): 줄 폭에 고르게 벌리던 것(space-between — 넓은 모바일 · 가로에서 크게 벌어졌음) →
+   왼쪽부터 붙여 놓고 글자 사이 12(안쪽 4 + 사이 4 + 안쪽 4). 글자 합 286이라 360 폭까지 한 줄, 더 좁으면 다음 줄로 */
 @media (max-width:767px){
-  .ft-nav{flex-wrap:nowrap;justify-content:space-between;gap:0;width:calc(100% + var(--spacing-4));margin-left:calc(-1 * var(--spacing-2))}
+  .ft-nav{flex-wrap:wrap;justify-content:flex-start;gap:0 var(--spacing-2);width:calc(100% + var(--spacing-4));margin-left:calc(-1 * var(--spacing-2))}
   .ft-nav>a,.ft-fam>button{padding:0 var(--spacing-2)}
 }
 /* 2026-12-09(사용자 지정 「GNB 기업교육 = PC ~ 모바일 모두 앞에 빌딩 아이콘, 오른쪽 화살표(↗)는 전체에서 없앰」): 빌딩 아이콘 16(글로벌 메뉴 기업교육과 같은 그림) + 「기업교육」, 사이 4 · 아이콘 = 글자와 같은 색 */
@@ -7099,7 +7101,7 @@ body.cnfs-on{overflow:hidden}
 .bnav{display:none}
 @media (min-width:1024px){ .st-cs{display:none!important} }
 @media (max-width:1023px){
-  :root{--bn-h:52px;--bn-p:var(--spacing-2);--bn-b:max(var(--spacing-6),env(safe-area-inset-bottom,0px));--tab:calc(var(--bn-h) + var(--bn-b))}
+  :root{--bn-h:56px;--bn-p:var(--spacing-2);--bn-b:max(var(--spacing-6),env(safe-area-inset-bottom,0px));--tab:calc(var(--bn-h) + var(--bn-b))}
   body.bn-off{--tab:0px}
   .bnav{position:fixed;left:0;right:0;bottom:var(--bn-b);z-index:61;display:flex;align-items:center;gap:var(--spacing-4);width:min(calc(100% - 2 * var(--spacing-8)),480px);margin:0 auto;
     transition:transform .24s cubic-bezier(.22,.9,.25,1),visibility 0s}   /* 숨김 .18s · 나옴 .24s — 같은 날 사용자 지정 「더 빠르게 숨고 더 빠르게 나오게」(전 .32 · .38) */
@@ -7127,7 +7129,7 @@ body.cnfs-on{overflow:hidden}
   .bn-me>.bn-t{flex:1}
   .bn-av{display:block;width:28px;height:28px;border-radius:var(--radius-full);object-fit:cover;outline:var(--border-1) solid var(--line-strong);outline-offset:2px;transition:outline-color .2s}
   .bn-t.on .bn-av{outline:1.5px solid var(--ac)}
-  .bnav .bn-nt.nbadge{top:calc(50% + 2px);left:calc(50% + 6px);min-width:20px;height:20px;margin:0;padding:0 var(--spacing-3);border:0;border-radius:var(--radius-full);font-family:var(--font-number);font-size:var(--text-12);line-height:20px;box-shadow:0 0 0 2px var(--bg-surface);cursor:pointer;letter-spacing:var(--tracking-tight)}
+  .bnav .bn-nt.nbadge{top:calc(50% - 28px);left:calc(50% + 8px);z-index:2;min-width:20px;height:20px;margin:0;padding:0 var(--spacing-3);border:0;border-radius:var(--radius-full);font-family:var(--font-number);font-size:var(--text-12);line-height:20px;box-shadow:0 0 0 2px var(--bg-surface);cursor:pointer;letter-spacing:var(--tracking-tight)}
   .bn-sr{flex:none;display:grid;place-items:center;width:var(--bn-h);height:var(--bn-h);margin:0;padding:0;border:0;border-radius:var(--radius-full);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s}
   .bn-sr:active{transform:scale(.92)}
   .bn-sr svg{width:24px;height:24px}
@@ -7162,6 +7164,12 @@ body.cnfs-on{overflow:hidden}
    돋보기(.tm[data-msearch] — 아이콘 둘레 10)가 바텀 메뉴로 옮겨 가며 끝이 바뀐 것: 로그인 전 = 「기업교육」 글자 끝(모바일 6 · 태블릿 24였음), 로그인 = 종 아이콘 끝(태블릿 34였음) */
 @media (max-width:767px){
   .top .tright:not(:has(>.tm[data-mpanel="noti"]))>a.tbiz{margin-right:calc(var(--spacing-8) - var(--spacing-3))}
+}
+/* 2026-12-16(사용자 지정 「콘텐츠 페이지에서 해당 부분은 좌우로 fill」): 모바일 콘텐츠 목록 · 통합검색 결과에서 내리면 떠 있는 가운데 알약(#tcat 지금 카테고리 · 검색 결과 제목 + 필터 .tcat-f) =
+   양옆에 떠 있던 햄버거 · 검색 자리(10 + 44 + 8)를 비우던 폭 → 바텀 메뉴로 옮겨 간 뒤에는 화면 좌우 16(본문 · 로고 선)까지 채움. 필터 버튼은 알약 오른쪽 안쪽 4 그대로 */
+@media (max-width:767px){
+  .top .tcat:not(:empty){width:calc(100% - 2 * var(--spacing-8))}
+  .top .tcat-f:not([hidden]){right:calc(var(--spacing-8) + var(--spacing-2))}
 }
 @media (min-width:768px) and (max-width:1023px){
   .top .tright:not(:has(>.tm[data-mpanel="noti"]))>a.tbiz{margin-right:var(--spacing-4)}
@@ -7207,3 +7215,38 @@ body.cnfs-on{overflow:hidden}
   body.gx-pk #pkDock .peek{bottom:calc(var(--tab) + var(--spacing-6))}
   body.gx-page .gx-f>iframe{height:calc(100% - var(--tab))}
 }
+
+/* 2026-12-16(사용자 지정 「모바일 타블렛에서 gnb는 로고와 휴넷플러스만 유지 · 플로팅은 아니고 스크롤하면 그냥 위로 올라감 — 페이지에 붙어있음 · 서브도 gnb 모두 제거」):
+   모바일 · 태블릿(~1023) = 위쪽 바(.top) 안 씀 — 메인(홈 · 콘텐츠) 맨 위에만 로고 + HU Plus 줄(#mlogo, #main 첫 줄이라 페이지와 같이 올라감, 선 없음),
+   스킬갤럭시 · 마이클래스 · 서브 화면은 그 줄도 없음. --top = 0(위에 붙는 것들이 화면 맨 위에). .top은 검색(m-search)일 때 검색 칸으로만, 평소에는 콘텐츠 카테고리 알약(#tcat)만 띄우는 빈 틀.
+   기업교육 = 푸터 첫 메뉴(아이콘과 함께), 알림 = 바텀 메뉴 프로필 숫자, 바로 가기(다이렉트 네비) = 모바일은 바텀 메뉴 길게 누르기 */
+.mlogo,.ft-nav>.ft-mo{display:none}
+@media (max-width:1023px){
+  :root,body.gx-page{--top:0px}
+  body:not(.m-search) .top{position:fixed;left:0;right:0;top:0;height:56px;padding:0;background:none;border:0;box-shadow:none;transform:none;pointer-events:none}
+  body:not(.m-search) .top>:not(.tcat):not(.tcat-f){display:none!important}
+  body.m-search .top{position:fixed;left:0;right:0;top:0;border-bottom:0;transform:none}
+  .mlogo{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-4);height:56px;box-sizing:border-box}
+  body.no-mlogo .mlogo,body.bare .mlogo,body.inapp .mlogo{display:none}
+  .mlogo .tplus-b{height:40px;margin-right:calc(-1 * var(--spacing-4));font-size:var(--fs-m);color:var(--ink)}
+  .mlogo .tplus-pop{width:min(320px,calc(100vw - 2 * var(--spacing-8)))}
+  .ft-nav>a.ft-bz{display:inline-flex;align-items:center;gap:var(--spacing-2)}
+  .ft-bz svg{width:16px;height:16px;flex:none}
+}
+@media (max-width:767px){
+  body.m-search{--top:56px}
+  body.m-search .top{height:56px}
+  .mlogo{margin:calc(-1 * var(--spacing-8)) calc(-1 * var(--spacing-8)) var(--spacing-8);padding:0 var(--spacing-8)}   /* #main 안쪽 여백 16만큼 당겨 화면 끝까지 */
+  /* 콘텐츠 카테고리 알약 = 위쪽 바가 숨을 때가 아니라 화면의 카테고리 줄이 위로 지나가면 바로(위쪽 바가 없으니) */
+  body.tcat-on:not(.m-search) .top .tcat:not(:empty){opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,calc(-50% + 4px))}
+  body.tcat-on:not(.m-search) .top .tcat:not(:empty) + .tcat-f:not([hidden]){opacity:1;visibility:visible;pointer-events:auto;transform:translateY(calc(-50% + 4px))}
+  /* 푸터 메뉴 = 기업교육 · 휴넷 서비스 · 휴넷 패밀리 한 줄, 이용약관 · 개인정보 처리방침 다음 줄 */
+  .ft-nav>.ft-br{display:block;flex-basis:100%;height:0}
+}
+@media (min-width:768px) and (max-width:1023px){
+  body.m-search{--top:76px}
+  body.m-search .top{height:76px}
+  body.m-search .app{height:100vh}   /* 검색 칸은 화면 위에 떠 있으니 아래 화면 높이는 그대로(줄면 아래 76 빈 띠) */
+  .mlogo{height:64px;margin:calc(-1 * var(--spacing-16)) calc(-1 * var(--spacing-16)) var(--spacing-16);padding:0 var(--spacing-16)}   /* #main 안쪽 여백 32만큼 */
+}
+
