@@ -2566,10 +2566,10 @@ body[data-page="dashboard"].dash-full .dash>*{max-width:1800px}
 
 /* 102차: 정보 패널 '갤럭시에서 보기' 버튼 — 글자가 있는 어두운 버튼(갤럭시 화면 색). 103차: 그림자 · 그라데이션 · 별 무늬 없이 평평하게, 마우스를 올리면 바탕만 조금 밝아지고 궤도 아이콘이 돎 */
 .pk-h .pk-gx{display:inline-flex;align-items:center;gap:var(--spacing-3);height:36px;padding:0 var(--spacing-6) 0 var(--spacing-6);border-radius:var(--radius-sm);background:#1B1C20;color:var(--static-white);font-size:var(--text-14);font-weight:var(--font-bold);letter-spacing:var(--tracking-tight);white-space:nowrap;cursor:pointer;transition:background .15s}
-.pk-h .pk-gx svg{width:16px;height:16px;color:#9DBBFF;transition:transform .5s cubic-bezier(.22,.9,.25,1)}
+.pk-h .pk-gx svg{width:16px;height:16px;color:var(--color-blue-400);transition:transform .5s cubic-bezier(.22,.9,.25,1)}
 .pk-h .pk-gx:hover{background:#2C2D33}
 .pk-h .pk-gx:hover svg{transform:rotate(60deg)}
-.pk-h .pk-gx:focus-visible{outline:var(--border-2) solid #9DBBFF;outline-offset:2px}
+.pk-h .pk-gx:focus-visible{outline:var(--border-2) solid var(--color-blue-400);outline-offset:2px}
 @media (max-width:1023px){ .peek .pk-h .pk-gx{height:40px} }
 @media (prefers-reduced-motion:reduce){ .pk-h .pk-gx svg{transition:none} }
 
@@ -2692,10 +2692,10 @@ body.pk-instant .peek,body.pk-instant .pk-rz{transition:none!important}
 .dt-top{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-8)}
 .dt-top .dt-r{display:flex;align-items:center;gap:var(--spacing-4)}
 .dt-top .pk-gx{display:inline-flex;align-items:center;gap:var(--spacing-3);height:36px;padding:0 var(--spacing-6) 0 var(--spacing-6);border-radius:var(--radius-sm);background:#1B1C20;color:var(--static-white);font-size:var(--text-14);font-weight:var(--font-bold);letter-spacing:var(--tracking-tight);white-space:nowrap;cursor:pointer;transition:background .15s}
-.dt-top .pk-gx svg{width:16px;height:16px;color:#9DBBFF;transition:transform .5s cubic-bezier(.22,.9,.25,1)}
+.dt-top .pk-gx svg{width:16px;height:16px;color:var(--color-blue-400);transition:transform .5s cubic-bezier(.22,.9,.25,1)}
 .dt-top .pk-gx:hover{background:#2C2D33}
 .dt-top .pk-gx:hover svg{transform:rotate(60deg)}
-.dt-top .pk-gx:focus-visible{outline:var(--border-2) solid #9DBBFF;outline-offset:2px}
+.dt-top .pk-gx:focus-visible{outline:var(--border-2) solid var(--color-blue-400);outline-offset:2px}
 
 
 /* 108차: 스킬 태그 — 정보 패널은 조금 크게, 콘텐츠 상세는 그 큰 버전(.sk-tag.lg, 누르면 스킬 상세) */
@@ -2810,10 +2810,10 @@ button.sk-tag.lg{border:0;font-family:inherit;cursor:pointer}
 .msa-ct svg{flex:none;width:24px;height:24px}
 .msa-ct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .msa-hd .msa-gx{display:inline-flex;align-items:center;gap:var(--spacing-3);height:36px;padding:0 var(--spacing-6) 0 var(--spacing-6);border-radius:var(--radius-sm);background:#1B1C20;color:var(--static-white);font-size:var(--text-14);font-weight:var(--font-bold);letter-spacing:var(--tracking-tight);white-space:nowrap;cursor:pointer;transition:background .15s}
-.msa-hd .msa-gx svg{width:16px;height:16px;color:#9DBBFF;transition:transform .5s cubic-bezier(.22,.9,.25,1)}
+.msa-hd .msa-gx svg{width:16px;height:16px;color:var(--color-blue-400);transition:transform .5s cubic-bezier(.22,.9,.25,1)}
 .msa-hd .msa-gx:hover{background:#2C2D33}
 .msa-hd .msa-gx:hover svg{transform:rotate(60deg)}
-.msa-hd .msa-gx:focus-visible{outline:var(--border-2) solid #9DBBFF;outline-offset:2px}
+.msa-hd .msa-gx:focus-visible{outline:var(--border-2) solid var(--color-blue-400);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){ .msa-hd .msa-gx svg{transition:none} }
 @media (max-width:767px){ .msa-hd{gap:var(--spacing-6);margin-top:var(--spacing-16)} .msa-hr{margin-left:0} .msa-hd .msa-gx,.msa-hd .msa-lk{height:40px} .msa-hs{margin-top:var(--spacing-16)} }   /* 커리어를 고르면 필터 아래 커리어 제목 줄(사용자 지정 2026-12-04) */
 .msa-of i{margin:0 var(--spacing-2) 0 0;font-style:normal}   /* 빗금 양옆 4 = 앞은 줄 간격(gap 4)만 */
@@ -6001,11 +6001,11 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
 /* 2026-12-07(사용자 지정 — 추가 제안): 마이클래스 이름 옆 「나의 갤럭시」 버튼 = 프로필 사진 오른쪽 아래(이름 바로 왼쪽)에 붙인 32 동그라미(갤럭시 버튼과 같은 남색 + 하늘색 아이콘 18, 바깥 흰 테 3).
    이름 줄 오른쪽은 기본 정보 · 구매내역 · 설정 아이콘이 겹쳐 떠 있어 이름 뒤에는 자리가 없음 */
 .prof-avw{position:relative;flex:none;display:inline-flex}
-.prof-avw .prof-gx{position:absolute;right:-4px;bottom:-2px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#0C1030;box-shadow:0 0 0 3px var(--bg-surface),inset 0 0 0 1px rgba(157,187,255,.22);color:#9DBBFF;transition:box-shadow .2s}
+.prof-avw .prof-gx{position:absolute;right:-4px;bottom:-2px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#0C1030;box-shadow:0 0 0 3px var(--bg-surface),inset 0 0 0 1px rgba(157,187,255,.22);color:var(--color-blue-400);transition:box-shadow .2s}
 .prof-avw .prof-gx svg{width:16px;height:16px;transition:transform .5s cubic-bezier(.22,.9,.25,1)}
 .prof-avw .prof-gx:hover{box-shadow:0 0 0 3px var(--bg-surface),inset 0 0 0 1px rgba(157,187,255,.55)}
 .prof-avw .prof-gx:hover svg{transform:rotate(60deg)}
-.prof-avw .prof-gx:focus-visible{outline:var(--border-2) solid #9DBBFF;outline-offset:2px}
+.prof-avw .prof-gx:focus-visible{outline:var(--border-2) solid var(--color-blue-400);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){ .prof-avw .prof-gx svg{transition:none} }
 #dash .prof-avw .prof-gx{width:28px;height:28px;right:-6px;bottom:-4px}
 #dash .prof-avw .prof-gx svg{width:16px;height:16px}
@@ -7265,10 +7265,15 @@ body.cnfs-on{overflow:hidden}
     box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.5),0 0 0 .5px rgba(0,0,0,.06),var(--shadow-lg);-webkit-tap-highlight-color:transparent;transition:transform .2s}
   body:not(.gx-pk) .peek .pk-h :is(.pk-nav,.pk-gx):active{transform:scale(.92)}
   body:not(.gx-pk) .peek .pk-h :is(.pk-nav,.pk-gx) svg{width:20px;height:20px;color:inherit}
-  body:not(.gx-pk) .peek .pk-h .pk-gx::before,body:not(.gx-pk) .peek .pk-h .pk-gx::after{display:none}
   body:not(.gx-pk) .peek .pk-h .pk-gx span{display:none}
   body:not(.gx-pk) .peek .pk-h .pk-gx:hover svg{transform:none}
   [data-theme='dark'] body:not(.gx-pk) .peek .pk-h :is(.pk-nav,.pk-gx){color:rgba(247,247,248,.75);background:rgba(27,28,30,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 16px 32px -4px rgba(0,0,0,.5)}
+  /* 같은 날 사용자 지정 「정보 패널 안 스킬갤럭시 바로 이동 버튼 = 기존 군청색 기준 스타일 — 지금은 그냥 아이콘으로 단순화됨」: 왼쪽 「갤럭시에서 보기」(.pk-gx)만 유리 대신
+     PC와 같은 별 공간(깊은 남색 #0C1030 + 왼쪽 푸른 빛 + 흐르는 작은 별 + 안쪽 테두리, 흰 아이콘) — 크기 · 모양은 닫기와 같은 44 동그라미, 내용 위에 떠 있어 그림자 lg. 닫기(.pk-nav)는 유리 그대로 */
+  body:not(.gx-pk) .peek .pk-h .pk-gx,[data-theme='dark'] body:not(.gx-pk) .peek .pk-h .pk-gx{color:#fff;background:#0C1030;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px rgba(157,187,255,.22),var(--shadow-lg)}
+  body:not(.gx-pk) .peek .pk-h .pk-gx:active{box-shadow:inset 0 0 0 1px rgba(157,187,255,.42),var(--shadow-lg)}
+  /* 같은 날 「갤럭시 아이콘도 흰색 아니고 기존의 컬러로 — HDS 기준 컬러」: 아이콘 = PC 갤럭시 버튼과 같은 옅은 파랑, HDS 눈금 --color-blue-400(#99C2FF, 전 #9DBBFF에 가장 가까움 — PC 버튼 아이콘 · 초점 테두리도 같이 이 토큰으로) */
+  body:not(.gx-pk) .peek .pk-h .pk-gx svg{color:var(--color-blue-400)}
 }
 /* 2026-12-16(사용자 지정 「콘텐츠 필터가 화면을 벗어나는 상황 발생, 방어해줘」): 모바일 · 태블릿 위쪽 바를 없애며 --top = 0이 되자 그 값을 높이로 쓰던 머리 줄이 0으로 접혀
    필터(#fnd) 「필터 ⌃」 줄이 화면 위로 넘쳤음 → 필터 머리(.fnd-h) · 지난 글로벌 메뉴 머리(.mn-h) 높이 = 56 고정(위 규칙에서 고침). 아래는 방어:
@@ -7289,12 +7294,15 @@ body.cnfs-on{overflow:hidden}
   .top .tcat>i.tcat-dd{margin-left:var(--spacing-1);transition:transform .2s}
   .top .tcat[aria-expanded="true"]>i.tcat-dd{transform:rotate(180deg)}
   .tcn{position:fixed;top:62px;left:var(--spacing-8);right:var(--spacing-8);z-index:31;display:grid;grid-template-columns:144px minmax(0,1fr);
-    max-height:min(440px,calc(100dvh - 62px - var(--tab) - var(--spacing-8)));border-radius:var(--radius-lg);overflow:hidden;
+    --tcn-max:min(440px,calc(100dvh - 62px - var(--tab) - var(--spacing-8)));max-height:var(--tcn-max);border-radius:var(--radius-lg);overflow:hidden;
     background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 var(--border-1) rgba(17,17,26,.08),var(--shadow-xl);animation:tcnIn .22s cubic-bezier(.22,.9,.25,1)}
   @keyframes tcnIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){ .tcn{animation:none} }
   .tcn-l,.tcn-r{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--spacing-2);scrollbar-width:none}
+  /* 같은 날 「모바일에서 좌측이든 우측이든 해당 사이즈를 벗어나면 스크롤이 좌우 각각 일어나게」: 판 높이(max-height)만 있으면 격자 줄이 내용만큼 커져(예 비즈니스 2뎁스 12줄 = 536) 판이 잘리기만 하고
+     두 열이 스크롤되지 않았음 → 두 열도 판과 같은 최대 높이(--tcn-max)를 가져 넘치는 쪽만 따로 스크롤 */
+  .tcn-l,.tcn-r{max-height:var(--tcn-max);-webkit-overflow-scrolling:touch}
   .tcn-l{background:rgba(17,17,26,.035)}
   .tcn-c,.tcn-s{display:flex;align-items:center;gap:var(--spacing-2);width:100%;min-height:44px;margin:0;padding:var(--spacing-2) var(--spacing-6);border:0;border-radius:var(--radius-sm);
     background:none;font:inherit;font-size:var(--fs-m);font-weight:var(--font-regular);line-height:1.4;letter-spacing:var(--tracking-tight);text-align:left;color:var(--typography-black-60);cursor:pointer;-webkit-tap-highlight-color:transparent}
