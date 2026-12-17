@@ -1364,6 +1364,8 @@ if (INAPP) document.body.classList.add('inapp');
    S.os = 'ios' | 'aos' — 스토어 결제 시트 · 패스키 OS 창 · 폰 틀 상태 표시줄이 갈림(틀 안에는 ?os=로 넘김) */
 const APP_PG = ['settings', 'profile', 'c', 'order', 'login'];
 S.app = INAPP; S.os = new URLSearchParams(location.search).get('os') === 'aos' ? 'aos' : 'ios'; S.osSim = ''; S.appDn = null; S.pk = 'not'; S.pkErr = ''; S.pkSim = ''; S.pwFrom = null;   // 2026-12-07: 앱 보안설정(#settings/security) · osSim = 'fail'이면 다음 스토어 · 패스키 창이 실패(다이렉트 네비 흉내)
+const VPF = !INAPP && new URLSearchParams(location.search).has('vp') && window.parent !== window;   // 2026-12-13: 해상도 미리보기 틀 안(?vp=1) — 다이렉트 네비는 바깥 것이 이 화면을 움직임(아래 「해상도 미리보기」)
+if (VPF) document.body.classList.add('vpf');
 S.panel = 'dash'; S.nf = '전체'; S.set = { remind: true, rec: true, point: true, mkt: false, daily: '30분', autoplay: true, caption: false, theme: '라이트', font: '보통', open: true, mailLearn: true, mailMb: true, mailMkt: false, quiet: true, qFrom: 21, qTo: 8, auto: (() => { try { return localStorage.getItem('hu-v5-autologin') === '1'; } catch (e) { return false; } })() };   // auto = 이 기기에서 자동 로그인(기기마다 따로 — 이 브라우저에 저장)
 const unread = () => NOTI.filter(n => !n.read).length;
 function openPanel(p) {   // 104차: 알림 · 설정은 옆 칸(목록을 밀어내는 패널) · 서랍을 쓰지 않고 화면으로 — 알림 = 가운데 알림 목록(#noti), 설정 = 회원정보(#profile, 계정 아래 설정 항목)
@@ -4697,7 +4699,7 @@ const EVP_KEY = 'hu-v5-evpop', evpDay = () => { const d = new Date(); return `${
 function evPop(page) {
   if (!['home', 'guest'].includes(page) || S.evSeen || document.querySelector('.evp-ov')) return;
   try { if (localStorage.getItem(EVP_KEY) === evpDay()) return; } catch (e) {}
-  S.evSeen = true; setTimeout(() => { if (['home', 'guest'].includes(current[0])) evPopOpen(); }, 400);
+  S.evSeen = true; setTimeout(() => { if (['home', 'guest'].includes(current[0]) && !document.body.classList.contains('vp-on')) evPopOpen(); }, 400);
 }
 /* 2026-12-04(사용자 지정): 여러 장 = A형 캐러셀 — 번호(1 / 3)는 이미지 위가 아니라 아래 줄 가운데, 좌우 버튼은 이미지 밖(팝업 양옆 어두운 막 위) 흰 화살표,
    팝업에 마우스를 올리면 버튼 뒤 반투명 검정 원이 나타남. 끌기(스와이프) · ← → 키 · 4초마다 저절로(마우스를 올리거나 직접 넘기면 멈춤). 한 장이면 번호 · 버튼 없음.
@@ -5800,6 +5802,7 @@ function tabInd(inn) {
 new MutationObserver(() => view.querySelectorAll('.bar-f>.pills:first-child:not(.hs), .cat2-in:not(.hs)').forEach(hsUp)).observe(view, { childList: true, subtree: true });
 /* 2026-12-07(사용자 지정): 모바일 아래 메뉴가 스크롤에 따라 작아지던 움직임(33차) 없앰 — 바닥에 붙은 고정 바 */
 function render() {
+  if (document.body.classList.contains('vp-on')) return;   // 해상도 미리보기 중 = 바깥은 그리지 않음(틀 안이 화면)
   const [p, ...rest] = location.hash.slice(1).split('/'), arg = rest.length ? decodeURIComponent(rest.join('/')) : '';
   /* V5 4차(사용자 지정 2026-12-04): 스킬 · 커리어 목록 · 상세(#skills · #careers)는 이전 버전 화면이라 V5에서 쓰지 않음 — 어디서 이 주소로 와도(남은 링크 · 갤럭시 등)
      화면을 바꾸지 않고, 보던 화면(없으면 홈) 그대로 두고 상세 대신 오른쪽 정보 패널(스킬 · 커리어)을 연다 */
@@ -6685,8 +6688,46 @@ const dnCopy = i => { const u = dnUrl(i), done = () => toast('링크를 복사�
 const dnOn = it => { const h = location.hash || '#guest', base = s => s.split('/')[0];
   if (it.h) return (it.h === '#login' ? h === '#login' : base(h) === base(it.h)) && (!it.test || it.test());
   return h === '#login/email' && !!S.lg && S.lg.step === it.s && (!it.test || it.test()); };
+/* 2026-12-13(사용자 지정): 해상도 미리보기 — 다이렉트 네비 [PC · TAB · MO] = 같은 페이지를 그 폭으로 다시 연 iframe(index.html?vp=1)을 회색 바탕 가운데에.
+   폭 = 앞서 정한 확인 폭(PC 1280 · 태블릿 세로 768 · 모바일 375 — docs/2026-12-08-hds-semantic-design.md), 높이 = 태블릿 세로 1024 · 모바일 812(앱 폰 틀 · 흉내 화면과 같음) · PC는 창 높이.
+   창보다 크면 비율로 줄여 한 화면에 다 보이게(배치는 그 폭 그대로). 다이렉트 네비 · ←/→ · 톤 · 다크는 바깥 것을 그대로 쓰고 틀 안 화면을 움직임.
+   고른 버튼을 다시 누르면 원래 창으로(틀 안에서 보던 화면 그대로). 고른 폭은 이 브라우저에 기억(새로 고침해도 그대로) */
+const VP = { pc: { w: 1280, h: 0, n: 'PC' }, tab: { w: 768, h: 1024, n: 'TAB' }, mo: { w: 375, h: 812, n: 'MO' } };
+let vpMode = '', vpPend = -1;
+const vpWin = () => { try { const w = document.querySelector('.vp-if')?.contentWindow; return w && typeof w.dnGo === 'function' ? w : null; } catch (e) { return null; } };
+function vpFit() {
+  const v = document.getElementById('vp'), m = VP[vpMode]; if (!v || !m) return;
+  const aw = innerWidth - 48, ah = innerHeight - 48 - 32;   // 바깥 여백 24 · 위 이름표 줄(20 + 간격 12)
+  const s = Math.min(1, aw / m.w, m.h ? ah / m.h : 1), h = m.h || Math.round(ah / s);
+  v.style.setProperty('--vpw', m.w + 'px'); v.style.setProperty('--vph', h + 'px'); v.style.setProperty('--vps', s.toFixed(4));
+  v.querySelector('.vp-lb').innerHTML = `<b>${m.n}</b><span class="num">${m.w} × ${h}</span>${s < 1 ? `<span class="num">${Math.round(s * 100)}%</span>` : ''}`;
+}
+addEventListener('resize', vpFit);
+const vpBtns = () => document.querySelectorAll('[data-vpm]').forEach(b => { const on = b.dataset.vpm === vpMode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+function vpSet(m) {
+  if (INAPP || VPF) return;
+  if (!VP[m] || m === vpMode) {   // 끔 → 틀 안에서 보던 화면을 원래 창에서 그대로
+    if (!vpMode) return;
+    const w = vpWin(), i = w ? w.dnNow() : -1, h = w ? w.location.hash : '';
+    document.getElementById('vp')?.remove(); document.body.classList.remove('vp-on'); vpMode = ''; vpPend = -1;
+    try { localStorage.setItem('hu-v5-vp', ''); } catch (e) {}
+    vpBtns();
+    if (i >= 0) dnGo(i); else if (h && h !== location.hash) location.hash = h; else render();
+    return;
+  }
+  const was = vpMode; vpMode = m;
+  try { localStorage.setItem('hu-v5-vp', m); } catch (e) {}
+  if (!was) {   // 켬 → 지금 화면(네비 항목이면 그 상태까지)을 틀 안에서 다시 엶. 폭만 바꿀 때는 틀 크기만 바꿈(틀 안 화면 · 상태 그대로)
+    const v = document.createElement('div'); v.id = 'vp'; v.className = 'vp';
+    v.innerHTML = `<div class="vp-lb" aria-live="polite"></div><div class="vp-bx"><div class="vp-fr"><iframe class="vp-if" title="해상도 미리보기" src="index.html?vp=1${dnCur >= 0 ? '&dn=' + DN_ID[dnCur] : ''}${location.hash}"></iframe></div></div>`;
+    document.body.appendChild(v); document.body.classList.add('vp-on');
+    dnClean(); view.innerHTML = ''; mountGalaxy(false);   // 바깥 화면은 비움(가려진 채 창 · 이벤트 팝업이 ←/→를 먹거나 갤럭시가 돌지 않게) — 끄면 다시 그림
+    v.querySelector('.vp-if').addEventListener('load', () => { const w = vpWin(); if (w && vpPend >= 0) { w.dnGo(vpPend); vpPend = -1; } dnSync(); });
+  }
+  vpFit(); vpBtns();
+}
 function dnList() {
-  const dn = document.getElementById('dn'); if (!dn) return;
+  const dn = document.getElementById('dn'); if (!dn) { if (VPF) try { parent.dnSync?.(); } catch (e) {} return; }   // 해상도 미리보기 틀 안: 바깥 네비 표시를 맞춤
   dn.querySelectorAll('[data-dng]').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.dng === dnG)));
   const chip = i => { const it = DNI[i]; return `<span class="dn-it${i === dnCur ? ' on' : ''}"><button type="button" data-dni="${i}"${i === dnCur ? ' aria-current="true"' : ''}${it.sn ? ` title="${it.n}" aria-label="${it.n}"` : ''}><span class="dn-k">${it.k + 1}</span><span class="dn-nm">${it.sn || it.n}</span></button><button type="button" class="dn-cp" data-dncp="${i}" aria-label="${it.n} 링크 복사" title="링크 복사">${ic(GL.link, 16)}</button></span>`; };
   const ids = DNI.map((it, i) => it.gi === dnG ? i : -1).filter(i => i >= 0), ll0 = dn.querySelector('.dn-l'), rowed = ids.length && DNI[ids[0]].sec;
@@ -6698,15 +6739,23 @@ function dnList() {
   const gl = dn.querySelector('.dn-g'), gs = gl.querySelector('[aria-selected="true"]'); if (gs && gl.scrollWidth > gl.clientWidth) gl.scrollLeft = Math.max(0, gs.offsetLeft - (gl.clientWidth - gs.offsetWidth) / 2);   // 2026-12-07: 모바일 묶음 줄 = 가로 스크롤, 고른 묶음을 가운데로
   const ll = dn.querySelector('.dn-l'), lo = ll.querySelector('.on'); if (ll.scrollHeight > ll.clientHeight) { if (!lo) ll.scrollTop = 0; else if (lo.offsetTop < ll.scrollTop || lo.offsetTop + lo.offsetHeight > ll.scrollTop + ll.clientHeight) ll.scrollTop = Math.max(0, lo.offsetTop - 6); }   // 모바일 목록 = 세로 스크롤, 고른 항목이 보이게
 }
+const dnCurFix = () => { if (!(dnCur >= 0 && (dnOn(DNI[dnCur]) || (dnCur === dnLast && Date.now() - dnAt < 3000)))) dnCur = DNI.findIndex(dnOn); };   // 2026-12-06: 막 고른 씬은 3초 동안 그대로(모달 씬은 화면이 그려진 뒤 창이 늦게 떠서 그 사이 다른 씬으로 바뀌어 ←/→가 모달 씬을 건너뛰던 것)
+window.dnNow = () => { dnCurFix(); return dnCur; };   // 해상도 미리보기: 바깥 네비가 틀 안의 지금 항목을 읽음
+const vpPull = () => { const c = vpWin()?.dnNow(); if (typeof c === 'number') dnCur = c; };   // 해상도 미리보기 중 = 틀 안의 지금 항목을 바깥 네비로(틀 안에서 창이 뜨는 등 바깥이 모르게 바뀌어도)
 function dnSync() {   // 지금 화면에 맞는 항목을 표시(눌러 연 항목이 아직 맞으면 그대로)
-  if (!(dnCur >= 0 && (dnOn(DNI[dnCur]) || (dnCur === dnLast && Date.now() - dnAt < 3000)))) dnCur = DNI.findIndex(dnOn);   // 2026-12-06: 막 고른 씬은 3초 동안 그대로(모달 씬은 화면이 그려진 뒤 창이 늦게 떠서 그 사이 다른 씬으로 바뀌어 ←/→가 모달 씬을 건너뛰던 것)
+  if (vpMode) vpPull(); else dnCurFix();   // 해상도 미리보기 중 = 틀 안 화면 기준
   if (dnCur >= 0 && !document.getElementById('dn')?.matches(':hover')) dnG = DNI[dnCur].gi;
   dnList();
 }
-function dnGo(i) {
-  const it = DNI[i]; if (!it) return; dnCur = dnLast = i; S.appDn = DN_ID[i]; dnG = it.gi; dnAt = Date.now(); S.app = INAPP; S.osSim = '';   // 2026-12-16: 앱 화면(폰 틀)은 그 항목 prep이 켬 — 콘텐츠 상세 · 로그인이 앱 화면이 된 뒤로 웹 항목이 틀에 남지 않게
-  document.querySelectorAll('.flt-ov').forEach(o => { const x = o.querySelector('[data-nfback], .flt-x, [data-lggno], [data-crxno], [data-lvxno]'); if (x) x.click(); else o.remove(); });   // 열린 창은 닫고
+function dnClean() {   // 열린 창은 닫고(2026-12-13: 홈 이벤트 팝업도 — 전에는 다른 화면으로 가도 남아 있었음)
+  document.querySelectorAll('.flt-ov, .evp-ov').forEach(o => { const x = o.querySelector('[data-nfback], .flt-x, [data-lggno], [data-crxno], [data-lvxno], [data-evx]'); if (x) x.click(); else o.remove(); });
   document.body.classList.remove('flt-lock'); clearInterval(RS_T); closeFinder();
+}
+function dnGo(i) {
+  const it = DNI[i]; if (!it) return;
+  if (vpMode) { dnCur = dnLast = i; dnG = it.gi; dnAt = Date.now(); const w = vpWin(); if (w) w.dnGo(i); else vpPend = i; return dnList(); }   // 해상도 미리보기 중 = 틀 안 화면을 엶(틀이 아직 안 떴으면 뜬 뒤에)
+  dnCur = dnLast = i; S.appDn = DN_ID[i]; dnG = it.gi; dnAt = Date.now(); S.app = INAPP; S.osSim = '';   // 2026-12-16: 앱 화면(폰 틀)은 그 항목 prep이 켬 — 콘텐츠 상세 · 로그인이 앱 화면이 된 뒤로 웹 항목이 틀에 남지 않게
+  dnClean();
   if (it.h) { if (it.prep) it.prep(); if (location.hash === it.h) render(); else location.hash = it.h; return dnList(); }
   const L = lgFresh(); L.rsFrom = 'pw'; if (it.prep) it.prep(L); L.step = it.s; S.lg = L;
   const run = () => { if (it.after && S.lg === L) it.after(); dnSync(); };
@@ -6717,21 +6766,29 @@ function dnGo(i) {
 /* 2026-12-09(사용자 지정): 키보드 ←/→ = 다이렉트 네비 순서대로 이전 · 다음 화면 — 네비가 닫혀(사라져) 있어도 같게(전에는 네비가 열려 있고 마우스가 그 위에 있을 때만).
    그대로 두는 것: 입력칸 · 선택 상자에서 누를 때, ⌘ · Ctrl · Alt · Shift와 함께 누를 때, 갤럭시 이용 안내(gxIntro)의 ←/→, ←/→를 먼저 쓰는 부품(이벤트 팝업 넘기기 · 인증번호 칸 등 — preventDefault한 것).
    정보 패널 넘기기는 ↑/↓. 앱 폰 틀(iframe) 안에서 누르면 바깥 페이지 네비로 넘김. 지금 화면이 네비 항목이 아니면 마지막으로 연 항목에서 이어 감 */
-const dnStep = d => { const c = dnCur >= 0 ? dnCur : dnLast; dnGo(Math.min(DNI.length - 1, Math.max(0, c + d))); };
-if (!INAPP) window.dnStep = dnStep;
+const dnStep = d => { if (vpMode) vpPull(); const c = dnCur >= 0 ? dnCur : dnLast; dnGo(Math.min(DNI.length - 1, Math.max(0, c + d))); };
+if (!INAPP) window.dnStep = VPF ? d => parent.dnStep(d) : dnStep;   // 해상도 미리보기 틀 안 = 바깥 네비 순서로(바깥이 틀 안 화면을 엶)
 const dnArrow = e => {
   if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.isComposing) return false;
   if (e.target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])') || document.getElementById('gxIntro')) return false;
-  const d = e.key === 'ArrowLeft' ? -1 : 1, top = INAPP ? window.parent : window;
+  const d = e.key === 'ArrowLeft' ? -1 : 1, top = INAPP || VPF ? window.parent : window;
   if (typeof top.dnStep !== 'function') return false;
   e.preventDefault(); top.dnStep(d); return true;
 };
-if (INAPP) addEventListener('keydown', dnArrow);
+if (INAPP || VPF) addEventListener('keydown', dnArrow);
+/* 해상도 미리보기 틀 안: 마우스 위치를 바깥으로 넘겨 아래 끝 80px에서 바깥 다이렉트 네비가 열리고 닫히게(틀 안에서는 바깥이 마우스를 못 봄) · 바로 가기 열기 버튼도 바깥 네비를 엶 */
+if (VPF) {
+  addEventListener('mousemove', e => { try { const r = frameElement.getBoundingClientRect(), k = r.width / innerWidth; parent.document.documentElement.dispatchEvent(new parent.MouseEvent('mousemove', { bubbles: true, clientX: r.left + e.clientX * k, clientY: r.top + e.clientY * k })); } catch (err) {} });
+  document.addEventListener('click', e => { if (!e.target.closest('[data-dnopen]')) return; e.preventDefault(); try { parent.dnShow?.(); } catch (err) {} });
+  const hashUp = () => { try { if (parent.location.hash !== location.hash) parent.history.replaceState(null, '', parent.location.pathname + parent.location.search + location.hash); } catch (e) {} };   // 바깥 주소창도 틀 안 화면 주소로(새로고침 · 주소 복사 때 같은 화면)
+  addEventListener('hashchange', hashUp); hashUp();
+}
 (function dnInit() {
-  if (INAPP) return;   // 앱 폰 틀 안에는 다이렉트 네비 없음(바깥에서만)
+  if (INAPP || VPF) return;   // 앱 폰 틀 · 해상도 미리보기 틀 안에는 다이렉트 네비 없음(바깥에서만)
   const dn = document.createElement('div'); dn.id = 'dn'; dn.className = 'dn'; dn.setAttribute('role', 'navigation'); dn.setAttribute('aria-label', '바로 가기');
   dn.innerHTML = `<div class="dn-h"><button type="button" class="dn-ar" data-dnstep="-1" aria-label="이전 화면">${I.left}</button><button type="button" class="dn-ar" data-dnstep="1" aria-label="다음 화면">${I.right}</button><span class="dn-n" aria-live="polite"></span>
     <div class="dn-g" role="tablist" aria-label="화면 묶음">${DN.map(([g], i) => `<button type="button" role="tab" data-dng="${i}">${g}</button>`).join('')}</div>
+    <div class="dn-vp" role="group" aria-label="해상도 미리보기">${Object.entries(VP).map(([k, v]) => `<button type="button" data-vpm="${k}" aria-pressed="false" title="${v.n} ${v.w}${v.h ? ' × ' + v.h : ''} — 다시 누르면 원래 창" aria-label="${v.n} ${v.w} 폭으로 보기">${v.n}</button>`).join('')}</div>
     <div class="tool-ac" role="group" aria-label="사이트 톤 바꾸기"><button data-accent="base" title="기본" aria-label="기본 톤"></button><button data-accent="red" title="레드" aria-label="레드 톤"></button><button data-accent="blue" title="블루" aria-label="블루 톤"></button><button data-accent="violet" title="보라" aria-label="보라 톤"></button></div><button type="button" class="dn-thm" data-dnthm aria-label="다크 모드로 보기" title="라이트 ↔ 다크"></button>
     <button type="button" class="dn-x" data-dnx aria-label="바로 가기 닫기">${I.x}</button></div>
     <div class="dn-l" role="group" aria-label="화면"></div>`;
@@ -6741,6 +6798,7 @@ if (INAPP) addEventListener('keydown', dnArrow);
   const shown = () => dn.classList.contains('show');
   const show = on => { dn.classList.toggle('show', on); tab.setAttribute('aria-expanded', String(on)); document.querySelectorAll('[data-dnopen]').forEach(b => b.setAttribute('aria-expanded', String(on))); if (on) dnSync(); };
   tab.onclick = () => { if (shown()) armed = false; show(!shown()); };
+  window.dnShow = () => tab.onclick();   // 해상도 미리보기 틀 안의 바로 가기 열기 버튼
   document.addEventListener('click', e => { if (!e.target.closest('[data-dnopen]')) return; e.preventDefault(); if (shown()) armed = false; show(!shown()); });   // 2026-12-07: 모바일 아래 메뉴 오른쪽 구석 아이콘(renderChrome이 다시 그려도 되게 위임)
   const MO = () => innerWidth <= 767;
   /* 2026-12-09(사용자 지정): 모바일 테스트 — 화면 왼쪽 1/3의 빈 곳을 누르면 이전 화면, 오른쪽 1/3 = 다음 화면(다이렉트 네비 순서 · 키보드 ←/→와 같음), 가운데 1/3은 그대로.
@@ -6804,9 +6862,10 @@ if (INAPP) addEventListener('keydown', dnArrow);
   addEventListener('contextmenu', e => { if (MO() && e.target instanceof Element && e.target.closest('#bnav')) e.preventDefault(); }, true);   // 모바일: 바깥을 누르면 닫힘(PC에서 마우스가 벗어나면 닫히는 것과 같은 역할)
   dn.onclick = e => {
     const cp = e.target.closest('[data-dncp]'); if (cp) return dnCopy(+cp.dataset.dncp);
+    const vb = e.target.closest('[data-vpm]'); if (vb) return vpSet(vb.dataset.vpm);
     const b = e.target.closest('[data-dni]'); if (b) return dnGo(+b.dataset.dni);
     const g = e.target.closest('[data-dng]'); if (g) { dnG = +g.dataset.dng; return dnList(); }
-    const st = e.target.closest('[data-dnstep]'); if (st) return dnGo(Math.min(DNI.length - 1, Math.max(0, dnCur + +st.dataset.dnstep)));
+    const st = e.target.closest('[data-dnstep]'); if (st) { if (vpMode) vpPull(); return dnGo(Math.min(DNI.length - 1, Math.max(0, dnCur + +st.dataset.dnstep))); }
     if (e.target.closest('[data-dnx]')) { armed = false; show(false); }
   };
   // 아래 끝 80px 안으로 들어오면 바로 열림(2026-12-03 사용자 지정 — 기다림 0.5초 없앰 · 구역 24 → 80px) · 열린 뒤 막대를 벗어나면 0.7초 뒤 닫힘
@@ -6856,6 +6915,7 @@ function appHost(page, arg) {
 addEventListener('hashchange', render);
 /* 처음 불러올 때는 전환 없이 제자리에(body.boot) — 첫 화면이 그려진 다음 프레임부터 보이고 전환을 켠다(render 전에 걸어 두어 오류가 나도 화면은 보이게) */
 { const unboot = () => document.body.classList.remove('boot'); requestAnimationFrame(() => requestAnimationFrame(unboot)); setTimeout(unboot, 400); }   // 화면 그리기 신호가 멈춘 환경(가려진 탭 등)에서도 늦어도 0.4초 뒤엔 보이게
+if (!INAPP && !VPF && innerWidth > 767) { let m = ''; try { m = localStorage.getItem('hu-v5-vp') || ''; } catch (e) {} if (VP[m]) vpSet(m); }   // 해상도 미리보기: 지난번 고른 폭으로 다시(모바일 창에서는 안 켬) — 첫 render 전에(바깥은 그리지 않음)
 render();
 { const u = new URL(location.href), q = u.searchParams.get('dn'), i = q ? DN_ID.indexOf(q) : -1; if (q) { u.searchParams.delete('dn'); history.replaceState(null, '', u.pathname + u.search + u.hash); } if (i >= 0) setTimeout(() => dnGo(i), 0); }   // 다이렉트 네비 링크(?dn=) → 그 항목을 바로 엶(앱 폰 틀 안의 ?inapp은 남김)
 /* 101차: 목록(.main) 스크롤바 너비 → --sbw. 정보 패널 오른쪽 여백 = 12px + 스크롤바(스크롤바와 패널 사이가 위 · 아래 여백 12px과 같게) */
