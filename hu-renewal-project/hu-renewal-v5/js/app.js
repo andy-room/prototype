@@ -3206,10 +3206,10 @@ const LG_SNS = [
   ['naver', '네이버', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14.6 12.5 9.2 4.8H4.8v14.4h4.6v-7.7l5.4 7.7h4.4V4.8h-4.6z"/></svg>'],
   ['apple', '애플', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 12.6c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.1 0 1.6-.7 2.9-.7 1.4 0 1.8.7 3 .7 1.2 0 2-1.1 2.7-2.2.9-1.2 1.2-2.4 1.2-2.5 0 0-2.4-.9-2.5-3.6zM14.2 5.9c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.2z"/></svg>'],
   ['google', '구글', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.7 19.8 8.1 22 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1C2.4 8.8 2 10.4 2 12s.4 3.2 1.1 4.6z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 3 14.7 2 12 2 8.1 2 4.7 4.2 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>']];
-const LG_MEMBERS = ['kim.hunet@example.com', 'hana.lee@example.com', 'hunet1234', 'hunet5678'];
+const LG_MEMBERS = ['kim.hunet@example.com', 'hana.lee@example.com', 'hunet1234', 'hunet5678', 'hunet9012'];
 /* 휴넷 아이디 전환(「HU 회원 전환 플로우」 5402362238) 동작 메모(화면에는 안 보임): 기존 아이디 → 이름 · 가입할 때 등록한 이메일.
-   hunet5678의 이메일은 이미 HU 계정이 있어 쓸 수 없음(used — 정책 T-07), 표에 없는 아이디는 hunet1234 값을 씀 */
-const LG_LEGACY = { hunet1234: { name: '김휴넷', mail: 'kimhunet90@example.com' }, hunet5678: { name: '이하나', mail: 'hana.lee@example.com', used: true } };
+   hunet5678의 이메일은 이미 HU 계정이 있어 쓸 수 없음(used — 정책 T-07), hunet9012는 등록한 이메일이 없음(2026-12-17 — 새 이메일 입력 칸만), 표에 없는 아이디는 hunet1234 값을 씀 */
+const LG_LEGACY = { hunet1234: { name: '김휴넷', mail: 'kimhunet90@example.com' }, hunet5678: { name: '이하나', mail: 'hana.lee@example.com', used: true }, hunet9012: { name: '박지윤', mail: '' } };
 const LG_AGREE = [['req', '휴넷 유니버시티 이용약관'], ['req', '개인정보 수집 · 이용 동의'], ['req', '만 14세 이상이에요'], ['opt', '마케팅 정보 수신 동의(이메일)']];   // 2026-12-15(기획 댓글): HU는 문자 발송 채널이 없어 「문자」 뺌 — 가입 · SNS 가입 · 전환 약관 공통
 /* 약관 보기(동의 단계 항목 오른쪽 ›): 필터 창과 같은 틀(.flt-ov · .flt — PC 가운데 창, 모바일 아래에서 올라오는 시트) + 약관 본문(더미 문구).
    아래 [동의하기] = 그 항목을 체크하고 닫음(이미 체크했으면 [확인]). 닫기 · 바깥 · Esc는 체크를 바꾸지 않음. 문서가 없는 '만 14세 이상'에는 › 없음 */
@@ -3570,7 +3570,8 @@ function lgNext() {
   if (L.step === 'sns') { NAME = L.nick || NAME; const mk = L.agree[LG_MKT]; lgDone('', L.sns, true); if (mk) mktDone(true); return; }   // 마케팅 동의 = 처리 결과 고지(정보통신망법 §50⑧)
   if (L.conv && L.cv) {   // 전환 마무리: 고른 이메일이 로그인 아이디가 됨 · 닉네임은 자동 생성(정책 — 화면엔 안 보임) → 전환 완료 화면
     const nb = document.getElementById('lgNext'); if (nb) { nb.disabled = true; nb.setAttribute('aria-busy', 'true'); nb.textContent = '전환하는 중…'; }
-    return setTimeout(() => { if (S.lg !== L || L.step !== 'agree') return; const m = L.cv.ok.toLowerCase(); if (!LG_MEMBERS.includes(m)) LG_MEMBERS.push(m); L.email = L.cv.ok; L.nick = lgNickGen(); L.step = 'cvdone'; lgDraw(); if (L.agree[LG_MKT]) mktDone(true); }, 600);   // 전환 약관에서 마케팅 동의 = 전환 완료 화면에서 처리 결과 고지
+    return setTimeout(() => { if (S.lg !== L || L.step !== 'agree') return; if (L.cv.rej) { if (nb) { nb.removeAttribute('aria-busy'); nb.textContent = '동의하고 전환하기'; nb.disabled = !lgCan(); } return cvRej(L.cv.rej); }   // 2026-12-17: 서버가 거절 = 안내 창(동작 메모: L.cv.rej = 'used' 이미 다른 계정이 쓰는 이메일 · 'exp' 이메일 인증 시간 지남 — 다이렉트 네비로만 재현)
+      const m = L.cv.ok.toLowerCase(); if (!LG_MEMBERS.includes(m)) LG_MEMBERS.push(m); L.email = L.cv.ok; L.nick = lgNickGen(); L.step = 'cvdone'; lgDraw(); if (L.agree[LG_MKT]) mktDone(true); }, 600);   // 전환 약관에서 마케팅 동의 = 전환 완료 화면에서 처리 결과 고지
   }
   NAME = L.nick || NAME; const mk = L.agree[LG_MKT]; lgDone('', '이메일', true); if (mk) mktDone(true);   // 가입 때 마케팅 정보 수신에 동의 = 온보딩에서 처리 결과 고지(토스트 + 알림함, §50⑧)
 }
@@ -3614,7 +3615,7 @@ function rsStart() { const L = S.lg; L.rsFrom = L.step; L.rs = rsFreshR(L); L.fd
 function fdStart(o) { const L = S.lg; L.rsFrom = L.step; L.rs = rsFreshR(L); L.fd = Object.assign(fdFresh(), o); L.step = 'fd'; lgDraw(); }   // 휴넷 계정 찾기 탭으로 바로(이메일 또는 휴넷 아이디 단계 · 기존 아이디 비밀번호 단계에서)
 // 휴넷 아이디 전환 — 이름 가림(정책: 2자 김* · 3자 김*래 · 4자 이상 남**수), 로그인할 이메일(가입 이메일 기본 · 쓸 수 없으면 다른 이메일)
 const cvMask = n => n.length <= 2 ? n[0] + '*'.repeat(Math.max(1, n.length - 1)) : n.length === 3 ? n[0] + '*' + n[2] : n[0] + '*'.repeat(n.length - 2) + n[n.length - 1];
-function cvInit(L) { const id = L.email.trim(), a = LG_LEGACY[id.toLowerCase()] || LG_LEGACY.hunet1234, avail = !a.used; L.cv = { id, name: a.name, mail: a.mail, avail, pick: avail ? 'old' : 'new', email: '', sent: '', ok: '', code: '', tries: 0, exp: 0, cool: 0 }; L.rs = rsFreshR(L); }
+function cvInit(L) { const id = L.email.trim(), a = LG_LEGACY[id.toLowerCase()] || LG_LEGACY.hunet1234, avail = !!a.mail && !a.used; L.cv = { id, name: a.name, mail: a.mail, none: !a.mail, avail, pick: avail ? 'old' : 'new', email: '', sent: '', ok: '', code: '', tries: 0, exp: 0, cool: 0 }; L.rs = rsFreshR(L); }
 function cvStart() { const L = S.lg; L.conv = true; cvInit(L); L.step = 'cv1'; lgDraw(); }
 const rsGo = () => { const L = S.lg; return L.step === 'cv1' && L.cv.pick === 'old' ? '다음' : L.step === 'rs3' && !(L.rs && L.rs.c) ? '다음' : RS_STEP[L.step].go; };   // 재설정 ③: 새 비밀번호 칸 = [다음] · 확인 칸 = [재설정 완료]   // 전환 ①: 가입 이메일 = [다음](인증 없음) · 다른 이메일 = [인증번호 받기]
 const cvMail = () => { const C = S.lg.cv; return C.pick === 'old' ? C.mail : C.email.trim(); };
@@ -3644,7 +3645,8 @@ function rsDraw(el, focus) {
     rs2: () => otp(R.email, 'rs1', true),
     verify: () => otp(L.email, 'email', false),
     rs3: () => pwBody('새 비밀번호', true),
-    cv1: () => `<div class="cv-opts" role="radiogroup" aria-label="로그인할 이메일">
+    cv1: () => C.none ? `<div class="lg-fs"><div class="lg-f cur lg-id"><small id="cvLab">이메일</small><div class="lg-nrow"><input data-cv="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-labelledby="cvLab" aria-describedby="rsErr" placeholder="이메일을 입력해 주세요" value="${esc(C.email)}"><button type="button" class="lg-clr" data-lgclr aria-label="이메일 지우기" ${C.email ? '' : 'hidden'}>${LG_CLR}</button></div><span class="lg-err" id="rsErr" role="alert" hidden>올바른 이메일 형식이 아니에요</span></div></div>`   // 2026-12-17: 등록한 이메일이 없는 회원 = 고르기 카드 없이 새 이메일 칸 하나 → [인증번호 받기] → 인증(다른 이메일 쓰기와 같은 흐름)
+      : `<div class="cv-opts" role="radiogroup" aria-label="로그인할 이메일">
         ${cvOpt('old', C.pick === 'old', !C.avail, `<span class="cv-ot"><b>${esc(C.mail)}</b><small>가입할 때 등록한 이메일</small></span>${C.avail ? '' : '<em class="cv-tag">사용 불가</em>'}`, C.avail ? '' : '<p class="cv-note">이 이메일로 이미 만든 계정이 있어요. 새 이메일을 입력해 주세요.</p>')}
         ${cvOpt('new', C.pick === 'new', false, '<span class="cv-ot"><b>다른 이메일 쓰기</b><small>인증번호로 확인해요</small></span>', C.pick === 'new' ? `<div class="lg-f cur lg-id cv-f"><div class="lg-nrow"><input data-cv="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-label="새 이메일" aria-describedby="rsErr" placeholder="이메일을 입력해 주세요" value="${esc(C.email)}"><button type="button" class="lg-clr" data-lgclr aria-label="이메일 지우기" ${C.email ? '' : 'hidden'}>${LG_CLR}</button></div><span class="lg-err" id="rsErr" role="alert" hidden>올바른 이메일 형식이 아니에요</span></div>` : '')}</div>`,
     cv2: () => otp(C.sent, 'cv1', false),
@@ -3667,7 +3669,7 @@ function rsDraw(el, focus) {
     else { const sms = F.via === 'tel'; t = `임시 비밀번호를<br>${sms ? '문자' : '이메일'}로 보냈어요`; d = `${sms ? '문자를' : '메일을'} 확인해 임시 비밀번호로 로그인해 주세요`; }
   }
   if ((L.step === 'rs3' || L.step === 'cv3') && R.c) { t = L.step === 'rs3' ? '새 비밀번호를 한 번 더<br>입력해 주세요' : '비밀번호를 한 번 더<br>입력해 주세요'; d = ''; }   // 확인 칸 단계
-  if (L.step === 'cv1') { t = `${esc(cvMask(C.name))}님, 이제부터는<br>이메일로 로그인해요`; d = '휴넷 아이디 대신 로그인할 때 쓸 이메일을 골라 주세요'; }
+  if (L.step === 'cv1') { t = `${esc(cvMask(C.name))}님, 이제부터는<br>이메일로 로그인해요`; d = C.none ? '가입할 때 등록한 이메일이 없어서 로그인할 때 쓸 이메일을 인증해야 해요' : '휴넷 아이디 대신 로그인할 때 쓸 이메일을 골라 주세요'; }
   const tabs = st.tab ? `<div class="rs-tabs" role="tablist" aria-label="계정 찾기">${[['rs1', '비밀번호 재설정'], ['fd', '휴넷 계정 찾기']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${st.tab === k}" data-rstab="${k}">${n}</button>`).join('')}</div>` : '';
   el.innerHTML = `${L.step === 'cvdone' ? '' : `<button type="button" class="lg-back" data-lgback aria-label="이전 단계">${I.left}</button>`}${tabs}${st.cv ? cvStep(st.cv) : ''}
     <h1>${t}</h1>${d ? `<p class="lg-desc">${d}</p>` : ''}${body}
@@ -3850,6 +3852,27 @@ function cvExit() {   // HU 회원 전환 플로우 T-28 — 전환 첫 화면�
   o.onclick = e => { if (e.target === o) close(false); };
   o.querySelector('[data-nfback]').onclick = () => close(false);
   o.querySelector('[data-cvout]').onclick = () => close(true);
+  document.addEventListener('keydown', key);
+  requestAnimationFrame(() => o.querySelector('[data-nfback]').focus());
+}
+/* 2026-12-17: 전환 ③ [동의하고 전환하기]를 서버가 거절했을 때 — 확인 창 하나(버튼 하나) → 전환 ① 이메일 단계로 돌아감(비밀번호는 다시 만듦)
+   used = 그사이 다른 사람이 그 이메일로 가입 → 그 이메일은 쓸 수 없게(가입 이메일이었으면 카드가 「사용 불가」) · 새 이메일 칸을 비워 둠
+   exp = 이메일 인증 시간이 지남 → 입력한 이메일은 그대로, 인증번호를 다시 받음(가입 이메일이면 인증 없이 바로 비밀번호) */
+const CV_REJ = { used: ['이미 다른 계정에서 쓰는 이메일이에요', '전환하는 사이에 이 이메일로 만든 계정이 생겼어요. 다른 이메일로 다시 진행해 주세요.', '다른 이메일 입력하기'], exp: ['이메일 인증 시간이 지났어요', '인증한 뒤 시간이 오래 지나 다시 확인이 필요해요. 인증번호를 다시 받아 주세요.', '다시 인증하기'] };
+function cvRej(k) {
+  const [h, d, b] = CV_REJ[k], o = document.createElement('div'); o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt rs-nf" role="alertdialog" aria-modal="true" aria-labelledby="cvRjT" aria-describedby="cvRjD" data-cvrj="${k}">
+    <div class="rs-nf-b"><h2 id="cvRjT">${h}</h2><p id="cvRjD">${d}</p></div>
+    <footer class="flt-f"><button type="button" class="btn ink" data-nfback>${b}</button></footer></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock');
+  const key = e => { if (e.key === 'Escape') close(); };
+  const close = () => {
+    o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key);
+    const L = S.lg, C = L.cv; if (!C) return; const m = (C.ok || '').toLowerCase();
+    if (k === 'used') { if (C.pick === 'old') C.avail = false; C.pick = 'new'; C.email = ''; C.dup = m; }
+    C.rej = ''; C.ok = ''; C.sent = ''; L.rs.np = L.rs.np2 = ''; L.rs.c = false; L.step = 'cv1'; lgDraw();
+  };
+  o.querySelector('[data-nfback]').onclick = close;
   document.addEventListener('keydown', key);
   requestAnimationFrame(() => o.querySelector('[data-nfback]').focus());
 }
@@ -6488,14 +6511,17 @@ const DN = [
     ['휴넷 아이디로 로그인 · 실패', 'email', L => { L.email = 'hunet9999'; }, () => { dnType('[data-lgin="pw"]', 'hunet2026'); lgNext(); }, () => !S.lg.join && !!S.lg.pwBad && !S.lg.email.includes('@')],
     ['이메일 고르기', 'cv1', dnCv(), null, () => !!S.lg.cv && S.lg.cv.avail && S.lg.cv.pick === 'old'],
     ['다른 이메일 입력', 'cv1', dnCv('hunet1234', { pick: 'new' }), null, () => !!S.lg.cv && S.lg.cv.avail && S.lg.cv.pick === 'new'],
-    ['쓸 수 없는 이메일', 'cv1', dnCv('hunet5678'), null, () => !!S.lg.cv && !S.lg.cv.avail],
+    ['쓸 수 없는 이메일', 'cv1', dnCv('hunet5678'), null, () => !!S.lg.cv && !S.lg.cv.avail && !S.lg.cv.none],
+    ['등록한 이메일 없음', 'cv1', dnCv('hunet9012'), null, () => !!S.lg.cv && S.lg.cv.none],   // 2026-12-17
     ['나가기 확인', 'cv1', dnCv(), () => cvExit()],
     ['인증번호(다른 이메일)', 'cv2', dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW }), null, () => !!S.lg.cv && !S.lg.cv.lock],
     ['인증번호 · 시간 지남', 'cv2', L => { dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW })(L); L.cv.exp = Date.now() - 1000; L.cv.lock = 'time'; }, null, () => !!S.lg.cv && S.lg.cv.lock === 'time'],   // 2026-12-04: 시간이 지나거나 5번 틀리면 [인증번호 다시 받기]
     ['인증번호 · 5번 틀림', 'cv2', L => { dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW })(L); L.cv.tries = 5; L.cv.lock = 'tries'; }, null, () => !!S.lg.cv && S.lg.cv.lock === 'tries'],
     ['비밀번호 만들기', 'cv3', dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM }), null, () => !S.lg.rs?.c],
     ['비밀번호 확인', 'cv3', L => { dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM })(L); L.rs.np = 'hunet2027'; L.rs.c = true; }, null, () => !!S.lg.rs?.c],   // 2026-12-15: 비밀번호 → 확인 칸이 맨 위에 추가
-    ['약관 동의', 'agree', dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM }), null, () => !!S.lg.conv],
+    ['약관 동의', 'agree', dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM }), null, () => !!S.lg.conv && !document.querySelector('[data-cvrj]')],
+    ['전환 실패 · 이미 쓰는 이메일', 'agree', dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW, ok: DN_NEW, rej: 'used' }), () => lgNext(), () => !!document.querySelector('[data-cvrj="used"]')],   // 2026-12-17: [동의하고 전환하기]를 서버가 거절
+    ['전환 실패 · 인증 시간 지남', 'agree', dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW, ok: DN_NEW, rej: 'exp' }), () => lgNext(), () => !!document.querySelector('[data-cvrj="exp"]')],
     ['전환 완료', 'cvdone', dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM })]]],
   ['비밀번호 재설정', [
     ['이메일 입력', 'rs1', dnRs],
@@ -6590,9 +6616,11 @@ const DN = [
   /* 2026-12-08(사용자 지정): 과정 커리큘럼 C안 — CASE마다 정보 패널 · 크게 보기. CASE 4(시험 · 과제 · 설문 — 장 이름 = 유형 이름이면 제목 없는 카드)는 데이터로 판단할 수 있는지 개발과 확인할 것 */
   ['커리큘럼', [['c1', 'CASE 1 · 기본(학습 › 장 › 절 + 시험 · 과제 · 설문)'], ['c2a', 'CASE 2-A · 절이 없을 때'], ['c2b', 'CASE 2-B · 장 · 절이 모두 없을 때'], ['c3', 'CASE 3 · 주제가 있는 과정'], ['c4a', 'CASE 4-A · 시험 · 과제 · 설문(이름 반복 = 제목 없는 카드)'], ['c4b', 'CASE 4-B · 시험 · 과제 · 설문(장 이름 따로)']].flatMap(([k, t]) => [
     [`정보 패널 · ${t}`, '#contents', ...dnCc(k)], [`크게 보기 · ${t}`, `#c/${CC_CD}`, () => { dnA('gen'); S.curCase = { cd: CC_CD, k }; }, null, () => dnT('gen') && current[0] === 'c' && current[1] === CC_CD && !!S.curCase && S.curCase.k === k]])],
-  ['모달', [   // 2026-12-06(사용자 지정): 확인 창(.rs-nf)을 한곳에서 — 각 창이 실제로 뜨는 화면 위에 띄움(2026-12-15 「가입한 계정 없음」 뺌 → 7개)
+  ['모달', [   // 2026-12-06(사용자 지정): 확인 창(.rs-nf)을 한곳에서 — 각 창이 실제로 뜨는 화면 위에 띄움(2026-12-15 「가입한 계정 없음」 뺌 → 7개, 2026-12-17 회원 전환 실패 둘 더함 → 9개)
     ['마이커리어 바꾸기', '#home', () => { S.auth = true; S.later = false; S.careers = [...CR_DEF]; setTimeout(() => { if (!document.getElementById('crxT')) crAsk('UX 디자이너', null); }, 900); }, null, () => !!document.getElementById('crxT')],
     ['회원 전환 나가기', 'cv1', dnCv(), () => cvExit(), () => !!document.getElementById('cvXT')],
+    ['회원 전환 실패 · 이미 쓰는 이메일', 'agree', dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW, ok: DN_NEW, rej: 'used' }), () => lgNext(), () => !!document.querySelector('[data-cvrj="used"]')],
+    ['회원 전환 실패 · 인증 시간 지남', 'agree', dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW, ok: DN_NEW, rej: 'exp' }), () => lgNext(), () => !!document.querySelector('[data-cvrj="exp"]')],
     ['수강증 이름 확인', '#mycourses', () => { S.auth = true; S.careers = [...CR_DEF]; S.mcTab = '증명서'; S.cvT = 'pdf'; setTimeout(() => document.querySelector('[data-cvgo]')?.click(), 900); }, null, () => !!document.querySelector('.cvn')],
     ['자동 로그인 켜기', '#settings', () => { S.auth = true; S.app = false; S.set.auto = false; S.alAsk = true; }, null, () => !!document.getElementById('alT')],
     ['마케팅 수신 동의', '#settings', () => { S.auth = true; S.app = false; S.set.mkt = false; setTimeout(() => { if (!document.getElementById('mkT')) mktAsk(); }, 900); }, null, () => !!document.getElementById('mkT')],
