@@ -7405,3 +7405,61 @@ body.cnfs-on{overflow:hidden}
   body[data-page="contents"] .sec.list .c2.c2.c2.on{background:var(--bg-surface)}
   [data-theme='dark'] body[data-page="contents"] .sec.list .c2.c2.c2.on{background:var(--bg-faint)}   /* 다크 띠 #292A2D(--canvas) → 한 단계 밝은 #333438 */
 }
+
+/* 2026-12-17(사용자 지정 「모바일 상단 카테고리 영역 — 1뎁스 탭 아래 디바이더를 라인으로 · 컬러는 가장 흐리게 · 선택된 탭에 아래 라인 · 탭이 이동되면 언더바가 따라가면서 이동 ·
+   2뎁스는 선택된 부분이 진한 검정 + 텍스트 흰색」): 모바일(~767) 콘텐츠 목록 카테고리 구역만(위 12-16 블록의 회색 띠 · 회색 2뎁스 바탕을 바꿈)
+   ① 1뎁스 탭 줄 아래 = 화면 폭 1px 선(HDS 가장 흐린 선 --line-layout, 라이트 #EAEBEC · 다크 #292A2D) — 2뎁스가 열려도 선은 그대로(1뎁스와 2뎁스 사이)
+   ② 고른 1뎁스 아래 = 막대(.tab-ind, HDS 활성 탭 인디케이터 --border-3 = 3px, 색 = HDS 버튼 기본색 --ink-bg(--interaction-button-neutral, 라이트 #292A2D · 다크 #70737C — #000 아님, 사이트 톤과 상관없이)), 선 위에 겹쳐 앉음(막대 바닥 = 선 바닥).
+      탭을 바꾸면 막대가 옆으로 미끄러져 새 탭 폭으로 따라감(0.3초, app.js tabInd — 1뎁스 줄과 같이 옆으로 밀림). 탭 줄 아래 여백 4 → 0(막대 = 탭 바닥)
+   ③ 2뎁스 = 흰 바탕(회색 띠 없앰), 고른 칩 = 검정 면(막대와 같은 HDS 버튼 기본색 --ink-bg) + 흰 글자(--on-ink, 숫자는 80%), 나머지 칩은 그대로(글자만 회색).
+      (같은 날 「검정 박스가 너무 눈에 띔」으로 옅은 회색 면으로 바꿨다가 「2뎁스 검정 박스는 기존대로 — 완전 000 검정이 아니라 HDS 버튼 기본 컬러로 · 1뎁스 언더바도 그 컬러로」로 되돌림)
+      선 ↔ 2뎁스 칩 12, 칩 ↔ 아래 콘텐츠 수 줄 24 / 2뎁스가 없는 「전체」 = 선 ↔ 콘텐츠 수 줄 24(전과 같음) */
+.tab-ind{display:none}
+@media (max-width:767px){
+  body[data-page="contents"] .sec.list .lhead>.bar-f{order:-3}
+  body[data-page="contents"] #lhead>.bar-f .hs-in{position:relative;padding-bottom:var(--spacing-2)}   /* #lhead .bar-f .hs-in(위 12-16, 위아래 4)보다 세게 — 탭 바닥 ↔ 선 4(같은 날 처음엔 0, 「1뎁스 아래 라인과 텍스트 간격 조금 넓히기」로 4), 막대는 .hs-in 바닥 = 선 위 그대로 */
+  body[data-page="contents"] .sec.list .lhead .tab-ind{position:absolute;left:0;bottom:0;display:block;width:0;height:var(--border-3);background:var(--ink-bg);pointer-events:none;
+    transition:transform .3s cubic-bezier(.22,.9,.25,1),width .3s cubic-bezier(.22,.9,.25,1)}
+  /* 선 = 탭 줄 바로 아래(줄 사이 8을 지우고 1px 겹침 → 막대가 선 위에 앉음, .lhead가 align-items:center라 위에 붙여야 음수 여백대로 놓임) */
+  body[data-page="contents"] .sec.list .lhead::after,
+  body[data-page="contents"] .sec.list .lhead:has(>.cat2:not([hidden]))::after{display:block;order:-2;align-self:flex-start;height:var(--border-1);margin:calc(var(--spacing-4) * -1 - var(--border-1)) calc(var(--spacing-8) * -1) var(--spacing-8);background:var(--line-layout)}
+  body[data-page="contents"] .sec.list .lhead:has(>.cat2:not([hidden]))::after{margin-bottom:0}
+  body[data-page="contents"] .sec.list .lhead>.cat2{order:-1;margin:calc(var(--spacing-8) * -1) calc(var(--spacing-8) * -1) var(--spacing-8);padding:var(--spacing-6) var(--spacing-8) 0;background:none}
+  body[data-page="contents"] .sec.list .c2.c2.c2.on,
+  [data-theme='dark'] body[data-page="contents"] .sec.list .c2.c2.c2.on{background:var(--ink-bg);color:var(--on-ink)}
+  body[data-page="contents"] .sec.list .c2.c2.c2.on small{color:var(--on-ink);opacity:.8}
+}
+@media (max-width:767px) and (prefers-reduced-motion:reduce){ body[data-page="contents"] .sec.list .lhead .tab-ind{transition:none} }
+
+/* 2026-12-17(추가 제안 · 사용자 지정 「안 C로」 — 아티팩트 「V5 모바일 카테고리 변경안」 추가 안 C, 참고 KB스타뱅킹): 모바일(~767) 콘텐츠 목록 1뎁스 탭 줄 오른쪽 끝 ⌄(.tab-more)
+   1뎁스 10개 중 반쯤이 화면 밖이라 — 누르면 탭 줄 바로 아래 8에 카테고리 네비(#tcatNav, 떠 있는 카테고리 알약에서 여는 것과 같은 판: 왼쪽 1뎁스 · 오른쪽 2뎁스 + 수).
+   고르면 = 그 탭 · 칩을 누른 것과 같게 바뀌고 닫힘(막대가 미끄러져 따라감). 다시 누름 · 바깥 · Esc · 40 넘게 스크롤하면 닫힘(알약 네비와 같음).
+   버튼 = 32 동그라미(옅은 테두리 --line-outline, 아이콘 16 · --icon-solid, 열리면 뒤집힘) + 왼쪽 흰 흐림 24(탭이 버튼 밑으로 사라지게 — 탭 줄 오른쪽 흐림 마스크 대신), 오른쪽 16.
+   탭 줄 끝 여백 = 버튼 자리만큼(마지막 탭 「커리어」까지 밀어 볼 수 있게). PC · 태블릿은 그대로(버튼 없음) */
+.tab-more{display:none}
+@media (max-width:767px){
+  body[data-page="contents"] .sec.list .lhead>.bar-f{position:relative}
+  body[data-page="contents"] .sec.list .lhead .tab-more{position:absolute;top:0;right:calc(var(--spacing-8) * -1);bottom:var(--border-1);z-index:2;display:flex;align-items:flex-start;justify-content:center;width:calc(var(--button-32) + var(--spacing-8));
+    margin:0;padding:var(--spacing-4) var(--spacing-8) 0 0;border:0;background:var(--bg-surface);color:var(--icon-solid);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  body[data-page="contents"] .sec.list .lhead .tab-more::before{content:'';position:absolute;top:0;bottom:0;right:100%;width:var(--spacing-12);background:linear-gradient(90deg,transparent,var(--bg-surface));pointer-events:none}
+  body[data-page="contents"] .sec.list .lhead .tab-more>span{display:flex;align-items:center;justify-content:center;width:var(--button-32);height:var(--button-32);border-radius:var(--radius-full);box-shadow:inset 0 0 0 var(--border-1) var(--line-outline);transition:background .15s}
+  body[data-page="contents"] .sec.list .lhead .tab-more:active>span{background:var(--role-pressed,rgba(0,0,0,.08))}
+  body[data-page="contents"] .sec.list .lhead .tab-more svg{width:16px;height:16px;transition:transform .2s}
+  body[data-page="contents"] .sec.list .lhead .tab-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+  body[data-page="contents"] #lhead>.bar-f .hs-in{padding-right:calc(var(--button-32) + var(--spacing-8) + var(--spacing-12))}
+  body[data-page="contents"] #lhead>.bar-f .hs.can-r .hs-in{-webkit-mask-image:none;mask-image:none}
+  body[data-page="contents"] #lhead>.bar-f .hs.can-l .hs-in{-webkit-mask-image:linear-gradient(90deg,transparent var(--hs-cut),#000 var(--hs-fade));mask-image:linear-gradient(90deg,transparent var(--hs-cut),#000 var(--hs-fade))}
+  /* 판 자리 = 탭 줄 아래(JS가 --tcn-top을 줌), 높이 = 그 아래부터 바텀 메뉴 위 16까지(최대 440) */
+  .tcn{top:var(--tcn-top,62px);--tcn-max:min(440px,calc(100dvh - var(--tcn-top,62px) - var(--tab) - var(--spacing-8)))}
+}
+@media (max-width:767px) and (prefers-reduced-motion:reduce){ body[data-page="contents"] .sec.list .lhead .tab-more svg{transition:none} }
+
+/* 2026-12-17(사용자 지정 「2뎁스 알약칩으로 안 A 디자인 활용」 — 아티팩트 추가 안 A, 참고 Onevoca · 산타): 모바일(~767) 콘텐츠 목록 2뎁스 = 알약 칩
+   안 고른 칩도 옅은 회색 알약(--bg-ghost, 라이트 #F4F4F5 · 다크 #292A2D)이라 누를 수 있는 칩임을 바로 앎, 고른 칩 = 검정 면(--ink-bg) + 흰 글자 그대로(위 12-17 블록),
+   모서리 끝까지 둥글게(--radius-full), 칩 안 좌우 12, 칩 사이 8, 높이 32 그대로. 호버(터치 뒤 남는 것) 바탕도 같은 회색 */
+@media (max-width:767px){
+  /* 칩 줄 = 화면 끝에서 끝까지 밀리고, 첫 칩 왼쪽 = 화면 16(1뎁스 첫 탭 글자 · 콘텐츠 수 줄과 같은 줄 — 전에는 글자 칩이라 칩 상자 8 · 글자 16) */
+  body[data-page="contents"] .sec.list .lhead>.cat2 .cat2-in .hs-in{column-gap:var(--spacing-4);margin-left:calc(var(--spacing-8) * -1);margin-right:calc(var(--spacing-8) * -1);padding-left:var(--spacing-8);padding-right:var(--spacing-8)}
+  body[data-page="contents"] .sec.list .c2.c2.c2{padding:0 var(--spacing-6);border-radius:var(--radius-full);background:var(--bg-ghost)}
+  body[data-page="contents"] .sec.list .c2.c2.c2:hover:not(.on){background:var(--bg-ghost)}
+}

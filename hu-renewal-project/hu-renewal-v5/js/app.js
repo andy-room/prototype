@@ -2367,7 +2367,7 @@ function hist(n, a, b, empty) {
 function homeBase(used) {
   const trend = upto(courses('HLAP01419', 'HLSP88622', 'HLAP00417', 'HLSP76039').filter(c => !used.has(c.cd)), 8, ['AI', 'ChatGPT', '생성형', '업무 자동화'], used);
   const free = freeList(courses('HLSP28153', 'HLAP00612', 'HLSP20337', 'HLAP08209'), 8, used);
-  return `<section class="sec">${secR('지금 뜨고 있는 콘텐츠', '이번 주 학습자가 가장 많이 늘어난 콘텐츠', 'contents')}${rail(trend.map(c => card(c)))}</section>
+  return `<section class="sec">${secR('지금 뜨고 있는 콘텐츠', '요즘 학습자가 많이 늘어난 콘텐츠', 'contents')}${rail(trend.map(c => card(c)))}</section>
     <section class="sec">${secR('무료 콘텐츠', '로그인 없이 바로 볼 수 있어요', 'contents')}${rail(free.map(c => card(c)))}</section>
     ${premSec()}
     ${plusSec()}`;
@@ -2564,7 +2564,7 @@ function renderContents() {
     ${popOff() ? '' : `<section class="sec forme pop"><div class="fm-box"><div class="sec-h"><div class="fm-h"><div><h2>이번 주 <b>인기 콘텐츠</b></h2><p>HU가 직접 고른 이번 주 가장 많이 보는 콘텐츠예요</p></div></div>
       <div class="sec-r"><span class="rail-nav"><button data-rail="-1" aria-label="이전">${I.left}</button><button data-rail="1" aria-label="다음">${I.right}</button></span><span class="pop-x"><button type="button" class="pop-day" data-popday>오늘 하루 안 보기</button><button type="button" class="pop-cls" data-popx aria-label="닫기" title="닫기">${I.x}</button></span></div></div>
       ${rail(pop.map((c, i) => card(c, { rank: i + 1, sub: esc(c.cat2) })))}</div></section>`}
-    <section class="sec list"><div class="lhead" id="lhead"><h1 class="lh-n" aria-live="polite"><span class="mh-cat" id="cntC"></span><span class="lh-c"><b id="cntN"></b> 콘텐츠</span></h1><button type="button" class="fnd-btn" data-fndopen aria-label="필터" title="필터">${I.filter}<em hidden></em></button><div class="fnd-so" id="fndSo"></div><div class="bar-f">${pills(CATS, S.cat, 'data-cat')}<div class="pills flt-bar" id="fltBar"></div></div><div class="cat2" id="cat2" hidden></div></div><div class="flt-on" id="fltOn"></div>
+    <section class="sec list"><div class="lhead" id="lhead"><h1 class="lh-n" aria-live="polite"><span class="mh-cat" id="cntC"></span><span class="lh-c"><b id="cntN"></b> 콘텐츠</span></h1><button type="button" class="fnd-btn" data-fndopen aria-label="필터" title="필터">${I.filter}<em hidden></em></button><div class="fnd-so" id="fndSo"></div><div class="bar-f">${pills(CATS, S.cat, 'data-cat')}<div class="pills flt-bar" id="fltBar"></div><button type="button" class="tab-more" data-tcnopen aria-label="전체 카테고리" aria-haspopup="dialog" aria-expanded="false"><span>${I.down}</span></button></div><div class="cat2" id="cat2" hidden></div></div><div class="flt-on" id="fltOn"></div>
     <div id="clist"></div></section>`;
   view.querySelectorAll('[data-cat]').forEach(a => a.onclick = () => { const ch = S.cat !== a.dataset.cat; S.cat = a.dataset.cat; if (ch) S.cat2 = '전체'; S.shown = 24; view.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('on', b === a)); if (ch) cat2Part(true); listPart(); barTop(); });
   view.querySelector('[data-popday]')?.addEventListener('click', () => popClose(true));
@@ -3961,13 +3961,21 @@ const isDone = cd => !!(S.done && S.done.has(cd)), isEnded = cd => !!(S.ended &&
    아티클은 휴넷CEO 분류 이름을 그대로 보이고 1뎁스로만 이동 */
 const pkChips = (f, c) => { const a = ALL.find(x => x.cd === c.cd), c1 = (a && a.cat) || f.cat, ar = f.type === '아티클', c2 = ar ? c.cat2 : (a && a.sub) || c.cat2;
   return `<div class="pk-cps"><span class="pk-ty">${f.type}</span><span class="pk-cat"><button type="button" data-gocat="${esc(c1)}">${esc(c1)}</button><i>›</i><button type="button" data-gocat="${esc(c1)}" data-gosub="${ar ? '' : esc(c2)}">${esc(c2)}</button></span></div>`; };
-document.addEventListener('click', e => { const b = e.target.closest('[data-gocat]'); if (!b) return; e.stopPropagation(); S.cat = CATS.includes(b.dataset.gocat) ? b.dataset.gocat : '전체'; S.cat2 = b.dataset.gosub && SUBS[S.cat] && SUBS[S.cat].o.includes(b.dataset.gosub) ? b.dataset.gosub : '전체'; S.shown = 24; S.reopen = null;
+document.addEventListener('click', e => { const b = e.target.closest('[data-gocat]'); if (!b) return; e.stopPropagation();
+  /* 2026-12-17(추가 제안 · 「안 C로」): 콘텐츠 목록 탭 줄 끝 ⌄로 연 카테고리 네비에서 고르면 = 1뎁스 탭 · 2뎁스 칩을 누른 것과 같게(화면을 다시 그리지 않아 막대가 미끄러져 따라감, 목록 맨 위는 탭 누를 때와 같음) */
+  if (current[0] === 'contents' && b.closest('#tcatNav') && tcnBtn?.matches('[data-tcnopen]') && tcnBtn.isConnected) {
+    const c1 = CATS.includes(b.dataset.gocat) ? b.dataset.gocat : '전체', c2 = b.dataset.gosub || '전체', find = (sel, k, v) => [...view.querySelectorAll(sel)].find(x => x.dataset[k] === v);
+    if (S.cat !== c1) find('#lhead [data-cat]', 'cat', c1)?.click();
+    if (S.cat2 !== c2) find('#cat2 [data-c2]', 'c2', c2)?.click();
+    return;
+  }
+  S.cat = CATS.includes(b.dataset.gocat) ? b.dataset.gocat : '전체'; S.cat2 = b.dataset.gosub && SUBS[S.cat] && SUBS[S.cat].o.includes(b.dataset.gosub) ? b.dataset.gosub : '전체'; S.shown = 24; S.reopen = null;
   if (PK && PK.sec.isConnected) closePeek(PK.sec); if (current[0] === 'contents') { render(); window.scrollTo(0, 0); mainEl.scrollTop = 0; } else go('contents'); }, true);
 /* 2026-12-16(사용자 지정 「카테고리 구역을 누르면 아래로 카테고리 네비가 뜨고 거기서 선택할 수 있게 · 필터쪽 누르면 필터」): 모바일 콘텐츠 목록 떠 있는 카테고리 알약(#tcat)을 누르면
    알약 바로 아래로 카테고리 네비(#tcatNav) — 왼쪽 1뎁스(지금 카테고리 = 점) · 오른쪽 그 1뎁스의 2뎁스(「전체」 + 세부 분류, 숫자 = 콘텐츠 수, 지금 것 = 굵게 + ✓).
    왼쪽을 누르면 오른쪽만 바뀌고(「전체」는 바로 적용), 오른쪽을 누르면 그 카테고리로 목록을 바꾸고 닫힘([data-gocat] 처리 그대로 — 목록 맨 위로).
    바깥 누름 · 알약 다시 누름 · Esc · 화면을 40 넘게 스크롤하면 닫힘. 필터(#tcatF)는 그대로 필터 화면 */
-let tcnPv = null, tcnY = 0;
+let tcnPv = null, tcnY = 0, tcnBtn = null;   // tcnBtn = 네비를 연 버튼(떠 있는 알약 #tcat 또는 탭 줄 끝 ⌄ .tab-more)
 function tcatNavDraw() {
   const n = document.getElementById('tcatNav'); if (!n) return;
   const pv = tcnPv, m = SUBS[pv], subs = m ? ['전체', ...m.o.filter(t => SUBN[`${pv}>${t}`])] : [];
@@ -3977,18 +3985,22 @@ function tcatNavDraw() {
       return `<button type="button" class="tcn-s${on ? ' on' : ''}" data-gocat="${esc(pv)}"${t === '전체' ? '' : ` data-gosub="${esc(t)}"`}${on ? ' aria-current="true"' : ''}><span>${esc(t)}</span><small class="num">${(SUBN[k] || 0).toLocaleString()}</small></button>`; }).join('')}</div>`;
   n.querySelector('.tcn-r').scrollTop = 0;
 }
-function tcatNav(open) {
-  const tc = document.getElementById('tcat'); let n = document.getElementById('tcatNav');
-  if (!open) { if (n) n.remove(); tc?.setAttribute('aria-expanded', 'false'); document.body.classList.remove('tcn-open'); return; }
+function tcatNav(open, from) {
+  let n = document.getElementById('tcatNav');
+  if (!open) { if (n) n.remove(); tcnBtn?.setAttribute('aria-expanded', 'false'); tcnBtn = null; document.body.classList.remove('tcn-open'); return; }
+  const tc = from || document.getElementById('tcat'); if (tcnBtn && tcnBtn !== tc) tcnBtn.setAttribute('aria-expanded', 'false'); tcnBtn = tc;
   if (!n) { n = document.createElement('div'); n.id = 'tcatNav'; n.className = 'tcn'; n.setAttribute('role', 'dialog'); n.setAttribute('aria-label', '콘텐츠 카테고리'); document.body.append(n);
     n.addEventListener('click', e => { const b = e.target.closest('[data-tcn1]'); if (b) { tcnPv = b.dataset.tcn1; tcatNavDraw(); } }); }
+  /* 2026-12-17(추가 제안 · 사용자 지정 「안 C로」): 탭 줄 끝 ⌄에서 열면 = 1뎁스 탭 줄 바로 아래 8(위치 · 높이 = --tcn-top), 알약에서 열면 = 알약 아래(62) 그대로 */
+  if (from) n.style.setProperty('--tcn-top', Math.round(from.closest('.bar-f').getBoundingClientRect().bottom + 8) + 'px'); else n.style.removeProperty('--tcn-top');
   tcnPv = S.cat === '전체' ? CATS[1] : S.cat; tcnY = scrollY; tcatNavDraw();
   tc?.setAttribute('aria-expanded', 'true'); document.body.classList.add('tcn-open');
   n.querySelector('.tcn-c.on')?.scrollIntoView({ block: 'nearest' });
 }
 document.addEventListener('click', e => { if (document.getElementById('tcatNav') && e.target.closest('#tcatNav [data-gocat]')) tcatNav(false); }, true);   // 고르면 닫힘(목록 바꾸기는 위 [data-gocat] 처리)
-addEventListener('pointerdown', e => { const n = document.getElementById('tcatNav'); if (n && !n.contains(e.target) && !e.target.closest('#tcat')) tcatNav(false); }, true);
-addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('tcatNav')) { tcatNav(false); document.getElementById('tcat')?.focus(); } });
+addEventListener('pointerdown', e => { const n = document.getElementById('tcatNav'); if (n && !n.contains(e.target) && !e.target.closest('#tcat, [data-tcnopen]')) tcatNav(false); }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('tcatNav')) { const b = tcnBtn; tcatNav(false); b?.focus(); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-tcnopen]'); if (b) tcatNav(b.getAttribute('aria-expanded') !== 'true', b); });   // 탭 줄 끝 ⌄ = 열기 · 다시 누르면 닫기
 addEventListener('scroll', () => { if (document.getElementById('tcatNav') && Math.abs(scrollY - tcnY) > 40) tcatNav(false); }, { passive: true });   // 손으로 40 넘게 내렸을 때만(이미지가 늦게 들어와 화면이 조금 밀리는 것으로는 닫히지 않게)
 addEventListener('hashchange', () => tcatNav(false));
 addEventListener('resize', () => { if (vp() !== 'mo') tcatNav(false); });
@@ -5754,7 +5766,8 @@ function hsUp(el) {
   const key = current[0] + (el.classList.contains('cat2-in') ? ':c2:' + S.cat : ':bar');
   const sync = () => { const max = inn.scrollWidth - inn.clientWidth; el.classList.toggle('can-l', inn.scrollLeft > 2); el.classList.toggle('can-r', inn.scrollLeft < max - 2); };
   const show = (b, smooth) => { const ir = inn.getBoundingClientRect(), br = b.getBoundingClientRect(), pad = 44;
-    const d = br.left < ir.left + pad ? br.left - ir.left - pad : br.right > ir.right - pad ? br.right - ir.right + pad : 0; if (d) inn.scrollBy({ left: d, behavior: smooth ? 'smooth' : 'auto' }); };
+    const tm = el.parentElement?.querySelector(':scope>.tab-more'), padR = tm?.offsetParent ? ir.right - tm.getBoundingClientRect().left + 40 : pad;   // 2026-12-17: 모바일 콘텐츠 1뎁스 탭 줄 끝 ⌄가 있으면 고른 탭이 버튼 · 흐림(24) 밑으로 들어가지 않게(+ 16)
+    const d = br.left < ir.left + pad ? br.left - ir.left - pad : br.right > ir.right - padR ? br.right - ir.right + padR : 0; if (d) inn.scrollBy({ left: d, behavior: smooth ? 'smooth' : 'auto' }); };
   el.querySelector('.hs-b.l').onclick = e => { e.stopPropagation(); inn.scrollBy({ left: -inn.clientWidth * .7, behavior: 'smooth' }); };
   el.querySelector('.hs-b.r').onclick = e => { e.stopPropagation(); inn.scrollBy({ left: inn.clientWidth * .7, behavior: 'smooth' }); };
   inn.addEventListener('scroll', () => { HS_X[key] = inn.scrollLeft; sync(); }, { passive: true });
@@ -5762,6 +5775,27 @@ function hsUp(el) {
   new ResizeObserver(sync).observe(inn);
   inn.scrollLeft = HS_X[key] || 0; const on = inn.querySelector('.on'); if (on) show(on, false);
   sync();
+  if (el.closest('.lhead') && inn.querySelector('[data-cat]')) tabInd(inn);
+}
+/* 2026-12-17(사용자 지정 「선택된 탭에 아래 라인 · 탭이 이동되면 언더바가 따라가면서 이동」): 콘텐츠 목록 1뎁스 탭 줄 안 막대(.tab-ind — 모바일만 보임, home.css 끝).
+   고른 탭(.pill.on)의 자리 · 폭으로 옮김 — 탭을 누를 때 · 카테고리 네비 · 필터에서 고를 때 모두 .on이 바뀌면(MutationObserver) 미끄러져 따라감.
+   처음 놓을 때 · 다시 보일 때는 움직임 없이 그 자리에. 탭 줄 안(.hs-in)에 있어 줄을 옆으로 밀면 같이 밀림 */
+function tabInd(inn) {
+  const ind = document.createElement('i'); ind.className = 'tab-ind'; ind.setAttribute('aria-hidden', 'true'); inn.append(ind);
+  let last = null;
+  const put = () => {
+    if (!ind.offsetParent) { last = null; return; }   // 숨어 있으면(PC · 태블릿) 재지 않음 — 다시 보이면 움직임 없이 놓음
+    const on = inn.querySelector('.pill.on'); if (!on) { ind.style.opacity = '0'; return; }
+    const x = on.offsetLeft, w = on.offsetWidth; if (last && last.x === x && last.w === w) return;
+    const first = !last; if (first) ind.style.transition = 'none';
+    ind.style.opacity = ''; ind.style.transform = `translateX(${x}px)`; ind.style.width = `${w}px`;
+    if (first) { void ind.offsetWidth; ind.style.transition = ''; }
+    last = { x, w };
+  };
+  new MutationObserver(put).observe(inn, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  const ro = new ResizeObserver(put); ro.observe(inn); inn.querySelectorAll('.pill').forEach(p => ro.observe(p));
+  document.fonts?.ready.then(put);
+  put();
 }
 new MutationObserver(() => view.querySelectorAll('.bar-f>.pills:first-child:not(.hs), .cat2-in:not(.hs)').forEach(hsUp)).observe(view, { childList: true, subtree: true });
 /* 2026-12-07(사용자 지정): 모바일 아래 메뉴가 스크롤에 따라 작아지던 움직임(33차) 없앰 — 바닥에 붙은 고정 바 */
