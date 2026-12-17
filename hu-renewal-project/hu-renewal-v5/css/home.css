@@ -7408,10 +7408,10 @@ body.cnfs-on{overflow:hidden}
 
 /* 2026-12-17(사용자 지정 「모바일 상단 카테고리 영역 — 1뎁스 탭 아래 디바이더를 라인으로 · 컬러는 가장 흐리게 · 선택된 탭에 아래 라인 · 탭이 이동되면 언더바가 따라가면서 이동 ·
    2뎁스는 선택된 부분이 진한 검정 + 텍스트 흰색」): 모바일(~767) 콘텐츠 목록 카테고리 구역만(위 12-16 블록의 회색 띠 · 회색 2뎁스 바탕을 바꿈)
-   ① 1뎁스 탭 줄 아래 = 화면 폭 1px 선(HDS 가장 흐린 선 --line-layout, 라이트 #EAEBEC · 다크 #292A2D) — 2뎁스가 열려도 선은 그대로(1뎁스와 2뎁스 사이)
+   ① 1뎁스 탭 줄 아래 = 화면 폭 1px 선(HDS 회색 팔레트 라이트 gray-200 #F4F4F5 · 다크 gray-1500 #212225 — 처음엔 HDS 가장 흐린 선 --line-layout(gray-300 #EAEBEC · 다크 gray-1400 #292A2D), 같은 날 「1뎁스 아래 전체 가로지르는 바 좀더 흐리게 · HDS 컬러 사용」으로 한 단계씩 흐리게) — 2뎁스가 열려도 선은 그대로(1뎁스와 2뎁스 사이)
    ② 고른 1뎁스 아래 = 막대(.tab-ind, HDS 활성 탭 인디케이터 --border-3 = 3px, 색 = HDS 버튼 기본색 --ink-bg(--interaction-button-neutral, 라이트 #292A2D · 다크 #70737C — #000 아님, 사이트 톤과 상관없이)), 선 위에 겹쳐 앉음(막대 바닥 = 선 바닥).
       탭을 바꾸면 막대가 옆으로 미끄러져 새 탭 폭으로 따라감(0.3초, app.js tabInd — 1뎁스 줄과 같이 옆으로 밀림). 탭 줄 아래 여백 4 → 0(막대 = 탭 바닥)
-   ③ 2뎁스 = 흰 바탕(회색 띠 없앰), 고른 칩 = 검정 면(막대와 같은 HDS 버튼 기본색 --ink-bg) + 흰 글자(--on-ink, 숫자는 80%), 나머지 칩은 그대로(글자만 회색).
+   ③ 2뎁스 = 흰 바탕(회색 띠 없앰), 고른 칩 = 검정 면(HDS 버튼 기본색 --ink-bg) + 흰 글자(--on-ink, 숫자는 80%), 나머지 칩은 그대로(글자만 회색).
       (같은 날 「검정 박스가 너무 눈에 띔」으로 옅은 회색 면으로 바꿨다가 「2뎁스 검정 박스는 기존대로 — 완전 000 검정이 아니라 HDS 버튼 기본 컬러로 · 1뎁스 언더바도 그 컬러로」로 되돌림)
       선 ↔ 2뎁스 칩 12, 칩 ↔ 아래 콘텐츠 수 줄 24 / 2뎁스가 없는 「전체」 = 선 ↔ 콘텐츠 수 줄 24(전과 같음) */
 .tab-ind{display:none}
@@ -7422,7 +7422,9 @@ body.cnfs-on{overflow:hidden}
     transition:transform .3s cubic-bezier(.22,.9,.25,1),width .3s cubic-bezier(.22,.9,.25,1)}
   /* 선 = 탭 줄 바로 아래(줄 사이 8을 지우고 1px 겹침 → 막대가 선 위에 앉음, .lhead가 align-items:center라 위에 붙여야 음수 여백대로 놓임) */
   body[data-page="contents"] .sec.list .lhead::after,
-  body[data-page="contents"] .sec.list .lhead:has(>.cat2:not([hidden]))::after{display:block;order:-2;align-self:flex-start;height:var(--border-1);margin:calc(var(--spacing-4) * -1 - var(--border-1)) calc(var(--spacing-8) * -1) var(--spacing-8);background:var(--line-layout)}
+  body[data-page="contents"] .sec.list .lhead:has(>.cat2:not([hidden]))::after{display:block;order:-2;align-self:flex-start;height:var(--border-1);margin:calc(var(--spacing-4) * -1 - var(--border-1)) calc(var(--spacing-8) * -1) var(--spacing-8);background:var(--color-gray-200)}
+  [data-theme='dark'] body[data-page="contents"] .sec.list .lhead::after,
+  [data-theme='dark'] body[data-page="contents"] .sec.list .lhead:has(>.cat2:not([hidden]))::after{background:var(--color-gray-1500)}
   body[data-page="contents"] .sec.list .lhead:has(>.cat2:not([hidden]))::after{margin-bottom:0}
   body[data-page="contents"] .sec.list .lhead>.cat2{order:-1;margin:calc(var(--spacing-8) * -1) calc(var(--spacing-8) * -1) var(--spacing-8);padding:var(--spacing-6) var(--spacing-8) 0;background:none}
   body[data-page="contents"] .sec.list .c2.c2.c2.on,
