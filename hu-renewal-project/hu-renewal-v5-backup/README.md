@@ -9,6 +9,10 @@
 >   - 브라우저 저장 키를 `hu-v5-backup-*`로 바꿨다(V5와 테마 · 로그인 · 최근 검색 등이 섞이지 않게).
 >   - 탭 제목을 「HU 리뉴얼 v5-backup」으로 바꿨다.
 >   - 이 머리말을 넣었다.
+> - **추가(2026-12-19, 사용자 지정 「지금 v5 마이클래스를 v5-backup에 최신판으로 백업」)**: `myclass-1219/` = 마이클래스를 크게 바꾸기 직전의 V5 통째 사본(커밋 `d3217e0` · home.css v887 · app.js v753).
+>   - 열기: `hu-renewal-v5-backup/myclass-1219/index.html` — 주소만 열면 마이클래스(`#dashboard`)로 열리고, 나머지 화면도 그대로 돌아다닐 수 있다.
+>   - 이 폴더의 앱(7월 HDS) 마이클래스에 코드만 옮겨 넣지 않은 이유: 모바일 · 태블릿 마이클래스는 바텀 메뉴 · 위쪽 바 없음 · 새 HDS 토큰 같은 앱 전체 틀에 붙어 있어, 코드만 옮기면 어느 쪽과도 다른 섞인 화면이 된다.
+>   - 바꾼 것: 저장 키 `hu-v5-mc1219-*`(V5 · 이 폴더와 안 섞임) · 갤럭시 경로 한 단계 위(`../../../skill-galaxy-apl/`) · 탭 제목 「HU 리뉴얼 v5-backup · 마이클래스 12-19」 · 해시 없이 열면 `#dashboard`. 그 밖에는 수정하지 않음.
 > - 아래 내용은 백업 시점 V5 README 그대로다. 주소의 `hu-renewal-v5`는 이 폴더에서는 `hu-renewal-v5-backup`으로 읽는다.
 > - 로컬: http://127.0.0.1:8765/hu-renewal-project/hu-renewal-v5-backup/index.html
 > - 배포: https://andy-room.github.io/prototype/hu-renewal-project/hu-renewal-v5-backup/index.html
