@@ -3268,9 +3268,6 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .lg-ck svg{stroke-width:2}
 .lg-view{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--typography-black-45)}
 .lg-view:hover{background:var(--role-hover);color:var(--ink)}
-/* 2026-12-19(사용자 지정): 만 14세 = 약관 묶음 위 첫 줄(모두 동의하기와 같은 줄 모양) + 아래 회색 안내 — 체크 글자 시작에 맞춤(16 + 체크 24 + 12), 간격 24 뒤에 모두 동의하기 */
-.lg-age{margin-bottom:var(--spacing-12)}
-.lg-age-d{margin:var(--spacing-4) 0 0;padding-left:calc(var(--spacing-8) + 24px + var(--spacing-6));font-size:var(--fs-s);line-height:var(--lh-body);letter-spacing:var(--tracking-tight);color:var(--typography-black-60)}
 .lg-e19{margin:var(--spacing-2) 0 0 var(--spacing-8)}   /* 가입 직전 약관이 바뀜(E-19) — 목록 들여쓰기에 맞춤 */
 .lg-docf{min-height:44vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--spacing-8);text-align:center}   /* 약관을 불러오지 못함 */
 .lg-docf p{margin:0;color:var(--typography-black-60);word-break:keep-all}
@@ -5510,6 +5507,24 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .au-main{position:relative}
   .lg-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;display:flex;width:40px;height:40px}
   .lg-x svg{width:24px;height:24px}
+}
+/* 2026-12-19(사용자 지정 「모바일 · 타블렛 첫 로그인 페이지 왼쪽 위 로고(앞 심볼만) · 푸터(첫 로그인 페이지만, 기획 코멘트 수준 정보, 화면 바닥), 스타일은 v5 유지」):
+   ① 모바일 = 왼쪽 위 HU 심볼(마크만, 37×22 = 홈 로고 줄 · 위쪽 바 마크와 같은 크기 · 색 #FF0019) — X(오른쪽 위)와 같은 줄(위 8 · 높이 40), 왼쪽 16 = 본문 선.
+      태블릿은 왼쪽 갤럭시 패널에 로고가 이미 있어 넣지 않음 ② 모바일 · 태블릿 = .au-main 바닥 푸터(내용은 남은 공간 가운데, 푸터와 최소 32 · 바닥 24),
+      두 줄 가운데 — 이용약관 | 개인정보 처리방침(굵게) / Ⓒ HUNET Corp. | 고객행복센터, 모양 = 축약 푸터(.ft-sep 1px 선 · 글자 14 · 검정 80 · Ⓒ 검정 45). PC = 없음 */
+.lg-logo,.lg-ft{display:none}
+@media (max-width:1023px){
+  .au-main:has(>.lg-ft){flex-direction:column;align-items:center;justify-content:flex-start;padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--spacing-12))}
+  .au-main:has(>.lg-ft)>.au-card{margin-block:auto}
+  .lg-ft{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-3);margin-top:var(--spacing-16);font-size:var(--fs-s);line-height:var(--lh-body);letter-spacing:var(--tracking-tight);text-align:center}
+  .lg-ft .ft-sep{justify-content:center}
+  .lg-ft .ft-sep>*:last-child{padding-right:0}
+  .lg-ft small{font-size:inherit;color:var(--typography-black-45)}
+}
+@media (max-width:767px){
+  .lg-logo{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:var(--spacing-8);display:flex;align-items:center;height:40px;color:#000}
+  .lg-logo svg{display:block;width:auto;height:22px}
+  .lg-logo .lg-m{fill:#FF0019}
 }
 /* ② 모바일 토스트 = 아래에서 올라옴, 아래 메뉴 바로 위 12(사용자 지정 — 전에는 아래에서 136 위라 아래 메뉴와 68 떨어져 떠 있었음)
       띄울 때 toast()가 아래쪽에 붙은 것(아래 메뉴 · 정보 패널 아래 버튼 · 모달 아래 버튼 · 키보드) 중 가장 높은 윗선을 재서 --tb로 넘김.

@@ -3179,14 +3179,14 @@ function skyRun(cv, o = {}) {   // 71차: o.n = 별 개수(기본 300), o.net = 
 }
 /* ---------- [E02] 로그인 · 온보딩 · 마이커리어 · 홈 만들기 — 왼쪽 갤럭시 그림 + 오른쪽 입력의 두 칸 화면 ---------- */
 const AU_STEPS = ['로그인', '시작하기', '마이커리어', '내 갤럭시'];
-function authShell(step, inner) {
+function authShell(step, inner, foot = '') {   // foot = .au-card 다음(.au-main 안) — 로그인 첫 화면 푸터(lgFt)
   requestAnimationFrame(skyMount);
   return `<div class="au"><aside class="au-side"><canvas class="au-sky" aria-hidden="true"></canvas>
     <div class="au-top"><a class="au-brand" href="#${S.auth ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}</a>
       <div class="au-copy"><b>배운 만큼 성장이<br>눈에 보이는 HU</b><p>목표 커리어를 정하면 필요한 스킬과 콘텐츠가<br>하나의 지도로 이어져요</p></div></div>
     <div class="au-art">${gxGuestArt()}</div>
     </aside>
-    <section class="au-main"><div class="au-card">${inner}</div></section></div>`;
+    <section class="au-main"><div class="au-card">${inner}</div>${foot}</section></div>`;
 }
 /* 온보딩 혜택 아이콘 = 갤럭시 세 갈래 기호 그대로(스킬 = 주황 육각형 · 콘텐츠 = 초록 동그라미 · 커리어 = 파랑 둥근 네모, 흰 기호)
    눈으로 같은 크기(사용자 지정): 동그라미 지름 32 · 육각형 높이 32(+테두리) · 네모 한 변 31 — 육각형이 크고 네모가 작아 보이던 것을 맞춤 */
@@ -3210,13 +3210,14 @@ const LG_MEMBERS = ['kim.hunet@example.com', 'hana.lee@example.com', 'hunet1234'
 /* 휴넷 아이디 전환(「HU 회원 전환 플로우」 5402362238) 동작 메모(화면에는 안 보임): 기존 아이디 → 이름 · 가입할 때 등록한 이메일.
    hunet5678의 이메일은 이미 HU 계정이 있어 쓸 수 없음(used — 정책 T-07), hunet9012는 등록한 이메일이 없음(2026-12-17 — 새 이메일 입력 칸만), 표에 없는 아이디는 hunet1234 값을 씀 */
 const LG_LEGACY = { hunet1234: { name: '김휴넷', mail: 'kimhunet90@example.com' }, hunet5678: { name: '이하나', mail: 'hana.lee@example.com', used: true }, hunet9012: { name: '박지윤', mail: '' } };
-const LG_AGREE = [['req', '휴넷 유니버시티 이용약관'], ['req', '개인정보 수집 · 이용 동의'], ['opt', '마케팅 정보 수신 동의(이메일)']];   // 2026-12-15(기획 댓글): HU는 문자 발송 채널이 없어 「문자」 뺌 — 가입 · SNS 가입 · 전환 약관 공통. 2026-12-19: 만 14세는 약관이 아니라 나이 확인이라 이 묶음에서 뺌(LG_AGE)
-/* 2026-12-19(사용자 지정 — 김상아 12-16 · 고미정 12-17 말풍선 「만 14세 확인 위치」 · 「모두 동의하기에 만 14세가 섞임」): 만 14세 이상 = 약관 묶음 위 첫 줄(보통 약관보다 먼저 나옴),
-   「모두 동의하기」와 같은 줄 모양(.lg-all)의 체크 하나 + 아래 회색 안내(빨간 오류 아님, 처음부터 보임). 간격을 두고 「모두 동의하기」 = 약관 3개(필수 2 · 선택 1)만 묶음.
-   처음엔 모두 비어 있음(사용자가 직접 체크 — 전에는 필수가 미리 체크돼 있었음). 가입 · 전환 버튼 = 만 14세 + 필수 2개. 가입 · SNS 가입 · 전환 약관 공통 */
-const LG_AGE = '만 14세 이상이에요', LG_AGE_D = '만 14세 이상만 가입할 수 있어요';
+const LG_AGREE = [['req', '휴넷 유니버시티 이용약관'], ['req', '개인정보 수집 · 이용 동의'], ['req', '만 14세 이상이에요'], ['opt', '마케팅 정보 수신 동의(이메일)']];   // 2026-12-15(기획 댓글): HU는 문자 발송 채널이 없어 「문자」 뺌 — 가입 · SNS 가입 · 전환 약관 공통. 만 14세 = 「모두 동의하기」 안 세 번째 필수 줄(2026-12-16 기획 댓글 「현재는 디자인 그대로」 — 12-19에 따로 첫 줄로 뺐다가 같은 날 되돌림)
+/* 2026-12-19(사용자 지정 「만 14세 확인을 안 했을 때 오류 문구 — 14세 부분을 체크 해제하면 레드 안내 문구」 — 앱팀 고미정 12-17 말풍선 「만 14세 관련 오류 문구 추가」):
+   만 14세 줄(또는 「모두 동의하기」)로 만 14세 체크를 풀면 목록 아래 빨간 한 줄 「만 14세 이상만 가입할 수 있어요」(LG_AGE_ERR), 다시 체크하면 사라짐.
+   처음(필수 미리 체크)에는 없음 — 사용자가 직접 푼 때만(L.ageErr). 버튼은 필수 3개가 다 체크돼야 켜짐(lgReqOk). 가입 · SNS 가입 · 전환 약관 공통.
+   목록 아래 빨간 줄 자리는 「가입 직전 · 약관이 바뀜」(LG_E19)과 같음 — 둘 다면 만 14세 문구 먼저. HU-Library hu/terms-agree showError · errorText와 같음 */
+const LG_AGE = LG_AGREE.findIndex(([, n]) => n === '만 14세 이상이에요'), LG_AGE_ERR = '만 14세 이상만 가입할 수 있어요';
 /* 약관 보기(동의 단계 항목 오른쪽 ›): 필터 창과 같은 틀(.flt-ov · .flt — PC 가운데 창, 모바일 아래에서 올라오는 시트) + 약관 본문(더미 문구).
-   아래 [동의하기] = 그 항목을 체크하고 닫음(이미 체크했으면 [확인]). 닫기 · 바깥 · Esc는 체크를 바꾸지 않음. 만 14세는 약관 묶음 밖(문서 없음).
+   아래 [동의하기] = 그 항목을 체크하고 닫음(이미 체크했으면 [확인]). 닫기 · 바깥 · Esc는 체크를 바꾸지 않음. 만 14세 줄은 문서 없음(› 없음).
    2026-12-19(약관 및 정책 §4.3 · §6): 약관을 불러오지 못하면 창 안에 안내 + [다시 시도], 내용을 못 본 채 동의하지 않게 아래 버튼 꺼 둠(동작 메모: S.lgDocFail — 다이렉트 네비로만). ro = 읽기만(로그인 직후 바뀐 약관 안내 창에서 엶) */
 const LG_DOC_DATE = '2026년 12월 1일';
 const lgA = (h, ...b) => `<h3>${h}</h3>${b.join('')}`, lgP = t => `<p>${t}</p>`, lgOL = a => `<ol>${a.map(x => `<li>${x}</li>`).join('')}</ol>`;
@@ -3276,7 +3277,7 @@ function lgDoc(i, ro) {
   requestAnimationFrame(() => o.querySelector('[data-dclose]').focus());
 }
 const LG_MKT = LG_AGREE.findIndex(([t]) => t === 'opt');   // 약관 동의의 [선택] 마케팅 정보 수신 동의
-const lgFresh = () => ({ step: 'email', email: '', nick: '', nickEd: false, pw: '', pw2: '', jvMail: '', agree: LG_AGREE.map(() => false), age: false });   // 저장한 이메일은 로그인 화면을 처음 그릴 때 채움(lgFormDraw — 2026-12-15 「이메일 저장」 되살림, 12-03 「저장 없음」은 되돌림)
+const lgFresh = () => ({ step: 'email', email: '', nick: '', nickEd: false, pw: '', pw2: '', jvMail: '', agree: LG_AGREE.map(([t]) => t === 'req') });   // 저장한 이메일은 로그인 화면을 처음 그릴 때 채움(lgFormDraw — 2026-12-15 「이메일 저장」 되살림, 12-03 「저장 없음」은 되돌림)
 /* 2026-12-15(기획 댓글 6번): 「이메일 저장」 체크박스 — 비밀번호 칸 아래 줄 왼쪽(오른쪽은 「비밀번호를 잊으셨나요?」), 처음엔 해제.
    체크하고 이메일로 로그인하면 그 이메일을 저장(다음에 로그인 화면을 열면 채워지고 체크된 채 · 커서는 비밀번호 칸), 해제하고 이메일로 로그인하면 지움.
    휴넷 아이디로 로그인하면 저장하지 않음(전환하면 아이디가 이메일로 바뀜) */
@@ -3328,7 +3329,7 @@ const lgIdBad = v => S.lg && S.lg.join ? !!v.trim() && !rsMailOk(v) : v.trim().i
 const LG_ID_MSG = '찾을 수 없는 아이디예요. 회원 전환을 완료했다면 이메일로 로그인해 주세요.';
 const lgPwKey = L => L.email.trim().toLowerCase() + '\n' + L.pw;   // 틀린 비밀번호는 그 계정 · 그 값에서만 막음
 // 다음 버튼 = 필수를 다 채우고 오류가 없을 때만 켜짐. 누른 뒤 막힌 값(없는 아이디 · 틀린 비밀번호)은 고칠 때까지 꺼 둠
-const lgCan = () => { const L = S.lg; return L.step === 'snsq' ? !!L.snsPick : L.step === 'email' ? (L.join ? rsMailOk(L.email) && L.email.trim().toLowerCase() !== L.idBad : lgIdOk(L.email) && !!L.pw && lgPwKey(L) !== L.pwBad) : L.step === 'nick' ? !lgNickMsg(L.nick) && L.nick.length <= 10 && L.nick !== L.nickDup : L.step === 'newpw' ? lgPwOk(L.pw) : L.step === 'newpw2' ? lgPwOk(L.pw) && L.pw2 === L.pw : (L.step !== 'sns' || (!lgNickMsg(L.nick) && L.nick.length <= 10 && L.nick !== L.nickDup)) && !!L.age && lgReqOk(L); };
+const lgCan = () => { const L = S.lg; return L.step === 'snsq' ? !!L.snsPick : L.step === 'email' ? (L.join ? rsMailOk(L.email) && L.email.trim().toLowerCase() !== L.idBad : lgIdOk(L.email) && !!L.pw && lgPwKey(L) !== L.pwBad) : L.step === 'nick' ? !lgNickMsg(L.nick) && L.nick.length <= 10 && L.nick !== L.nickDup : L.step === 'newpw' ? lgPwOk(L.pw) : L.step === 'newpw2' ? lgPwOk(L.pw) && L.pw2 === L.pw : (L.step !== 'sns' || (!lgNickMsg(L.nick) && L.nick.length <= 10 && L.nick !== L.nickDup)) && lgReqOk(L); };
 const lgReqOk = L => L.agree.every((on, i) => on || LG_AGREE[i][0] !== 'req');
 const lgChk = on => `<i class="lg-ck ${on ? 'on' : ''}">${ic('<path d="M20 6 9 17l-5-5"/>', 20)}</i>`;
 /* 최근 로그인(추가 제안): 이 브라우저에서 마지막으로 로그인 · 가입한 방법을 기억해 방법 고르기 화면에 '최근 로그인' 말풍선으로 표시
@@ -3397,16 +3398,22 @@ function lgDone(how, via, joined, onb) { try { localStorage.setItem(LG_LAST_KEY,
   if (joined || onb) go('onboard'); else if (S.lgRet) lgBack(); else go(lgAfter());   // 2026-12-19(사용자 지정 — 로그인 §5 · 소셜 로그인 §5 · 회원 전환 T-16): 온보딩 = 가입(joined) · 전환(onb)을 막 마친 회원만 한 번. 다시 로그인한 회원 = 하려던 동작이 있으면 그 화면(lgBack) · 아니면 들어오기 전 화면 · 없으면 홈(전에는 늘 온보딩)
   if (!joined && !onb && S.termsNew) setTimeout(lgReagree, 500); }
 const lgAfter = () => { const f = S.lgFrom || ''; return !f || ['login', 'guest', 'onboard'].includes(f.split('/')[0]) ? 'home' : f; };   // joined = 막 가입함 → 토스트 대신 온보딩 맨 위에 '가입이 완료되었어요'(사라지지 않게)
+/* 2026-12-19(사용자 지정 — Figma 김경훈 12-16 말풍선 「로그인 정책서 2번 = HU 로고(누르면 홈) · 푸터 항상」 → 김나래 같은 날 「모바일도 HU 로고 · 간단 푸터 추가」):
+   모바일 · 태블릿(~1023) 로그인 첫 화면(방법 고르기)만 — ① 모바일 = 왼쪽 위 HU 심볼(HU_MARK, 마크만 · 37×22 = 홈 로고 줄과 같음, 누르면 홈)
+   (태블릿은 왼쪽 갤럭시 패널에 로고가 이미 있어 그대로) ② 화면 바닥 간단 푸터 = 이용약관 | 개인정보 처리방침 / Ⓒ HUNET Corp. | 고객행복센터(기획 참고 이미지 수준, 모양 = 축약 푸터 .ft-sep).
+   PC는 그대로(왼쪽 패널 로고 · 푸터 없음). HU-Library hu/footer type=auth · hu/screen/auth showLogo · showFooter와 같음 */
+const lgFt = () => `<footer class="lg-ft"><nav class="ft-sep" aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a></nav><p class="ft-sep"><small>Ⓒ HUNET Corp.</small><a href="${FT_CS}" target="_blank" rel="noopener noreferrer" title="고객행복센터(새 창)">고객행복센터</a></p></footer>`;
 function renderLogin(arg) {
   if (arg !== 'email') {   // ① 방법 고르기
     S.lg = lgFresh(); const pk = S.app && S.pk === 'on', last = (pk || lgLast() !== '패스키' ? lgLast() : '') || '카카오';   // 기록이 없어도 늘 한 곳에 표시(개발 참고용 기본값 = 카카오) · 2026-12-16: 앱 + 이 기기에 패스키가 켜져 있으면 [패스키로 로그인](최근 로그인 '패스키'는 이 버튼이 보일 때만)
-    view.innerHTML = authShell(0, `<div class="lg lg-pick"><button type="button" class="flt-x lg-x" data-lgx aria-label="닫기">${I.x}</button><h1>오늘 배운 것이<br>내일의 커리어가 돼요</h1><p class="sub">로그인과 회원가입을 한 번에 할 수 있어요.<br>기존 휴넷 회원은 이메일로 전환해요.</p>
+    view.innerHTML = authShell(0, `<div class="lg lg-pick"><a class="lg-logo" href="#${S.auth ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_MARK}</a><button type="button" class="flt-x lg-x" data-lgx aria-label="닫기">${I.x}</button><h1>오늘 배운 것이<br>내일의 커리어가 돼요</h1><p class="sub">로그인과 회원가입을 한 번에 할 수 있어요.<br>기존 휴넷 회원은 이메일로 전환해요.</p>
       <ul class="lg-sns">${LG_SNS.map(([k, n, svg]) => `<li><button type="button" class="lg-sb" data-lgsns="${n}" aria-label="${n}로 계속하기${last === n ? ' (최근 로그인)' : ''}">${last === n ? lgLastTag : ''}<span class="lg-${k}">${svg}</span><b>${n}</b></button></li>`).join('')}</ul>
       <div class="lg-or"><span>또는</span></div>
       ${pk ? `<button type="button" class="lg-pill lg-pk" data-lgpk${last === '패스키' ? ' aria-label="패스키로 로그인 (최근 로그인)"' : ''}>${ic(OS_IC.key, 20)}패스키로 로그인${last === '패스키' ? lgLastTag : ''}</button>${S.lgPkErr ? '<p class="lg-err lg-pke" role="alert">패스키로 로그인하지 못했어요. 다시 시도하거나 다른 방법으로 로그인해 주세요.</p>' : ''}` : ''}
       <a class="lg-pill" href="#login/email"${last === '이메일' ? ' aria-label="이메일로 계속하기 (최근 로그인)"' : ''}>이메일로 계속하기${last === '이메일' ? lgLastTag : ''}</a>
-      <div class="lg-foot"><a href="#guest">로그인 없이 둘러보기</a></div></div>`);
+      <div class="lg-foot"><a href="#guest">로그인 없이 둘러보기</a></div></div>`, lgFt());
     view.querySelector('.au-card').classList.add('lg-c');
+    view.querySelectorAll('.lg-ft [data-ftx]').forEach(a => a.onclick = e => { e.preventDefault(); toast(`${a.dataset.ftx}은 준비 중이에요`); });   // 바닥 푸터와 같음(정책 §4.8 주소가 없는 항목 = 준비 중 알림)
     view.querySelector('[data-lgx]').onclick = lgClose;   // 2026-12-07(모바일) · 2026-12-19(태블릿도): X = 로그인하지 않고 들어오기 전 화면으로
     view.querySelectorAll('[data-lgsns]').forEach(b => b.onclick = () => snsStart(b.dataset.lgsns));
     const pkb = view.querySelector('[data-lgpk]');   // 패스키 OS 창(iOS = 저장된 패스키 · Face ID / AOS = 저장된 패스키 · 지문) → 됨 = 로그인 / 취소 = 그대로 / 안 됨 = 버튼 아래 안내
@@ -3439,9 +3446,9 @@ function lgDraw(focus) {
       <div class="lg-nmeta"><span class="lg-nmsg" id="lgNickMsg" aria-live="polite"></span><span class="lg-ncnt" id="lgNickCnt">${v.length}/10</span></div></div>`;
     if (k === 'email' && L.step === 'sns') return `<div class="lg-f prev lg-fix"><small id="lgSnsLab">${esc(L.sns)} 계정 이메일</small><div class="lg-nrow"><input readonly tabindex="-1" type="text" aria-labelledby="lgSnsLab" value="${esc(v)}"><span class="lg-lock" title="소셜 계정 이메일은 바꿀 수 없어요">${I.lock}</span></div></div>`;   // SNS에서 불러온 이메일 — 고칠 수 없음
     return `<label class="lg-f ${cur ? 'cur' : 'prev'}" ${to ? `data-lgto="${to}"` : ''}><small>${lab}</small><input ${cur ? `data-lgin="${k}"` : 'readonly tabindex="-1"'} type="${cur ? type : 'text'}" autocomplete="${ac}" placeholder="${ph}" value="${esc(v)}"></label>`; };
-  const agree = L.step === 'agree' || L.step === 'sns' ? `<div class="lg-ag"><div class="lg-age"><button type="button" class="lg-all" data-lgage aria-describedby="lgAgeD">${lgChk(L.age)}<b>${LG_AGE}</b></button><p class="lg-age-d" id="lgAgeD">${LG_AGE_D}</p></div>
+  const agree = L.step === 'agree' || L.step === 'sns' ? `<div class="lg-ag">
     <button type="button" class="lg-all" data-lgall>${lgChk(L.agree.every(Boolean))}<b>모두 동의하기</b></button>
-    <ul>${LG_AGREE.map(([t, n], i) => `<li><button type="button" class="lg-ai" data-lgag="${i}">${lgChk(L.agree[i])}<em class="${t}">${t === 'req' ? '필수' : '선택'}</em><span>${n}</span></button>${LG_DOC[n] ? `<button type="button" class="lg-view" data-lgview="${i}" aria-label="${n} 보기">${I.right}</button>` : ''}</li>`).join('')}</ul>${L.e19 && !lgReqOk(L) ? `<p class="lg-err lg-e19" role="alert">${LG_E19}</p>` : ''}</div>` : '';
+    <ul>${LG_AGREE.map(([t, n], i) => `<li><button type="button" class="lg-ai" data-lgag="${i}">${lgChk(L.agree[i])}<em class="${t}">${t === 'req' ? '필수' : '선택'}</em><span>${n}</span></button>${LG_DOC[n] ? `<button type="button" class="lg-view" data-lgview="${i}" aria-label="${n} 보기">${I.right}</button>` : ''}</li>`).join('')}</ul>${L.ageErr && !L.agree[LG_AGE] ? `<p class="lg-err lg-e19" role="alert">${LG_AGE_ERR}</p>` : L.e19 && !lgReqOk(L) ? `<p class="lg-err lg-e19" role="alert">${LG_E19}</p>` : ''}</div>` : '';
   // 비밀번호 단계: '비밀번호를 잊으셨나요?' 오른쪽 한 줄 → 그 아래 [로그인]
   const sub = L.step === 'pw' ? (L.pwNew ? '' : '<div class="lg-sub"><button type="button" class="lg-lnk" data-lgreset>비밀번호를 잊으셨나요?</button></div>')
     : '';
@@ -3510,9 +3517,8 @@ function lgDraw(focus) {
     if (e.target.closest('#lgNext')) { lgNext(); return; }
     const sq = e.target.closest('[data-snsq]'); if (sq) { L.snsPick = sq.dataset.snsq; lgDraw(false); el.querySelector(`[data-snsq="${L.snsPick}"]`)?.focus(); return; }
     const to = e.target.closest('[data-lgto]'); if (to) { L.step = to.dataset.lgto; if (L.step === 'email') L.pw = ''; lgDraw(); return; }
-    if (e.target.closest('[data-lgage]')) { L.age = !L.age; lgDraw(false); return; }
-    if (e.target.closest('[data-lgall]')) { const all = !L.agree.every(Boolean); L.agree = L.agree.map(() => all); lgDraw(false); return; }
-    const ag = e.target.closest('[data-lgag]'); if (ag) { const i = +ag.dataset.lgag; L.agree[i] = !L.agree[i]; lgDraw(false); return; }
+    if (e.target.closest('[data-lgall]')) { const all = !L.agree.every(Boolean); L.agree = L.agree.map(() => all); L.ageErr = !all; lgDraw(false); return; }   // 만 14세가 같이 풀리면 빨간 안내(LG_AGE_ERR)
+    const ag = e.target.closest('[data-lgag]'); if (ag) { const i = +ag.dataset.lgag; L.agree[i] = !L.agree[i]; if (i === LG_AGE) L.ageErr = !L.agree[i]; lgDraw(false); return; }
     const vw = e.target.closest('[data-lgview]'); if (vw) { lgDoc(+vw.dataset.lgview); return; }
     if (e.target.closest('[data-lgfind]')) { fdStart({}); return; }
     if (e.target.closest('[data-lgjoin]')) { L.join = true; L.idBad = ''; if (!rsMailOk(L.email)) L.email = ''; L.pw = ''; lgDraw(); return; }
@@ -5972,7 +5978,7 @@ const dnRs = L => { L.email = DN_MEM; L.rs = rsFreshR(L); };
 const dnFd = o => L => { L.fd = Object.assign(fdFresh(), o); };
 const dnF = (k, v) => () => S.lg.fd && S.lg.fd[k] === v;
 const DN_CVM = LG_LEGACY.hunet1234.mail;
-const dnAg = L => { L.agree = L.agree.map(() => true); L.age = true; };   // 2026-12-19: 약관이 처음엔 비어 있어서, 버튼을 누르는 씬은 모두 체크하고 시작
+const dnAg = L => { L.agree = L.agree.map(() => true); L.ageErr = false; };   // 2026-12-19: 버튼을 누르는 씬은 약관을 모두 체크하고 시작
 const dnCv = (id = 'hunet1234', o = {}) => L => { L.conv = true; L.email = id; cvInit(L); Object.assign(L.cv, o); if (L.cv.sent && !L.cv.ok) rsSend(L.cv); if (o.rej) dnAg(L); };
 const dnSf = k => () => { S.auth = false; S.lgNote = 'sf-' + k; setTimeout(() => toast(LG_SNS_ERR[k]('카카오')), 450); };   // 2026-12-19: 소셜 로그인이 안 될 때(방법 고르기 + 토스트)
 const dnHome = () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.auth = true; };
@@ -6567,7 +6573,8 @@ const DN = [
     ['비밀번호 확인', 'newpw2', L => { L.join = true; L.email = DN_NEW; L.jvMail = DN_NEW; L.pw = 'hunet2026'; }],
     ['닉네임', 'nick', L => { L.join = true; dnJoin(L); }, null, () => !S.lg.nickDup],
     ['닉네임 · 이미 쓰는 닉네임', 'nick', L => { L.join = true; dnJoin(L); L.nick = '배움러'; L.nickEd = true; }, () => lgNext(), () => !!S.lg.nickDup && S.lg.nick === S.lg.nickDup],   // 2026-12-19: 씬 5
-    ['약관 동의', 'agree', L => { L.join = true; dnJoin(L); }, null, () => !S.lg.conv && !S.lg.e19 && !document.querySelector('.flt-ov')],
+    ['약관 동의', 'agree', L => { L.join = true; dnJoin(L); }, null, () => !S.lg.conv && !S.lg.e19 && !S.lg.ageErr && !document.querySelector('.flt-ov')],
+    ['약관 동의 · 만 14세 체크 해제', 'agree', L => { L.join = true; dnJoin(L); L.agree[LG_AGE] = false; L.ageErr = true; }, null, () => !S.lg.conv && !!S.lg.ageErr],   // 2026-12-19: 빨간 안내 「만 14세 이상만 가입할 수 있어요」 · 버튼 꺼짐
     ['약관 보기', 'agree', L => { L.join = true; dnJoin(L); }, () => lgDoc(0), () => !S.lg.conv && !!document.querySelector('.lg-doc') && !document.querySelector('.lg-docf')],
     ['약관 보기 · 불러오지 못함', 'agree', L => { L.join = true; dnJoin(L); S.lgDocFail = 1; }, () => lgDoc(0), () => !!document.querySelector('.lg-docf')],   // 2026-12-19: 씬 8
     ['가입 직전 · 약관이 바뀜', 'agree', L => { L.join = true; dnJoin(L); dnAg(L); L.e19Arm = true; }, () => lgNext(), () => !S.lg.conv && !!S.lg.e19],   // 2026-12-19: 씬 7
