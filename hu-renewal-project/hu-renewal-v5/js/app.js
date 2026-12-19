@@ -249,7 +249,7 @@ function toastFloor() {   // 모바일: 아래쪽에 붙은 것(아래 메뉴 ·
   document.querySelectorAll('.lnb, #bnav, .peek .pk-foot, .flt-f, .dt .act').forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.top > H / 2 && r.top < floor && getComputedStyle(e).visibility !== 'hidden') floor = r.top; });
   return Math.max(0, Math.round(H - floor));
 }
-const toast = (m, note) => { const t = document.getElementById('toast'); t.className = 'toast' + (note ? ' tn' : ''); if (note) t.innerHTML = m; else t.textContent = m; if (innerWidth <= 1023) t.style.setProperty('--tb', toastFloor() + 'px'); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), note ? 3600 : 2400); };   // note = 처리 결과 고지(체크 아이콘 + HTML, 조금 더 오래)
+const toast = (m, note) => { const t = document.getElementById('toast'); t.className = 'toast' + (note ? ' tn' : ''); if (note) t.innerHTML = m; else t.textContent = m; if (!note && t.offsetHeight > 60) t.classList.add('ml'); if (innerWidth <= 1023) t.style.setProperty('--tb', toastFloor() + 'px'); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), note ? 3600 : 2400); };   // note = 처리 결과 고지(체크 아이콘 + HTML, 조금 더 오래)
 const TOTAL = ALL.length;
 const PREM = ALL.filter(x => x.cat2 === 'MBA' || /MBA/.test(x.name)).filter(x => !/도서/.test(x.name)).slice(0, 12).map(x => x.cd);
 const premInfo = cd => { const h = META.get(cd).h; const st = ['모집중', '마감임박 D-2', '모집예정'][h % 3]; return { st, price: [1250000, 900000, 2500000, 700000, 1000000][h % 5], months: h % 5 + 2, lect: h % 10 + 12, period: ['10.05~10.19 · 10.26 개강', '11.02~11.16 · 11.23 개강', '12.01~12.14 · 12.21 개강'][h % 3] }; };
@@ -3202,15 +3202,20 @@ const auSym = k => `<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden=
 const LG_SNS = [
   ['kakao', '카카오', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.6c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-.9 3.4c-.1.3.3.6.5.4l4-2.7c.5.1 1 .1 1.5.1 5.3 0 9.6-3.4 9.6-7.6S17.3 3.6 12 3.6z"/></svg>'],
   ['naver', '네이버', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14.6 12.5 9.2 4.8H4.8v14.4h4.6v-7.7l5.4 7.7h4.4V4.8h-4.6z"/></svg>'],
-  ['apple', '애플', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 12.6c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.1 0 1.6-.7 2.9-.7 1.4 0 1.8.7 3 .7 1.2 0 2-1.1 2.7-2.2.9-1.2 1.2-2.4 1.2-2.5 0 0-2.4-.9-2.5-3.6zM14.2 5.9c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.2z"/></svg>'],
+  ['apple', 'Apple', '<svg viewBox="6 4 44 44" aria-hidden="true"><path fill="currentColor" d="M28.222,20.384 C29.054,20.384 30.097,19.804 30.718,19.031 C31.281,18.331 31.691,17.352 31.691,16.374 C31.691,16.241 31.679,16.108 31.656,16 C30.730,16.036 29.617,16.640 28.949,17.449 C28.421,18.065 27.941,19.031 27.941,20.022 C27.941,20.167 27.964,20.312 27.976,20.360 C28.035,20.372 28.128,20.384 28.222,20.384 Z M25.292,35 C26.429,35 26.933,34.214 28.351,34.214 C29.792,34.214 30.109,34.975 31.375,34.975 C32.617,34.975 33.449,33.792 34.234,32.632 C35.113,31.303 35.476,29.999 35.5,29.938 C35.417,29.914 33.039,28.912 33.039,26.097 C33.039,23.657 34.914,22.558 35.019,22.474 C33.777,20.638 31.890,20.589 31.375,20.589 C29.980,20.589 28.843,21.459 28.128,21.459 C27.355,21.459 26.335,20.638 25.128,20.638 C22.832,20.638 20.5,22.595 20.5,26.291 C20.5,28.586 21.367,31.013 22.433,32.584 C23.347,33.912 24.144,35 25.292,35 Z"/></svg>'],   // 2026-12-19: 사과 = Apple Design Resources 「Logo - SIWA - Logo-only」 원본 경로(모양 · 크기 그대로, 높이 = 버튼의 43.2%). 위치 = Apple 가이드(HIG Sign in with Apple) 동그라미 마스크 예시 siwa-logo-masked-circle과 같게 — 다운로드 파일(2020 Sketch)은 사과가 예시보다 44 기준 2 위(위 22.7%)라, viewBox를 6 4 44 44로 2 내림 → 위 27.3% · 아래 29.5%, 예시와 픽셀 단위로 같음
   ['google', '구글', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.7 19.8 8.1 22 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1C2.4 8.8 2 10.4 2 12s.4 3.2 1.1 4.6z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 3 14.7 2 12 2 8.1 2 4.7 4.2 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>']];
 const LG_MEMBERS = ['kim.hunet@example.com', 'hana.lee@example.com', 'hunet1234', 'hunet5678', 'hunet9012'];
 /* 휴넷 아이디 전환(「HU 회원 전환 플로우」 5402362238) 동작 메모(화면에는 안 보임): 기존 아이디 → 이름 · 가입할 때 등록한 이메일.
    hunet5678의 이메일은 이미 HU 계정이 있어 쓸 수 없음(used — 정책 T-07), hunet9012는 등록한 이메일이 없음(2026-12-17 — 새 이메일 입력 칸만), 표에 없는 아이디는 hunet1234 값을 씀 */
 const LG_LEGACY = { hunet1234: { name: '김휴넷', mail: 'kimhunet90@example.com' }, hunet5678: { name: '이하나', mail: 'hana.lee@example.com', used: true }, hunet9012: { name: '박지윤', mail: '' } };
-const LG_AGREE = [['req', '휴넷 유니버시티 이용약관'], ['req', '개인정보 수집 · 이용 동의'], ['req', '만 14세 이상이에요'], ['opt', '마케팅 정보 수신 동의(이메일)']];   // 2026-12-15(기획 댓글): HU는 문자 발송 채널이 없어 「문자」 뺌 — 가입 · SNS 가입 · 전환 약관 공통
+const LG_AGREE = [['req', '휴넷 유니버시티 이용약관'], ['req', '개인정보 수집 · 이용 동의'], ['opt', '마케팅 정보 수신 동의(이메일)']];   // 2026-12-15(기획 댓글): HU는 문자 발송 채널이 없어 「문자」 뺌 — 가입 · SNS 가입 · 전환 약관 공통. 2026-12-19: 만 14세는 약관이 아니라 나이 확인이라 이 묶음에서 뺌(LG_AGE)
+/* 2026-12-19(사용자 지정 — 김상아 12-16 · 고미정 12-17 말풍선 「만 14세 확인 위치」 · 「모두 동의하기에 만 14세가 섞임」): 만 14세 이상 = 약관 묶음 위 첫 줄(보통 약관보다 먼저 나옴),
+   「모두 동의하기」와 같은 줄 모양(.lg-all)의 체크 하나 + 아래 회색 안내(빨간 오류 아님, 처음부터 보임). 간격을 두고 「모두 동의하기」 = 약관 3개(필수 2 · 선택 1)만 묶음.
+   처음엔 모두 비어 있음(사용자가 직접 체크 — 전에는 필수가 미리 체크돼 있었음). 가입 · 전환 버튼 = 만 14세 + 필수 2개. 가입 · SNS 가입 · 전환 약관 공통 */
+const LG_AGE = '만 14세 이상이에요', LG_AGE_D = '만 14세 이상만 가입할 수 있어요';
 /* 약관 보기(동의 단계 항목 오른쪽 ›): 필터 창과 같은 틀(.flt-ov · .flt — PC 가운데 창, 모바일 아래에서 올라오는 시트) + 약관 본문(더미 문구).
-   아래 [동의하기] = 그 항목을 체크하고 닫음(이미 체크했으면 [확인]). 닫기 · 바깥 · Esc는 체크를 바꾸지 않음. 문서가 없는 '만 14세 이상'에는 › 없음 */
+   아래 [동의하기] = 그 항목을 체크하고 닫음(이미 체크했으면 [확인]). 닫기 · 바깥 · Esc는 체크를 바꾸지 않음. 만 14세는 약관 묶음 밖(문서 없음).
+   2026-12-19(약관 및 정책 §4.3 · §6): 약관을 불러오지 못하면 창 안에 안내 + [다시 시도], 내용을 못 본 채 동의하지 않게 아래 버튼 꺼 둠(동작 메모: S.lgDocFail — 다이렉트 네비로만). ro = 읽기만(로그인 직후 바뀐 약관 안내 창에서 엶) */
 const LG_DOC_DATE = '2026년 12월 1일';
 const lgA = (h, ...b) => `<h3>${h}</h3>${b.join('')}`, lgP = t => `<p>${t}</p>`, lgOL = a => `<ol>${a.map(x => `<li>${x}</li>`).join('')}</ol>`;
 const LG_DOC = {
@@ -3240,13 +3245,15 @@ const LG_DOC = {
     + lgA('4. 보유 기간', lgP('동의를 철회하거나 회원 탈퇴 시까지'))
     + `<p class="note">동의하지 않아도 서비스는 그대로 이용할 수 있어요. 동의한 뒤에도 설정의 알림 받기에서 언제든지 철회할 수 있어요.</p>`
 };
-function lgDoc(i) {
-  const L = S.lg, [t, n] = LG_AGREE[i], body = LG_DOC[n], AG = L.agree; if (!body) return;
+const LG_DOC_FAIL = '<div class="lg-docf"><p>약관을 불러오지 못했어요. 다시 시도해 주세요.</p><button type="button" class="btn line" data-dretry>다시 시도</button></div>';
+function lgDoc(i, ro) {
+  const L = S.lg, [t, n] = LG_AGREE[i], body = LG_DOC[n], AG = ro ? [] : L.agree; if (!body) return;
+  const docB = () => `<p class="lg-doc-meta"><em class="${t}">${t === 'req' ? '필수' : '선택'}</em><span>시행일 ${ro ? '2027년 1월 1일' : LG_DOC_DATE}</span></p>${body}`, fail = !!S.lgDocFail;
   const o = document.createElement('div'); o.id = 'lgDocOv'; o.className = 'flt-ov';
   o.innerHTML = `<div class="flt lg-doc" role="dialog" aria-modal="true" aria-labelledby="lgDocT">
     <header class="flt-h"><b id="lgDocT">${n}</b><button class="flt-x" data-dclose aria-label="닫기">${I.x}</button></header>
-    <div class="flt-b lg-doc-b" tabindex="0"><p class="lg-doc-meta"><em class="${t}">${t === 'req' ? '필수' : '선택'}</em><span>시행일 ${LG_DOC_DATE}</span></p>${body}</div>
-    <footer class="flt-f"><button class="btn ink" data-dok>${AG[i] ? '확인' : '동의하기'}</button></footer></div>`;
+    <div class="flt-b lg-doc-b" tabindex="0">${fail ? LG_DOC_FAIL : docB()}</div>
+    <footer class="flt-f"><button class="btn ink" data-dok${fail ? ' disabled' : ''}>${ro || AG[i] ? '확인' : '동의하기'}</button></footer></div>`;
   document.body.appendChild(o); document.body.classList.add('flt-lock');
   const key = e => {
     if (e.key === 'Escape') return close(false);
@@ -3255,10 +3262,11 @@ function lgDoc(i) {
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   };
   const close = ok => {
-    if (ok) AG[i] = true;
-    o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key);
-    lgDraw(false); const v = document.querySelector(`[data-lgview="${i}"]`); if (v) v.focus();
+    if (ok && !ro) AG[i] = true; S.lgDocFail = 0;
+    o.remove(); if (!document.querySelector('.flt-ov')) document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key);
+    if (ro) return; lgDraw(false); const v = document.querySelector(`[data-lgview="${i}"]`); if (v) v.focus();
   };
+  const rt = o.querySelector('[data-dretry]'); if (rt) rt.onclick = () => { S.lgDocFail = 0; o.querySelector('.lg-doc-b').innerHTML = docB(); o.querySelector('[data-dok]').disabled = false; o.querySelector('.lg-doc-b').focus(); };
   o.onclick = e => { if (e.target === o) close(false); };
   o.querySelector('[data-dclose]').onclick = () => close(false);
   o.querySelector('[data-dok]').onclick = () => close(true);
@@ -3266,7 +3274,7 @@ function lgDoc(i) {
   requestAnimationFrame(() => o.querySelector('[data-dclose]').focus());
 }
 const LG_MKT = LG_AGREE.findIndex(([t]) => t === 'opt');   // 약관 동의의 [선택] 마케팅 정보 수신 동의
-const lgFresh = () => ({ step: 'email', email: '', nick: '', nickEd: false, pw: '', pw2: '', jvMail: '', agree: LG_AGREE.map(([t]) => t === 'req') });   // 저장한 이메일은 로그인 화면을 처음 그릴 때 채움(lgFormDraw — 2026-12-15 「이메일 저장」 되살림, 12-03 「저장 없음」은 되돌림)
+const lgFresh = () => ({ step: 'email', email: '', nick: '', nickEd: false, pw: '', pw2: '', jvMail: '', agree: LG_AGREE.map(() => false), age: false });   // 저장한 이메일은 로그인 화면을 처음 그릴 때 채움(lgFormDraw — 2026-12-15 「이메일 저장」 되살림, 12-03 「저장 없음」은 되돌림)
 /* 2026-12-15(기획 댓글 6번): 「이메일 저장」 체크박스 — 비밀번호 칸 아래 줄 왼쪽(오른쪽은 「비밀번호를 잊으셨나요?」), 처음엔 해제.
    체크하고 이메일로 로그인하면 그 이메일을 저장(다음에 로그인 화면을 열면 채워지고 체크된 채 · 커서는 비밀번호 칸), 해제하고 이메일로 로그인하면 지움.
    휴넷 아이디로 로그인하면 저장하지 않음(전환하면 아이디가 이메일로 바뀜) */
@@ -3318,16 +3326,22 @@ const lgIdBad = v => S.lg && S.lg.join ? !!v.trim() && !rsMailOk(v) : v.trim().i
 const LG_ID_MSG = '찾을 수 없는 아이디예요. 회원 전환을 완료했다면 이메일로 로그인해 주세요.';
 const lgPwKey = L => L.email.trim().toLowerCase() + '\n' + L.pw;   // 틀린 비밀번호는 그 계정 · 그 값에서만 막음
 // 다음 버튼 = 필수를 다 채우고 오류가 없을 때만 켜짐. 누른 뒤 막힌 값(없는 아이디 · 틀린 비밀번호)은 고칠 때까지 꺼 둠
-const lgCan = () => { const L = S.lg; return L.step === 'snsq' ? !!L.snsPick : L.step === 'email' ? (L.join ? rsMailOk(L.email) && L.email.trim().toLowerCase() !== L.idBad : lgIdOk(L.email) && !!L.pw && lgPwKey(L) !== L.pwBad) : L.step === 'nick' ? !lgNickMsg(L.nick) && L.nick.length <= 10 : L.step === 'newpw' ? lgPwOk(L.pw) : L.step === 'newpw2' ? lgPwOk(L.pw) && L.pw2 === L.pw : (L.step !== 'sns' || (!lgNickMsg(L.nick) && L.nick.length <= 10)) && L.agree.every((on, i) => on || LG_AGREE[i][0] !== 'req'); };
+const lgCan = () => { const L = S.lg; return L.step === 'snsq' ? !!L.snsPick : L.step === 'email' ? (L.join ? rsMailOk(L.email) && L.email.trim().toLowerCase() !== L.idBad : lgIdOk(L.email) && !!L.pw && lgPwKey(L) !== L.pwBad) : L.step === 'nick' ? !lgNickMsg(L.nick) && L.nick.length <= 10 && L.nick !== L.nickDup : L.step === 'newpw' ? lgPwOk(L.pw) : L.step === 'newpw2' ? lgPwOk(L.pw) && L.pw2 === L.pw : (L.step !== 'sns' || (!lgNickMsg(L.nick) && L.nick.length <= 10 && L.nick !== L.nickDup)) && !!L.age && lgReqOk(L); };
+const lgReqOk = L => L.agree.every((on, i) => on || LG_AGREE[i][0] !== 'req');
 const lgChk = on => `<i class="lg-ck ${on ? 'on' : ''}">${ic('<path d="M20 6 9 17l-5-5"/>', 20)}</i>`;
 /* 최근 로그인(추가 제안): 이 브라우저에서 마지막으로 로그인 · 가입한 방법을 기억해 방법 고르기 화면에 '최근 로그인' 말풍선으로 표시
-   — 이메일 찾기 대신, SNS로 했는지 이메일로 했는지 헷갈리는 경우를 풀어 줌. 값 = 카카오 · 네이버 · 애플 · 구글 · 이메일 */
+   — 이메일 찾기 대신, SNS로 했는지 이메일로 했는지 헷갈리는 경우를 풀어 줌. 값 = 카카오 · 네이버 · Apple · 구글 · 이메일(2026-12-19: 「애플」 → 「Apple」 — Apple 상표 가이드는 음차 금지, 전에 저장된 「애플」은 Apple로 읽음) */
 const LG_LAST_KEY = 'hu-v5-lastlogin';
-const lgLast = () => { try { return localStorage.getItem(LG_LAST_KEY) || ''; } catch (e) { return ''; } };
+const lgLast = () => { try { const v = localStorage.getItem(LG_LAST_KEY) || ''; return v === '애플' ? 'Apple' : v; } catch (e) { return ''; } };
 const lgLastTag = '<em class="lg-last" aria-hidden="true">최근 로그인</em>';
-const LG_SNS_MAIL = { 카카오: 'hu.kim@kakao.com', 네이버: 'hu.kim@naver.com', 애플: 'hu.kim@icloud.com', 구글: 'hu.kim@gmail.com' };
+const LG_SNS_MAIL = { 카카오: 'hu.kim@kakao.com', 네이버: 'hu.kim@naver.com', Apple: 'hu.kim@icloud.com', 구글: 'hu.kim@gmail.com' };
 const snsPrep = (L, n) => { L.sns = n; L.email = LG_SNS_MAIL[n] || LG_SNS_MAIL.카카오; L.nick = lgNickGen(); L.nickEd = false; };
-function snsStart(n) { const L = lgFresh(); snsPrep(L, n); L.step = 'snsq'; S.lg = L; go('login/email'); }   // 소셜 로그인(처음 보는 SNS 계정) → 휴넷 계정 확인 → (처음이에요) 닉네임 · 이메일 확인 · 약관 / (휴넷 아이디가 있어요) 이메일 또는 휴넷 아이디 단계
+/* 2026-12-19(사용자 지정 — 소셜 로그인 §4-4 · §5): 이미 HU에 가입한 소셜 계정 = 「휴넷에 이미 계정이 있나요?」 없이 바로 로그인 → 들어오기 전 화면(없으면 홈) + 「로그인했어요」. 처음 보는 소셜 계정만 휴넷 계정 확인으로.
+   동작 메모(화면에는 안 보임): 카카오 · 최근 로그인한 소셜 · 이 브라우저에서 소셜 가입을 마친 소셜 = 가입한 계정, 나머지 = 처음 보는 계정 */
+const LG_SNSJ_KEY = 'hu-v5-snsjoined';
+const lgSnsJ = () => { try { return JSON.parse(localStorage.getItem(LG_SNSJ_KEY) || '[]'); } catch (e) { return []; } };
+const lgSnsMem = n => n === '카카오' || lgLast() === n || lgSnsJ().includes(n);
+function snsStart(n) { if (lgSnsMem(n)) return lgDone('로그인했어요', n); const L = lgFresh(); snsPrep(L, n); L.step = 'snsq'; S.lg = L; go('login/email'); }   // 소셜 로그인(처음 보는 SNS 계정) → 휴넷 계정 확인 → (처음이에요) 닉네임 · 이메일 확인 · 약관 / (휴넷 아이디가 있어요) 이메일 또는 휴넷 아이디 단계
 /* 휴넷 계정 확인 고르기 카드 = 휴넷 아이디 전환 ①(로그인할 이메일 고르기)과 같은 라디오 카드. 처음엔 아무것도 고르지 않음 → 고르면 [다음] 켜짐 */
 const snsqOpts = L => `<div class="st-nt lg-sq" role="radiogroup" aria-label="휴넷 계정이 있는지">${[['has','휴넷 아이디가 있어요','휴넷 아이디로 로그인하고 이메일 계정으로 전환해요'],['new','처음이에요, 새로 가입할게요',`${esc(L.sns)} 계정으로 새로 가입해요`]].map(([k,b,d]) => `<button type="button" class="lg-sqo${L.snsPick===k?' on':''}" role="radio" aria-checked="${L.snsPick===k}" data-snsq="${k}"><span><b>${b}</b><small>${d}</small></span><i aria-hidden="true"></i></button>`).join('')}</div>`;   // 2026-12-08: 보안설정과 같은 회색 상자 안 줄 — 마우스를 올리거나 고르면 흰 구역, 고른 줄 = 오른쪽 동그라미 채움
 /* 2026-12-06: 로그인 전 [학습하기]로 로그인하러 왔으면 끝난 뒤 보던 화면으로(정보 패널이 열려 있었으면 같은 항목 패널을 다시 엶). 막 가입했으면 온보딩 → 갤럭시 만들기 끝에 돌아옴 */
@@ -3340,6 +3354,26 @@ function lgBack() { const r = S.lgRet; S.lgRet = null; if (!S.careers.length && 
    모양 · 문구 = 모든 동작 하나로 통일(2026-12-06 사용자 지정) — 다른 확인 창과 같은 틀(.rs-nf): 제목 '로그인이 필요해요' + 메시지 '로그인 페이지로 이동할까요?' + [취소] [확인] [취소] · 바깥 · Esc = 그 자리에 머묾, 기억한 동작은 버림(§7). 로그인 버튼 · 마이클래스 · 갤럭시 펼치기 끝 토스트의 [로그인]은 직접 고른 것이라 바로 로그인 화면(§6)
    o.sel = 로그인 뒤 다시 누를 버튼, o.focus = 누르지 않고 그 칸에 커서만 */
 const lgGo = (o = {}) => { const h = location.hash.slice(1); S.lgRet = { from: !h || h === 'guest' ? 'home' : h, key: PK && PK.sec.isConnected && PK.sec.classList.contains('peeking') ? PK.key : null, top: mainEl.scrollTop, sel: o.sel || null, focus: !!o.focus }; S.lgArm = true; go('login'); };   // 로그인 화면으로 + 로그인 뒤 보던 화면 · 정보 패널로 돌아옴(lgBack)
+/* 2026-12-19(사용자 지정 — 약관 및 정책 §4.6 · §6): 로그인했는데 필수 약관이 바뀌어 있으면 서비스를 쓰기 전에 막음 — 홈 위 안내 창, 바깥 · Esc로 닫히지 않음(동의하거나 로그아웃).
+   바뀐 약관은 › 로 열어 봄(읽기만). 동작 메모: S.termsNew = 다이렉트 네비로만 */
+function lgReagree() {
+  if (document.querySelector('.lg-ra')) return;
+  const o = document.createElement('div'); o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt rs-nf lg-ra" role="alertdialog" aria-modal="true" aria-labelledby="lgRaT" aria-describedby="lgRaD">
+    <div class="rs-nf-b"><h2 id="lgRaT">약관이 바뀌었어요</h2><p id="lgRaD">서비스를 계속 이용하려면 바뀐 약관에 동의해 주세요.</p>
+    <button type="button" class="lg-ra-doc" data-radoc><span>휴넷 유니버시티 이용약관 · 2027년 1월 1일 시행</span>${I.right}</button></div>
+    <footer class="flt-f"><button type="button" class="btn line" data-raout>로그아웃</button><button type="button" class="btn ink" data-raok>동의하고 계속하기</button></footer></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock');
+  const close = () => { o.remove(); S.termsNew = false; if (!document.querySelector('.flt-ov')) document.body.classList.remove('flt-lock'); };
+  o.querySelector('[data-radoc]').onclick = () => lgDoc(0, true);
+  o.querySelector('[data-raout]').onclick = () => { close(); doLogout(); };
+  o.querySelector('[data-raok]').onclick = close;
+  requestAnimationFrame(() => o.querySelector('[data-raok]').focus());
+}
+/* 2026-12-19(사용자 지정 — 소셜 로그인 §6 · §7 · 로그인 §6): 방법 고르기 화면 그대로 + 토스트(두 문장이라 마침표). 사용자가 소셜 창에서 취소 · 뒤로 = 안내 없이 그대로.
+   로그인 만료 = 로그인 화면 + 토스트, 다시 로그인하면 만료 전에 보던 화면으로(lgRet). 동작 메모: 다이렉트 네비로만 */
+const LG_SNS_ERR = { fail: () => '소셜 로그인에 실패했어요. 다시 시도해 주세요.', match: () => '연동된 소셜 계정 정보를 확인할 수 없어요. 고객행복센터에 문의해 주세요.', down: n => `지금 ${n} 로그인이 원활하지 않아요. 다른 방법으로 로그인해 주세요.` };
+const LG_EXP = '로그인이 만료됐어요. 다시 로그인해 주세요.';
 function lgGate(o = {}) {
   if (document.querySelector('.lgg')) return;
   const ov = document.createElement('div'); ov.className = 'flt-ov';
@@ -3357,7 +3391,10 @@ function lgGate(o = {}) {
   document.addEventListener('keydown', key, true); requestAnimationFrame(() => ov.querySelector('[data-lggok]').focus());
 }
 const lgSel = (el, attr) => { const v = el.getAttribute(attr); const q = `[${attr}${v ? `="${CSS.escape(v)}"` : ''}]`; return el.closest('.peek') ? `.peek ${q}` : el.closest('.dtp') ? `.dtp ${q}` : q; };
-function lgDone(how, via, joined) { try { localStorage.setItem(LG_LAST_KEY, via); } catch (e) {} S.auth = true; S.pfSns = null; S.dash = 'open'; saveDash(); S.joined = !!joined; if (how) toast(how); S.lg = lgFresh(); if (S.lgRet && !joined) lgBack(); else go('onboard'); }   // joined = 막 가입함 → 토스트 대신 온보딩 맨 위에 '가입이 완료되었어요'(사라지지 않게)
+function lgDone(how, via, joined, onb) { try { localStorage.setItem(LG_LAST_KEY, via); if (joined && LG_SNS.some(x => x[1] === via)) localStorage.setItem(LG_SNSJ_KEY, JSON.stringify([...new Set([...lgSnsJ(), via])])); } catch (e) {} S.auth = true; S.pfSns = null; S.dash = 'open'; saveDash(); S.joined = !!joined; S.lgNote = ''; if (how) toast(how); S.lg = lgFresh();
+  if (joined || onb) go('onboard'); else if (S.lgRet) lgBack(); else go(lgAfter());   // 2026-12-19(사용자 지정 — 로그인 §5 · 소셜 로그인 §5 · 회원 전환 T-16): 온보딩 = 가입(joined) · 전환(onb)을 막 마친 회원만 한 번. 다시 로그인한 회원 = 하려던 동작이 있으면 그 화면(lgBack) · 아니면 들어오기 전 화면 · 없으면 홈(전에는 늘 온보딩)
+  if (!joined && !onb && S.termsNew) setTimeout(lgReagree, 500); }
+const lgAfter = () => { const f = S.lgFrom || ''; return !f || ['login', 'guest', 'onboard'].includes(f.split('/')[0]) ? 'home' : f; };   // joined = 막 가입함 → 토스트 대신 온보딩 맨 위에 '가입이 완료되었어요'(사라지지 않게)
 function renderLogin(arg) {
   if (arg !== 'email') {   // ① 방법 고르기
     S.lg = lgFresh(); const pk = S.app && S.pk === 'on', last = (pk || lgLast() !== '패스키' ? lgLast() : '') || '카카오';   // 기록이 없어도 늘 한 곳에 표시(개발 참고용 기본값 = 카카오) · 2026-12-16: 앱 + 이 기기에 패스키가 켜져 있으면 [패스키로 로그인](최근 로그인 '패스키'는 이 버튼이 보일 때만)
@@ -3368,7 +3405,7 @@ function renderLogin(arg) {
       <a class="lg-pill" href="#login/email"${last === '이메일' ? ' aria-label="이메일로 계속하기 (최근 로그인)"' : ''}>이메일로 계속하기${last === '이메일' ? lgLastTag : ''}</a>
       <div class="lg-foot"><a href="#guest">로그인 없이 둘러보기</a></div></div>`);
     view.querySelector('.au-card').classList.add('lg-c');
-    view.querySelector('[data-lgx]').onclick = lgClose;   // 2026-12-07(모바일): X = 로그인하지 않고 들어오기 전 화면으로
+    view.querySelector('[data-lgx]').onclick = lgClose;   // 2026-12-07(모바일) · 2026-12-19(태블릿도): X = 로그인하지 않고 들어오기 전 화면으로
     view.querySelectorAll('[data-lgsns]').forEach(b => b.onclick = () => snsStart(b.dataset.lgsns));
     const pkb = view.querySelector('[data-lgpk]');   // 패스키 OS 창(iOS = 저장된 패스키 · Face ID / AOS = 저장된 패스키 · 지문) → 됨 = 로그인 / 취소 = 그대로 / 안 됨 = 버튼 아래 안내
     if (pkb) pkb.onclick = () => osPk('login', { onDone: () => { S.lgPkErr = false; lgDone('로그인했어요', '패스키'); }, onCancel: () => pkb.focus(), onFail: () => { S.lgPkErr = true; renderLogin(arg); view.querySelector('[data-lgpk]')?.focus(); } });
@@ -3400,8 +3437,9 @@ function lgDraw(focus) {
       <div class="lg-nmeta"><span class="lg-nmsg" id="lgNickMsg" aria-live="polite"></span><span class="lg-ncnt" id="lgNickCnt">${v.length}/10</span></div></div>`;
     if (k === 'email' && L.step === 'sns') return `<div class="lg-f prev lg-fix"><small id="lgSnsLab">${esc(L.sns)} 계정 이메일</small><div class="lg-nrow"><input readonly tabindex="-1" type="text" aria-labelledby="lgSnsLab" value="${esc(v)}"><span class="lg-lock" title="소셜 계정 이메일은 바꿀 수 없어요">${I.lock}</span></div></div>`;   // SNS에서 불러온 이메일 — 고칠 수 없음
     return `<label class="lg-f ${cur ? 'cur' : 'prev'}" ${to ? `data-lgto="${to}"` : ''}><small>${lab}</small><input ${cur ? `data-lgin="${k}"` : 'readonly tabindex="-1"'} type="${cur ? type : 'text'}" autocomplete="${ac}" placeholder="${ph}" value="${esc(v)}"></label>`; };
-  const agree = L.step === 'agree' || L.step === 'sns' ? `<div class="lg-ag"><button type="button" class="lg-all" data-lgall>${lgChk(L.agree.every(Boolean))}<b>모두 동의하기</b></button>
-    <ul>${LG_AGREE.map(([t, n], i) => `<li><button type="button" class="lg-ai" data-lgag="${i}">${lgChk(L.agree[i])}<em class="${t}">${t === 'req' ? '필수' : '선택'}</em><span>${n}</span></button>${LG_DOC[n] ? `<button type="button" class="lg-view" data-lgview="${i}" aria-label="${n} 보기">${I.right}</button>` : ''}</li>`).join('')}</ul></div>` : '';
+  const agree = L.step === 'agree' || L.step === 'sns' ? `<div class="lg-ag"><div class="lg-age"><button type="button" class="lg-all" data-lgage aria-describedby="lgAgeD">${lgChk(L.age)}<b>${LG_AGE}</b></button><p class="lg-age-d" id="lgAgeD">${LG_AGE_D}</p></div>
+    <button type="button" class="lg-all" data-lgall>${lgChk(L.agree.every(Boolean))}<b>모두 동의하기</b></button>
+    <ul>${LG_AGREE.map(([t, n], i) => `<li><button type="button" class="lg-ai" data-lgag="${i}">${lgChk(L.agree[i])}<em class="${t}">${t === 'req' ? '필수' : '선택'}</em><span>${n}</span></button>${LG_DOC[n] ? `<button type="button" class="lg-view" data-lgview="${i}" aria-label="${n} 보기">${I.right}</button>` : ''}</li>`).join('')}</ul>${L.e19 && !lgReqOk(L) ? `<p class="lg-err lg-e19" role="alert">${LG_E19}</p>` : ''}</div>` : '';
   // 비밀번호 단계: '비밀번호를 잊으셨나요?' 오른쪽 한 줄 → 그 아래 [로그인]
   const sub = L.step === 'pw' ? (L.pwNew ? '' : '<div class="lg-sub"><button type="button" class="lg-lnk" data-lgreset>비밀번호를 잊으셨나요?</button></div>')
     : '';
@@ -3451,12 +3489,12 @@ function lgDraw(focus) {
         const raw = inp.value, kept = raw.replace(/[^가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9]/g, ''), clean = kept.slice(0, 10);   // 10자 넘는 것은 말없이 자름
         if (clean !== raw) inp.value = clean;
         L.nick = clean; L.nickEd = true; cnt.textContent = `${clean.length}/10`; nb.disabled = !lgCan();
-        const m = kept !== raw ? '닉네임에 사용할 수 없는 문자가 있어요. (한글·영문·숫자만)' : lgNickMsg(clean);
+        const m = kept !== raw ? '닉네임에 사용할 수 없는 문자가 있어요. (한글·영문·숫자만)' : lgNickErr(L, clean);
         setMsg(m || '사용할 수 있는 닉네임이에요', !m);
       };
       inp.oninput = e => { if (e.isComposing) { cnt.textContent = `${Math.min(inp.value.length, 10)}/10`; return; } check(); };
       inp.addEventListener('compositionend', check);
-      if (L.nickEd) { const m = lgNickMsg(L.nick); setMsg(m || '사용할 수 있는 닉네임이에요', !m); }
+      if (L.nickEd) { const m = lgNickErr(L); setMsg(m || '사용할 수 있는 닉네임이에요', !m); }
       regen.onclick = () => {   // 연타 방지로 잠깐 잠금, 횟수 제한 없음
         regen.disabled = true; regen.classList.remove('spin'); void regen.offsetWidth; regen.classList.add('spin'); L.nick = lgNickGen(L.nick); L.nickEd = false; inp.value = L.nick; cnt.textContent = `${L.nick.length}/10`; setMsg(''); nb.disabled = !lgCan();
         setTimeout(() => { regen.disabled = false; }, 400);
@@ -3470,6 +3508,7 @@ function lgDraw(focus) {
     if (e.target.closest('#lgNext')) { lgNext(); return; }
     const sq = e.target.closest('[data-snsq]'); if (sq) { L.snsPick = sq.dataset.snsq; lgDraw(false); el.querySelector(`[data-snsq="${L.snsPick}"]`)?.focus(); return; }
     const to = e.target.closest('[data-lgto]'); if (to) { L.step = to.dataset.lgto; if (L.step === 'email') L.pw = ''; lgDraw(); return; }
+    if (e.target.closest('[data-lgage]')) { L.age = !L.age; lgDraw(false); return; }
     if (e.target.closest('[data-lgall]')) { const all = !L.agree.every(Boolean); L.agree = L.agree.map(() => all); lgDraw(false); return; }
     const ag = e.target.closest('[data-lgag]'); if (ag) { const i = +ag.dataset.lgag; L.agree[i] = !L.agree[i]; lgDraw(false); return; }
     const vw = e.target.closest('[data-lgview]'); if (vw) { lgDoc(+vw.dataset.lgview); return; }
@@ -3527,6 +3566,17 @@ function lgFormDraw(el, focus) {
   };
   if (focus !== false) requestAnimationFrame(() => { const f = lgIdOk(L.email) ? ip : ie; f.focus(); const n = f.value.length; try { f.setSelectionRange(n, n); } catch (x) {} });   // 아이디가 채워져 있으면 비밀번호 칸부터
 }
+/* 2026-12-19(사용자 지정 — 회원가입 E-02 · §6 · §7): 닉네임 중복 확인은 [다음] · [동의하고 시작하기]를 누를 때 서버가 — 이미 쓰는 닉네임이면 칸 아래 빨간 안내 + 버튼 꺼짐, 고치면 풀림(동작 메모: LG_NICK_TAKEN = 이미 쓰는 닉네임) */
+const LG_NICK_TAKEN = ['배움러', '휴넷러', '성장러'], LG_NICK_DUP = '이미 사용 중인 닉네임이에요. 다른 닉네임을 입력해 주세요.';
+const lgNickErr = (L, v = L.nick) => lgNickMsg(v) || (v && v === L.nickDup ? LG_NICK_DUP : '');
+function lgNickTaken(L) {
+  if (!LG_NICK_TAKEN.includes(L.nick)) return false; L.nickDup = L.nick; L.nickEd = true;
+  const m = document.getElementById('lgNickMsg'), nb = document.getElementById('lgNext');
+  if (m) { m.textContent = LG_NICK_DUP; m.className = 'lg-nmsg bad'; m.closest('.lg-f')?.classList.add('err'); } if (nb) nb.disabled = true; return true;
+}
+/* 2026-12-19(회원가입 E-19 · §4-3 행 11): 가입하는 사이 약관이 바뀜 = 가입하지 않고 필수 약관 체크를 모두 풂 + 목록 아래 빨간 안내, 다시 체크하면 버튼이 켜짐(동작 메모: L.e19Arm — 다이렉트 네비로만) */
+const LG_E19 = '약관이 바뀌었어요. 바뀐 약관을 확인하고 다시 동의해 주세요.', LG_E14 = '일시적인 오류가 발생했어요. 잠시 후 다시 시도해 주세요.';
+function lgE19(L) { if (!L.e19Arm) return false; L.e19Arm = false; L.e19 = true; L.agree = L.agree.map((on, i) => LG_AGREE[i][0] === 'req' ? false : on); lgDraw(false); return true; }
 function lgNext() {
   const L = S.lg; if (!lgCan() || document.getElementById('lgNext')?.hasAttribute('aria-busy')) return;   // 보내는 중 · 로그인 중에는 Enter 연타 무시
   if (L.step === 'snsq') {   // 휴넷 아이디가 있어요 = 이메일 또는 휴넷 아이디 단계(로그인하면 이메일 계정 전환) · 처음이에요 = SNS 가입(닉네임 · 약관)
@@ -3544,7 +3594,8 @@ function lgNext() {
     L.pw = '';
     if (L.jvMail === id) { L.step = 'newpw'; return lgDraw(); }   // 이미 인증한 같은 이메일(뒤로 갔다 온 경우)
     const nb = document.getElementById('lgNext'); if (nb) { nb.disabled = true; nb.setAttribute('aria-busy', 'true'); nb.textContent = '보내는 중…'; }
-    return setTimeout(() => { L.jv = {}; rsSend(L.jv); L.step = 'verify'; lgDraw(); }, 500);
+    return setTimeout(() => { if (L.jFail) { L.jFail = false; if (nb) { nb.removeAttribute('aria-busy'); nb.textContent = LG_JOIN.email.go; nb.disabled = !lgCan(); } return toast(LG_E14); }   // 2026-12-19(회원가입 E-14): 인증번호를 보내지 못함 = 화면 · 입력값 그대로 + 토스트, 바로 다시 누를 수 있음(동작 메모: L.jFail — 다이렉트 네비로만)
+      L.jv = {}; rsSend(L.jv); L.step = 'verify'; lgDraw(); }, 500);
   }
   if (L.step === 'email') {   // 한 화면 로그인(로그인 정책서 §4-3): 누르면 로딩(버튼 · 칸 잠금) → 맞으면 로그인(기존 휴넷 아이디 = 이메일 계정 전환으로) · 아니면 비밀번호 칸 아래 안내 하나
     const nb = document.getElementById('lgNext'), ins = [...document.querySelectorAll('#lgStep [data-lgin]')];
@@ -3564,13 +3615,14 @@ function lgNext() {
   }
   if (L.step === 'newpw') { L.step = 'newpw2'; L.pw2 = ''; return lgDraw(); }   // 비밀번호 → 확인 칸이 맨 위에 추가
   if (L.step === 'newpw2') { L.step = 'nick'; if (!L.nick) { L.nick = lgNickGen(); L.nickEd = false; } return lgDraw(); }
-  if (L.step === 'nick') { L.step = 'agree'; return lgDraw(false); }
-  if (L.step === 'sns') { NAME = L.nick || NAME; const mk = L.agree[LG_MKT]; lgDone('', L.sns, true); if (mk) mktDone(true); return; }   // 마케팅 동의 = 처리 결과 고지(정보통신망법 §50⑧)
+  if (L.step === 'nick') { if (lgNickTaken(L)) return; L.step = 'agree'; return lgDraw(false); }
+  if (L.step === 'sns') { if (lgNickTaken(L) || lgE19(L)) return; NAME = L.nick || NAME; const mk = L.agree[LG_MKT]; lgDone('', L.sns, true); if (mk) mktDone(true); return; }   // 마케팅 동의 = 처리 결과 고지(정보통신망법 §50⑧)
   if (L.conv && L.cv) {   // 전환 마무리: 고른 이메일이 로그인 아이디가 됨 · 닉네임은 자동 생성(정책 — 화면엔 안 보임) → 전환 완료 화면
     const nb = document.getElementById('lgNext'); if (nb) { nb.disabled = true; nb.setAttribute('aria-busy', 'true'); nb.textContent = '전환하는 중…'; }
     return setTimeout(() => { if (S.lg !== L || L.step !== 'agree') return; if (L.cv.rej) { if (nb) { nb.removeAttribute('aria-busy'); nb.textContent = '동의하고 전환하기'; nb.disabled = !lgCan(); } return cvRej(L.cv.rej); }   // 2026-12-17: 서버가 거절 = 안내 창(동작 메모: L.cv.rej = 'used' 이미 다른 계정이 쓰는 이메일 · 'exp' 이메일 인증 시간 지남 — 다이렉트 네비로만 재현)
       const m = L.cv.ok.toLowerCase(); if (!LG_MEMBERS.includes(m)) LG_MEMBERS.push(m); L.email = L.cv.ok; L.nick = lgNickGen(); L.step = 'cvdone'; lgDraw(); if (L.agree[LG_MKT]) mktDone(true); }, 600);   // 전환 약관에서 마케팅 동의 = 전환 완료 화면에서 처리 결과 고지
   }
+  if (lgE19(L)) return; if (L.jRej === 'exp') { L.jRej = ''; return cvRej('exp'); }   // 2026-12-19: 가입 직전 서버 확인 — 약관이 바뀜(E-19) · 이메일 인증 시간이 지남(S-06, 전환 ⑤와 같은 창) — 동작 메모: 다이렉트 네비로만
   NAME = L.nick || NAME; const mk = L.agree[LG_MKT]; lgDone('', '이메일', true); if (mk) mktDone(true);   // 가입 때 마케팅 정보 수신에 동의 = 온보딩에서 처리 결과 고지(토스트 + 알림함, §50⑧)
 }
 /* 비밀번호 재설정(「(완) 비밀번호 재설정」 정책서 5308219876) — 로그인 비밀번호 단계의 '비밀번호를 잊으셨나요?'로 들어옴.
@@ -3733,7 +3785,7 @@ function rsDraw(el, focus) {
     ag.onclick = () => { rsSend(O); cs.forEach(c => { c.value = ''; c.disabled = false; }); ag.hidden = true; rb.hidden = false; showErr(false); toast('인증번호를 다시 보냈어요'); tick(); cs[0].focus(); };
     const check = () => {
       const v = cs.map(c => c.value).join(''); if (v.length < 6) return;
-      if (v !== '000000') { clearInterval(RS_T); if (L.step === 'verify') { L.jvMail = L.email.trim().toLowerCase(); L.step = 'newpw'; L.pw = ''; } else if (L.step === 'cv2') { C.ok = C.sent; R.np = R.np2 = ''; R.c = false; L.step = 'cv3'; } else { R.c = false; L.step = 'rs3'; } return lgDraw(); }
+      if (v !== '000000') { clearInterval(RS_T); if (L.step === 'verify') { L.jvMail = L.email.trim().toLowerCase(); L.step = L.jBack || 'newpw'; if (!L.jBack) L.pw = ''; L.jBack = ''; } else if (L.step === 'cv2') { C.ok = C.sent; R.np = R.np2 = ''; R.c = false; L.step = 'cv3'; } else { R.c = false; L.step = 'rs3'; } return lgDraw(); }
       O.tries++; cs.forEach(c => { c.value = ''; });
       if (O.tries >= 5) return lock('tries');
       showErr(true, `인증번호가 올바르지 않아요. (${O.tries}/5)`); cs[0].focus();
@@ -3825,10 +3877,11 @@ function rsNext() {
     }
     if (C.pick === 'old' || (C.ok && C.ok.toLowerCase() === m.toLowerCase())) { C.ok = m; L.rs.np = L.rs.np2 = ''; L.rs.c = false; L.step = 'cv3'; return lgDraw(); }   // 가입 이메일은 인증 없이 바로 비밀번호(정책 §4-3 단계 1) · 이미 인증한 같은 이메일(뒤로 갔다 온 경우)
     rsBusy(true, '보내는 중…');
-    return setTimeout(() => { if (S.lg !== L || L.step !== 'cv1') return; C.sent = m; rsSend(C); L.step = 'cv2'; lgDraw(); }, 500);
+    return setTimeout(() => { if (S.lg !== L || L.step !== 'cv1') return; if (C.sendFail) { C.sendFail = false; rsBusy(false); return toast(LG_E14); }   // 2026-12-19(회원 전환 §7): 인증번호를 보내지 못함 = 그대로 + 토스트(동작 메모: C.sendFail — 다이렉트 네비로만)
+      C.sent = m; rsSend(C); L.step = 'cv2'; lgDraw(); }, 500);
   }
   if (L.step === 'cv3') { if (!R.c) { R.c = true; R.np2 = ''; return lgDraw(); } L.step = 'agree'; return lgDraw(false); }   // 전환 ② 비밀번호 → 확인 칸 → ③ 약관 동의
-  if (L.step === 'cvdone') return lgDone('', '이메일');   // 전환 완료 → 온보딩(정책: 완료 토스트 없음)
+  if (L.step === 'cvdone') return lgDone('', '이메일', false, true);   // 전환 완료 → 온보딩(정책: 완료 토스트 없음)
   if (L.step === 'fd2') {   // [로그인 하기] = 이메일 또는 휴넷 아이디 단계 — 비밀번호 찾기였으면 입력한 기존 아이디를 채워 둠(임시 비밀번호로 로그인 → 전환)
     const id = F.mode === 'pw' ? F.found : '';
     if (id && !LG_MEMBERS.includes(id.toLowerCase())) LG_MEMBERS.push(id.toLowerCase());
@@ -3866,7 +3919,8 @@ function cvRej(k) {
   const key = e => { if (e.key === 'Escape') close(); };
   const close = () => {
     o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key);
-    const L = S.lg, C = L.cv; if (!C) return; const m = (C.ok || '').toLowerCase();
+    const L = S.lg, C = L.cv; if (!C) { L.jv = {}; rsSend(L.jv); L.jvMail = ''; L.jBack = 'agree'; L.step = 'verify'; return lgDraw(); }   // 2026-12-19: 가입 직전 인증 시간 지남(S-06) = 이메일 인증 단계로, 새 인증번호를 바로 보냄 · 비밀번호 · 닉네임 · 약관 체크는 그대로(인증하면 약관 단계로 돌아옴)
+    const m = (C.ok || '').toLowerCase();
     if (k === 'used') { if (C.pick === 'old') C.avail = false; C.pick = 'new'; C.email = ''; C.dup = m; }
     C.rej = ''; C.ok = ''; C.sent = ''; L.rs.np = L.rs.np2 = ''; L.rs.c = false; L.step = 'cv1'; lgDraw();
   };
@@ -4982,7 +5036,7 @@ function renderMbQuit() {
    웹 결제만 다룸(앱 스토어 결제 안내 · 버튼은 앱 화면 몫). [구매내역으로 이동] = 구매내역 화면(#purchases, 연간 해지예약 = 그 연간 결제 건 주문 상세로 바로, 2026-12-06) */
 const LV_WHY = ['자주 이용하지 않아서', '원하는 콘텐츠가 없어서', '다른 서비스를 이용할 예정이어서', '개인정보 보호를 위해', '기타'];
 const LV_CHK = ['학습이력·진도율, 스킬포인트·스킬 데이터가 삭제돼요', '수강증·오픈배지, 마이클래스 데이터가 삭제돼요', '결제·거래 기록은 관련 법령에 따라 일정 기간 보관돼요'];
-const LV_SNS = ['카카오', '네이버', '애플', '구글'];
+const LV_SNS = ['카카오', '네이버', 'Apple', '구글'];
 const lvFresh = (o = {}) => Object.assign({ why: null, opn: '', pw: '', err: '', sns: LV_SNS.includes(lgLast()), hold: '', d7: false }, o);   // sns = 소셜 전용 계정(마지막 로그인 수단으로 봄) · hold = 환불 진행 중(refund) / 결제 결과 확인 중(paying) · d7 = 연간 결제 후 7일 이내
 const lvBlock = () => {   // 정책서 §4-1 · §4-5 — 겹치면 위에서부터 먼저 걸리는 하나
   const M = S.mb, L = S.lv || {};
@@ -5916,7 +5970,10 @@ const dnRs = L => { L.email = DN_MEM; L.rs = rsFreshR(L); };
 const dnFd = o => L => { L.fd = Object.assign(fdFresh(), o); };
 const dnF = (k, v) => () => S.lg.fd && S.lg.fd[k] === v;
 const DN_CVM = LG_LEGACY.hunet1234.mail;
-const dnCv = (id = 'hunet1234', o = {}) => L => { L.conv = true; L.email = id; cvInit(L); Object.assign(L.cv, o); if (L.cv.sent && !L.cv.ok) rsSend(L.cv); };
+const dnAg = L => { L.agree = L.agree.map(() => true); L.age = true; };   // 2026-12-19: 약관이 처음엔 비어 있어서, 버튼을 누르는 씬은 모두 체크하고 시작
+const dnCv = (id = 'hunet1234', o = {}) => L => { L.conv = true; L.email = id; cvInit(L); Object.assign(L.cv, o); if (L.cv.sent && !L.cv.ok) rsSend(L.cv); if (o.rej) dnAg(L); };
+const dnSf = k => () => { S.auth = false; S.lgNote = 'sf-' + k; setTimeout(() => toast(LG_SNS_ERR[k]('카카오')), 450); };   // 2026-12-19: 소셜 로그인이 안 될 때(방법 고르기 + 토스트)
+const dnHome = () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.auth = true; };
 const lvDn = (k, o = {}) => () => { pfDn('info'); const { mb, ...lv } = o; S.mb = mbFresh(k, mb || {}); S.lv = lvFresh(Object.assign({ sns: false }, lv)); };   // 회원 탈퇴: 멤버십 상태 + 탈퇴 화면 값
 const lvAt = b => current[0] === 'profile' && current[1] === 'leave' && !!S.lv && lvBlock() === b;
 /* 다이렉트 네비 '콘텐츠' — 유형별 정보 패널 바로 가기(사용자 지정 2026-12-05): 콘텐츠 목록 + 그 유형 콘텐츠의 정보 패널을 바로 열어 둠(로그인 · 멤버십 상태는 그대로) */
@@ -6488,26 +6545,38 @@ const DN = [
      2026-12-15(사용자 지정 「다이렉트 네비 순서 정리」): 묶음 순서는 그대로, 묶음 안 = 화면이 나오는 차례 · 갈래 화면은 갈라지는 화면 바로 뒤 — 통합검색 관심 스킬만 = 스킬 전체보기 갈래 뒤, 비밀번호 변경 = 현재와 같음 → 새 비밀번호 확인 → 현재 비밀번호 틀림, 멤버십 = 가입 → 결제창 → 실패 → 완료 → 구독중 · 무료체험 → 변경 → 해지 → 결제 확인 필요 → 만료, 모달 = 뜨는 화면의 묶음 순서 */
   ['주요 화면', [['비로그인 홈', '#guest'], ['로그인 홈', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); }, null, () => !homeLater() && !document.querySelector('.evp-ov')], ['로그인 홈 · 이벤트 팝업', '#home', () => { S.later = false; S.careers = [...CR_DEF]; S.crNew = new Set(); S.evSeen = false; document.querySelector('.evp-ov [data-evx]')?.click(); try { localStorage.removeItem(EVP_KEY); } catch (e) {} }, null, () => !!document.querySelector('.evp-ov')], ['로그인 홈 · 커리어 없음', '#home', () => { S.careers = []; S.later = true; }, null, homeLater], ['로그인 홈 · 커리어 선택하기(취소)', '#pickcareer', () => { S.careers = []; S.later = true; }],   ['프리미엄', '#premium'], ['통합검색 · 결과 많음', `#search/${encodeURIComponent('기획')}`, () => { S.srTab = '전체'; }, null, () => current[0] === 'search' && S.srTab === '전체' && S.q === '기획'], ['통합검색 · 결과 적음', `#search/${encodeURIComponent('예산')}`, () => { S.srTab = '전체'; }, null, () => current[0] === 'search' && S.srTab === '전체' && S.q === '예산'], ['통합검색 · 콘텐츠 탭(유형 칩)', `#search/${encodeURIComponent('리더십')}`, () => { S.srTab = '콘텐츠'; S.srTy = '전체'; }, null, () => current[0] === 'search' && S.srTab === '콘텐츠'], ['통합검색 · 스킬 전체보기', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !S.srOwn && !S.srCr && !S.srLk], ['통합검색 · 스킬 전체보기 · 보유 스킬', `#srskills/${encodeURIComponent('디자인')}`, () => { S.auth = true; S.srOwn = true; S.srCr = ''; S.srLk = false; S.srY = 0; }, null, () => !!S.srOwn && !S.srCr], ['통합검색 · 스킬 전체보기 · 커리어 고름', `#srskills/${encodeURIComponent('디자인')}`, () => { S.srOwn = false; S.srCr = 'UX 디자이너'; S.srLk = false; S.srY = 0; }, null, () => !!S.srCr], ['통합검색 · 스킬 전체보기 · 관심 스킬만', `#srskills/${encodeURIComponent('데이터')}`, () => { S.auth = true; S.srOwn = false; S.srCr = ''; S.srLk = true; S.srLkQ = '데이터'; S.srY = 0; }, null, () => !!S.srLk], ['통합검색 · 커리어 전체보기', `#srcareers/${encodeURIComponent('기획')}`, () => { S.srY = 0; }]]],
   ['로그인 · 가입', [   // 2026-12-08(사용자 지정): 유저 흐름 순서 — 방법 고르기 → SNS → 이메일 로그인 → 회원가입(이메일 → 인증 → 비밀번호 → 닉네임 → 약관) → 온보딩 → 마이커리어 → 갤럭시 만들기. 갈래 화면은 갈라지는 화면 바로 뒤
-    ['방법 고르기', '#login'],
+    ['방법 고르기', '#login', null, null, () => !S.lgNote],
+    ['방법 고르기 · 소셜 로그인 실패', '#login', dnSf('fail'), null, () => S.lgNote === 'sf-fail'],   // 2026-12-19: 씬 3 — 인증 실패 · 상태값 불일치 · 인가 코드 만료도 같은 문구
+    ['방법 고르기 · 소셜 계정 정보 확인 불가', '#login', dnSf('match'), null, () => S.lgNote === 'sf-match'],
+    ['방법 고르기 · 소셜 로그인 장애 · 점검', '#login', dnSf('down'), null, () => S.lgNote === 'sf-down'],
+    ['로그인 만료', '#login', () => { S.auth = false; S.lgRet = { from: 'dashboard', key: null, top: 0, sel: null, focus: false }; S.lgArm = true; S.lgNote = 'exp'; setTimeout(() => toast(LG_EXP), 450); }, null, () => S.lgNote === 'exp'],   // 2026-12-19: 씬 4 — 다시 로그인하면 보던 화면(여기서는 마이클래스)으로
     ['SNS · 휴넷 계정 확인', 'snsq', L => snsPrep(L, '카카오')],
     ['SNS 가입(닉네임 · 약관)', 'sns', L => snsPrep(L, '카카오')],
     ['이메일 로그인', 'email', L => { L.saveInit = true; }, null, () => !S.lg.join && !S.lg.dup && !S.lg.pwNew && !S.lg.pwBad && !S.lg.save && (!S.lg.email || S.lg.email.includes('@'))],
     ['이메일 로그인 · 이메일 저장', 'email', L => { L.saveInit = true; L.save = true; L.email = DN_MEM; }, null, () => !S.lg.join && !S.lg.dup && !S.lg.pwNew && !S.lg.pwBad && !!S.lg.save],   // 2026-12-15: 저장한 이메일이 채워지고 체크된 채
     ['이메일 로그인 · 실패', 'email', L => { L.email = DN_MEM; }, () => { dnType('[data-lgin="pw"]', 'hunet12'); lgNext(); }, () => !S.lg.join && !!S.lg.pwBad && S.lg.email.includes('@')],
-    ['회원가입', 'email', L => { L.join = true; }, null, () => !!S.lg.join],
+    ['로그인 완료 · 들어오기 전 화면(없으면 홈)', '#home', () => { dnHome(); S.lgNote = 'ok'; setTimeout(() => toast('로그인했어요'), 450); }, null, () => S.lgNote === 'ok'],   // 2026-12-19: 씬 2 — 다시 로그인한 회원은 온보딩 없이(소셜 · 이메일 · 휴넷 아이디 공통)
+    ['로그인 직후 · 약관이 바뀜', '#home', () => { dnHome(); S.termsNew = true; setTimeout(lgReagree, 500); }, null, () => !!document.querySelector('.lg-ra')],   // 2026-12-19: 씬 10
+    ['회원가입', 'email', L => { L.join = true; }, null, () => !!S.lg.join && S.lgNote !== 'e14'],
+    ['회원가입 · 일시적인 오류', 'email', L => { L.join = true; L.email = DN_NEW; L.jFail = true; S.lgNote = 'e14'; }, () => lgNext(), () => !!S.lg.join && S.lgNote === 'e14'],   // 2026-12-19: 씬 9 — 인증번호를 보내지 못함도 같은 문구
     ['회원가입 · 가입된 이메일', 'email', L => { L.email = DN_MEM; L.dup = DN_MEM; }, null, () => !S.lg.join && !!S.lg.dup],
     ['이메일 인증', 'verify', L => { L.join = true; L.email = DN_NEW; L.jv = {}; rsSend(L.jv); }],
     ['비밀번호 만들기', 'newpw', L => { L.join = true; L.email = DN_NEW; L.jvMail = DN_NEW; }],
     ['비밀번호 확인', 'newpw2', L => { L.join = true; L.email = DN_NEW; L.jvMail = DN_NEW; L.pw = 'hunet2026'; }],
-    ['닉네임', 'nick', L => { L.join = true; dnJoin(L); }],
-    ['약관 동의', 'agree', L => { L.join = true; dnJoin(L); }, null, () => !S.lg.conv],
-    ['약관 보기', 'agree', L => { L.join = true; dnJoin(L); }, () => lgDoc(0), () => !S.lg.conv],
+    ['닉네임', 'nick', L => { L.join = true; dnJoin(L); }, null, () => !S.lg.nickDup],
+    ['닉네임 · 이미 쓰는 닉네임', 'nick', L => { L.join = true; dnJoin(L); L.nick = '배움러'; L.nickEd = true; }, () => lgNext(), () => !!S.lg.nickDup && S.lg.nick === S.lg.nickDup],   // 2026-12-19: 씬 5
+    ['약관 동의', 'agree', L => { L.join = true; dnJoin(L); }, null, () => !S.lg.conv && !S.lg.e19 && !document.querySelector('.flt-ov')],
+    ['약관 보기', 'agree', L => { L.join = true; dnJoin(L); }, () => lgDoc(0), () => !S.lg.conv && !!document.querySelector('.lg-doc') && !document.querySelector('.lg-docf')],
+    ['약관 보기 · 불러오지 못함', 'agree', L => { L.join = true; dnJoin(L); S.lgDocFail = 1; }, () => lgDoc(0), () => !!document.querySelector('.lg-docf')],   // 2026-12-19: 씬 8
+    ['가입 직전 · 약관이 바뀜', 'agree', L => { L.join = true; dnJoin(L); dnAg(L); L.e19Arm = true; }, () => lgNext(), () => !S.lg.conv && !!S.lg.e19],   // 2026-12-19: 씬 7
+    ['가입 직전 · 인증 시간 지남', 'agree', L => { L.join = true; dnJoin(L); dnAg(L); L.jRej = 'exp'; }, () => lgNext(), () => !S.lg.conv && !!document.querySelector('[data-cvrj="exp"]')],   // 2026-12-19: 씬 6 — 전환 ⑤와 같은 창, [다시 인증하기] = 이메일 인증 단계
     ['온보딩 · 가입 직후', '#onboard', () => { S.joined = true; }, null, () => !!S.joined], ['온보딩', '#onboard', () => { S.joined = false; }, null, () => !S.joined], ['마이커리어', '#mycareer'], ['갤럭시 만들기', '#building']]],
   ['휴넷 아이디 전환', [
     ['휴넷 아이디로 로그인', 'email', L => { L.email = 'hunet1234'; }, null, () => !S.lg.join && !S.lg.pwBad && !!S.lg.email && !S.lg.email.includes('@')],
     ['휴넷 아이디로 로그인 · 실패', 'email', L => { L.email = 'hunet9999'; }, () => { dnType('[data-lgin="pw"]', 'hunet2026'); lgNext(); }, () => !S.lg.join && !!S.lg.pwBad && !S.lg.email.includes('@')],
     ['이메일 고르기', 'cv1', dnCv(), null, () => !!S.lg.cv && S.lg.cv.avail && S.lg.cv.pick === 'old'],
-    ['다른 이메일 입력', 'cv1', dnCv('hunet1234', { pick: 'new' }), null, () => !!S.lg.cv && S.lg.cv.avail && S.lg.cv.pick === 'new'],
+    ['다른 이메일 입력', 'cv1', dnCv('hunet1234', { pick: 'new' }), null, () => !!S.lg.cv && S.lg.cv.avail && S.lg.cv.pick === 'new' && S.lgNote !== 'cv-e14'],
+    ['다른 이메일 · 인증번호를 보내지 못함', 'cv1', L => { dnCv('hunet1234', { pick: 'new', email: DN_NEW, sendFail: true })(L); S.lgNote = 'cv-e14'; }, () => rsNext(), () => !!S.lg.cv && S.lgNote === 'cv-e14'],   // 2026-12-19: 씬 9(회원 전환 §7)
     ['쓸 수 없는 이메일', 'cv1', dnCv('hunet5678'), null, () => !!S.lg.cv && !S.lg.cv.avail && !S.lg.cv.none],
     ['등록한 이메일 없음', 'cv1', dnCv('hunet9012'), null, () => !!S.lg.cv && S.lg.cv.none],   // 2026-12-17
     ['나가기 확인', 'cv1', dnCv(), () => cvExit()],
@@ -6732,7 +6801,7 @@ function dnSync() {   // 지금 화면에 맞는 항목을 표시(눌러 연 항
   dnList();
 }
 function dnGo(i) {
-  const it = DNI[i]; if (!it) return; dnCur = dnLast = i; S.appDn = DN_ID[i]; dnG = it.gi; dnAt = Date.now(); S.app = INAPP; S.osSim = '';   // 2026-12-16: 앱 화면(폰 틀)은 그 항목 prep이 켬 — 콘텐츠 상세 · 로그인이 앱 화면이 된 뒤로 웹 항목이 틀에 남지 않게
+  const it = DNI[i]; if (!it) return; S.lgNote = ''; S.lgDocFail = 0; S.termsNew = false; document.getElementById('toast')?.classList.remove('on'); dnCur = dnLast = i; S.appDn = DN_ID[i]; dnG = it.gi; dnAt = Date.now(); S.app = INAPP; S.osSim = '';   // 2026-12-16: 앱 화면(폰 틀)은 그 항목 prep이 켬 — 콘텐츠 상세 · 로그인이 앱 화면이 된 뒤로 웹 항목이 틀에 남지 않게
   document.querySelectorAll('.flt-ov').forEach(o => { const x = o.querySelector('[data-nfback], .flt-x, [data-lggno], [data-crxno], [data-lvxno]'); if (x) x.click(); else o.remove(); });   // 열린 창은 닫고
   document.body.classList.remove('flt-lock'); clearInterval(RS_T); closeFinder();
   if (it.h) { if (it.prep) it.prep(); if (location.hash === it.h) render(); else location.hash = it.h; return dnList(); }

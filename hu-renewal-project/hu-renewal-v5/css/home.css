@@ -320,7 +320,8 @@ body.bare .main{padding:0;background:none}
 .checks li.on i{background:var(--ink-bg)}
 
 /* ---------- 토스트 ---------- */
-.toast{position:fixed;left:50%;bottom:96px;z-index:40;transform:translate(-50%,12px);opacity:0;pointer-events:none;padding:var(--spacing-6) var(--spacing-10);border-radius:var(--radius-full);background:var(--ink-bg);color:var(--on-ink);font-size:var(--fs-m);transition:opacity .2s,transform .2s;white-space:nowrap;letter-spacing:var(--tracking-tight)}
+.toast{position:fixed;left:50%;bottom:96px;z-index:40;transform:translate(-50%,12px);opacity:0;pointer-events:none;padding:var(--spacing-6) var(--spacing-10);border-radius:var(--radius-full);background:var(--ink-bg);color:var(--on-ink);font-size:var(--fs-m);transition:opacity .2s,transform .2s;width:max-content;max-width:calc(100vw - 32px);white-space:normal;word-break:keep-all;text-align:center;line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}   /* 2026-12-19: 긴 토스트는 두 줄로 감쌈(전에는 한 줄 고정이라 375 폭에서 화면 밖으로 넘침) — 두 줄이면 .ml = 알림형 토스트와 같은 모서리 */
+.toast.ml{border-radius:var(--radius-lg)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* 처리 결과 고지 토스트(마케팅 수신 동의 · 철회) — 체크 아이콘 + '[HU] 날짜'를 옅게, 좁은 화면에서는 줄바꿈 */
 .toast.tn{display:flex;align-items:center;gap:var(--spacing-4);width:max-content;max-width:calc(100vw - 32px);padding:var(--spacing-6) var(--spacing-10) var(--spacing-6) var(--spacing-8);border-radius:var(--radius-lg);white-space:normal;line-height:var(--lh-body)}
@@ -3073,7 +3074,7 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .au-card.lg-c{text-align:center}
 .lg h1{font-size:var(--fs-xl);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--trk-xl);color:var(--ink)}
 .lg-pick .sub{margin-top:var(--spacing-6)}
-.lg-sns{display:flex;justify-content:center;gap:var(--spacing-10);list-style:none;margin:var(--spacing-20) 0 0;padding:0}
+.lg-sns{display:flex;justify-content:center;gap:var(--spacing-10);list-style:none;margin:var(--spacing-24) 0 0;padding:0}   /* 위 48(2026-12-19, 40 → 48 · 모바일 32 → 48): 「최근 로그인」 말풍선이 동그라미 위 8에 떠도 위 설명과 겹치지 않게 — HU-Library hu/social-login 위 여백 16과 같음 */
 .lg-sb{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-4);padding:0;background:none;border:0;cursor:pointer;color:var(--typography-black-80);font-size:var(--fs-s);font-weight:var(--font-medium);letter-spacing:var(--tracking-tight)}
 .lg-sb span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;transition:transform .2s,box-shadow .2s}
 .lg-sb span svg{width:28px;height:28px}
@@ -3081,10 +3082,13 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .lg-sb b{font-weight:var(--font-medium)}
 .lg-kakao{background:#FEE500}
 .lg-naver{background:#03C75A}
-.lg-apple{background:#000}
+/* Apple(2026-12-19 — Figma 김경훈 12-17 말풍선 · Apple Sign in with Apple 가이드): 밝은 바탕 = 검정 버튼 · 흰 로고, 어두운 바탕(다크 모드) = 흰 버튼 · 검정 로고(검정 버튼은 어두운 바탕 금지) */
+.lg-apple{background:#000;color:#fff}
+[data-theme='dark'] .lg-apple{background:#fff;color:#000}
 .lg-google{background:#fff;box-shadow:inset 0 0 0 var(--border-1) var(--line-outline)}
 .lg-sb:hover .lg-google{box-shadow:inset 0 0 0 var(--border-1) var(--line-outline),var(--shadow-md)}
 .lg-sb span.lg-google svg{width:26px;height:26px}
+.lg-sb span.lg-apple svg{width:100%;height:100%}   /* Apple 원본 로고 = 버튼 크기 그대로(원본에 여백 포함 — 작게 넣거나 자르지 않음, 2026-12-19) */
 .lg-or{display:flex;align-items:center;gap:var(--spacing-6);margin:var(--spacing-16) 0 var(--spacing-10);font-size:var(--fs-s);color:var(--typography-black-45);letter-spacing:var(--tracking-tight)}
 .lg-or::before,.lg-or::after{content:"";flex:1;height:1px;background:var(--line)}
 .lg-pill{display:flex;align-items:center;justify-content:center;height:52px;border-radius:var(--radius-full);background:var(--fill);color:var(--ink);font-size:var(--fs-m);font-weight:var(--font-medium);transition:background .15s;letter-spacing:var(--tracking-tight)}
@@ -3093,7 +3097,9 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .lg-sb,.lg-pill{position:relative}
 .lg-last{position:absolute;z-index:1;bottom:calc(100% - 8px);left:50%;transform:translateX(-50%);padding:var(--spacing-1) var(--spacing-4);border-radius:var(--radius-full);background:var(--ink-bg);color:var(--on-ink);font-size:var(--text-12);font-style:normal;font-weight:var(--font-medium);line-height:16px;letter-spacing:var(--tracking-tight);white-space:nowrap;pointer-events:none;animation:lgLast .4s cubic-bezier(.22,.9,.25,1) .15s backwards}
 .lg-last::after{content:"";position:absolute;top:100%;left:50%;margin-left:calc(var(--spacing-2) * -1);border:var(--border-4) solid transparent;border-top-color:var(--ink-bg);border-bottom:0}   /* 글자 12(사용자 지정 예외) · 높이 22 · 꼬리 4 */
-.lg-sb .lg-last{bottom:auto;top:-16px}
+/* 2026-12-19(Figma 김경훈 12-17 말풍선 — Apple 버튼 둘레 여백 = 높이의 1/10 이상): 동그라미 윗변을 가리던 말풍선(위 −16)을 꼬리 끝이 동그라미 위 8에 오게 띄움 — 네 브랜드 공통, hover로 동그라미가 2 뜨면 말풍선도 같이 */
+.lg-sb .lg-last{bottom:calc(100% + var(--spacing-4) + var(--border-4));transition:translate .2s}
+.lg-sb:hover .lg-last{translate:0 -2px}
 .lg-pill .lg-last{left:auto;right:28px;transform:none;bottom:calc(100% - 8px)}
 @keyframes lgLast{from{opacity:0;translate:0 4px}}
 @media (prefers-reduced-motion:reduce){.lg-last{animation:none}}
@@ -3259,6 +3265,15 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .lg-ck svg{stroke-width:2}
 .lg-view{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--typography-black-45)}
 .lg-view:hover{background:var(--role-hover);color:var(--ink)}
+/* 2026-12-19(사용자 지정): 만 14세 = 약관 묶음 위 첫 줄(모두 동의하기와 같은 줄 모양) + 아래 회색 안내 — 체크 글자 시작에 맞춤(16 + 체크 24 + 12), 간격 24 뒤에 모두 동의하기 */
+.lg-age{margin-bottom:var(--spacing-12)}
+.lg-age-d{margin:var(--spacing-4) 0 0;padding-left:calc(var(--spacing-8) + 24px + var(--spacing-6));font-size:var(--fs-s);line-height:var(--lh-body);letter-spacing:var(--tracking-tight);color:var(--typography-black-60)}
+.lg-e19{margin:var(--spacing-2) 0 0 var(--spacing-8)}   /* 가입 직전 약관이 바뀜(E-19) — 목록 들여쓰기에 맞춤 */
+.lg-docf{min-height:44vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--spacing-8);text-align:center}   /* 약관을 불러오지 못함 */
+.lg-docf p{margin:0;color:var(--typography-black-60);word-break:keep-all}
+.lg-docf .btn{width:auto;height:40px;padding:0 var(--spacing-10)}
+.lg-ra-doc{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-4);width:100%;height:44px;margin-top:var(--spacing-8);padding:0;background:none;border:0;color:var(--ink);font-size:var(--fs-s);letter-spacing:var(--tracking-tight);text-align:left;cursor:pointer}   /* 로그인 직후 바뀐 약관 안내 창의 약관 줄(›로 열어 봄) */
+.lg-ra-doc svg{flex:none;color:var(--icon-solid)}
 /* 약관 보기 창 — 필터 창 틀(.flt)을 그대로 쓰고 본문만 */
 .lg-doc{width:min(880px,100%)}
 .lg-doc .flt-h b{font-weight:var(--font-bold)}
@@ -3277,7 +3292,7 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .lg-doc-b th{background:var(--fill);font-weight:var(--font-bold);color:var(--ink);white-space:nowrap}
 .lg-doc-b .note{margin-top:var(--spacing-12);padding:var(--spacing-8);border-radius:var(--radius-md);background:var(--fill);color:var(--typography-black-60)}
 @media (max-width:767px){
-  .lg-sns{gap:var(--spacing-8);margin-top:var(--spacing-16)}
+  .lg-sns{gap:var(--spacing-8)}
   .lg-sb span{width:60px;height:60px}
 }
 
@@ -5489,9 +5504,10 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .au-main:has(.lg-pick,.au-ben):not(:has(.lg-back)){align-items:center}
 }
 /* 2026-12-07(사용자 지정 — 모바일 2차) */
-/* ① 모바일 로그인 방법 고르기: 오른쪽 위 X(누르면 들어오기 전 화면 — 2026-12-07 사용자 지정, 전에 있던 왼쪽 위 작은 로고는 뺌). PC · 태블릿은 숨김 */
+/* ① 모바일 · 태블릿 로그인 방법 고르기: 오른쪽 위 X(누르면 들어오기 전 화면 — 2026-12-07 사용자 지정, 전에 있던 왼쪽 위 작은 로고는 뺌). PC는 숨김
+      2026-12-19(사용자 지정 — Figma 김경훈 12-17 말풍선 「모바일 · 태블릿 X」): 태블릿(768~1023)도 보임 — 오른쪽 본문(.au-main) 위 · 오른쪽 8. HU-Library hu/view/auth/pick 「닫기 X」와 같음 */
 .lg-x{display:none}
-@media (max-width:767px){
+@media (max-width:1023px){
   .au-main{position:relative}
   .lg-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;display:flex;width:40px;height:40px}
   .lg-x svg{width:24px;height:24px}
