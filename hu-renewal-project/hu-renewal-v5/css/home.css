@@ -7471,7 +7471,8 @@ body.cnfs-on{overflow:hidden}
 
 /* ===== 마이클래스 맨 위 띠 · 커리어 바(2026-12-19, 사용자 지정) — js crBarHTML · mchHTML =====
    맨 위 띠(.mch) = 프로필(사진 · 이름 · 멤버십) · 알림 · 바로가기 + 커리어 바(.crb). 커리어 바에서 고른 커리어 기준으로 아래 데이터가 바뀜.
-   기본 커리어 알약(고정, 「기본」 표시) │ 관심 커리어 알약(같은 모양) · [전체 커리어 ⌄] ……… ✦추천 [커리어 · 가까움 · +] */
+   2차(사용자 지정): 기본 커리어 알약(고정, 「기본」 표시 · 파란 테두리) │ 관심 커리어 알약 │ ✦추천 [커리어 · 가까움 · +](관심 커리어가 없을 때만) ……… [전체 커리어 ⌄](맨 오른쪽)
+   고른 표시: 기본 = 파란 테두리 + 옅은 파랑 면(학습 현황 고른 칸과 같은 값), 관심 = 그보다 약하게(회색 면 + 진한 회색 선) */
 .fd-c .mch{grid-column:1 / -1}
 .mch-top{display:flex;align-items:center;gap:var(--spacing-8);min-width:0}
 .mch .prof-avw .prof-av{width:56px;height:56px}
@@ -7489,19 +7490,24 @@ body.cnfs-on{overflow:hidden}
 .crb-p:hover{background:var(--fill)}
 .crb-p svg{flex:none;width:20px;height:20px}
 .crb-p .t{max-width:200px;overflow:hidden;text-overflow:ellipsis}
-.crb-p.on{background:var(--ink-bg);box-shadow:none;color:var(--on-ink)}
-.crb-p.on:hover{background:var(--ink-bg-hover)}
+.crb-p.on{background:var(--fill);box-shadow:inset 0 0 0 var(--border-1) var(--line-strong);font-weight:var(--font-bold)}   /* 관심 커리어 고름 = 기본보다 약하게(2차) */
+.crb-p.on:hover{background:var(--nececef)}
+.crb-p.base{box-shadow:inset 0 0 0 1.5px var(--key)}   /* 기본 커리어 = 늘 파란 테두리(학습 현황 고른 칸과 같은 1.5 · 키 색 — 톤을 고르면 톤 색) */
+.crb-p.base.on{background:var(--teef4ff);font-weight:var(--font-bold)}
+html[data-ac] .crb-p.base.on{background:color-mix(in srgb,var(--ac) 9%,var(--mixb))}
+.crb-p.base.on:hover{background:color-mix(in srgb,var(--key) 12%,var(--mixb))}
 .crb-tag{display:inline-flex;align-items:center;height:20px;margin-left:var(--spacing-1);padding:0 var(--spacing-3);border-radius:var(--radius-xs);background:var(--fill);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-60)}
-.crb-p.on .crb-tag{background:rgba(255,255,255,.16);color:var(--on-ink)}
-[data-theme='dark'] .crb-p.on .crb-tag{background:rgba(0,0,0,.12)}
+.crb-p.base .crb-tag{background:color-mix(in srgb,var(--key) 10%,var(--bg-surface));color:var(--key-text)}
+.crb-p.base.on .crb-tag{background:color-mix(in srgb,var(--key) 14%,var(--bg-surface))}
 .crb-sep{flex:none;width:var(--border-1);height:20px;margin:0 var(--spacing-2);background:var(--line)}
 .crb-p.new{animation:crbIn .5s cubic-bezier(.34,1.56,.64,1)}
 @keyframes crbIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
-.crb-all{display:inline-flex;align-items:center;gap:var(--spacing-2);height:40px;padding:0 var(--spacing-6) 0 var(--spacing-8);border-radius:var(--radius-full);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-60);letter-spacing:var(--tracking-tight);white-space:nowrap;transition:background-color .15s,color .15s}
+.crb-all{display:inline-flex;align-items:center;gap:var(--spacing-2);flex:none;height:40px;margin-left:auto;margin-right:calc(var(--spacing-4) * -1);padding:0 var(--spacing-6) 0 var(--spacing-8);border-radius:var(--radius-full);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-60);letter-spacing:var(--tracking-tight);white-space:nowrap;transition:background-color .15s,color .15s}
 .crb-all:hover,.crb-all.on{background:var(--fill);color:var(--ink)}
 .crb-all svg{width:16px;height:16px;transition:transform .2s}
 .crb-all.on svg{transform:rotate(180deg)}
-.crb-rec{display:flex;align-items:center;gap:var(--spacing-4);margin-left:auto;min-width:0}
+.crb-rec{display:flex;align-items:center;gap:var(--spacing-4);min-width:0}
+.crb-rec::before{content:"";flex:none;width:var(--border-1);height:20px;margin:0 var(--spacing-2) 0 calc(var(--spacing-4) * -1);background:var(--line)}   /* 기본 │ 추천(관심 커리어 사이 구분선과 같은 자리) */
 .crb-rl{display:inline-flex;align-items:center;gap:var(--spacing-2);flex:none;font-size:var(--fs-s);font-weight:var(--font-bold);color:var(--key-text);letter-spacing:var(--tracking-tight)}
 .crb-rl svg{width:16px;height:16px}
 .crb-rc{display:inline-flex;align-items:center;gap:var(--spacing-4);min-width:0;height:40px;padding:0 var(--spacing-2) 0 var(--spacing-6);border-radius:var(--radius-full);border:var(--border-1) dashed color-mix(in srgb,var(--key) 45%,transparent);background:color-mix(in srgb,var(--key) 6%,var(--bg-surface));font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);letter-spacing:var(--tracking-tight);white-space:nowrap}
@@ -7538,16 +7544,39 @@ body.cnfs-on{overflow:hidden}
 .crd-a svg{width:16px;height:16px}
 .crd-r:hover .crd-a{box-shadow:inset 0 0 0 var(--border-1) var(--line-strong)}
 .crd-r.on .crd-a{background:var(--ink-bg);box-shadow:none;color:var(--on-ink)}
-/* 위 상자 = 고른 커리어의 숫자만(PC: 왼쪽 커리어 · 보유 스킬 + 막대 │ 오른쪽 포인트 · 상위 %, 아래 받은 증명서) */
+/* ===== 커리어 상자(.crx, 2026-12-19 2차 — 사용자 지정) — js renderDash crx · levelHTML =====
+   커리어 바에서 고른 커리어 하나 = 상자 하나: 맨 위 커리어(이름 · 보유 스킬 + 막대, 그 아래 나의 스킬 포인트 · 상위 %) + 받은 증명서,
+   그 아래 학습 현황 → 마이 스킬(그 커리어 스킬만)을 가는 선으로 나눠 차례로. 전에는 위 상자 · 마이 스킬 · 학습 현황(오른쪽)이 따로 된 상자 세 개 */
+.fd-c .crx{grid-column:1 / -1}
+.crx .lv{margin:0;padding:0;border-radius:0;background:none}
+.crx .lv-cert{text-align:left}
+.crx .lv-cert b small{margin-left:1px;font-size:inherit;font-weight:inherit;color:inherit}
+.crx>.crx-s{margin-top:var(--spacing-16);padding-top:var(--spacing-16);border-top:var(--border-1) solid var(--line)}
+.crx .fd-sk-h h3{font-size:var(--text-16);letter-spacing:var(--tracking-tight)}   /* 안쪽 제목(학습 현황 · 마이 스킬) = 16 — 상자 제목인 커리어 이름(20)보다 한 단계 아래 */
+.crx .fd-st,.fd2 .crx .fd-st{min-height:0;height:auto}
+.crx .fd-st>.fd-sk-h{min-height:34px}   /* 마이 스킬 제목 줄(오른쪽 버튼 34)과 같은 높이 */
+.crx .fd-st .pills{margin-top:var(--spacing-4)}
 @media (min-width:1024px){
-  .fd-c:not(.fd-mp) .fd-hero-c{display:block}
-  .fd-c:not(.fd-mp) .fd-hero-c .lv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--spacing-10);padding:0}
-  .fd-c:not(.fd-mp) .fd-hero-c .lv>.lv2{grid-column:1;grid-row:1}
-  .fd-c:not(.fd-mp) .fd-hero-c .lv>.lv-bar{grid-column:1;grid-row:2}
-  .fd-c:not(.fd-mp) .fd-hero-c .lv-pt-box{display:contents}
-  .fd-c:not(.fd-mp) .fd-hero-c .lv-pt-box>.lv2{grid-column:2;grid-row:1;margin:0;padding-left:var(--spacing-10);border-left:var(--border-1) solid var(--line)}
-  .fd-c:not(.fd-mp) .fd-hero-c .lv-pt-box>.lv-note{grid-column:2;grid-row:2;margin:var(--spacing-3) 0 0;padding-left:var(--spacing-10)}
-  .fd-c:not(.fd-mp) .fd-hero-c .lv-cert{grid-column:1 / -1;grid-row:3;margin-top:var(--spacing-12)}
+  /* 맨 위: 왼쪽 커리어(최대 600) │ 오른쪽 받은 증명서 카드(위 = 이름, 아래 = 개수) */
+  .fd-c:not(.fd-mp) .crx .lv{display:grid;grid-template-columns:minmax(0,600px) minmax(240px,1fr);column-gap:var(--spacing-20)}
+  .fd-c:not(.fd-mp) .crx .lv>.lv2{grid-column:1;grid-row:1}
+  .fd-c:not(.fd-mp) .crx .lv>.lv-bar{grid-column:1;grid-row:2}
+  .fd-c:not(.fd-mp) .crx .lv-pt-box{grid-column:1;grid-row:3}
+  .fd-c:not(.fd-mp) .crx .lv-pt-box>.lv2{margin-bottom:0}
+  .fd-c:not(.fd-mp) .crx .lv-cert{grid-column:2;grid-row:1 / 4;justify-self:end;align-self:stretch;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:center;column-gap:var(--spacing-3);width:min(300px,100%);margin:0;padding:var(--spacing-10)}
+  .fd-c:not(.fd-mp) .crx .lv-cert>svg:first-child{grid-column:1;grid-row:1}
+  .fd-c:not(.fd-mp) .crx .lv-cert>span{grid-column:2;grid-row:1}
+  .fd-c:not(.fd-mp) .crx .lv-cert>svg:last-child{grid-column:3;grid-row:1}
+  .fd-c:not(.fd-mp) .crx .lv-cert>b{grid-column:1 / -1;grid-row:2;align-self:end;font-size:var(--text-24);line-height:var(--lh-heading);letter-spacing:var(--tracking-tighter)}
+  .fd-c:not(.fd-mp) .crx .lv-cert>b small{font-size:var(--fs-m);font-weight:var(--font-medium)}
+  /* 학습 현황: 왼쪽 제목 · 기간 탭 · 네 칸(440) │ 오른쪽 그래프 */
+  .fd-c:not(.fd-mp) .crx .fd-st{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:var(--spacing-20);align-items:start}
+  .fd-c:not(.fd-mp) .crx .fd-st>.fd-sk-h{grid-column:1;grid-row:1}
+  .fd-c:not(.fd-mp) .crx .fd-st>.pills{grid-column:1;grid-row:2}
+  .fd-c:not(.fd-mp) .crx .fd-st>.tiles{grid-column:1;grid-row:3}
+  .fd-c:not(.fd-mp) .crx .fd-st>.fd-hist{grid-column:2;grid-row:1 / 4;align-self:stretch}
+  .fd-c:not(.fd-mp) .crx .tiles.hs-tl>button{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--spacing-4);height:auto;min-height:80px;padding:var(--spacing-6) var(--spacing-8);white-space:normal;line-height:var(--lh-heading)}   /* 네 칸 = 위 이름 · 아래 값(모바일과 같은 모양) — 옆 그래프 높이와 맞춤 */
+  .fd-c:not(.fd-mp) .crx .tiles.hs-tl>button b{align-self:flex-end;white-space:nowrap}
 }
 /* 모바일 · 태블릿(마이클래스 한 줄 배치 .fd-mp) */
 @media (max-width:1023px){
@@ -7558,13 +7587,15 @@ body.cnfs-on{overflow:hidden}
 }
 /* 모바일(~767): 알약 줄 = 옆으로 밀기(넘치면), 추천 = 아래 한 줄, 전체 커리어 목록 = 좌우 꽉 */
 @media (max-width:767px){
-  .fd-c .crb-row{display:block}
-  .fd-c .crb-ps{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--spacing-8) * -1);padding:0 var(--spacing-8);scrollbar-width:none}
+  .fd-c .crb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:0}   /* 2차: 알약 줄(옆으로 밀기) │ [전체 커리어 ⌄] 오른쪽 고정, 추천 = 아래 한 줄 */
+  .fd-c .crb-ps{grid-column:1;grid-row:1;flex-wrap:nowrap;overflow-x:auto;margin:0 0 0 calc(var(--spacing-8) * -1);padding:0 var(--spacing-6) 0 var(--spacing-8);scrollbar-width:none}
   .fd-c .crb-ps::-webkit-scrollbar{display:none}
-  .fd-c .crb-ps{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--spacing-8),#000 calc(100% - var(--spacing-8)),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 var(--spacing-8),#000 calc(100% - var(--spacing-8)),transparent)}   /* 양 끝 흐림 = 옆으로 더 있음(좌우 안쪽 여백 16 안이라 멈춰 있을 땐 알약이 안 흐려짐) */
-  .fd-c .crb-p,.fd-c .crb-all{flex:none}
+  .fd-c .crb-ps{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--spacing-8),#000 calc(100% - var(--spacing-6)),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 var(--spacing-8),#000 calc(100% - var(--spacing-6)),transparent)}   /* 양 끝 흐림 = 옆으로 더 있음(왼쪽 16 · 오른쪽 12 안쪽 여백 안이라 멈춰 있을 땐 알약이 안 흐려짐) */
+  .fd-c .crb-p{flex:none}
+  .fd-c .crb-all{grid-column:2;grid-row:1;margin:0 calc(var(--spacing-4) * -1) 0 0;padding:0 var(--spacing-4) 0 var(--spacing-6)}
   .fd-c .crb-p .t{max-width:160px}
-  .fd-c .crb-rec{margin:var(--spacing-6) 0 0}
+  .fd-c .crb-rec{grid-column:1 / -1;grid-row:2;margin:var(--spacing-6) 0 0}
+  .fd-c .crb-rec::before{display:none}
   .fd-c .crb-rc{flex:1;min-width:0}
   .fd-c .crb-rc .t{flex:1;max-width:none}
   .fd-c .crb-rc .cr-mb{display:none}

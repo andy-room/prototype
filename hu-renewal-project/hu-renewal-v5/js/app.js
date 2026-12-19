@@ -1276,10 +1276,11 @@ function syncTopM() { document.querySelectorAll('.top [data-mpanel]').forEach(b 
 const crNew = k => !!(S.crNew && S.crNew.has(k));   // 마이커리어 추가 창에서 막 담은 커리어 = 아직 학습 기록 없음 → 목표 커리어 구역 · 마이 스킬이 0부터(사용자 지정 2026-12-04)
 function levelHTML() {   // 레벨은 없애고 '나의 스킬 포인트' + 같은 커리어 학습자 중 상위 % · 32차: 목표 커리어 = 고른(대표) 마이커리어
   const k = crCur(), base = k === crBase(), fresh = crNew(k) || crZero(k), f = hsF(), c = careerOf(k), n = c ? c.pool.length : 0, own = fresh ? 0 : crOwnOf(k).length, pt = fresh ? 0 : Math.round(4740 * f * (base ? 1 : own / 3) / 10) * 10, rk = f === 1 ? 18 : 20 + hash(k) % 35;   // 2026-12-19(사용자 지정): 맨 위 커리어 바에서 고른 커리어(기본 · 관심) 기준 — 관심 커리어 = 가진 스킬 중 그 커리어와 겹치는 것만   // 포인트 · 상위 %도 커리어마다(학습 현황과 같은 배율), 보유 스킬은 마이 스킬과 같게
-  return `<dl class="lv2"><div><dt>${base ? '기본 커리어' : '관심 커리어'}</dt><dd class="lv2-cr"><span class="cr-ic" aria-hidden="true">${CI((c || { tags: ['pm'] }).tags[0], 20)}</span><span class="t">${esc(k)}</span></dd></div><div class="r"><dt>보유 스킬</dt><dd class="num lv2-own"><span data-cnt="${own}">${own}</span><small class="lv2-of"><i>/</i>${n}</small></dd></div></dl>
+  const cN = mcData('증명서', false).length, cv = fresh ? 0 : base ? cN : Math.round(cN * f);   // 2026-12-19 2차(사용자 지정 「받은 증명서는 커리어와 연관」): 받은 증명서도 고른 커리어 기준 — 기본 = 전체, 관심 = 학습 현황과 같은 배율
+  return `<dl class="lv2"><div><dt>커리어</dt><dd class="lv2-cr"><span class="cr-ic" aria-hidden="true">${CI((c || { tags: ['pm'] }).tags[0], 20)}</span><span class="t">${esc(k)}</span></dd></div><div class="r"><dt>보유 스킬</dt><dd class="num lv2-own"><span data-cnt="${own}">${own}</span><small class="lv2-of"><i>/</i>${n}</small></dd></div></dl>
     <div class="lv-bar thin"><i style="width:${n ? Math.round(own / n * 100) : 0}%"></i></div>
-    <div class="lv-pt-box"><dl class="lv2"><div><dt>나의 스킬 포인트</dt><dd class="num"><span data-cnt="${pt}">${pt.toLocaleString()}</span><small>pt</small></dd></div>${fresh ? '' : `<div class="r"><dt>같은 커리어 학습자 중</dt><dd class="lv2-rk">상위 <span class="num">${rk}%</span></dd></div>`}</dl>${fresh ? '<p class="lv-note">첫 학습을 마치면 포인트가 쌓이기 시작해요</p>' : ''}
-    <button type="button" class="lv-cert" data-certgo>${ic('<path d="M7 15.0903V22l4.7029-1.8812c.1097-.0439.1646-.0658.2213-.0745a.5.5 0 0 1 .1516 0c.0567.0087.1116.0306.2213.0745L17 22v-6.9097M19.5 9.5c0 4.1421-3.3579 7.5-7.5 7.5s-7.5-3.3579-7.5-7.5S7.8579 2 12 2s7.5 3.3579 7.5 7.5"/>', 16)}<span>받은 증명서</span><b class="num">${mcData('증명서', false).length}개</b>${I.right}</button></div>`;   // 2026-12-04 정리(사용자 지정): 두 줄 같은 틀(위 이름 14 회색 · 아래 값 20 볼드, 왼쪽 · 오른쪽 끝) — 가진 스킬 · 목표까지(같은 숫자)를 '보유 스킬 3/13' 하나로, 상위 %는 오른쪽 칸   // 106차: 목표 커리어 구역 ↔ 나의 스킬 포인트 위아래 바꿈 · 108차: 그 아래 증명서 개수(누르면 나의 학습 '증명서' 탭)
+    <div class="lv-pt-box"><dl class="lv2"><div><dt>나의 스킬 포인트</dt><dd class="num"><span data-cnt="${pt}">${pt.toLocaleString()}</span><small>pt</small></dd></div>${fresh ? '' : `<div class="r"><dt>같은 커리어 학습자 중</dt><dd class="lv2-rk">상위 <span class="num">${rk}%</span></dd></div>`}</dl>${fresh ? '<p class="lv-note">첫 학습을 마치면 포인트가 쌓이기 시작해요</p>' : ''}</div>
+    <button type="button" class="lv-cert" data-certgo>${ic('<path d="M7 15.0903V22l4.7029-1.8812c.1097-.0439.1646-.0658.2213-.0745a.5.5 0 0 1 .1516 0c.0567.0087.1116.0306.2213.0745L17 22v-6.9097M19.5 9.5c0 4.1421-3.3579 7.5-7.5 7.5s-7.5-3.3579-7.5-7.5S7.8579 2 12 2s7.5 3.3579 7.5 7.5"/>', 16)}<span>받은 증명서</span><b class="num"><span data-cnt="${cv}">${cv}</span><small>개</small></b>${I.right}</button>`;   // 2026-12-19 2차(사용자 지정): 라벨 「기본 · 관심 커리어」 → 「커리어」, 포인트 · 상위 % = 커리어 아래 왼쪽, 받은 증명서 = 오른쪽(PC — 모바일 · 태블릿은 아래 한 줄)   // 2026-12-04 정리(사용자 지정): 두 줄 같은 틀(위 이름 14 회색 · 아래 값 20 볼드, 왼쪽 · 오른쪽 끝) — 가진 스킬 · 목표까지(같은 숫자)를 '보유 스킬 3/13' 하나로, 상위 %는 오른쪽 칸   // 106차: 목표 커리어 구역 ↔ 나의 스킬 포인트 위아래 바꿈 · 108차: 그 아래 증명서 개수(누르면 나의 학습 '증명서' 탭)
 }
 function lvCount(root) {
   const D = 1000, WAIT = 160, t0 = performance.now() + WAIT, ease = p => 1 - Math.pow(1 - p, 3);   // 프로필에서 커리어를 바꾸면 목표 커리어 구역 = 보유 스킬 · 막대 · 나의 스킬 포인트가 0으로 돌아갔다가 다시 올라감(사용자 지정 2026-12-04)
@@ -1691,7 +1692,7 @@ function dashParts() {   // 33차: 처음 시작한 상태(S.fresh)여도 대시
   const fresh = false, ck = crCur(), cs = [ck], c = careerOf(ck), z = crNew(ck) || crZero(ck);   // 2026-12-19: 맨 위 커리어 바에서 고른 커리어(기본 · 관심) 기준   // z = 막 담은 커리어: 학습 중인 강의 · 학습 현황은 그대로, 그 커리어 스킬만 0부터
   const learning = fresh ? [] : [['HLSP91107', 45], ['HLAP21002', 12], ['HLAP01419', 27], ['HLSP28153', 61]];
   const owned = fresh || z ? new Set() : new Set(crOwnOf(ck)), hid = S.skHide || new Set(), vis = c.pool.filter(k => !hid.has(k)).sort((a, b) => owned.has(b) - owned.has(a));   // 2026-12-19: 관심 커리어도 가진 스킬이 위로(기본 커리어는 원래 앞 3개)   // vis = 숨기지 않은 스킬(숨김은 마이 스킬 전체 화면에서)
-  const etc = skEtc(c.pool).filter(k => !hid.has(k)).sort((a, b) => skEtcOwn(b) - skEtcOwn(a) || skPt(b, skEtcOwn(b)) - skPt(a, skEtcOwn(a))), eOwn = new Set(etc.filter(skEtcOwn)), ET = S.skT === 'etc';   // 그 외 스킬(사용자 지정 2026-12-04) = 마이커리어와 상관없이 쌓은 스킬 — 평균 비교 없음
+  // 2026-12-19 2차(사용자 지정 「위에서 커리어로 1단계를 골랐으면 마이 스킬은 그 커리어 수준으로」): 마이클래스 마이 스킬 = 고른 커리어 스킬만 — 커리어 이름 · 그 외 알약(다시 1단계로 나누던 것) 없앰. 그 외 스킬은 마이 스킬 전체(#myskills)에서
   return {
     cs, c,
     prof: `<div class="prof"><div class="prof-t"><div class="prof-row"><span class="prof-avw"><img class="prof-av" src="${AV}" alt="${esc(NAME)} 프로필 사진"><a class="prof-gx" href="#mygalaxy" title="나의 갤럭시" aria-label="나의 갤럭시 보기">${I.galaxy}</a></span><div class="prof-id"><div class="prof-nm"><b>${NAME}</b></div><button type="button" class="prof-ms${mbMem() ? '' : ' off'}" data-goms title="멤버십 정보 보기">${mbMem() ? `<i class="dot ${({ pay: 'pay', quit: 'blue', trial: 'trial' })[S.mb.st] || 'on'}" aria-hidden="true"></i>HU 멤버십` : '멤버십 가입하기'}${I.right}</button></div><div class="prof-acts"><button type="button" class="prof-ic" data-goinfo title="기본 정보" aria-label="기본 정보">${I.user}</button><button type="button" class="prof-ic" data-gobuy title="구매내역" aria-label="구매내역">${OD_WON}</button><button type="button" class="prof-ic" data-goset title="설정" aria-label="설정">${I.gear}</button></div></div>
@@ -1699,12 +1700,10 @@ function dashParts() {   // 33차: 처음 시작한 상태(S.fresh)여도 대시
     tiles: tilesHTML(),
     alarm: `<div class="tog"><span class="lbl" style="flex:1">오늘의 학습 알림</span><span class="sw ${S.alarm ? 'on' : ''}" id="sw" role="switch" aria-checked="${S.alarm}"></span></div>`,
     hist: histBlock(),   // 기간 탭 · ‹ › 앞뒤 기간(사용자 지정 2026-12-04, 전에는 기간과 상관없이 최근 26일)
-    tabs: `<div class="pills fd-sk-t" role="group" aria-label="마이 스킬 나눠 보기">${[['cr', c.k, vis.length], ['etc', '그 외', etc.length]].map(([v, t, n]) => `<button type="button" class="pill sm${(v === 'etc') === ET ? ' on' : ''}" data-skt="${v}" aria-pressed="${(v === 'etc') === ET}" title="${v === 'etc' ? '마이커리어와 상관없이 학습해 쌓은 스킬' : `${ck === crBase() ? '기본' : '관심'} 커리어 ${esc(c.k)}의 스킬`}">${v === 'cr' ? CI(c.tags[0], 16) : ''}${PT(`${esc(t)} ${n}`)}</button>`).join('')}</div>`,   // 2026-12-04: '커리어 스킬' → 내 커리어 이름 + 커리어 아이콘, 자리 = 제목 '마이 스킬' 옆 작은 알약(사용자 지정)   // 커리어 스킬 · 그 외 스킬 나눠 보기 — 이름 · 숫자 = 통합검색 탭과 같은 색 · 굵기(사용자 지정 2026-12-04)(사용자 지정 2026-12-04) — 마이 스킬 전체와 같은 구분(S.skT 함께 씀)
-    skills: lkRows_h(ET ? (etc.length ? `<div class="msk-l${S.mskOpen ? ' open' : ''}">${etc.map(k => { const on = eOwn.has(k); return `<button type="button" class="msk ${on ? 'on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI((skillOf(k) || {}).g || 'plus', 18)}<span>${esc(k)}</span>${mskV(skPt(k, on), skAvg(k))}</button>`; }).join('')}</div>` : '<p class="note msk-none">아직 마이커리어 밖에서 쌓은 스킬이 없어요</p>') + `<div class="msk-f"><p class="note">${etc.length ? `<span class="num">${eOwn.size}/${etc.length}</span>개 스킬을 갖고 있어요 · ` : ''}마이커리어와 상관없이 학습해 쌓은 스킬이에요</p>${etc.length > 12 ? `<button type="button" class="msk-more" data-mskopen aria-expanded="${!!S.mskOpen}">${S.mskOpen ? '접기' : '펼쳐보기'}${I.down}</button>` : ''}</div>`
-    : `<div class="msk-l${S.mskOpen ? ' open' : ''}">${vis.map(k => { const s = skillOf(k), g = s ? s.g : 'plus', on = owned.has(k);   // 33차: 체크박스 대신 스킬 분야 아이콘 — 가진 스킬은 색, 아직 없는 스킬은 회색 · 108차: 스킬마다 포인트
+    skills: lkRows_h(`<div class="msk-l${S.mskOpen ? ' open' : ''}">${vis.map(k => { const s = skillOf(k), g = s ? s.g : 'plus', on = owned.has(k);   // 33차: 체크박스 대신 스킬 분야 아이콘 — 가진 스킬은 색, 아직 없는 스킬은 회색 · 108차: 스킬마다 포인트
       return `<button type="button" class="msk ${on ? 'on' : ''}" data-pkey="skills/${encodeURIComponent(k)}" title="${on ? '가진 스킬' : '아직 없는 스킬'}">${FI(g, 18)}<span>${esc(k)}</span>${mskV(z ? 0 : skPt(k, on), skAvg(k))}</button>`; }).join('')}</div><div class="msk-f"><p class="note"><span class="num">${owned.size}/${c.pool.length}</span>개 스킬을 갖고 있어요${hid.size && c.pool.some(k => hid.has(k)) ? ` · 숨긴 스킬 <span class="num">${c.pool.filter(k => hid.has(k)).length}</span>개` : ''} · 포인트 = 나 / ${esc(c.k)} 학습자 평균</p>${vis.length > 12 ? `<button type="button" class="msk-more" data-mskopen aria-expanded="${!!S.mskOpen}">${S.mskOpen ? '접기' : '펼쳐보기'}${I.down}</button>` : ''}</div>`),   // 펼쳐보기 = 목록 높이 제한을 풀고 이 상자만 아래로 늘어남(학습 현황 높이는 그대로)
-    radar: ET ? skRadarFor(etc, eOwn, false, false, '전체') : skRadarFor(vis, owned, z, false, '전체'),
-    radarC: ET ? skRadarFor(etc, eOwn, false, true, '전체') : skRadarFor(vis, owned, z, true, '전체'),   // 서랍(모바일 · 태블릿) = 좁은 칸용 작은 차트(글자 14 그대로, 이름 · 포인트 두 줄)
+    radar: skRadarFor(vis, owned, z, false, '전체'),
+    radarC: skRadarFor(vis, owned, z, true, '전체'),   // 서랍(모바일 · 태블릿) = 좁은 칸용 작은 차트(글자 14 그대로, 이름 · 포인트 두 줄)
     learning: `<div class="mblock">${learning.length ? learning.map(([cd, p]) => { const x = course(cd); return `<div class="mini" data-go="c/${cd}">${thumb(x)}<div><b>${esc(x.title)}</b><small><span class="prog"><i style="width:${p}%"></i></span>${p}%</small></div></div>`; }).join('') : '<p class="note">아직 학습 중인 강의가 없어요. 오른쪽 추천에서 첫 강의를 골라 보세요.</p>'}</div>${learning.length ? '<button class="mmore" data-mctab="학습 중">전체 보기 ›</button>' : ''}`,   // 한 블록 안에 가로형 행으로 쌓는다
     saved: `<div class="mblock">${[...S.saved].map(cd => { const x = course(cd); return x ? `<div class="mini" data-go="c/${cd}">${thumb(x)}<div><b>${esc(x.title)}</b><small>${esc(x.cat2)}</small></div></div>` : ''; }).join('') || '<p class="note">카드의 상세에서 관심 목록에 담은 강의가 여기에 모여요</p>'}</div>${S.saved.size ? '<button class="mmore" data-mctab="관심 목록">전체 보기 ›</button>' : ''}`,
   };
@@ -1904,8 +1903,11 @@ const CR_DEF = ['서비스 기획자'];   // 최초 로그인 마이커리어 �
 /* ---------- 마이클래스 맨 위 커리어 바(2026-12-19, 사용자 지정) ----------
    프로필 · 커리어를 위 상자에서 빼 맨 위 띠(.mch)로. 띠의 커리어 줄 = 아래 마이클래스 데이터(보유 스킬 · 포인트 · 마이 스킬 · 학습 현황)를 무엇 기준으로 볼지 고르는 탭.
    ① 기본 커리어(마이커리어) 알약 = 고정(여기서 바꾸지 않음) ② 오른쪽 관심 커리어 구역 = 같은 모양 알약, 눌러 데이터를 바꿔 봄
-   ③ 추천 = 학습한 강의로 쌓은 스킬과 가장 가까운 커리어 하나 + [+] → 관심 커리어로 담김(다음 가까운 커리어가 추천 자리에)
-   ④ [전체 커리어 ⌄] = 모든 커리어를 내 스킬과 가까운 순으로(가까움 = 그 커리어 스킬 중 이미 가진 비율 막대 + n/m), 줄마다 [+] 담기 · [✓] 빼기 — 추천은 이 목록의 맨 위 */
+   ③ 추천 = 학습한 강의로 쌓은 스킬과 가장 가까운 커리어 하나 + [+] → 관심 커리어로 담김
+      2차(사용자 지정 「추천은 계속 해 줄 필요 없음 — 처음 한 개만」): 관심 커리어가 하나도 없을 때만 보임 — 하나라도 담으면 추천 자리 · 목록의 ✦추천 표시가 사라짐(다음 커리어를 이어 추천하지 않음)
+   ④ [전체 커리어 ⌄] = 모든 커리어를 내 스킬과 가까운 순으로(가까움 = 그 커리어 스킬 중 이미 가진 비율 막대 + n/m), 줄마다 [+] 담기 · [✓] 빼기 — 추천은 이 목록의 맨 위.
+      목록에서는 가까움만 보고, 그 커리어 데이터는 담아서 알약으로 골라야 봄
+   2차 줄 순서(사용자 지정): 기본 → 관심 커리어 → 추천 ……… [전체 커리어 ⌄](맨 오른쪽) */
 const CRI_MAX = 5;   // 관심 커리어 최대 개수
 const crBase = () => S.careers[0] || CR_DEF[0];
 const crInt = () => (S.crInt || (S.crInt = [])).filter(k => k !== crBase() && careerOf(k));
@@ -1914,7 +1916,7 @@ const crOwnOf = k => { const c = careerOf(k); if (!c) return []; const b = crBas
   const o = new Set([...crOwnOf(b), ...SK_ETC.filter(skEtcOwn)]); return c.pool.filter(x => o.has(x)); };   // 다른 커리어 = 내가 가진 스킬(기본 커리어에서 가진 것 + 그 외 스킬에서 가진 것) 중 그 커리어 스킬과 겹치는 것
 const crZero = k => k !== crBase() && !crOwnOf(k).length;   // 겹치는 스킬이 없는 관심 커리어 = 학습 기록 0부터
 const crNear = () => { const b = crBase(); return CAREERS.filter(c => c.k !== b).map(c => { const own = crOwnOf(c.k).length, n = c.pool.length; return { k: c.k, own, n, r: n ? own / n : 0 }; }).sort((x, y) => y.r - x.r || y.own - x.own || x.n - y.n || x.k.localeCompare(y.k, 'ko')); };   // 가까운 순 = 가진 비율 → 겹치는 수 → 스킬 수 적은 순
-const crRec = () => { const L = crInt(); return L.length >= CRI_MAX ? null : crNear().find(x => !L.includes(x.k)) || null; };
+const crRec = () => crInt().length ? null : crNear()[0] || null;   // 2차: 관심 커리어가 없을 때만 추천 하나
 const crIco = (k, s = 20) => CI((careerOf(k) || { tags: ['pm'] }).tags[0], s);
 const crMeter = (x, cls = '') => `<span class="cr-m${cls}" title="이 커리어 스킬 ${x.n}개 중 ${x.own}개를 갖고 있어요"><i class="cr-mb" aria-hidden="true"><i style="width:${Math.round(x.r * 100)}%"></i></i><span class="num">${x.own}<i>/</i>${x.n}</span></span>`;
 const CR_PLUS = ic('<path d="M12 5v14m-7-7h14"/>', 16);
@@ -1922,8 +1924,9 @@ function crBarHTML() {
   const b = crBase(), L = crInt(), cur = crCur(), rec = crRec();
   const pill = (k, base) => { const on = k === cur; return `<button type="button" class="crb-p${on ? ' on' : ''}${base ? ' base' : ''}${S.crJust === k ? ' new' : ''}" data-crv="${esc(k)}" aria-pressed="${on}" title="${esc(k)} 기준으로 보기">${crIco(k)}<span class="t">${esc(k)}</span>${base ? '<span class="crb-tag">기본</span>' : ''}</button>`; };
   return `<div class="crb" id="crb"><div class="crb-row">
-      <div class="crb-ps" role="group" aria-label="볼 커리어 고르기">${pill(b, true)}${L.length ? `<i class="crb-sep" aria-hidden="true"></i>${L.map(k => pill(k)).join('')}` : ''}<button type="button" class="crb-all${S.crdOpen ? ' on' : ''}" data-crd aria-expanded="${!!S.crdOpen}" aria-controls="crd"><span>전체 커리어</span>${I.down}</button></div>
+      <div class="crb-ps" role="group" aria-label="볼 커리어 고르기">${pill(b, true)}${L.length ? `<i class="crb-sep" aria-hidden="true"></i>${L.map(k => pill(k)).join('')}` : ''}</div>
       ${rec ? `<div class="crb-rec"><span class="crb-rl">${ic(GL.spark, 16)}추천</span><div class="crb-rc" title="학습한 강의로 쌓은 스킬과 가장 가까운 커리어예요">${crIco(rec.k)}<span class="t">${esc(rec.k)}</span>${crMeter(rec, ' sm')}<button type="button" class="crb-rp" data-cradd="${esc(rec.k)}" aria-label="${esc(rec.k)} 관심 커리어에 담기" title="관심 커리어에 담기">${CR_PLUS}</button></div></div>` : ''}
+      <button type="button" class="crb-all${S.crdOpen ? ' on' : ''}" data-crd aria-expanded="${!!S.crdOpen}" aria-controls="crd"><span>전체 커리어</span>${I.down}</button>
     </div>${S.crdOpen ? crDropHTML() : ''}</div>`;
 }
 function crDropHTML() {
@@ -1986,22 +1989,22 @@ function renderDash(syncLp = true) {
      서랍 = 한 줄 배치(위 상자 → 마이 스킬 → 학습 현황), 머리에 '마이클래스' + 닫기, 아래 강의 칸(나의 학습)은 서랍 뒤 화면(#myclass)에 있어 뺌 */
   const mpg = mode === 'full' && (vp() === 'mo' || tabP());   // 2026-12-09(사용자 지정): 태블릿 세로 마이클래스도 모바일 구성(프로필 상자 · 마이 스킬 · 학습 현황을 한 줄로 쌓아 가로만 넓힘, 나의 학습 카드는 태블릿 그대로 — CSS 「태블릿 세로 마이클래스」)   // 2026-12-07(사용자 지정): 모바일 마이클래스 = 화면 전환(서랍 아님) — 서랍과 같은 한 줄 배치 + 맨 아래 나의 학습, 닫기 X 없음
   const dr = mode !== 'full' || mpg;
-  const hero = `<section class="fbox fd-hero fd-hero-c"><div class="lv" id="gxLv">${levelHTML()}</div></section>`, mch = mchHTML();   // 2026-12-19(사용자 지정): 프로필 · 커리어는 맨 위 띠(.mch)로 — 위 상자는 고른 커리어의 숫자만
-  const skBox = `<section class="fbox fd-sk"><div class="fd-sk-h"><h3>마이 스킬</h3>${P.tabs}<div class="fd-sk-r"><button type="button" class="fd-sk-v" data-skview${dr ? ` aria-label="${S.skView === 'radar' ? '목록으로 보기' : '스파이더 차트로 보기'}" title="${S.skView === 'radar' ? '목록으로 보기' : '스파이더 차트로 보기'}"` : ''}>${S.skView === 'radar' ? `${ic('<path d="M21 12H9m12-6H9m12 12H9m-4-6c0 .5523-.4477 1-1 1s-1-.4477-1-1 .4477-1 1-1 1 .4477 1 1m0-6c0 .5523-.4477 1-1 1s-1-.4477-1-1 .4477-1 1-1 1 .4477 1 1m0 12c0 .5523-.4477 1-1 1s-1-.4477-1-1 .4477-1 1-1 1 .4477 1 1"/>', 16)}<span class="fd-sk-vt">목록으로 보기</span>` : `${ic('<path d="M11.0605 2.932c.3378-.2451.5067-.3677.6913-.415a1 1 0 0 1 .497 0c.1846.0473.3535.1699.6913.415l8.1185 5.892c.3384.2456.5077.3683.61.5295a1 1 0 0 1 .1538.4733c.012.1906-.0527.3894-.182.787l-3.1003 9.5311c-.1292.3972-.1938.5958-.3154.7427a1 1 0 0 1-.4023.2922c-.1773.0702-.3862.0702-.8038.0702H6.982c-.4176 0-.6265 0-.8038-.0702a1 1 0 0 1-.4023-.2922c-.1216-.1469-.1862-.3455-.3154-.7427l-3.1003-9.5311c-.1293-.3976-.194-.5964-.182-.787a1 1 0 0 1 .1538-.4733c.1023-.1612.2715-.284.61-.5295z"/>', 16)}<span class="fd-sk-vt">스파이더 차트로 보기</span>`}</button><a class="fd-sk-all" href="#myskills">전체보기<span aria-hidden="true">${I.right}</span></a></div></div><div class="bd">${S.skView === 'radar' ? (dr ? P.radarC : P.radar) : P.skills}</div></section>`;
-  const stBox = `<section class="fbox fd-st"><div class="lbl">학습 현황</div>${pills(['이번 주', '이번 달', '올해'], S.period, 'data-period', ' role="group" aria-label="학습 현황 기간"', 'ut')}${P.tiles}
-        <div class="fd-hist">${P.hist}</div></section>`;
-  const rdCls = S.skView === 'radar' || S.mskOpen ? ' sk-rd' : '';
+  const mch = mchHTML();   // 2026-12-19(사용자 지정): 프로필 · 커리어는 맨 위 띠(.mch)로 — 위 상자는 고른 커리어의 숫자만
+  const skBox = `<div class="crx-s fd-sk"><div class="fd-sk-h"><h3>마이 스킬</h3><div class="fd-sk-r"><button type="button" class="fd-sk-v" data-skview${dr ? ` aria-label="${S.skView === 'radar' ? '목록으로 보기' : '스파이더 차트로 보기'}" title="${S.skView === 'radar' ? '목록으로 보기' : '스파이더 차트로 보기'}"` : ''}>${S.skView === 'radar' ? `${ic('<path d="M21 12H9m12-6H9m12 12H9m-4-6c0 .5523-.4477 1-1 1s-1-.4477-1-1 .4477-1 1-1 1 .4477 1 1m0-6c0 .5523-.4477 1-1 1s-1-.4477-1-1 .4477-1 1-1 1 .4477 1 1m0 12c0 .5523-.4477 1-1 1s-1-.4477-1-1 .4477-1 1-1 1 .4477 1 1"/>', 16)}<span class="fd-sk-vt">목록으로 보기</span>` : `${ic('<path d="M11.0605 2.932c.3378-.2451.5067-.3677.6913-.415a1 1 0 0 1 .497 0c.1846.0473.3535.1699.6913.415l8.1185 5.892c.3384.2456.5077.3683.61.5295a1 1 0 0 1 .1538.4733c.012.1906-.0527.3894-.182.787l-3.1003 9.5311c-.1292.3972-.1938.5958-.3154.7427a1 1 0 0 1-.4023.2922c-.1773.0702-.3862.0702-.8038.0702H6.982c-.4176 0-.6265 0-.8038-.0702a1 1 0 0 1-.4023-.2922c-.1216-.1469-.1862-.3455-.3154-.7427l-3.1003-9.5311c-.1293-.3976-.194-.5964-.182-.787a1 1 0 0 1 .1538-.4733c.1023-.1612.2715-.284.61-.5295z"/>', 16)}<span class="fd-sk-vt">스파이더 차트로 보기</span>`}</button><a class="fd-sk-all" href="#myskills">전체보기<span aria-hidden="true">${I.right}</span></a></div></div><div class="bd">${S.skView === 'radar' ? (dr ? P.radarC : P.radar) : P.skills}</div></div>`;
+  const stBox = `<div class="crx-s fd-st"><div class="fd-sk-h"><h3>학습 현황</h3></div>${pills(['이번 주', '이번 달', '올해'], S.period, 'data-period', ' role="group" aria-label="학습 현황 기간"', 'ut')}${P.tiles}
+        <div class="fd-hist">${P.hist}</div></div>`;
+  /* 2026-12-19 2차(사용자 지정 「커리어를 고르면 그 커리어 타이틀을 가진 상자가 커지고, 그 안에 학습 현황 · 그 커리어 스킬이 보이게」):
+     위 상자(커리어 숫자) · 학습 현황(전에는 오른쪽 따로 된 상자) · 마이 스킬을 커리어 상자(.crx) 하나로 — 맨 위 = 커리어 이름 · 보유 스킬 · 포인트 · 상위 %(왼쪽) + 받은 증명서(오른쪽, PC),
+     그 아래 학습 현황 → 마이 스킬을 차례로(PC = 학습 현황 네 칸 · 그래프 옆으로). 나의 학습(강의 카드)은 커리어와 상관없어 상자 밖 아래 그대로 */
+  const crx = `<section class="fbox crx" aria-label="${esc(crCur())} 커리어"><div class="crx-h"><div class="lv" id="gxLv">${levelHTML()}</div></div>${stBox}${skBox}</section>`;
   if (!dr) {
-    el.innerHTML = `<div class="fd fd2 fd-c${rdCls}"${S.stH ? ` style="--st-h:${S.stH}px"` : ''}>${mch}${''/* 106차: 학습 현황을 오른쪽 따로 된 정사각형 상자로(학습 시간 분포 포함), 왼쪽은 프로필 · 목표 커리어 상자와 마이 스킬 */}
-      <div class="fd-main">${hero}
-        <section class="fbox" id="gxNow">${gxNowHTML()}</section>
-        ${skBox}</div>
-      ${stBox}
+    el.innerHTML = `<div class="fd fd2 fd-c">${mch}${crx}
+      <section class="fbox" id="gxNow">${gxNowHTML()}</section>
       <section class="fbox mc-box" id="mcBox">${mcBoxHTML()}</section>
       <div class="logout-row">${logoutBtn}</div></div>`;
   } else {
     el.innerHTML = `${mpg ? '' /* 2026-12-09(사용자 지정): 모바일 마이클래스 맨 위 「마이클래스」 타이틀 없음 — 프로필 상자부터 */ : `<div class="dh fd-dh"><b>마이클래스</b><span class="dh-r">${dclose}</span></div>`}
-      <div class="fd fd2 one fd-dr fd-c${mpg ? ' fd-mp' : ''}${rdCls}">${mch}<div class="fd-main">${hero}${skBox}</div>${stBox}${mpg ? `<section class="fbox mc-box" id="mcBox">${mcBoxHTML()}</section>` : ''}
+      <div class="fd fd2 one fd-dr fd-c${mpg ? ' fd-mp' : ''}">${mch}${crx}${mpg ? `<section class="fbox mc-box" id="mcBox">${mcBoxHTML()}</section>` : ''}
       <div class="logout-row">${logoutBtn}</div></div>`;
   }
   const sw = document.getElementById('sw'); if (sw) sw.onclick = () => { S.alarm = !S.alarm; renderDash(); };
