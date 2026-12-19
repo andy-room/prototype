@@ -5515,16 +5515,14 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
 /* 2026-12-19(사용자 지정 「모바일 · 타블렛 첫 로그인 페이지 왼쪽 위 로고(앞 심볼만) · 푸터(첫 로그인 페이지만, 기획 코멘트 수준 정보, 화면 바닥), 스타일은 v5 유지」):
    ① 모바일 = 왼쪽 위 HU 심볼(마크만, 37×22 = 홈 로고 줄 · 위쪽 바 마크와 같은 크기 · 색 #FF0019) — X(오른쪽 위)와 같은 줄(위 8 · 높이 40), 왼쪽 16 = 본문 선.
       태블릿은 왼쪽 갤럭시 패널에 로고가 이미 있어 넣지 않음 ② 모바일 · 태블릿 = .au-main 바닥 푸터(내용은 남은 공간 가운데, 푸터와 최소 32 · 바닥 24),
-      두 줄 가운데 — 이용약관 | 개인정보 처리방침(굵게) / Ⓒ HUNET Corp. | 고객행복센터, 모양 = 축약 푸터(.ft-sep 1px 선 · 글자 14 · 검정 80 · Ⓒ 검정 45). PC = 없음 */
-.lg-logo,.lg-ft{display:none}
-@media (max-width:1023px){
-  .au-main:has(>.lg-ft){flex-direction:column;align-items:center;justify-content:flex-start;padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--spacing-12))}
-  .au-main:has(>.lg-ft)>.au-card{margin-block:auto}
-  .lg-ft{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-3);margin-top:var(--spacing-16);font-size:var(--fs-s);line-height:var(--lh-body);letter-spacing:var(--tracking-tight);text-align:center}
-  .lg-ft .ft-sep{justify-content:center}
-  .lg-ft .ft-sep>*:last-child{padding-right:0}
-  .lg-ft small{font-size:inherit;color:var(--typography-black-45)}
-}
+      두 줄 가운데 — 이용약관 | 개인정보 처리방침(굵게) / Ⓒ HUNET Corp. | 고객행복센터, 모양 = 축약 푸터(.ft-sep 1px 선 · 글자 14 · 검정 80 · Ⓒ 검정 45). PC도 같은 푸터(12-19 오후) */
+.lg-logo{display:none}   /* 2026-12-19(사용자 지정 「PC에도 넣어줘」 — 정책서 2번 푸터 「항상」): 바닥 푸터는 PC도 같음(오른쪽 영역 바닥) */
+.au-main:has(>.lg-ft){flex-direction:column;align-items:center;justify-content:flex-start;padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--spacing-12))}
+.au-main:has(>.lg-ft)>.au-card{margin-block:auto}
+.lg-ft{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-3);margin-top:var(--spacing-16);font-size:var(--fs-s);line-height:var(--lh-body);letter-spacing:var(--tracking-tight);text-align:center}
+.lg-ft .ft-sep{justify-content:center}
+.lg-ft .ft-sep>*:last-child{padding-right:0}
+.lg-ft small{font-size:inherit;color:var(--typography-black-45)}
 @media (max-width:767px){
   .lg-logo{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:var(--spacing-8);display:flex;align-items:center;height:40px;color:#000}
   .lg-logo svg{display:block;width:auto;height:22px}

@@ -3401,7 +3401,7 @@ const lgAfter = () => { const f = S.lgFrom || ''; return !f || ['login', 'guest'
 /* 2026-12-19(사용자 지정 — Figma 김경훈 12-16 말풍선 「로그인 정책서 2번 = HU 로고(누르면 홈) · 푸터 항상」 → 김나래 같은 날 「모바일도 HU 로고 · 간단 푸터 추가」):
    모바일 · 태블릿(~1023) 로그인 첫 화면(방법 고르기)만 — ① 모바일 = 왼쪽 위 HU 심볼(HU_MARK, 마크만 · 37×22 = 홈 로고 줄과 같음, 누르면 홈)
    (태블릿은 왼쪽 갤럭시 패널에 로고가 이미 있어 그대로) ② 화면 바닥 간단 푸터 = 이용약관 | 개인정보 처리방침 / Ⓒ HUNET Corp. | 고객행복센터(기획 참고 이미지 수준, 모양 = 축약 푸터 .ft-sep).
-   PC는 그대로(왼쪽 패널 로고 · 푸터 없음). HU-Library hu/footer type=auth · hu/screen/auth showLogo · showFooter와 같음 */
+   PC = 바닥 푸터만(같은 날 오후 사용자 지정 「PC에도 넣어줘」 — 로고는 왼쪽 패널에 있음). HU-Library hu/footer type=auth · hu/screen/auth showLogo · showFooter와 같음 */
 const lgFt = () => `<footer class="lg-ft"><nav class="ft-sep" aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a></nav><p class="ft-sep"><small>Ⓒ HUNET Corp.</small><a href="${FT_CS}" target="_blank" rel="noopener noreferrer" title="고객행복센터(새 창)">고객행복센터</a></p></footer>`;
 function renderLogin(arg) {
   if (arg !== 'email') {   // ① 방법 고르기
