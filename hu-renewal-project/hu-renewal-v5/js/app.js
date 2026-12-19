@@ -3395,7 +3395,7 @@ function lgGate(o = {}) {
 }
 const lgSel = (el, attr) => { const v = el.getAttribute(attr); const q = `[${attr}${v ? `="${CSS.escape(v)}"` : ''}]`; return el.closest('.peek') ? `.peek ${q}` : el.closest('.dtp') ? `.dtp ${q}` : q; };
 function lgDone(how, via, joined, onb) { try { localStorage.setItem(LG_LAST_KEY, via); if (joined && LG_SNS.some(x => x[1] === via)) localStorage.setItem(LG_SNSJ_KEY, JSON.stringify([...new Set([...lgSnsJ(), via])])); } catch (e) {} S.auth = true; S.pfSns = null; S.dash = 'open'; saveDash(); S.joined = !!joined; S.lgNote = ''; if (how) toast(how); S.lg = lgFresh();
-  if (joined || onb) go('onboard'); else if (S.lgRet) lgBack(); else go(lgAfter());   // 2026-12-19(사용자 지정 — 로그인 §5 · 소셜 로그인 §5 · 회원 전환 T-16): 온보딩 = 가입(joined) · 전환(onb)을 막 마친 회원만 한 번. 다시 로그인한 회원 = 하려던 동작이 있으면 그 화면(lgBack) · 아니면 들어오기 전 화면 · 없으면 홈(전에는 늘 온보딩)
+  if (typeof onb === 'function') onb(); else if (joined || onb) go(typeof onb === 'string' ? onb : 'onboard'); else if (S.lgRet) lgBack(); else go(lgAfter());   // onb = 'mycareer' · 함수(auLater) = 전환 완료 두 버튼(2026-12-19)   // 2026-12-19(사용자 지정 — 로그인 §5 · 소셜 로그인 §5 · 회원 전환 T-16): 온보딩 = 가입(joined) · 전환(onb)을 막 마친 회원만 한 번. 다시 로그인한 회원 = 하려던 동작이 있으면 그 화면(lgBack) · 아니면 들어오기 전 화면 · 없으면 홈(전에는 늘 온보딩)
   if (!joined && !onb && S.termsNew) setTimeout(lgReagree, 500); }
 const lgAfter = () => { const f = S.lgFrom || ''; return !f || ['login', 'guest', 'onboard'].includes(f.split('/')[0]) ? 'home' : f; };   // joined = 막 가입함 → 토스트 대신 온보딩 맨 위에 '가입이 완료되었어요'(사라지지 않게)
 /* 2026-12-19(사용자 지정 — Figma 김경훈 12-16 말풍선 「로그인 정책서 2번 = HU 로고(누르면 홈) · 푸터 항상」 → 김나래 같은 날 「모바일도 HU 로고 · 간단 푸터 추가」):
@@ -3655,7 +3655,7 @@ const RS_STEP = {
   cv1: { cv: 1, go: '인증번호 받기' },   // 제목은 이름(가림)으로(rsDraw), 버튼은 고른 이메일에 따라(rsGo), 뒤로 = 나갈지 묻기
   cv2: { cv: 1, t: '이메일로 받은<br>인증번호를 입력해 주세요', d: '고른 이메일로 인증번호 6자리를 보냈어요', back: 'cv1' },
   cv3: { cv: 2, t: '로그인할 때 쓸<br>비밀번호를 만들어 주세요', d: '이제 이메일과 이 비밀번호로 로그인해요', go: '다음', back: 'cv1' },
-  cvdone: { t: '이메일 계정으로<br>전환을 마쳤어요', d: '앞으로는 휴넷 아이디 대신 이 이메일로 로그인해요', go: '내 스킬 갤럭시 시작하기' }
+  cvdone: { t: '이메일 계정으로<br>전환을 마쳤어요', d: '앞으로는 휴넷 아이디 대신 이 이메일로 로그인해요', go: '시작하기' }   // 2026-12-19(사용자 지정 「전환 12 완료 버튼 피그마 기준으로」): [나중에 하기] · [시작하기] 두 개(rsDraw · cvRow)
 };
 const rsMailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 const rsPwOk = v => lgPwOk(v);   // 가입 비밀번호 만들기와 같은 조건 · 같은 단일 체크('영문과 숫자를 섞어 8자 이상')
@@ -3731,9 +3731,10 @@ function rsDraw(el, focus) {
   const tabs = st.tab ? `<div class="rs-tabs" role="tablist" aria-label="계정 찾기">${[['rs1', '비밀번호 재설정'], ['fd', '휴넷 계정 찾기']].map(([k, n]) => `<button type="button" role="tab" aria-selected="${st.tab === k}" data-rstab="${k}">${n}</button>`).join('')}</div>` : '';
   el.innerHTML = `${L.step === 'cvdone' ? '' : `<button type="button" class="lg-back" data-lgback aria-label="이전 단계">${I.left}</button>`}${tabs}${st.cv ? cvStep(st.cv) : ''}
     <h1>${t}</h1>${d ? `<p class="lg-desc">${d}</p>` : ''}${body}
-    ${st.go ? `<button type="button" class="btn au-go lg-next" id="lgNext" ${rsCan() ? '' : 'disabled'}>${rsGo()}</button>` : ''}
+    ${L.step === 'cvdone' ? `<div class="au-row cv-row"><button type="button" class="btn au-sub" data-cvlater>나중에 하기</button><button type="button" class="btn au-go lg-next" id="lgNext">${rsGo()}</button></div>` : st.go ? `<button type="button" class="btn au-go lg-next" id="lgNext" ${rsCan() ? '' : 'disabled'}>${rsGo()}</button>` : ''}
     ${L.step === 'fd2' && F.mode === 'id' ? '<div class="lg-sub fd-more"><button type="button" class="lg-lnk" data-fdpw>비밀번호도 찾기</button></div>' : ''}`;
   const nb = document.getElementById('lgNext'), err = document.getElementById('rsErr');
+  const cvl = el.querySelector('[data-cvlater]'); if (cvl) cvl.onclick = () => lgDone('', '이메일', false, auLater);   // 전환 완료 [나중에 하기] = 온보딩 [나중에 하기]와 같음(커리어 없이 홈)
   const showErr = (on, t) => { if (!err) return; if (t) err.textContent = t; err.hidden = !on; const f = err.closest('.lg-f'); if (f) f.classList.toggle('err', on); };
   const relock = () => {
     if (rsLocked()) showErr(true, RS_LOCK[L.step]);
@@ -3889,7 +3890,7 @@ function rsNext() {
       C.sent = m; rsSend(C); L.step = 'cv2'; lgDraw(); }, 500);
   }
   if (L.step === 'cv3') { if (!R.c) { R.c = true; R.np2 = ''; return lgDraw(); } L.step = 'agree'; return lgDraw(false); }   // 전환 ② 비밀번호 → 확인 칸 → ③ 약관 동의
-  if (L.step === 'cvdone') return lgDone('', '이메일', false, true);   // 전환 완료 → 온보딩(정책: 완료 토스트 없음)
+  if (L.step === 'cvdone') return lgDone('', '이메일', false, 'mycareer');   // 전환 완료 [시작하기] = 목표 커리어 고르기(완료 화면이 온보딩의 갤럭시 안내 · 두 버튼을 대신함, 2026-12-19 Figma 전환 12) · 정책: 완료 토스트 없음
   if (L.step === 'fd2') {   // [로그인 하기] = 이메일 또는 휴넷 아이디 단계 — 비밀번호 찾기였으면 입력한 기존 아이디를 채워 둠(임시 비밀번호로 로그인 → 전환)
     const id = F.mode === 'pw' ? F.found : '';
     if (id && !LG_MEMBERS.includes(id.toLowerCase())) LG_MEMBERS.push(id.toLowerCase());
@@ -3941,8 +3942,9 @@ function renderOnboard() {
   view.innerHTML = authShell(1, `${S.joined ? `<p class="au-joined" role="status">가입이 완료되었어요</p>` : ''}<h1>${NAME}님만의<br>학습을 준비할게요</h1><p class="sub">어떤 커리어를 향해 갈지 하나만 정하면 바로 시작할 수 있어요</p>
     <ul class="au-ben">${B.map(([k, t, d]) => `<li><span>${auSym(k)}</span><div><b>${t}</b><small>${d}</small></div></li>`).join('')}</ul>
     <div class="au-row"><button class="btn au-sub" id="later">나중에 하기</button><a class="btn au-go" href="#mycareer">시작하기</a></div>`);
-  document.getElementById('later').onclick = () => { S.careers = []; S.fresh = true; S.later = true; S.joined = false; go('building'); };
+  document.getElementById('later').onclick = auLater;
 }
+const auLater = () => { S.careers = []; S.fresh = true; S.later = true; S.joined = false; go('building'); };   // 온보딩 · 전환 완료 [나중에 하기] = 커리어 없이 갤럭시(인기 커리어) → 홈
 const SUGGEST = ['팀장', '데이터 분석가', '서비스 기획자', '퍼포먼스 마케터', 'HRD 담당자', 'UX 디자이너', 'AI 기획자'];
 function renderMyCareer() {   // V5 4차: 마이커리어는 하나만 고름(사용자 지정, 전에는 최대 3개 + 1·2·3 자리 표시)
   if (S.careers.length > 1) S.careers = S.careers.slice(0, 1);

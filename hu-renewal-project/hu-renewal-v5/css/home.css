@@ -3252,6 +3252,10 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .au-ben li>span.au-gx{align-items:center;justify-content:center;width:32px;height:32px;margin:var(--spacing-2);border-radius:var(--radius-sm);background:#1B1C20;color:var(--static-white)}   /* 전환 완료 갤럭시 안내 = 갤럭시 아이콘(atom-01, 갤럭시 버튼과 같은 검정 바탕), 사용자 지정 — 전에는 커리어 기호 */
 .au-gx .ic{width:20px;height:20px}
 .cv-gx+.lg-next{margin-top:var(--spacing-16)}
+.cv-row{grid-template-columns:auto 1fr}   /* 2026-12-19 Figma 전환 12: [나중에 하기](outline · 글자만큼) + [시작하기](남은 폭), 모바일 = 반반 · 위 카드와 40 */
+.cv-gx+.cv-row{margin-top:var(--spacing-20)}
+.cv-row .btn.au-sub{padding:0 var(--spacing-12)}
+@media (max-width:767px){.cv-row{grid-template-columns:1fr 1fr}}
 /* 약관 동의 */
 .lg-ag{margin-top:var(--spacing-16)}
 .lg-all,.lg-ai{display:flex;align-items:center;gap:var(--spacing-6);width:100%;padding:0;background:none;border:0;text-align:left;cursor:pointer;color:var(--ink)}
