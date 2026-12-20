@@ -3256,6 +3256,7 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 .cv-gx+.cv-row{margin-top:var(--spacing-20)}
 .cv-row .btn.au-sub{padding:0 var(--spacing-12)}
 @media (max-width:767px){.cv-row{grid-template-columns:1fr 1fr}}
+.pkr-row{grid-template-columns:1fr 1fr}   /* 2026-12-21: 로그인 직후 패스키 등록 화면(#pkreg, 앱) = 전환 완료와 같은 두 버튼 줄, 정책서 로그인 §2 「[패스키 등록하기] / [나중에 하기] 같은 시각 위계」라 어느 폭이든 반반 */
 /* 약관 동의 */
 .lg-ag{margin-top:var(--spacing-16)}
 .lg-all,.lg-ai{display:flex;align-items:center;gap:var(--spacing-6);width:100%;padding:0;background:none;border:0;text-align:left;cursor:pointer;color:var(--ink)}
@@ -6159,6 +6160,7 @@ body.inapp .top,body.inapp .lnb,body.inapp .dash,body.inapp .ft,body.inapp .dn-t
 body.inapp,body.inapp .main{background:var(--bg-surface)}
 body.inapp .app{display:block;height:auto}
 body.inapp .main{padding:var(--spacing-8) var(--spacing-8) var(--spacing-20)}   /* 모바일 본문 여백(16)과 같게, 아래 메뉴 자리는 없음 */
+body.inapp.bare .main{padding:0}   /* 2026-12-21: 앱 안 로그인 · 패스키 등록 화면 = 모바일 웹 로그인처럼 여백 없이(위 여백이 붙어 화면이 56 넘쳐 스크롤되던 것) */
 body.app-host .top,body.app-host .lnb,body.app-host .dash,body.app-host .ft{display:none}
 .ah{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;background:var(--bg-faint)}
 .ah-ph{flex:none;width:calc(375px + var(--spacing-6) * 2);height:calc(812px + var(--spacing-6) * 2);padding:var(--spacing-6);border-radius:calc(var(--radius-3xl) + var(--spacing-6));background:var(--static-black);box-shadow:0 0 0 var(--border-1) var(--line-heavy),0 24px 48px rgba(0,0,0,.18);transform:scale(var(--ahs,1))}

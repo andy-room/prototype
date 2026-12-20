@@ -249,7 +249,8 @@ function toastFloor() {   // 모바일: 아래쪽에 붙은 것(아래 메뉴 ·
   document.querySelectorAll('.lnb, #bnav, .peek .pk-foot, .flt-f, .dt .act').forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.top > H / 2 && r.top < floor && getComputedStyle(e).visibility !== 'hidden') floor = r.top; });
   return Math.max(0, Math.round(H - floor));
 }
-const toast = (m, note) => { const t = document.getElementById('toast'); t.className = 'toast' + (note ? ' tn' : ''); if (note) t.innerHTML = m; else t.textContent = m; if (!note && t.offsetHeight > 60) t.classList.add('ml'); if (innerWidth <= 1023) t.style.setProperty('--tb', toastFloor() + 'px'); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), note ? 3600 : 2400); };   // note = 처리 결과 고지(체크 아이콘 + HTML, 조금 더 오래)
+const toast = (m, note) => { const t = document.getElementById('toast'); t.className = 'toast' + (note ? ' tn' : ''); if (note) t.innerHTML = m; else t.textContent = m; if (!note && t.offsetHeight > 60) t.classList.add('ml'); if (innerWidth <= 1023) t.style.setProperty('--tb', toastFloor() + 'px'); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), note ? 3600 : 2400); };
+window.huToast = toast;   // 2026-12-21: 앱 폰 틀 안에서 틀 밖(웹)으로 나가며 띄우는 토스트(패스키 등록 화면 → 가려던 화면)   // note = 처리 결과 고지(체크 아이콘 + HTML, 조금 더 오래)
 const TOTAL = ALL.length;
 const PREM = ALL.filter(x => x.cat2 === 'MBA' || /MBA/.test(x.name)).filter(x => !/도서/.test(x.name)).slice(0, 12).map(x => x.cd);
 const premInfo = cd => { const h = META.get(cd).h; const st = ['모집중', '마감임박 D-2', '모집예정'][h % 3]; return { st, price: [1250000, 900000, 2500000, 700000, 1000000][h % 5], months: h % 5 + 2, lect: h % 10 + 12, period: ['10.05~10.19 · 10.26 개강', '11.02~11.16 · 11.23 개강', '12.01~12.14 · 12.21 개강'][h % 3] }; };
@@ -1363,7 +1364,7 @@ const INAPP = new URLSearchParams(location.search).has('inapp') && window.parent
 if (INAPP) document.body.classList.add('inapp');
 /* 2026-12-16(사용자 지정 — 앱 결제 · 패스키): 폰 틀 안 화면 = 설정 · 회원정보 + 콘텐츠 상세(크게 보기 #c) + 주문서 · 결제 완료(#order — 같은 날 「페이지로 바꾸기」, 전에는 확인 바텀시트) + 로그인(패스키로 로그인).
    S.os = 'ios' | 'aos' — 스토어 결제 시트 · 패스키 OS 창 · 폰 틀 상태 표시줄이 갈림(틀 안에는 ?os=로 넘김) */
-const APP_PG = ['settings', 'profile', 'c', 'order', 'login'];
+const APP_PG = ['settings', 'profile', 'c', 'order', 'login', 'pkreg'];   // 2026-12-21: + 패스키 등록 화면(로그인 직후)
 S.app = INAPP; S.os = new URLSearchParams(location.search).get('os') === 'aos' ? 'aos' : 'ios'; S.osSim = ''; S.appDn = null; S.pk = 'not'; S.pkErr = ''; S.pkSim = ''; S.pwFrom = null;   // 2026-12-07: 앱 보안설정(#settings/security) · osSim = 'fail'이면 다음 스토어 · 패스키 창이 실패(다이렉트 네비 흉내)
 const VPF = !INAPP && new URLSearchParams(location.search).has('vp') && window.parent !== window;   // 2026-12-13: 해상도 미리보기 틀 안(?vp=1) — 다이렉트 네비는 바깥 것이 이 화면을 움직임(아래 「해상도 미리보기」)
 if (VPF) document.body.classList.add('vpf');
@@ -3540,8 +3541,10 @@ function lgGate(o = {}) {
 }
 const lgSel = (el, attr) => { const v = el.getAttribute(attr); const q = `[${attr}${v ? `="${CSS.escape(v)}"` : ''}]`; return el.closest('.peek') ? `.peek ${q}` : el.closest('.dtp') ? `.dtp ${q}` : q; };
 function lgDone(how, via, joined, onb) { try { localStorage.setItem(LG_LAST_KEY, via); if (joined && LG_SNS.some(x => x[1] === via)) localStorage.setItem(LG_SNSJ_KEY, JSON.stringify([...new Set([...lgSnsJ(), via])])); } catch (e) {} S.auth = true; S.pfSns = null; S.dash = 'open'; saveDash(); S.joined = !!joined; S.lgNote = ''; if (how) toast(how); S.lg = lgFresh();
-  if (typeof onb === 'function') onb(); else if (joined || onb) go(typeof onb === 'string' ? onb : 'onboard'); else if (S.lgRet) lgBack(); else go(lgAfter());   // onb = 'mycareer' · 함수(auLater) = 전환 완료 두 버튼(2026-12-19)   // 2026-12-19(사용자 지정 — 로그인 §5 · 소셜 로그인 §5 · 회원 전환 T-16): 온보딩 = 가입(joined) · 전환(onb)을 막 마친 회원만 한 번. 다시 로그인한 회원 = 하려던 동작이 있으면 그 화면(lgBack) · 아니면 들어오기 전 화면 · 없으면 홈(전에는 늘 온보딩)
-  if (!joined && !onb && S.termsNew) setTimeout(lgReagree, 500); }
+  const next = () => { if (typeof onb === 'function') onb(); else if (joined || onb) go(typeof onb === 'string' ? onb : 'onboard'); else if (S.lgRet) lgBack(); else go(lgAfter());   // onb = 'mycareer' · 함수(auLater) = 전환 완료 두 버튼(2026-12-19)   // 2026-12-19(사용자 지정 — 로그인 §5 · 소셜 로그인 §5 · 회원 전환 T-16): 온보딩 = 가입(joined) · 전환(onb)을 막 마친 회원만 한 번. 다시 로그인한 회원 = 하려던 동작이 있으면 그 화면(lgBack) · 아니면 들어오기 전 화면 · 없으면 홈(전에는 늘 온보딩)
+  if (!joined && !onb && S.termsNew) setTimeout(lgReagree, 500); };
+  if (pkAsk()) { S.pkNext = next; S.pkRegErr = ''; S.pkLast = ''; return go('pkreg'); }   // 2026-12-21: 앱 + 이 기기에 패스키 없음 = 가려던 화면보다 먼저 패스키 등록 화면(로그인 §5 · §4-6)
+  next(); }
 const lgAfter = () => { const f = S.lgFrom || ''; return !f || ['login', 'guest', 'onboard'].includes(f.split('/')[0]) ? 'home' : f; };   // joined = 막 가입함 → 토스트 대신 온보딩 맨 위에 '가입이 완료되었어요'(사라지지 않게)
 /* 2026-12-19(사용자 지정 — Figma 김경훈 12-16 말풍선 「로그인 정책서 2번 = HU 로고(누르면 홈) · 푸터 항상」 → 김나래 같은 날 「모바일도 HU 로고 · 간단 푸터 추가」):
    모바일 · 태블릿(~1023) 로그인 첫 화면(방법 고르기)만 — ① 모바일 = 왼쪽 위 HU 심볼(HU_MARK, 마크만 · 37×22 = 홈 로고 줄과 같음, 누르면 홈)
@@ -5024,7 +5027,7 @@ const FT_SNS = [   // [이름, 주소(없으면 준비 중 안내), HDS sns 기�
 const ftSns = () => `<ul class="ft-sns">${FT_SNS.map(([n, h, d]) => { const g = `<svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">${d}</svg>`;
   return `<li>${h ? `<a href="${h}" target="_blank" rel="noopener noreferrer" aria-label="${n}" title="${n}">${g}</a>` : `<button type="button" data-ftx="${n}" aria-label="${n}" title="${n}">${g}</button>`}</li>`; }).join('')}</ul>`;
 const FT_CERT = ['ISMS 정보보호 관리체계 인증', 'ADL SCORM 2004 인증 학습관리시스템', '인적자원개발 우수기관 인증'];
-const FT_HIDE = ['galaxy', 'mygalaxy', 'login', 'onboard', 'mycareer', 'pickcareer', 'building'];
+const FT_HIDE = ['galaxy', 'mygalaxy', 'login', 'pkreg', 'onboard', 'mycareer', 'pickcareer', 'building'];
 const FT_CO = 'https://company.hunet.co.kr/Main';   // 휴넷 회사소개(푸터 로고)
 const ftLink = (href, body, cls = '') => `<a ${cls ? `class="${cls}" ` : ''}href="${href}" target="_blank" rel="noopener noreferrer">${body}</a>`;
 /* 푸터 정책(「(완) 푸터」 §4.1 세 등급): 전체 = 홈(로그인 전 · 후, 1차) · 축약 = 그 밖의 모든 화면(약관 2종 · 회사 정보 · 저작권 한 줄, 넘치면 줄바꿈)
@@ -5070,7 +5073,7 @@ function ftShow(page) {
   }
 }
 
-const ROUTES = { dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, onboard: renderOnboard, mycareer: renderMyCareer, pickcareer: renderPickCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), srskills: a => renderSrSkills(a || '기획'), srcareers: a => renderSrCareers(a || '기획'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile, order: renderOrder, purchases: renderPurchases, settings: renderSettings, bye: renderBye, myskills: renderMySkills, mycourses: renderMyCourses, mygalaxy: renderMyGalaxy, reviews: a => renderReviews(a) };
+const ROUTES = { dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, pkreg: renderPkReg, onboard: renderOnboard, mycareer: renderMyCareer, pickcareer: renderPickCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), srskills: a => renderSrSkills(a || '기획'), srcareers: a => renderSrCareers(a || '기획'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile, order: renderOrder, purchases: renderPurchases, settings: renderSettings, bye: renderBye, myskills: renderMySkills, mycourses: renderMyCourses, mygalaxy: renderMyGalaxy, reviews: a => renderReviews(a) };
 /* 55차(추가 제안): 회원정보 — 마이 대시보드 '편집'에서 옴(#profile). 위 = 프로필 사진 바꾸기, 아래 = 개인정보(알림 글처럼 가운데 콘텐츠 칸).
    알림 · 보안 같은 설정은 왼쪽 메뉴 '설정'에 이미 있으니 여기서는 안내만. 값은 시안용 예시(저장하면 이 화면 · 대시보드에 반영) */
 I.camera = ic('<path d="M2 8.3772c0-.3503 0-.5255.0146-.673.141-1.423 1.2667-2.5486 2.6896-2.6896C4.8517 5 5.0364 5 5.4056 5c.1423 0 .2134 0 .2738-.0037A2 2 0 0 0 7.414 3.746c.0226-.0561.0437-.1194.0859-.246s.0633-.1899.0859-.246a2 2 0 0 1 1.7347-1.2503C9.381 2 9.4477 2 9.5811 2h4.8378c.1334 0 .2001 0 .2605.0037a2 2 0 0 1 1.7347 1.2503c.0226.0561.0437.1194.0859.246s.0633.1899.0859.246a2 2 0 0 0 1.7347 1.2503C18.381 5 18.4521 5 18.5944 5c.3692 0 .5539 0 .7014.0146 1.4229.141 2.5486 1.2667 2.6896 2.6896.0146.1475.0146.3227.0146.673V16.2c0 1.6802 0 2.5202-.327 3.162a3 3 0 0 1-1.311 1.311C19.7202 21 18.8802 21 17.2 21H6.8c-1.6802 0-2.5202 0-3.162-.327a3 3 0 0 1-1.311-1.311C2 18.7202 2 17.8802 2 16.2z"/><path d="M12 16.5c2.2091 0 4-1.7909 4-4s-1.7909-4-4-4-4 1.7909-4 4 1.7909 4 4 4"/>', 16);
@@ -5827,6 +5830,34 @@ function pkToggle(btn) {
   if (r === 'fail') S.osSim = 'fail';
   osPk(first ? 'reg' : 'verify', { onDone: () => fin('ok'), onFail: () => fin('fail'), onCancel: () => fin('cancel') });   // 2026-12-16: 잠깐 기다림 → 실제 OS 창(처음 = 등록 창 → 생체 인증 · 다시 켜기 = 생체 인증만)
 }
+/* 2026-12-21(사용자 지정 「만들기」 — Figma 고미정 12-17 말풍선 「패스키 등록화면 없이 이 플로우로 등록하는 걸로 바뀌었는지」 → 정책서 확인: 로그인 §2 · §4-6 · §5의 「패스키 등록 화면(유도)」이 V5에 빠져 있었음):
+   앱에서 로그인을 마쳤는데 이 기기에 패스키가 없으면(S.pk = 'not', 거절 기억 없음) 가려던 화면보다 먼저 이 화면(#pkreg, 앱 폰 틀 안) — 닫기 없이 [나중에 하기] · [패스키 등록하기] 같은 크기로 나란히.
+   [패스키 등록하기] = OS 등록 창(osPk reg — 보안설정 켜기와 같은 창) → 됨 = 「패스키를 등록했어요」 + 가려던 화면 / 안 됨 = 이 화면 안 안내(PK_ERR, 정책서 §6 문구) / 취소 = 이 화면 그대로(문구 없음).
+   [나중에 하기] = 가려던 화면 — 그냥 누르거나 등록에 실패한 뒤면 다음 로그인부터 묻지 않음(S.pkLater = DISABLED), OS 창을 취소한 뒤면 다음 로그인에 다시 물음(실패 = 내림 · 취소 = 그대로, §4-6).
+   거절해도 보안설정 › 패스키에서는 언제든 켤 수 있음(처음 등록 = 등록 창). 서버에 이미 패스키가 있는 기기(재설치 등 §4-6 D~F = 등록 대신 인증)는 그리지 않음 */
+S.pkLater = false; S.pkRegErr = ''; S.pkLast = ''; S.pkNext = null;
+const pkAsk = () => S.app && S.pk === 'not' && !S.pkLater;
+const pkGoOn = () => { const n = S.pkNext; S.pkNext = null; S.pkRegErr = ''; S.pkLast = ''; if (n) n(); else go('home'); };   // 가려던 화면(다이렉트 네비로 바로 열면 홈)
+function renderPkReg() {
+  if (!S.app) return go(S.auth ? 'home' : 'guest');   // 웹 = 패스키 없음(1차 앱 전용)
+  view.innerHTML = authShell(0, `<div class="lg lg-step pkr"><h1>패스키를 등록하고<br>더 빠르게 로그인해요</h1><p class="lg-desc" id="pkrD">다음부터는 기기 지문 · 얼굴만으로<br>바로 로그인할 수 있어요</p>${S.pkRegErr ? `<p class="lg-err pkr-err" id="pkrErr" role="alert">${PK_ERR[S.pkRegErr]}</p>` : ''}
+    <div class="au-row cv-row pkr-row"><button type="button" class="btn au-sub" data-pklater>나중에 하기</button><button type="button" class="btn au-go" data-pkreg aria-describedby="pkrD${S.pkRegErr ? ' pkrErr' : ''}">패스키 등록하기</button></div></div>`);
+  view.querySelector('.au-card').classList.add('lg-s');
+  view.querySelector('[data-pklater]').onclick = () => { if (S.pkLast !== 'cancel') S.pkLater = true; pkGoOn(); };
+  const rb = view.querySelector('[data-pkreg]');
+  rb.onclick = () => {
+    if (rb.getAttribute('aria-busy')) return;
+    const r = S.pkSim; S.pkSim = ''; rb.setAttribute('aria-busy', 'true');   // 동작 메모: 등록 실패 · 기기에 패스키 없음 흉내(다이렉트 네비 = 보안설정과 같은 S.pkSim)
+    const fin = res => {   // ok · fail · none · cancel
+      rb.removeAttribute('aria-busy'); if (current[0] !== 'pkreg') return; S.pkLast = res;
+      if (res === 'ok') { S.pk = 'on'; const t = '패스키를 등록했어요'; if (INAPP) { try { parent.huToast(t); } catch (e) { toast(t); } } else toast(t); return pkGoOn(); }   // 앱 틀 안 = 틀 밖(웹) 토스트로 — 가려던 화면이 웹이면 틀이 닫혀도 보이게
+      S.pkRegErr = res === 'cancel' ? '' : res; renderPkReg(); view.querySelector('[data-pkreg]')?.focus();
+    };
+    if (r === 'none') return setTimeout(() => fin('none'), 400);   // 기기에 생체 인증 · 화면 잠금이 없음 = OS 창이 뜨지 않음
+    if (r === 'fail') S.osSim = 'fail';
+    osPk('reg', { onDone: () => fin('ok'), onFail: () => fin('fail'), onCancel: () => fin('cancel') });
+  };
+}
 /* 「(완) 알림설정」 §4-3 · §4-4 · §6: 마케팅 정보 수신 동의 토글은 켤 때 · 끌 때 모두 확인 팝업 → [동의하기]/[끄기] 하면 바뀌고
    처리 결과를 바로 알림(정보통신망법 §50⑧ — 전송자 HU · 처리 사실 · 처리 일시) = 토스트 + 같은 내용을 알림함 카드로(알림 정책서 A-08 · A-09) */
 const ymd = (d, hm) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}` + (hm ? ` ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '');
@@ -6051,7 +6082,7 @@ function render() {
   mnavClose();   // 2026-12-07: 전체 메뉴에서 화면을 고르면 메뉴는 닫힘
   closeFinder();   // 2026-12-07: 모바일 찾기 화면은 화면이 바뀌면 닫힘(아래 메뉴 「찾기」는 콘텐츠 목록을 그린 뒤 다시 엶)
   if (page !== 'building') { buildT.forEach(clearTimeout); buildT = []; }
-  if (['home', 'myclass', 'onboard', 'mycareer', 'pickcareer', 'building', 'profile', 'settings', 'dashboard', 'myskills', 'mycourses', 'mygalaxy', 'purchases', 'order'].includes(page)) S.auth = true;
+  if (['home', 'myclass', 'onboard', 'mycareer', 'pickcareer', 'building', 'profile', 'settings', 'dashboard', 'myskills', 'mycourses', 'mygalaxy', 'purchases', 'order', 'pkreg'].includes(page)) S.auth = true;
   if (page === 'pickcareer' && current[0] !== 'pickcareer') { S.pcWas = [...S.careers]; S.cq = ''; }   // 2026-12-09: 홈 커리어 선택하기 — [취소]로 되돌릴 마이커리어 · 검색칸은 비우고 시작
   if (page === 'dashboard' && current[0] && current[0] !== 'dashboard') S.dashFrom = current[0] + (current[1] ? '/' + encodeURIComponent(current[1]) : '');   // 66차: 마이 대시보드 화면에 들어오기 전 화면
   if (page === 'noti' || page === 'profile' || page === 'settings') S.panel = 'dash';   // 104차: 알림 · 설정 옆 칸 패널은 쓰지 않음
@@ -6062,7 +6093,7 @@ function render() {
   if (page === 'guest' || page === 'login') S.auth = false;
   if ((wasAuth && !S.auth) || (page === 'galaxy' && !S.auth && current[0] !== 'galaxy' && !S.gxFocus)) { S.gxIntroDone = false; S.gxGoal = null; try { localStorage.removeItem(GX_LAST_K); } catch (e) {} }   // 110차: 로그아웃하거나 로그인 전 상태로 갤럭시 화면에 들어오면 늘 이용 안내(온보딩)부터('갤럭시에서 보기'로 온 경우만 빼고)
   if (['home', 'myclass', 'dashboard', 'myskills', 'mycourses', 'mygalaxy', 'profile', 'settings', 'noti'].includes(page) && S.auth && !S.careers.length && !S.later) S.careers = [...CR_DEF];   // 최초 로그인 = 마이커리어(서비스 기획자) — 마이커리어는 늘 한 개(사용자 지정 2026-12-04)
-  document.body.classList.toggle('bare', ['login', 'onboard', 'mycareer', 'pickcareer', 'building'].includes(page));
+  document.body.classList.toggle('bare', ['login', 'pkreg', 'onboard', 'mycareer', 'pickcareer', 'building'].includes(page));
   if (S.dash === 'full' && current[0] && (current[0] !== page || current[1] !== arg)) S.dash = 'open';   // 다른 화면으로 가면 크게 보기는 풀린다
   if (page !== 'search' && page !== 'srskills' && page !== 'srcareers') S.srRet = null;
   if (page !== 'dashboard') S.rdMany = false;
@@ -6672,18 +6703,19 @@ const OD_SHIP = { name: '김휴넷', tel: '010-2468-1357', zip: '08378', base: '
 const odAt = () => current[0] === 'order' && !!S.od && !current[1].includes('/');
 
 S.bought = S.bought || new Set();
-/* 2026-12-16(사용자 지정): 다이렉트 네비 「앱 결제 · 패스키」 — iOS · AOS × 결제(확인 바텀시트 · 스토어 시트 · 실패 · 완료 · 앱에서 구매할 수 없어요 · 멤버십) · 패스키(로그인 · OS 창 · 실패 · 등록 창).
+/* 2026-12-16(사용자 지정): 다이렉트 네비 「앱 결제 · 패스키」 — iOS · AOS × 결제(확인 바텀시트 · 스토어 시트 · 실패 · 완료 · 앱에서 구매할 수 없어요 · 멤버십) · 패스키(로그인 · OS 창 · 실패 · 등록 화면(로그인 직후, 12-21) · 그 OS 창 · 실패 · 보안설정 등록 창).
    prep은 바깥 페이지와 폰 틀 안(?dn=)에서 두 번 돎 — 창을 여는 동작(go)은 틀 안에서만 */
 const apFree = cd => !mcLearn().some(([x]) => x === cd) && !CERT_PDF.some(x => x.cd === cd) && !isEnded(cd);   // 상세 버튼이 [구매하기]인 과정
 const AP_DEMO = (() => { const L = ALL.map(x => x.cd).filter(cd => { const f = info(cd); return f.type === '과정' && f.pr.t === 'paid' && !pmOf(cd) && apFree(cd); }); return { c: L.find(cd => !hasBook(cd)), b: L.find(cd => hasBook(cd)) }; })();
 const apDn = (os, o = {}) => () => { dnA('gen'); S.app = true; S.os = os; S.osSim = o.fail ? 'fail' : ''; S.orders = null; S.bought = new Set(o.bought ? [o.bought] : []); if (INAPP && o.go) setTimeout(o.go, 600); };
 const apMb = (os, o = {}, go) => () => { mbDn('none', o)(); S.app = true; S.os = os; S.osSim = ''; if (INAPP && go) setTimeout(go, 600); };
 const apPk = (os, go, err) => () => { S.auth = false; S.app = true; S.os = os; S.pk = 'on'; S.pkErr = ''; S.osSim = ''; S.lgPkErr = !!err; S.lgRet = { from: 'c/' + AP_DEMO.c, sel: '#view .pk-act [data-buy]' }; S.lgArm = true; if (INAPP && go) setTimeout(go, 600); };   // 로그인하면 보던 상세로 돌아와 [구매하기]를 이어서 누름
+const apPkR = (os, o = {}) => () => { S.auth = true; S.app = true; S.os = os; S.pk = 'not'; S.pkLater = false; S.pkRegErr = o.err || ''; S.pkLast = ''; S.pkSim = ''; S.pkNext = null; S.osSim = ''; if (INAPP && o.go) setTimeout(o.go, 600); };   // 2026-12-21: 로그인 직후 패스키 등록 화면(마친 뒤 = 홈)
 const apDnItems = () => [['iOS', 'ios'], ['AOS', 'aos']].flatMap(([X, os]) => {
   const { c, b } = AP_DEMO, pm = OD_DEMO.p, at = cd => S.app && S.os === os && current[0] === 'c' && current[1] === cd;
   const buy = () => document.querySelector('#view .pk-act [data-buy]')?.click(), pay = () => { buy(); setTimeout(() => document.querySelector('#view [data-odpay]')?.click(), 450); };
   const ord = (cd, st) => S.app && S.os === os && current[0] === 'order' && current[1] === cd + (st ? '/' + st : '');
-  const mb = k => S.app && S.os === os && S.pfTab === 'ms' && mbKey() === k, lg = () => S.app && S.os === os && current[0] === 'login';
+  const mb = k => S.app && S.os === os && S.pfTab === 'ms' && mbKey() === k, lg = () => S.app && S.os === os && current[0] === 'login', pr = () => S.app && S.os === os && current[0] === 'pkreg';
   return [
     [`${X} · 결제 · 상세(구매하기)`, '#c/' + c, apDn(os), null, () => at(c) && !S.bought.has(c) && !S.osSim && !appQ('.os-ov')],
     [`${X} · 결제 · 주문서`, '#c/' + c, apDn(os, { go: buy }), null, () => ord(c) && !appQ('.os-ov') && !(S.od && S.od.err)],
@@ -6698,6 +6730,9 @@ const apDnItems = () => [['iOS', 'ios'], ['AOS', 'aos']].flatMap(([X, os]) => {
     [`${X} · 패스키 · 로그인(패스키로 로그인)`, '#login', apPk(os), null, () => lg() && !S.lgPkErr && !appQ('.os-ov')],
     [`${X} · 패스키 · 로그인 OS 창`, '#login', apPk(os, () => document.querySelector('#view [data-lgpk]')?.click()), null, () => lg() && !!appQ('.os-pk')],
     [`${X} · 패스키 · 로그인 실패`, '#login', apPk(os, null, true), null, () => lg() && S.lgPkErr],
+    [`${X} · 패스키 · 등록 화면(로그인 직후)`, '#pkreg', apPkR(os), null, () => pr() && !S.pkRegErr && !appQ('.os-ov')],
+    [`${X} · 패스키 · 등록 화면 OS 창`, '#pkreg', apPkR(os, { go: () => document.querySelector('#view [data-pkreg]')?.click() }), null, () => pr() && !!appQ('.os-pk')],
+    [`${X} · 패스키 · 등록 화면 실패`, '#pkreg', apPkR(os, { err: 'fail' }), null, () => pr() && S.pkRegErr === 'fail'],
     [`${X} · 패스키 · 등록 창(보안설정 켜기)`, '#settings/security', () => { secDn(); S.os = os; if (INAPP) setTimeout(() => document.querySelector('#view [data-pk]')?.click(), 600); }, null, () => S.app && S.os === os && current[1] === 'security' && !!appQ('.os-pk')]];
 });
 const DN = [
