@@ -7500,3 +7500,202 @@ body.cnfs-on{overflow:hidden}
   body[data-page="contents"] .sec.list .c2.c2.c2{padding:0 var(--spacing-6);border-radius:var(--radius-full);background:var(--bg-ghost);transition:none;-webkit-tap-highlight-color:transparent}
   body[data-page="contents"] .sec.list .c2.c2.c2:hover:not(.on){background:var(--bg-ghost)}
 }
+
+/* ===== 마이클래스 맨 위 띠 · 커리어 바(2026-12-19, 사용자 지정) — js crBarHTML · mchHTML =====
+   맨 위 띠(.mch) = 프로필(사진 · 이름 · 멤버십) · 알림 · 바로가기 + 커리어 바(.crb). 커리어 바에서 고른 커리어 기준으로 아래 데이터가 바뀜.
+   2차(사용자 지정): 기본 커리어 알약(고정, 「기본」 표시 · 파란 테두리) │ 관심 커리어 알약 │ ✦추천 [커리어 · 가까움 · +](관심 커리어가 없을 때만) ……… [전체 커리어 ⌄](맨 오른쪽)
+   고른 표시: 기본 = 파란 테두리 + 옅은 파랑 면(학습 현황 고른 칸과 같은 값), 관심 = 그보다 약하게(회색 면 + 진한 회색 선) */
+.fd-c .mch{grid-column:1 / -1}
+.mch-top{display:flex;align-items:center;gap:var(--spacing-8);min-width:0}
+.mch .prof-avw .prof-av{width:56px;height:56px}
+.mch .prof-avw .prof-gx{width:24px;height:24px;right:-4px;bottom:-2px}
+.mch .prof-avw .prof-gx svg{width:12px;height:12px}
+.mch .prof-id{flex:1;gap:var(--spacing-3)}
+.mch .prof-nm{padding-right:0}
+.mch .prof-nm b{font-size:var(--text-20);font-weight:var(--font-bold);letter-spacing:var(--tracking-tighter)}
+.mch .pn{flex:none;width:340px;margin:0}
+.mch .prof-acts{position:static;flex:none;display:flex;align-items:center;gap:var(--spacing-1)}
+.crb{position:relative;margin-top:var(--spacing-10);padding-top:var(--spacing-10);border-top:var(--border-1) solid var(--line)}
+.crb-row{display:flex;align-items:center;flex-wrap:wrap;gap:var(--spacing-6) var(--spacing-8)}
+.crb-ps{display:flex;align-items:center;flex-wrap:wrap;gap:var(--spacing-4);min-width:0}
+.crb-p{display:inline-flex;align-items:center;gap:var(--spacing-3);height:40px;padding:0 var(--spacing-8) 0 var(--spacing-6);border-radius:var(--radius-full);background:var(--bg-surface);box-shadow:inset 0 0 0 var(--border-1) var(--line-outline);font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);letter-spacing:var(--tracking-tight);white-space:nowrap;transition:background-color .15s,box-shadow .15s,color .15s}
+.crb-p:hover{background:var(--fill)}
+.crb-p svg{flex:none;width:20px;height:20px}
+.crb-p .t{max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.crb-p.on{background:var(--fill);box-shadow:inset 0 0 0 var(--border-1) var(--line-strong);font-weight:var(--font-bold)}   /* 관심 커리어 고름 = 기본보다 약하게(2차) */
+.crb-p.on:hover{background:var(--nececef)}
+.crb-p.base{box-shadow:inset 0 0 0 1.5px var(--key)}   /* 기본 커리어 = 늘 파란 테두리(학습 현황 고른 칸과 같은 1.5 · 키 색 — 톤을 고르면 톤 색) */
+.crb-p.base.on{background:var(--teef4ff);font-weight:var(--font-bold)}
+html[data-ac] .crb-p.base.on{background:color-mix(in srgb,var(--ac) 9%,var(--mixb))}
+.crb-p.base.on:hover{background:color-mix(in srgb,var(--key) 12%,var(--mixb))}
+.crb-tag{display:inline-flex;align-items:center;height:20px;margin-left:var(--spacing-1);padding:0 var(--spacing-3);border-radius:var(--radius-xs);background:var(--fill);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-60)}
+.crb-p.base .crb-tag{background:color-mix(in srgb,var(--key) 10%,var(--bg-surface));color:var(--key-text)}
+.crb-p.base.on .crb-tag{background:color-mix(in srgb,var(--key) 14%,var(--bg-surface))}
+.crb-sep{flex:none;width:var(--border-1);height:20px;margin:0 var(--spacing-2);background:var(--line)}
+.crb-p.new{animation:crbIn .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes crbIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.crb-all{display:inline-flex;align-items:center;gap:var(--spacing-2);flex:none;height:40px;margin-left:auto;margin-right:calc(var(--spacing-4) * -1);padding:0 var(--spacing-6) 0 var(--spacing-8);border-radius:var(--radius-full);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-60);letter-spacing:var(--tracking-tight);white-space:nowrap;transition:background-color .15s,color .15s}
+.crb-all:hover,.crb-all.on{background:var(--fill);color:var(--ink)}
+.crb-all svg{width:16px;height:16px;transition:transform .2s}
+.crb-all.on svg{transform:rotate(180deg)}
+.crb-rec{display:flex;align-items:center;gap:var(--spacing-4);min-width:0}
+.crb-rec::before{content:"";flex:none;width:var(--border-1);height:20px;margin:0 var(--spacing-2) 0 calc(var(--spacing-4) * -1);background:var(--line)}   /* 기본 │ 추천(관심 커리어 사이 구분선과 같은 자리) */
+.crb-rl{display:inline-flex;align-items:center;gap:var(--spacing-2);flex:none;font-size:var(--fs-s);font-weight:var(--font-bold);color:var(--key-text);letter-spacing:var(--tracking-tight)}
+.crb-rl svg{width:16px;height:16px}
+.crb-rc{display:inline-flex;align-items:center;gap:var(--spacing-4);min-width:0;height:40px;padding:0 var(--spacing-2) 0 var(--spacing-6);border-radius:var(--radius-full);border:var(--border-1) dashed color-mix(in srgb,var(--key) 45%,transparent);background:color-mix(in srgb,var(--key) 6%,var(--bg-surface));font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);letter-spacing:var(--tracking-tight);white-space:nowrap}
+.crb-rc>svg{flex:none;width:20px;height:20px}
+.crb-rc .t{min-width:0;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.crb-rp{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink-bg);color:var(--on-ink);transition:background-color .15s,transform .15s}
+.crb-rp:hover{background:var(--ink-bg-hover)}
+.crb-rp:active{transform:scale(.92)}
+.crb-rp svg{width:16px;height:16px}
+/* 가까움 = 그 커리어 스킬 중 이미 가진 비율(막대) + 가진 수 / 전체(보유 스킬 막대와 같은 키 색) */
+.cr-m{display:inline-flex;align-items:center;gap:var(--spacing-3);flex:none;font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
+.cr-mb{display:block;position:relative;width:56px;height:6px;border-radius:var(--radius-full);background:var(--bg-faint);overflow:hidden}
+.cr-mb>i{display:block;height:100%;border-radius:inherit;background:var(--key)}
+.cr-m.sm .cr-mb{width:40px}
+.cr-m .num{min-width:36px;font-family:var(--font-number);font-weight:var(--font-medium);color:var(--ink)}
+.cr-m .num i{margin:0 1px;font-style:normal;font-weight:var(--font-regular);color:var(--typography-black-45)}
+.cr-m.sm .num{min-width:0}
+/* 전체 커리어 목록(가까운 순) */
+.crd{position:absolute;z-index:40;top:var(--crd-y,56px);left:var(--crd-x,0);width:440px;max-width:100%;border-radius:var(--radius-lg);background:var(--bg-surface);box-shadow:var(--shadow-lg),0 0 0 var(--border-1) var(--soft);animation:crdIn .18s ease-out}
+@keyframes crdIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.crd-h{padding:var(--spacing-10) var(--spacing-10) var(--spacing-6)}
+.crd-h b{display:block;font-size:var(--fs-m);font-weight:var(--font-bold);color:var(--ink);letter-spacing:var(--tracking-tight)}
+.crd-h small{display:block;margin-top:var(--spacing-1);font-size:var(--fs-s);line-height:var(--lh-heading);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
+.crd-l{max-height:420px;overflow-y:auto;padding:0 var(--spacing-4) var(--spacing-4);overscroll-behavior:contain}
+.crd-r{display:grid;grid-template-columns:20px minmax(0,1fr) auto 32px;align-items:center;gap:var(--spacing-6);width:100%;min-height:52px;padding:var(--spacing-4) var(--spacing-4) var(--spacing-4) var(--spacing-6);border-radius:var(--radius-md);text-align:left;color:var(--ink);transition:background-color .15s}
+.crd-r:hover{background:var(--fill)}
+.crd-ic{display:flex}
+.crd-ic svg{width:20px;height:20px}
+.crd-n{display:flex;align-items:center;gap:var(--spacing-3);min-width:0}
+.crd-n .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-m);letter-spacing:var(--tracking-tight)}
+.crd-b{display:inline-flex;align-items:center;gap:var(--spacing-1);flex:none;height:22px;padding:0 var(--spacing-3);border-radius:var(--radius-xs);background:color-mix(in srgb,var(--key) 10%,var(--bg-surface));font-size:var(--fs-s);font-style:normal;font-weight:var(--font-bold);color:var(--key-text)}
+.crd-b svg{width:12px;height:12px}
+.crd-a{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 var(--border-1) var(--line-outline);color:var(--ink);transition:background-color .15s,box-shadow .15s}
+.crd-a svg{width:16px;height:16px}
+.crd-r:hover .crd-a{box-shadow:inset 0 0 0 var(--border-1) var(--line-strong)}
+.crd-r.on .crd-a{background:var(--ink-bg);box-shadow:none;color:var(--on-ink)}
+/* ===== 커리어 상자(.crx) — 2026-12-19 3차(사용자 지정 「하프 느낌」) — js renderDash crx · levelHTML · crxSkHTML · crxRHTML =====
+   왼쪽(.crx-l) = 커리어 기본 정보(이름 · 보유 스킬 + 막대, 나의 스킬 포인트 · 상위 %) → 받은 증명서 한 줄 → 그 커리어 전체 스킬(줄을 누르면 고르기 + 아래 스킬 기본 정보)
+   오른쪽(.crx-r) = 학습 데이터: 범위 줄(커리어 › 고른 스킬 ×) → 학습 현황(기간 탭 · 네 칸 · 그래프) → 나의 학습(학습 중 · 학습 완료 줄 목록, 최대 4개)
+   PC = 반반 + 가운데 세로선, 오른쪽 칸은 스크롤을 따라옴 · 모바일 · 태블릿 = 같은 순서로 한 줄 */
+.fd-c .crx{grid-column:1 / -1}
+.crx .lv{margin:0;padding:0;border-radius:0;background:none}
+.crx .lv-cert{text-align:left}
+.crx .lv-cert b small{margin-left:1px;font-size:inherit;font-weight:inherit;color:inherit}
+.crx-l>.crx-s,.crx-r>.crx-s{margin-top:var(--spacing-12);padding-top:var(--spacing-12);border-top:var(--border-1) solid var(--line)}
+.crx .fd-sk-h{flex-wrap:nowrap;min-height:34px}
+.crx .fd-sk-h h3{font-size:var(--text-16);letter-spacing:var(--tracking-tight);white-space:nowrap}   /* 안쪽 제목(전체 스킬 · 학습 현황 · 나의 학습) = 16 — 상자 제목인 커리어 이름(20)보다 한 단계 아래 */
+.crx .fd-sk-h h3 small{font-size:var(--fs-s)}
+.crx .fd-sk-h .pills{flex-wrap:nowrap;margin:0 0 0 var(--spacing-2)}
+.crx .fd-sk-h .fd-sk-all{margin-left:auto}
+.crx .fd-st,.fd2 .crx .fd-st{display:block;min-height:0;height:auto}
+.crx .fd-st>.fd-sk-h>.pills{margin-left:auto}   /* 학습 현황 기간 탭 = 제목 줄 오른쪽 */
+/* 왼쪽: 전체 스킬 */
+.crx-sk-lg{font-size:var(--fs-s);color:var(--typography-black-45);white-space:nowrap;letter-spacing:var(--tracking-tight)}
+.crx-sk .msk-l{grid-template-columns:minmax(0,1fr);gap:var(--spacing-1);margin-top:var(--spacing-4)}
+.crx-sk .msk{height:40px;cursor:pointer}
+.crx-sk .msk:hover{background:var(--fill)}
+.crx-sk .msk.sel{background:var(--teef4ff);box-shadow:inset 0 0 0 1.5px var(--key);color:var(--ink);font-weight:var(--font-medium)}
+html[data-ac] .crx-sk .msk.sel{background:color-mix(in srgb,var(--ac) 9%,var(--mixb));box-shadow:inset 0 0 0 1.5px var(--ac)}
+.crx-sk .msk-f{margin-top:var(--spacing-2)}
+/* 고른 스킬 아래 = 스킬 기본 정보 */
+.crx-skd{margin:var(--spacing-1) 0 var(--spacing-4);padding:var(--spacing-6) var(--spacing-6) var(--spacing-4);border-radius:var(--radius-md);background:var(--fill);animation:crxSkd .22s cubic-bezier(.22,.9,.25,1)}
+@keyframes crxSkd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.crx-skd-t{font-size:var(--fs-m);color:var(--ink);letter-spacing:var(--tracking-tight)}
+.crx-skd-t b{font-weight:var(--font-bold);color:var(--key-text)}
+html[data-ac] .crx-skd-t b{color:var(--ac-text)}
+.crx-skd-bar{position:relative;height:8px;margin-top:var(--spacing-6);border-radius:var(--radius-full);background:var(--bg-surface);box-shadow:inset 0 0 0 var(--border-1) var(--line)}
+.crx-skd-bar span{display:block;height:100%;border-radius:inherit;background:var(--key)}
+html[data-ac] .crx-skd-bar span{background:var(--ac)}
+.crx-skd-bar i{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink-bg)}
+.crx-skd-lg{display:flex;gap:var(--spacing-8);margin-top:var(--spacing-4);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
+.crx-skd-lg span{display:inline-flex;align-items:center;gap:var(--spacing-2)}
+.crx-skd-lg b{font-weight:var(--font-medium);color:var(--ink)}
+.crx-skd-lg i{width:8px;height:8px;border-radius:2px;background:var(--key)}
+html[data-ac] .crx-skd-lg i{background:var(--ac)}
+.crx-skd-lg .lg-av i{width:2px;height:12px;border-radius:1px;background:var(--ink-bg)}
+.crx-skd-f{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-4);margin-top:var(--spacing-4);padding-top:var(--spacing-4);border-top:var(--border-1) solid var(--line)}
+.crx-skd-m{min-width:0;font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
+.crx-skd-a{display:flex;flex:none;gap:var(--spacing-2);margin-right:calc(var(--spacing-3) * -1)}
+.crx-skd-a button{display:inline-flex;align-items:center;gap:var(--spacing-1);height:32px;padding:0 var(--spacing-3) 0 var(--spacing-4);border-radius:var(--radius-sm);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-80);white-space:nowrap;cursor:pointer;transition:background .15s;letter-spacing:var(--tracking-tight)}
+.crx-skd-a button:hover{background:var(--bg-surface)}
+.crx-skd-a svg{width:16px;height:16px;color:var(--icon-solid)}
+/* 오른쪽: 범위 줄 */
+.crx-sc{display:flex;align-items:center;gap:var(--spacing-3);min-height:34px;font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
+.crx-sc-c{display:inline-flex;align-items:center;gap:var(--spacing-2);min-width:0;font-weight:var(--font-medium);color:var(--ink)}
+.crx-sc .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crx-sc-c svg,.crx-sc-k>svg{flex:none}
+.crx-sc-all{flex:none}
+.crx-sc-all::before{content:'·';margin-right:var(--spacing-3);color:var(--typography-black-45)}
+.crx-sc-tip{margin-left:auto;color:var(--typography-black-45);text-align:right}
+.crx-sc-sep{display:flex;flex:none;color:var(--typography-black-45)}
+.crx-sc-sep svg{width:16px;height:16px}
+.crx-sc-k{display:inline-flex;align-items:center;gap:var(--spacing-2);min-width:0;height:32px;padding:0 var(--spacing-1) 0 var(--spacing-4);border-radius:var(--radius-full);background:var(--teef4ff);box-shadow:inset 0 0 0 1.5px var(--key);color:var(--ink);animation:crxSkd .22s cubic-bezier(.22,.9,.25,1)}
+html[data-ac] .crx-sc-k{background:color-mix(in srgb,var(--ac) 9%,var(--mixb));box-shadow:inset 0 0 0 1.5px var(--ac)}
+.crx-sc-k b{font-weight:var(--font-bold)}
+.crx-sc-x{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;color:var(--icon-solid);cursor:pointer;transition:background .15s}
+.crx-sc-x:hover{background:color-mix(in srgb,var(--ink-bg) 8%,transparent)}
+.crx-sc-x svg{width:16px;height:16px}
+/* 오른쪽: 학습 현황 네 칸 = 두 줄 두 칸(한 줄 글자) */
+.crx-r .tiles.hs-tl{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--spacing-6)}
+.crx-r .fd-hist{padding-top:var(--spacing-8)}
+.crx-r .fd-hist .hs-pl,.fd2 .crx-r .fd-hist .hs-pl{flex:none;height:168px;min-height:0}
+.crx-r .fd-hist .hsd,.crx-r .fd-hist .hs-bd,.fd2 .crx-r .fd-hist .hsd,.fd2 .crx-r .fd-hist .hs-bd{flex:none;height:auto;min-height:0}   /* 그래프 = 반 칸 폭에 맞춘 높이(전에는 넓은 칸에서 늘어나 벙벙) */
+/* 오른쪽: 나의 학습 줄 목록 */
+.mlr-l{display:flex;flex-direction:column;gap:var(--spacing-1);margin:var(--spacing-4) calc(var(--spacing-3) * -1) 0}
+.mlr{display:flex;align-items:center;gap:var(--spacing-6);min-width:0;padding:var(--spacing-3);border-radius:var(--radius-md);transition:background .15s}
+.mlr:hover{background:var(--fill)}
+.mlr .th{flex:none;width:88px;aspect-ratio:16 / 9;height:auto;border-radius:var(--radius-sm);object-fit:cover;background:var(--bg-faint)}
+.mlr-b{display:flex;flex-direction:column;gap:var(--spacing-2);flex:1;min-width:0}
+.mlr-b b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);letter-spacing:var(--tracking-tight)}
+.mlr-b small{display:flex;align-items:center;gap:var(--spacing-4);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
+.mlr-pg .prog{max-width:160px}
+.mlr-more{display:inline-flex;align-items:center;gap:var(--spacing-1);height:32px;margin:var(--spacing-2) 0 0 calc(var(--spacing-4) * -1);padding:0 var(--spacing-3) 0 var(--spacing-4);border-radius:var(--radius-sm);font-size:var(--fs-s);color:var(--typography-black-60);transition:background .15s,color .15s;letter-spacing:var(--tracking-tight)}
+.mlr-more:hover{background:var(--fill);color:var(--ink)}
+.mlr-more svg{width:16px;height:16px}
+.mlr-none{margin-top:var(--spacing-6)}
+/* 반반(.crx.half) = 상자 폭 800 이상일 때(js crxFit — PC, 정보 패널이 본문을 밀어 좁아지면 한 줄로) */
+.crx.half{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--spacing-24);align-items:start;padding:var(--spacing-12)}
+.crx.half::after{content:'';position:absolute;top:var(--spacing-12);bottom:var(--spacing-12);left:50%;border-left:var(--border-1) solid var(--line);pointer-events:none}   /* 가운데 세로선(오른쪽 칸은 따라와 짧으니 상자에 그음) */
+.crx.half .crx-r{position:sticky;top:var(--spacing-8)}   /* 스크롤을 따라옴 — 화면보다 길면 js crxStick이 top을 음수로(아래 끝에서 멈춤) */
+.crx.half .crx-sk .msk-l{max-height:none;overflow:visible;-webkit-mask-image:none;mask-image:none}   /* 반반 = 전체 스킬 모두(펼쳐보기 없음) */
+.crx.half .crx-sk .msk-more{display:none}
+.crx-r>.crx-sc+.crx-s{margin-top:var(--spacing-6)}
+/* 한 줄(모바일 · 태블릿 · 좁은 상자): 왼쪽 → 오른쪽 차례로, 고른 스킬 정보는 아래 학습 칸 맨 위(목록은 높이가 잘려 있어 그 안에 펼치면 가려짐) */
+.crx:not(.half) .crx-r{margin-top:var(--spacing-12);padding-top:var(--spacing-12);border-top:var(--border-1) solid var(--line);scroll-margin-top:var(--spacing-8)}
+.crx:not(.half) .crx-sc-tip{display:none}
+.crx-skd-r{display:none}
+.crx-skd-r>.crx-skd{margin:var(--spacing-6) 0 0}
+.crx:not(.half) .crx-skd-r{display:block}
+.crx:not(.half) .crx-sk .crx-skd{display:none}
+/* 모바일 · 태블릿(마이클래스 한 줄 배치 .fd-mp) */
+@media (max-width:1023px){
+  .fd-c .mch-top{flex-wrap:wrap;row-gap:var(--spacing-8);column-gap:var(--spacing-6)}
+  .fd-c .mch .pn{order:3;flex:1 1 100%;width:auto}
+  .fd-c .mch .prof-acts{align-self:flex-start;margin:calc(var(--spacing-2) * -1) calc(var(--spacing-3) * -1) 0 0}
+  .fd-c .crb{margin-top:var(--spacing-8);padding-top:var(--spacing-8)}
+}
+/* 모바일(~767): 알약 줄 = 옆으로 밀기(넘치면), 추천 = 아래 한 줄, 전체 커리어 목록 = 좌우 꽉 */
+@media (max-width:767px){
+  .fd-c .crb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:0}   /* 2차: 알약 줄(옆으로 밀기) │ [전체 커리어 ⌄] 오른쪽 고정, 추천 = 아래 한 줄 */
+  .fd-c .crb-ps{grid-column:1;grid-row:1;flex-wrap:nowrap;overflow-x:auto;margin:0 0 0 calc(var(--spacing-8) * -1);padding:0 var(--spacing-6) 0 var(--spacing-8);scrollbar-width:none}
+  .fd-c .crb-ps::-webkit-scrollbar{display:none}
+  .fd-c .crb-ps{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--spacing-8),#000 calc(100% - var(--spacing-6)),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 var(--spacing-8),#000 calc(100% - var(--spacing-6)),transparent)}   /* 양 끝 흐림 = 옆으로 더 있음(왼쪽 16 · 오른쪽 12 안쪽 여백 안이라 멈춰 있을 땐 알약이 안 흐려짐) */
+  .fd-c .crb-p{flex:none}
+  .fd-c .crb-all{grid-column:2;grid-row:1;margin:0 calc(var(--spacing-4) * -1) 0 0;padding:0 var(--spacing-4) 0 var(--spacing-6)}
+  .fd-c .crb-p .t{max-width:160px}
+  .fd-c .crb-rec{grid-column:1 / -1;grid-row:2;margin:var(--spacing-6) 0 0}
+  .fd-c .crb-rec::before{display:none}
+  .fd-c .crb-rc{flex:1;min-width:0}
+  .fd-c .crb-rc .t{flex:1;max-width:none}
+  .fd-c .crb-rc .cr-mb{display:none}
+  .fd-c .crd{left:0;right:0;width:auto}
+  .fd-c .crd-l{max-height:min(420px,46vh)}
+  .fd-c .crd-b{width:22px;padding:0;justify-content:center;font-size:0}   /* 좁은 폭: 추천 표시 = 별 아이콘만(이름 자리 확보) */
+  .fd-c .crd-b svg{width:12px;height:12px}
+  .fd-c .crd-r{grid-template-columns:20px minmax(0,1fr) auto 32px;gap:var(--spacing-4)}
+  .fd-c .crd .cr-mb{width:40px}
+}
+@media (prefers-reduced-motion:reduce){ .crb-p.new,.crd{animation:none} }

@@ -1,0 +1,44 @@
+/* =========================================================
+   HU 리뉴얼 v2 — HDS 기반 스타일
+   · 색·크기·간격·모서리·그림자는 hds-tokens.css 토큰만 사용
+   ========================================================= */
+:root{
+  --lh-body: 1.6; --lh-heading: 1.4;   /* 2026-12-09 HDS 행간 = --leading-body · --leading-heading(1.6em · 1.4em)을 단위 없이 — em으로 두면 글자 크기가 다른 자식이 부모 줄 높이(16px 기준 25.6px)를 물려받아 14px 글자가 183%가 됨. HDS가 바뀌면 이 두 값도 같이 */
+  --st-success-bg: var(--color-green-200); --st-warning-bg: var(--color-orange-200); --st-error-bg: var(--color-red-100); --st-info-bg: var(--color-blue-200);   /* 2026-12-08 HDS P0: 상태 바탕 = 옛 --role-*-bg(새 HDS에 없음, atomic 색 + 다크 별칭) */
+}
+[data-theme='dark']{--st-success-bg:rgba(0,153,51,.15);--st-warning-bg:rgba(255,146,0,.15);--st-error-bg:rgba(250,46,67,.15);--st-info-bg:rgba(0,102,255,.15)}   /* 2026-12-08 HDS P0: 상태 바탕 다크 = 7월 HDS 다크 값 */
+
+/* ---------- 기본 ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-default);font-size:var(--text-16);letter-spacing:var(--tracking-16);line-height:var(--lh-body);color:var(--typography-black-100);background:var(--bg-surface);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;word-break:keep-all;overflow-wrap:break-word}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+svg{flex:none}
+:focus-visible{outline:var(--border-2) solid var(--brand-company-primary);outline-offset:var(--spacing-1);border-radius:var(--radius-xs)}
+.num{font-family:var(--font-number);font-variant-numeric:tabular-nums}
+.clamp1,.clamp2,.clamp3{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.clamp1{-webkit-line-clamp:1}.clamp2{-webkit-line-clamp:2}.clamp3{-webkit-line-clamp:3}
+
+/* ---------- HDS 타이포 유틸 ---------- */
+.t12{font-size:var(--text-12);letter-spacing:var(--tracking-12)}
+.t14{font-size:var(--text-14);letter-spacing:var(--tracking-14)}
+.t16{font-size:var(--text-16);letter-spacing:var(--tracking-16)}
+.t18{font-size:var(--text-18);letter-spacing:var(--tracking-18);line-height:var(--lh-heading)}
+.t20{font-size:var(--text-20);letter-spacing:var(--tracking-20);line-height:var(--lh-heading)}
+.t24{font-size:var(--text-24);letter-spacing:var(--tracking-24);line-height:var(--lh-heading)}
+.t28{font-size:var(--text-28);letter-spacing:var(--tracking-28);line-height:var(--lh-heading)}
+.t32{font-size:var(--text-32);letter-spacing:var(--tracking-32);line-height:var(--lh-heading)}
+.t40{font-size:var(--text-40);letter-spacing:var(--tracking-40);line-height:var(--lh-heading)}
+.t48{font-size:var(--text-48);letter-spacing:var(--tracking-48);line-height:var(--lh-heading)}
+.w4{font-weight:var(--font-normal)}.w5{font-weight:var(--font-medium)}.w7{font-weight:var(--font-bold)}
+.c100{color:var(--typography-black-100)}.c80{color:var(--typography-black-80)}.c60{color:var(--typography-black-60)}.c45{color:var(--typography-black-45)}
+.cred{color:var(--brand-hunet-red)}   /* 2026-12-08 HDS P0: 이름이 「빨강」 — 새 HDS의 brand-company-primary는 파랑이라 휴넷 빨강 토큰으로 */
+
+/* ---------- 강의 썸네일 (AI 제작본 800×450, 16:9) ---------- */
+.th{position:relative;aspect-ratio:16/9;border-radius:var(--radius-sm);background:var(--bg-ghost);overflow:hidden;isolation:isolate}
+.th img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.th.ok img{opacity:1}
+.th::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--border-1) rgba(0,0,0,.04);pointer-events:none}
