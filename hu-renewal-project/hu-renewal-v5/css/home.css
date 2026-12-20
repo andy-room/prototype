@@ -7699,3 +7699,19 @@ html[data-ac] .crx-sc-k{background:color-mix(in srgb,var(--ac) 9%,var(--mixb));b
   .fd-c .crd .cr-mb{width:40px}
 }
 @media (prefers-reduced-motion:reduce){ .crb-p.new,.crd{animation:none} }
+
+/* 2026-12-13(사용자 지정): 해상도 미리보기 — 다이렉트 네비 [PC · TAB · MO](#dn .dn-vp) → 같은 페이지를 그 폭으로 연 iframe(?vp=1)을 회색 바탕 가운데에(#vp).
+   PC 1280 × 창 높이 · TAB 768 × 1024(태블릿 세로) · MO 375 × 812. 창보다 크면 비율로 줄임(--vps) — 이름표에 폭 × 높이 · 줄인 비율 */
+.dn-vp{display:flex;flex:none;gap:var(--spacing-1);margin-left:var(--spacing-2);padding:var(--spacing-1);border-radius:var(--radius-full);background:rgba(255,255,255,.08)}
+.dn-vp button{height:26px;padding:0 var(--spacing-4);border:0;border-radius:var(--radius-full);background:none;font-size:var(--fs-s);font-weight:var(--font-medium);color:rgba(255,255,255,.65);white-space:nowrap;letter-spacing:var(--tracking-tight);transition:background .15s,color .15s}
+.dn-vp button:hover{color:var(--static-white)}
+.dn-vp button.on{background:#fff;color:#171719;font-weight:var(--font-bold)}   /* 다이렉트 네비는 늘 어두운 바탕 → 고른 칸 = 고정 흰 바탕 · 검정 글자(묶음 탭과 같음) */
+body.vp-on{overflow:hidden}
+body.vp-on .toast{z-index:195}
+.vp{position:fixed;inset:0;z-index:190;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--spacing-6);padding:var(--spacing-12);background:var(--bg-faint)}
+.vp-lb{display:flex;align-items:center;gap:var(--spacing-4);height:20px;font-size:var(--text-14);line-height:var(--lh-heading);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
+.vp-lb b{font-weight:var(--font-bold);color:var(--ink)}
+.vp-bx{flex:none;width:calc(var(--vpw) * var(--vps));height:calc(var(--vph) * var(--vps));background:var(--bg-surface);box-shadow:0 0 0 var(--border-1) var(--line-heavy),var(--shadow-lg)}
+.vp-fr{width:var(--vpw);height:var(--vph);transform:scale(var(--vps));transform-origin:0 0}
+.vp-if{display:block;width:100%;height:100%;border:0;background:var(--bg-surface)}
+@media (max-width:767px){ .dn-vp{display:none} }   /* 모바일 창에서는 미리보기 버튼 없음 */
