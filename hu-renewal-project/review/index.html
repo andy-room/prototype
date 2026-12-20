@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HU V5 브랜치 승인 보드</title>
+<meta name="claude:search" content="A simple review board for a prototype's branches. A teammate's branch appears as a card, the reviewer opens it at PC, mobile and tablet sizes and approves it or asks for changes, When the reviewer is away the teammate can self-confirm after the same three checks, and the approved card gets a button that merges it into main. Merged cards keep a short follow-up checklist for Figma and a copyable request. White cards on a light gray page in three columns, like a small kanban or pull-request tracker.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* HDS 토큰(andy-room/hds) 중 이 페이지에 쓰는 것 */
+:root{color-scheme:light;
+--bg-surface:#FFFFFF;--bg-page:#F7F7F8;--bg-ghost:#F4F4F5;--bg-dim:rgba(0,0,0,.25);
+--line-layout:#EAEBEC;--line-outline:#E1E2E4;--line-strong:#AEB0B6;
+--btn-neutral:#292A2D;--hover:rgba(0,0,0,.04);
+--ink:#171719;--ink-80:rgba(23,23,25,.8);--ink-60:rgba(23,23,25,.6);--ink-45:rgba(23,23,25,.45);
+--blue:#0066FF;--ok:#009933;--warn:#CC7500;--bad:#C82536;
+--t-blue:rgba(0,102,255,.08);--t-ok:rgba(0,153,51,.08);--t-warn:rgba(255,146,0,.1);--t-bad:rgba(250,46,67,.08);
+--shadow:0 1px 4px 0 rgba(0,0,0,.05),0 1px 4px 0 rgba(0,0,0,.1);--shadow-lg:0 4px 4px -4px rgba(0,0,0,.05),0 16px 32px -4px rgba(0,0,0,.1);
+--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:20px;
+--font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg-surface:#1B1C1E;--bg-page:#0F0F10;--bg-ghost:#292A2D;--bg-dim:rgba(0,0,0,.5);
+--line-layout:#292A2D;--line-outline:#333438;--line-strong:#70737C;--btn-neutral:#70737C;--hover:rgba(255,255,255,.05);
+--ink:#F4F4F5;--ink-80:rgba(247,247,248,.75);--ink-60:rgba(247,247,248,.55);--ink-45:rgba(247,247,248,.4);
+--blue:#3D8BFF;--ok:#00BF40;--warn:#FF9200;--bad:#FB5869}}
+:root[data-theme=dark]{color-scheme:dark;
+--bg-surface:#1B1C1E;--bg-page:#0F0F10;--bg-ghost:#292A2D;--bg-dim:rgba(0,0,0,.5);
+--line-layout:#292A2D;--line-outline:#333438;--line-strong:#70737C;--btn-neutral:#70737C;--hover:rgba(255,255,255,.05);
+--ink:#F4F4F5;--ink-80:rgba(247,247,248,.75);--ink-60:rgba(247,247,248,.55);--ink-45:rgba(247,247,248,.4);
+--blue:#3D8BFF;--ok:#00BF40;--warn:#FF9200;--bad:#FB5869}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg-page);color:var(--ink);font:16px/1.6 var(--font);letter-spacing:-.3px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* 위쪽 바 */
+.top{position:sticky;top:0;z-index:20;background:var(--bg-surface);border-bottom:1px solid var(--line-layout)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:64px}
+.top h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.6px}
+.badge{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--bg-ghost);color:var(--ink-60)}
+.badge.live{background:var(--t-ok);color:var(--ok)}
+.sp{flex:1}
+@media(max-width:600px){.top{position:static}.sp{display:none}}
+.seg{display:inline-flex;background:var(--bg-ghost);border-radius:var(--r-sm);padding:4px;gap:4px}
+.seg button{border:0;background:none;height:36px;padding:0 14px;border-radius:6px;font-size:14px;font-weight:600;color:var(--ink-60);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bg-surface);color:var(--ink);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border:0;border-radius:var(--r-sm);background:var(--bg-surface);box-shadow:inset 0 0 0 1px var(--line-outline);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover:not(:disabled){background-image:linear-gradient(var(--hover),var(--hover))}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:none}
+.btn.dark{background:var(--btn-neutral);color:#fff;box-shadow:none}
+.btn.ok{background:var(--ok);color:#fff;box-shadow:none}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* 머리 + 흐름 */
+.head{padding:36px 0 8px}
+.head h2{font-size:clamp(24px,3.4vw,32px);line-height:1.3;margin:0 0 6px;letter-spacing:-.8px}
+.head p{margin:0;color:var(--ink-60);font-size:15px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:24px 0 8px;padding:0;list-style:none}
+.flow li{background:var(--bg-surface);border:1px solid var(--line-layout);border-radius:var(--r-md);padding:12px 14px;position:relative}
+.flow b{display:block;font-size:15px}
+.flow span{font-size:13px;color:var(--ink-60)}
+.flow i{font-style:normal;font-size:12px;font-weight:700;color:var(--blue)}
+.flow li.who-a i{color:#6541F2}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li:last-child{grid-column:1/-1}}
+
+/* 보드 */
+.board{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px 0 32px}
+@media(max-width:960px){.board{grid-template-columns:1fr}}
+.col{background:var(--bg-surface);border:1px solid var(--line-layout);border-radius:var(--r-xl);display:flex;flex-direction:column;min-height:320px;overflow:hidden}
+.col>header{padding:18px 20px 14px;border-bottom:1px solid var(--line-layout);display:flex;gap:10px;align-items:flex-start;border-top:4px solid var(--c)}
+.col>header div{flex:1}
+.col>header b{display:block;font-size:18px;letter-spacing:-.6px}
+.col>header small{font-size:13px;color:var(--ink-60)}
+.col>header .n{font-size:28px;font-weight:700;line-height:1.1;color:var(--c);font-variant-numeric:tabular-nums}
+.c1{--c:var(--warn)}.c2{--c:var(--ok)}.c3{--c:var(--blue)}
+.list{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1;background:var(--bg-page)}
+.empty{font-size:14px;color:var(--ink-45);text-align:center;padding:28px 8px;border:1px dashed var(--line-outline);border-radius:var(--r-md)}
+.card{background:var(--bg-surface);border:1px solid var(--line-outline);border-radius:var(--r-md);padding:16px;position:relative}
+.card.new{animation:in .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{transform:translateY(-10px) scale(.98);box-shadow:0 0 0 4px var(--t-blue)}}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;color:var(--ink-45)}
+.who{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(101,65,242,.1);color:#6541F2}
+.who.me{background:var(--t-blue);color:var(--blue)}
+.card h3{font-size:16px;line-height:1.45;margin:8px 0 2px;letter-spacing:-.5px}
+.card h3 a{text-decoration:none}.card h3 a:hover{color:var(--blue);text-decoration:underline}
+.br{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-60);overflow-wrap:anywhere}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:99px;font-size:12px;font-weight:700;margin-top:10px}
+.tag.new{background:var(--t-blue);color:var(--blue)}.tag.fix{background:var(--t-bad);color:var(--bad)}.tag.re{background:var(--t-warn);color:var(--warn)}
+.note{margin:10px 0 0;padding:10px 12px;border-radius:var(--r-sm);background:var(--bg-ghost);font-size:14px;color:var(--ink-80)}
+.note b{display:block;font-size:12px;color:var(--ink-45);margin-bottom:2px}
+.dev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.dev a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;border-radius:var(--r-sm);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line-outline);font-weight:700;font-size:15px;line-height:1.2}
+.dev a small{font-size:11px;font-weight:500;color:var(--ink-45)}
+.dev a:hover{background:var(--hover)}
+.dev a.on{box-shadow:inset 0 0 0 1.5px var(--ok);background:var(--t-ok);color:var(--ok)}
+.dev a.on small{color:var(--ok)}
+.hint{font-size:12px;color:var(--ink-45);margin:8px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.acts .btn{flex:1 1 120px}
+.wait{margin-top:12px;font-size:13px;color:var(--ink-60);display:flex;align-items:center;gap:6px}
+.wait::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--warn));animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+.stamp.self{border-color:var(--warn);color:var(--warn)}
+.stamp{position:absolute;right:12px;top:12px;padding:1px 8px;border:2px solid var(--ok);color:var(--ok);border-radius:6px;font-weight:800;font-size:13px;transform:rotate(-6deg)}
+.todo{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.todo label{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:var(--r-sm);box-shadow:inset 0 0 0 1px var(--line-outline);font-size:14px;cursor:pointer}
+.todo input{width:18px;height:18px;accent-color:var(--ok);margin:0}
+.todo label:has(input:checked){color:var(--ink-45);text-decoration:line-through}
+.todo label:has(input:disabled){cursor:not-allowed}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.links .btn{height:36px;font-size:13px;padding:0 12px}
+
+/* 처음 설정 */
+.setup{padding-top:8px;padding-bottom:56px}
+.setup>h2{font-size:22px;margin:0 0 4px;letter-spacing:-.6px}
+.setup>p{margin:0 0 16px;color:var(--ink-60);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+.box{background:var(--bg-surface);border:1px solid var(--line-layout);border-radius:var(--r-xl);padding:22px}
+.box h3{margin:0 0 4px;font-size:17px;display:flex;gap:8px;align-items:center}
+.box>p{margin:0 0 10px;font-size:14px;color:var(--ink-60)}
+.box ol{margin:0;padding-left:20px;font-size:14px}.box li{margin:8px 0}
+.code{position:relative;margin:8px 0 0}
+.code pre{margin:0;background:var(--bg-ghost);border-radius:var(--r-md);padding:14px 16px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+.code button{position:absolute;right:8px;top:8px;height:28px;padding:0 10px;font-size:12px}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg-ghost);padding:1px 6px;border-radius:4px}
+pre code{background:none;padding:0}
+.warn{margin-top:12px;padding:12px 14px;border-radius:var(--r-md);background:var(--t-warn);font-size:14px}
+
+/* 창 */
+dialog{border:0;border-radius:var(--r-xl);background:var(--bg-surface);color:var(--ink);padding:24px;width:min(480px,92vw);box-shadow:var(--shadow-lg)}
+dialog::backdrop{background:var(--bg-dim)}
+dialog h3{margin:0 0 6px;font-size:20px;letter-spacing:-.6px}
+dialog p{margin:0 0 12px;font-size:14px;color:var(--ink-60)}
+dialog textarea,dialog input{width:100%;font:inherit;font-size:16px;padding:12px;border:0;border-radius:var(--r-sm);box-shadow:inset 0 0 0 1px var(--line-outline);background:var(--bg-surface);color:var(--ink)}
+dialog textarea{min-height:110px;resize:vertical}
+dialog textarea:focus,dialog input:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--blue)}
+dialog menu{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(560px,92vw);background:var(--btn-neutral);color:#fff;padding:14px 20px;border-radius:var(--r-md);font-size:14px;display:none;z-index:40;box-shadow:var(--shadow-lg)}
+#toast.bad{background:var(--bad)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <h1>HU V5 브랜치 승인 보드</h1>
+  <span id="mode" class="badge">불러오는 중</span>
+  <span class="sp"></span>
+  <div class="seg" role="group" aria-label="보는 사람">
+    <button type="button" data-as="owner" aria-pressed="true">앤디</button>
+    <button type="button" data-as="mate" aria-pressed="false">A님</button>
+  </div>
+  <button class="btn" id="tokBtn" type="button">내 GitHub 연결</button>
+  <button class="btn dark" id="reload" type="button">새로고침</button>
+</div></header>
+
+<main class="wrap">
+  <div class="head">
+    <h2 id="headline">브랜치를 불러오는 중이에요</h2>
+    <p id="sub">A님이 브랜치에 올린 화면을 앤디가 PC · 모바일 · 태블릿으로 확인하고, 승인되면 A님이 main에 반영해요. 앤디가 자리에 없으면 A님이 셀프 컨펌으로 넘겨요</p>
+  </div>
+  <ol class="flow">
+    <li class="who-a"><i>A님</i><b>브랜치에 올리기</b><span>a/작업명 브랜치 → PR</span></li>
+    <li><i>앤디 · 부재 시 A님</i><b>P · M · T 확인</b><span>세 기기 폭으로 열어 보기</span></li>
+    <li><i>앤디 · 부재 시 A님</i><b>승인 또는 셀프 컨펌</b><span>수정이면 같은 브랜치에 다시 올림</span></li>
+    <li class="who-a"><i>A님</i><b>main에 반영</b><span>버튼 하나 · 1~2분 뒤 V5 주소에 보임</span></li>
+    <li><i>반영한 사람</i><b>Figma로 내리기</b><span>반영된 화면을 Claude Code로 Figma에</span></li>
+  </ol>
+  <div class="board" id="board"></div>
+</main>
+
+<section class="wrap setup" id="setup">
+  <h2>처음 한 번 하는 설정</h2>
+  <p>앤디는 저장소 권한과 main 보호를, A님은 내려받기와 작업 순서를 맞춰요</p>
+  <div class="two">
+    <div class="box">
+      <h3><span class="who me">앤디</span> 저장소 주인</h3>
+      <p>GitHub 웹 andy-room/prototype → Settings에서 해요</p>
+      <ol>
+        <li><b>A님 초대</b> — Collaborators → Add people → A님 GitHub 아이디. A님이 메일로 수락하면 쓰기 권한이 생겨요.</li>
+        <li><b>main 보호</b> — Rules → Rulesets → New branch ruleset. 이름 <code>main 보호</code>, Target = Default branch, 켜는 것:
+          <br>· Require a pull request before merging → Required approvals <b>1</b>
+          <br>· Dismiss stale pull request approvals when new commits are pushed (승인 뒤 다시 고치면 다시 확인)
+          <br>· Block force pushes
+          <br>Bypass list: <b>Repository admin = Always</b>(앤디는 main에 바로 올림) · <b>Write = For pull requests only</b>(A님은 바로 push는 막히고, PR은 셀프 컨펌으로 반영 가능).</li>
+        <li><b>합치기 방식</b> — General → Pull Requests에서 Allow squash merging만 켜 두면 main 기록이 PR 하나당 한 줄로 남아요.</li>
+        <li><b>이 보드에서 승인</b> — 위 「내 GitHub 연결」에 앤디 토큰을 넣어요(아래 A님 4번과 같은 방법).</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3><span class="who">A님</span> 팀원</h3>
+      <p>초대 메일을 수락한 뒤 터미널에서 해요</p>
+      <ol>
+        <li><b>GitHub 로그인 도구</b>
+          <div class="code"><pre><code>brew install gh git
+gh auth login</code></pre><button class="btn" type="button" data-copy>복사</button></div></li>
+        <li><b>저장소 받기 · 이름 설정</b>
+          <div class="code"><pre><code>git clone https://github.com/andy-room/prototype.git
+cd prototype
+git config user.name "A님 이름"
+git config user.email "A님 GitHub 메일"</code></pre><button class="btn" type="button" data-copy>복사</button></div></li>
+        <li><b>로컬에서 보기</b> — <code>python3 .claude/serve_nocache.py</code> 후 http://127.0.0.1:8765/hu-renewal-project/hu-renewal-v5/index.html</li>
+        <li><b>이 보드에서 셀프 컨펌 · 반영 버튼 쓰기</b> — GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Repository = andy-room/prototype만, 권한 Pull requests · Contents · Issues = Read and write. 만든 토큰을 위 「내 GitHub 연결」에 넣어요(이 브라우저에만 저장).</li>
+        <li><b>Figma로 내리기</b> — 앤디에게 HU-Library Figma 파일 편집 권한을 받고, Claude Code에서 Figma를 연결해요. 반영 카드의 「Figma 요청 복사」를 Claude Code에 붙여 넣으면 돼요.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="box" style="margin-top:16px">
+    <h3><span class="who">A님</span> 화면 하나 올릴 때마다</h3>
+    <p>브랜치 이름은 <code>a/작업명</code>(영문 소문자 · 하이픈), PR 제목은 <code>hu-renewal-v5: 요약</code></p>
+    <div class="two">
+      <div><b>① 새 브랜치에서 작업 → 올리기</b>
+        <div class="code"><pre><code>git switch main && git pull
+git switch -c a/lecture-review-tab
+# hu-renewal-v5 안에서 수정
+git add hu-renewal-project/hu-renewal-v5
+git commit -m "hu-renewal-v5: 강의 상세 리뷰 탭 추가"
+git push -u origin a/lecture-review-tab
+gh pr create --base main --fill</code></pre><button class="btn" type="button" data-copy>복사</button></div></div>
+      <div><b>② 수정 요청을 받으면 같은 브랜치에 다시</b>
+        <div class="code"><pre><code>git switch a/lecture-review-tab
+git fetch && git merge origin/main
+# 수정
+git commit -am "hu-renewal-v5: 리뷰 탭 모바일 간격 수정"
+git push</code></pre><button class="btn" type="button" data-copy>복사</button></div>
+        <p class="hint">push만 하면 PR과 이 보드 카드가 그대로 갱신돼요. 승인이나 셀프 컨펌은 다시 해야 해요</p></div>
+    </div>
+    <div class="warn"><b>겹치지 않게</b> — <code>hu-renewal-v5/</code> 밖(v2 · v3 · v4 · v5-backup)은 고치지 않아요. <code>index.html</code>의 <code>?v=</code> 숫자와 README 버전 줄은 A님이 바꾸지 않고, 반영 뒤 앤디가 정리해요(둘이 같은 줄을 고치면 매번 충돌). 새 화면은 <code>js/app.js</code>의 <code>DN</code>에 한 줄 더해 다이렉트 네비에 넣어요.</div>
+  </div>
+</section>
+
+<dialog id="fixDlg"><form method="dialog" id="fixForm">
+  <h3 id="fixT">수정 요청</h3>
+  <p>A님에게 보일 내용이에요. 기기와 위치를 같이 적어 주세요</p>
+  <textarea id="fixNote" required placeholder="예: MO에서 리뷰 별점 줄이 두 줄로 넘쳐요"></textarea>
+  <menu><button class="btn" value="no" formnovalidate>취소</button><button class="btn pri" value="yes">수정 요청 보내기</button></menu>
+</form></dialog>
+
+<dialog id="tokDlg"><form method="dialog">
+  <h3>내 GitHub 연결</h3>
+  <p>Fine-grained token(andy-room/prototype만 · Pull requests · Contents 읽기와 쓰기)을 넣으면 이 보드에서 승인 · 수정 요청 · main 반영을 바로 해요. 토큰은 이 브라우저에만 저장돼요</p>
+  <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
+  <menu><button class="btn" value="del">연결 끊기</button><button class="btn" value="no">닫기</button><button class="btn pri" value="save">저장</button></menu>
+</form></dialog>
+
+<div id="toast" role="status"></div>
+
+<script>
+{
+const C={owner:'andy-room',repo:'prototype',ownerName:'앤디',mateName:'A님',
+  v5:'hu-renewal-project/hu-renewal-v5',entry:'index.html',start:'#home',days:14,refreshMin:5,
+  labels:[['figma','Figma로 내리기 완료'],['owner-check','앤디 사후 확인']],selfLabel:'self-confirm',selfMark:'✅ 셀프 컨펌'};
+const DEV=[['pc','P','PC 1280'],['mo','M','MO 375'],['tab','T','TAB 768']];
+const API=`https://api.github.com/repos/${C.owner}/${C.repo}`;
+const PAGES=`https://${C.owner}.github.io/${C.repo}/${C.v5}/${C.entry}`;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);if(m<1)return'방금';if(m<60)return m+'분 전';const h=Math.round(m/60);if(h<24)return h+'시간 전';return Math.round(h/24)+'일 전'};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const getTok=()=>store.get('hu-review-tok','');
+let tt;const toast=(m,bad)=>{const t=$('toast');t.textContent=m;t.className=bad?'bad':'';t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',4500)};
+
+/* 브랜치 화면 주소 — 실제 = 그 브랜치 파일(raw.githack), 예시 = 지금 V5. ?vpm 으로 V5 해상도 미리보기가 그 폭으로 열림 */
+const devUrl=(p,d)=>(p.demo?PAGES:`https://raw.githack.com/${C.owner}/${C.repo}/${p.branch.split('/').map(encodeURIComponent).join('/')}/${C.v5}/${C.entry}`)+`?vpm=${d}${C.start}`;
+const seenKey=p=>`hu-review-seen-${p.n}-${(p.sha||'').slice(0,7)}`;
+
+let S={live:false,as:store.get('hu-review-as','owner'),me:'',open:[],merged:[]},busy=false,fresh=new Set();
+
+/* ---------- 예시 데이터 ---------- */
+function sample(){
+  const T=m=>new Date(Date.now()-m*6e4).toISOString();
+  return{open:[
+    {n:24,demo:1,title:'hu-renewal-v5: 강의 상세 리뷰 탭 추가',branch:'a/lecture-review-tab',who:'mate',at:T(18),sha:'d1a2b3c',st:'new'},
+    {n:23,demo:1,title:'hu-renewal-v5: 마이클래스 학습 캘린더',branch:'a/myclass-calendar',who:'mate',at:T(200),sha:'e4f5a6b',st:'fix',note:'MO에서 날짜 7칸이 한 줄에 안 들어가요. 칸 사이 간격을 줄여 주세요'},
+    {n:22,demo:1,title:'hu-renewal-v5: 검색 결과 빈 화면',branch:'a/search-empty',who:'mate',at:T(1300),sha:'f7a8b9c',st:'ok'}
+  ],merged:[
+    {n:21,demo:1,title:'hu-renewal-v5: 홈 이어서 학습하기 카드',branch:'a/home-continue',who:'mate',at:T(1500),done:['self-confirm','figma']},
+    {n:20,demo:1,title:'hu-renewal-v5: 알림 목록 읽음 표시',branch:'a/noti-read',who:'mate',at:T(4300),done:['figma']}
+  ]};
+}
+
+/* ---------- GitHub ---------- */
+const hdr=()=>{const h={Accept:'application/vnd.github+json'},t=getTok();if(t)h.Authorization='Bearer '+t;return h};
+async function gh(p,method='GET',body){
+  const r=await fetch(p.startsWith('http')?p:API+p,{method,headers:{...hdr(),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+  if(r.status===204)return{};
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(j.message||'HTTP '+r.status);e.http=true;throw e}
+  return j;
+}
+async function live(){
+  if(getTok()&&!S.me){try{S.me=(await gh('https://api.github.com/user')).login}catch(e){}}
+  const[op,cl]=await Promise.all([gh('/pulls?state=open&base=main&per_page=30'),gh('/pulls?state=closed&base=main&per_page=30&sort=updated&direction=desc')]);
+  const open=await Promise.all(op.map(async p=>{
+    const rv=(await gh(`/pulls/${p.number}/reviews?per_page=100`)).filter(r=>['APPROVED','CHANGES_REQUESTED','DISMISSED'].includes(r.state));
+    const last=rv.at(-1),sha=p.head.sha;
+    let st='new',note='';
+    if(last?.state==='APPROVED'&&last.commit_id===sha)st='ok';
+    else if(last?.state==='CHANGES_REQUESTED'){st=last.commit_id===sha?'fix':'re';note=last.body||''}
+    else if(rv.length)st='re';
+    if(st!=='ok'&&(p.labels||[]).some(l=>l.name===C.selfLabel)){
+      const cm=await gh(`/issues/${p.number}/comments?per_page=100`);
+      if(cm.some(c=>(c.body||'').startsWith(C.selfMark)&&c.body.includes(sha.slice(0,7)))){st='self';note=''}
+    }
+    return{n:p.number,title:p.title,branch:p.head.ref,who:p.user?.login===C.owner?'owner':'mate',at:p.updated_at,sha,st,note,url:p.html_url};
+  }));
+  const since=Date.now()-C.days*864e5;
+  const merged=cl.filter(p=>p.merged_at&&new Date(p.merged_at)>since).slice(0,8).map(p=>({n:p.number,title:p.title,branch:p.head.ref,who:p.user?.login===C.owner?'owner':'mate',at:p.merged_at,url:p.html_url,done:(p.labels||[]).map(l=>l.name).filter(n=>n===C.selfLabel||C.labels.some(x=>x[0]===n))}));
+  return{open,merged};
+}
+
+/* ---------- 그리기 ---------- */
+const ME=()=>S.live&&S.me?(S.me===C.owner?'owner':'mate'):S.as;
+const name=w=>w==='owner'?C.ownerName:C.mateName;
+const who=w=>`<span class="who ${w==='owner'?'me':''}">${name(w)}</span>`;
+const prLink=p=>p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title);
+const head=p=>`<div class="meta">${who(p.who)}<span>#${p.n}</span><span>${ago(p.at)}</span></div><h3>${prLink(p)}</h3><div class="br">${esc(p.branch)}</div>`;
+const TAG={new:['new','새로 올라옴'],fix:['fix','수정 요청함'],re:['re','수정 반영됨 · 다시 확인']};
+
+function cardReview(p){
+  const seen=store.get(seenKey(p),[]),me=ME(),all=DEV.every(d=>seen.includes(d[0]));
+  const dev=DEV.map(([k,l,s])=>`<a href="${esc(devUrl(p,k))}" target="_blank" rel="noopener" data-seen="${p.n}" data-d="${k}" class="${seen.includes(k)?'on':''}" aria-label="${s} 폭으로 열기">${seen.includes(k)?'✓ ':''}${l}<small>${s}</small></a>`).join('');
+  let act;
+  if(me==='owner'){
+    if(p.st==='fix')act=`<p class="wait" style="--c:var(--bad)">${C.mateName}이 고치는 중이에요</p>`;
+    else act=`<div class="acts"><button class="btn" type="button" data-fix="${p.n}">수정 요청</button><button class="btn ok" type="button" data-ok="${p.n}" ${all?'':'disabled'}>승인</button></div>${all?'':`<p class="hint">P · M · T를 모두 열어 보면 승인할 수 있어요</p>`}`;
+  }else{
+    act=p.st==='fix'
+      ?(p.demo?`<div class="acts"><button class="btn pri" type="button" data-push="${p.n}">고쳐서 다시 올림</button></div><p class="hint">실제로는 같은 브랜치에 git push 하면 돼요</p>`:`<p class="hint">같은 브랜치에 고쳐서 git push 하면 다시 확인 차례가 돼요</p>`)
+      :`<p class="wait">${C.ownerName}가 확인하고 있어요</p><div class="acts"><button class="btn ok" type="button" data-self="${p.n}" ${all?'':'disabled'}>셀프 컨펌</button></div><p class="hint">${C.ownerName}가 자리에 없을 때 P · M · T를 모두 열어 보고 직접 넘겨요</p>`;
+  }
+  const [tc,tl]=TAG[p.st];
+  return`<article class="card ${fresh.has(p.n)?'new':''}">${head(p)}<span class="tag ${tc}">${tl}</span>${p.note?`<div class="note"><b>${C.ownerName}의 수정 요청</b>${esc(p.note)}</div>`:''}${p.st==='fix'&&me==='mate'?'':`<div class="dev">${dev}</div>`}${act}</article>`;
+}
+function cardOk(p){
+  const me=ME();
+  const act=me==='mate'?`<div class="acts"><button class="btn pri" type="button" data-merge="${p.n}">main에 반영</button></div>`:`<p class="wait" style="--c:var(--ok)">${C.mateName}이 반영할 차례예요</p>`;
+  return`<article class="card ${fresh.has(p.n)?'new':''}"><span class="stamp ${p.st==='self'?'self':''}">${p.st==='self'?'셀프 컨펌':'승인'}</span>${head(p)}${p.st==='self'?`<span class="tag re">${C.ownerName} 부재 · ${C.mateName} 셀프 컨펌</span>`:''}${act}</article>`;
+}
+function cardDone(p){
+  const can=!S.live||!!getTok();
+  const self=p.done.includes(C.selfLabel);
+  const todo=C.labels.filter(([k])=>k!=='owner-check'||self).map(([k,l])=>`<li><label><input type="checkbox" data-todo="${p.n}" data-k="${k}" ${p.done.includes(k)?'checked':''} ${can?'':'disabled'}>${l}</label></li>`).join('');
+  return`<article class="card ${fresh.has(p.n)?'new':''}">${head(p)}${self?`<span class="tag re">셀프 컨펌으로 반영</span>`:''}<div class="links"><a class="btn" href="${esc(PAGES+'?vpm=pc'+C.start)}" target="_blank" rel="noopener">V5에서 보기 ↗</a><button class="btn" type="button" data-figma="${p.n}">Figma 요청 복사</button></div><ul class="todo" aria-label="반영 뒤 할 일">${todo}</ul></article>`;
+}
+function render(){
+  const OK=p=>p.st==='ok'||p.st==='self',R=S.open.filter(p=>!OK(p)),O=S.open.filter(OK),D=S.merged;
+  const col=(c,t,s,items,f)=>`<section class="col ${c}"><header><div><b>${t}</b><small>${s}</small></div><span class="n">${items.length}</span></header><div class="list">${items.map(f).join('')||'<p class="empty">비어 있어요</p>'}</div></section>`;
+  $('board').innerHTML=
+    col('c1','확인 대기','A님이 올린 브랜치 · 앤디(부재 시 A님)가 P · M · T로 확인',R,cardReview)+
+    col('c2','승인됨','앤디 승인 또는 A님 셀프 컨펌 · A님이 main에 반영할 차례',O,cardOk)+
+    col('c3','V5 반영','main에 들어간 화면 · 최근 '+C.days+'일',D,cardDone);
+  const me=ME(),fix=R.filter(p=>p.st==='fix').length,rv=R.length-fix;
+  $('headline').textContent=me==='owner'
+    ?(rv?`확인할 브랜치가 ${rv}개 있어요`:O.length?`승인한 ${O.length}개가 반영을 기다려요`:'지금 확인할 브랜치가 없어요')
+    :(fix?`고칠 브랜치가 ${fix}개 있어요`:O.length?`승인된 ${O.length}개를 main에 반영할 수 있어요`:rv?`${C.ownerName} 확인을 기다리는 브랜치가 ${rv}개 있어요`:'새 화면을 브랜치에 올려 주세요');
+  document.querySelectorAll('[data-as]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.as===me);b.disabled=S.live&&!!S.me});
+  $('mode').textContent=S.live?'실시간':'예시 데이터';$('mode').className='badge'+(S.live?' live':'');
+  $('tokBtn').textContent=getTok()?(S.me?`${S.me} 연결됨`:'GitHub 연결됨'):'내 GitHub 연결';
+  fresh.clear();
+}
+
+/* ---------- 동작 ---------- */
+const find=n=>S.open.find(p=>p.n===n)||S.merged.find(p=>p.n===n);
+const noTok=(p,where)=>{if(!S.live||getTok())return false;window.open(p.url+where,'_blank','noopener');toast('GitHub 화면에서 이어서 해 주세요. 위 「내 GitHub 연결」을 하면 여기서 바로 돼요');return true};
+async function run(label,fn){if(busy)return;busy=true;try{await fn()}catch(e){toast(`${label}하지 못했어요: ${e.message}`,true)}busy=false;render()}
+
+function approve(n){const p=find(n);if(noTok(p,'/files'))return;
+  run('승인',async()=>{if(S.live)await gh(`/pulls/${n}/reviews`,'POST',{event:'APPROVE',commit_id:p.sha});p.st='ok';p.note='';fresh.add(n);toast(`#${n} 승인했어요. ${C.mateName}이 main에 반영하면 V5에 들어가요`)})}
+let fixN=0;
+function askFix(n){const p=find(n);if(noTok(p,'/files'))return;fixN=n;$('fixT').textContent=`#${n} 수정 요청`;$('fixNote').value='';$('fixDlg').returnValue='';$('fixDlg').showModal()}
+$('fixDlg').addEventListener('close',()=>{if($('fixDlg').returnValue!=='yes')return;const note=$('fixNote').value.trim(),n=fixN,p=find(n);if(!note)return;
+  run('수정 요청',async()=>{if(S.live)await gh(`/pulls/${n}/reviews`,'POST',{event:'REQUEST_CHANGES',body:note,commit_id:p.sha});p.st='fix';p.note=note;fresh.add(n);toast(`#${n}에 수정 요청을 보냈어요`)})});
+function selfOk(n){const p=find(n);if(noTok(p,''))return;
+  run('셀프 컨펌',async()=>{if(S.live){await gh(`/issues/${n}/comments`,'POST',{body:`${C.selfMark} (${C.ownerName} 부재) · ${p.sha.slice(0,7)} · P · M · T 확인`});await gh(`/issues/${n}/labels`,'POST',{labels:[C.selfLabel]})}
+    p.st='self';p.note='';fresh.add(n);toast(`#${n}을 셀프 컨펌했어요. main에 반영하면 V5에 들어가요`)})}
+function pushFix(n){const p=find(n);p.sha=Math.random().toString(16).slice(2,9);p.st='re';p.at=new Date().toISOString();fresh.add(n);render();toast(`#${n}을 고쳐 올렸어요. ${C.ownerName}가 P · M · T를 다시 봐요`)}
+function merge(n){const p=find(n);if(noTok(p,''))return;
+  run('반영',async()=>{if(S.live)await gh(`/pulls/${n}/merge`,'PUT',{merge_method:'squash',commit_title:`${p.title} (#${n})`,sha:p.sha});
+    S.open=S.open.filter(x=>x!==p);S.merged.unshift({...p,at:new Date().toISOString(),done:p.st==='self'?[C.selfLabel]:[]});fresh.add(n);toast(`#${n}을 main에 반영했어요. 1~2분 뒤 V5 주소에 보여요`)})}
+async function todo(n,k,on,box){const p=find(n);
+  if(busy){box.checked=!on;return}busy=true;
+  try{if(S.live)on?await gh(`/issues/${n}/labels`,'POST',{labels:[k]}):await gh(`/issues/${n}/labels/${encodeURIComponent(k)}`,'DELETE');
+    p.done=on?[...new Set([...p.done,k])]:p.done.filter(x=>x!==k);
+    if(C.labels.every(([x])=>x==='owner-check'&&!p.done.includes(C.selfLabel)||p.done.includes(x)))toast(`#${n} 정리까지 끝났어요`);}
+  catch(e){box.checked=!on;toast(`저장하지 못했어요: ${e.message}`,true)}busy=false}
+function figma(n){const p=find(n);
+  const t=`HU V5에 반영된 화면을 Figma로 내려줘.\n- 작업: ${p.title.replace(/^hu-renewal-v5:\s*/,'')} (PR #${n}${p.url?' '+p.url:''})\n- 화면: ${PAGES}${C.start} (다이렉트 네비에서 해당 화면)\n- 기기: PC 1280 · MO 375 · TAB 768\n- 넣을 곳: HU-Library 작업 중 페이지, HDS 컴포넌트 · 변수로`;
+  navigator.clipboard.writeText(t).then(()=>toast('Claude Code에 붙여 넣을 요청을 복사했어요'),()=>toast('복사가 막혔어요',true))}
+
+$('board').addEventListener('click',e=>{
+  const a=e.target.closest('a[data-seen]');
+  if(a){const p=find(+a.dataset.seen),k=seenKey(p),s=store.get(k,[]);if(!s.includes(a.dataset.d))store.set(k,[...s,a.dataset.d]);setTimeout(render,50);return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ok)approve(+b.dataset.ok);
+  else if(b.dataset.fix)askFix(+b.dataset.fix);
+  else if(b.dataset.push)pushFix(+b.dataset.push);
+  else if(b.dataset.merge)merge(+b.dataset.merge);
+  else if(b.dataset.self)selfOk(+b.dataset.self);
+  else if(b.dataset.figma)figma(+b.dataset.figma);
+});
+$('board').addEventListener('change',e=>{const c=e.target.closest('input[data-todo]');if(c)todo(+c.dataset.todo,c.dataset.k,c.checked,c)});
+document.querySelectorAll('[data-as]').forEach(b=>b.addEventListener('click',()=>{S.as=b.dataset.as;store.set('hu-review-as',S.as);render()}));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.querySelector('code').textContent;navigator.clipboard.writeText(t).then(()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500)},()=>toast('복사가 막혔어요',true))}));
+$('tokBtn').addEventListener('click',()=>{$('tok').value='';$('tokDlg').returnValue='';$('tokDlg').showModal()});
+$('tokDlg').addEventListener('close',()=>{const v=$('tokDlg').returnValue;
+  if(v==='save'&&$('tok').value.trim()){store.set('hu-review-tok',$('tok').value.trim());S.me='';toast('GitHub에 연결했어요');load()}
+  if(v==='del'){store.set('hu-review-tok','');S.me='';toast('연결을 끊었어요');load()}});
+$('reload').addEventListener('click',()=>load());
+
+let timer=null;
+async function load(){
+  if(busy)return;$('mode').textContent='불러오는 중';
+  try{if(/[?&]demo\b/.test(location.search))throw new Error('demo');const d=await live();S.live=true;S.open=d.open;S.merged=d.merged;if(!timer)timer=setInterval(load,C.refreshMin*6e4)}
+  catch(e){
+    if(S.live&&e.http)toast(`GitHub 응답 오류(${e.message})`,true);
+    else if(!S.live&&!S.open.length){const d=sample();S.open=d.open;S.merged=d.merged}
+  }
+  render();
+}
+load();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
