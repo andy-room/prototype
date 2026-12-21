@@ -5547,6 +5547,9 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .lg-back{position:absolute;top:calc(env(safe-area-inset-top,0px) + 56px);left:var(--spacing-4);margin:0}
 }
 [data-theme='dark'] .au-logo{color:#fff}
+/* 2026-12-21(사용자 지정 「이메일 계속하기의 max width를 줘 768 이하에서도 양옆으로 붙지 않게」): 방법 고르기 「이메일로 계속하기」(앱 패스키 알약 포함)와 그 위 「또는」 줄 = 최대 420(PC · 태블릿 카드 폭과 같음), 가운데.
+   모바일 카드는 화면 폭 그대로라 넓은 모바일 폭(600 등)에서 양옆 끝까지 늘던 것 — 375 폰(343)은 그대로 */
+.lg-pick .lg-pill,.lg-pick .lg-or{max-width:420px;margin-inline:auto}
 /* ② 모바일 토스트 = 아래에서 올라옴, 아래 메뉴 바로 위 12(사용자 지정 — 전에는 아래에서 136 위라 아래 메뉴와 68 떨어져 떠 있었음)
       띄울 때 toast()가 아래쪽에 붙은 것(아래 메뉴 · 정보 패널 아래 버튼 · 모달 아래 버튼 · 키보드) 중 가장 높은 윗선을 재서 --tb로 넘김.
       아무것도 없으면(로그인 등) 바닥에서 24(+ 홈 인디케이터 여백). z-index 96 = 정보 패널 시트(62) · 모달 위에서도 보이게 */
