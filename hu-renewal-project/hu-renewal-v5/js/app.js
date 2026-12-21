@@ -3326,7 +3326,7 @@ function skyRun(cv, o = {}) {   // 71차: o.n = 별 개수(기본 300), o.net = 
 }
 /* ---------- [E02] 로그인 · 온보딩 · 마이커리어 · 홈 만들기 — 왼쪽 갤럭시 그림 + 오른쪽 입력의 두 칸 화면 ---------- */
 const AU_STEPS = ['로그인', '시작하기', '마이커리어', '내 갤럭시'];
-function authShell(step, inner, foot = '') {   // foot = .au-card 다음(.au-main 안) — 로그인 첫 화면 푸터(lgFt)
+function authShell(step, inner, foot = lgFt()) {   // foot = .au-card 다음(.au-main 안) — 약식 푸터(lgFt). 2026-12-21(사용자 지정 「로그인에서 붙던 약식 푸터도 로그인 관련 모든 프로세스에 동일한 형태로」): 기본으로 붙음(방법 고르기 · 이메일 단계 · 휴넷 아이디 전환 · 비밀번호 재설정 · 온보딩 · 마이커리어 · 패스키 등록), 홈 「커리어 선택하기」(#pickcareer)만 뺌
   requestAnimationFrame(skyMount);
   return `<div class="au"><aside class="au-side"><canvas class="au-sky" aria-hidden="true"></canvas>
     <div class="au-top"><a class="au-brand" href="#${S.auth ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}</a>
@@ -3552,6 +3552,7 @@ const lgAfter = () => { const f = S.lgFrom || ''; return !f || ['login', 'guest'
    (태블릿은 왼쪽 갤럭시 패널에 로고가 이미 있어 그대로) ② 화면 바닥 간단 푸터 = 이용약관 | 개인정보 처리방침 / Ⓒ HUNET Corp. | 고객행복센터(기획 참고 이미지 수준, 모양 = 축약 푸터 .ft-sep).
    PC = 바닥 푸터만(같은 날 오후 사용자 지정 「PC에도 넣어줘」 — 로고는 왼쪽 패널에 있음). HU-Library hu/footer type=auth · hu/screen/auth showLogo · showFooter와 같음 */
 const lgFt = () => `<footer class="lg-ft"><nav class="ft-sep" aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a></nav><p class="ft-sep"><small>Ⓒ HUNET Corp.</small><a href="${FT_CS}" target="_blank" rel="noopener noreferrer" title="고객행복센터(새 창)">고객행복센터</a></p></footer>`;
+document.addEventListener('click', e => { const a = e.target.closest('.lg-ft [data-ftx]'); if (a) { e.preventDefault(); toast(`${a.dataset.ftx}은 준비 중이에요`); } });   // 약식 푸터(로그인 관련 화면 전체) — 바닥 푸터와 같음(정책 §4.8 주소가 없는 항목 = 준비 중 알림)
 function renderLogin(arg) {
   if (arg !== 'email') {   // ① 방법 고르기
     S.lg = lgFresh(); const pk = S.app && S.pk === 'on', last = (pk || lgLast() !== '패스키' ? lgLast() : '') || '카카오';   // 기록이 없어도 늘 한 곳에 표시(개발 참고용 기본값 = 카카오) · 2026-12-16: 앱 + 이 기기에 패스키가 켜져 있으면 [패스키로 로그인](최근 로그인 '패스키'는 이 버튼이 보일 때만)
@@ -3562,7 +3563,6 @@ function renderLogin(arg) {
       <a class="lg-pill" href="#login/email"${last === '이메일' ? ' aria-label="이메일로 계속하기 (최근 로그인)"' : ''}>이메일로 계속하기${last === '이메일' ? lgLastTag : ''}</a>
       <div class="lg-foot"><a href="#guest">로그인 없이 둘러보기</a></div></div>`, lgFt());
     view.querySelector('.au-card').classList.add('lg-c');
-    view.querySelectorAll('.lg-ft [data-ftx]').forEach(a => a.onclick = e => { e.preventDefault(); toast(`${a.dataset.ftx}은 준비 중이에요`); });   // 바닥 푸터와 같음(정책 §4.8 주소가 없는 항목 = 준비 중 알림)
     view.querySelector('[data-lgx]').onclick = lgClose;   // 2026-12-07(모바일) · 2026-12-19(태블릿도): X = 로그인하지 않고 들어오기 전 화면으로
     view.querySelectorAll('[data-lgsns]').forEach(b => b.onclick = () => snsStart(b.dataset.lgsns));
     const pkb = view.querySelector('[data-lgpk]');   // 패스키 OS 창(iOS = 저장된 패스키 · Face ID / AOS = 저장된 패스키 · 지문) → 됨 = 로그인 / 취소 = 그대로 / 안 됨 = 버튼 아래 안내
@@ -4114,6 +4114,7 @@ function renderMyCareer() {   // V5 4차: 마이커리어는 하나만 고름(�
    다이렉트 네비 「주요 화면 › 로그인 홈 · 커리어 선택하기(취소)」 */
 function renderPickCareer() {
   renderMyCareer();
+  view.querySelector('.lg-ft')?.remove();   // 약식 푸터 = 로그인 관련 화면만(홈에서 여는 커리어 선택하기는 뺌)
   const back = view.querySelector('.au-row .au-sub'), cancel = document.createElement('button');
   cancel.type = 'button'; cancel.className = back.className; cancel.textContent = '취소';
   cancel.onclick = () => { S.careers = [...(S.pcWas || [])]; S.cq = ''; go('home'); };
