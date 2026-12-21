@@ -106,6 +106,14 @@ button{font:inherit;color:inherit}
 @keyframes blink{50%{opacity:.3}}
 .stamp.self{border-color:var(--warn);color:var(--warn)}
 .stamp{position:absolute;right:12px;top:12px;padding:1px 8px;border:2px solid var(--ok);color:var(--ok);border-radius:6px;font-weight:800;font-size:13px;transform:rotate(-6deg)}
+.ft{display:flex;align-items:flex-start;gap:8px;margin-top:4px}.ft h3{flex:1;min-width:0;margin:4px 0 2px}
+.fold-b{flex:none;display:grid;place-items:center;width:32px;height:32px;margin:-1px -12px 0 0;padding:0;border:0;border-radius:var(--r-sm);background:none;color:var(--ink-60);cursor:pointer}
+.fold-b svg,.fold-r svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fold-b svg{transform:rotate(180deg)}
+.card.fold{padding:0}.card.fold h3{margin:0;font-size:14px}
+.fold-r{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:12px 10px 12px 16px;border:0;border-radius:inherit;background:none;font-weight:inherit;text-align:left;letter-spacing:inherit;cursor:pointer}
+.fold-r span{flex:1;min-width:0;overflow-wrap:anywhere}.fold-r svg{color:var(--ink-60)}
+.fold-b:hover,.fold-r:hover{background:var(--hover)}
 .todo{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
 .todo label{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:var(--r-sm);box-shadow:inset 0 0 0 1px var(--line-outline);font-size:14px;cursor:pointer}
 .todo input{width:18px;height:18px;accent-color:var(--ok);margin:0}
@@ -300,7 +308,7 @@ const scr=p=>{for(const t of [p.title,p.body])if(t){const m=String(t).match(/(?:
 const devUrl=(p,d)=>(p.demo?PAGES:`https://raw.githack.com/${C.owner}/${C.repo}/${p.branch.split('/').map(encodeURIComponent).join('/')}/${C.v5}/${C.entry}`)+`?vpm=${d}${scr(p)}`;
 const seenKey=p=>`hu-review-seen-${p.n}-${(p.sha||'').slice(0,7)}`;
 
-let S={err:'',live:false,peek:'',as:store.get('hu-review-as','owner'),me:'',open:[],merged:[]},busy=false,fresh=new Set();
+let S={err:'',live:false,peek:'',as:store.get('hu-review-as','owner'),me:'',open:[],merged:[]},busy=false,fresh=new Set(),unfold=new Set();   /* unfold = 끝난 카드 중 펼쳐 둔 것 */
 
 /* ---------- 예시 데이터 ---------- */
 function sample(){
@@ -358,7 +366,7 @@ const ME=()=>S.peek||REAL();   /* 연결한 뒤에도 「보는 사람」으로 
 const name=w=>w==='owner'?C.ownerName:C.mateName;
 const who=w=>`<span class="who ${w==='owner'?'me':''}">${name(w)}</span>`;
 const prLink=p=>p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title);
-const head=p=>`<div class="meta">${who(p.who)}<span>#${p.n}</span><span>${ago(p.at)}</span></div><h3>${prLink(p)}</h3><div class="br">${esc(p.branch)}</div>`;
+const head=(p,b='')=>`<div class="meta">${who(p.who)}<span>#${p.n}</span><span>${ago(p.at)}</span></div>${b?`<div class="ft"><h3>${prLink(p)}</h3>${b}</div>`:`<h3>${prLink(p)}</h3>`}<div class="br">${esc(p.branch)}</div>`;
 const TAG={new:['new','새로 올라옴'],fix:['fix','수정 요청함 · 채연님 수정 중'],re:['re','재승인 요청 · 다시 확인']};
 
 function cardReview(p){
@@ -383,11 +391,15 @@ function cardOk(p){
   const act=me==='mate'?`<div class="acts"><button class="btn pri" type="button" data-merge="${p.n}">main에 반영</button></div>`:`<p class="wait" style="--c:var(--ok)">${C.mateName}이 반영할 차례예요</p><p class="hint">${C.mateName} 보드에는 「main에 반영」 버튼이 떠요. 위 「${C.mateName}」을 누르면 미리 볼 수 있어요</p>`;
   return`<article class="card ${fresh.has(p.n)?'new':''}"><span class="stamp ${p.st==='self'?'self':''}">${p.st==='self'?'셀프 컨펌':'승인'}</span>${head(p)}${p.st==='self'?`<span class="tag re">${C.ownerName} 부재 · ${C.mateName} 셀프 컨펌</span>`:''}${devLinks(p)}${act}</article>`;
 }
+const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const allDone=p=>C.labels.every(([k])=>p.done.includes(k)||k==='owner-check'&&!p.done.includes(C.selfLabel));   /* Figma까지(셀프 컨펌이면 사후 확인도) 끝남 = 제목만 남기고 접음 */
 function cardDone(p){
+  const end=allDone(p);
+  if(end&&!unfold.has(p.n))return`<article class="card fold ${fresh.has(p.n)?'new':''}"><h3><button class="fold-r" type="button" data-fold="${p.n}" aria-expanded="false"><span>${esc(p.title)}</span>${CHEV}</button></h3></article>`;
   const can=!S.live||!!getTok();
   const self=p.done.includes(C.selfLabel);
   const todo=C.labels.filter(([k])=>k!=='owner-check'||self).map(([k,l])=>`<li><label><input type="checkbox" data-todo="${p.n}" data-k="${k}" ${p.done.includes(k)?'checked':''} ${can?'':'disabled'}>${l}</label></li>`).join('');
-  return`<article class="card ${fresh.has(p.n)?'new':''}">${head(p)}${self?`<span class="tag re">셀프 컨펌으로 반영</span>`:''}${devLinks(p,1)}<div class="links"><button class="btn" type="button" data-figma="${p.n}">Figma 요청 복사</button></div><ul class="todo" aria-label="반영 뒤 할 일">${todo}</ul></article>`;
+  return`<article class="card ${fresh.has(p.n)?'new':''}">${head(p,end?`<button class="fold-b" type="button" data-fold="${p.n}" aria-expanded="true" aria-label="접기">${CHEV}</button>`:'')}${self?`<span class="tag re">셀프 컨펌으로 반영</span>`:''}${devLinks(p,1)}<div class="links"><button class="btn" type="button" data-figma="${p.n}">Figma 요청 복사</button></div><ul class="todo" aria-label="반영 뒤 할 일">${todo}</ul></article>`;
 }
 function render(){
   const OK=p=>p.st==='ok'||p.st==='self',R=S.open.filter(p=>!OK(p)),O=S.open.filter(OK),D=S.merged;
@@ -446,7 +458,8 @@ async function todo(n,k,on,box){const p=find(n);
   if(busy){box.checked=!on;return}busy=true;
   try{if(S.live)on?await gh(`/issues/${n}/labels`,'POST',{labels:[k]}):await gh(`/issues/${n}/labels/${encodeURIComponent(k)}`,'DELETE');
     p.done=on?[...new Set([...p.done,k])]:p.done.filter(x=>x!==k);
-    if(C.labels.every(([x])=>x==='owner-check'&&!p.done.includes(C.selfLabel)||p.done.includes(x)))toast(`#${n} 정리까지 끝났어요`);}
+    if(C.labels.every(([x])=>x==='owner-check'&&!p.done.includes(C.selfLabel)||p.done.includes(x)))toast(`#${n} 정리까지 끝났어요`);
+    unfold.delete(n);render()}
   catch(e){box.checked=!on;toast(`저장하지 못했어요: ${e.message}`,true)}busy=false}
 function figma(n){const p=find(n);
   const t=`HU V5에 반영된 화면을 Figma로 내려줘.\n- 작업: ${p.title.replace(/^hu-renewal-v5:\s*/,'')} (PR #${n}${p.url?' '+p.url:''})\n- 화면: ${PAGES}${scr(p)}\n- 기기: PC 1280 · MO 375 · TAB 768\n- 넣을 곳: HU-Library 작업 중 페이지, HDS 컴포넌트 · 변수로`;
@@ -455,7 +468,9 @@ function figma(n){const p=find(n);
 $('board').addEventListener('click',e=>{
   const a=e.target.closest('a[data-seen]');
   if(a){const p=find(+a.dataset.seen),k=seenKey(p),s=store.get(k,[]);if(!s.includes(a.dataset.d))store.set(k,[...s,a.dataset.d]);setTimeout(render,50);return}
-  const b=e.target.closest('button');if(!b)return;pendB=b;
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.fold){const n=+b.dataset.fold;unfold.has(n)?unfold.delete(n):unfold.add(n);render();document.querySelector(`[data-fold="${n}"]`)?.focus();return}
+  pendB=b;
   if(b.dataset.ok)approve(+b.dataset.ok);
   else if(b.dataset.fix)askFix(+b.dataset.fix);
   else if(b.dataset.rereq)reReq(+b.dataset.rereq);
