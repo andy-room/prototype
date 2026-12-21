@@ -338,16 +338,18 @@ function cardReview(p){
   const [tc,tl]=TAG[p.st];
   return`<article class="card ${fresh.has(p.n)?'new':''}">${head(p)}<span class="tag ${tc}">${tl}</span>${p.note?`<div class="note"><b>${C.ownerName}의 수정 요청</b>${esc(p.note)}</div>`:''}<div class="dev">${dev}</div>${act}</article>`;
 }
+/* 승인됨 · V5 반영 카드의 P · M · T(본 표시 없이 열기만) — 승인됨 = 브랜치 화면, V5 반영 = main에 들어간 V5 */
+const devLinks=(p,main)=>`<div class="dev">${DEV.map(([k,l,s])=>`<a href="${esc(main?PAGES+'?vpm='+k+scr(p):devUrl(p,k))}" target="_blank" rel="noopener" aria-label="${s} 폭으로 열기">${l}<small>${s}</small></a>`).join('')}</div>`;
 function cardOk(p){
   const me=ME();
   const act=me==='mate'?`<div class="acts"><button class="btn pri" type="button" data-merge="${p.n}">main에 반영</button></div>`:`<p class="wait" style="--c:var(--ok)">${C.mateName}이 반영할 차례예요</p><p class="hint">${C.mateName} 보드에는 「main에 반영」 버튼이 떠요. 위 「${C.mateName}」을 누르면 미리 볼 수 있어요</p>`;
-  return`<article class="card ${fresh.has(p.n)?'new':''}"><span class="stamp ${p.st==='self'?'self':''}">${p.st==='self'?'셀프 컨펌':'승인'}</span>${head(p)}${p.st==='self'?`<span class="tag re">${C.ownerName} 부재 · ${C.mateName} 셀프 컨펌</span>`:''}${act}</article>`;
+  return`<article class="card ${fresh.has(p.n)?'new':''}"><span class="stamp ${p.st==='self'?'self':''}">${p.st==='self'?'셀프 컨펌':'승인'}</span>${head(p)}${p.st==='self'?`<span class="tag re">${C.ownerName} 부재 · ${C.mateName} 셀프 컨펌</span>`:''}${devLinks(p)}${act}</article>`;
 }
 function cardDone(p){
   const can=!S.live||!!getTok();
   const self=p.done.includes(C.selfLabel);
   const todo=C.labels.filter(([k])=>k!=='owner-check'||self).map(([k,l])=>`<li><label><input type="checkbox" data-todo="${p.n}" data-k="${k}" ${p.done.includes(k)?'checked':''} ${can?'':'disabled'}>${l}</label></li>`).join('');
-  return`<article class="card ${fresh.has(p.n)?'new':''}">${head(p)}${self?`<span class="tag re">셀프 컨펌으로 반영</span>`:''}<div class="links"><a class="btn" href="${esc(PAGES+'?vpm=pc'+scr(p))}" target="_blank" rel="noopener">V5에서 보기 ↗</a><button class="btn" type="button" data-figma="${p.n}">Figma 요청 복사</button></div><ul class="todo" aria-label="반영 뒤 할 일">${todo}</ul></article>`;
+  return`<article class="card ${fresh.has(p.n)?'new':''}">${head(p)}${self?`<span class="tag re">셀프 컨펌으로 반영</span>`:''}${devLinks(p,1)}<div class="links"><button class="btn" type="button" data-figma="${p.n}">Figma 요청 복사</button></div><ul class="todo" aria-label="반영 뒤 할 일">${todo}</ul></article>`;
 }
 function render(){
   const OK=p=>p.st==='ok'||p.st==='self',R=S.open.filter(p=>!OK(p)),O=S.open.filter(OK),D=S.merged;
