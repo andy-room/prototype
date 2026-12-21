@@ -186,7 +186,7 @@ const P = {
       const wait = CS.view === 'detailWait';
       return `${back('문의 목록', 'view:list')}
       <div class="cs-dh"><div class="cs-tags"><span class="cs-chip-s">${q.ty}</span>${statusPill(wait ? 'wait' : 'done')}</div><h2>${q.t}</h2><div class="cs-dm"><span>접수일</span><span class="cs-num">${q.d}</span></div></div>
-      <div class="cs-prose" style="padding-bottom:8px"><p>${q.body}</p></div>
+      <div class="cs-prose" style="padding-bottom:var(--spacing-4)"><p>${q.body}</p></div>
       ${wait ? `<div class="cs-reply"><p><b>답변을 준비하고 있어요</b><br>평일 09:00~18:00 안에 순차적으로 답변해 드려요. 주말·공휴일에 남긴 문의는 다음 영업일부터 확인해요.</p></div>`
         : `<div class="cs-reply"><div class="cs-rh"><b>휴넷 고객행복센터</b><time>${q.ad}</time></div><p>${q.ans}</p></div>`}
       <div class="cs-foot-act"><button class="cs-btn cs-line" data-csa="view:list">목록으로</button></div>`;
@@ -225,10 +225,10 @@ const P = {
     if (CS.view === 'emptyIng') return segOf('ing') + emptyBox('gift', '현재 진행 중인 이벤트가 없어요', '새 이벤트가 시작되면 알려드릴게요', `<button class="cs-btn cs-line" data-csa="evtab:end">종료된 이벤트 보기</button>`);
     if (CS.view === 'emptyEnd') return segOf('end') + emptyBox('gift', '종료된 이벤트가 없어요', '');
     const evAll = ing ? EVENTS : EVENTS_END, evSize = 6, evSlice = evAll.slice((CS.pg - 1) * evSize, CS.pg * evSize);
-    return segOf(ing ? 'ing' : 'end') + `<div class="cs-grid">${evSlice.map(e => evCard(e, !ing)).join('')}</div>${pager(evAll.length, evSize)}<div style="height:12px"></div>`;
+    return segOf(ing ? 'ing' : 'end') + `<div class="cs-grid">${evSlice.map(e => evCard(e, !ing)).join('')}</div>${pager(evAll.length, evSize)}<div style="height:var(--spacing-6)"></div>`;
   }
   function vRemote() {
-    return `<div class="cs-remote"><div class="cs-rcard cs-side"><div class="cs-lb" style="font-weight:700;font-size:16px;line-height:1.6">원격 지원 프로그램</div><div class="cs-srow"><div class="cs-urlbox"><span>hunet.co.kr/<wbr>CustomerCenter/<wbr>RemoteService</span>${csIc('ext',16)}</div><button class="cs-btn cs-pri" data-csa="toast:프로그램을 내려받고 있어요">${csIc('dl',18,1.9)}원격 지원 프로그램 내려받기</button></div></div><div class="cs-rcard"><h3>원격 지원으로 함께 해결해요</h3><p class="cs-d">상담원과 통화하면서 화면을 같이 보고 문제를 해결해요.</p>
+    return `<div class="cs-remote"><div class="cs-rcard cs-side"><div class="cs-lb" style="font-weight:var(--font-bold);font-size:var(--fs-m);line-height:var(--lh-body)">원격 지원 프로그램</div><div class="cs-srow"><div class="cs-urlbox"><span>hunet.co.kr/<wbr>CustomerCenter/<wbr>RemoteService</span>${csIc('ext',16)}</div><button class="cs-btn cs-pri" data-csa="toast:프로그램을 내려받고 있어요">${csIc('dl',18,1.9)}원격 지원 프로그램 내려받기</button></div></div><div class="cs-rcard"><h3>원격 지원으로 함께 해결해요</h3><p class="cs-d">상담원과 통화하면서 화면을 같이 보고 문제를 해결해요.</p>
     <ol class="cs-steps"><li><i>1</i><span>고객행복센터에 전화로 문의해요<b class="cs-tel">1588-6559</b><small>평일 09:00 ~ 18:00</small></span></li><li><i>2</i><span>원격 지원 프로그램을 내려받아요<small>상담원 안내를 받은 뒤에 실행해 주세요</small></span></li><li><i>3</i><span>상담원이 알려주는 번호를 입력해요<small>번호를 입력하면 상담원이 화면을 함께 볼 수 있어요</small></span></li></ol></div>
   </div>`;
   }
