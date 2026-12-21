@@ -3333,7 +3333,7 @@ function authShell(step, inner, foot = lgFt()) {   // foot = .au-card 다음(.au
       <div class="au-copy"><b>배운 만큼 성장이<br>눈에 보이는 HU</b><p>목표 커리어를 정하면 필요한 스킬과 콘텐츠가<br>하나의 지도로 이어져요</p></div></div>
     <div class="au-art">${gxGuestArt()}</div>
     </aside>
-    <section class="au-main"><a class="au-logo" href="#${S.auth ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}</a><div class="au-card">${inner}</div>${foot}</section></div>`;   // .au-logo = 태블릿만(2026-12-21, CSS 설명)
+    <section class="au-main"><a class="au-logo" href="#${S.auth ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}</a><a class="lg-logo" href="#${S.auth ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_MARK}</a><button type="button" class="flt-x lg-x" data-lgx aria-label="닫기">${I.x}</button><div class="au-card">${inner}</div>${foot}</section></div>`;   // 맨 위 줄 = .au-logo(태블릿 풀네임) · .lg-logo(모바일 심볼) · .lg-x(모바일 · 태블릿 닫기) — 2026-12-21 로그인 관련 화면 전체(CSS 설명), PC는 숨김
 }
 /* 온보딩 혜택 아이콘 = 갤럭시 세 갈래 기호 그대로(스킬 = 주황 육각형 · 콘텐츠 = 초록 동그라미 · 커리어 = 파랑 둥근 네모, 흰 기호)
    눈으로 같은 크기(사용자 지정): 동그라미 지름 32 · 육각형 높이 32(+테두리) · 네모 한 변 31 — 육각형이 크고 네모가 작아 보이던 것을 맞춤 */
@@ -3498,6 +3498,18 @@ const snsqOpts = L => `<div class="st-nt lg-sq" role="radiogroup" aria-label="�
 /* 2026-12-07(사용자 지정 — 모바일): 로그인 방법 고르기 오른쪽 위 X = 로그인하지 않고 들어오기 전 화면으로(하려던 동작은 버림). 들어오기 전 화면이 없거나 로그인해야 보는 화면이면 비로그인 홈 */
 const LG_AUTH_PG = ['home', 'myclass', 'onboard', 'mycareer', 'pickcareer', 'building', 'profile', 'settings', 'dashboard', 'myskills', 'mycourses', 'mygalaxy', 'purchases', 'order', 'noti', 'login'];
 function lgClose() { const f = S.lgFrom || ''; S.lgRet = null; go(!f || LG_AUTH_PG.includes(f.split('/')[0]) ? 'guest' : f); }
+/* 2026-12-21(사용자 지정 「로그인 전체 구역에서 모바일 · 태블릿 로고와 닫기」): 모바일 · 태블릿 맨 위 줄 X(.lg-x, authShell) = 화면마다 「그만두기」와 같은 동작
+   방법 고르기 · 이메일 단계 = 들어오기 전 화면(2026-12-07 X 그대로) · 휴넷 아이디 전환 단계 = 나갈지 묻기(로고와 같음) · 전환 완료 · 온보딩 · 마이커리어 = [나중에 하기](커리어 없이 홈) · 패스키 등록 = [나중에 하기] · 커리어 선택하기 = [취소] */
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-lgx]')) return;
+  const pg = current[0], L = S.lg || {}, by = q => view.querySelector(q);
+  if (pg === 'pickcareer') return by('[data-pccancel]')?.click();
+  if (pg === 'pkreg') return by('[data-pklater]')?.click();
+  if (pg === 'onboard' || pg === 'mycareer') return auLater();
+  if (by('[data-cvlater]')) return by('[data-cvlater]').click();
+  if (!by('.lg-pick') && L.conv && L.cv && L.step !== 'cvdone') return cvExit();
+  lgClose();
+});
 function lgBack() { const r = S.lgRet; S.lgRet = null; if (!S.careers.length && !S.later) S.careers = [...CR_DEF]; S.reopen = r.key ? r : null; go(r.from);
   if (r.sel) setTimeout(() => { const el = document.querySelector(r.sel); if (!el || el.classList.contains('on')) return; if (r.focus) { el.scrollIntoView({ block: 'center' }); el.focus(); } else el.click(); }, r.key ? 700 : 300); }   // 하려던 동작 이어서 실행(정책서 로그인 유도 §4) — 버튼이 바뀌었거나(예: 학습하기 → 무료체험 시작하기) 이미 켜져 있으면 누르지 않음
 /* 2026-12-06(사용자 지정): 로그인 유도 팝업(로그인 게이트) — 로그인 전 학습하기 · 무료체험 · 찜 · 관심 스킬 · 마이커리어 · 댓글/리뷰 · 좋아요 등은 로그인 화면으로 바로 보내지 않고 먼저 묻는다.
@@ -3556,14 +3568,13 @@ document.addEventListener('click', e => { const a = e.target.closest('.lg-ft [da
 function renderLogin(arg) {
   if (arg !== 'email') {   // ① 방법 고르기
     S.lg = lgFresh(); const pk = S.app && S.pk === 'on', last = (pk || lgLast() !== '패스키' ? lgLast() : '') || '카카오';   // 기록이 없어도 늘 한 곳에 표시(개발 참고용 기본값 = 카카오) · 2026-12-16: 앱 + 이 기기에 패스키가 켜져 있으면 [패스키로 로그인](최근 로그인 '패스키'는 이 버튼이 보일 때만)
-    view.innerHTML = authShell(0, `<div class="lg lg-pick"><a class="lg-logo" href="#${S.auth ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_MARK}</a><button type="button" class="flt-x lg-x" data-lgx aria-label="닫기">${I.x}</button><h1>오늘 배운 것이<br>내일의 커리어가 돼요</h1><p class="sub">로그인과 회원가입을 한 번에 할 수 있어요.<br>기존 휴넷 회원은 이메일로 전환해요.</p>
+    view.innerHTML = authShell(0, `<div class="lg lg-pick"><h1>오늘 배운 것이<br>내일의 커리어가 돼요</h1><p class="sub">로그인과 회원가입을 한 번에 할 수 있어요.<br>기존 휴넷 회원은 이메일로 전환해요.</p>
       <ul class="lg-sns">${LG_SNS.map(([k, n, svg]) => `<li><button type="button" class="lg-sb" data-lgsns="${n}" aria-label="${n}로 계속하기${last === n ? ' (최근 로그인)' : ''}">${last === n ? lgLastTag : ''}<span class="lg-${k}">${svg}</span><b>${n}</b></button></li>`).join('')}</ul>
       <div class="lg-or"><span>또는</span></div>
       ${pk ? `<button type="button" class="lg-pill lg-pk" data-lgpk${last === '패스키' ? ' aria-label="패스키로 로그인 (최근 로그인)"' : ''}>${ic(OS_IC.key, 20)}패스키로 로그인${last === '패스키' ? lgLastTag : ''}</button>${S.lgPkErr ? '<p class="lg-err lg-pke" role="alert">패스키로 로그인하지 못했어요. 다시 시도하거나 다른 방법으로 로그인해 주세요.</p>' : ''}` : ''}
       <a class="lg-pill" href="#login/email"${last === '이메일' ? ' aria-label="이메일로 계속하기 (최근 로그인)"' : ''}>이메일로 계속하기${last === '이메일' ? lgLastTag : ''}</a>
       <div class="lg-foot"><a href="#guest">로그인 없이 둘러보기</a></div></div>`, lgFt());
     view.querySelector('.au-card').classList.add('lg-c');
-    view.querySelector('[data-lgx]').onclick = lgClose;   // 2026-12-07(모바일) · 2026-12-19(태블릿도): X = 로그인하지 않고 들어오기 전 화면으로
     view.querySelectorAll('[data-lgsns]').forEach(b => b.onclick = () => snsStart(b.dataset.lgsns));
     const pkb = view.querySelector('[data-lgpk]');   // 패스키 OS 창(iOS = 저장된 패스키 · Face ID / AOS = 저장된 패스키 · 지문) → 됨 = 로그인 / 취소 = 그대로 / 안 됨 = 버튼 아래 안내
     if (pkb) pkb.onclick = () => osPk('login', { onDone: () => { S.lgPkErr = false; lgDone('로그인했어요', '패스키'); }, onCancel: () => pkb.focus(), onFail: () => { S.lgPkErr = true; renderLogin(arg); view.querySelector('[data-lgpk]')?.focus(); } });
@@ -3572,7 +3583,7 @@ function renderLogin(arg) {
   }
   view.innerHTML = authShell(0, '<div class="lg lg-step" id="lgStep"></div>');
   view.querySelector('.au-card').classList.add('lg-s');
-  view.querySelector('.au-brand').onclick = e => { const L = S.lg; if (L.conv && L.cv && L.step !== 'cvdone') { e.preventDefault(); cvExit(); } };   // 전환 단계(①~③ · 약관)에서 로고 = 나갈지 묻기(2026-12-19 기획 답 T-09 · T-28, 모바일은 로고 없음)
+  view.querySelectorAll('.au-brand,.au-logo,.lg-logo').forEach(a => a.onclick = e => { const L = S.lg; if (L.conv && L.cv && L.step !== 'cvdone') { e.preventDefault(); cvExit(); } });   // 전환 단계(①~③ · 약관)에서 로고 = 나갈지 묻기(2026-12-19 기획 답 T-09 · T-28) — 2026-12-21부터 모바일 · 태블릿 맨 위 줄 로고도 같음
   lgDraw(true);
 }
 function lgDraw(focus) {
@@ -4116,7 +4127,7 @@ function renderPickCareer() {
   renderMyCareer();
   view.querySelector('.lg-ft')?.remove();   // 약식 푸터 = 로그인 관련 화면만(홈에서 여는 커리어 선택하기는 뺌)
   const back = view.querySelector('.au-row .au-sub'), cancel = document.createElement('button');
-  cancel.type = 'button'; cancel.className = back.className; cancel.textContent = '취소';
+  cancel.type = 'button'; cancel.className = back.className; cancel.textContent = '취소'; cancel.dataset.pccancel = '';
   cancel.onclick = () => { S.careers = [...(S.pcWas || [])]; S.cq = ''; go('home'); };
   back.replaceWith(cancel);
   document.getElementById('cGo').onclick = () => { S.later = false; S.cq = ''; go('building'); };

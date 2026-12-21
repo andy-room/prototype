@@ -5500,8 +5500,8 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
    · 뒤로 가기 있는 단계 = 위 16(앱 머리 자리) · 방법 고르기 · 온보딩 · 전환 완료 = 화면 가운데 · 마이커리어 = 위 40(검색하면 높이가 바뀌어 위에 붙임) */
 @media (max-width:767px){
   .au-side{display:none}
-  .au-main{padding:var(--spacing-20) var(--spacing-8) var(--spacing-32)}
-  .au-main:has(.lg-back){padding-top:var(--spacing-8)}
+  .au-main{padding:72px var(--spacing-8) var(--spacing-32)}   /* 2026-12-21: 위 72 = 맨 위 줄(로고 · 닫기, 8~48) 아래 24 */
+  .au-main:has(.lg-back){padding-top:120px}   /* 2026-12-21: 뒤로 가기 = 로고 아래(56~96) → 제목 120(태블릿과 같음) */
   .au-main:has(.lg-pick,.au-ben):not(:has(.lg-back)){align-items:center}
 }
 /* 2026-12-07(사용자 지정 — 모바일 2차) */
@@ -5533,8 +5533,7 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
    엑스 버튼은 최초 로그인 타입 정할때와 같이 로고와 같은 라인」 — 정책서 2번 「PC 웹만 좌우로 나눔」, Figma 김경훈 12-21 말풍선):
    태블릿(768~1023) 로그인 관련 화면 전체(.au = 방법 고르기 · 이메일 단계 · 휴넷 아이디 전환 · 비밀번호 재설정 · 온보딩 · 마이커리어 · 패스키 등록)는 왼쪽 갤럭시 구역 없이 1단, 본문 카드 420 가운데.
    ① 맨 위 줄(위 8 · 높이 40) = 왼쪽 hunet university 풀네임 로고(.au-logo, 높이 22 · 왼쪽 16 · 누르면 홈) · 오른쪽 X(방법 고르기 .lg-x 그대로 — 같은 줄)
-   ② 뒤로 가기(.lg-back) = 모바일과 같이 카드 안 타이틀 바로 위(같은 날 사용자 지정 「뒤로가기 버튼은 기존처럼 타이틀 바로 위 · 모바일과 동일 · 화살표 두께도 동일」 — 처음에 로고 아래 화면 왼쪽 끝에 따로 두던 것 되돌림).
-      뒤로 가기 있는 단계 = 위 56(로고 줄 8 + 40 + 8)부터 → 뒤로 가기 56~96 · 제목 120
+   ② 뒤로 가기(.lg-back) = 로고 아래 줄(같은 날 한때 「타이틀 바로 위」로 옮겼다가 다시 「로고 아래」로 — 아래 「모바일 · 태블릿 맨 위 줄」 칸). 뒤로 가기 있는 단계 = 제목 120
    ③ 본문 = 모바일과 같은 나눔 — 단계 화면은 위에서부터(제목 위 120, 키보드가 아래를 덮어도 입력 칸이 보이게) · 방법 고르기 · 온보딩 첫 화면 · 전환 완료는 남은 공간 가운데. 모바일 · PC는 그대로 */
 .au-logo{display:none}
 @media (min-width:768px) and (max-width:1023px){
@@ -5545,7 +5544,13 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .au-logo{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:var(--spacing-8);display:flex;align-items:center;height:40px;color:#000}
   .au-logo svg{display:block;width:auto;height:22px}
   .au-logo .lg-m{fill:#FF0019}
-  .au-main:has(.lg-back){padding-top:56px}
+  .au-main:has(.lg-back){padding-top:120px}
+}
+/* 2026-12-21(같은 날 다시 사용자 지정 「뒤로가기 다시 로고 아래쪽 · 로그인 전체 구역에서 모바일에서도 로고와 닫기 · 타블렛에서도 로고와 닫기 · 모바일에서 타블렛으로 커질 때도 뒤로가기는 로고 아래」):
+   모바일 · 태블릿(~1023) 로그인 관련 화면 전체 = 맨 위 줄(위 8 · 높이 40) 왼쪽 로고(모바일 심볼 .lg-logo · 태블릿 풀네임 .au-logo) + 오른쪽 닫기(.lg-x)
+   · 뒤로 가기(.lg-back) = 로고 바로 아래 줄(위 56 · 칸 왼쪽 8 → 화살표가 로고 왼쪽 선 16에 맞음) — 폭이 바뀌어도 같은 자리, 제목은 120부터. PC는 그대로(카드 안 제목 위) */
+@media (max-width:1023px){
+  .lg-back{position:absolute;top:calc(env(safe-area-inset-top,0px) + 56px);left:var(--spacing-4);margin:0}
 }
 [data-theme='dark'] .au-logo{color:#fff}
 /* 2026-12-21(사용자 지정 「로그인에서 붙던 약식 푸터도 로그인 관련 모든 프로세스에 동일한 형태로」): 약식 푸터(.lg-ft)가 로그인 관련 화면 전체에 붙음(authShell 기본).
