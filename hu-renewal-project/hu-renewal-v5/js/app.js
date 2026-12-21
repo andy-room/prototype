@@ -7294,19 +7294,19 @@ function vpFit() {
 }
 addEventListener('resize', vpFit);
 const vpBtns = () => document.querySelectorAll('[data-vpm]').forEach(b => { const on = b.dataset.vpm === vpMode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-function vpSet(m) {
+function vpSet(m, once) {   // once = 주소 ?vpm=로 연 것 = 이번만(저장 안 함)
   if (INAPP || VPF) return;
   if (!VP[m] || m === vpMode) {   // 끔 → 틀 안에서 보던 화면을 원래 창에서 그대로
     if (!vpMode) return;
     const w = vpWin(), i = w ? w.dnNow() : -1, h = w ? w.location.hash : '';
     document.getElementById('vp')?.remove(); document.body.classList.remove('vp-on'); vpMode = ''; vpPend = -1;
-    try { localStorage.setItem('hu-v5-vp', ''); } catch (e) {}
+    try { localStorage.setItem('hu-v5-vp2', ''); } catch (e) {}
     vpBtns();
     if (i >= 0) dnGo(i); else if (h && h !== location.hash) location.hash = h; else render();
     return;
   }
   const was = vpMode; vpMode = m;
-  try { localStorage.setItem('hu-v5-vp', m); } catch (e) {}
+  if (!once) try { localStorage.setItem('hu-v5-vp2', m); } catch (e) {}
   if (!was) {   // 켬 → 지금 화면(네비 항목이면 그 상태까지)을 틀 안에서 다시 엶. 폭만 바꿀 때는 틀 크기만 바꿈(틀 안 화면 · 상태 그대로)
     const v = document.createElement('div'); v.id = 'vp'; v.className = 'vp';
     v.innerHTML = `<div class="vp-lb" aria-live="polite"></div><div class="vp-bx"><div class="vp-fr"><iframe class="vp-if" title="해상도 미리보기" src="index.html?vp=1${dnCur >= 0 ? '&dn=' + DN_ID[dnCur] : ''}${location.hash}"></iframe></div></div>`;
@@ -7505,7 +7505,7 @@ function appHost(page, arg) {
 addEventListener('hashchange', render);
 /* 처음 불러올 때는 전환 없이 제자리에(body.boot) — 첫 화면이 그려진 다음 프레임부터 보이고 전환을 켠다(render 전에 걸어 두어 오류가 나도 화면은 보이게) */
 { const unboot = () => document.body.classList.remove('boot'); requestAnimationFrame(() => requestAnimationFrame(unboot)); setTimeout(unboot, 400); }   // 화면 그리기 신호가 멈춘 환경(가려진 탭 등)에서도 늦어도 0.4초 뒤엔 보이게
-if (!INAPP && !VPF && innerWidth > 767) { let m = new URLSearchParams(location.search).get('vpm') || ''; if (!VP[m]) try { m = localStorage.getItem('hu-v5-vp') || ''; } catch (e) {} if (VP[m]) vpSet(m); }   // 해상도 미리보기: 주소 ?vpm=pc|tab|mo(2026-12-21, 브랜치 승인 보드의 P · T · M 버튼) → 없으면 지난번 고른 폭으로 다시(모바일 창에서는 안 켬) — 첫 render 전에(바깥은 그리지 않음)
+if (!INAPP && !VPF && innerWidth > 767) { const q = new URLSearchParams(location.search).get('vpm') || ''; let m = ''; if (!VP[q]) try { localStorage.removeItem('hu-v5-vp'); m = localStorage.getItem('hu-v5-vp2') || ''; } catch (e) {} if (VP[q]) vpSet(q, true); else if (VP[m]) vpSet(m); }   // 해상도 미리보기: 주소 ?vpm=pc|tab|mo(2026-12-21, 브랜치 승인 보드의 P · T · M 버튼) = 그 창에서만, 저장하지 않음 → 없으면 다이렉트 네비에서 직접 고른 폭으로 다시(모바일 창에서는 안 켬) · 키 hu-v5-vp2(12-21 바꿈: 예전 키에 보드 링크 폭이 남아 계속 태블릿으로 열리던 것 정리) — 첫 render 전에(바깥은 그리지 않음)
 render();
 { const u = new URL(location.href), q = u.searchParams.get('dn'), i = q ? DN_ID.indexOf(q) : -1; if (q) { u.searchParams.delete('dn'); history.replaceState(null, '', u.pathname + u.search + u.hash); } if (i >= 0) setTimeout(() => dnGo(i), 0); }   // 다이렉트 네비 링크(?dn=) → 그 항목을 바로 엶(앱 폰 틀 안의 ?inapp은 남김)
 /* 101차: 목록(.main) 스크롤바 너비 → --sbw. 정보 패널 오른쪽 여백 = 12px + 스크롤바(스크롤바와 패널 사이가 위 · 아래 여백 12px과 같게) */
