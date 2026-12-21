@@ -251,7 +251,7 @@ git push</code></pre><button class="btn" type="button" data-copy>복사</button>
 <script>
 {
 const C={owner:'andy-room',repo:'prototype',ownerName:'앤디',mateName:'채연님',
-  v5:'hu-renewal-project/hu-renewal-v5',entry:'index.html',start:'#home',days:14,refreshSec:20,refreshSlowMin:5,
+  v5:'hu-renewal-project/hu-renewal-v5',entry:'index.html',start:'#home',days:14,refreshSec:5,refreshSlowMin:5,
   labels:[['figma','Figma로 내리기 완료'],['owner-check','앤디 사후 확인']],selfLabel:'self-confirm',selfMark:'✅ 셀프 컨펌'};
 const DEV=[['pc','P','PC 1280'],['mo','M','MO 375'],['tab','T','TAB 768']];
 const API=`https://api.github.com/repos/${C.owner}/${C.repo}`;
@@ -287,13 +287,18 @@ function sample(){
 
 /* ---------- GitHub ---------- */
 const hdr=()=>{const h={Accept:'application/vnd.github+json'},t=getTok();if(t)h.Authorization='Bearer '+t;return h};
+const etag=new Map();   /* 같은 내용이면 GitHub가 304로 답함 = 요청 한도에서 안 빠짐 → 5초마다 읽어도 됨 */
 async function gh(p,method='GET',body){
-  const r=await fetch(p.startsWith('http')?p:API+p,{method,headers:{...hdr(),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+  const u=p.startsWith('http')?p:API+p,c=method==='GET'&&etag.get(u);
+  const r=await fetch(u,{method,cache:'no-store',   /* 브라우저 캐시(60초) 말고 늘 GitHub 최신 */
+    headers:{...hdr(),...(body?{'Content-Type':'application/json'}:{}),...(c?{'If-None-Match':c.tag}:{})},body:body?JSON.stringify(body):undefined});
+  if(r.status===304&&c)return c.j;
   if(r.status===204)return{};
   const j=await r.json().catch(()=>({}));
   if(!r.ok){const e=new Error(j.message||'HTTP '+r.status);e.http=true;
     if(r.headers.get('x-ratelimit-remaining')==='0'){const t=new Date(r.headers.get('x-ratelimit-reset')*1000);e.limit=`${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}`}
     throw e}
+  if(method==='GET'&&r.headers.get('etag'))etag.set(u,{tag:r.headers.get('etag'),j});
   return j;
 }
 async function live(){
@@ -397,9 +402,16 @@ function reReq(n){const p=find(n);if(noTok(p,''))return;
   run('재승인 요청',async()=>{if(S.live)await gh(`/pulls/${n}/requested_reviewers`,'POST',{reviewers:[C.owner]});
     else{p.sha=Math.random().toString(16).slice(2,9);p.at=new Date().toISOString()}   /* 예시: 고쳐서 push한 것처럼 */
     p.st='re';fresh.add(n);toast(`#${n} 재승인을 요청했어요. ${C.ownerName}가 P · M · T를 다시 보고 승인해요`)})}
-function merge(n){const p=find(n);if(noTok(p,''))return;
-  run('반영',async()=>{if(S.live)await gh(`/pulls/${n}/merge`,'PUT',{merge_method:'squash',commit_title:`${p.title} (#${n})`,sha:p.sha});
-    S.open=S.open.filter(x=>x!==p);S.merged.unshift({...p,at:new Date().toISOString(),done:p.st==='self'?[C.selfLabel]:[]});fresh.add(n);toast(`#${n}을 main에 반영했어요. 1~2분 뒤 V5 주소에 보여요`)})}
+const gone=new Map();   /* 방금 반영한 PR = GitHub 목록이 늦게 바뀌어도 「V5 반영」에 그대로 둠 */
+function merge(n){const p=find(n);if(busy||noTok(p,''))return;
+  const i=S.open.indexOf(p),m={...p,at:new Date().toISOString(),done:p.st==='self'?[C.selfLabel]:[]};
+  S.open=S.open.filter(x=>x!==p);S.merged.unshift(m);fresh.add(n);gone.set(n,{m,until:Date.now()+12e4});pendB=null;render();   /* 누르자마자 오른쪽으로 */
+  run('반영',async()=>{try{if(S.live)await gh(`/pulls/${n}/merge`,'PUT',{merge_method:'squash',commit_title:`${p.title} (#${n})`,sha:p.sha})}
+    catch(e){gone.delete(n);S.merged=S.merged.filter(x=>x!==m);S.open.splice(i,0,p);throw e}   /* 실패하면 제자리로 */
+    toast(`#${n}을 main에 반영했어요. 1~2분 뒤 V5 주소에 보여요`)})}
+const keepGone=()=>{const t=Date.now();for(const[n,{m,until}]of gone){
+  if(t>until||S.merged.some(x=>x.n===n&&x!==m)){gone.delete(n);continue}
+  S.open=S.open.filter(x=>x.n!==n);if(!S.merged.some(x=>x.n===n))S.merged.unshift(m)}};
 async function todo(n,k,on,box){const p=find(n);
   if(busy){box.checked=!on;return}busy=true;
   try{if(S.live)on?await gh(`/issues/${n}/labels`,'POST',{labels:[k]}):await gh(`/issues/${n}/labels/${encodeURIComponent(k)}`,'DELETE');
@@ -433,8 +445,8 @@ $('reload').addEventListener('click',()=>load());
 
 let timer=null,lastLoad=0;
 async function load(quiet){
-  if(busy)return;lastLoad=Date.now();if(!quiet)$('mode').textContent='불러오는 중';
-  try{if(/[?&]demo\b/.test(location.search))throw new Error('demo');const d=await live();S.live=true;S.err='';S.open=d.open;S.merged=d.merged}
+  if(busy)return;let same=false;lastLoad=Date.now();if(!quiet)$('mode').textContent='불러오는 중';
+  try{if(/[?&]demo\b/.test(location.search))throw new Error('demo');const d=await live(),was=JSON.stringify([S.open,S.merged,S.me,S.err]);S.live=true;S.err='';S.open=d.open;S.merged=d.merged;keepGone();if(quiet&&was===JSON.stringify([S.open,S.merged,S.me,S.err]))same=true}
   catch(e){
     if(e.http){   /* GitHub에는 닿았지만 거절(한도 · 권한) = 예시로 바꾸지 않고 알림 */
       if(!S.live){S.live=true;S.open=[];S.merged=[]}
@@ -442,8 +454,8 @@ async function load(quiet){
     }
     else if(!S.live&&!S.open.length){const d=sample();S.open=d.open;S.merged=d.merged}
   }
-  if(S.live&&!timer)timer=setInterval(()=>{if(!document.hidden&&!document.querySelector('dialog[open]'))load(true)},(getTok()?C.refreshSec*1e3:C.refreshSlowMin*6e4));   /* 연결하면 20초마다(한도 5,000회), 아니면 5분 */
-  render();
+  if(S.live&&!timer)timer=setInterval(()=>{if(!document.hidden&&!document.querySelector('dialog[open]'))load(true)},(getTok()?C.refreshSec*1e3:C.refreshSlowMin*6e4));   /* 연결하면 5초마다(바뀐 게 없으면 304라 한도 안 씀), 아니면 5분 */
+  if(!same)render();   /* 바뀐 게 없으면 그대로(깜빡임 · 스크롤 튐 없음) */
 }
 addEventListener('visibilitychange',()=>{if(!document.hidden&&S.live&&Date.now()-lastLoad>5e3)load(true)});   /* 다른 탭 갔다 오면 바로 */
 load();
