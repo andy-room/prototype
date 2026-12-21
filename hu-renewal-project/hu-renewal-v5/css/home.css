@@ -5501,7 +5501,7 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
 @media (max-width:767px){
   .au-side{display:none}
   .au-main{padding:72px var(--spacing-8) var(--spacing-32)}   /* 2026-12-21: 위 72 = 맨 위 줄(로고 · 닫기, 8~48) 아래 24 */
-  .au-main:has(.lg-back){padding-top:120px}   /* 2026-12-21: 뒤로 가기 = 로고 아래(56~96) → 제목 120(태블릿과 같음) */
+  /* 2026-12-21: 위쪽에서부터 놓는 화면 = 72(뒤로 가기는 맨 위 줄 — 아래 「로고 = 방법 고르기만」 칸) */
   .au-main:has(.lg-pick,.au-ben):not(:has(.lg-back)){align-items:center}
 }
 /* 2026-12-07(사용자 지정 — 모바일 2차) */
@@ -5539,18 +5539,24 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
 @media (min-width:768px) and (max-width:1023px){
   .au{grid-template-columns:1fr}
   .au-side{display:none}
-  .au-main{align-items:flex-start;padding:120px var(--spacing-16) var(--spacing-32)}
+  .au-main{align-items:flex-start;padding:72px var(--spacing-16) var(--spacing-32)}
   .au-main:has(.lg-pick,.au-ben):not(:has(.lg-back)){align-items:center;padding-top:72px}
   .au-logo{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:var(--spacing-8);display:flex;align-items:center;height:40px;color:#000}
   .au-logo svg{display:block;width:auto;height:22px}
   .au-logo .lg-m{fill:#FF0019}
-  .au-main:has(.lg-back){padding-top:120px}
 }
 /* 2026-12-21(같은 날 다시 사용자 지정 「뒤로가기 다시 로고 아래쪽 · 로그인 전체 구역에서 모바일에서도 로고와 닫기 · 타블렛에서도 로고와 닫기 · 모바일에서 타블렛으로 커질 때도 뒤로가기는 로고 아래」):
    모바일 · 태블릿(~1023) 로그인 관련 화면 전체 = 맨 위 줄(위 8 · 높이 40) 왼쪽 로고(모바일 심볼 .lg-logo · 태블릿 풀네임 .au-logo) + 오른쪽 닫기(.lg-x)
    · 뒤로 가기(.lg-back) = 로고 바로 아래 줄(위 56 · 칸 왼쪽 8 → 화살표가 로고 왼쪽 선 16에 맞음) — 폭이 바뀌어도 같은 자리, 제목은 120부터. PC는 그대로(카드 안 제목 위) */
+/* 2026-12-21(같은 날 세 번째 사용자 지정 — 기획 김나래 · 고미정 확인 「모발에서 좀 무거워 보여 로고는 첫 로그인 타입 선택에서만 두고 그 이후 페이지에선 로고 제외」
+   · 「그 외에는 로고 부분은 뒤로가기로 대체 · 사이즈는 우측 닫기와 동일 · 모바일과 타블렛 동일」): 위 두 칸을 이렇게 고침
+   ① 맨 위 줄 로고(.lg-logo 모바일 심볼 · .au-logo 태블릿 풀네임) = 방법 고르기(.lg-pick)에만
+   ② 그 외 화면 = 로고 자리(위 8 · 왼쪽 8)에 뒤로 가기(.lg-back) — 닫기(.lg-x)와 같은 크기(칸 40 · 아이콘 24 · 선 2), 뒤로 가기 없는 화면은 비워 둠
+   ③ 본문은 위 72부터(맨 위 줄 8~48 아래 24) — 모바일 · 태블릿 같음. PC는 그대로(카드 안 제목 위 · 왼쪽 갤럭시 로고) */
 @media (max-width:1023px){
-  .lg-back{position:absolute;top:calc(env(safe-area-inset-top,0px) + 56px);left:var(--spacing-4);margin:0}
+  .au-main:not(:has(.lg-pick)) :is(.au-logo,.lg-logo){display:none}
+  .lg-back{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:var(--spacing-4);margin:0}
+  .lg-back svg{width:24px;height:24px}
 }
 [data-theme='dark'] .au-logo{color:#fff}
 /* 2026-12-21(사용자 지정 「로그인에서 붙던 약식 푸터도 로그인 관련 모든 프로세스에 동일한 형태로」): 약식 푸터(.lg-ft)가 로그인 관련 화면 전체에 붙음(authShell 기본).
