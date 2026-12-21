@@ -8009,3 +8009,20 @@ body.vp-on .toast{z-index:195}
 /* 앱 알림 카드(.st-ag) — 모바일 폭에서 .msg.st .st-nt 가 배경을 없애므로 시안 1처럼 회색 카드로 다시 켬 */
 .msg.st .st-nt.st-ag{padding:var(--spacing-3);border-radius:var(--radius-lg);background:var(--fill)}
 .msg.st .st-gh{margin-top:var(--spacing-12)}
+
+/* 2026-12-21(사용자 지정 「프로필 · 커리어 · 스킬 = 왼쪽, 누른 것의 정보 = 오른쪽, 50:50 · 배지 · 증명서는 프로필 왼쪽 묶음으로」): PC 마이클래스 = 한 상자 반반(js renderDash crx-mc)
+   왼쪽 칸 = 프로필(사진 │ 이름 · 멤버십 / 알림 / 배지 · 증명서 │ 바로가기) → 커리어 바 → 커리어 숫자 → 전체 스킬, 오른쪽 칸 = 정보 구역(따라옴). 비율 = 1fr 1fr(.crx.half) */
+.crx-l>.mch-in{padding:0;border-radius:0;background:none;box-shadow:none}
+.crx-l>.mch-in+.crx-h{margin-top:var(--spacing-12);padding-top:var(--spacing-12);border-top:var(--border-1) solid var(--line)}
+.fd-c .mch-in .mch-top{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av id acts" "av pn pn" "av ach ach";column-gap:var(--spacing-10);row-gap:var(--spacing-6);align-items:center}
+.fd-c .mch-in .prof-avw{align-self:start}
+.fd-c .mch-in .pn{max-width:none}
+.fd-c .mch-in .mch-ach{justify-self:start;max-width:100%}
+@media (max-width:1279px){   /* 왼쪽 칸이 좁은 PC(1024~1279) = 배지 · 증명서는 사진 아래 한 줄 전체 · 반반, 글자 두 줄(모바일과 같은 방식) */
+  .fd-c .mch-in .mch-top{grid-template-areas:"av id acts" "av pn pn" "ach ach ach"}
+  .fd-c .mch-in .mch-ach{justify-self:stretch}
+  .fd-c .mch-in .mch-a{flex:1 1 0;min-width:0;gap:var(--spacing-4);padding:var(--spacing-6)}
+  .fd-c .mch-in .mch-a .tx{flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+  .fd-c .mch-in .mch-a>svg:last-child{display:none}
+  .fd-c .mch-in .bdg-st svg{width:32px;height:32px}
+}

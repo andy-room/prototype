@@ -2173,7 +2173,7 @@ function crxFit() {   // 반반 = 상자 폭 800 이상(PC) — 정보 패널이
 }
 function crxLFit(r, full) {   // 반반: 왼쪽 「전체 스킬」 목록 높이 = 오른쪽 구역(붙었을 때 높이 · 내용이 짧으면 내용 높이)에 맞춰 두 칸 아래 끝이 같게 — 한 줄 · 모바일 · 태블릿은 CSS 15줄 그대로
   const l = document.querySelector('.crx .crx-sk .msk-l'); if (!l) return;
-  if (!r || !r.closest('.crx.half')) { if (l.style.maxHeight) { l.style.maxHeight = ''; scrollFade(l); } return; }
+  if (!r || !r.closest('.crx.half') || r.closest('.crx-mc')) { if (l.style.maxHeight) { l.style.maxHeight = ''; scrollFade(l); } return; }   // 프로필이 왼쪽 칸에 들어간 배치(crx-mc)는 왼쪽이 더 길어 오른쪽이 따라오다 아래 끝에서 맞춰짐 → 목록은 CSS 15줄
   const col = l.closest('.crx-l'); if (!col) return;
   const rh = Math.min(r.scrollHeight, full), lt = l.getBoundingClientRect().top - col.getBoundingClientRect().top, below = col.getBoundingClientRect().bottom - l.getBoundingClientRect().bottom;
   const h = Math.max(42 * 5 - 2, Math.round(rh - lt - below)) + 'px';   // 적어도 5줄
@@ -2266,10 +2266,12 @@ function renderDash(syncLp = true) {
      커리어 상자 = 반반 — 왼쪽 = 커리어 기본 정보(이름 · 보유 스킬 · 포인트 · 상위 %) → 받은 증명서 한 줄 → 그 커리어 전체 스킬(「마이 스킬」 제목 · 스파이더 차트 없앰),
      오른쪽 = 학습 데이터(범위 줄 → 학습 현황 → 나의 학습, 전에는 상자 밖 아래 따로). 왼쪽에서 스킬을 고르면 그 줄 아래 스킬 기본 정보가 펼쳐지고 오른쪽이 그 스킬 기준으로 바뀜.
      모바일 · 태블릿 = 같은 순서로 한 줄(왼쪽 → 오른쪽) */
-  const crx = `<section class="fbox crx${dr ? '' : ' half'}" aria-label="${esc(crCur())} 커리어"><div class="crx-l"><div class="crx-h"><div class="lv" id="gxLv">${levelHTML()}</div></div>${crxSkHTML()}</div><div class="crx-r" id="crxR" aria-label="오늘의 학습">${crxRHTML()}</div></section>`;
+  /* 2026-12-21(사용자 지정 「프로필 · 그 밑 커리어 · 고른 커리어의 스킬 = 왼쪽, 왼쪽을 눌러 나오는 정보 = 오른쪽, 50:50」): PC 마이클래스 = 프로필 띠를 커리어 상자 왼쪽 칸 맨 위로(한 상자 반반) — 모바일 · 태블릿 · 서랍은 전처럼 띠가 위에 따로 */
+  const mIn = !dr, mchL = mIn ? mch.replace('<section class="fbox mch"', '<section class="mch mch-in"') : '';
+  const crx = `<section class="fbox crx${dr ? '' : ' half'}${mIn ? ' crx-mc' : ''}" aria-label="${esc(crCur())} 커리어"><div class="crx-l">${mchL}<div class="crx-h"><div class="lv" id="gxLv">${levelHTML()}</div></div>${crxSkHTML()}</div><div class="crx-r" id="crxR" aria-label="오늘의 학습">${crxRHTML()}</div></section>`;
   const crs = `<section class="fbox crs${dr ? '' : ' half'}" id="crs" aria-label="학습 현황">${crsHTML()}</section>`;   // 2026-12-21(사용자 지정): 학습 현황 · 받은 증명서 · 나의 학습 = 커리어 상자 아래
   if (!dr) {
-    el.innerHTML = `<div class="fd fd2 fd-c">${mch}${crx}${crs}
+    el.innerHTML = `<div class="fd fd2 fd-c">${crx}${crs}
       <section class="fbox" id="gxNow">${gxNowHTML()}</section>
       <div class="logout-row">${logoutBtn}</div></div>`;
   } else {
