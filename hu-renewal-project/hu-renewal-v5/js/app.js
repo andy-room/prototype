@@ -1367,10 +1367,10 @@ if (INAPP) document.body.classList.add('inapp');
 /* 2026-12-16(사용자 지정 — 앱 결제 · 패스키): 폰 틀 안 화면 = 설정 · 회원정보 + 콘텐츠 상세(크게 보기 #c) + 주문서 · 결제 완료(#order — 같은 날 「페이지로 바꾸기」, 전에는 확인 바텀시트) + 로그인(패스키로 로그인).
    S.os = 'ios' | 'aos' — 스토어 결제 시트 · 패스키 OS 창 · 폰 틀 상태 표시줄이 갈림(틀 안에는 ?os=로 넘김) */
 const APP_PG = ['settings', 'profile', 'c', 'order', 'login', 'pkreg'];   // 2026-12-21: + 패스키 등록 화면(로그인 직후)
-S.app = INAPP; S.os = new URLSearchParams(location.search).get('os') === 'aos' ? 'aos' : 'ios'; S.osSim = ''; S.appDn = null; S.pk = 'not'; S.pkErr = ''; S.pkSim = ''; S.pwFrom = null;   // 2026-12-07: 앱 보안설정(#settings/security) · osSim = 'fail'이면 다음 스토어 · 패스키 창이 실패(다이렉트 네비 흉내)
+S.devOff = false; S.app = INAPP; S.os = new URLSearchParams(location.search).get('os') === 'aos' ? 'aos' : 'ios'; S.osSim = ''; S.appDn = null; S.pk = 'not'; S.pkErr = ''; S.pkSim = ''; S.pwFrom = null;   // 2026-12-07: 앱 보안설정(#settings/security) · osSim = 'fail'이면 다음 스토어 · 패스키 창이 실패(다이렉트 네비 흉내)
 const VPF = !INAPP && new URLSearchParams(location.search).has('vp') && window.parent !== window;   // 2026-12-13: 해상도 미리보기 틀 안(?vp=1) — 다이렉트 네비는 바깥 것이 이 화면을 움직임(아래 「해상도 미리보기」)
 if (VPF) document.body.classList.add('vpf');
-S.panel = 'dash'; S.nf = '전체'; S.set = { remind: true, rec: true, point: true, mkt: false, daily: '30분', autoplay: true, caption: false, theme: '라이트', font: '보통', open: true, mailLearn: true, mailMb: true, mailMkt: false, quiet: true, qFrom: 21, qTo: 8, auto: (() => { try { return localStorage.getItem('hu-v5-autologin') === '1'; } catch (e) { return false; } })() };   // auto = 이 기기에서 자동 로그인(기기마다 따로 — 이 브라우저에 저장)
+S.panel = 'dash'; S.nf = '전체'; S.set = { remind: true, rec: true, point: true, mkt: false, daily: '30분', autoplay: true, caption: false, theme: '라이트', font: '보통', open: true, mailLearn: true, mailMb: true, mailMkt: false, pushLearn: true, pushMb: true, pushMkt: false, quiet: true, qFrom: 21, qTo: 8, auto: (() => { try { return localStorage.getItem('hu-v5-autologin') === '1'; } catch (e) { return false; } })() };   // auto = 이 기기에서 자동 로그인(기기마다 따로 — 이 브라우저에 저장)
 const unread = () => NOTI.filter(n => !n.read).length;
 function openPanel(p) {   // 104차: 알림 · 설정은 옆 칸(목록을 밀어내는 패널) · 서랍을 쓰지 않고 화면으로 — 알림 = 가운데 알림 목록(#noti), 설정 = 회원정보(#profile, 계정 아래 설정 항목)
   if (!S.auth) return go('login');
@@ -6046,10 +6046,8 @@ let pfEnter = null;
 const pfSw = (k, t, d = '') => `<button class="pf-tile pf-sw" data-set="${k}" role="switch" aria-checked="${!!S.set[k]}"><span class="pf-l">${t}</span>${d ? `<span class="pf-d">${d}</span>` : ''}<span class="sw ${S.set[k] ? 'on' : ''}" aria-hidden="true"></span></button>`;
 const pfPick = (t, items, k, attr) => `<div class="pf-tile pf-pick"><span class="pf-l">${t}</span>${pills(items, S.set[k], attr)}</div>`;
 /* 설정 › 알림 받기(사용자 지정 2026-12-04): 알림은 모두 알림함으로 받고, 이메일로 함께 받을지만 고름 → 받는 곳 표(알림함 · 이메일).
-   마케팅 · 혜택은 수신 동의(선택)해야 받고, 동의해야 이메일도 고를 수 있음. 메일 받지 않는 시간 = 오후 6시 ~ 오전 9시 안에서 시작 · 끝 시각을 고름.
+   마케팅 · 혜택은 수신 동의(선택)해야 받고, 동의해야 이메일도 고를 수 있음. 메일 받지 않는 시간 = 시간 선택 없이 21:00~08:00 고정(백엔드 설정, 스위치만 켜고 끔 — 2026-12-21 Figma 코멘트).
    학습 · 글자 크기 · 개인정보 항목은 없앰(화면 = 테마만) */
-const ST_H = [18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-const stH = h => `${h >= 12 ? '오후' : '오전'} ${h % 12 || 12}시`;
 const stSw = (k, label, off, attr = 'data-stm') => `<button type="button" class="st-sw" ${attr}="${k}" role="switch" aria-checked="${!!S.set[k] && !off}" aria-label="${label}"${off ? ' disabled' : ''}><span class="sw ${S.set[k] && !off ? 'on' : ''}" aria-hidden="true"></span></button>`;
 const ST_NT = [['mailLearn', '학습 활동 알림', '학습 리마인더 · 스킬 획득'], ['mailMb', '멤버십 · 결제 · 이용권 알림', '멤버십 갱신 · 만료 예고 · 무료체험 종료']];
 /* 2026-12-06(사용자 지정): 설정 › 화면 › 테마 = 실제로 적용 — 라이트 · 다크 · 시스템(기기 설정 따라감). <html data-theme="dark|light">로 HDS 다크 토큰을 켬, 이 브라우저에 기억 */
@@ -6059,16 +6057,23 @@ try { const v = localStorage.getItem('hu-v5-theme'); if (['라이트', '다크',
 thmApply(); thmMQ.addEventListener?.('change', () => { if (S.set.theme === '시스템') thmApply(); });
 addEventListener('storage', e => { if (e.key !== 'hu-v5-theme' || !['라이트', '다크', '시스템'].includes(e.newValue)) return; S.set.theme = e.newValue; thmApply(); window.thmSync?.(); if (current[0] === 'settings' && !document.body.classList.contains('app-host')) pfRe(); });   // 앱 폰 틀 안팎(같은 저장값) — 한쪽에서 테마를 바꾸면 다른 쪽도
 const ST_THM = [['라이트', '<path d="M12 2v2m0 16v2M4 12H2m4.3141-5.6859L4.9 4.9m12.786 1.4142L19.1001 4.9M6.3141 17.69 4.9 19.1042M17.686 17.69l1.4142 1.4142M22 12h-2m-3 0c0 2.7614-2.2386 5-5 5s-5-2.2386-5-5 2.2386-5 5-5 5 2.2386 5 5"/>'], ['다크', '<path d="M22 15.8442c-1.3134.594-2.7714.9246-4.3065.9246-5.7782 0-10.4623-4.6841-10.4623-10.4623 0-1.5351.3306-2.9931.9246-4.3065C4.5258 3.6416 2 7.2947 2 11.5377 2 17.3159 6.6841 22 12.4623 22c4.243 0 7.8961-2.5258 9.5377-6.1558"/>'], ['시스템', '']];   // 테마 = 아이콘 + 글자 버튼(시스템은 글자만, 사용자 지정 2026-12-04)
+/* 2026-12-21 Figma 4116:155759 시안 1(펼침형, 최현태 코멘트 2050647659) — 앱 전용: 항목마다 알림함(항상) · 이메일 · 앱 푸시를 한 화면에서 바로 켜고 끔.
+   기기 알림이 꺼져 있으면(S.devOff) 앱 푸시 = 비활성 + 안내 상자. 마케팅은 수신 동의 전까지 이메일 · 앱 푸시 꺼짐 */
+function stApp(Q, always) {
+  const dev = S.devOff, r = (t, d, c) => `<div class="st-ar"><div><b>${t}</b><small>${d}</small></div>${c}</div>`;
+  const push = (k, t, off) => r('앱 푸시', dev ? '기기에서 알림이 꺼져 있어요' : off ? '수신 동의 후 켤 수 있어요' : '휴대폰 알림으로 받아요', stSw(k, `${t} 앱 푸시로 받기`, dev || off));
+  const grp = (t, d, body) => `<h3 class="st-gh">${t}</h3><p class="st-gd">${d}</p><div class="st-nt st-ag">${body}</div>`;
+  return ST_NT.map(([k, t, d]) => grp(t, d, r('알림함', '앱 안 알림함에서 받아요', always) + r('이메일', '등록한 이메일로 받아요', stSw(k, `${t} 이메일로 받기`)) + push(k.replace('mail', 'push'), t))).join('')
+    + grp('마케팅 · 혜택 알림', '새 콘텐츠 · 기획전 · 이벤트 소식 · 수신 동의(선택)', r('알림함', '마케팅 소식을 알림함으로 받아요(수신 동의)', stSw('mkt', '마케팅 · 혜택 알림 받기(수신 동의)', false, 'data-set')) + r('이메일', Q.mkt ? '등록한 이메일로 받아요' : '수신 동의 후 켤 수 있어요', stSw('mailMkt', '마케팅 · 혜택 알림 이메일로 받기', !Q.mkt)) + push('pushMkt', '마케팅 · 혜택 알림', !Q.mkt));
+}
 function pfSettings() {
-  const Q = S.set, fi = ST_H.indexOf(Q.qFrom), always = `<span class="st-al">${I.check}항상</span>`;
+  const Q = S.set, always = `<span class="st-al">${I.check}항상</span>`;
   const row = (t, d, box, mail) => `<div class="st-nr"><div><b>${t}</b><small>${d}</small></div><div class="st-c">${box}</div><div class="st-c">${mail}</div></div>`;
-  const opt = (hs, v) => hs.map(h => `<option value="${h}"${h === v ? ' selected' : ''}>${stH(h)}</option>`).join('');
-  return `<h2 class="pf-sub" id="pfSet">알림 받기</h2><p class="st-lead">알림은 모두 알림함으로 받아요. 이메일로 함께 받을 알림만 켜 주세요.</p>
-    <div class="st-nt"><div class="st-nh" aria-hidden="true"><span></span><span>알림함</span><span>이메일</span></div>
+  return `<h2 class="pf-sub" id="pfSet">알림 받기</h2><p class="st-lead">${S.app ? '알림은 모두 알림함으로 받아요. 이메일·앱 푸시는 항목마다 바로 켜고 끌 수 있어요.' : '알림은 모두 알림함으로 받아요. 이메일로 함께 받을 알림만 켜 주세요.'}</p>${S.app && S.devOff ? `<div class="st-dev"><b>기기 알림이 꺼져 있어요</b><p>앱 푸시를 받으려면 기기 설정에서 알림을 켜 주세요.</p><button type="button" class="btn line" data-stdev>기기 설정 열기</button></div>` : ''}
+    ${S.app ? stApp(Q, always) : `<div class="st-nt"><div class="st-nh" aria-hidden="true"><span></span><span>알림함</span><span>이메일</span></div>
       ${ST_NT.map(([k, t, d]) => row(t, d, always, stSw(k, `${t} 이메일로 함께 받기`))).join('')}
-      ${row('마케팅 · 혜택 알림', '새 콘텐츠 · 기획전 · 이벤트 소식 · 수신 동의(선택)', stSw('mkt', '마케팅 · 혜택 알림 받기(수신 동의)', false, 'data-set'), stSw('mailMkt', '마케팅 · 혜택 알림 이메일로 함께 받기', !Q.mkt))}</div>
-    <div class="st-nt st-q"><div class="st-qr"><div><b>메일 받지 않는 시간</b><small>${Q.quiet ? '이 시간에는 안내 메일을 보내지 않고, 끝나는 시각에 모아서 보내요. 결제 · 보안 메일은 그대로 받아요.' : '켜면 정해 둔 시간에는 안내 메일을 받지 않아요'}</small></div>${stSw('quiet', '메일 받지 않는 시간')}</div>
-      ${Q.quiet ? `<div class="st-qt"><select data-qt="qFrom" aria-label="메일 받지 않는 시간 시작">${opt(ST_H.slice(0, -1), Q.qFrom)}</select><span>부터</span><select data-qt="qTo" aria-label="메일 받지 않는 시간 끝">${opt(ST_H.slice(fi + 1), Q.qTo)}</select><span>까지</span></div>` : ''}</div>
+      ${row('마케팅 · 혜택 알림', '새 콘텐츠 · 기획전 · 이벤트 소식 · 수신 동의(선택)', stSw('mkt', '마케팅 · 혜택 알림 받기(수신 동의)', false, 'data-set'), stSw('mailMkt', '마케팅 · 혜택 알림 이메일로 함께 받기', !Q.mkt))}</div>`}
+    <div class="st-nt st-q"><div class="st-qr"><div><b>메일 받지 않는 시간</b><small>${Q.quiet ? '21:00부터 08:00까지 안내 메일을 받지 않아요. 다음 날 아침에 모아서 받아요. 단, 결제·보안 알림은 그대로 받아요.' : '켜면 21:00부터 08:00까지는 안내 메일을 받지 않아요'}</small></div>${stSw('quiet', '메일 받지 않는 시간')}</div></div>
     <p class="st-note">${ic('<path d="M12 16v-4m0-4h.01M22 12c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>', 16)}결제·환불·과정 완료·계정·보안·약관 변경·고객센터 문의 답변 알림은 항상 받아요</p>
     <h2 class="pf-sub">로그인</h2>
     ${S.app ? `<div class="st-nt st-q"><a class="st-qr st-lk" href="#settings/security"><div><b>보안설정</b><small>자동 로그인 · 패스키 · 비밀번호 변경</small></div>${I.right}</a></div>` : `<div class="st-nt st-q"><div class="st-qr"><div><b>이 기기에서 자동 로그인</b><small>${Q.auto ? '이 기기에서는 로그아웃하기 전까지(마지막 사용 기준 최대 30일) 로그인 상태가 유지돼요. 다른 기기에는 적용되지 않아요.' : '이 기기에만 적용돼요. 켜 두면 로그아웃하기 전까지(마지막 사용 기준 최대 30일) 다시 로그인하지 않아도 돼요.'}</small></div>${stSw('auto', '이 기기에서 자동 로그인', false, 'data-sta')}</div></div>`}
@@ -6156,7 +6161,7 @@ function renderPkReg() {
 const ymd = (d, hm) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}` + (hm ? ` ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '');
 function mktDone(on) {   // 동의 · 철회를 반영하고 처리 결과 고지(토스트 + 알림함 카드) — 설정 토글과 가입 · 전환 약관 동의에서 같이 씀
   const d = new Date(), msg = on ? '마케팅 정보 수신에 동의했어요' : '마케팅 정보 수신을 껐어요';
-  S.set.mkt = on; if (!on) S.set.mailMkt = false;
+  S.set.mkt = on; if (!on) { S.set.mailMkt = false; S.set.pushMkt = false; }
   NOTI.unshift({ id: 'mk' + d.getTime(), type: '계정', title: msg, time: '오늘 ' + ymd(d, 1).slice(11), read: false,
     body: [`HU가 ${ymd(d, 1)}에 처리했어요.`, on ? '설정 > 알림 받기에서 언제든 끌 수 있어요.' : '다시 받으려면 설정 > 알림 받기에서 동의해 주세요.'] });
   syncLnbPanel(); syncTopM();
@@ -6188,7 +6193,7 @@ function autoAsk() {
 }
 function mktAsk() {
   const on = !S.set.mkt;
-  const T = on ? ['마케팅 정보를 받을까요?', '휴넷 HU가 새 콘텐츠·기획전·이벤트 소식을 보내요. 설정에서 언제든 끌 수 있어요.', '동의하기']
+  const T = on ? (S.app ? ['마케팅 정보 수신에 동의하시겠어요?', '새 콘텐츠·기획전·이벤트 소식을 알림함으로 보내 드려요. 이메일과 앱 푸시는 동의한 뒤에 따로 켤 수 있어요. 동의는 언제든 이 화면에서 철회할 수 있어요.', '동의하고 켜기'] : ['마케팅 정보를 받을까요?', '휴넷 HU가 새 콘텐츠·기획전·이벤트 소식을 보내요. 설정에서 언제든 끌 수 있어요.', '동의하기'])
     : ['마케팅 정보 수신을 끌까요?', '혜택·이벤트 소식을 받을 수 없어요. 다시 받으려면 동의를 새로 해야 해요.', '끄기'];
   const o = document.createElement('div'); o.className = 'flt-ov';
   o.innerHTML = `<div class="flt rs-nf" role="alertdialog" aria-modal="true" aria-labelledby="mkT" aria-describedby="mkD">
@@ -6207,13 +6212,6 @@ function mktAsk() {
   document.addEventListener('keydown', key);
   requestAnimationFrame(() => o.querySelector('[data-nfback]').focus());
 }
-document.addEventListener('change', e => {   // 메일 받지 않는 시간: 시작을 끝 뒤로 옮기면 끝을 한 시간 뒤로
-  const sel = e.target.closest('[data-qt]'); if (!sel || current[0] !== 'settings') return;
-  const k = sel.dataset.qt; S.set[k] = +sel.value;
-  if (ST_H.indexOf(S.set.qTo) <= ST_H.indexOf(S.set.qFrom)) S.set.qTo = ST_H[ST_H.indexOf(S.set.qFrom) + 1];
-  pfRe(); document.querySelector(`#view [data-qt="${k}"]`)?.focus();
-  toast(`${stH(S.set.qFrom)}부터 ${stH(S.set.qTo)}까지 메일을 받지 않아요`);
-});
 function doLogout() { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; S.later = false; S.joined = false; toast('로그아웃했어요'); go('guest'); }
 function pfSave(k) {
   if (k === 'nick') {   // 닉네임 = 화면 전체에 쓰는 이름(NAME)
@@ -6229,10 +6227,11 @@ function pfSave(k) {
 }
 document.addEventListener('click', e => {
   if (current[0] !== 'profile' && current[0] !== 'settings') return;
-  const t = e.target.closest('[data-pfe],[data-pfc],[data-pfs],[data-pfpc],[data-pfpic],[data-pfdef],[data-pfset],[data-pfout],[data-pftab],[data-set],[data-stm],[data-sta],[data-pk],[data-secpw],[data-daily],[data-thm],[data-font],[data-pfpriv],[data-logout]'); if (!t || !t.closest('#view')) return; const d = t.dataset;
+  const t = e.target.closest('[data-pfe],[data-pfc],[data-pfs],[data-pfpc],[data-pfpic],[data-pfdef],[data-pfset],[data-pfout],[data-pftab],[data-set],[data-stm],[data-stdev],[data-sta],[data-pk],[data-secpw],[data-daily],[data-thm],[data-font],[data-pfpriv],[data-logout]'); if (!t || !t.closest('#view')) return; const d = t.dataset;
   if (d.sta) { if (t.disabled) return; if (S.set.auto) return autoSet(false); return autoAsk(); }
   if ('pk' in d) return pkToggle(t);   // 앱 보안설정 › 패스키
   if ('secpw' in d) { S.pwFrom = 'sec'; return; }   // 앱 보안설정 › 비밀번호 변경(주소 이동은 그대로) — 뒤로 · 마치면 보안설정으로   // 설정 › 로그인: 이 기기에서 자동 로그인(켤 때 공용 기기 주의 팝업)
+  if (d.stdev !== undefined) { S.devOff = false; pfRe(); return; }   // 앱 시안: [기기 설정 열기] = 기기에서 알림을 켠 것으로 보여 줌
   if (d.stm) { if (t.disabled) return; S.set[d.stm] = !S.set[d.stm]; pfRe(); document.querySelector(`#view [data-stm="${d.stm}"]`)?.focus(); return; }   // 설정 › 알림 받기: 이메일로 함께 받기 · 메일 받지 않는 시간
   if (d.set) { if (d.set === 'mkt') return mktAsk(); S.set[d.set] = !S.set[d.set]; pfRe(); return; }   // 104차: 설정 항목(109차: 설정 화면에서도)
   if (d.daily || d.thm || d.font) { const k = d.daily ? 'daily' : d.thm ? 'theme' : 'font'; S.set[k] = d.daily || d.thm || d.font; if (d.thm) { thmApply(); window.thmSync?.(); } pfRe(); if (d.thm) document.querySelector(`#view [data-thm="${d.thm}"]`)?.focus(); toast('설정을 바꿨어요'); return; }
@@ -7134,7 +7133,8 @@ const DN = [
     ['상세 주소 입력', '#profile', () => pfDn('info', 'addr', { pick: { zip: '08390', base: '서울 구로구 디지털로 300' } }), null, () => !PC && S.pfTab !== 'ms' && S.pfEdit === 'addr'],
     ['설정', '#settings', () => { S.auth = true; S.app = false; }, null, () => current[0] === 'settings' && !current[1] && !S.app && !document.getElementById('alT')],
     ['설정 · 자동 로그인 켜기 확인', '#settings', () => { S.auth = true; S.app = false; S.set.auto = false; S.alAsk = true; }, null, () => !!document.getElementById('alT')],
-    ['설정(앱)', '#settings', () => { S.auth = true; S.app = true; }, null, () => current[0] === 'settings' && !current[1] && S.app],
+    ['설정(앱)', '#settings', () => { S.auth = true; S.app = true; S.devOff = false; }, null, () => current[0] === 'settings' && !current[1] && S.app && !S.devOff],
+    ['설정(앱) · 기기 알림 꺼짐', '#settings', () => { S.auth = true; S.app = true; S.devOff = true; }, null, () => current[0] === 'settings' && !current[1] && S.app && S.devOff],
     ['보안설정(앱)', '#settings/security', () => secDn(), null, () => current[1] === 'security' && S.pk !== 'on' && !S.pkErr && !pfSns() && !appQ('#alT')],
     ['보안설정 · 자동 로그인 켜기 확인(앱)', '#settings/security', () => { secDn(); S.set.auto = false; S.alAsk = true; }, null, () => current[1] === 'security' && !!appQ('#alT')],
     ['보안설정 · 패스키 켬(앱)', '#settings/security', () => secDn({ pk: 'on' }), null, () => current[1] === 'security' && S.pk === 'on'],
