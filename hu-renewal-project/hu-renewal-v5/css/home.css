@@ -2883,9 +2883,9 @@ body[data-page="settings"] #view{max-width:1800px}
 .st-lead{margin:calc(var(--spacing-2) * -1) 0 var(--spacing-6);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
 .st-nt{padding:var(--spacing-3);border-radius:var(--radius-lg);background:var(--fill)}
 .st-nt+.st-nt{margin-top:var(--spacing-4)}
-.st-nh,.st-nr{display:grid;grid-template-columns:minmax(0,1fr) 96px 96px;align-items:center;column-gap:var(--spacing-4)}
-.st-nh{padding:var(--spacing-4) var(--spacing-8) var(--spacing-1);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-60);text-align:center;letter-spacing:var(--tracking-tight)}
-.st-nr{min-height:76px;padding:var(--spacing-6) var(--spacing-8);border-radius:var(--radius-md);transition:background .15s}
+.st-nh,.st-nr{display:grid;grid-template-columns:minmax(0,1fr) 96px 52px;align-items:center;column-gap:var(--spacing-4)}
+.st-nh{padding:var(--spacing-4) var(--spacing-10) var(--spacing-1);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-60);text-align:center;letter-spacing:var(--tracking-tight)}
+.st-nr{min-height:76px;padding:var(--spacing-6) var(--spacing-10);border-radius:var(--radius-md);transition:background .15s}
 .st-nr:hover{background:var(--bg-surface)}
 .st-nr b,.st-qr b{display:block;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);letter-spacing:var(--tracking-tight)}
 .st-nr small,.st-qr small{display:block;margin-top:var(--spacing-1);font-size:var(--fs-s);color:var(--typography-black-45);letter-spacing:var(--tracking-tight)}
@@ -2898,17 +2898,17 @@ body[data-page="settings"] #view{max-width:1800px}
 .st-sw .sw:not(.on){background:#D5D6DC}
 .st-sw:disabled{cursor:default;opacity:.4}
 .st-sw:focus-visible{outline:var(--border-2) solid var(--ink-bg);outline-offset:1px}
-.st-qr{display:grid;grid-template-columns:minmax(0,1fr) 96px 96px;align-items:center;column-gap:var(--spacing-4);min-height:76px;padding:var(--spacing-6) var(--spacing-8)}   /* 위 알림 표와 같은 칸 — 스위치 = '이메일' 칸 가운데(사용자 지정 2026-12-04) */
-.st-qr>div{grid-column:1}
+.st-qr{display:grid;grid-template-columns:minmax(0,1fr) 96px 52px;align-items:center;column-gap:var(--spacing-4);min-height:76px;padding:var(--spacing-6) var(--spacing-10)}   /* 위 알림 표와 같은 칸 — 스위치 = '이메일' 칸 가운데(사용자 지정 2026-12-04) */
+.st-qr>div{grid-column:1 / 3;padding-right:var(--spacing-4)}   /* 글이 알림함 칸까지 쓰게 — 안 그러면 모바일에서 글이 좁게 줄바꿈됨(2026-12-21) */
 .st-qr>.st-sw{grid-column:3;justify-self:center}
-.st-qt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-4);padding:0 var(--spacing-8) var(--spacing-6)}
-.st-qt span{font-size:var(--fs-m);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
-.st-qt select{height:40px;padding:0 var(--spacing-16) 0 var(--spacing-6);border:0;border-radius:var(--radius-sm);background:var(--bg-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171719' stroke-opacity='0.8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;box-shadow:inset 0 0 0 var(--border-1) var(--line);font:inherit;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);-webkit-appearance:none;appearance:none;cursor:pointer;letter-spacing:var(--tracking-tight)}
-.st-qt select:hover{box-shadow:inset 0 0 0 var(--border-1) var(--line-strong)}
-.st-qt select:focus-visible{outline:none;box-shadow:inset 0 0 0 1.5px var(--ink-bg)}
 .st-note{display:flex;gap:var(--spacing-3);margin-top:var(--spacing-6);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
 .st-note .ic{flex:none;margin-top:var(--spacing-1)}
 .pf-grid.st-one{grid-template-columns:minmax(0,1fr)}
+/* 오른쪽 끝 스위치 = 왼쪽 글자와 같은 안쪽 여백(스위치 버튼의 투명 여백만큼 당김) — 좌우 같게(사용자 지정 2026-12-21) */
+.st-nh>span:last-child,.st-nr>.st-c:last-child,.st-qr>.st-sw{margin-right:calc(var(--spacing-3) * -1)}
+.st-nr>.st-c:last-child{justify-content:flex-end}
+.st-qr>.st-sw{justify-self:end}
+.st-nh>span:last-child{padding-left:var(--spacing-3)}
 @media(max-width:640px){.st-nh,.st-nr,.st-qr{grid-template-columns:minmax(0,1fr) 64px 72px}}
 .st .pf-sub:first-of-type{margin-top:var(--spacing-12)}
 
@@ -5972,7 +5972,6 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .msg.st .st-nh,.msg.st .st-nr,.msg.st .st-qr{padding-left:0;padding-right:0}
   .msg.st .st-nh{padding-top:0}
   .msg.st .st-nr:hover{background:none}
-  .msg.st .st-qt{padding:0 0 var(--spacing-6)}
   .msg.st .pf-grid.st-one .pf-tile{min-height:0;padding:0}
   .msg.st .pf-grid.st-one button:not(.on){box-shadow:inset 0 0 0 1px var(--line-outline)}   /* 흰 바탕이 되어 테마 버튼 테두리가 안 보이던 것 */
 }
@@ -6000,9 +5999,10 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .msg:has(>.msg-back){padding-top:0}
   .msg>.msg-back:first-child{margin-top:0;margin-bottom:var(--spacing-8)}   /* 2026-12-09: 위 · 아래 8 → 16(조금 넓게, PC와 같은 16) */
   .msg>.msg-back+*{margin-top:0}
-  .msg.st .st-nh,.msg.st .st-nr,.msg.st .st-qr{grid-template-columns:minmax(0,1fr) 64px 46px}
+  .msg.st .st-nh,.msg.st .st-nr,.msg.st .st-qr{grid-template-columns:minmax(0,1fr) 64px 52px}
   .msg.st .st-nr>.st-c:last-child{justify-content:flex-end}
-  .msg.st .st-nr>.st-c:last-child>.st-sw,.msg.st .st-qr>.st-sw{justify-self:end;margin-right:calc(var(--spacing-3) * -1)}
+  .msg.st .st-nr>.st-c:last-child>.st-sw,.msg.st .st-qr>.st-sw{justify-self:end;margin-right:0}   /* 스위치 = 줄 안쪽 안(2026-12-21) */
+  .msg.st .st-nh>span:last-child,.msg.st .st-nr>.st-c:last-child{margin-right:0;padding-left:0}
   .msa-hd .msa-hr:has(.msa-gx){margin-left:auto}
 }
 /* 2026-12-07(사용자 지정 — 모바일만, 태블릿 · PC는 알약 그대로): 분류 알약 줄 → 「고른 값 ▾」(글자 16 볼드 · 숫자 보통 회색 · 화살표 16 · 높이 40, 테두리 없음)
@@ -7105,7 +7105,6 @@ body.cnfs-on{overflow:hidden}
 :is(html, #pkDock)[data-theme='dark'] :where(svg.ic, svg[stroke="currentColor"], svg[fill="currentColor"], .ni>svg):not(.lg-mark) *{   /* 2026-12-15: 갤럭시에 올린 V5 정보 패널(#pkDock만 다크)에도 — :is 안 id로 라이트 규칙(:root:not(dark))보다 앞서게 */
   color:rgb(from currentColor calc(r + (247 - r) * clamp(0, 1 - min(max(r - 247, 247 - r) + max(g - 247, 247 - g) + max(b - 248, 248 - b), max(r - 244, 244 - r) + max(g - 244, 244 - g) + max(b - 245, 245 - b)), 1)) calc(g + (247 - g) * clamp(0, 1 - min(max(r - 247, 247 - r) + max(g - 247, 247 - g) + max(b - 248, 248 - b), max(r - 244, 244 - r) + max(g - 244, 244 - g) + max(b - 245, 245 - b)), 1)) calc(b + (248 - b) * clamp(0, 1 - min(max(r - 247, 247 - r) + max(g - 247, 247 - g) + max(b - 248, 248 - b), max(r - 244, 244 - r) + max(g - 244, 244 - g) + max(b - 245, 245 - b)), 1)) / calc(alpha + (0.75 - alpha) * clamp(0, 1 - min(max(r - 247, 247 - r) + max(g - 247, 247 - g) + max(b - 248, 248 - b), max(r - 244, 244 - r) + max(g - 244, 244 - g) + max(b - 245, 245 - b)), 1)))
 }
-[data-theme='dark'] .st-qt select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7F7F8' stroke-opacity='0.75' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 /* 2026-12-15(사용자 지정): 갤럭시 화면 오른쪽 = V5 정보 패널(#pkDock — 콘텐츠 목록 등과 같은 패널), 갤럭시에서는 다크(data-theme="dark"를 패널 자리에만).
    갤럭시 안 패널과 같은 자리 · 같은 너비(위 · 아래 · 오른쪽 12px, 너비 = 함께 쓰는 S.pkw) — 본문을 밀지 않고 갤럭시 위 그 자리에, 태블릿의 어두운 막도 없음 */
 #pkDock[data-theme='dark']{color:var(--ink)}   /* 글자 색은 body에서 계산된 색을 물려받으므로 패널 자리에서 다시(다크 글자색) */
@@ -7993,3 +7992,20 @@ body.vp-on .toast{z-index:195}
 .dtp-tabs.stuck{border-bottom-color:var(--dt-line)}   /* 붙었을 때도 하단 옅은 선 유지(전에는 투명) */
 .dtp-tabs.stuck::before{background-color:var(--static-white);-webkit-backdrop-filter:none;backdrop-filter:none}
 [data-theme='dark'] .dtp-tabs.stuck::before{background-color:var(--bg-surface)}
+
+/* 2026-12-21 설정 › 알림 받기(앱) — Figma 4116:155759 시안 1: 항목 카드 안에 알림함 · 이메일 · 앱 푸시 줄, 기기 알림 꺼짐 안내 상자 */
+.st-gh{margin:var(--spacing-12) 0 0;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);letter-spacing:var(--tracking-tight)}
+.st-gd{margin:var(--spacing-1) 0 var(--spacing-4);font-size:var(--fs-s);color:var(--typography-black-45);letter-spacing:var(--tracking-tight)}
+.st-ag{margin-top:0}
+.st-ar{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-4);min-height:76px;padding:var(--spacing-6) var(--spacing-10)}
+.st-ar .st-sw{margin-right:calc(var(--spacing-3) * -1)}
+.st-ar b{display:block;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);letter-spacing:var(--tracking-tight)}
+.st-ar small{display:block;margin-top:var(--spacing-1);font-size:var(--fs-s);color:var(--typography-black-45);letter-spacing:var(--tracking-tight)}
+.st-dev{margin:0 0 var(--spacing-4);padding:var(--spacing-8);border-radius:var(--radius-lg);background:var(--fill)}
+.st-dev b{display:block;font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-60)}
+.st-dev p{margin:var(--spacing-2) 0 var(--spacing-6);font-size:var(--fs-s);color:var(--typography-black-60)}
+.st-dev .btn{height:40px;padding:0 var(--spacing-8)}
+
+/* 앱 알림 카드(.st-ag) — 모바일 폭에서 .msg.st .st-nt 가 배경을 없애므로 시안 1처럼 회색 카드로 다시 켬 */
+.msg.st .st-nt.st-ag{padding:var(--spacing-3);border-radius:var(--radius-lg);background:var(--fill)}
+.msg.st .st-gh{margin-top:var(--spacing-12)}
