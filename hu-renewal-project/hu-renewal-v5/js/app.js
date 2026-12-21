@@ -3333,7 +3333,7 @@ function authShell(step, inner, foot = '') {   // foot = .au-card 다음(.au-mai
       <div class="au-copy"><b>배운 만큼 성장이<br>눈에 보이는 HU</b><p>목표 커리어를 정하면 필요한 스킬과 콘텐츠가<br>하나의 지도로 이어져요</p></div></div>
     <div class="au-art">${gxGuestArt()}</div>
     </aside>
-    <section class="au-main"><div class="au-card">${inner}</div>${foot}</section></div>`;
+    <section class="au-main"><a class="au-logo" href="#${S.auth ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}</a><div class="au-card">${inner}</div>${foot}</section></div>`;   // .au-logo = 태블릿만(2026-12-21, CSS 설명)
 }
 /* 온보딩 혜택 아이콘 = 갤럭시 세 갈래 기호 그대로(스킬 = 주황 육각형 · 콘텐츠 = 초록 동그라미 · 커리어 = 파랑 둥근 네모, 흰 기호)
    눈으로 같은 크기(사용자 지정): 동그라미 지름 32 · 육각형 높이 32(+테두리) · 네모 한 변 31 — 육각형이 크고 네모가 작아 보이던 것을 맞춤 */
@@ -5780,7 +5780,7 @@ function pfSettings() {
       ${Q.quiet ? `<div class="st-qt"><select data-qt="qFrom" aria-label="메일 받지 않는 시간 시작">${opt(ST_H.slice(0, -1), Q.qFrom)}</select><span>부터</span><select data-qt="qTo" aria-label="메일 받지 않는 시간 끝">${opt(ST_H.slice(fi + 1), Q.qTo)}</select><span>까지</span></div>` : ''}</div>
     <p class="st-note">${ic('<path d="M12 16v-4m0-4h.01M22 12c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>', 16)}결제·환불·과정 완료·계정·보안·약관 변경·고객센터 문의 답변 알림은 항상 받아요</p>
     <h2 class="pf-sub">로그인</h2>
-    ${S.app ? `<div class="st-nt st-q"><a class="st-qr st-lk" href="#settings/security"><div><b>보안설정</b><small>자동 로그인 · 패스키 · 비밀번호 변경</small></div>${I.right}</a></div>` : `<div class="st-nt st-q"><div class="st-qr"><div><b>이 기기에서 자동 로그인</b><small>${Q.auto ? '이 기기에서는 로그아웃하기 전까지 로그인 상태가 유지돼요. 다른 기기에는 적용되지 않아요.' : '이 기기에만 적용돼요. 켜 두면 로그아웃하기 전까지 다시 로그인하지 않아도 돼요.'}</small></div>${stSw('auto', '이 기기에서 자동 로그인', false, 'data-sta')}</div></div>`}
+    ${S.app ? `<div class="st-nt st-q"><a class="st-qr st-lk" href="#settings/security"><div><b>보안설정</b><small>자동 로그인 · 패스키 · 비밀번호 변경</small></div>${I.right}</a></div>` : `<div class="st-nt st-q"><div class="st-qr"><div><b>이 기기에서 자동 로그인</b><small>${Q.auto ? '이 기기에서는 로그아웃하기 전까지(마지막 사용 기준 최대 30일) 로그인 상태가 유지돼요. 다른 기기에는 적용되지 않아요.' : '이 기기에만 적용돼요. 켜 두면 로그아웃하기 전까지(마지막 사용 기준 최대 30일) 다시 로그인하지 않아도 돼요.'}</small></div>${stSw('auto', '이 기기에서 자동 로그인', false, 'data-sta')}</div></div>`}
     <h2 class="pf-sub">화면</h2><div class="pf-grid st-one"><div class="pf-tile pf-pick"><span class="pf-l" id="stThmL">테마</span><div class="st-thm" role="radiogroup" aria-labelledby="stThmL">${ST_THM.map(([t, g]) => `<button type="button" class="${Q.theme === t ? 'on' : ''}" role="radio" aria-checked="${Q.theme === t}" data-thm="${t}">${g ? ic(g, 16) : ''}${t}</button>`).join('')}</div></div></div>`;
 }
 /* 2026-12-16(바텀 메뉴): 글로벌 메뉴의 「고객센터」 자리 = 설정 맨 아래 줄(모바일 · 태블릿만 — PC는 왼쪽 메뉴 맨 아래 고객행복센터) */
@@ -5806,7 +5806,7 @@ function renderSecurity() {
   view.innerHTML = `<article class="msg pf st sec"><a class="msg-back" href="#settings">${I.left}<span>설정</span></a><h1>보안설정</h1>
     <h2 class="pf-sub">로그인</h2>
     <div class="st-nt st-q">
-      <div class="st-qr"><div><b>자동 로그인</b><small id="secAuD">${lock ? '패스키를 쓰는 동안에는 바꿀 수 없어요' : au ? '로그아웃하기 전까지 로그인 상태가 유지돼요' : '켜 두면 다음에도 로그인 상태가 유지돼요'}</small></div><button type="button" class="st-sw" data-sta="auto" role="switch" aria-checked="${au}" aria-label="자동 로그인" aria-describedby="secAuD"${lock ? ' disabled' : ''}><span class="sw ${au ? 'on' : ''}" aria-hidden="true"></span></button></div>
+      <div class="st-qr"><div><b>자동 로그인</b><small id="secAuD">${lock ? '패스키를 쓰는 동안에는 바꿀 수 없어요' : au ? '로그아웃하기 전까지(마지막 사용 기준 최대 30일) 로그인 상태가 유지돼요' : '켜 두면 다음에도 로그인 상태가 유지돼요'}</small></div><button type="button" class="st-sw" data-sta="auto" role="switch" aria-checked="${au}" aria-label="자동 로그인" aria-describedby="secAuD"${lock ? ' disabled' : ''}><span class="sw ${au ? 'on' : ''}" aria-hidden="true"></span></button></div>
       <div class="st-qr"><div><b>패스키(생체 인증)</b><small id="secPkD">기기 지문 · 얼굴로 빠르게 로그인해요</small>${S.pkErr ? `<p class="lg-err st-err" id="secPkErr" role="alert">${PK_ERR[S.pkErr]}</p>` : ''}</div><button type="button" class="st-sw" data-pk role="switch" aria-checked="${lock}" aria-label="패스키(생체 인증)" aria-describedby="secPkD${S.pkErr ? ' secPkErr' : ''}"><span class="sw ${lock ? 'on' : ''}" aria-hidden="true"></span></button></div>
     </div>
     <h2 class="pf-sub">비밀번호</h2>
@@ -5880,7 +5880,7 @@ function autoSet(on) {
 function autoAsk() {
   const o = document.createElement('div'); o.className = 'flt-ov';
   o.innerHTML = `<div class="flt rs-nf" role="alertdialog" aria-modal="true" aria-labelledby="alT" aria-describedby="alD">
-    <div class="rs-nf-b"><h2 id="alT">자동 로그인을 켤까요?</h2><p id="alD">공용 기기에서는 자동 로그인을 사용하지 않는 걸 권장해요. 켜면 이 기기에서는 로그아웃하기 전까지 로그인 상태가 유지돼요.</p></div>
+    <div class="rs-nf-b"><h2 id="alT">자동 로그인을 켤까요?</h2><p id="alD">공용 기기에서는 자동 로그인을 사용하지 않는 걸 권장해요. 켜면 이 기기에서는 로그아웃하기 전까지(마지막 사용 기준 최대 30일) 로그인 상태가 유지돼요.</p></div>
     <footer class="flt-f"><button type="button" class="btn line" data-nfback>취소</button><button type="button" class="btn ink" data-alok>켜기</button></footer></div>`;
   document.body.appendChild(o); document.body.classList.add('flt-lock');
   const key = e => { if (e.key === 'Escape') close(false); };

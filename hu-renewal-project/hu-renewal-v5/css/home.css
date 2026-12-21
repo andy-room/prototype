@@ -5529,6 +5529,24 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .lg-logo svg{display:block;width:auto;height:22px}
   .lg-logo .lg-m{fill:#FF0019}
 }
+/* 2026-12-21(사용자 지정 「TAB 에서는 hunet university 풀 네이밍 로고 · 갤럭시 제외 1단 · 패스키도 모바일에서 왼쪽 부분 빼고 · 로고가 들어가면 뒤로가기는 그 아래 ·
+   엑스 버튼은 최초 로그인 타입 정할때와 같이 로고와 같은 라인」 — 정책서 2번 「PC 웹만 좌우로 나눔」, Figma 김경훈 12-21 말풍선):
+   태블릿(768~1023) 로그인 관련 화면 전체(.au = 방법 고르기 · 이메일 단계 · 휴넷 아이디 전환 · 비밀번호 재설정 · 온보딩 · 마이커리어 · 패스키 등록)는 왼쪽 갤럭시 구역 없이 1단, 본문 카드 420 가운데.
+   ① 맨 위 줄(위 8 · 높이 40) = 왼쪽 hunet university 풀네임 로고(.au-logo, 높이 22 · 왼쪽 16 · 누르면 홈) · 오른쪽 X(방법 고르기 .lg-x 그대로 — 같은 줄)
+   ② 뒤로 가기(.lg-back) = 로고 바로 아래 줄(위 56, 화살표가 로고 왼쪽 선 16에 맞게 칸은 왼쪽 8)
+   ③ 본문 = 모바일과 같은 나눔 — 단계 화면은 위에서부터(제목 위 120, 키보드가 아래를 덮어도 입력 칸이 보이게) · 방법 고르기 · 온보딩 첫 화면은 남은 공간 가운데. 모바일 · PC는 그대로 */
+.au-logo{display:none}
+@media (min-width:768px) and (max-width:1023px){
+  .au{grid-template-columns:1fr}
+  .au-side{display:none}
+  .au-main{align-items:flex-start;padding:120px var(--spacing-16) var(--spacing-32)}
+  .au-main:has(.lg-pick,.au-ben):not(:has(.lg-back)){align-items:center;padding-top:72px}
+  .au-logo{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:var(--spacing-8);display:flex;align-items:center;height:40px;color:#000}
+  .au-logo svg{display:block;width:auto;height:22px}
+  .au-logo .lg-m{fill:#FF0019}
+  .lg-back{position:absolute;top:calc(env(safe-area-inset-top,0px) + 56px);left:var(--spacing-4);margin:0}
+}
+[data-theme='dark'] .au-logo{color:#fff}
 /* ② 모바일 토스트 = 아래에서 올라옴, 아래 메뉴 바로 위 12(사용자 지정 — 전에는 아래에서 136 위라 아래 메뉴와 68 떨어져 떠 있었음)
       띄울 때 toast()가 아래쪽에 붙은 것(아래 메뉴 · 정보 패널 아래 버튼 · 모달 아래 버튼 · 키보드) 중 가장 높은 윗선을 재서 --tb로 넘김.
       아무것도 없으면(로그인 등) 바닥에서 24(+ 홈 인디케이터 여백). z-index 96 = 정보 패널 시트(62) · 모달 위에서도 보이게 */
