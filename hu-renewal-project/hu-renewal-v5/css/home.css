@@ -7981,10 +7981,15 @@ body.vp-on .toast{z-index:195}
 /* 2026-12-21(팀장님 구두 「탭 하단 라인이 없어 떠 보임 — HU-Library 카테고리 탭(hu/category-tab)처럼」): 콘텐츠 상세 탭(크게 보기 .dtp-tabs · 정보 패널 .pk-tabs)만 —
    고른 탭 아래 막대(3px · --ink-bg)가 바닥 선 위에 겹쳐 앉고, 바닥 선 = HDS gray-200 · 탭 간격 16 · 탭 높이 44(막대 자리 4 포함). 다른 밑줄 탭(.pills.ut)은 그대로 */
 .dtp-tabs,.pk-tabs{padding-top:3px;--dt-line:var(--color-gray-200,#F4F4F5)}
-.pk-tabs{--dt-line:var(--line-board,#EEEFF1)}   /* 정보 패널 바탕이 옅은 회색(#F6F6F7)이라 gray-200은 안 보임 → 학습하기 위 선(.pk-act)과 같은 --line-board(사용자 지정) */
+.dtp-tabs,.pk-tabs{--dt-line:var(--line-board,#EEEFF1)}   /* gray-200(#F4F4F5)은 흰 바탕 · 옅은 회색 바탕 모두에서 안 보임 → 학습하기 위 선(.pk-act)과 같은 --line-board(사용자 지정). 크게 보기 · 정보 패널 공통 */
 [data-theme='dark'] .dtp-tabs{--dt-line:var(--color-gray-1500,#212225)}
 .dtp-tabs{border-bottom-color:var(--dt-line)}
 .pk-tabs::after{background:var(--dt-line);z-index:0}
 :is(.dtp-tabs,.pk-tabs) .pills.ut{position:relative;z-index:1;gap:var(--spacing-8);margin-bottom:-1px}
 :is(.dtp-tabs,.pk-tabs) .pills.ut>.pill.pill{display:flex;align-items:center;box-sizing:border-box;height:45px;padding-bottom:var(--spacing-2)}
 :is(.dtp-tabs,.pk-tabs) .pills.ut>.pill.pill.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--border-3);border-radius:0;background:var(--ink-bg)}
+/* 2026-12-21(팀장님 구두 — 태블릿 · 웹 · 모바일 모두): 크게 보기 탭 줄이 위에 붙었을 때(.dtp-tabs.stuck) 바탕 = 흰색(회색 반투명 번짐 없음) · 너비 = 콘텐츠 영역(아래 흰 상자 · 탭 줄 너비)에 맞춤 — 전에는 main 가로 끝까지 */
+.dtp-tabs::before{left:0;right:0;bottom:0}   /* bottom:0 — 전에는 -1px라 흰 바탕이 바닥 선(border)을 덮었음 */
+.dtp-tabs.stuck{border-bottom-color:var(--dt-line)}   /* 붙었을 때도 하단 옅은 선 유지(전에는 투명) */
+.dtp-tabs.stuck::before{background-color:var(--static-white);-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-theme='dark'] .dtp-tabs.stuck::before{background-color:var(--bg-surface)}
