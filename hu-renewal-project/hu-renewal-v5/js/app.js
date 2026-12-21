@@ -4866,19 +4866,28 @@ function pkTabs(pk) {
   const bar = document.createElement('nav'); bar.className = 'pk-tabs'; bar.setAttribute('aria-label', '정보 구역'); pk.classList.add('has-pktabs');
   bar.innerHTML = `<div class="pills ut" role="tablist">${tabs.map(([k, t], i) => `<button type="button" role="tab" class="pill${i ? '' : ' on'}" data-pktab-go="${k}" aria-selected="${i ? 'false' : 'true'}">${esc(t)}</button>`).join('')}</div>`;
   secs.find(el => el.dataset.pktab).before(bar);
+  // 모바일(~767): 같은 탭을 머리 줄 갤럭시 · 닫기 버튼 사이 플로팅 알약(.pk-htabs)으로도 둠 — 본문 탭 줄은 CSS로 숨김, 가로 스크롤
+  const hd = pk.querySelector('.pk-h'), hb = document.createElement('nav'); hb.className = 'pk-htabs'; hb.setAttribute('aria-label', '정보 구역');
+  hb.innerHTML = `<div class="pills ut" role="tablist">${tabs.map(([k, t], i) => `<button type="button" role="tab" class="pill${i ? '' : ' on'}" data-pktab-go="${k}" aria-selected="${i ? 'false' : 'true'}">${esc(t)}</button>`).join('')}</div>`;
+  if (hd) { const sp = hd.querySelector('.sp'); hd.insertBefore(hb, sp ? sp.nextSibling : null); hd.classList.add('has-htabs'); }
+  const mob = () => matchMedia('(max-width:767px)').matches;
   const fit = () => {   // 좌우 = 패널 안쪽 여백만큼 넓혀 가로 끝까지 · 머리가 내용 위에 떠 있는 모바일 = 머리 아래에서, 그 밖 = 맨 위에 붙임
     const cs = getComputedStyle(pb), pl = parseFloat(cs.paddingLeft) || 0, h = pk.querySelector('.pk-h'), hs = h && getComputedStyle(h), over = hs && hs.position === 'absolute' && parseFloat(hs.top) >= 0;
     bar.style.marginInline = -pl + 'px'; bar.style.paddingInline = pl + 'px'; bar.style.setProperty('--pkpl', pl + 'px'); bar.style.top = over ? '0px' : -(parseFloat(cs.paddingTop) || 0) + 'px'; bar.style.setProperty('--pkpad', over ? (parseFloat(cs.paddingTop) || 0) + 'px' : '0px');   // 떠 있는 머리 버튼 줄 = 붙으면 그 위 띠도 패널 색으로 덮음
   };
-  bar.addEventListener('click', e => { const b = e.target.closest('[data-pktab-go]'); if (!b) return; const el = pb.querySelector(`[data-pktab="${b.dataset.pktabGo}"]`); if (!el) return; fit();
-    pb.scrollTo({ top: pb.scrollTop + el.getBoundingClientRect().top - pb.getBoundingClientRect().top - bar.getBoundingClientRect().height - (parseFloat(bar.style.top) < 0 ? 0 : parseFloat(getComputedStyle(pb).paddingTop) || 0) - 8, behavior: 'smooth' }); });
+  const go = e => { const b = e.target.closest('[data-pktab-go]'); if (!b) return; const el = pb.querySelector(`[data-pktab="${b.dataset.pktabGo}"]`); if (!el) return; fit();
+    const off = mob() && hd ? hd.getBoundingClientRect().bottom - pb.getBoundingClientRect().top + 8 : bar.getBoundingClientRect().height + (parseFloat(bar.style.top) < 0 ? 0 : parseFloat(getComputedStyle(pb).paddingTop) || 0) + 8;
+    pb.scrollTo({ top: pb.scrollTop + el.getBoundingClientRect().top - pb.getBoundingClientRect().top - off, behavior: 'smooth' }); };
+  bar.addEventListener('click', go); hb.addEventListener('click', go);
   const sync = () => {
     if (!bar.isConnected) return; fit();
     bar.classList.toggle('stuck', pb.scrollTop > 0 && bar.getBoundingClientRect().top - pb.getBoundingClientRect().top <= (parseFloat(bar.style.getPropertyValue('--pkpad')) || 0) + .5);   // 탭 줄이 패널 맨 위에 실제로 닿았을 때만(스크롤만 했다고 붙은 게 아님)
-    const line = bar.getBoundingClientRect().bottom + 24; let cur = tabs[0][0];
+    const line = (mob() && hd ? Math.max(hd.getBoundingClientRect().bottom, bar.getBoundingClientRect().bottom) : bar.getBoundingClientRect().bottom) + 24; let cur = tabs[0][0];
     tabs.forEach(([k]) => { const el = pb.querySelector(`[data-pktab="${k}"]`); if (el && el.getBoundingClientRect().top <= line) cur = k; });
     if (pb.scrollTop + pb.clientHeight >= pb.scrollHeight - 2 && pb.scrollTop > 0) cur = tabs[tabs.length - 1][0];
-    bar.querySelectorAll('[data-pktab-go]').forEach(b => { const on = b.dataset.pktabGo === cur; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    if (hd) hd.classList.toggle('show-htabs', mob() && bar.getBoundingClientRect().bottom <= hd.getBoundingClientRect().bottom);   // 본문 탭 줄이 머리 줄 밑으로 가려지면 플로팅 알약 표시
+    [bar, hb].forEach(n => n.querySelectorAll('[data-pktab-go]').forEach(b => { const on = b.dataset.pktabGo === cur; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }));
+    const hon = hb.querySelector('.pill.on'); if (hon && mob()) { const sc = hb.firstElementChild; sc.scrollTo({ left: hon.offsetLeft - (sc.clientWidth - hon.offsetWidth) / 2, behavior: 'smooth' }); }   // 지금 탭이 알약 가운데로
   };
   pb.addEventListener('scroll', sync, { passive: true }); sync();
 }
