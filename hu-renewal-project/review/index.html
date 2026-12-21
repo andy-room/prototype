@@ -230,6 +230,23 @@ git push</code></pre><button class="btn" type="button" data-copy>복사</button>
     </div>
     <div class="warn"><b>겹치지 않게</b> — <code>hu-renewal-v5/</code> 밖(v2 · v3 · v4 · v5-backup)은 고치지 않아요. <code>index.html</code>의 <code>?v=</code> 숫자와 README 버전 줄은 채연님이 바꾸지 않고, 반영 뒤 앤디가 정리해요(둘이 같은 줄을 고치면 매번 충돌). 새 화면은 <code>js/app.js</code>의 <code>DN</code>에 한 줄 더해 다이렉트 네비에 넣어요.</div>
   </div>
+  <div class="box" style="margin-top:16px">
+    <h3><span class="who me">앤디</span><span class="who">채연님</span> git pull이 멈출 때</h3>
+    <p><code>error: Your local changes to the following files would be overwritten by merge</code> — 내 컴퓨터에서 고치고 아직 올리지 않은 파일을 새로 받을 내용이 덮어쓰게 돼서 git이 멈춘 거예요. 수정을 버리지 말고 잠시 치워 둔(stash) 뒤 받아요.</p>
+    <div class="two">
+      <div><b>① 고친 파일 보기 → 치워 두기 → 받기</b>
+        <div class="code"><pre><code>git diff --stat
+git stash
+git pull</code></pre><button class="btn" type="button" data-copy>복사</button></div>
+        <p class="hint">Fast-forward가 나오면 끝이에요. 치워 둔 수정은 지워지지 않고 보관돼요.</p></div>
+      <div><b>② 치워 둔 수정이 필요할 때만 꺼내기</b>
+        <div class="code"><pre><code>git stash list
+git stash show --stat
+git stash pop</code></pre><button class="btn" type="button" data-copy>복사</button></div>
+        <p class="hint">대부분 예전에 시험하던 내용이라 꺼낼 일은 드물어요. 꺼내다 충돌(conflict)이 나면 그 화면을 캡처해 Claude Code에 보여 주세요.</p></div>
+    </div>
+    <div class="warn"><b>한 번에 하려면</b> — <code style="white-space:nowrap">git pull --autostash</code>가 치우기 · 받기 · 다시 꺼내기를 한 번에 해요. 다만 같은 줄이 겹치면 파일에 충돌 표시가 남으니, 로컬 수정이 필요 없으면 ①이 깔끔해요. 작업 브랜치(<code>a/…</code>)에서 고친 것이면 stash하지 말고 위 「화면 하나 올릴 때마다」 ②처럼 커밋해서 올려요.</div>
+  </div>
 </section>
 
 <dialog id="fixDlg"><form method="dialog" id="fixForm">
