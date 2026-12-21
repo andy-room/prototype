@@ -3224,6 +3224,41 @@ function dtSumBar(cd, A) {
   DT_SB_IO = new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < innerHeight / 2; if (on) place(); bar.classList.toggle('on', on); bar.inert = !on; }, { threshold: 0 });
   DT_SB_IO.observe(hero);
 }
+/* 2026-12-21(11번 상단 고정탭): 크게 보기 = 헤드 카드 바로 아래 · 첫 구역 위에 밑줄 탭(.pills.ut 재사용). 구역이 있는 것만 · 누르면 그 구역으로 · 스크롤하면 지금 구역이 켜짐
+   스크롤하면 목록 필터바(.lhead.stuck)와 같은 흐린 유리 막대로 위에 붙음. 아티클 · 프리미엄 · 카드뉴스는 구역 구성이 달라 제외(정보 패널은 22번 판단 대기 — 이번 범위 아님) */
+function dtTabs(A) {
+  if (A.classList.contains('dtp-ar') || A.querySelector(':scope > .pm-media, :scope > .dtp-pmi, :scope > .dtp-cnv')) return;   // 아티클 · 프리미엄 · 카드뉴스(소개 구역 없음)는 탭 줄 없음
+  const secs = [...A.querySelectorAll(':scope > .dtp-box, :scope > .dtp-recs')], seen = new Set(), tabs = [];
+  const add = (k, label, el) => { if (!el || seen.has(k)) return; seen.add(k); el.dataset.dtab = k; tabs.push([k, label, el]); };
+  secs.forEach(el => {
+    const lb = ((el.querySelector('.lbl, .sec-h h2') || {}).textContent || '').trim();
+    if (el.matches('#pkCmt')) { const w = /^리뷰/.test(lb) ? '리뷰' : '댓글', m = ((el.querySelector('.lbl small, .lbl .num') || {}).textContent || '').match(/(\d+)\s*개?\s*$/); add('cmt', m ? `${w} ${m[1]}` : w, el); }   // 과정 = 「리뷰 N」, 그 외 = 「댓글 N」(구역 제목과 같게)
+    else if (el.matches('.dtp-inc')) add('inc', '포함 과정', el);
+    else if (el.matches('.dtp-recs')) add('rec', '추천', el);
+    else if (/소개$/.test(lb)) add('intro', '소개', el);
+    else if (/^강사 정보/.test(lb)) add('tch', '강사 정보', el);
+    else if (/^시리즈( 콘텐츠)?(\s|$)/.test(lb)) add('ser', '시리즈', el);
+  });
+  if (tabs.length < 2) return;
+  tabs.sort((a, b) => a[2].compareDocumentPosition(b[2]) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);   // 탭 순서 = 화면에 실제로 놓인 순서(시리즈는 강사 정보 앞)
+  const bar = document.createElement('nav'); bar.className = 'dtp-tabs'; bar.setAttribute('aria-label', '콘텐츠 상세 구역');
+  bar.innerHTML = `<div class="pills ut" role="tablist">${tabs.map(([k, t], i) => `<button type="button" role="tab" class="pill${i ? '' : ' on'}" data-dtab-go="${k}" aria-selected="${i ? 'false' : 'true'}">${esc(t)}</button>`).join('')}</div>`;
+  const first = secs.find(el => el.dataset.dtab); first.before(bar);
+  bar.addEventListener('click', e => { const b = e.target.closest('[data-dtab-go]'); if (!b) return; const el = A.querySelector(`[data-dtab="${b.dataset.dtabGo}"]`); if (!el) return; const mo = vp() === 'mo', off = bar.offsetHeight + (mo ? parseFloat(getComputedStyle(bar).top) || 0 : 0) + 8; (mo ? scrollTo : mainEl.scrollTo.bind(mainEl))({ top: (mo ? scrollY : mainEl.scrollTop) + el.getBoundingClientRect().top - (mo ? 0 : mainEl.getBoundingClientRect().top) - off, behavior: 'smooth' }); });
+  const sync = () => {
+    if (!bar.isConnected) { mainEl.removeEventListener('scroll', sync); removeEventListener('scroll', sync); removeEventListener('resize', sync); return; }
+    const mo = vp() === 'mo', mr = mainEl.getBoundingClientRect(), pt = mo ? 0 : parseFloat(getComputedStyle(mainEl).paddingTop) || 0, base = mo ? 0 : mr.top + pt;
+    bar.style.top = mo ? '' : -pt + 'px';   // PC = main 안쪽 여백만큼 올려 위쪽 바 바로 아래에 붙임(시안)
+    const top = parseFloat(getComputedStyle(bar).top) || 0, br = bar.getBoundingClientRect();
+    bar.style.setProperty('--bl', (br.left - (mo ? 0 : mr.left)) + 'px'); bar.style.setProperty('--br', ((mo ? innerWidth : mr.right) - br.right) + 'px');   // 막대 바탕이 화면(main) 가로 끝까지
+    bar.classList.toggle('stuck', (mo ? scrollY : mainEl.scrollTop) > 0 && bar.getBoundingClientRect().top - base <= top + .5);
+    const line = bar.getBoundingClientRect().bottom + 24; let cur = tabs[0][0];
+    tabs.forEach(([k]) => { const el = A.querySelector(`[data-dtab="${k}"]`); if (el && el.getBoundingClientRect().top <= line) cur = k; });
+    if (innerHeight + (mo ? scrollY : mainEl.scrollTop) >= (mo ? document.documentElement.scrollHeight : mainEl.scrollHeight) - 2) cur = tabs[tabs.length - 1][0];
+    bar.querySelectorAll('[data-dtab-go]').forEach(b => { const on = b.dataset.dtabGo === cur; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  };
+  mainEl.addEventListener('scroll', sync, { passive: true }); addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+}
 function renderContent(cd) {
   const c = course(cd); if (!c) return go('contents');
   gxWarmSoon();   // 107차: '갤럭시에서 보기'를 누르면 바로 보이게 미리 불러 둠
@@ -3256,6 +3291,7 @@ function renderContent(cd) {
   const ib = A.querySelector(':scope > #pkInc'); if (ib) { const cds = [...ib.querySelectorAll('.pk-mini[data-peek]')].map(b => b.dataset.peek.slice(2)), list = cds.map(course).filter(Boolean);
     ib.className = 'pk-s dtp-recs dtp-inc'; ib.innerHTML = secR(`이 콘텐츠가 포함된 과정 <small class="num">${list.length}</small>`) + rail(list.map(x => card(x).replace(`data-go="c/${x.cd}"`, `data-pkey="c/${x.cd}" data-go="c/${x.cd}"`))); railsSync(); }
   dtSumBar(cd, A);   // 2026-12-08: 크게 보기 요약 바(위쪽 종합 정보가 지나가면 아래에서 올라옴)
+  dtTabs(A);   // 2026-12-21(11번): 헤드 카드 아래 상단 고정탭 — 소개 · 강사 정보 · 시리즈 · 포함 과정 · 댓글 · 추천(있는 것만), 스크롤하면 필터바(.lhead.stuck)와 같은 유리 막대
   requestAnimationFrame(() => { tagClamp(A); vsrScroll(A); }); if (TTS.on) ttsStop();   // 스킬 · 커리어 태그 3줄 + 더 보기
 }
 
@@ -4455,7 +4491,16 @@ const PK_CORE_IC = [   // 핵심 요약 세 칸 제목 앞 아이콘(사용자 �
   ic('<path d="m12 21-.1001-.1501c-.6946-1.0419-1.0419-1.5629-1.5008-1.9401a4 4 0 0 0-1.3775-.7372C8.4533 18 7.8271 18 6.5748 18H5.2c-1.1201 0-1.6802 0-2.108-.218a2 2 0 0 1-.874-.874C2 16.4802 2 15.9201 2 14.8V6.2c0-1.1201 0-1.6802.218-2.108a2 2 0 0 1 .874-.874C3.5198 3 4.08 3 5.2 3h.4c2.2402 0 3.3603 0 4.216.436a4 4 0 0 1 1.748 1.748C12 6.0397 12 7.1598 12 9.4M12 21V9.4M12 21l.1001-.1501c.6946-1.0419 1.0419-1.5629 1.5008-1.9401a4 4 0 0 1 1.3775-.7372C15.5467 18 16.1729 18 17.4252 18H18.8c1.1201 0 1.6802 0 2.108-.218a2 2 0 0 0 .874-.874C22 16.4802 22 15.9201 22 14.8V6.2c0-1.1201 0-1.6802-.218-2.108a2 2 0 0 0-.874-.874C20.4802 3 19.9201 3 18.8 3h-.4c-2.2402 0-3.3603 0-4.216.436a4 4 0 0 0-1.748 1.748C12 6.0397 12 7.1598 12 9.4"/>', 16).replace('<svg', '<svg style="color:var(--color-blue-600)"'),
   ic('<path d="M12 15.5H7.5c-1.3956 0-2.0933 0-2.6611.1722a4 4 0 0 0-2.6667 2.6667C2 18.9067 2 19.6044 2 21m14-3 2 2 4-4m-7.5-8.5c0 2.4853-2.0147 4.5-4.5 4.5S5.5 9.9853 5.5 7.5 7.5147 3 10 3s4.5 2.0147 4.5 4.5"/>', 16).replace('<svg', '<svg style="color:var(--color-green-700)"'),
   ic('<path d="M4.5 22v-5m0-10V2M2 4.5h5m-5 15h5M13 3l-1.7342 4.5089c-.282.7332-.423 1.0998-.6423 1.4082a3 3 0 0 1-.7064.7064c-.3084.2193-.675.3603-1.4082.6423L4 12l4.5089 1.7342c.7332.282 1.0998.423 1.4082.6423.2733.1943.5121.4331.7064.7064.2193.3084.3603.675.6423 1.4082L13 21l1.7342-4.5089c.282-.7332.423-1.0998.6423-1.4082a3 3 0 0 1 .7064-.7064c.3084-.2193.675-.3603 1.4082-.6423L22 12l-4.5089-1.7342c-.7332-.282-1.0998-.423-1.4082-.6423a3 3 0 0 1-.7064-.7064c-.2193-.3084-.3603-.675-.6423-1.4082z"/>', 16).replace('<svg', '<svg style="color:var(--color-orange-700)"')];
-const pkCore = c => `<div class="pk-s"><div class="lbl">핵심 요약</div><div class="pk-core">${[['이런 것들을 배울 수 있어요', `${c.cat3 || c.cat2} 업무에서 바로 쓰는 기본기와 순서`], ['이런 분들에게 추천해요', `${c.cat2} 업무를 처음 맡았거나 다시 정리하고 싶은 분`], ['이런 점이 특별해요', '짧은 개념 설명 뒤 실제 업무 장면으로 바로 적용해 봐요']].map(([t, d], i) => `<div><b>${PK_CORE_IC[i]}${t}</b><p>${esc(d)}</p></div>`).join('')}</div></div>`;
+/* 핵심 요약 이미지 예시 1건(Figma 「핵심 요약 새 시안 · 이미지 포함」 2026-12-20, 가이드 4068:76921): 이미지는 카드 폭을 가득 채우고, 가로 이미지는 비율대로 전부 · 세로 이미지는 회색 박스(크게 보기 360 / 정보 패널 모바일 240) 안에 contain. 사진은 Figma 예시 그대로(자리표시) */
+const PK_CORE_EX = { cd: 'HLSP34860', learn: ['기후위기와 불평등이 맞물린 구조를 이해하고 그린뉴딜의 핵심 개념을 정리해요', '탄소중립·재생에너지·일자리 전환 등 주요 정책을 사례로 살펴봐요', '경제·사회 이슈를 업무와 연결해 해석하는 관점을 익혀요'], rec: ['기후·에너지 이슈를 업무에 연결하고 싶은 기획·경영지원 담당자', '정책 변화가 산업에 미치는 영향을 알고 싶은 실무자', '지속가능경영(ESG) 흐름을 한 번에 정리하고 싶은 분'],
+  sp: [['핵심 개념부터 정책까지 한 번에', '기후위기와 불평등이 왜 함께 풀려야 하는지, 그린뉴딜이 제안하는 방향을 도표와 사례로 쉽게 풀어드려요.', 'img/core/ex-wide.webp', 'w'], ['현장에서 바로 쓰는 사례 중심 구성', '국내외 사례를 짧은 영상으로 정리해, 필요한 주제부터 골라 학습하고 나만의 관점을 만들어 갈 수 있어요.', 'img/core/ex-tall.webp', 't'], ['교재와 함께 보는 학습 흐름', '교재(도서)와 함께 보면 개념 정리부터 적용까지 단계별로 이어서 학습할 수 있어요.']] };
+const pkCoreEx = () => { const X = PK_CORE_EX, ul = a => `<ul>${a.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
+  return `<div class="pk-s"><div class="lbl">핵심 요약</div><div class="pk-core">
+    <div><b>${PK_CORE_IC[0]}이런 것들을 배울 수 있어요</b>${ul(X.learn)}</div>
+    <div><b>${PK_CORE_IC[1]}이런 분들에게 추천해요</b>${ul(X.rec)}</div>
+    <div><b>${PK_CORE_IC[2]}이런 점이 특별해요</b><div class="pk-core-sp">${X.sp.map(([h, d, src, r], i) => `<div><p><strong>${i + 1}.&nbsp; ${esc(h)}</strong></p><p>${esc(d)}</p>${src ? `<span class="pk-cimg ${r}"><img src="${src}" alt="" loading="lazy"></span>` : ''}</div>`).join('')}</div></div>
+  </div></div>`; };
+const pkCore = (c, cd) => cd && cd === PK_CORE_EX.cd ? pkCoreEx() : `<div class="pk-s"><div class="lbl">핵심 요약</div><div class="pk-core">${[['이런 것들을 배울 수 있어요', `${c.cat3 || c.cat2} 업무에서 바로 쓰는 기본기와 순서`], ['이런 분들에게 추천해요', `${c.cat2} 업무를 처음 맡았거나 다시 정리하고 싶은 분`], ['이런 점이 특별해요', '짧은 개념 설명 뒤 실제 업무 장면으로 바로 적용해 봐요']].map(([t, d], i) => `<div><b>${PK_CORE_IC[i]}${t}</b><p>${esc(d)}</p></div>`).join('')}</div></div>`;
 const pkTeacher = (nm, org, lab = '강사 정보', intro = '', car = '') => { const p = personOf(nm); return `<div class="pk-s"><div class="lbl">${lab}</div><div class="prof pk-prof">${p ? `<img class="av" src="img/people/${p[0]}.jpg" alt="${esc(nm)} 사진">` : `<span class="av">${esc(nm)[0]}</span>`}<div><b>${esc(nm)}</b>${org ? `<small>${esc(org)}</small>` : ''}</div></div>${intro ? `<p class="pk-txt pk-tintro">${esc(intro)}</p>` : ''}${car}</div>`; };
 /* 강사 소개 글(정책서 콘텐츠 상세 §2-3 '저서 · 소개 — 없으면 감춤', 2026-12-06 사용자 지정): 일부 콘텐츠만 소개 글이 있는 예시. 실제 인물 이력은 지어내지 않고 분야 · 강의 방식만 */
 const hasIntro = cd => hash(cd + '강사소개') % 3 === 0;
@@ -4777,7 +4822,7 @@ function peekContent(cd) {
       <div class="pk-price">${priceEl}</div>${endNote}
       ${inc.length ? `<button type="button" class="pk-inc" data-pkinc>${TYPE_IC.시리즈}이 콘텐츠가 포함된 과정 ${inc.length}개 ${I.right}</button>` : ''}
       <div class="pk-s"><div class="lbl">콘텐츠 소개</div><p class="pk-txt">${esc(c.cat3 || c.cat2)} 업무에서 바로 쓰는 방법을 ${f.mins}분 안에 짚어 주는 영상이에요. 핵심 개념을 먼저 정리하고, 실제 업무 장면에 적용하는 순서로 이어져요.</p></div>
-      ${pkSkills(f)}${pkCore(c)}${pkT(cd, c)}${pkEpSeries(cd, use)}
+      ${pkSkills(f)}${pkCore(c, cd)}${pkT(cd, c)}${pkEpSeries(cd, use)}
       ${inc.length ? `<div class="pk-s" id="pkInc"><div class="lbl">이 콘텐츠가 포함된 과정 <small>${inc.length}</small></div>${inc.map((x, i) => { const xp = info(x.cd).pr, pr = xp.t === 'free' ? '무료' : xp.t === 'mem' ? '멤버십 전용' : xp.off ? `<em>${xp.off}%</em>${won(xp.now)}<s>${won(xp.was)}</s>` : won(xp.now); return `<button class="pk-mini" data-peek="c/${x.cd}"${i >= FB_N ? ' hidden' : ''}>${thumb(x)}<span><b>${esc(x.title || x.name || course(x.cd).title)}</b><small class="inc-pr">${pr}</small></span></button>`; }).join('')}${pkMore(inc.length)}</div>` : ''}
       ${pkComments(cd)}${pkRecs(c, f, cd)}
       <div class="pk-act">${pkHeart(cd)}${pkShare}<button class="btn ink" ${ctaAttr}>${cta}</button></div>`; }
@@ -4790,7 +4835,7 @@ function peekContent(cd) {
     ${f.showRate ? `<p class="pk-meta"><span class="pk-rt">${rvStarH()}${f.rate}</span>리뷰 ${f.revN}개</p>` : ''}
     <div class="pk-price">${priceEl}</div>${endNote}
     <div class="pk-s"><div class="lbl">과정 소개</div><p class="pk-txt">「${esc(c.title)}」은(는) ${esc(c.cat3 || c.cat2)} 영역에서 자주 부딪히는 문제를 단계별로 풀어 보는 과정이에요. 개념을 짧게 익히고, 실제 업무 장면에 대입해 보는 실습으로 이어져요.</p></div>
-    ${pkSkills(f)}${pkCore(c)}
+    ${pkSkills(f)}${pkCore(c, cd)}
     <div class="pk-s"><div class="lbl lbl-r">커리큘럼<button type="button" class="pk-all" data-curall>전체 펼침</button></div><p class="pk-cur-sum">${cc.tp.length > 1 ? `${cc.tp.length}개 주제<i></i>` : ''}${curN}개 콘텐츠<i></i>${durK(cc.T)}<i></i>온라인${prog ? `<i></i><b class="num">${curDone} / ${curN}</b> 완료` : ''}</p>
       ${ccHtml(cc, use, curDone)}</div>
     ${pkT(cd, c)}
@@ -4991,6 +5036,50 @@ function peekBody(key) {
   const [t, ...r] = key.split('/'), a = decodeURIComponent(r.join('/'));
   return t === 'c' ? peekContent(a) : t === 'skills' ? peekSkill(a) : t === 'careers' ? peekCareer(a) : '';
 }
+/* 2026-12-21(11번 · 22번 정보 패널): 정보 패널에도 같은 구역 탭 — 패널 머리 아래에 붙는 탭 줄. 구역을 .pk-s 라벨로 가려 소개 · 강사 정보 · 시리즈 · 포함 과정 · 댓글(리뷰) · 추천으로 묶음 */
+function pkTabs(pk) {
+  const pb = pk.querySelector('.pk-b'); if (!pb || pb.querySelector(':scope > .ar-body, :scope > .cnv')) return;   // 아티클 · 카드뉴스는 패널에서도 탭 줄 없음(크게 보기와 같음)
+  const secs = [...pb.querySelectorAll(':scope > .pk-s')], seen = new Set(), tabs = [];
+  const add = (k, label, el) => { if (!el || seen.has(k)) return; seen.add(k); el.dataset.pktab = k; tabs.push([k, label, el]); };
+  secs.forEach(el => {
+    const lb = ((el.querySelector(':scope > .lbl') || {}).textContent || '').trim();
+    if (el.id === 'pkCmt') { const w = /^리뷰/.test(lb) ? '리뷰' : '댓글', m = ((el.querySelector('.lbl small, .lbl .num') || {}).textContent || '').match(/(\d+)\s*개?\s*$/); add('cmt', m ? `${w} ${m[1]}` : w, el); }
+    else if (el.id === 'pkInc') add('inc', '포함 과정', el);
+    else if (el.hasAttribute('data-recs')) add('rec', '추천', el);
+    else if (/소개$/.test(lb)) add('intro', '소개', el);
+    else if (/^강사 정보/.test(lb)) add('tch', '강사 정보', el);
+    else if (/^시리즈( 콘텐츠)?(\s|$)/.test(lb)) add('ser', '시리즈', el);
+  });
+  if (tabs.length < 2) return;
+  tabs.sort((a, b) => a[2].compareDocumentPosition(b[2]) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);   // 탭 순서 = 화면에 실제로 놓인 순서(시리즈는 강사 정보 앞)
+  const bar = document.createElement('nav'); bar.className = 'pk-tabs'; bar.setAttribute('aria-label', '정보 구역'); pk.classList.add('has-pktabs');
+  bar.innerHTML = `<div class="pills ut" role="tablist">${tabs.map(([k, t], i) => `<button type="button" role="tab" class="pill${i ? '' : ' on'}" data-pktab-go="${k}" aria-selected="${i ? 'false' : 'true'}">${esc(t)}</button>`).join('')}</div>`;
+  secs.find(el => el.dataset.pktab).before(bar);
+  // 모바일(~767): 같은 탭을 머리 줄 갤럭시 · 닫기 버튼 사이 플로팅 알약(.pk-htabs)으로도 둠 — 본문 탭 줄은 CSS로 숨김, 가로 스크롤
+  const hd = pk.querySelector('.pk-h'), hb = document.createElement('nav'); hb.className = 'pk-htabs'; hb.setAttribute('aria-label', '정보 구역');
+  hb.innerHTML = `<div class="pills ut" role="tablist">${tabs.map(([k, t], i) => `<button type="button" role="tab" class="pill${i ? '' : ' on'}" data-pktab-go="${k}" aria-selected="${i ? 'false' : 'true'}">${esc(t)}</button>`).join('')}</div>`;
+  if (hd) { const sp = hd.querySelector('.sp'); hd.insertBefore(hb, sp ? sp.nextSibling : null); hd.classList.add('has-htabs'); }
+  const mob = () => matchMedia('(max-width:767px)').matches;
+  const fit = () => {   // 좌우 = 패널 안쪽 여백만큼 넓혀 가로 끝까지 · 머리가 내용 위에 떠 있는 모바일 = 머리 아래에서, 그 밖 = 맨 위에 붙임
+    const cs = getComputedStyle(pb), pl = parseFloat(cs.paddingLeft) || 0, h = pk.querySelector('.pk-h'), hs = h && getComputedStyle(h), over = hs && hs.position === 'absolute' && parseFloat(hs.top) >= 0;
+    bar.style.marginInline = -pl + 'px'; bar.style.paddingInline = pl + 'px'; bar.style.setProperty('--pkpl', pl + 'px'); bar.style.top = over ? '0px' : -(parseFloat(cs.paddingTop) || 0) + 'px'; bar.style.setProperty('--pkpad', over ? (parseFloat(cs.paddingTop) || 0) + 'px' : '0px');   // 떠 있는 머리 버튼 줄 = 붙으면 그 위 띠도 패널 색으로 덮음
+  };
+  const go = e => { const b = e.target.closest('[data-pktab-go]'); if (!b) return; const el = pb.querySelector(`[data-pktab="${b.dataset.pktabGo}"]`); if (!el) return; fit();
+    const off = mob() && hd ? hd.getBoundingClientRect().bottom - pb.getBoundingClientRect().top + 8 : bar.getBoundingClientRect().height + (parseFloat(bar.style.top) < 0 ? 0 : parseFloat(getComputedStyle(pb).paddingTop) || 0) + 8;
+    pb.scrollTo({ top: pb.scrollTop + el.getBoundingClientRect().top - pb.getBoundingClientRect().top - off, behavior: 'smooth' }); };
+  bar.addEventListener('click', go); hb.addEventListener('click', go);
+  const sync = () => {
+    if (!bar.isConnected) return; fit();
+    bar.classList.toggle('stuck', pb.scrollTop > 0 && bar.getBoundingClientRect().top - pb.getBoundingClientRect().top <= (parseFloat(bar.style.getPropertyValue('--pkpad')) || 0) + .5);   // 탭 줄이 패널 맨 위에 실제로 닿았을 때만(스크롤만 했다고 붙은 게 아님)
+    const line = (mob() && hd ? Math.max(hd.getBoundingClientRect().bottom, bar.getBoundingClientRect().bottom) : bar.getBoundingClientRect().bottom) + 24; let cur = tabs[0][0];
+    tabs.forEach(([k]) => { const el = pb.querySelector(`[data-pktab="${k}"]`); if (el && el.getBoundingClientRect().top <= line) cur = k; });
+    if (pb.scrollTop + pb.clientHeight >= pb.scrollHeight - 2 && pb.scrollTop > 0) cur = tabs[tabs.length - 1][0];
+    if (hd) hd.classList.toggle('show-htabs', mob() && bar.getBoundingClientRect().bottom <= hd.getBoundingClientRect().bottom);   // 본문 탭 줄이 머리 줄 밑으로 가려지면 플로팅 알약 표시
+    [bar, hb].forEach(n => n.querySelectorAll('[data-pktab-go]').forEach(b => { const on = b.dataset.pktabGo === cur; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }));
+    const hon = hb.querySelector('.pill.on'); if (hon && mob()) { const sc = hb.firstElementChild; sc.scrollTo({ left: hon.offsetLeft - (sc.clientWidth - hon.offsetWidth) / 2, behavior: 'smooth' }); }   // 지금 탭이 알약 가운데로
+  };
+  pb.addEventListener('scroll', sync, { passive: true }); sync();
+}
 function peekDraw() {
   const { sec, keys, i, key } = PK, pk = sec.querySelector(':scope > .peek');
   const inGx = sec.id === 'pkDock' && current[0] === 'galaxy', gxw = inGx && S.gxFrom ? gxwFromLabel(S.gxFrom.hash) : '';   // 2026-12-15: 갤럭시에 올린 패널 = 「스킬갤럭시에서 보기」 자리에 「보던 화면으로」(정보 패널에서 들어왔을 때만)
@@ -5001,6 +5090,7 @@ function peekDraw() {
   if (inGx) pk.insertAdjacentHTML('afterbegin', '<button type="button" class="pk-grip" aria-label="정보 패널 위치 바꾸기" title="맨 아래 · 중간 · 맨 위"><span></span></button>');   // 2026-12-15: 모바일 갤럭시 아래 시트 손잡이(모바일에서만 보임 — gxShDrag)
   pk.scrollTop = 0;
   const pb = pk.querySelector('.pk-b'); if (pb) pb.onscroll = () => pk.classList.toggle('scrolled', pb.scrollTop > 4);
+  if (key.startsWith('c/') && !pmOf(key.slice(2))) pkTabs(pk);   // 11번 · 22번: 콘텐츠 정보 패널 구역 탭(프리미엄 · 아티클 · 카드뉴스는 구역이 없어 건너뜀)
   tagClamp(pk); vsrScroll(pk); if (TTS.on) ttsStop();   // 2026-12-07: 모바일 정보 패널 = 화면 전체(아래로 끌어 닫기 · 끌어 키우기 없음 — pkSwipe 뺌)   // 스킬 · 커리어 태그 3줄 + 더 보기
   sec.querySelectorAll(':is(.card,.pv).on').forEach(c => c.classList.remove('on'));
   const cur = i >= 0 ? sec.querySelector(`.sec-main :is(.card,.pv)[data-go="${CSS.escape(keys[i])}"]`) : null;
@@ -7077,7 +7167,7 @@ const DN = [
     ['정보 패널 · 시리즈', '#contents', ...dnC('gen', '시리즈')], ['정보 패널 · 시리즈(6편 이상 · 목록 스크롤)', '#contents', ...dnC('gen', '시리즈', cd => srEps(cd).length >= 6)], ['정보 패널 · 시리즈(스킬 3줄 넘음 · 더보기)', '#contents', ...dnC('gen', '시리즈', (() => { let mx; return cd => srSks(cd).length >= (mx = mx || Math.max(...ALL.filter(x => info(x.cd).type === '시리즈').map(x => srSks(x.cd).length))); })())],   // 2026-12-08(사용자 지정): 스킬이 3줄을 넘어 「+N개 더보기」가 나오는 시리즈를 바로 보게 — 스킬이 가장 많은 시리즈
     ['정보 패널 · 아티클 · 잠금(무료체험 전)', '#contents', ...dnC('gen', '아티클', notFree, null, () => !trialDone())], ['정보 패널 · 아티클 · 잠금(무료체험 사용함)', '#contents', ...dnC('gen', '아티클', notFree, () => { S.mb.trUsed = true; }, () => trialDone())], ['정보 패널 · 카드뉴스 · 잠금(무료체험 전)', '#contents', ...dnC('gen', '카드뉴스', notFree, null, () => !trialDone())], ['정보 패널 · 카드뉴스 · 잠금(무료체험 사용함)', '#contents', ...dnC('gen', '카드뉴스', notFree, () => { S.mb.trUsed = true; }, () => trialDone())],
     ['정보 패널 · 프리미엄 · 모집 중(구매하기)', '#premium', ...dnP('gen', 'HLAP20396')], ['정보 패널 · 프리미엄 · 마감 임박', '#premium', ...dnP('gen', 'HLSP87152')], ['정보 패널 · 프리미엄 · 온·오프(오프라인 차시)', '#premium', ...dnP('gen', 'HLAP01992')], ['정보 패널 · 프리미엄 · 모집 예정', '#premium', ...dnP('gen', 'HLAP20396', 'pre')], ['정보 패널 · 프리미엄 · 모집 마감', '#premium', ...dnP('gen', 'HLAP20396', 'closed')], ['정보 패널 · 프리미엄 · 정원 마감', '#premium', ...dnP('gen', 'HLSP82939')], ['정보 패널 · 프리미엄 · 신청 완료(개강 대기)', '#premium', ...dnP('gen', 'HLAP20396', null, 'wait')], ['정보 패널 · 프리미엄 · 개강 후(학습하기)', '#premium', ...dnP('gen', 'HLAP20396', null, 'learn')],
-    ['크게 보기 · 과정', '#c/HLSP91107', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === 'HLSP91107'], ['크게 보기 · 과정 · 강사 5명', `#c/${T5_CD}`, () => { dnA('gen'); S.tchOpen = null; }, null, () => dnT('gen') && current[0] === 'c' && current[1] === T5_CD], ['크게 보기 · 프리미엄', '#c/HLAP01992', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === 'HLAP01992'],
+    ['크게 보기 · 과정', '#c/HLSP91107', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === 'HLSP91107'], ['크게 보기 · 과정 · 핵심 요약 이미지', `#c/${PK_CORE_EX.cd}`, () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === PK_CORE_EX.cd], ['정보 패널 · 과정 · 핵심 요약 이미지', '#contents', ...dnC('gen', '과정', cd => cd === PK_CORE_EX.cd)], ['크게 보기 · 과정 · 강사 5명', `#c/${T5_CD}`, () => { dnA('gen'); S.tchOpen = null; }, null, () => dnT('gen') && current[0] === 'c' && current[1] === T5_CD], ['크게 보기 · 프리미엄', '#c/HLAP01992', () => dnA('gen'), null, () => dnT('gen') && current[0] === 'c' && current[1] === 'HLAP01992'],
     ...['아티클', '카드뉴스'].flatMap(ty => [false, true].map(u => [`크게 보기 · ${ty} · 잠금(무료체험 ${u ? '사용함' : '전'})`, `#c/${dnLkCd(ty)}`, () => { dnA('gen'); if (u) S.mb.trUsed = true; if (ty === '카드뉴스') S.cnLk = true; }, null, () => dnT('gen') && current[0] === 'c' && info(current[1]).type === ty && trialDone() === u]))]],   // 2026-12-09(사용자 지정): 아티클 · 카드뉴스 크게 보기 잠금(무료체험 전 = [무료체험 시작하기] · 사용함 = [멤버십 가입하기])
   ['콘텐츠 · 멤버십 회원', [['콘텐츠 목록', '#contents', () => dnA('mem'), null, () => dnT('mem') && current[0] === 'contents' && !S.flt.lk && !document.querySelector('.sec.peeking')],
     ['정보 패널 · 영상(본편 재생)', '#contents', ...dnC('mem', '영상', isMem)], ['정보 패널 · 영상 · 학습 완료', '#contents', ...dnC('mem', '영상', isMem, cd => S.done.add(cd), isDone)], ['정보 패널 · 영상 · 강사 소개 있음', '#contents', ...dnC('mem', '영상', cd => hasIntro(cd))], ['정보 패널 · 영상 · 시리즈 회차(지금 보는 편)', '#contents', ...dnC('mem', '영상', cd => { const v = epSeries(cd); return !!v && v.pos >= 2; })], ['정보 패널 · 영상 · 포함 과정 6개 이상(더보기)', '#contents', ...dnC('mem', '영상', cd => incOf(cd).length >= 6, null, () => !!document.querySelector('#pkInc [data-pkmore]'))],

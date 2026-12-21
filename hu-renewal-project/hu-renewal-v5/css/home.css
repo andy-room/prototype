@@ -857,7 +857,7 @@ html:not([data-ac]) .nn-b b{color:var(--cd41e33)}
 .peeking .peek{overflow:hidden}
 .peek .pk-h{flex:none}
 .peek .pk-b{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding-bottom:var(--spacing-8)}
-.pk-act{position:static;margin:0;padding:var(--spacing-6) var(--spacing-10) var(--spacing-8);border-top:var(--border-1) solid var(--line);background:var(--nf6f6f7);flex:none}
+.pk-act{position:static;margin:0;padding:var(--spacing-6) var(--spacing-10) var(--spacing-8);border-top:var(--border-1) solid var(--line-board,#EEEFF1);background:var(--nf6f6f7);flex:none}   /* 학습하기 위 선 = 구역 구분선 색(2026-12-21 사용자 지정) */
 .pk-b .pk-act{display:none}
 .pk-foot{flex:none}
 .dt-tools{float:right;margin-top:calc(var(--spacing-2) * -1)}
@@ -4393,7 +4393,7 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .cnv-a:disabled{opacity:.35;cursor:default}
 .cnv-n{position:absolute;right:10px;bottom:10px;z-index:2;height:22px;padding:0 var(--spacing-4);border-radius:var(--radius-xs);background:rgba(17,17,20,.72);color:var(--static-white);font-size:var(--text-12);font-weight:700;line-height:22px;font-family:var(--font-default);letter-spacing:var(--tracking-tight)}
 /* 영상 플레이어(멤버십 = 본편 · 아니면 미리보기 1분) */
-.pk-media.vp{position:relative}
+.pk-media.vp{position:relative;z-index:0;display:block;inset:auto;padding:0;gap:0;background:none}   /* 같은 이름의 전체화면 해상도 미리보기(.vp) 여백 24 · 회색 바탕이 영상 플레이어 상자에 섞여 썸네일이 안쪽에 떠 보였음 */   /* 전체화면 .vp(z190)가 패널 위 닫기·갤럭시 버튼(z3)을 덮던 것 */
 .vp-play{position:absolute;left:50%;top:50%;z-index:2;width:56px;height:56px;margin:calc(var(--spacing-12) * -1) 0 0 calc(var(--spacing-12) * -1);border-radius:50%;background:rgba(17,17,20,.6);color:var(--static-white);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .vp-play svg{width:24px;height:24px;margin-left:var(--spacing-1);fill:currentColor;stroke:none}
 .vp-tag{position:absolute;right:8px;bottom:8px;z-index:2;height:22px;padding:0 var(--spacing-4);border-radius:var(--radius-xs);background:rgba(17,17,20,.72);color:var(--static-white);font-size:var(--text-12);font-weight:700;line-height:22px;letter-spacing:var(--tracking-tight)}
@@ -4434,7 +4434,7 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .pk-all svg{width:12px;height:12px}
 .h2-r{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-4)}
 /* 핵심 요약 카드 제목 = 정책서 문구 그대로 */
-.pk-core b{font-size:var(--text-14);letter-spacing:var(--tracking-tight)}
+.pk-core b{font-size:var(--text-16);letter-spacing:var(--tracking-tight)}   /* 시안: 핵심 요약 카드 제목 = 정보 패널 16 굵게(세 칸 공통) */
 /* 커리큘럼 = 장마다 상자(펼치면 콘텐츠 줄) + 위 요약 · 전체 펼침 */
 .pk-cur-sum{display:flex;align-items:center;gap:var(--spacing-3);margin:calc(var(--spacing-2) * -1) 0 var(--spacing-4);font-size:var(--text-14);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
 .pk-cur-sum i{width:3px;height:3px;border-radius:50%;background:var(--typography-black-25,#C5C6CA)}
@@ -4647,7 +4647,8 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .dtp .pk-txt{font-size:var(--text-16);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}
 .dtp .pk-core{gap:var(--spacing-6)}
 .dtp .pk-core>div{padding:var(--spacing-8) var(--spacing-10)}
-.dtp .pk-core b,.dtp .pk-core p{font-size:var(--text-16);letter-spacing:var(--tracking-tight)}
+.dtp .pk-core b{font-size:var(--text-18);letter-spacing:var(--tracking-tight)}   /* 시안: 크게 보기(웹·태블릿) 카드 제목 18 굵게(세 칸 공통) */
+.dtp .pk-core p{font-size:var(--text-16);letter-spacing:var(--tracking-tight)}
 .dtp .pk-core p{margin-top:var(--spacing-3);line-height:var(--lh-body)}
 .dtp .pk-tags{gap:var(--spacing-4)}
 .dtp .pk-tags .sk-tag{height:40px;padding:0 var(--spacing-6) 0 var(--spacing-4);gap:var(--spacing-3);border-radius:var(--radius-sm);font-size:var(--text-16);letter-spacing:var(--tracking-tight)}
@@ -4748,7 +4749,7 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 /* 핵심 요약 제목 앞 아이콘(사용자 지정 2026-12-05) — 스킬 태그 아이콘과 같은 선 아이콘, 키 컬러 */
 .pk-core b{display:flex;align-items:center;gap:var(--spacing-3)}
 .pk-core b svg{flex:none;width:16px;height:16px}
-.dtp .pk-core b svg{width:20px;height:20px}
+.dtp .pk-core b svg{width:16px;height:16px}   /* 시안: 크게 보기도 아이콘 16 */
 /* 커리큘럼 콘텐츠 줄(2026-12-05): 왼쪽 유형 아이콘 · 이름 · (학습 중) '이어서 학습하기' 칩 · 오른쪽 묶음(미리보기 · 완료 · 자물쇠 · 시간) */
 .pk-ch li .cur-r{display:flex;align-items:center;gap:var(--spacing-4);margin-left:auto;flex:none}
 .pk-ch li>span:nth-child(2){flex:0 1 auto}
@@ -7913,3 +7914,66 @@ body.vp-on .toast{z-index:195}
 .vp-fr{width:var(--vpw);height:var(--vph);transform:scale(var(--vps));transform-origin:0 0}
 .vp-if{display:block;width:100%;height:100%;border:0;background:var(--bg-surface)}
 @media (max-width:767px){ .dn-vp{display:none} }   /* 모바일 창에서는 미리보기 버튼 없음 */
+
+/* 2026-12-21(11번 상단 고정탭 · Figma 「크게 보기 스크롤 전/후」 시안): 헤드 카드 아래 밑줄 탭(.pills.ut) — 글자 16 · 선택 검정 100% 굵게 · 나머지 검정 60% · 탭 간격 24 · 아래 옅은 구분선.
+   스크롤하면 구분선이 사라지고 화면 위(위쪽 바 바로 아래)에 가로 전체 흰색 72% + 배경 흐림 18 막대(높이 48 · 모서리 · 그림자 없음)로 붙는다. 가로 끝은 JS가 --bl · --br로 맞춤 */
+.dtp-tabs{position:sticky;top:0;z-index:20;margin:var(--spacing-20) 0 0;padding:1px 0 0;height:48px;box-sizing:border-box;border-bottom:var(--border-1) solid var(--line)}
+.dtp-tabs::before{content:"";position:absolute;z-index:-1;top:0;bottom:calc(var(--border-1) * -1);left:calc(var(--bl,0px) * -1);right:calc(var(--br,0px) * -1);background-color:transparent;transition:background-color .25s,-webkit-backdrop-filter .25s,backdrop-filter .25s;pointer-events:none}
+.dtp-tabs.stuck{border-bottom-color:transparent}
+.dtp-tabs.stuck::before{background-color:rgba(247,247,248,.72);background-color:color-mix(in srgb,var(--bg-page) 72%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.dtp-tabs .pills.ut{gap:var(--spacing-12)}
+.dtp-tabs .pills.ut>.pill.pill{height:46px;color:var(--typography-black-60)}
+.dtp-tabs .pills.ut>.pill.pill:hover,.dtp-tabs .pills.ut>.pill.pill.on{color:var(--ink)}
+.dtp>.dtp-tabs+.dtp-box,.dtp>.dtp-tabs+.dtp-recs{margin-top:0;border-top:0}
+@media (max-width:767px){ .dtp-tabs{top:var(--top);transition:top .25s} body.top-hide .dtp-tabs{top:0} }
+
+/* 2026-12-21(22번 정보 패널 탭 · Figma 「탭이 있다면」 시안): 패널 머리 아래에 붙는 탭 줄 — 탭 모양 = 크게 보기 탭과 같음, 아래 구분선.
+   붙으면(.stuck) 유튜브처럼 반투명 + 흐림. 흐림은 ::before 한 겹에만 줌(막대 본체와 겹쳐 쓰면 바깥 띠가 안 흐려짐) — 모바일 머리 버튼 줄(--pkpad)까지 같은 한 장으로 덮음 */
+.pk-tabs{position:sticky;top:0;z-index:2;margin-top:var(--spacing-12);height:48px;box-sizing:border-box;padding-top:1px;background:transparent}   /* 아래 구분선 = ::after(좌우 안쪽 여백만큼 들여, 아래 구역 구분선과 같은 위치 · 같은 색) */
+.pk-tabs::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;bottom:0;background:var(--nf6f6f7);pointer-events:none}   /* 평소 = 탭 줄 자리만(위 본문을 덮지 않음) */
+.pk-tabs.stuck::before{top:calc(var(--pkpad,0px) * -1);background:var(--nf6f6f7)}   /* 붙었을 때 = 위쪽 헤더 바와 같은 불투명 회색(반투명 번짐 없음) */
+.pk-tabs .pills.ut{gap:var(--spacing-12)}
+.pk-tabs .pills.ut>.pill.pill{height:46px;color:var(--typography-black-60)}
+.pk-tabs .pills.ut>.pill.pill:hover,.pk-tabs .pills.ut>.pill.pill.on{color:var(--ink)}
+.pk-b>.pk-tabs+.pk-s{margin-top:0;border-top:0}
+.pk-tabs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--border-1);background:var(--line-board,#EEEFF1);pointer-events:none}
+.peek.has-pktabs.scrolled .pk-h{border-bottom-color:transparent}   /* 탭 줄이 있으면 스크롤 후 헤더 아래 선도 뺀다(헤더 · 붙은 탭 = 한 덩어리 회색) */
+
+/* 핵심 요약 이미지 예시(시안 2026-12-20): 목록 · 번호 항목 · 이미지(가로 = 비율대로 전부 / 세로 = 회색 박스 안에 contain) */
+.pk-core ul{margin:var(--spacing-2) 0 0;padding-left:21px;list-style:disc;font-size:var(--text-14);line-height:var(--lh-body);color:var(--typography-black-80);letter-spacing:var(--tracking-tight)}
+.dtp .pk-core ul{font-size:var(--text-16)}
+.pk-core-sp{display:grid;gap:var(--spacing-6);margin-top:var(--spacing-2)}
+.pk-core-sp>div{display:grid;gap:0;padding-left:6px}   /* 번호 시작선 = 위 불렛 점 위치 */
+.pk-core-sp>div>p:nth-child(2){padding-left:15px}
+.pk-core-sp>div>.pk-cimg{margin-left:15px}   /* 설명 · 이미지 시작선 = 위 불렛 글자 시작선(점 6 + 15 = ul padding-left 21px) */
+.pk-core .pk-core-sp p,.dtp .pk-core .pk-core-sp p{margin:0;font-size:var(--text-14);line-height:var(--lh-body);color:var(--typography-black-80);letter-spacing:var(--tracking-tight)}
+.dtp .pk-core .pk-core-sp p{font-size:var(--text-16)}
+.pk-core-sp strong{font-weight:var(--font-bold)}
+.pk-cimg{display:flex;align-items:center;justify-content:center;margin:var(--spacing-4) 0 0;border-radius:var(--radius-sm);overflow:hidden}
+.pk-cimg img{display:block;max-width:100%}
+.pk-cimg.w img{width:100%;height:auto;border-radius:var(--radius-sm)}
+.pk-cimg.t{height:240px;background:var(--bg-page)}
+.pk-cimg.t img{height:100%;width:auto;object-fit:contain}
+.dtp .pk-cimg.t{height:360px;background:var(--static-white,#fff)}   /* 시안: 크게 보기 세로 이미지 박스 = 흰색(정보 패널은 옅은 회색) */
+@media (max-width:767px){ .dtp .pk-cimg.t{height:240px} }
+
+/* 2026-12-21(팀장님 구두 「모바일 상단이 벙벙 — 콘텐츠 플로팅처럼 갤럭시 · 닫기 버튼 사이에 탭을 넣고 스크롤로 조정」): 모바일(~767) 정보 패널 = 탭을 머리 줄 갤럭시 · 닫기 사이 플로팅 유리 알약(.pk-htabs, 높이 44 = 양옆 버튼 · 목록 .tcat 알약과 같은 모양)으로, 가로 스크롤.
+   본문 탭 줄(.pk-tabs)은 기존처럼 보이다가 스크롤로 가려지면 이 알약이 나타남(.show-htabs) */
+.pk-htabs{display:none}
+@media (max-width:767px){
+  .peek .pk-h.has-htabs>.sp{display:none}
+  .peek.has-pktabs .pk-tabs{position:relative;top:auto!important}   /* 본문 탭 줄 = 기존처럼 붙어 있다가 스크롤로 올라가 사라지면 → 머리 줄 알약이 나타남 */
+  .peek .pk-h.has-htabs{gap:var(--spacing-4)}
+  .peek .pk-h .pk-htabs{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity .2s,transform .25s cubic-bezier(.22,.9,.25,1),visibility .2s}
+  .peek .pk-h.show-htabs .pk-htabs{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+  .peek .pk-h .pk-htabs{display:block;flex:1 1 0;min-width:0;height:44px;box-sizing:border-box;border-radius:var(--radius-full);overflow:hidden;
+    background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.5),0 0 0 .5px rgba(0,0,0,.06),var(--shadow-lg)}
+  .peek .pk-h .pk-htabs>.pills{display:flex;align-items:center;gap:0;height:44px;margin:0;top:0;border:0;padding:0 var(--spacing-4);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%)}
+  .peek .pk-h .pk-htabs>.pills::-webkit-scrollbar{display:none}
+  .peek .pk-h .pk-htabs .pill.pill{flex:none;display:flex;align-items:center;height:44px;padding:0 var(--spacing-6);line-height:1;margin:0;font-size:var(--fs-m);font-weight:var(--font-regular);letter-spacing:var(--tracking-tight);color:var(--typography-black-80);white-space:nowrap;border:0;background:none;box-shadow:none}
+  .peek .pk-h .pk-htabs .pill.pill.on{font-weight:var(--font-bold);color:var(--ink)}
+  .peek .pk-h .pk-htabs .pill.pill::after{display:none}
+  [data-theme='dark'] .peek .pk-h .pk-htabs{background:rgba(27,28,30,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 16px 32px -4px rgba(0,0,0,.5)}
+}
