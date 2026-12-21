@@ -149,7 +149,7 @@ dialog menu{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:
   <span class="sp"></span>
   <div class="seg" role="group" aria-label="보는 사람">
     <button type="button" data-as="owner" aria-pressed="true">앤디</button>
-    <button type="button" data-as="mate" aria-pressed="false">A님</button>
+    <button type="button" data-as="mate" aria-pressed="false">채연님</button>
   </div>
   <button class="btn" id="tokBtn" type="button">내 GitHub 연결</button>
   <button class="btn dark" id="reload" type="button">새로고침</button>
@@ -158,13 +158,13 @@ dialog menu{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:
 <main class="wrap">
   <div class="head">
     <h2 id="headline">브랜치를 불러오는 중이에요</h2>
-    <p id="sub">A님이 브랜치에 올린 화면을 앤디가 PC · 모바일 · 태블릿으로 확인하고, 승인되면 A님이 main에 반영해요. 앤디가 자리에 없으면 A님이 셀프 컨펌으로 넘겨요</p>
+    <p id="sub">채연님이 브랜치에 올린 화면을 앤디가 PC · 모바일 · 태블릿으로 확인하고, 승인되면 채연님이 main에 반영해요. 앤디가 자리에 없으면 채연님이 셀프 컨펌으로 넘겨요</p>
   </div>
   <ol class="flow">
-    <li class="who-a"><i>A님</i><b>브랜치에 올리기</b><span>a/작업명 브랜치 → PR</span></li>
-    <li><i>앤디 · 부재 시 A님</i><b>P · M · T 확인</b><span>세 기기 폭으로 열어 보기</span></li>
-    <li><i>앤디 · 부재 시 A님</i><b>승인 또는 셀프 컨펌</b><span>수정이면 같은 브랜치에 다시 올림</span></li>
-    <li class="who-a"><i>A님</i><b>main에 반영</b><span>버튼 하나 · 1~2분 뒤 V5 주소에 보임</span></li>
+    <li class="who-a"><i>채연님</i><b>브랜치에 올리기</b><span>a/작업명 브랜치 → PR</span></li>
+    <li><i>앤디 · 부재 시 채연님</i><b>P · M · T 확인</b><span>세 기기 폭으로 열어 보기</span></li>
+    <li><i>앤디 · 부재 시 채연님</i><b>승인 또는 셀프 컨펌</b><span>수정이면 같은 브랜치에 다시 올림</span></li>
+    <li class="who-a"><i>채연님</i><b>main에 반영</b><span>버튼 하나 · 1~2분 뒤 V5 주소에 보임</span></li>
     <li><i>반영한 사람</i><b>Figma로 내리기</b><span>반영된 화면을 Claude Code로 Figma에</span></li>
   </ol>
   <div class="board" id="board"></div>
@@ -172,24 +172,24 @@ dialog menu{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:
 
 <section class="wrap setup" id="setup">
   <h2>처음 한 번 하는 설정</h2>
-  <p>앤디는 저장소 권한과 main 보호를, A님은 내려받기와 작업 순서를 맞춰요</p>
+  <p>앤디는 저장소 권한과 main 보호를, 채연님은 내려받기와 작업 순서를 맞춰요</p>
   <div class="two">
     <div class="box">
       <h3><span class="who me">앤디</span> 저장소 주인</h3>
       <p>GitHub 웹 andy-room/prototype → Settings에서 해요</p>
       <ol>
-        <li><b>A님 초대</b> — Collaborators → Add people → A님 GitHub 아이디. A님이 메일로 수락하면 쓰기 권한이 생겨요.</li>
+        <li><b>채연님 초대</b> — Collaborators → Add people → 채연님 GitHub 아이디. 채연님이 메일로 수락하면 쓰기 권한이 생겨요.</li>
         <li><b>main 보호</b> — Rules → Rulesets → New branch ruleset. 이름 <code>main 보호</code>, Target = Default branch, 켜는 것:
           <br>· Require a pull request before merging → Required approvals <b>1</b>
           <br>· Dismiss stale pull request approvals when new commits are pushed (승인 뒤 다시 고치면 다시 확인)
           <br>· Block force pushes
-          <br>Bypass list: <b>Repository admin = Always</b>(앤디는 main에 바로 올림) · <b>Write = For pull requests only</b>(A님은 바로 push는 막히고, PR은 셀프 컨펌으로 반영 가능).</li>
+          <br>Bypass list: <b>Repository admin = Always</b>(앤디는 main에 바로 올림) · <b>Write = For pull requests only</b>(채연님은 바로 push는 막히고, PR은 셀프 컨펌으로 반영 가능).</li>
         <li><b>합치기 방식</b> — General → Pull Requests에서 Allow squash merging만 켜 두면 main 기록이 PR 하나당 한 줄로 남아요.</li>
-        <li><b>이 보드에서 승인</b> — 위 「내 GitHub 연결」에 앤디 토큰을 넣어요(아래 A님 4번과 같은 방법).</li>
+        <li><b>이 보드에서 승인</b> — 위 「내 GitHub 연결」에 앤디 토큰을 넣어요(아래 채연님 4번과 같은 방법).</li>
       </ol>
     </div>
     <div class="box">
-      <h3><span class="who">A님</span> 팀원</h3>
+      <h3><span class="who">채연님</span> 팀원</h3>
       <p>초대 메일을 수락한 뒤 터미널에서 해요</p>
       <ol>
         <li><b>GitHub 로그인 도구</b>
@@ -198,8 +198,8 @@ gh auth login</code></pre><button class="btn" type="button" data-copy>복사</bu
         <li><b>저장소 받기 · 이름 설정</b>
           <div class="code"><pre><code>git clone https://github.com/andy-room/prototype.git
 cd prototype
-git config user.name "A님 이름"
-git config user.email "A님 GitHub 메일"</code></pre><button class="btn" type="button" data-copy>복사</button></div></li>
+git config user.name "채연님 이름"
+git config user.email "채연님 GitHub 메일"</code></pre><button class="btn" type="button" data-copy>복사</button></div></li>
         <li><b>로컬에서 보기</b> — <code>python3 .claude/serve_nocache.py</code> 후 http://127.0.0.1:8765/hu-renewal-project/hu-renewal-v5/index.html</li>
         <li><b>이 보드에서 셀프 컨펌 · 반영 버튼 쓰기</b> — GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Repository = andy-room/prototype만, 권한 Pull requests · Contents · Issues = Read and write. 만든 토큰을 위 「내 GitHub 연결」에 넣어요(이 브라우저에만 저장).</li>
         <li><b>Figma로 내리기</b> — 앤디에게 HU-Library Figma 파일 편집 권한을 받고, Claude Code에서 Figma를 연결해요. 반영 카드의 「Figma 요청 복사」를 Claude Code에 붙여 넣으면 돼요.</li>
@@ -207,7 +207,7 @@ git config user.email "A님 GitHub 메일"</code></pre><button class="btn" type=
     </div>
   </div>
   <div class="box" style="margin-top:16px">
-    <h3><span class="who">A님</span> 화면 하나 올릴 때마다</h3>
+    <h3><span class="who">채연님</span> 화면 하나 올릴 때마다</h3>
     <p>브랜치 이름은 <code>a/작업명</code>(영문 소문자 · 하이픈), PR 제목은 <code>hu-renewal-v5: 요약</code></p>
     <div class="two">
       <div><b>① 새 브랜치에서 작업 → 올리기</b>
@@ -226,13 +226,13 @@ git commit -am "hu-renewal-v5: 리뷰 탭 모바일 간격 수정"
 git push</code></pre><button class="btn" type="button" data-copy>복사</button></div>
         <p class="hint">push만 하면 PR과 이 보드 카드가 그대로 갱신돼요. 승인이나 셀프 컨펌은 다시 해야 해요</p></div>
     </div>
-    <div class="warn"><b>겹치지 않게</b> — <code>hu-renewal-v5/</code> 밖(v2 · v3 · v4 · v5-backup)은 고치지 않아요. <code>index.html</code>의 <code>?v=</code> 숫자와 README 버전 줄은 A님이 바꾸지 않고, 반영 뒤 앤디가 정리해요(둘이 같은 줄을 고치면 매번 충돌). 새 화면은 <code>js/app.js</code>의 <code>DN</code>에 한 줄 더해 다이렉트 네비에 넣어요.</div>
+    <div class="warn"><b>겹치지 않게</b> — <code>hu-renewal-v5/</code> 밖(v2 · v3 · v4 · v5-backup)은 고치지 않아요. <code>index.html</code>의 <code>?v=</code> 숫자와 README 버전 줄은 채연님이 바꾸지 않고, 반영 뒤 앤디가 정리해요(둘이 같은 줄을 고치면 매번 충돌). 새 화면은 <code>js/app.js</code>의 <code>DN</code>에 한 줄 더해 다이렉트 네비에 넣어요.</div>
   </div>
 </section>
 
 <dialog id="fixDlg"><form method="dialog" id="fixForm">
   <h3 id="fixT">수정 요청</h3>
-  <p>A님에게 보일 내용이에요. 기기와 위치를 같이 적어 주세요</p>
+  <p>채연님에게 보일 내용이에요. 기기와 위치를 같이 적어 주세요</p>
   <textarea id="fixNote" required placeholder="예: MO에서 리뷰 별점 줄이 두 줄로 넘쳐요"></textarea>
   <menu><button class="btn" value="no" formnovalidate>취소</button><button class="btn pri" value="yes">수정 요청 보내기</button></menu>
 </form></dialog>
@@ -248,7 +248,7 @@ git push</code></pre><button class="btn" type="button" data-copy>복사</button>
 
 <script>
 {
-const C={owner:'andy-room',repo:'prototype',ownerName:'앤디',mateName:'A님',
+const C={owner:'andy-room',repo:'prototype',ownerName:'앤디',mateName:'채연님',
   v5:'hu-renewal-project/hu-renewal-v5',entry:'index.html',start:'#home',days:14,refreshMin:5,
   labels:[['figma','Figma로 내리기 완료'],['owner-check','앤디 사후 확인']],selfLabel:'self-confirm',selfMark:'✅ 셀프 컨펌'};
 const DEV=[['pc','P','PC 1280'],['mo','M','MO 375'],['tab','T','TAB 768']];
@@ -350,8 +350,8 @@ function render(){
   const OK=p=>p.st==='ok'||p.st==='self',R=S.open.filter(p=>!OK(p)),O=S.open.filter(OK),D=S.merged;
   const col=(c,t,s,items,f)=>`<section class="col ${c}"><header><div><b>${t}</b><small>${s}</small></div><span class="n">${items.length}</span></header><div class="list">${items.map(f).join('')||'<p class="empty">비어 있어요</p>'}</div></section>`;
   $('board').innerHTML=
-    col('c1','확인 대기','A님이 올린 브랜치 · 앤디(부재 시 A님)가 P · M · T로 확인',R,cardReview)+
-    col('c2','승인됨','앤디 승인 또는 A님 셀프 컨펌 · A님이 main에 반영할 차례',O,cardOk)+
+    col('c1','확인 대기','채연님이 올린 브랜치 · 앤디(부재 시 채연님)가 P · M · T로 확인',R,cardReview)+
+    col('c2','승인됨','앤디 승인 또는 채연님 셀프 컨펌 · 채연님이 main에 반영할 차례',O,cardOk)+
     col('c3','V5 반영','main에 들어간 화면 · 최근 '+C.days+'일',D,cardDone);
   const me=ME(),fix=R.filter(p=>p.st==='fix').length,rv=R.length-fix;
   $('headline').textContent=me==='owner'
