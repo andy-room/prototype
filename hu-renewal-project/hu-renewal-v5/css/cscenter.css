@@ -424,3 +424,6 @@
 /* 이벤트 카드 목록: 칩 줄과 카드 사이 PC 22 · 모바일 18 */
 @media (min-width:768px){ .cs .cs-ftop + .cs-grid {margin-top:calc(var(--spacing-1) * -1)} }
 @media (max-width:767px){ .cs .cs-ftop + .cs-grid {margin-top:var(--spacing-1)} }
+
+/* 모바일: 1:1 문의 「문의하기」 버튼 = 검색창과 같은 44 · 12 */
+@media (max-width:767px){ .cs .cs-toolbar .cs-tact .cs-btn.cs-sm {height:44px;border-radius:var(--radius-md)} }
