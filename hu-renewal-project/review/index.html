@@ -41,6 +41,7 @@ button{font:inherit;color:inherit}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:64px}
 .top h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.6px}
 .badge{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--bg-ghost);color:var(--ink-60)}
+.badge.peek{background:var(--t-warn);color:var(--warn)}
 .badge.live{background:var(--t-ok);color:var(--ok)}
 .sp{flex:1}
 @media(max-width:600px){.top{position:static}.sp{display:none}}
@@ -368,6 +369,7 @@ function render(){
   $('mode').textContent=S.err?'연결 안 됨':S.live?'실시간':'예시 데이터';$('mode').className='badge'+(S.live&&!S.err?' live':'');
   if(S.err)$('headline').textContent=S.err;
   $('tokBtn').textContent=getTok()?(S.me?`${S.me} 연결됨`:'GitHub 연결됨'):'내 GitHub 연결';
+  if(S.peek&&!S.err){$('mode').textContent=`${S.peek==='mate'?C.mateName:C.ownerName} 화면 미리보기`;$('mode').className='badge peek'}   /* 연결 계정은 그대로, 보는 화면만 바뀐 것 */
   fresh.clear();
 }
 
