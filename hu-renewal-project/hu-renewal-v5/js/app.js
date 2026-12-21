@@ -3499,12 +3499,12 @@ const snsqOpts = L => `<div class="st-nt lg-sq" role="radiogroup" aria-label="�
 const LG_AUTH_PG = ['home', 'myclass', 'onboard', 'mycareer', 'pickcareer', 'building', 'profile', 'settings', 'dashboard', 'myskills', 'mycourses', 'mygalaxy', 'purchases', 'order', 'noti', 'login'];
 function lgClose() { const f = S.lgFrom || ''; S.lgRet = null; go(!f || LG_AUTH_PG.includes(f.split('/')[0]) ? 'guest' : f); }
 /* 2026-12-21(사용자 지정 「로그인 전체 구역에서 모바일 · 태블릿 로고와 닫기」): 모바일 · 태블릿 맨 위 줄 X(.lg-x, authShell) = 화면마다 「그만두기」와 같은 동작
-   방법 고르기 · 이메일 단계 = 들어오기 전 화면(2026-12-07 X 그대로) · 휴넷 아이디 전환 단계 = 나갈지 묻기(로고와 같음) · 전환 완료 · 온보딩 · 마이커리어 = [나중에 하기](커리어 없이 홈) · 패스키 등록 = [나중에 하기] · 커리어 선택하기 = [취소] */
+   방법 고르기 · 이메일 단계 = 들어오기 전 화면, 확인 없이(2026-12-07 X 그대로 · 정책 회원가입 §5 「가입 중 이탈은 확인 없이」, M-01 12-09 폐기) · 휴넷 아이디 전환 단계 = 나갈지 묻기(T-28, 로고와 같음)
+   · 전환 완료 · 온보딩 · 마이커리어 = [나중에 하기](커리어 없이 홈, 정책 온보딩 「재확인 없음」) · 커리어 선택하기 = [취소] · 패스키 등록 = X 없음(정책 로그인 §4-6) */
 document.addEventListener('click', e => {
   if (!e.target.closest('[data-lgx]')) return;
   const pg = current[0], L = S.lg || {}, by = q => view.querySelector(q);
   if (pg === 'pickcareer') return by('[data-pccancel]')?.click();
-  if (pg === 'pkreg') return by('[data-pklater]')?.click();
   if (pg === 'onboard' || pg === 'mycareer') return auLater();
   if (by('[data-cvlater]')) return by('[data-cvlater]').click();
   if (!by('.lg-pick') && L.conv && L.cv && L.step !== 'cvdone') return cvExit();
@@ -5856,6 +5856,7 @@ function renderPkReg() {
   view.innerHTML = authShell(0, `<div class="lg lg-step pkr"><h1>패스키를 등록하고<br>더 빠르게 로그인해요</h1><p class="lg-desc" id="pkrD">다음부터는 기기 지문 · 얼굴만으로<br>바로 로그인할 수 있어요</p>${S.pkRegErr ? `<p class="lg-err pkr-err" id="pkrErr" role="alert">${PK_ERR[S.pkRegErr]}</p>` : ''}
     <div class="au-row cv-row pkr-row"><button type="button" class="btn au-sub" data-pklater>나중에 하기</button><button type="button" class="btn au-go" data-pkreg aria-describedby="pkrD${S.pkRegErr ? ' pkrErr' : ''}">패스키 등록하기</button></div></div>`);
   view.querySelector('.au-card').classList.add('lg-s');
+  view.querySelector('.lg-x')?.remove();   // 정책(로그인 §4-6): 패스키 등록 유도 화면 = 닫기 · X 없이 버튼 둘만(2026-12-21 맨 위 줄 닫기에서 뺌, 로고는 그대로)
   view.querySelector('[data-pklater]').onclick = () => { if (S.pkLast !== 'cancel') S.pkLater = true; pkGoOn(); };
   const rb = view.querySelector('[data-pkreg]');
   rb.onclick = () => {
