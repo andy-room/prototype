@@ -202,7 +202,7 @@ cd prototype
 git config user.name "채연님 이름"
 git config user.email "채연님 GitHub 메일"</code></pre><button class="btn" type="button" data-copy>복사</button></div></li>
         <li><b>로컬에서 보기</b> — <code>python3 .claude/serve_nocache.py</code> 후 http://127.0.0.1:8765/hu-renewal-project/hu-renewal-v5/index.html</li>
-        <li><b>이 보드에서 셀프 컨펌 · 반영 버튼 쓰기</b> — GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Repository = andy-room/prototype만, 권한 Pull requests · Contents · Issues = Read and write. 만든 토큰을 위 「내 GitHub 연결」에 넣어요(이 브라우저에만 저장).</li>
+        <li><b>이 보드에서 셀프 컨펌 · 반영 버튼 쓰기</b> — GitHub → Settings → Developer settings → Personal access tokens → <b>Tokens (classic)</b> → Generate new token (classic). Note = HU 승인 보드, Expiration = 90 days, 체크는 <b>public_repo</b> 하나. 만든 토큰(ghp_…)을 위 「내 GitHub 연결」에 넣어요(이 브라우저에만 저장). Fine-grained 토큰은 남의 개인 저장소(andy-room)를 고를 수 없어서 classic으로 만들어요.</li>
         <li><b>Figma로 내리기</b> — 앤디에게 HU-Library Figma 파일 편집 권한을 받고, Claude Code에서 Figma를 연결해요. 반영 카드의 「Figma 요청 복사」를 Claude Code에 붙여 넣으면 돼요.</li>
       </ol>
     </div>
@@ -240,7 +240,7 @@ git push</code></pre><button class="btn" type="button" data-copy>복사</button>
 
 <dialog id="tokDlg"><form method="dialog">
   <h3>내 GitHub 연결</h3>
-  <p>Fine-grained token(andy-room/prototype만 · Pull requests · Contents 읽기와 쓰기)을 넣으면 이 보드에서 승인 · 수정 요청 · main 반영을 바로 해요. 토큰은 이 브라우저에만 저장돼요</p>
+  <p>GitHub 토큰을 넣으면 이 보드에서 승인 · 수정 요청 · main 반영을 바로 해요. 토큰은 이 브라우저에만 저장돼요.</p><p>앤디 = Fine-grained token(andy-room/prototype만 · Pull requests · Contents · Issues 읽기와 쓰기). 채연님 = Tokens (classic)에서 public_repo 하나만 체크.</p>
   <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
   <menu><button class="btn" value="del">연결 끊기</button><button class="btn" value="no">닫기</button><button class="btn pri" value="save">저장</button></menu>
 </form></dialog>
