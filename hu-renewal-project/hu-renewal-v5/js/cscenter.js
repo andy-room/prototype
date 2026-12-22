@@ -223,7 +223,7 @@ const P = {
     const ok = f.ty && f.t.trim().length >= 2 && f.b.trim().length >= 10;
     return `${back('문의 목록', 'view:list')}
     <div class="cs-form"><div class="cs-fld"><div class="cs-lb">문의 유형</div><div class="cs-chips">${INQ_TYPES.map(t => `<button class="cs-chip ${f.ty === t ? 'cs-on' : ''}" data-csa="ty:${t}">${t}</button>`).join('')}</div>${eT ? '<div class="cs-fm"><span class="cs-e">문의 유형을 선택해 주세요</span></div>' : ''}</div>
-    <div class="cs-fld mb-fs"><span class="mb-l">제목</span><span class="lvq-ta cs-one"><input class="cs-ft od-in ${eTi ? 'cs-err' : ''}" maxlength="100" placeholder="문의 제목을 입력해요" value="${f.t.replace(/"/g,'&quot;')}" /><small class="lvq-cnt cs-cT">${f.t.length}/100</small></span>${eTi ? '<div class="cs-fm"><span class="cs-e">제목을 2자 이상 입력해 주세요</span></div>' : ''}</div>
+    <div class="cs-fld mb-fs"><span class="mb-l">제목</span><input class="cs-ft od-in ${eTi ? 'cs-err' : ''}" maxlength="100" placeholder="문의 제목을 입력해요" value="${f.t.replace(/"/g,'&quot;')}" />${eTi ? '<div class="cs-fm"><span class="cs-e">제목을 2자 이상 입력해 주세요</span></div>' : ''}</div>
     <div class="cs-fld mb-fs"><span class="mb-l">내용</span><span class="lvq-ta"><textarea class="cs-fb mb-ta ${eB ? 'cs-err' : ''}" maxlength="1000" placeholder="문의 내용을 입력해요. 상황을 자세히 알려 주시면 더 빠르게 도와드릴 수 있어요.">${f.b}</textarea><small class="lvq-cnt cs-cB">${f.b.length}/1000</small></span>${eB ? '<div class="cs-fm"><span class="cs-e">내용을 10자 이상 입력해 주세요</span></div>' : ''}</div>
     <div class="cs-fld"><div class="cs-lb">첨부 파일 <span class="cs-opt">선택</span></div><div class="cs-attnote"><p>이미지 최대 3장 · 파일당 10MB · jpg, png</p><p>개인정보가 담긴 부분은 가리고 올려 주세요</p></div><div class="cs-atts">${[0,1,2].map(i => f.a[i] ? `<div class="cs-att cs-has" data-csa="attdel:${i}"><span>사진 ${i + 1}</span><i class="cs-x">${csIc('x',12,2.4)}</i></div>` : `<button class="cs-att" data-csa="attadd">${csIc('imgPlus',22,1.6)}<span>사진 추가</span></button>`).join('')}</div>${CS.view === 'writeFile' ? '<div class="cs-fm"><span class="cs-e">파일 크기 제한(10MB)을 초과했어요</span></div>' : ''}</div>
     <div class="cs-note">평일 09:00~18:00 안에 순차적으로 답변해 드려요.</div>
@@ -310,7 +310,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   const c = e.target.classList;
   if (c.contains('cs-faqq')) { CS.q = e.target.value; CS.pg = 1; CS.open = null; const p = e.target.selectionStart; csRedraw(); const inp = document.querySelector('.cs-faqq'); inp.focus(); inp.setSelectionRange(p, p); }
-  if (c.contains('cs-ft')) { CS.f.t = e.target.value; document.querySelectorAll('.cs-cT').forEach(x => { x.textContent = CS.f.t.length + '/100'; }); }
+  if (c.contains('cs-ft')) CS.f.t = e.target.value;
   if (c.contains('cs-fb')) { CS.f.b = e.target.value; document.querySelectorAll('.cs-cB').forEach(x => { x.textContent = CS.f.b.length + '/1000'; }); }
 });
 

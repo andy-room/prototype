@@ -172,12 +172,9 @@
 .cs-fld {margin-top:var(--spacing-16)}
 .cs-fld>label, .cs-fld>.cs-lb {display:flex;align-items:baseline;gap:var(--spacing-3);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-80);margin-bottom:var(--spacing-3)}
 .cs-fld .cs-opt {font-weight:var(--font-normal);color:var(--typography-black-45);font-size:var(--fs-s)}
-/* 2026-12-22: 1:1 문의 입력칸은 새 스타일 없이 공통 입력 재사용 — 한 줄 = .od-in · 여러 줄 = .mb-ta (회색 바탕). 여기서는 높이 · 오류 표시만 */
-.cs-fld .mb-ta {min-height:180px;display:block}
+/* 2026-12-22: 1:1 문의 입력칸은 새 스타일 없이 공통 입력 재사용 — 한 줄 = hu/input fill(.od-in · 글자 수 없음) · 여러 줄 = hu/textarea(.mb-ta · 글자 수는 안쪽 왼쪽 아래 .lvq-cnt). 여기서는 오류 표시만 */
+.cs-fld .mb-ta {display:block}
 .cs-fld.mb-fs .cs-fm {margin-top:0}
-/* 입력 묶음(hu/form-field · .mb-fs)처럼 글자 수는 입력칸 안쪽 — 여러 줄 = 왼쪽 아래(.lvq-cnt) · 한 줄은 오른쪽 가운데 */
-.cs-one .od-in {padding-right:calc(var(--spacing-20) + var(--spacing-12))}
-.cs-one .lvq-cnt {left:auto;right:var(--spacing-6);bottom:50%;transform:translateY(50%)}
 .cs-fld .od-in.cs-err, .cs-fld .mb-ta.cs-err {box-shadow:inset 0 0 0 1.5px var(--st-err)}
 .cs-fm {display:flex;justify-content:space-between;margin-top:var(--spacing-4);font-size:var(--fs-s);color:var(--typography-black-45);gap:var(--spacing-6)}
 .cs-fm .cs-e {color:var(--color-role-error);font-weight:var(--font-medium)}
