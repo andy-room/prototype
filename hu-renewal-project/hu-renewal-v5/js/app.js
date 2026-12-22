@@ -1942,7 +1942,8 @@ const crBase = () => S.careers[0] || CR_DEF[0];
 const crInt = () => (S.crInt || (S.crInt = [])).filter(k => k !== crBase() && careerOf(k)).slice(0, CRI_MAX);   // 내 커리어 = 기본 포함 최대 4개(2026-12-22 사용자 지정)
 const crCur = () => { const k = S.crView; return k && crInt().includes(k) ? k : crBase(); };
 const crOwnOf = k => { const c = careerOf(k); if (!c) return []; const b = crBase(); if (k === b) return crNew(k) ? [] : c.pool.slice(0, 3);   // 기본 커리어 = 마이 스킬과 같은 3개
-  const o = new Set([...crOwnOf(b), ...SK_ETC.filter(skEtcOwn)]); return c.pool.filter(x => o.has(x)); };   // 다른 커리어 = 내가 가진 스킬(기본 커리어에서 가진 것 + 그 외 스킬에서 가진 것) 중 그 커리어 스킬과 겹치는 것
+  const H = [...(S.crHad || [])]; if (H.includes(k)) return c.pool.slice(0, 3);   // 전에 기본이던 커리어 = 그때 가진 스킬 그대로
+  const o = new Set([...crOwnOf(b), ...H.flatMap(x => (careerOf(x) || { pool: [] }).pool.slice(0, 3)), ...SK_ETC.filter(skEtcOwn)]); return c.pool.filter(x => o.has(x)); };   // 다른 커리어 = 내가 가진 스킬(기본 커리어에서 가진 것 + 그 외 스킬에서 가진 것) 중 그 커리어 스킬과 겹치는 것
 /* 2026-12-19 3차(사용자 지정 「하프 — 왼쪽 커리어 기본 정보 · 받은 증명서 · 스킬, 오른쪽 학습 현황 · 나의 학습, 스킬을 고르면 오른쪽이 그 스킬 기준」):
    crSkSel() = 오른쪽에 열어 둔 스킬(고른 커리어 스킬일 때만). 2026-12-22(사용자 지정): 커리어 상자 아래 「나의 학습」 상자는 없앰 */
 const crInAll = () => [...(S.crInH || []), S.crIn || ''];   // 오른쪽 구역에서 지나온 보기 + 지금 보기
@@ -3560,18 +3561,24 @@ function renderSkills(sel) {
   const more = document.getElementById('skMore'); if (more) more.onclick = () => { const y = mainEl.scrollTop; S.skShown = n + 60; renderSkills(); mainEl.scrollTop = y; };
 }
 function crSet(k) {   // 마이커리어 정하기 · 바꾸기(늘 한 개, 사용자 지정 2026-12-04) — 새 커리어는 학습 기록이 없어 목표 커리어 구역 · 학습 현황 · 마이 스킬이 0부터
-  const had = S.careers.length; if (!S.crNew) S.crNew = new Set(); if (had) S.crNew.add(k);
+  // 전 기본 커리어는 내 커리어에 남음(2026-12-22 사용자 지정 「남기기」): 새 기본 바로 아래 첫 줄, 가진 스킬 기록도 그대로(S.crHad) — 다시 기본으로 바꾸면 기록이 돌아옴. 네 자리가 다 찼으면 맨 아래 하나가 빠짐(crOut, 되묻는 창 · 알림에서 알림)
+  const had = S.careers.length, old = S.careers[0], out = crOut(k); if (had && old !== k) {
+    if (!S.crHad) S.crHad = new Set(); if (!crNew(old)) S.crHad.add(old);
+    S.crInt = [old, ...crInt().filter(x => x !== k)].slice(0, CRI_MAX); S.crNew = new Set(S.crHad.has(k) ? [] : [k]); S.crwI = 0;
+  }
   S.careers = [k]; S.lvCount = !!had; S.dashRise = true;
-  toast(had ? `${crWord()}를 ${k}${josa(k, '으로', '로')} 바꿨어요` : `${k}${josa(k, '을', '를')} ${crWord()}로 정했어요`);
+  toast(had ? crDone(k, out) : `${k}${josa(k, '을', '를')} ${crWord()}로 정했어요`);
 }
+const crOut = k => { const L = crInt(); return S.careers.length && S.careers[0] !== k && !L.includes(k) && L.length >= CRI_MAX ? L[L.length - 1] : ''; };   // 기본 커리어를 k로 바꾸면 자리가 없어 빠질 커리어
+const crDone = (k, out) => `${crWord()}를 ${k}${josa(k, '으로', '로')} 바꿨어요${out ? `. ${out}${josa(out, '은', '는')} 내 커리어에서 빠졌어요.` : ''}`;
 const crWord = () => current[0] === 'dashboard' ? '기본 커리어' : '마이커리어';   // 마이클래스에서는 버튼 · 되묻는 창 · 알림 모두 「기본 커리어」(2026-12-22 사용자 지정)
 function crAsk(k, opener, after) {   // 마이커리어 정하기 · 바꾸기 — 이미 있으면 되물음(정책 마이커리어: 하나, 바꿀 때는 되물음)
-  const cur = S.careers[0], W = crWord();
+  const cur = S.careers[0], W = crWord(), out = crOut(k);
   const done = () => { crSet(k); if (PK && PK.sec.isConnected) peekDraw(); renderDash(); const y = mainEl.scrollTop; if (current[0] === 'myskills') renderMySkills(); else if (current[0] === 'home') ROUTES.home(); mainEl.scrollTop = y; if (after) after(); };
   if (!cur) return done();
   const o = document.createElement('div'); o.className = 'flt-ov';
   o.innerHTML = `<div class="flt rs-nf" role="alertdialog" aria-modal="true" aria-labelledby="crxT" aria-describedby="crxD">
-    <div class="rs-nf-b"><h2 id="crxT">${W}를 바꿀까요?</h2><p id="crxD">${W}는 하나만 정할 수 있어요. <b>${esc(cur)}</b>에서 <b>${esc(k)}</b>${josa(k, '으로', '로')} 바꾸면 목표 커리어 · 마이 스킬 · 맞춤 추천이 ${esc(k)} 기준으로 바뀌어요.</p></div>
+    <div class="rs-nf-b"><h2 id="crxT">${W}를 바꿀까요?</h2><p id="crxD">${W}는 하나만 정할 수 있어요. <b>${esc(cur)}</b>에서 <b>${esc(k)}</b>${josa(k, '으로', '로')} 바꾸면 목표 커리어 · 마이 스킬 · 맞춤 추천이 ${esc(k)} 기준으로 바뀌어요. ${esc(cur)}${josa(cur, '은', '는')} 마이클래스의 내 커리어에 남아요.${out ? ` 내 커리어 ${CRI_MAX + 1}개가 다 차 있어 맨 아래 <b>${esc(out)}</b>${josa(out, '은', '는')} 빠져요.` : ''}</p></div>
     <footer class="flt-f"><button type="button" class="btn line" data-crxno>취소</button><button type="button" class="btn ink" data-crxok>바꾸기</button></footer></div>`;
   document.body.appendChild(o); document.body.classList.add('flt-lock');
   const key = e => { if (e.key === 'Escape') { e.stopPropagation(); close(false); } };   // Esc = 이 창만 닫힘(뒤 정보 패널은 그대로)
@@ -6147,7 +6154,7 @@ function pfCrPick(opener) {
   q.oninput = draw;
   const qx = o.querySelector('[data-crpqx]'); qx.onmousedown = e => e.preventDefault(); qx.onclick = () => { q.value = ''; draw(); q.focus(); };
   L.onclick = e => { const b = e.target.closest('[data-crk]'); if (!b || b.classList.contains('now')) return; pick = pick === b.dataset.crk ? '' : b.dataset.crk; const y = L.parentElement.scrollTop; draw(); L.parentElement.scrollTop = y; if (!e.detail) L.querySelector(`[data-crk="${CSS.escape(b.dataset.crk)}"]`)?.focus({ preventScroll: true }); };   // 키보드로 골랐을 때만 포커스 되돌림
-  ok.onclick = () => { if (!pick || pick === cur) return; const k = pick; close(); crSet(k); S.later = false; renderDash(); if (current[0] === 'profile') { const y = mainEl.scrollTop; renderProfile(current[1]); mainEl.scrollTop = y; } toast(`마이커리어를 ${k}${josa(k, '으로', '로')} 바꿨어요`); };
+  ok.onclick = () => { if (!pick || pick === cur) return; const k = pick, out = crOut(k); close(); crSet(k); S.later = false; renderDash(); if (current[0] === 'profile') { const y = mainEl.scrollTop; renderProfile(current[1]); mainEl.scrollTop = y; } toast(crDone(k, out)); };
   document.addEventListener('keydown', key, true); draw(); requestAnimationFrame(() => q.focus());
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-pfcr]'); if (b) pfCrPick(b); });
