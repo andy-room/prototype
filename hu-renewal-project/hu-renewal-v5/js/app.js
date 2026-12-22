@@ -2546,7 +2546,7 @@ addEventListener('resize', () => { if (vp() !== wasVp) { wasVp = vp(); wasWide =
 /* ---------- 스킬 갤럭시(iframe) — skill-galaxy-apl/index.html#me 를 그대로 넣고, 갤럭시 패널의 변화를 대시보드로 받아 온다 ----------
    2026-12-14(사용자 지정): V5 전용 새 갤럭시 폴더 skill-galaxy-apl(= skill-galaxy-v2 복사본, APL 데모 기준으로 바꿔 갈 곳)을 쓴다.
    skill-galaxy-v2는 V3 · V4 · v5-backup이 계속 쓰므로 그대로 둔다(= 지금 갤럭시 백업). 저장 키도 나눔(skill-galaxy-apl-*) */
-const GX_SRC = '../../skill-galaxy-apl/index.html?v=14#me', GX_SKEY = 'skill-galaxy-apl-settings-v1';
+const GX_SRC = '../../skill-galaxy-apl/index.html?v=15#me', GX_SKEY = 'skill-galaxy-apl-settings-v1';
 const GX = { cur: null, me: null };
 try { Object.assign(GX, JSON.parse(localStorage.getItem('hu-v5-gx') || '{}')); } catch (e) {}
 let gxMode = null;
@@ -5074,17 +5074,16 @@ function peekContent(cd) {
       ${pkT(cd, c)}${pkComments(cd)}${pkRecs(c, f, cd)}
       <div class="pk-act">${pkHeart(cd)}${pkShare}<button class="btn ink" data-apply>${S.auth && use ? '이어서 학습하기' : S.auth ? '1편부터 학습하기' : '학습하기'}</button></div>`; }
   const priceEl = bought || had ? '구매 완료' : f.pr.t === 'free' ? '무료' : use ? `${f.pr.t === 'paid' ? `<s>${won(f.pr.was)}</s>` : ''}무료(멤버십)` : f.pr.t === 'mem' ? '<span class="pk-mo">멤버십 전용</span>' : f.pr.off ? `${won(f.pr.now)}<s>${won(f.pr.was)}</s><em>${f.pr.off}%</em>` : won(f.pr.now);
-  /* 학습/구매 버튼(정책서 콘텐츠 상세 §2-1, 2026-12-06): 판매 종료 = 버튼 막힘 + 안내 · 학습 완료 = 다시 학습하기 · 멤버십 전용 = 무료체험 안 씀 → 무료체험 시작하기 / 이미 씀 → 멤버십 가입하기 */
+  /* 학습/구매 버튼(정책서 콘텐츠 상세 §2-1, 2026-12-06): 판매 종료 = 버튼 막힘(2026-12-22 사용자 지정 「가격정보 하단 판매종료 안내 삭제 · dis 버튼으로 안내」 — 가격 아래 「판매가 종료된 상품이에요」 줄(.pk-end) 없앰 → 버튼 글자 = 「판매가 종료된 상품이에요」(막힘), 「앱에서 구매할 수 없어요」와 같은 방식. 회원 상태와 상관없이 이 글자) · 학습 완료 = 다시 학습하기 · 멤버십 전용 = 무료체험 안 씀 → 무료체험 시작하기 / 이미 씀 → 멤버십 가입하기 */
   const ended = isEnded(cd), lp = lrnP(cd), done = (isDone(cd) || lp === 100) && S.auth && use;   // 학습 완료 = 다이렉트 네비 예시 + 마이클래스 학습 완료(수강증)
-  const cta = !S.auth ? '학습하기' : use || f.pr.t === 'free' ? (done ? '다시 학습하기' : '학습하기') : f.pr.t === 'mem' ? (trialDone() ? '멤버십 가입하기' : '무료체험 시작하기') : appNoBuy(cd) ? '앱에서 구매할 수 없어요' : '구매하기';   // 2026-12-16: 앱 50만 원 초과 = 「앱에서 구매할 수 없어요」(막힘)
+  const cta = ended ? '판매가 종료된 상품이에요' : !S.auth ? '학습하기' : use || f.pr.t === 'free' ? (done ? '다시 학습하기' : '학습하기') : f.pr.t === 'mem' ? (trialDone() ? '멤버십 가입하기' : '무료체험 시작하기') : appNoBuy(cd) ? '앱에서 구매할 수 없어요' : '구매하기';   // 2026-12-16: 앱 50만 원 초과 = 「앱에서 구매할 수 없어요」(막힘)
   const ctaAttr = ended || cta === '앱에서 구매할 수 없어요' ? 'disabled' : cta === '무료체험 시작하기' ? 'data-trial' : cta === '멤버십 가입하기' ? 'data-goms' : cta === '구매하기' ? `data-buy="${cd}"` : 'data-apply';   // 구매하기 → 주문서(2026-12-06)
-  const endNote = ended ? '<p class="pk-end" role="status">판매가 종료된 상품이에요</p>' : '';
   /* 영상 — 멤버십 = 본편 재생 · 아니면 앞 1분 미리보기 */
   /* 포함 과정 카드(2026-12-06 사용자 지정): 'N개 중 M번째' 줄 뺌(몇 개 과정에 들어 있는지는 머리 숫자로) · 할인이면 할인율도 */
   if (f.type === '영상') { const inc = incOf(cd);   // 2026-12-06: course()에는 cat이 없어 포함 과정이 늘 비어 있던 것 고침(목록 1뎁스로 찾음)
     return `<div class="pk-media vp" data-vp="${cd}"><div class="vp-th">${thumb(c)}</div><button type="button" class="vp-play" data-vplay aria-label="${use || f.pr.t === 'free' ? '재생' : '미리보기 재생'}">${ic('<path d="M5 4.9895c0-.9711 0-1.4567.2025-1.7244a1 1 0 0 1 .7379-.395c.335-.02.739.2494 1.5471.7881l10.5156 7.0104c.6677.4451 1.0015.6677 1.1178.9482a1 1 0 0 1 0 .7662c-.1163.2805-.4501.503-1.1178.9482L7.4875 20.3415c-.808.5387-1.212.8081-1.5471.7881a1 1 0 0 1-.738-.3949C5 20.467 5 19.9814 5 19.0103z"/>', 24)}</button><span class="vp-tag">${use || f.pr.t === 'free' ? `${f.mins}:00` : '미리보기 1분'}</span><div class="vp-bar"><i></i></div></div>${S.auth && use ? pkPg(done ? 100 : lp) : ''}
       ${pkChips(f, c)}<h3 class="pk-t">${esc(c.title)}</h3><p class="pk-meta">${f.mins}분</p>
-      <div class="pk-price">${priceEl}</div>${endNote}
+      <div class="pk-price">${priceEl}</div>
       ${inc.length ? `<button type="button" class="pk-inc" data-pkinc>${TYPE_IC.시리즈}이 콘텐츠가 포함된 과정 ${inc.length}개 ${I.right}</button>` : ''}
       <div class="pk-s"><div class="lbl">콘텐츠 소개</div><p class="pk-txt">${esc(c.cat3 || c.cat2)} 업무에서 바로 쓰는 방법을 ${f.mins}분 안에 짚어 주는 영상이에요. 핵심 개념을 먼저 정리하고, 실제 업무 장면에 적용하는 순서로 이어져요.</p></div>
       ${pkSkills(f)}${pkCore(c, cd)}${pkT(cd, c)}${pkEpSeries(cd, use)}
@@ -5098,7 +5097,7 @@ function peekContent(cd) {
     <h3 class="pk-t">${esc(c.title)}</h3>${''/* 2026-12-05: 한 줄 소개 = 정책서 「(완)콘텐츠 상세」 개요 표 '마케팅 배지 · 한 줄 소개 — 1차 감춤(데이터 없음)'이라 뺌 */}
     <div class="pk-sum">${[['온라인', '<path d="M8 21h8m-4-4v4m-5.2-4h10.4c1.6802 0 2.5202 0 3.162-.327a3 3 0 0 0 1.311-1.311C22 14.7202 22 13.8802 22 12.2V7.8c0-1.6802 0-2.5202-.327-3.162a3 3 0 0 0-1.311-1.311C19.7202 3 18.8802 3 17.2 3H6.8c-1.6802 0-2.5202 0-3.162.327a3 3 0 0 0-1.311 1.311C2 5.2798 2 6.1198 2 7.8v4.4c0 1.6802 0 2.5202.327 3.162a3 3 0 0 0 1.311 1.311C4.2798 17 5.1198 17 6.8 17"/>'], ['기간 제한 없음', '<path d="M21 10H3m13-8v4M8 2v4m-.2 16h8.4c1.6802 0 2.5202 0 3.162-.327a3 3 0 0 0 1.311-1.311C21 19.7202 21 18.8802 21 17.2V8.8c0-1.6802 0-2.5202-.327-3.162a3 3 0 0 0-1.311-1.311C18.7202 4 17.8802 4 16.2 4H7.8c-1.6802 0-2.5202 0-3.162.327a3 3 0 0 0-1.311 1.311C3 6.2798 3 7.1198 3 8.8v8.4c0 1.6802 0 2.5202.327 3.162a3 3 0 0 0 1.311 1.311C5.2798 22 6.1198 22 7.8 22"/>'], [`총 ${durK(cc.T)}`, '<path d="M12 6v6l4 2m6-2c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>'], [f.level, '<path d="M18 20V4M6 20v-4m6 4V10"/>'], ['이수증', '<path d="M7 15.0903V22l4.7029-1.8812c.1097-.0439.1646-.0658.2213-.0745a.5.5 0 0 1 .1516 0c.0567.0087.1116.0306.2213.0745L17 22v-6.9097M19.5 9.5c0 4.1421-3.3579 7.5-7.5 7.5s-7.5-3.3579-7.5-7.5S7.8579 2 12 2s7.5 3.3579 7.5 7.5"/>']].map(([t, d]) => `<span>${ic(d, 16)}${t}</span>`).join('')}</div>
     ${f.showRate ? `<p class="pk-meta"><span class="pk-rt">${rvStarH()}${f.rate}</span>리뷰 ${f.revN}개</p>` : ''}
-    <div class="pk-price">${priceEl}</div>${endNote}
+    <div class="pk-price">${priceEl}</div>
     <div class="pk-s"><div class="lbl">과정 소개</div><p class="pk-txt">「${esc(c.title)}」은(는) ${esc(c.cat3 || c.cat2)} 영역에서 자주 부딪히는 문제를 단계별로 풀어 보는 과정이에요. 개념을 짧게 익히고, 실제 업무 장면에 대입해 보는 실습으로 이어져요.</p></div>
     ${pkSkills(f)}${pkCore(c, cd)}
     <div class="pk-s"><div class="lbl lbl-r">커리큘럼<button type="button" class="pk-all" data-curall>전체 펼침</button></div><p class="pk-cur-sum">${cc.tp.length > 1 ? `${cc.tp.length}개 주제<i></i>` : ''}${curN}개 콘텐츠<i></i>${durK(cc.T)}<i></i>온라인${prog ? `<i></i><b class="num">${curDone} / ${curN}</b> 완료` : ''}</p>

@@ -4815,7 +4815,6 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .flt.rs-nf .flt-f .btn.ink{flex:1 0 0;min-width:0}
 .flt.lgg .rs-nf-b{text-align:center}
 /* 판매 종료 안내 · 강사 소개 글(2026-12-06) */
-.pk-end{margin-top:var(--spacing-4);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
 .pk-tintro{margin-top:var(--spacing-6)}
 /* 칩 열 카테고리 버튼 · 영상 소속 시리즈 · 포함 과정 가격(2026-12-06) */
 .pk-cat button{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
