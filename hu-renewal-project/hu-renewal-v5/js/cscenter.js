@@ -181,13 +181,15 @@ const P = {
     const searching = ql.length > 0 || CS.view === 'emptyq';
     let items = FAQS.filter(f => searching ? (f.q + f.a).toLowerCase().includes(ql) : (CS.cat === '전체' || f.c === CS.cat));
     if (CS.view === 'emptyq' && !CS.q) { CS.q = '환불 기간'; items = []; }
-    const cnt = c => CS.view === 'emptyAll' ? 0 : FAQS.filter(f => c === '전체' || f.c === c).length;
-    if (CS.view === 'error') return emptyBox('alert', 'FAQ를 불러오지 못했어요', '다시 시도해 주세요.');
+    if (CS.view === 'error') return emptyBox('alert', 'FAQ를 불러오지 못했어요', '잠시 후 다시 시도해 주세요.', `<button class="cs-btn cs-line" data-csa="view:list">다시 시도</button>`);   // 2026-12-22: 오류 상태에 다시 시도 버튼(누르면 목록 다시 불러옴)
     if (CS.view === 'emptyCat' && CS.cat === '전체') CS.cat = '결제·환불';
+    /* 2026-12-22: 칩 숫자 = 실제 개수 — 「카테고리 비어 있음」 상태에서는 그 카테고리 0, 전체는 나머지 합(전에는 목록이 비어도 14 · 4 · 4 · 4 · 2 그대로였음) */
+    const gone = CS.view === 'emptyCat' ? CS.cat : null;
+    const cnt = c => CS.view === 'emptyAll' ? 0 : FAQS.filter(f => f.c !== gone && (c === '전체' || f.c === c)).length;
     const tool = `<div class="cs-ftop">${searching ? '<div></div>' : `<div class="cs-fsub cs-fade">${FAQ_CATS.map(c => `<button class="cs-ft2 ${CS.cat === c ? 'cs-on' : ''}" data-csa="cat:${c}">${c} <i>${cnt(c)}</i></button>`).join('')}</div>`}
       <label class="cs-sbox">${csIc('search',18)}<input class="cs-faqq" value="${CS.q.replace(/"/g,'&quot;')}" placeholder="궁금한 내용을 검색해 보세요" /></label></div>`;
-    if (CS.view === 'emptyAll') return tool + emptyBox('chat', '자주 묻는 질문을 준비 중이에요', '');
-    if (CS.view === 'emptyCat') return tool + emptyBox('chat', '해당 카테고리에 등록된 FAQ가 없어요', '');
+    if (CS.view === 'emptyAll') return tool + emptyBox('chat', '자주 묻는 질문을 준비 중이에요', '궁금한 점은 1:1 문의로 남겨 주세요.', `<button class="cs-btn cs-pri" data-csa="page:inq">1:1 문의하기</button>`);   // 2026-12-22: 막다른 화면에 다음 행동(유일한 주 행동 = 필 · 다른 빈 화면의 1:1 문의하기와 같게)
+    if (CS.view === 'emptyCat') return tool + emptyBox('chat', '해당 카테고리에 등록된 FAQ가 없어요', '다른 카테고리를 보거나 전체 질문을 확인해 보세요.', `<button class="cs-btn cs-line" data-csa="faqreset">전체 질문 보기</button>`);
     if (!items.length) return tool + emptyBox('search', `‘${CS.q || CS.cat}’에 대한 FAQ가 없어요`, '1:1 문의로 질문해 주세요.', `<button class="cs-btn cs-line" data-csa="faqreset">전체 질문 보기</button><button class="cs-btn cs-pri" data-csa="page:inq">1:1 문의하기</button>`);
     const slice = items;
     return tool + `<div class="cs-faq cs-list">${slice.map(f => `<div class="cs-item ${CS.open === f.id ? 'cs-open' : ''}"><button class="cs-q" data-csa="faq:${f.id}"><span><div class="cs-qt">${f.q}</div><div class="cs-cat">${f.c}</div></span><span class="cs-chev">${csIc('chevD',20)}</span></button><div class="cs-a"><div class="cs-box">${f.a}</div></div></div>`).join('')}</div>
@@ -221,8 +223,8 @@ const P = {
     const ok = f.ty && f.t.trim().length >= 2 && f.b.trim().length >= 10;
     return `${back('문의 목록', 'view:list')}
     <div class="cs-form"><div class="cs-fld"><div class="cs-lb">문의 유형</div><div class="cs-chips">${INQ_TYPES.map(t => `<button class="cs-chip ${f.ty === t ? 'cs-on' : ''}" data-csa="ty:${t}">${t}</button>`).join('')}</div>${eT ? '<div class="cs-fm"><span class="cs-e">문의 유형을 선택해 주세요</span></div>' : ''}</div>
-    <div class="cs-fld"><label>제목</label><input class="cs-ft cs-inp ${eTi ? 'cs-err' : ''}" maxlength="100" placeholder="문의 제목을 입력해요" value="${f.t.replace(/"/g,'&quot;')}" /><div class="cs-fm">${eTi ? '<span class="cs-e">제목을 2자 이상 입력해 주세요</span>' : '<span></span>'}<span class="cs-c cs-cT">${f.t.length} / 100</span></div></div>
-    <div class="cs-fld"><label>내용</label><textarea class="cs-fb cs-ta ${eB ? 'cs-err' : ''}" maxlength="1000" placeholder="문의 내용을 입력해요. 상황을 자세히 알려 주시면 더 빠르게 도와드릴 수 있어요.">${f.b}</textarea><div class="cs-fm">${eB ? '<span class="cs-e">내용을 10자 이상 입력해 주세요</span>' : '<span></span>'}<span class="cs-c cs-cB">${f.b.length} / 1000</span></div></div>
+    <div class="cs-fld mb-fs"><span class="mb-l">제목</span><input class="cs-ft od-in ${eTi ? 'cs-err' : ''}" maxlength="100" placeholder="문의 제목을 입력해요" value="${f.t.replace(/"/g,'&quot;')}" />${eTi ? '<div class="cs-fm"><span class="cs-e">제목을 2자 이상 입력해 주세요</span></div>' : ''}</div>
+    <div class="cs-fld mb-fs"><span class="mb-l">내용</span><span class="lvq-ta"><textarea class="cs-fb mb-ta ${eB ? 'cs-err' : ''}" maxlength="1000" placeholder="문의 내용을 입력해요. 상황을 자세히 알려 주시면 더 빠르게 도와드릴 수 있어요.">${f.b}</textarea><small class="lvq-cnt cs-cB">${f.b.length}/1000</small></span>${eB ? '<div class="cs-fm"><span class="cs-e">내용을 10자 이상 입력해 주세요</span></div>' : ''}</div>
     <div class="cs-fld"><div class="cs-lb">첨부 파일 <span class="cs-opt">선택</span></div><div class="cs-attnote"><p>이미지 최대 3장 · 파일당 10MB · jpg, png</p><p>개인정보가 담긴 부분은 가리고 올려 주세요</p></div><div class="cs-atts">${[0,1,2].map(i => f.a[i] ? `<div class="cs-att cs-has" data-csa="attdel:${i}"><span>사진 ${i + 1}</span><i class="cs-x">${csIc('x',12,2.4)}</i></div>` : `<button class="cs-att" data-csa="attadd">${csIc('imgPlus',22,1.6)}<span>사진 추가</span></button>`).join('')}</div>${CS.view === 'writeFile' ? '<div class="cs-fm"><span class="cs-e">파일 크기 제한(10MB)을 초과했어요</span></div>' : ''}</div>
     <div class="cs-note">평일 09:00~18:00 안에 순차적으로 답변해 드려요.</div>
     <div class="cs-sub-act"><button class="cs-btn cs-line" data-csa="view:list">취소</button><button class="cs-btn cs-pri" data-csa="submit">문의 제출하기</button></div></div>`;
@@ -239,7 +241,7 @@ const P = {
     const end = CS.view === 'listEnd' || CS.view === 'emptyEnd' || (CS.view === 'list' && CS.evt === 'end');
     const ing = !end;
     if (CS.view === 'emptyIng') return segOf('ing') + emptyBox('gift', '현재 진행 중인 이벤트가 없어요', '새 이벤트가 시작되면 알려드릴게요', `<button class="cs-btn cs-line" data-csa="evtab:end">종료된 이벤트 보기</button>`);
-    if (CS.view === 'emptyEnd') return segOf('end') + emptyBox('gift', '종료된 이벤트가 없어요', '');
+    if (CS.view === 'emptyEnd') return segOf('end') + emptyBox('gift', '종료된 이벤트가 없어요', '', `<button class="cs-btn cs-line" data-csa="evtab:ing">진행 중인 이벤트 보기</button>`);
     const evAll = ing ? EVENTS : EVENTS_END, evSize = 6, evSlice = evAll.slice((CS.pg - 1) * evSize, CS.pg * evSize);
     return segOf(ing ? 'ing' : 'end') + `<div class="cs-grid">${evSlice.map(e => evCard(e, !ing)).join('')}</div>${pager(evAll.length, evSize)}<div style="height:var(--spacing-6)"></div>`;
   }
@@ -308,8 +310,8 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   const c = e.target.classList;
   if (c.contains('cs-faqq')) { CS.q = e.target.value; CS.pg = 1; CS.open = null; const p = e.target.selectionStart; csRedraw(); const inp = document.querySelector('.cs-faqq'); inp.focus(); inp.setSelectionRange(p, p); }
-  if (c.contains('cs-ft')) { CS.f.t = e.target.value; document.querySelectorAll('.cs-cT').forEach(x => { x.textContent = CS.f.t.length + ' / 100'; }); }
-  if (c.contains('cs-fb')) { CS.f.b = e.target.value; document.querySelectorAll('.cs-cB').forEach(x => { x.textContent = CS.f.b.length + ' / 1000'; }); }
+  if (c.contains('cs-ft')) CS.f.t = e.target.value;
+  if (c.contains('cs-fb')) { CS.f.b = e.target.value; document.querySelectorAll('.cs-cB').forEach(x => { x.textContent = CS.f.b.length + '/1000'; }); }
 });
 
 /* 다이렉트 네비(DN) 묶음 — 로그인 상태 · 화면을 맞춰 주소로 보냄. 항목 = [이름, 주소, 준비, 뒤처리, 지금 화면인지] */

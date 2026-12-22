@@ -3911,8 +3911,9 @@ const LG_STEP = {   // 제목 · 열린 칸(위부터) · 도움말 · 버튼 ·
   pw: { t: '비밀번호를 입력해 주세요', f: ['pw', 'email'], go: '로그인', back: 'email' },
   // 처음 온 사람: 이메일 → 이메일 인증(인증번호 6자리) → 비밀번호 만들기 → 닉네임 → 동의(계정 정보 먼저, 프로필은 그다음)
   newpw: { t: '사용할 비밀번호를<br>만들어 주세요', f: ['pw', 'email'], go: '다음', back: 'email' },   // 이메일 인증(verify, rsDraw가 그림)을 마친 뒤
+  // 2026-12-22: 아래 [다음]은 없앰 — 비밀번호 칸을 벗어나면(규칙에 맞을 때) 확인 칸이 바로 생김(lgPwOpen) · 뒤로 = 이메일부터
   // 2026-12-15(사용자 지정 — 기획 댓글 3번 「가입 한 칸 · 전환 두 칸」 맞춤): 비밀번호 한 칸 → [다음] → 「비밀번호 확인」 칸이 맨 위에 추가(재설정 · 전환 · 비밀번호 변경 공통). 아래로 내려간 비밀번호 칸을 누르면 다시 고침(확인 칸은 비움)
-  newpw2: { t: '비밀번호를 한 번 더<br>입력해 주세요', f: ['pw2', 'pw', 'email'], go: '다음', back: 'newpw' },
+  newpw2: { t: '비밀번호를 한 번 더<br>입력해 주세요', f: ['pw2', 'pw', 'email'], go: '다음', back: 'email' },   // 2026-12-22: 뒤로 = 이메일부터(비밀번호만 있던 상태로 돌아가지 않음)
   nick: { t: '닉네임을 정해 주세요', d: '휴넷 유니버시티에서 나를 나타내는 이름이에요', f: ['nick'], go: '다음', back: 'newpw2' },   // 2026-12-15(사용자 지정 「이메일과 비번 설정 후 닉네임 설정 부분은 분리」): 계정 정보(이메일 · 비밀번호)를 마치면 닉네임은 따로 — 아래에 쌓던 비밀번호 · 이메일 칸 없음(고치려면 ‹ 로 돌아감)
   agree: { t: '서비스 이용에 꼭 필요한<br>동의만 추렸어요', f: [], go: '동의하고 가입하기', back: 'nick' },
   // SNS로 처음 온 사람(HU 필수 단계, 사용자 지정): 닉네임(자동 배정 · 다시 만들기 · 고칠 수 있음) + SNS 계정 이메일(불러옴 · 고칠 수 없음) + 약관 동의 한 화면 → 온보딩
@@ -3937,6 +3938,13 @@ const lgPwOk = v => v.length >= 8 && /[A-Za-z]/.test(v) && /\d/.test(v);
 const PW_HINT_NEW = '영문과 숫자를 함께 넣어 8자 이상으로 만들어요', PW_HINT_DIFF = '영문과 숫자를 함께 넣어 8자 이상, 이전과 다른 비밀번호로 만들어요';   // 최대 32자는 안내하지 않음(칸에서 막음 — 2026-12-05 사용자 지정)
 const pwRuleMsg = v => !v ? '' : !(/[A-Za-z]/.test(v) && /\d/.test(v)) ? '영문과 숫자를 함께 넣어 주세요' : v.length < 8 ? '8자 이상 입력해 주세요' : '';
 const pwHintHTML = (id, text) => `<p class="pwc-hint" id="${id}">${text}</p><span class="lg-err" id="${id}Err" role="alert" hidden></span>`;
+/* 2026-12-22(사용자 지정 「새 비밀번호를 누르고 포커싱 아웃하면 자동으로 비밀번호 확인이 뜨는 것 · [다음]을 누르는 단계로 나누지 않음 · 뒤로 가기는 이메일 적는 것부터 다시」): 가입 · 재설정 · 전환 · 비밀번호 변경 공통.
+   새 비밀번호 칸을 벗어나거나 Enter → 규칙에 맞으면(재설정 = 기존과도 달라야, 변경 = 현재와도 달라야) 같은 화면에 확인 칸이 바로 생김(위치는 전과 같음), 안 맞으면 칸 아래 오류만. 버튼은 확인 칸까지 채워야 켜짐.
+   칸을 벗어나며 다른 버튼 · 링크를 누른 경우 그 동작이 먼저 — 누르는 동안 화면을 다시 그리면 클릭이 사라지므로 손을 뗀 뒤 잠깐 기다렸다가, 그사이 화면이 바뀌었거나 칸으로 돌아왔으면 열지 않음 */
+let PW_PTR = false;
+addEventListener('pointerdown', () => { PW_PTR = true; }, true);
+['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { PW_PTR = false; }, true));
+const pwLater = fn => { const run = () => setTimeout(fn, 90); if (PW_PTR) addEventListener('pointerup', run, { once: true, capture: true }); else run(); };
 const pwRuleShow = (inp, id, m) => { const e = document.getElementById(id + 'Err'), f = inp && inp.closest('.lg-f'); if (!e || !f) return; e.textContent = m || ''; e.hidden = !m; f.classList.toggle('err', !!m); };
 /* 비밀번호 보기/숨기기(로그인 정책서 §2 · §4-1): 처음엔 가림(눈에 사선) → 누르면 글자가 보임(눈) */
 const LG_EYE = [ic('<path d="M10.7429 5.0923A8.6 8.6 0 0 1 12.0004 5c5.105 0 8.4549 4.5048 9.5803 6.2868.1362.2157.2043.3235.2424.4899.0287.1249.0286.322 0 .4469-.0382.1663-.1067.2749-.2439.492a17.5 17.5 0 0 1-1.3627 1.8649M6.7243 6.715c-2.162 1.4667-3.6298 3.5044-4.3032 4.5703-.1368.2166-.2052.3249-.2434.4912-.0286.1249-.0286.3219 0 .4469.0381.1663.1062.2741.2424.4898C3.5455 14.4952 6.8954 19 12.0004 19c2.0584 0 3.8315-.7324 5.2884-1.7234M3.0004 3l18 18M9.8791 9.8787c-.5429.5429-.8787 1.2929-.8787 2.1213 0 1.6569 1.3432 3 3 3 .8284 0 1.5784-.3358 2.1213-.8787"/>', 16),
@@ -3950,7 +3958,7 @@ const lgIdBad = v => S.lg && S.lg.join ? !!v.trim() && !rsMailOk(v) : v.trim().i
 const LG_ID_MSG = '찾을 수 없는 아이디예요. 회원 전환을 완료했다면 이메일로 로그인해 주세요.';
 const lgPwKey = L => L.email.trim().toLowerCase() + '\n' + L.pw;   // 틀린 비밀번호는 그 계정 · 그 값에서만 막음
 // 다음 버튼 = 필수를 다 채우고 오류가 없을 때만 켜짐. 누른 뒤 막힌 값(없는 아이디 · 틀린 비밀번호)은 고칠 때까지 꺼 둠
-const lgCan = () => { const L = S.lg; return L.step === 'snsq' ? !!L.snsPick : L.step === 'email' ? (L.join ? rsMailOk(L.email) && L.email.trim().toLowerCase() !== L.idBad : lgIdOk(L.email) && !!L.pw && lgPwKey(L) !== L.pwBad) : L.step === 'nick' ? !lgNickMsg(L.nick) && L.nick.length <= 10 && L.nick !== L.nickDup : L.step === 'newpw' ? lgPwOk(L.pw) : L.step === 'newpw2' ? lgPwOk(L.pw) && L.pw2 === L.pw : (L.step !== 'sns' || (!lgNickMsg(L.nick) && L.nick.length <= 10 && L.nick !== L.nickDup)) && lgReqOk(L); };
+const lgCan = () => { const L = S.lg; return L.step === 'snsq' ? !!L.snsPick : L.step === 'email' ? (L.join ? rsMailOk(L.email) && L.email.trim().toLowerCase() !== L.idBad : lgIdOk(L.email) && !!L.pw && lgPwKey(L) !== L.pwBad) : L.step === 'nick' ? !lgNickMsg(L.nick) && L.nick.length <= 10 && L.nick !== L.nickDup : L.step === 'newpw' ? false : L.step === 'newpw2' ? lgPwOk(L.pw) && L.pw2 === L.pw : (L.step !== 'sns' || (!lgNickMsg(L.nick) && L.nick.length <= 10 && L.nick !== L.nickDup)) && lgReqOk(L); };
 const lgReqOk = L => L.agree.every((on, i) => on || LG_AGREE[i][0] !== 'req');
 const lgChk = on => `<i class="lg-ck ${on ? 'on' : ''}">${ic('<path d="M20 6 9 17l-5-5"/>', 20)}</i>`;
 /* 최근 로그인(추가 제안): 이 브라우저에서 마지막으로 로그인 · 가입한 방법을 기억해 방법 고르기 화면에 '최근 로그인' 말풍선으로 표시
@@ -4060,6 +4068,12 @@ function renderLogin(arg) {
   view.querySelectorAll('.au-brand,.au-logo,.lg-logo').forEach(a => a.onclick = e => { const L = S.lg; if (L.conv && L.cv && L.step !== 'cvdone') { e.preventDefault(); cvExit(); } });   // 전환 단계(①~③ · 약관)에서 로고 = 나갈지 묻기(2026-12-19 기획 답 T-09 · T-28) — 2026-12-21부터 모바일 · 태블릿 맨 위 줄 로고도 같음
   lgDraw(true);
 }
+function lgPwOpen() {   // 가입 비밀번호 만들기 → 같은 화면에 「비밀번호 확인」 칸(맨 위에 추가, 비밀번호 칸은 아래로 접힘 — 누르면 다시 고침)
+  const L = S.lg; if (L.step !== 'newpw') return false;
+  const inp = document.querySelector('#lgStep [data-lgin="pw"]'), m = pwRuleMsg(L.pw);
+  pwRuleShow(inp, 'lgRule', m); if (m || !lgPwOk(L.pw)) return false;
+  L.step = 'newpw2'; L.pw2 = ''; lgDraw(); return true;
+}
 function lgDraw(focus) {
   const el = document.getElementById('lgStep'); if (!el) return;
   clearInterval(RS_T);
@@ -4115,7 +4129,10 @@ function lgDraw(focus) {
       inp.onblur = () => misShow(mis(true));
       inp.onkeydown = e => { if (e.key !== 'Enter') return; if (lgCan()) lgNext(); else misShow(mis(true)); };
     }
-    if (L.step === 'newpw') inp.onblur = () => pwRuleShow(inp, 'lgRule', pwRuleMsg(L.pw));   // 가입 새 비밀번호 = 칸을 벗어날 때 조건 오류   // 칸을 벗어날 때 형식을 알려 줌(입력 중에는 지적하지 않음)
+    if (L.step === 'newpw') {   // 2026-12-22: 칸을 벗어나거나 Enter = 규칙에 맞으면 같은 화면에 확인 칸(newpw2), 안 맞으면 칸 아래 조건 오류
+      inp.onblur = () => { pwRuleShow(inp, 'lgRule', pwRuleMsg(L.pw)); if (lgPwOk(L.pw)) pwLater(() => { if (S.lg === L && L.step === 'newpw' && !document.activeElement?.matches('[data-lgin="pw"]')) lgPwOpen(); }); };
+      inp.onkeydown = e => { if (e.key === 'Enter') lgPwOpen(); };
+    }   // 가입 새 비밀번호 = 칸을 벗어날 때 조건 오류   // 칸을 벗어날 때 형식을 알려 줌(입력 중에는 지적하지 않음)
     relock();
     const eye = el.querySelector('[data-lgeye]');
     if (eye) eye.onclick = () => {   // 보기 ↔ 숨기기, 커서 자리는 그대로
@@ -4146,7 +4163,7 @@ function lgDraw(focus) {
   }
   el.onclick = e => {
     if (e.target.closest('[data-lgback]')) { if (L.step === 'email' && L.join) { L.join = false; L.idBad = ''; lgDraw(); return; }   // 회원가입 → 뒤로 = 이메일로 로그인
-      const bk = st.back || (L.step === 'email' && L.sns ? 'snsq' : null); if (bk) { L.step = bk; if (L.step === 'email') L.pw = ''; lgDraw(); } else go('login'); return; }   // 휴넷 계정 확인에서 「휴넷 아이디가 있어요」로 온 이메일 단계 = 뒤로 가면 다시 확인 화면
+      const bk = st.back || (L.step === 'email' && L.sns ? 'snsq' : null); if (bk) { L.step = bk; if (L.step === 'email') L.pw = L.pw2 = ''; lgDraw(); } else go('login'); return; }   // 휴넷 계정 확인에서 「휴넷 아이디가 있어요」로 온 이메일 단계 = 뒤로 가면 다시 확인 화면
     if (e.target.closest('#lgNext')) { lgNext(); return; }
     const sq = e.target.closest('[data-snsq]'); if (sq) { L.snsPick = sq.dataset.snsq; lgDraw(false); el.querySelector(`[data-snsq="${L.snsPick}"]`)?.focus(); return; }
     const to = e.target.closest('[data-lgto]'); if (to) { L.step = to.dataset.lgto; if (L.step === 'email') L.pw = ''; lgDraw(); return; }
@@ -4253,7 +4270,7 @@ function lgNext() {
       if (pin) { pin.focus(); pin.select(); }
     }, 500);
   }
-  if (L.step === 'newpw') { L.step = 'newpw2'; L.pw2 = ''; return lgDraw(); }   // 비밀번호 → 확인 칸이 맨 위에 추가
+  if (L.step === 'newpw') return lgPwOpen();   // 2026-12-22: [다음] 단계 없음(버튼은 꺼져 있음) — 칸을 벗어나거나 Enter로 확인 칸
   if (L.step === 'newpw2') { L.step = 'nick'; if (!L.nick) { L.nick = lgNickGen(); L.nickEd = false; } return lgDraw(); }
   if (L.step === 'nick') { if (lgNickTaken(L)) return; L.step = 'agree'; return lgDraw(false); }
   if (L.step === 'sns') { if (lgNickTaken(L) || lgE19(L)) return; NAME = L.nick || NAME; const mk = L.agree[LG_MKT]; lgDone('', L.sns, true); if (mk) mktDone(true); return; }   // 마케팅 동의 = 처리 결과 고지(정보통신망법 §50⑧)
@@ -4299,7 +4316,7 @@ const fdCan = () => { const F = S.lg.fd; return (F.mode === 'id' || FD_ID.test(F
 // 누른 뒤 막힌 값(가입되지 않은 이메일 · 일치 계정 없음 · 이미 가입된 이메일)은 고칠 때까지 버튼을 꺼 두고, 같은 값으로 돌아오면 안내를 다시 보임
 const RS_LOCK = { rs1: '확인할 수 없는 이메일이에요. 다시 입력해 주세요.', fd: '입력한 정보와 일치하는 계정이 없어요. 다시 확인해 주세요.', cv1: '이미 가입된 이메일이에요. 다른 이메일을 입력해 주세요.' };
 const rsLocked = () => { const L = S.lg, R = L.rs || {}, F = L.fd, C = L.cv; return L.step === 'rs1' ? !!R.bad && (R.email || '').trim().toLowerCase() === R.bad : L.step === 'fd' ? !!F && !!F.miss && F.miss === fdKey(F) : L.step === 'cv1' ? !!C && C.pick === 'new' && !!C.dup && C.email.trim().toLowerCase() === C.dup : false; };
-const rsCan = () => { const L = S.lg, R = L.rs || {}; return L.step === 'rs1' ? rsMailOk(R.email || '') && !rsLocked() : L.step === 'cv3' ? !!(R.c ? R.np2 : R.np) : L.step === 'rs3' ? rsPwOk(R.np || '') && (R.c ? R.np === R.np2 : R.np !== R.oldHit) : L.step === 'fd' ? fdCan() : L.step === 'cv1' ? cvCan() : true; };
+const rsCan = () => { const L = S.lg, R = L.rs || {}; return L.step === 'rs1' ? rsMailOk(R.email || '') && !rsLocked() : L.step === 'cv3' ? !!R.c && !!R.np && !!R.np2 : L.step === 'rs3' ? !!R.c && rsPwOk(R.np || '') && R.np === R.np2 : L.step === 'fd' ? fdCan() : L.step === 'cv1' ? cvCan() : true; };
 const rsFreshR = L => ({ email: L.email.includes('@') ? L.email.trim() : '', code: '', tries: 0, exp: 0, cool: 0, np: '', np2: '' });
 function rsStart() { const L = S.lg; L.rsFrom = L.step; L.rs = rsFreshR(L); L.fd = fdFresh(); L.step = 'rs1'; lgDraw(); }
 function fdStart(o) { const L = S.lg; L.rsFrom = L.step; L.rs = rsFreshR(L); L.fd = Object.assign(fdFresh(), o); L.step = 'fd'; lgDraw(); }   // 휴넷 계정 찾기 탭으로 바로(이메일 또는 휴넷 아이디 단계 · 기존 아이디 비밀번호 단계에서)
@@ -4307,7 +4324,7 @@ function fdStart(o) { const L = S.lg; L.rsFrom = L.step; L.rs = rsFreshR(L); L.f
 const cvMask = n => n.length <= 2 ? n[0] + '*'.repeat(Math.max(1, n.length - 1)) : n.length === 3 ? n[0] + '*' + n[2] : n[0] + '*'.repeat(n.length - 2) + n[n.length - 1];
 function cvInit(L) { const id = L.email.trim(), a = LG_LEGACY[id.toLowerCase()] || LG_LEGACY.hunet1234, avail = !!a.mail && !a.used; L.cv = { id, name: a.name, mail: a.mail, none: !a.mail, avail, pick: avail ? 'old' : 'new', email: '', sent: '', ok: '', code: '', tries: 0, exp: 0, cool: 0 }; L.rs = rsFreshR(L); }
 function cvStart() { const L = S.lg; L.conv = true; cvInit(L); L.step = 'cv1'; lgDraw(); }
-const rsGo = () => { const L = S.lg; return L.step === 'cv1' && L.cv.pick === 'old' ? '다음' : L.step === 'rs3' && !(L.rs && L.rs.c) ? '다음' : RS_STEP[L.step].go; };   // 재설정 ③: 새 비밀번호 칸 = [다음] · 확인 칸 = [재설정 완료]   // 전환 ①: 가입 이메일 = [다음](인증 없음) · 다른 이메일 = [인증번호 받기]
+const rsGo = () => { const L = S.lg; return L.step === 'cv1' && L.cv.pick === 'old' ? '다음' : RS_STEP[L.step].go; };   // 2026-12-22: 재설정 ③도 [다음] 없이 [재설정 완료] 하나   // 재설정 ③: 새 비밀번호 칸 = [다음] · 확인 칸 = [재설정 완료]   // 전환 ①: 가입 이메일 = [다음](인증 없음) · 다른 이메일 = [인증번호 받기]
 const cvMail = () => { const C = S.lg.cv; return C.pick === 'old' ? C.mail : C.email.trim(); };
 const cvCan = () => { const C = S.lg.cv; return !!C && (C.pick === 'old' ? C.avail : rsMailOk(C.email) && C.email.trim().toLowerCase() !== C.dup); };
 const cvStep = n => `<p class="cv-step">이메일 계정으로 전환<span>${n} / 3</span></p>`;   // ① 이메일(고르기 · 인증) ② 비밀번호 ③ 약관
@@ -4324,7 +4341,7 @@ function rsDraw(el, focus) {
       ${login ? '<div class="lg-sub"><button type="button" class="lg-lnk" data-rslogin>로그인으로</button></div>' : ''}`;
   // 휴넷 계정 찾기 칸(밑줄 칸 · 값이 있으면 X)
   const fdF = (k, lab, type, ph, attr, after = '') => `<div class="lg-f cur fd-f"><small id="fdLab-${k}">${lab}</small><div class="lg-nrow"><input data-fd="${k}" type="${type}" ${attr} aria-labelledby="fdLab-${k}" placeholder="${ph}" value="${esc(F[k])}"><button type="button" class="lg-clr" data-lgclr aria-label="${lab} 지우기" ${F[k] ? '' : 'hidden'}>${LG_CLR}</button></div>${after}</div>`;
-  // 새 비밀번호(재설정 ③ · 전환 ②) — 조건은 가입과 같은 단일 체크. 2026-12-15(사용자 지정): 비밀번호 한 칸 → [다음] → 확인 칸이 맨 위에 추가(R.c), 아래로 내려간 비밀번호 칸(••••)을 누르면 다시 고침
+  // 새 비밀번호(재설정 ③ · 전환 ②) — 조건은 가입과 같은 단일 체크. 2026-12-22: [다음] 없이 칸을 벗어나면 확인 칸(rsPwOpen). 2026-12-15(사용자 지정): 비밀번호 한 칸 → [다음] → 확인 칸이 맨 위에 추가(R.c), 아래로 내려간 비밀번호 칸(••••)을 누르면 다시 고침
   const pwBody = (lab, old, tail = '') => R.c
     ? `<div class="lg-fs">${rsPwField('np2', lab + ' 확인', lab + ' 확인', `<span class="lg-err" id="rsErr" role="alert" hidden>${PW_MIS}</span>`)}<label class="lg-f prev" data-rsnp><small>${lab}</small><input readonly tabindex="-1" type="text" value="••••••••"></label>${tail}</div>`
     : `<div class="lg-fs">${rsPwField('np', lab, lab, `${pwHintHTML('rsRule', old ? PW_HINT_DIFF : PW_HINT_NEW)}${old ? '<span class="lg-err" id="rsOld" role="alert" hidden>기존 비밀번호와 같아요. 다른 비밀번호로 만들어 주세요.</span>' : ''}`)}${tail}</div>`;
@@ -4374,7 +4391,7 @@ function rsDraw(el, focus) {
   };
   const eyeWire = (inp, eye) => { if (eye) eye.onclick = () => { const show = inp.type === 'password', a = inp.selectionStart, b = inp.selectionEnd; inp.type = show ? 'text' : 'password'; eye.innerHTML = LG_EYE[show ? 1 : 0]; eye.setAttribute('aria-pressed', String(show)); eye.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기'); inp.focus(); try { inp.setSelectionRange(a, b); } catch (x) {} }; };
   // 이메일 · 새 비밀번호 칸: 입력 · X 지우기 · 눈 보기 · Enter
-  const cvp = L.step === 'cv3';   // 2026-12-19(기획 답 — 회원 전환 T-08 고미정 12-17 → 김나래): 전환 비밀번호 = 칸이 채워지면 [다음]이 켜지고, 규칙 · 확인 불일치는 누를 때 알림(칸을 벗어날 때는 알리지 않음)
+  const cvp = L.step === 'cv3', step0 = L.step;   // 2026-12-19(기획 답 — 회원 전환 T-08 고미정 12-17 → 김나래): 전환 비밀번호 = 칸이 채워지면 [다음]이 켜지고, 규칙 · 확인 불일치는 누를 때 알림(칸을 벗어날 때는 알리지 않음)
   el.querySelectorAll('[data-rs]').forEach(inp => {
     const k = inp.dataset.rs, f = inp.closest('.lg-f'), clr = f.querySelector('[data-lgclr]');
     const mism = () => k !== 'email' && R.np2 && R.np2 !== R.np && (R.np2.length >= R.np.length || document.activeElement !== el.querySelector('[data-rs="np2"]'));
@@ -4389,8 +4406,8 @@ function rsDraw(el, focus) {
     };
     if (k === 'email') inp.onblur = () => { showErr(!!R.email.trim() && !rsMailOk(R.email)); relock(); };
     if (k === 'np2' && !cvp) inp.onblur = () => showErr(!!mism());
-    if (k === 'np' && !cvp) inp.onblur = () => { if (document.getElementById('rsOld')?.hidden !== false) pwRuleShow(inp, 'rsRule', pwRuleMsg(R.np)); };   // 기존과 같음 오류가 떠 있으면 그대로
-    inp.onkeydown = e => { if (e.key !== 'Enter') return; if (rsCan()) rsNext(); else if (k === 'email') { showErr(!!R.email.trim() && !rsMailOk(R.email)); relock(); } };
+    if (k === 'np') inp.onblur = () => { if (document.getElementById('rsOld')?.hidden !== false) pwRuleShow(inp, 'rsRule', pwRuleMsg(R.np)); if (rsPwOk(R.np) && !R.c) pwLater(() => { if (S.lg === L && L.step === step0 && !R.c && !document.activeElement?.matches('[data-rs="np"]')) rsPwOpen(); }); };   // 2026-12-22: 칸을 벗어나면 규칙 확인 → 맞으면 같은 화면에 확인 칸(전환도 — 전에는 누를 때만 판정)   // 기존과 같음 오류가 떠 있으면 그대로
+    inp.onkeydown = e => { if (e.key !== 'Enter') return; if (k === 'np' && !R.c) return rsPwOpen(); if (rsCan()) rsNext(); else if (k === 'email') { showErr(!!R.email.trim() && !rsMailOk(R.email)); relock(); } };
     if (clr) { clr.onmousedown = e => e.preventDefault(); clr.onclick = () => { inp.value = ''; inp.oninput(); if (k === 'email') showErr(false); inp.focus(); }; }
     eyeWire(inp, f.querySelector('[data-lgeye]'));
   });
@@ -4455,7 +4472,7 @@ function rsDraw(el, focus) {
     RS_T = setInterval(tick, 1000);
   }
   el.onclick = e => {
-    if (e.target.closest('[data-lgback]')) { clearInterval(RS_T); if ((L.step === 'rs3' || L.step === 'cv3') && R.c) { R.c = false; R.np2 = ''; return lgDraw(); } if (L.step === 'cv1') { L.conv = false; L.cv = null; L.pw = ''; L.pwBad = ''; L.step = 'email'; return lgDraw(); } L.step = st.tab ? (L.rsFrom || 'pw') : st.back; if (L.step === 'pw') L.pw = ''; return lgDraw(); }
+    if (e.target.closest('[data-lgback]')) { clearInterval(RS_T); if (L.step === 'rs3' || L.step === 'cv3') { R.c = false; R.np = R.np2 = ''; R.oldHit = ''; } /* 2026-12-22: 뒤로 = 이메일 단계(재설정 ① · 전환 ①)부터 — 비밀번호만 있던 상태로 돌아가지 않음 */ if (L.step === 'cv1') { L.conv = false; L.cv = null; L.pw = ''; L.pwBad = ''; L.step = 'email'; return lgDraw(); } L.step = st.tab ? (L.rsFrom || 'pw') : st.back; if (L.step === 'pw') L.pw = ''; return lgDraw(); }
     if (e.target.closest('#lgNext')) return rsNext();
     const tb = e.target.closest('[data-rstab]'); if (tb) { if (tb.dataset.rstab !== L.step) { L.step = tb.dataset.rstab; lgDraw(false); el.querySelector(`[data-rstab="${L.step}"]`).focus(); } return; }
     const md = e.target.closest('[data-fdmode]'); if (md) { if (F.mode !== md.dataset.fdmode) { F.mode = md.dataset.fdmode; lgDraw(false); el.querySelector(`[data-fdmode="${F.mode}"]`).focus(); } return; }
@@ -4468,6 +4485,14 @@ function rsDraw(el, focus) {
   };
   relock();
   if (focus !== false) requestAnimationFrame(() => { const f = el.querySelector('.rs-c:not(:disabled), [data-rs], [data-fd], [data-cv]') || el.querySelector('#rsAgain:not([hidden])'); if (f) { f.focus(); if (f.dataset.rs || f.dataset.fd || f.dataset.cv) { const n = f.value.length; try { f.setSelectionRange(n, n); } catch (x) {} } } else if (nb) nb.focus(); });
+}
+// 재설정 ③ · 전환 ② 새 비밀번호 → 같은 화면에 확인 칸(R.c, 맨 위에 추가 · 새 비밀번호 칸은 아래로 접힘). 재설정은 기존 비밀번호와 같으면 열지 않고 칸 아래 안내(정책서 §4-1)
+function rsPwOpen() {
+  const L = S.lg, R = L.rs; if (!R || R.c || (L.step !== 'rs3' && L.step !== 'cv3')) return false;
+  const inp = document.querySelector('#lgStep [data-rs="np"]'), m = pwRuleMsg(R.np || '');
+  if (m || !rsPwOk(R.np || '')) { pwRuleShow(inp, 'rsRule', m); return false; }
+  if (L.step === 'rs3' && R.np === RS_OLD) { R.oldHit = R.np; const o = document.getElementById('rsOld'); if (o) { o.hidden = false; o.closest('.lg-f').classList.add('err'); } return false; }
+  R.c = true; R.np2 = ''; lgDraw(); return true;
 }
 // 버튼을 누르면 잠깐 잠금(로딩 · 연타 방지) → 끝나면 되돌림
 function rsBusy(on, label) {
@@ -4488,13 +4513,7 @@ function rsNext() {
     return setTimeout(() => { if (S.lg !== L || L.step !== 'rs1') return; rsSend(); L.step = 'rs2'; lgDraw(); }, 500);
   }
   if (L.step === 'rs3') {   // 정책서 §4-1: 직전 비밀번호와 같으면 안 됨 — 2026-12-15: 새 비밀번호 칸에서 [다음]을 누를 때 확인(확인 칸으로 넘어가기 전) → 확인 칸 [재설정 완료] → 비밀번호 단계에서 새 비밀번호로 로그인
-    if (!R.c) {
-      if (R.np === RS_OLD) {   // 고칠 때까지 [다음] 꺼 둠
-        R.oldHit = R.np; const nb = document.getElementById('lgNext'), o = document.getElementById('rsOld'), inp = document.querySelector('#lgStep [data-rs="np"]');
-        if (nb) nb.disabled = true; if (o) { o.hidden = false; o.closest('.lg-f').classList.add('err'); } if (inp) { inp.focus(); inp.select(); } return;
-      }
-      R.c = true; R.np2 = ''; return lgDraw();
-    }
+    if (!R.c) return rsPwOpen();
     rsBusy(true, '바꾸는 중…');
     return setTimeout(() => {
       if (S.lg !== L || L.step !== 'rs3') return;
@@ -4524,7 +4543,7 @@ function rsNext() {
   }
   if (L.step === 'cv3') {   // 전환 ② 비밀번호 → 확인 칸 → ③ 약관 동의 — 2026-12-19(기획 답 T-08): 누를 때 판정 — 규칙에 안 맞으면 칸 아래 규칙 안내 · 확인이 다르면 「비밀번호가 일치하지 않아요」, 그 자리에 머묾
     const inp = document.querySelector(`#lgStep [data-rs="${R.c ? 'np2' : 'np'}"]`);
-    if (!R.c) { const m = pwRuleMsg(R.np); if (m) { pwRuleShow(inp, 'rsRule', m); if (inp) inp.focus(); return; } R.c = true; R.np2 = ''; return lgDraw(); }
+    if (!R.c) return rsPwOpen();
     if (R.np2 !== R.np) { const er = document.getElementById('rsErr'); if (er) { er.textContent = PW_MIS; er.hidden = false; er.closest('.lg-f').classList.add('err'); } if (inp) { inp.focus(); inp.select(); } return; }
     L.step = 'agree'; return lgDraw(false);
   }
@@ -4554,7 +4573,7 @@ function cvExit(to = 'guest') {   // HU 회원 전환 플로우 T-28 — 2026-12
   requestAnimationFrame(() => o.querySelector('[data-nfback]').focus());
 }
 /* 2026-12-17: 전환 ③ [동의하고 전환하기]를 서버가 거절했을 때 — 확인 창 하나(버튼 하나) → 전환 ① 이메일 단계로 돌아감(비밀번호는 다시 만듦)
-   used = 그사이 다른 사람이 그 이메일로 가입 → 그 이메일은 쓸 수 없게(가입 이메일이었으면 카드가 「사용 불가」) · 새 이메일 칸을 비워 둠
+   used = 그사이 다른 사람이 그 이메일로 가입 → 이메일 단계로 먼저 돌아가 그 위에 창(2026-12-22, Figma 전환 16 → 05) · 그 이메일은 쓸 수 없게(가입 이메일이었으면 카드가 「사용 불가」) · 새 이메일 칸을 비워 둠, 창을 닫으면 새 이메일 칸으로
    exp = 이메일 인증 시간이 지남 → 입력한 이메일은 그대로, 인증번호를 다시 받음(가입 이메일이면 인증 없이 바로 비밀번호) */
 const CV_REJ = { used: ['이미 다른 계정에서 쓰는 이메일이에요', '전환하는 사이에 이 이메일로 만든 계정이 생겼어요. 다른 이메일로 다시 진행해 주세요.', '다른 이메일 입력하기'], exp: ['이메일 인증 시간이 지났어요', '인증한 뒤 시간이 오래 지나 다시 확인이 필요해요. 인증번호를 다시 받아 주세요.', '다시 인증하기'] };
 function cvRej(k) {
@@ -4562,10 +4581,13 @@ function cvRej(k) {
   o.innerHTML = `<div class="flt rs-nf" role="alertdialog" aria-modal="true" aria-labelledby="cvRjT" aria-describedby="cvRjD" data-cvrj="${k}">
     <div class="rs-nf-b"><h2 id="cvRjT">${h}</h2><p id="cvRjD">${d}</p></div>
     <footer class="flt-f"><button type="button" class="btn ink" data-nfback>${b}</button></footer></div>`;
+  const L0 = S.lg, C0 = L0.cv, pre = k === 'used' && !!C0;   // 2026-12-22(사용자 지정 — Figma 전환 16): 이미 쓰는 이메일 = 이메일 단계(쓸 수 없는 이메일)로 먼저 돌아간 뒤 그 위에 창 · 창을 닫으면 그 화면 그대로
+  if (pre) { const m = (C0.ok || '').toLowerCase(); if (C0.pick === 'old') C0.avail = false; C0.pick = 'new'; C0.email = ''; C0.dup = m; C0.rej = ''; C0.ok = ''; C0.sent = ''; L0.rs.np = L0.rs.np2 = ''; L0.rs.c = false; L0.step = 'cv1'; lgDraw(); }
   document.body.appendChild(o); document.body.classList.add('flt-lock');
   const key = e => { if (e.key === 'Escape') close(); };
   const close = () => {
     o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key);
+    if (pre) return document.querySelector('[data-cv="email"]')?.focus();
     const L = S.lg, C = L.cv; if (!C) { L.jv = {}; rsSend(L.jv); L.jvMail = ''; L.jBack = 'agree'; L.step = 'verify'; return lgDraw(); }   // 2026-12-19: 가입 직전 인증 시간 지남(S-06) = 이메일 인증 단계로, 새 인증번호를 바로 보냄 · 비밀번호 · 닉네임 · 약관 체크는 그대로(인증하면 약관 단계로 돌아옴)
     const m = (C.ok || '').toLowerCase();
     if (k === 'used') { if (C.pick === 'old') C.avail = false; C.pick = 'new'; C.email = ''; C.dup = m; }
@@ -5859,8 +5881,10 @@ const pfSns = () => S.pfSns ?? LV_SNS.includes(lgLast());   // 소셜 전용 계
 const pwFresh = (o = {}) => Object.assign({ cur: '', np: '', np2: '', c: false, err: {}, busy: false }, o);
 /* 2026-12-15(사용자 지정 — 가입 · 전환 · 재설정과 같게): 새 비밀번호 한 칸 → [다음](현재 비밀번호 + 규칙 충족 + 현재와 다름) → 「새 비밀번호 확인」 칸이 추가(P.c) → [비밀번호 변경](두 칸이 같을 때).
    2026-12-16(사용자 지정 「비밀번호 재확인하는 부분이 비밀번호 최초입력 폼 아래로」): 확인 칸은 새 비밀번호 칸 **아래**에 추가 — 새 비밀번호 칸은 그 자리에 그대로(접히지 않고 바로 고칠 수 있음, 고치면 확인 칸과 다시 비교).
-   전에는 확인 칸이 맨 위에 생기고 새 비밀번호 칸이 ••••로 접혀 아래로 내려갔음(누르면 다시 고침) */
-const pwReady = P => !!P.cur && lgPwOk(P.np) && P.np !== P.cur && (!P.c || P.np === P.np2);
+   전에는 확인 칸이 맨 위에 생기고 새 비밀번호 칸이 ••••로 접혀 아래로 내려갔음(누르면 다시 고침)
+   2026-12-22: [다음] 없앰 — 새 비밀번호 칸을 벗어나거나 Enter(규칙에 맞고 현재와 다를 때) = 확인 칸이 바로 아래에(pwOpen) */
+const pwReady = P => !!P.cur && lgPwOk(P.np) && P.np !== P.cur && !!P.c && P.np === P.np2;   // 2026-12-22: [다음] 없음 — 확인 칸까지 채워야 [비밀번호 변경]
+const pwOpen = () => { const P = S.pw; if (!P || P.c || pwNpMsg(P) || !lgPwOk(P.np)) return false; P.c = true; P.np2 = ''; P.err.np2 = ''; renderPw(); document.querySelector('[data-pwc="np2"]')?.focus(); return true; };   // 새 비밀번호 칸을 벗어나거나 Enter = 확인 칸이 아래에
 /* 새 비밀번호 조건 = 칸 아래 회색 안내 한 줄 + 틀릴 때만 빨간 오류(2026-12-05 사용자 지정 — 확인 칸 아래 체크 목록 3줄 대신, A안). 오류는 칸을 벗어날 때 처음 보이고, 그 뒤로는 입력할 때마다 다시 판단 */
 const PW_HINT = PW_HINT_DIFF;
 const pwNpMsg = P => pwRuleMsg(P.np) || (P.np && P.np === P.cur ? PW_SAME : '');
@@ -5874,7 +5898,7 @@ function renderPw() {
     <p class="pwc-at">마지막 변경 ${S.me.pwAt}</p>
     <div class="lg-fs">${fld('cur', '현재 비밀번호', 'current-password')}</div>
     <div class="lg-fs pwc-new">${fld('np', '새 비밀번호', 'new-password', `<p class="pwc-hint" id="pwRule">${PW_HINT}</p>`)}${P.c ? fld('np2', '새 비밀번호 확인', 'new-password') : ''}</div>
-    <div class="mbq-act"><a class="btn line" href="#profile">취소</a><button type="button" class="btn ink" data-pwgo${pwReady(P) && !P.busy ? '' : ' disabled'}>${P.c ? '비밀번호 변경' : '다음'}</button></div></article>`;
+    <div class="mbq-act"><a class="btn line" href="#profile">취소</a><button type="button" class="btn ink" data-pwgo${pwReady(P) && !P.busy ? '' : ' disabled'}>비밀번호 변경</button></div></article>`;
 }
 function pwErr(k, m) {   // 칸 아래 오류 — 다시 입력하면 지움
   S.pw.err[k] = m; const f = document.querySelector(`.pwc-f[data-pwf="${k}"]`), e = document.getElementById('pwErr-' + k); if (!f || !e) return;
@@ -5893,8 +5917,8 @@ document.addEventListener('input', e => {
   if (k !== 'cur') pwErr('np2', pwMis() ? PW_MIS : '');
   pwSync();
 });
-document.addEventListener('focusout', e => { if (e.target.matches?.('[data-pwc="np2"]') && S.pw) pwErr('np2', pwMis(true) ? PW_MIS : ''); if (e.target.matches?.('[data-pwc="np"]') && S.pw) pwErr('np', pwNpMsg(S.pw)); });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-pwc]')) { e.preventDefault(); const g = document.querySelector('[data-pwgo]'); if (g && !g.disabled) g.click(); } });
+document.addEventListener('focusout', e => { if (e.target.matches?.('[data-pwc="np2"]') && S.pw) pwErr('np2', pwMis(true) ? PW_MIS : ''); if (e.target.matches?.('[data-pwc="np"]') && S.pw) { const P = S.pw; pwErr('np', pwNpMsg(P)); if (!P.c && !pwNpMsg(P) && lgPwOk(P.np)) pwLater(() => { if (S.pw === P && !P.c && document.querySelector('.pwc') && !document.activeElement?.matches('[data-pwc="np"]')) pwOpen(); }); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-pwc]')) { e.preventDefault(); if (e.target.matches('[data-pwc="np"]') && S.pw && !S.pw.c) { if (!pwOpen()) pwErr('np', pwNpMsg(S.pw)); return; } const g = document.querySelector('[data-pwgo]'); if (g && !g.disabled) g.click(); } });
 document.addEventListener('click', e => {
   if (!S.pw || !e.target.closest('.pwc')) return;
   const eye = e.target.closest('[data-pweye]');
@@ -5903,7 +5927,6 @@ document.addEventListener('click', e => {
   if (clr) { const inp = clr.parentElement.querySelector('[data-pwc]'); inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus(); return; }
   const g = e.target.closest('[data-pwgo]'); if (!g) return;
   const P = S.pw; if (P.busy || !pwReady(P)) return;
-  if (!P.c) { P.c = true; P.np2 = ''; P.err.np2 = ''; renderPw(); document.querySelector('[data-pwc="np2"]')?.focus(); return; }   // [다음] → 확인 칸이 새 비밀번호 아래에(12-16)
   P.busy = true; g.disabled = true; g.setAttribute('aria-busy', 'true'); g.textContent = '바꾸는 중…';
   setTimeout(() => {
     P.busy = false;
@@ -7326,11 +7349,11 @@ const DN = [
     ['인증번호 · 시간 지남', 'cv2', L => { dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW })(L); L.cv.exp = Date.now() - 1000; L.cv.lock = 'time'; }, null, () => !!S.lg.cv && S.lg.cv.lock === 'time'],   // 2026-12-04: 시간이 지나거나 5번 틀리면 [인증번호 다시 받기]
     ['인증번호 · 5번 틀림', 'cv2', L => { dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW })(L); L.cv.tries = 5; L.cv.lock = 'tries'; }, null, () => !!S.lg.cv && S.lg.cv.lock === 'tries'],
     ['비밀번호 만들기', 'cv3', dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM }), null, () => !S.lg.rs?.c && document.getElementById('rsRuleErr')?.hidden !== false],
-    ['비밀번호 만들기 · 규칙에 안 맞음', 'cv3', dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM }), () => { dnType('[data-rs="np"]', 'hunet'); rsNext(); }, () => !S.lg.rs?.c && document.getElementById('rsRuleErr')?.hidden === false],   // 2026-12-19(기획 답 T-08): 칸이 채워지면 [다음]이 켜지고 누를 때 판정
+    ['비밀번호 만들기 · 규칙에 안 맞음', 'cv3', dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM }), () => { dnType('[data-rs="np"]', 'hunet'); rsPwOpen(); }, () => !S.lg.rs?.c && document.getElementById('rsRuleErr')?.hidden === false],   // 2026-12-19(기획 답 T-08): 칸이 채워지면 [다음]이 켜지고 누를 때 판정
     ['비밀번호 확인', 'cv3', L => { dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM })(L); L.rs.np = 'hunet2027'; L.rs.c = true; }, null, () => !!S.lg.rs?.c && document.getElementById('rsErr')?.hidden !== false],   // 2026-12-15: 비밀번호 → 확인 칸이 맨 위에 추가
     ['비밀번호 확인 · 일치하지 않음', 'cv3', L => { dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM })(L); L.rs.np = 'hunet2027'; L.rs.c = true; }, () => { dnType('[data-rs="np2"]', 'hunet2028'); rsNext(); }, () => !!S.lg.rs?.c && document.getElementById('rsErr')?.hidden === false],   // 2026-12-19(기획 답 T-08): 둘 다 채우면 켜지고 누를 때 판정
     ['약관 동의', 'agree', dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM }), null, () => !!S.lg.conv && !document.querySelector('[data-cvrj]')],
-    ['전환 실패 · 이미 쓰는 이메일', 'agree', dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW, ok: DN_NEW, rej: 'used' }), () => lgNext(), () => !!document.querySelector('[data-cvrj="used"]')],   // 2026-12-17: [동의하고 전환하기]를 서버가 거절
+    ['전환 실패 · 이미 쓰는 이메일', 'agree', dnCv('hunet1234', { ok: DN_CVM, rej: 'used' }), () => lgNext(), () => !!document.querySelector('[data-cvrj="used"]')],   // 2026-12-17: [동의하고 전환하기]를 서버가 거절
     ['전환 실패 · 인증 시간 지남', 'agree', dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW, ok: DN_NEW, rej: 'exp' }), () => lgNext(), () => !!document.querySelector('[data-cvrj="exp"]')],
     ['전환 완료', 'cvdone', dnCv('hunet1234', { sent: DN_CVM, ok: DN_CVM })]]],
   ['비밀번호 재설정', [
@@ -7338,7 +7361,7 @@ const DN = [
     ['가입 안 된 이메일', 'rs1', L => { dnRs(L); L.rs.email = DN_NEW; }, () => rsNext()],   // 버튼을 누른 것처럼(칸 아래 안내 + 버튼 꺼짐)
     ['인증번호', 'rs2', L => { dnRs(L); rsSend(L.rs); }],
     ['새 비밀번호', 'rs3', dnRs, null, () => !S.lg.rs?.c && !S.lg.rs?.oldHit],
-    ['같은 비밀번호', 'rs3', L => { dnRs(L); L.rs.np = RS_OLD; }, () => rsNext(), () => !S.lg.rs?.c && !!S.lg.rs?.oldHit],   // 2026-12-15: 새 비밀번호 칸에서 [다음]을 누를 때 확인
+    ['같은 비밀번호', 'rs3', L => { dnRs(L); L.rs.np = RS_OLD; }, () => rsPwOpen(), () => !S.lg.rs?.c && !!S.lg.rs?.oldHit],   // 2026-12-15: 새 비밀번호 칸에서 [다음]을 누를 때 확인
     ['새 비밀번호 확인', 'rs3', L => { dnRs(L); L.rs.np = 'hunet2027'; L.rs.c = true; }, null, () => !!S.lg.rs?.c],
     ['변경 완료 · 로그인', 'email', L => { L.email = DN_MEM; L.pwNew = true; }, null, () => !!S.lg.pwNew]]],
   ['휴넷 계정 찾기', [
@@ -7441,7 +7464,7 @@ const DN = [
   ['모달', [   // 2026-12-06(사용자 지정): 확인 창(.rs-nf)을 한곳에서 — 각 창이 실제로 뜨는 화면 위에 띄움(2026-12-15 「가입한 계정 없음」 뺌 → 7개, 2026-12-17 회원 전환 실패 둘 더함 → 9개)
     ['마이커리어 바꾸기', '#home', () => { S.auth = true; S.later = false; S.careers = [...CR_DEF]; setTimeout(() => { if (!document.getElementById('crxT')) crAsk('UX 디자이너', null); }, 900); }, null, () => !!document.getElementById('crxT')],
     ['회원 전환 나가기', 'cv1', dnCv(), () => cvExit(), () => !!document.getElementById('cvXT')],
-    ['회원 전환 실패 · 이미 쓰는 이메일', 'agree', dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW, ok: DN_NEW, rej: 'used' }), () => lgNext(), () => !!document.querySelector('[data-cvrj="used"]')],
+    ['회원 전환 실패 · 이미 쓰는 이메일', 'agree', dnCv('hunet1234', { ok: DN_CVM, rej: 'used' }), () => lgNext(), () => !!document.querySelector('[data-cvrj="used"]')],
     ['회원 전환 실패 · 인증 시간 지남', 'agree', dnCv('hunet1234', { pick: 'new', email: DN_NEW, sent: DN_NEW, ok: DN_NEW, rej: 'exp' }), () => lgNext(), () => !!document.querySelector('[data-cvrj="exp"]')],
     ['수강증 이름 확인', '#mycourses', () => { S.auth = true; S.careers = [...CR_DEF]; S.mcTab = '증명서'; S.cvT = 'pdf'; setTimeout(() => document.querySelector('[data-cvgo]')?.click(), 900); }, null, () => !!document.querySelector('.cvn')],
     ['자동 로그인 켜기', '#settings', () => { S.auth = true; S.app = false; S.set.auto = false; S.alAsk = true; }, null, () => !!document.getElementById('alT')],
