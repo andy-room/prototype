@@ -2063,6 +2063,16 @@ const BDG_ALL = [   // [id, 묶음, 메달 글자, 이름, 받은 이유, 받은
   ['f-mine', 'first', '출발', '여기서 출발', '내 커리어를 정했어요', '2026.09.05'],
   ['f-start', 'first', '시작', '첫발 뗐어요', '첫 콘텐츠를 열었어요', '2026.09.05']
 ].map(([id, g, ic, t, pr, d]) => ({ id, g, ic, t, pr, d }));
+/* 아직 못 받은 배지 = 블랭크(점선 메달 + 받는 방법, 2026-12-22 사용자 지정 「우측으로 꽉 차게 개수를 늘리고 블랭크 배지 스타일도」) — 추가 제안. 묶음마다 줄 끝까지만 채움(칸 수 6 · 4 · 3 · 2) */
+const BDG_LOCK = {
+  first: [['핀', '첫 스크랩', '콘텐츠나 스킬을 스크랩해요'], ['리뷰', '첫 리뷰', '들은 과정에 리뷰를 남겨요'], ['경로', '첫 경로보기', '두 커리어 사이 경로를 열어 봐요'], ['증명', '첫 증명서', '증명서를 처음 받아요'], ['공유', '첫 공유', '콘텐츠를 공유해요']],
+  skill: [['15', '스킬 15개 모으기', '스킬 15개를 모아요'], ['1K', '1,000pt 찍기', '1,000pt를 넘긴 스킬을 만들어요'], ['30', '스킬 30개 모으기', '스킬 30개를 모아요'], ['평균', '평균 넘어서기', '전체 평균을 넘긴 스킬을 만들어요'], ['2K', '2,000pt 찍기', '2,000pt를 넘긴 스킬을 만들어요']],
+  career: [['25%', '4분의 1 도착', '커리어 필요 스킬의 25%를 채워요'], ['50%', '절반 도착', '커리어 필요 스킬의 50%를 채워요'], ['75%', '거의 다 왔어요', '커리어 필요 스킬의 75%를 채워요'], ['완성', '커리어 완성', '커리어 필요 스킬을 모두 채워요'], ['2nd', '두 번째 커리어', '관심 커리어의 스킬을 하나 채워요']],
+  done: [['20', '20개 완주', '콘텐츠 20개를 끝내요'], ['30', '30개 완주', '콘텐츠 30개를 끝내요'], ['50', '50개 완주', '콘텐츠 50개를 끝내요'], ['70', '70개 완주', '콘텐츠 70개를 끝내요'], ['100', '100개 완주', '콘텐츠 100개를 끝내요']],
+  steady: [['8주', '8주째 꾸준히', '매주 한 번 이상, 8주를 이어 가요'], ['60일', '공부한 날 60일', '학습한 날을 60일로 늘려요'], ['12주', '12주째 꾸준히', '매주 한 번 이상, 12주를 이어 가요'], ['100일', '공부한 날 100일', '학습한 날을 100일로 늘려요'], ['1년', '1년을 함께', '매달 한 번 이상, 1년을 이어 가요']],
+  rec: [['하루', '하루 최고 기록', '하루 학습 시간 최고 기록을 넘어요'], ['월간', '이번 달 최고 기록', '한 달 학습 시간 최고 기록을 넘어요'], ['pt', '포인트 최고 기록', '한 주에 얻은 포인트 최고 기록을 넘어요'], ['완주', '완주 최고 기록', '한 달에 끝낸 콘텐츠 최고 기록을 넘어요'], ['연속', '연속 최고 기록', '이어서 학습한 날 최고 기록을 넘어요']]
+};
+const bdgBlanks = (g, n) => { const need = c => Math.ceil(n / c) * c - n; return BDG_LOCK[g].filter((_, j) => j < Math.max(...[6, 4, 3, 2].map(need))).map(([ic, t, how], j) => `<li class="bl${[6, 4, 3, 2].filter(c => j >= need(c)).map(c => ` h${c}`).join('')}"><div class="bdg-it off">${bdgMedal({ g, ic }, 56).replace('class="bdg-m"', 'class="bdg-m off"')}<b>${esc(t)}</b><span>${esc(how)}</span><small>아직 못 받았어요</small></div></li>`).join(''); };
 const BDG = () => !S.auth || S.fresh ? [] : S.bdgN ? BDG_ALL.slice(-S.bdgN) : BDG_ALL;   // 받은 배지(최근 받은 순)
 const BDG_HEX = '32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5', BDG_HEXI = '32,11 50,21.5 50,42.5 32,53 14,42.5 14,21.5';
 const bdgMedal = (b, sz) => `<svg class="bdg-m" style="--gc:${BDG_COL[b.g]}" width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true"><polygon class="rg" points="${BDG_HEX}"/><polygon class="hx" points="${BDG_HEX}"/><polygon class="in" points="${BDG_HEXI}"/><text x="32" y="${b.ic.length > 2 ? 37.5 : 39.5}" text-anchor="middle" font-size="${b.ic.length > 2 ? 12.5 : 15}">${esc(b.ic)}</text></svg>`;
@@ -2109,7 +2119,7 @@ function renderMyBadges() {   // #mybadges = 획득한 배지 전체(묶음별) 
 function bdgHTML(inR) {   // 화면(#mybadges)과 마이클래스 오른쪽 구역이 같이 씀
   const E = BDG(), H = inR ? 'h2' : 'h1', G = inR ? 'h3' : 'h2', card = b => `<li><button type="button" class="bdg-it" data-bdg="${b.id}" aria-haspopup="dialog">${bdgMedal(b, 56)}<b>${esc(b.t)}</b><span>${esc(b.pr)}</span><small class="num">${b.d}</small></button></li>`;
   return `<${H}${inR ? ' class="crx-pg-t"' : ''}>획득한 배지</${H}><p class="msa-sum">받은 배지 <b class="num">${E.length}개</b>${E.length ? `<i aria-hidden="true">·</i>최근 ${E[0].d}` : ''}</p>
-    ${E.length ? BDG_GRP.map(([g, nm]) => { const L = E.filter(b => b.g === g); return L.length ? `<section class="bdg-grp"><${G}>${nm}<small class="num">${L.length}</small></${G}><ul class="bdg-l">${L.map(card).join('')}</ul></section>` : ''; }).join('')
+    ${E.length ? BDG_GRP.map(([g, nm]) => { const L = E.filter(b => b.g === g); return L.length ? `<section class="bdg-grp"><${G}>${nm}<small class="num">${L.length}</small></${G}><ul class="bdg-l">${L.map(card).join('')}${bdgBlanks(g, L.length)}</ul></section>` : ''; }).join('')
       : '<div class="msa-empty">아직 받은 배지가 없어요. 콘텐츠를 학습하면 첫 배지를 받아요</div>'}`;
 }
 /* 배지 정보 = 화면 가운데 모달(2026-12-22 사용자 지정 「각각의 배지 정보는 중앙 모달로 · 모달 뜨면서 배지 회전 · 모달에서 좌우로 넘기기」) — 추가 제안
@@ -2146,8 +2156,8 @@ function bdgOpen(id) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-bdg]'); if (b) bdgOpen(b.dataset.bdg); });
 function mchHTML() {   // 맨 위 띠 = 프로필(이름 · 멤버십 — 사진은 2026-12-22 사용자 지정으로 뺌, 사진에 붙어 있던 나의 갤럭시 = 바로가기 첫 아이콘) · 알림 · 바로가기 + 커리어 바
-  return `<section class="fbox mch" aria-label="내 프로필과 커리어"><div class="mch-top"><div class="prof-id"><div class="prof-nm"><b>${NAME}</b></div><button type="button" class="prof-ms${mbMem() ? '' : ' off'}" data-goms title="멤버십 정보 보기">${mbMem() ? `<i class="dot ${({ pay: 'pay', quit: 'blue', trial: 'trial' })[S.mb.st] || 'on'}" aria-hidden="true"></i>HU 멤버십` : '멤버십 가입하기'}${I.right}</button></div>
-    ${mchAchHTML()}${notiBox()}<div class="prof-acts"><a class="prof-ic" href="#mygalaxy" title="나의 갤럭시" aria-label="나의 갤럭시 보기">${I.galaxy}</a><button type="button" class="prof-ic" data-goinfo title="기본 정보" aria-label="기본 정보">${I.user}</button><button type="button" class="prof-ic" data-gobuy title="구매내역" aria-label="구매내역">${OD_WON}</button><button type="button" class="prof-ic" data-goset title="설정" aria-label="설정">${I.gear}</button></div></div>
+  return `<section class="fbox mch" aria-label="내 프로필과 커리어"><div class="mch-top"><span class="prof-avw"><img class="prof-av" src="${AV}" alt="${esc(NAME)} 프로필 사진"><a class="prof-gx" href="#mygalaxy" title="나의 갤럭시" aria-label="나의 갤럭시 보기">${I.galaxy}</a></span><div class="prof-id"><div class="prof-nm"><b>${NAME}</b></div><button type="button" class="prof-ms${mbMem() ? '' : ' off'}" data-goms title="멤버십 정보 보기">${mbMem() ? `<i class="dot ${({ pay: 'pay', quit: 'blue', trial: 'trial' })[S.mb.st] || 'on'}" aria-hidden="true"></i>HU 멤버십` : '멤버십 가입하기'}${I.right}</button></div>
+    ${mchAchHTML()}${notiBox()}<div class="prof-acts"><button type="button" class="prof-ic" data-goinfo title="기본 정보" aria-label="기본 정보">${I.user}</button><button type="button" class="prof-ic" data-gobuy title="구매내역" aria-label="구매내역">${OD_WON}</button><button type="button" class="prof-ic" data-goset title="설정" aria-label="설정">${I.gear}</button></div></div>
     ${crBarHTML()}</section>`;
 }
 function dashPeriodBind(el) {   // 학습 현황 기간 탭: 대시보드 전체를 다시 그리지 않고 탭 표시 · 네 칸 · 그래프만 바꿈(60차) — 3차: 오른쪽 칸만 다시 그릴 때도 씀
@@ -2261,14 +2271,14 @@ function crcData(c) {   // 전체보기(#skc/<커리어>) — 카드에 보인 �
   const top = crCs(c).map(x => x.cd), T = new Set(top), rest = new Map(); c.pool.forEach(k => skIx(k).forEach(x => { if (!T.has(x.cd) && course(x.cd)) rest.set(x.cd, n(x.cd)); }));
   return { all: [...top, ...[...rest].sort((a, b) => b[1] - a[1]).map(x => x[0])].slice(0, 60), mine: [...[...lrn].sort((a, b) => b[1] - a[1]).map(x => x[0]), ...[...done.keys()].filter(cd => !lrn.has(cd))], lrn, done };
 }
-function crCvHTML(k) {
-  const c = careerOf(k); if (!c) return ''; const P = new Set(c.pool), cs = crCs(c).slice(0, 12), pg = [0, 4, 8].map(i => cs.slice(i, i + 4)).filter(x => x.length);   // 한 번에 4개(2 × 2)씩 넘기는 캐러셀(2026-12-22 사용자 지정)
-  return `${pkTop({ ico: CIM(34), c: DOMC.career, name: c.k, sub: c.fam, desc: `${c.pool.slice(0, 3).join(', ')} 같은 스킬로 ${c.fam} 업무를 이끄는 커리어예요`,
+function crCvHTML(k) {   // 순서 = 커리어 기본 정보 │ 학습 통계 → 필요 스킬 → 많이 학습하는 콘텐츠(2026-12-22 사용자 지정)
+  const c = careerOf(k); if (!c) return ''; const P = new Set(c.pool), cs = crCs(c).slice(0, 12), pg = [0, 4, 8].map(i => cs.slice(i, i + 4)).filter(x => x.length);   // 한 번에 4개씩 한 줄로 넘기는 캐러셀(좁으면 2 × 2, 2026-12-22 사용자 지정)
+  return `<div class="ccv-2 ccv-top"><div class="ccv-i">${pkTop({ ico: CIM(34), c: DOMC.career, name: c.k, sub: c.fam, desc: `${c.pool.slice(0, 3).join(', ')} 같은 스킬로 ${c.fam} 업무를 이끄는 커리어예요`,
       stats: [['커리어 보유자', `${(hash(c.k) % 5000 + 800).toLocaleString()}명`], ['필요 스킬', `${c.pool.length}개`]],
-      act: S.careers.includes(c.k) ? '' : `<button type="button" class="btn ink sm crv-b" data-save="k:${esc(c.k)}">${S.auth && S.careers.length ? '기본 커리어로 바꾸기' : '기본 커리어로 정하기'}</button>` })}
+      act: S.careers.includes(c.k) ? '' : `<button type="button" class="btn ink sm crv-b" data-save="k:${esc(c.k)}">${S.auth && S.careers.length ? '기본 커리어로 바꾸기' : '기본 커리어로 정하기'}</button>` })}</div>
+    <section class="ccv-g">${crStatHTML()}</section></div>
     ${cskHTML(c.k)}
-    <div class="ccv-s ccv-2"><section class="ccv-c crx-td"><div class="fd-sk-h"><h3>많이 학습하는 콘텐츠</h3><span class="rail-nav"><button data-rail="-1" aria-label="이전 콘텐츠">${I.left}</button><button data-rail="1" aria-label="다음 콘텐츠">${I.right}</button></span><a class="fd-sk-all" href="#skc/${encodeURIComponent(c.k)}">전체보기<span aria-hidden="true">${I.right}</span></a></div><div class="rail"><div class="rail-track ccd-t">${pg.map(L => `<div class="ccd-l">${L.map(x => { const f = info(x.cd); return `<button type="button" class="ccd" data-pkey="c/${x.cd}" title="${esc(x.title)}">${thumb(x, 'ccd-th')}<b>${esc(x.title)}</b>${skTagS(f.sks.find(y => P.has(y)), f.pt)}</button>`; }).join('')}</div>`).join('')}</div></div></section>
-    <section class="ccv-g">${crStatHTML()}</section></div>`;
+    <section class="ccv-s ccv-c crx-td"><div class="fd-sk-h"><h3>많이 학습하는 콘텐츠</h3><span class="rail-nav"><button data-rail="-1" aria-label="이전 콘텐츠">${I.left}</button><button data-rail="1" aria-label="다음 콘텐츠">${I.right}</button></span><a class="fd-sk-all" href="#skc/${encodeURIComponent(c.k)}">전체보기<span aria-hidden="true">${I.right}</span></a></div><div class="rail"><div class="rail-track ccd-t">${pg.map(L => `<div class="ccd-l">${L.map(x => { const f = info(x.cd); return `<button type="button" class="ccd" data-pkey="c/${x.cd}" title="${esc(x.title)}">${thumb(x, 'ccd-th')}<b>${esc(x.title)}</b>${skTagS(f.sks.find(y => P.has(y)), f.pt)}</button>`; }).join('')}</div>`).join('')}</div></div></section>`;
 }
 const popLg = k => `<div class="pop-lg"><span class="pop-i"><i aria-hidden="true"></i>나</span><span class="all"><i aria-hidden="true"></i>${esc(k)} 평균</span></div>`;
 function popRadar(ks, me, all) {   // 두 다각형 = 같은 눈금(가장 큰 값 = 바깥 테두리). 이름을 누르면 스킬 정보
@@ -2413,7 +2423,7 @@ function crxStick() {   // 반반(2026-12-22 사용자 지정 「우측은 스�
   const sc = crxSc(), pt = parseFloat(getComputedStyle(sc).paddingTop) || 0, g = 24, H = sc.clientHeight - g * 2; r.parentElement.style.setProperty('--dpt', `${pt}px`); r.parentElement.style.setProperty('--dpb', getComputedStyle(sc).paddingBottom);   // sticky 기준 = 스크롤 칸 안쪽 여백 아래라 그만큼 뺌
   let over = l.offsetHeight - H; if (over > 0 && L) { const h = L.offsetHeight, m = Math.min(h, 126); if (h > m) { L.style.maxHeight = `${Math.max(m, h - over)}px`; over = l.offsetHeight - H; } }
   l.style.top = `${Math.round(g - Math.max(0, over) - pt)}px`; l.style.minHeight = `${H}px`;   // 짧으면 화면 높이까지 늘려 로그아웃이 왼쪽 구역 맨 아래에
-  r.style.height = r.classList.contains('is-gx') ? `${Math.max(320, sc.clientHeight)}px` : '';   // 갤럭시 = 화면 높이만큼
+  r.style.height = r.classList.contains('is-gx') ? `${Math.max(320, H)}px` : '';   // 갤럭시 = 화면 높이에서 위아래 24씩 뺀 만큼
 }
 window.addEventListener('resize', () => requestAnimationFrame(crxFit));
 function crxSkDraw() { const o = document.querySelector('.crx .crx-sk'); if (!o) return; o.outerHTML = crxSkHTML(); document.querySelectorAll('.crx .crx-sk .msk-l').forEach(scrollFade); pkOnSync(); crxStick(); }

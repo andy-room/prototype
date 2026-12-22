@@ -8189,7 +8189,6 @@ button.crw-nd:focus-visible .dot{outline:2px solid var(--key);outline-offset:2px
 .crx-pk.is-pg .bdg-grp{margin-top:var(--spacing-12)}
 .crx-pk.is-pg .bdg-grp h3{display:flex;align-items:baseline;gap:var(--spacing-3);margin:0 0 var(--spacing-6);font-size:var(--fs-m);font-weight:var(--font-bold);letter-spacing:var(--tracking-tight)}
 .crx-pk.is-pg .bdg-grp h3 small{font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-45)}
-.crx-pk.is-pg .bdg-l{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .crx-pk.is-pg .msa-hd{margin-top:var(--spacing-8)}
 .crx-pk.is-pg .mcl-cards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-top:var(--spacing-8)}
 .crx-pk.is-pg .cv-note{padding:0}
@@ -8236,6 +8235,13 @@ html[data-ac] .fd-c .mch .mch-a.on{background:color-mix(in srgb,var(--ac) 9%,var
 .ccd{display:flex;flex-direction:column;align-items:flex-start;gap:var(--spacing-4);min-width:0;text-align:left;color:var(--ink);letter-spacing:var(--tracking-tight)}
 .ccd .th{width:100%;height:auto;aspect-ratio:16 / 9;border-radius:var(--radius-md);object-fit:cover;background:var(--bg-faint)}
 .ccd b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(2em * var(--lh-heading));font-size:var(--fs-s);font-weight:var(--font-medium);line-height:var(--lh-heading);word-break:keep-all}
+.ccv-i{min-width:0}
+@container crxr (min-width:640px){ .ccd-l{grid-template-columns:repeat(4,minmax(0,1fr))} }   /* 한 줄에 카드 4개(2026-12-22 사용자 지정) — 좁으면 2 × 2 */
+@container crxr (min-width:640px) and (max-width:959px){   /* 기본 정보 칸이 좁을 때 = 이름 20, [기본 커리어로 바꾸기]는 이름 오른쪽 끝 그대로 */
+  .ccv-i .pk-hd{gap:var(--spacing-4)}
+  .ccv-i .pk-hd .pk-t{font-size:var(--text-20)}
+  .crx-pk .ccv-i .pk-hd>.crv-b{padding:0 var(--spacing-6)}
+}
 .ccd:hover b{text-decoration:underline;text-underline-offset:3px}
 .crx-st{scroll-margin-top:var(--spacing-12)}
 /* 왼쪽 아래 = 내 스크랩(이 커리어) */
@@ -8297,21 +8303,13 @@ body[data-page="dashboard"].dash-full .dash{background:var(--bg-surface)}
   .fd-c.fd-mp.fd-mp{gap:0!important;row-gap:0!important}
   .fd-c.fd-mp>.fbox.mch{border-bottom:var(--spacing-4) solid var(--canvas)}
 }
-/* 마이클래스 = LNB │ 왼쪽 구역 │ 오른쪽 구역(2026-12-22 사용자 지정 「왼쪽 구역을 LNB 옆으로 붙이고, 우측은 중앙 정렬 · 가로폭은 콘텐츠 상세와 같게」)
-   왼쪽 = LNB에 붙은 칸(30%, 344~400), 세로선은 화면 끝까지. 오른쪽 = 남은 자리 가운데, 최대 1200(콘텐츠 상세 #view와 같은 값) */
-body[data-page="dashboard"].dash-full .dash:has(.crx.half){padding-left:0;padding-top:0;padding-bottom:0}
-body[data-page="dashboard"].dash-full:not(.pk-open) .dash:has(.crx.half){padding-right:0}
-body[data-page="dashboard"].dash-full .dash>.fd-c:has(.crx.half){--mc-w:clamp(344px,30%,400px);--mc-p:var(--spacing-16);position:relative;max-width:none;margin-top:0;min-height:100%;align-content:start;padding-bottom:var(--spacing-20)}
-.fd-c:has(.crx.half)::before{content:'';position:absolute;top:0;bottom:0;left:var(--mc-w);border-left:var(--border-1) solid var(--line);pointer-events:none}
-.fd-c .fbox.crx.half{grid-template-columns:var(--mc-w) minmax(0,1fr);column-gap:0}
-.fd-c .fbox.crx.half::after{display:none}
-.fd-c .crx.half>.crx-l{margin:var(--spacing-12) 0;padding:0 var(--spacing-12)}
-.fd-c .crx.half>.crx-r{justify-self:center;width:min(100% - var(--mc-p) * 2,1200px);padding-top:var(--spacing-12)}
-.fd-c .crx.half>.crx-r.is-gx{top:0;width:100%;margin:0;padding-top:0;border-radius:0}
-@media (max-width:1279px){ body[data-page="dashboard"].dash-full .dash>.fd-c:has(.crx.half){--mc-p:var(--spacing-12)} }
-/* 프로필 = 사진 없음: 이름 · 바로가기 / 알림 / 배지 · 증명서 */
-.fd-c .mch .mch-top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"id acts" "pn pn" "ach ach"}
-.fd-c .mch .prof-acts{align-self:start}
+/* 마이클래스 = 왼쪽 · 오른쪽 구역을 한 묶음으로 화면 가운데(2026-12-22 사용자 지정 「전체 레이아웃 중앙 · 왼쪽 붙이지 말고 · 전체 최대 폭은 콘텐츠 목록과 같게」, 브랜치 hu-v5-myclass-center)
+   최대 1800 · 좌우 32 = 콘텐츠 목록(#view · .main)과 같은 값. 왼쪽 30%(320 ~ 440), 오른쪽 = 남은 폭 전부, 세로선은 두 구역 사이 */
+body[data-page="dashboard"].dash-full .dash:has(.crx.half){padding-top:0;padding-bottom:0}
+body[data-page="dashboard"].dash-full .dash>.fd-c:has(.crx.half){--mc-w:clamp(320px,30%,440px);max-width:1800px;margin-top:0;padding:var(--spacing-16) 0 var(--spacing-20)}
+.fd-c .fbox.crx.half{grid-template-columns:var(--mc-w) minmax(0,1fr);column-gap:var(--mc-g)}
+.fd-c .fbox.crx.half::after{left:calc(var(--mc-w) + var(--mc-g) / 2)}
+.fd-c .crx.half>.crx-r.is-gx{top:var(--spacing-12);margin:0;padding-top:0}
 /* 로그아웃 = 왼쪽 구역 맨 아래(2026-12-22 사용자 지정) — 왼쪽이 짧으면 화면 높이까지 늘어나 바닥에 */
 .fd-c .crx.half>.crx-l{display:flex;flex-direction:column}
 .fd-c .crx.half>.crx-l>*{flex:none}
@@ -8332,3 +8330,13 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 @media (prefers-reduced-motion:reduce){ .crb-lk em{transition-duration:0s!important} }
 .crx .crx-sk .fd-sk-h:has(.scr-h){gap:0}
 .crx .crx-sk .fd-sk-h>.scr-h+.pills{margin-left:var(--spacing-2)}   /* 핀 ↔ 콘텐츠 탭 = 8(2026-12-22 사용자 지정 「간격 줄이기」, 전 20) */
+/* 배지 = 줄마다 오른쪽 끝까지(2026-12-22 사용자 지정) — 칸 수를 6 · 4 · 3 · 2로 정하고 남는 자리는 블랭크 배지(.bl)로. .hN = N칸일 때 넘치는 것 숨김 */
+.bdg-grp{container-type:inline-size;container-name:bdgg}
+.bdg-grp .bdg-l{grid-template-columns:repeat(6,minmax(0,1fr))}
+@container bdgg (min-width:960px){ .bdg-l>.h6{display:none} }
+@container bdgg (min-width:640px) and (max-width:959.98px){ .bdg-grp .bdg-l{grid-template-columns:repeat(4,minmax(0,1fr))} .bdg-l>.h4{display:none} }
+@container bdgg (min-width:460px) and (max-width:639.98px){ .bdg-grp .bdg-l{grid-template-columns:repeat(3,minmax(0,1fr))} .bdg-l>.h3{display:none} }
+@container bdgg (max-width:459.98px){ .bdg-grp .bdg-l{grid-template-columns:repeat(2,minmax(0,1fr))} .bdg-l>.h2{display:none} }
+.bdg-it.off,.bdg-it.off:hover{background:none;cursor:default}
+.bdg-it.off b{font-weight:var(--font-medium);color:var(--typography-black-60)}
+.bdg-it.off span{color:var(--typography-black-45)}
