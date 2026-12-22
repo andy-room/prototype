@@ -43,7 +43,7 @@
 }
 .cs-toolbar .cs-cnt b {color:var(--typography-black-100);font-family:var(--font-number)}
 .cs-list {margin-top:var(--spacing-2)}
-.cs-row {display:flex;align-items:center;gap:var(--spacing-6);padding:var(--spacing-10) 0;min-height:93px;border-bottom:var(--border-1) solid var(--line-layout);cursor:pointer;transition:background .15s}
+.cs-row {display:flex;align-items:center;gap:var(--spacing-6);padding:var(--spacing-10) var(--spacing-4);min-height:93px;border-bottom:var(--border-1) solid var(--line-layout);cursor:pointer;transition:background .15s}
 .cs-row:hover .cs-t {color:var(--typography-black-100)}
 .cs-row:hover .cs-t .cs-x, .cs-faq .cs-q:hover .cs-qt, .cs-card:hover .cs-n, .cs-nav2 a:hover span {text-decoration:underline;text-underline-offset:3px}
 .cs-row .cs-tt {flex:1;min-width:0}
@@ -109,14 +109,14 @@
 .cs-sbox:focus-within {border-color:var(--typography-black-100)}
 .cs-sbox input {flex:1;min-width:0;border:0;background:none;outline:none;font-size:var(--fs-m);color:var(--typography-black-100)}
 .cs-sbox input::placeholder {color:var(--typography-black-45)}
-.cs-faq .cs-q {display:flex;align-items:center;gap:var(--spacing-8);width:100%;text-align:left;padding:var(--spacing-10) 0;min-height:80px;border-bottom:var(--border-1) solid var(--line-layout)}
+.cs-faq .cs-q {display:flex;align-items:center;gap:var(--spacing-8);width:100%;text-align:left;padding:var(--spacing-10) var(--spacing-4);min-height:80px;border-bottom:var(--border-1) solid var(--line-layout)}
 .cs-faq .cs-q .cs-cat {font-size:var(--fs-s);color:var(--typography-black-45);margin-top:var(--spacing-2)}
 .cs-faq .cs-q .cs-qt {font-size:var(--fs-m);line-height:var(--lh-heading);font-weight:var(--font-normal);color:var(--typography-black-80)}
 .cs-faq .cs-q .cs-chev {margin-left:auto;color:var(--typography-black-45);transition:transform .2s}
 .cs-faq .cs-item.cs-open .cs-q {border-bottom-color:transparent;padding-bottom:var(--spacing-6);min-height:0}
 .cs-faq .cs-item.cs-open .cs-q .cs-chev {transform:rotate(180deg)}
 .cs-faq .cs-item.cs-open .cs-qt {font-weight:var(--font-bold);color:var(--typography-black-100)}
-.cs-faq .cs-a {display:none;padding:0 0 var(--spacing-10);border-bottom:var(--border-1) solid var(--line-layout)}
+.cs-faq .cs-a {display:none;padding:0 var(--spacing-4) var(--spacing-10);border-bottom:var(--border-1) solid var(--line-layout)}
 .cs-faq .cs-item.cs-open .cs-a {display:block}
 .cs-faq .cs-a .cs-box {background:var(--bg-page);border-radius:var(--radius-md);padding:var(--spacing-8) var(--spacing-10);font-size:var(--fs-s);line-height:var(--lh-body);color:var(--typography-black-60)}
 .cs-empty {display:flex;flex-direction:column;align-items:center;text-align:center;padding:var(--spacing-32) var(--spacing-8);gap:var(--spacing-6)}
@@ -154,8 +154,10 @@
 .cs-hero .cs-deco {position:absolute;right:-30px;top:-30px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.14)}
 .cs-hero .cs-deco2 {position:absolute;right:70px;bottom:-60px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.1)}
 .cs-nav2 {border-top:var(--border-1) solid var(--line-layout);margin-top:var(--spacing-4)}
-.cs-nav2 a {display:flex;align-items:center;gap:var(--spacing-8);padding:var(--spacing-8) var(--spacing-2);border-bottom:var(--border-1) solid var(--line-layout);font-size:var(--fs-s);cursor:pointer}
-.cs-nav2 a:hover {background:var(--bg-page)}
+.cs-nav2 a {display:flex;align-items:center;gap:var(--spacing-8);padding:var(--spacing-8) var(--spacing-4);border-bottom:var(--border-1) solid var(--line-layout);font-size:var(--fs-s);cursor:pointer}
+/* 2026-12-22(팀장님 피드백): 이전 글 · 다음 글 hover = 공지 목록 줄(.cs-row)과 같게 — 회색 바탕 없이 제목만 진해지고 밑줄(글자 앞뒤 여백 없이 바탕이 딱 붙던 것). 「이전 글 · 다음 글」 앞 글자는 그대로 */
+.cs-nav2 a {transition:background .15s}
+.cs-nav2 a:hover span {color:var(--typography-black-100)}
 .cs-nav2 a em {font-style:normal;width:64px;color:var(--typography-black-45);font-weight:var(--font-medium);flex:none}
 .cs-nav2 a span {flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cs-nav2 a small {font-size:var(--fs-s);color:var(--typography-black-45);font-family:var(--font-number)}
@@ -170,11 +172,13 @@
 .cs-fld {margin-top:var(--spacing-16)}
 .cs-fld>label, .cs-fld>.cs-lb {display:flex;align-items:baseline;gap:var(--spacing-3);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-80);margin-bottom:var(--spacing-3)}
 .cs-fld .cs-opt {font-weight:var(--font-normal);color:var(--typography-black-45);font-size:var(--fs-s)}
-.cs-inp, .cs-ta {width:100%;border:var(--border-1) solid var(--line-outline);border-radius:var(--radius-md);background:var(--bg-surface);padding:0 var(--spacing-8);height:48px;font-size:var(--fs-m);outline:none;transition:border-color .15s}
-.cs-ta {height:180px;padding:var(--spacing-6) var(--spacing-8);line-height:var(--lh-body);resize:vertical;display:block}
-.cs-inp::placeholder, .cs-ta::placeholder {color:var(--typography-black-45)}
-.cs-inp:focus, .cs-ta:focus {border-color:var(--ink-bg);box-shadow:0 0 0 1px var(--ink-bg)}
-.cs-inp.cs-err, .cs-ta.cs-err {border-color:var(--color-role-error);box-shadow:0 0 0 1px var(--color-role-error)}
+/* 2026-12-22: 1:1 문의 입력칸은 새 스타일 없이 공통 입력 재사용 — 한 줄 = .od-in · 여러 줄 = .mb-ta (회색 바탕). 여기서는 높이 · 오류 표시만 */
+.cs-fld .mb-ta {min-height:180px;display:block}
+.cs-fld.mb-fs .cs-fm {margin-top:0}
+/* 입력 묶음(hu/form-field · .mb-fs)처럼 글자 수는 입력칸 안쪽 — 여러 줄 = 왼쪽 아래(.lvq-cnt) · 한 줄은 오른쪽 가운데 */
+.cs-one .od-in {padding-right:calc(var(--spacing-20) + var(--spacing-12))}
+.cs-one .lvq-cnt {left:auto;right:var(--spacing-6);bottom:50%;transform:translateY(50%)}
+.cs-fld .od-in.cs-err, .cs-fld .mb-ta.cs-err {box-shadow:inset 0 0 0 1.5px var(--st-err)}
 .cs-fm {display:flex;justify-content:space-between;margin-top:var(--spacing-4);font-size:var(--fs-s);color:var(--typography-black-45);gap:var(--spacing-6)}
 .cs-fm .cs-e {color:var(--color-role-error);font-weight:var(--font-medium)}
 .cs-fm .cs-c {margin-left:auto;font-family:var(--font-number)}
@@ -228,7 +232,7 @@
   .cs-ph .cs-contact {width:100%;justify-content:center}
   .cs-tabs {margin-top:var(--spacing-16);margin-right:calc(var(--spacing-8) * -1);padding-right:var(--spacing-8)}
   .cs-tabs.cs-has2 {border-bottom-color:transparent}
-  .cs-row {padding:var(--spacing-10) 0;min-height:88px;gap:var(--spacing-6)}
+  .cs-row {padding:var(--spacing-10) var(--spacing-4);min-height:88px;gap:var(--spacing-6)}
   .cs-grid {grid-template-columns:minmax(0,1fr);gap:var(--spacing-12)}
   .cs-toolbar .cs-sbox, .cs-ftop .cs-sbox {width:100%}
   .cs-ftop {padding-bottom:0}
