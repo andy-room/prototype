@@ -1939,7 +1939,7 @@ const CR_DEF = ['서비스 기획자'];   // 최초 로그인 마이커리어 �
 const CRW = 'path/';   // 오른쪽 구역 「커리어 경로」 보기 열쇠(S.crIn) — 이웃한 두 커리어, 몇 번째 사이인지 = S.crwI(0 = 기본 ↔ 첫째)
 const CRI_MAX = 3;   // 관심 커리어 최대 개수
 const crBase = () => S.careers[0] || CR_DEF[0];
-const crInt = () => (S.crInt || (S.crInt = [])).filter(k => k !== crBase() && careerOf(k)).slice(0, CRI_MAX);   // 내 커리어 = 기본 포함 최대 4개(2026-12-22 사용자 지정)
+const crInt = () => (S.crInt || (S.crInt = [])).filter(k => k !== crBase() && careerOf(k)).slice(0, CRI_MAX + (S.crOff && S.crOff === crBase() ? 1 : 0));   // S.crOff = 마이클래스 목록에서 뺀 마이커리어   // 내 커리어 = 기본 포함 최대 4개(2026-12-22 사용자 지정)
 const crCur = () => { const k = S.crView; return k && crInt().includes(k) ? k : crBase(); };
 const crOwnOf = k => { const c = careerOf(k); if (!c) return []; const b = crBase(); if (k === b) return crNew(k) ? [] : c.pool.slice(0, 3);   // 기본 커리어 = 마이 스킬과 같은 3개
   const H = [...(S.crHad || [])]; if (H.includes(k)) return c.pool.slice(0, 3);   // 전에 기본이던 커리어 = 그때 가진 스킬 그대로
@@ -3566,7 +3566,7 @@ function crSet(k) {   // 마이커리어 정하기 · 바꾸기(늘 한 개, 사
   // 전 기본 커리어는 내 커리어에 남음(2026-12-22 사용자 지정 「남기기」): 새 기본 바로 아래 첫 줄, 가진 스킬 기록도 그대로(S.crHad) — 다시 기본으로 바꾸면 기록이 돌아옴. 네 자리가 다 찼으면 맨 아래 하나가 빠짐(crOut, 되묻는 창 · 알림에서 알림)
   const had = S.careers.length, old = S.careers[0], out = crOut(k); if (had && old !== k) {
     if (!S.crHad) S.crHad = new Set(); if (!crNew(old)) S.crHad.add(old);
-    S.crInt = [old, ...crInt().filter(x => x !== k)].slice(0, CRI_MAX); S.crNew = new Set(S.crHad.has(k) ? [] : [k]); S.crwI = 0;
+    S.crInt = [...(S.crOff === old ? [] : [old]), ...crInt().filter(x => x !== k)].slice(0, CRI_MAX); S.crNew = new Set(S.crHad.has(k) ? [] : [k]); S.crwI = 0;
   }
   S.careers = [k]; S.lvCount = !!had; S.dashRise = true;
   toast(had ? crDone(k, out) : `${k}${josa(k, '을', '를')} ${crWord()}로 정했어요`);
@@ -5299,7 +5299,7 @@ function peekCareer(k) {
       stats: [['커리어 보유자', `${(hash(c.k) % 5000 + 800).toLocaleString()}명`], ['필요 스킬', `${c.pool.length}개`]] })}
     <div class="pk-s"><div class="lbl">필요 스킬</div><div class="pk-tags">${c.pool.map(x => skTagBtn(x)).join('')}</div></div>
     <div class="pk-s"><div class="lbl">이 커리어에서 많이 학습하는 콘텐츠</div>${cs.map(pkMini).join('')}</div>
-    <div class="pk-act">${mine ? '<button class="btn line" disabled>나의 마이커리어예요</button>' : `<button class="btn ink" data-save="k:${esc(c.k)}">${S.auth && S.careers.length ? '마이커리어로 바꾸기' : '마이커리어로 정하기'}</button>`}</div>`;   // 2026-12-04: 마이커리어는 늘 한 개(사용자 지정) — 담기(최대 3 · 빼기) 대신 정하기 / 바꾸기, 지금 커리어는 빼지 않음
+    <div class="pk-act">${S.auth && current[0] === 'dashboard' && MCB.on() ? (!MCB.has(c.k) ? `<button class="btn ink" data-mcr="${esc(c.k)}">내 커리어에 담기</button>` : MCB.one() ? '<button class="btn line" disabled>내 커리어예요</button>' : `<button class="btn line" data-mcr="${esc(c.k)}">내 커리어에서 빼기</button>`) : mine ? '<button class="btn line" disabled>나의 마이커리어예요</button>' : `<button class="btn ink" data-save="k:${esc(c.k)}">${S.auth && S.careers.length ? '마이커리어로 바꾸기' : '마이커리어로 정하기'}</button>`}</div>`;   // 2026-12-04: 마이커리어는 늘 한 개(사용자 지정) — 담기(최대 3 · 빼기) 대신 정하기 / 바꾸기, 지금 커리어는 빼지 않음
 }
 /* 47차: 정보 패널의 스킬 목록 — 마이 대시보드 '마이 스킬'과 같은 모양(분야 입체 아이콘 + 이름, 2열, 상자 없음), 글자는 15px로 조금 크게. 누르면 그 스킬 패널로 */
 const skLink = (k, tail = '') => { const s = skillOf(k), g = s ? s.g : 'plus'; return `<a class="msk on" title="${esc(k)}" href="#skills/${encodeURIComponent(k)}">${FI(g, 20)}<span>${esc(k)}</span>${tail}</a>`; };   // 48차: 상세 페이지용(누르면 스킬 상세로)
