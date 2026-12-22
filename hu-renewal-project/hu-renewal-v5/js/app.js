@@ -5634,7 +5634,7 @@ const ROUTES = { dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: ren
    알림 · 보안 같은 설정은 왼쪽 메뉴 '설정'에 이미 있으니 여기서는 안내만. 값은 시안용 예시(저장하면 이 화면 · 대시보드에 반영) */
 I.camera = ic('<path d="M2 8.3772c0-.3503 0-.5255.0146-.673.141-1.423 1.2667-2.5486 2.6896-2.6896C4.8517 5 5.0364 5 5.4056 5c.1423 0 .2134 0 .2738-.0037A2 2 0 0 0 7.414 3.746c.0226-.0561.0437-.1194.0859-.246s.0633-.1899.0859-.246a2 2 0 0 1 1.7347-1.2503C9.381 2 9.4477 2 9.5811 2h4.8378c.1334 0 .2001 0 .2605.0037a2 2 0 0 1 1.7347 1.2503c.0226.0561.0437.1194.0859.246s.0633.1899.0859.246a2 2 0 0 0 1.7347 1.2503C18.381 5 18.4521 5 18.5944 5c.3692 0 .5539 0 .7014.0146 1.4229.141 2.5486 1.2667 2.6896 2.6896.0146.1475.0146.3227.0146.673V16.2c0 1.6802 0 2.5202-.327 3.162a3 3 0 0 1-1.311 1.311C19.7202 21 18.8802 21 17.2 21H6.8c-1.6802 0-2.5202 0-3.162-.327a3 3 0 0 1-1.311-1.311C2 18.7202 2 17.8802 2 16.2z"/><path d="M12 16.5c2.2091 0 4-1.7909 4-4s-1.7909-4-4-4-4 1.7909-4 4 1.7909 4 4 4"/>', 16);
 /* V5 4차(사용자 지정): 이름 = 실명(증명서에 들어가는 이름)이라 처음엔 미등록 · 닉네임은 위 프로필에서 바꿈(NAME) · 회사 · 부서 칸 없앰 · 미등록 칸은 모두 '등록하기' */
-S.me = { name: '', email: 'kim.hunet@example.com', phone: '010-2468-1357', addr: null, pwAt: '2026.09.12' };   // addr = { zip, base, det }
+S.me = { name: '', email: 'kim.hunet@example.com', phone: '010-2468-1357', addr: null };   // 2026-12-22(사용자 지정): 비밀번호 마지막 변경일(pwAt) 없앰 — 설정 보안 · 비밀번호 변경 화면 모두   // addr = { zip, base, det }
 const PF_F = [['name', '이름', '실명을 입력해 주세요'], ['phone', '휴대폰 번호', "'-' 없이 숫자만 입력해 주세요"], ['addr', '주소', '']];
 /* 주소 등록(사용자 지정 2026-12-03) = '등록하기' → 주소 검색 창(바깥 우편번호 서비스 자리 — 검색 칸 + tip / 결과) → 고른 기본 주소가 주소 칸으로 → 그 칸에서 상세 주소 입력 → 저장.
    주소 칸 아래 따로 두던 검색 요령 안내는 없앰(검색 창 tip이 같은 역할). 검색은 예시 주소 목록에서 찾음 */
@@ -5885,7 +5885,6 @@ function renderPw() {
   view.innerHTML = `<article class="msg mbq pwc"><a class="msg-back" href="${S.pwFrom ? '#settings/security' : '#profile'}">${I.left}<span>${S.pwFrom ? '보안설정' : '회원정보'}</span></a>
     <h1>비밀번호 변경</h1>
     <p class="mbq-d"><b>${esc(NAME)}</b> 님, 새 비밀번호를 만들어요.<br>변경 후에는 새 비밀번호로 로그인할 수 있어요.</p>
-    <p class="pwc-at">마지막 변경 ${S.me.pwAt}</p>
     <div class="lg-fs">${fld('cur', '현재 비밀번호', 'current-password')}</div>
     <div class="lg-fs pwc-new">${fld('np', '새 비밀번호', 'new-password', `<p class="pwc-hint" id="pwRule">${PW_HINT}</p>`)}${P.c ? fld('np2', '새 비밀번호 확인', 'new-password') : ''}</div>
     <div class="mbq-act"><a class="btn line" href="#profile">취소</a><button type="button" class="btn ink" data-pwgo${pwReady(P) && !P.busy ? '' : ' disabled'}>비밀번호 변경</button></div></article>`;
@@ -5922,7 +5921,7 @@ document.addEventListener('click', e => {
     P.busy = false;
     const bad = !lgPwOk(P.cur) ? ['cur', PW_BAD] : P.np === P.cur ? ['np', PW_SAME] : null;
     if (bad) { P.err[bad[0]] = bad[1]; if (bad[0] === 'np') { P.c = false; P.np2 = ''; } renderPw(); document.querySelector(`[data-pwc="${bad[0]}"]`)?.focus(); return; }
-    const d = new Date(), sec = !!S.pwFrom; S.me.pwAt = ymd(d); S.pw = null; if (sec) S.secFocus = '[data-secpw]'; else S.pfFocus = '.pf-pwb';
+    const d = new Date(), sec = !!S.pwFrom; S.pw = null; if (sec) S.secFocus = '[data-secpw]'; else S.pfFocus = '.pf-pwb';
     NOTI.unshift({ id: 'pw' + d.getTime(), type: '계정', title: '비밀번호가 변경됐어요', time: '오늘 ' + ymd(d, 1).slice(11), read: false,
       body: [`${ymd(d, 1)}에 ${sec ? '보안설정' : '회원정보'}에서 비밀번호를 바꿨어요.`, '직접 바꾸지 않았다면 고객행복센터로 바로 알려 주세요.'] });
     syncLnbPanel(); syncTopM();
@@ -6372,7 +6371,7 @@ function renderSecurity() {
     </div>
     <h2 class="pf-sub">비밀번호</h2>
     <div class="st-nt st-q">${sns ? `<div class="st-qr st-lk dis" role="link" aria-disabled="true"><div><b>비밀번호 변경</b><small>${esc(snsVia())} 가입한 계정이라 비밀번호가 없어요</small></div>${I.right}</div>`
-      : `<a class="st-qr st-lk" href="#profile/pw" data-secpw><div><b>비밀번호 변경</b><small>마지막 변경 ${S.me.pwAt}</small></div>${I.right}</a>`}</div>
+      : `<a class="st-qr st-lk" href="#profile/pw" data-secpw><div><b>비밀번호 변경</b></div>${I.right}</a>`}</div>
     <p class="st-note">${ic('<path d="M12 16v-4m0-4h.01M22 12c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>', 16)}비밀번호를 바꾸면 모든 기기에서 다시 로그인해야 해요</p>
   </article>`;
   if (S.secFocus) { document.querySelector('#view ' + S.secFocus)?.focus({ preventScroll: true }); S.secFocus = null; }   // 비밀번호 변경을 마치고 돌아올 때
