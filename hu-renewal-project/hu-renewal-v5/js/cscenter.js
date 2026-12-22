@@ -188,7 +188,7 @@ const P = {
     const cnt = c => CS.view === 'emptyAll' ? 0 : FAQS.filter(f => f.c !== gone && (c === '전체' || f.c === c)).length;
     const tool = `<div class="cs-ftop">${searching ? '<div></div>' : `<div class="cs-fsub cs-fade">${FAQ_CATS.map(c => `<button class="cs-ft2 ${CS.cat === c ? 'cs-on' : ''}" data-csa="cat:${c}">${c} <i>${cnt(c)}</i></button>`).join('')}</div>`}
       <label class="cs-sbox">${csIc('search',18)}<input class="cs-faqq" value="${CS.q.replace(/"/g,'&quot;')}" placeholder="궁금한 내용을 검색해 보세요" /></label></div>`;
-    if (CS.view === 'emptyAll') return tool + emptyBox('chat', '자주 묻는 질문을 준비 중이에요', '궁금한 점은 1:1 문의로 남겨 주세요.', `<button class="cs-btn cs-line" data-csa="page:inq">1:1 문의하기</button>`);   // 2026-12-22: 막다른 화면에 다음 행동(아웃라인)
+    if (CS.view === 'emptyAll') return tool + emptyBox('chat', '자주 묻는 질문을 준비 중이에요', '궁금한 점은 1:1 문의로 남겨 주세요.', `<button class="cs-btn cs-pri" data-csa="page:inq">1:1 문의하기</button>`);   // 2026-12-22: 막다른 화면에 다음 행동(유일한 주 행동 = 필 · 다른 빈 화면의 1:1 문의하기와 같게)
     if (CS.view === 'emptyCat') return tool + emptyBox('chat', '해당 카테고리에 등록된 FAQ가 없어요', '다른 카테고리를 보거나 전체 질문을 확인해 보세요.', `<button class="cs-btn cs-line" data-csa="faqreset">전체 질문 보기</button>`);
     if (!items.length) return tool + emptyBox('search', `‘${CS.q || CS.cat}’에 대한 FAQ가 없어요`, '1:1 문의로 질문해 주세요.', `<button class="cs-btn cs-line" data-csa="faqreset">전체 질문 보기</button><button class="cs-btn cs-pri" data-csa="page:inq">1:1 문의하기</button>`);
     const slice = items;
