@@ -1939,10 +1939,11 @@ const CR_DEF = ['서비스 기획자'];   // 최초 로그인 마이커리어 �
 const CRW = 'path/';   // 오른쪽 구역 「커리어 경로」 보기 열쇠(S.crIn) — 이웃한 두 커리어, 몇 번째 사이인지 = S.crwI(0 = 기본 ↔ 첫째)
 const CRI_MAX = 3;   // 관심 커리어 최대 개수
 const crBase = () => S.careers[0] || CR_DEF[0];
-const crInt = () => (S.crInt || (S.crInt = [])).filter(k => k !== crBase() && careerOf(k)).slice(0, CRI_MAX);   // 내 커리어 = 기본 포함 최대 4개(2026-12-22 사용자 지정)
+const crInt = () => (S.crInt || (S.crInt = [])).filter(k => k !== crBase() && careerOf(k)).slice(0, CRI_MAX + (S.crOff && S.crOff === crBase() ? 1 : 0));   // S.crOff = 마이클래스 목록에서 뺀 마이커리어   // 내 커리어 = 기본 포함 최대 4개(2026-12-22 사용자 지정)
 const crCur = () => { const k = S.crView; return k && crInt().includes(k) ? k : crBase(); };
 const crOwnOf = k => { const c = careerOf(k); if (!c) return []; const b = crBase(); if (k === b) return crNew(k) ? [] : c.pool.slice(0, 3);   // 기본 커리어 = 마이 스킬과 같은 3개
-  const o = new Set([...crOwnOf(b), ...SK_ETC.filter(skEtcOwn)]); return c.pool.filter(x => o.has(x)); };   // 다른 커리어 = 내가 가진 스킬(기본 커리어에서 가진 것 + 그 외 스킬에서 가진 것) 중 그 커리어 스킬과 겹치는 것
+  const H = [...(S.crHad || [])]; if (H.includes(k)) return c.pool.slice(0, 3);   // 전에 기본이던 커리어 = 그때 가진 스킬 그대로
+  const o = new Set([...crOwnOf(b), ...H.flatMap(x => (careerOf(x) || { pool: [] }).pool.slice(0, 3)), ...SK_ETC.filter(skEtcOwn)]); return c.pool.filter(x => o.has(x)); };   // 다른 커리어 = 내가 가진 스킬(기본 커리어에서 가진 것 + 그 외 스킬에서 가진 것) 중 그 커리어 스킬과 겹치는 것
 /* 2026-12-19 3차(사용자 지정 「하프 — 왼쪽 커리어 기본 정보 · 받은 증명서 · 스킬, 오른쪽 학습 현황 · 나의 학습, 스킬을 고르면 오른쪽이 그 스킬 기준」):
    crSkSel() = 오른쪽에 열어 둔 스킬(고른 커리어 스킬일 때만). 2026-12-22(사용자 지정): 커리어 상자 아래 「나의 학습」 상자는 없앰 */
 const crInAll = () => [...(S.crInH || []), S.crIn || ''];   // 오른쪽 구역에서 지나온 보기 + 지금 보기
@@ -2281,8 +2282,8 @@ function crCvHTML(k) {   // 순서 = 커리어 기본 정보 │ 학습 통계 �
     <section class="ccv-s ccv-c crx-td"><div class="fd-sk-h"><h3>많이 학습하는 콘텐츠</h3><span class="rail-nav"><button data-rail="-1" aria-label="이전 콘텐츠">${I.left}</button><button data-rail="1" aria-label="다음 콘텐츠">${I.right}</button></span><a class="fd-sk-all" href="#skc/${encodeURIComponent(c.k)}">전체보기<span aria-hidden="true">${I.right}</span></a></div><div class="rail"><div class="rail-track ccd-t">${pg.map(L => `<div class="ccd-l">${L.map(x => { const f = info(x.cd); return `<button type="button" class="ccd" data-pkey="c/${x.cd}" title="${esc(x.title)}">${thumb(x, 'ccd-th')}<b>${esc(x.title)}</b>${skTagS(f.sks.find(y => P.has(y)), f.pt)}</button>`; }).join('')}</div>`).join('')}</div></div></section>`;
 }
 const popLg = k => `<div class="pop-lg"><span class="pop-i"><i aria-hidden="true"></i>나</span><span class="all"><i aria-hidden="true"></i>${esc(k)} 평균</span></div>`;
-function popRadar(ks, me, all) {   // 두 다각형 = 같은 눈금(가장 큰 값 = 바깥 테두리). 이름을 누르면 스킬 정보
-  const sm = vp() === 'mo', W = sm ? 330 : 440, H = sm ? 296 : 330, cx = W / 2, cy = H / 2, r = sm ? 84 : 104, n = ks.length,   // 모바일 = 칸 폭 그대로(글자 14 유지), 긴 이름은 두 줄
+function popRadar(ks, me, all, small) {   // 두 다각형 = 같은 눈금(가장 큰 값 = 바깥 테두리). 이름을 누르면 스킬 정보
+  const sm = small || vp() === 'mo', W = sm ? 330 : 440, H = sm ? 296 : 330, cx = W / 2, cy = H / 2, r = sm ? 84 : 104, n = ks.length,   // 모바일 = 칸 폭 그대로(글자 14 유지), 긴 이름은 두 줄
     mx = Math.max(...ks.map(k => Math.max(me.get(k) || 0, all.get(k) || 0)), 1), an = i => -Math.PI / 2 + i * 2 * Math.PI / n, at = (i, d) => [cx + Math.cos(an(i)) * d, cy + Math.sin(an(i)) * d], f = a => a.map(v => v.toFixed(1)).join(',');
   const poly = M => ks.map((k, i) => f(at(i, r * Math.max(.02, (M.get(k) || 0) / mx)))).join(' ');
   return `<svg class="pop-web" viewBox="0 0 ${W} ${H}" role="group" aria-label="스킬 포인트 스파이더 차트, 파란 면이 나, 회색 점선이 평균">${[.25, .5, .75, 1].map(q => `<polygon class="rd-ring" points="${ks.map((_, i) => f(at(i, r * q))).join(' ')}"/>`).join('')}${ks.map((_, i) => { const [x, y] = at(i, r); return `<line class="rd-ax" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }).join('')}
@@ -2497,6 +2498,8 @@ function renderDash(syncLp = true) {
   const keepY = el.dataset.pv === S.panel ? el.scrollTop : 0; el.dataset.pv = mode !== 'full' ? S.panel : '';   // 같은 패널을 다시 그리면(알림을 누름 등) 스크롤 위치 유지
   const skY = document.querySelector('.crx .crx-sk :is(.msk-l,.scr-l)')?.scrollTop || 0;   // 2026-12-21: 다시 그려도(찜 등) 오른쪽 정보 구역 보던 위치 그대로
   if (S.panel !== 'dash' && mode !== 'full') { el.innerHTML = S.panel === 'noti' ? notiPanel() : setPanel(); bindPanel(el); el.querySelectorAll('[data-dclose]').forEach(b => b.onclick = () => dovSet(false)); el.querySelectorAll('[data-dmode]').forEach(b => b.onclick = () => setDash(b.dataset.dmode)); el.querySelectorAll('[data-logout]').forEach(b => b.onclick = () => { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; S.later = false; S.joined = false; toast('로그아웃했어요'); go('guest'); }); el.scrollTop = keepY; return; }
+  if (mode === 'full' && MCB.on()) {   // 2026-12-22(브랜치 hu-v5-myclass-dash): 마이클래스 = 카드 보드(js/mcboard.js) — S.mcV === 'crx'면 전 두 구역 화면
+    el.innerHTML = MCB.html(); MCB.after(); pkOnSync(); el.querySelectorAll('[data-logout]').forEach(b => b.onclick = doLogout); return; }
   if (S.skFor !== crCur()) { S.skFor = crCur(); S.crIn = ''; S.crInH = []; }   // 3차: 커리어를 바꾸면 고른 스킬 · 나의 학습 탭 풀림
   /* 마이클래스 = PC · 태블릿 화면(#dashboard)과 모바일 서랍이 같은 부품 · 배치(사용자 지정 2026-12-04 — 모바일 서랍은 예전 대시보드 모양(프로필 줄 · 회색 레벨 상자 · 알림 말풍선 · 접는 마이 스킬)을 쓰고 있었음).
      서랍 = 한 줄 배치(위 상자 → 마이 스킬 → 학습 현황), 머리에 '마이클래스' + 닫기, 아래 강의 칸(나의 학습)은 서랍 뒤 화면(#myclass)에 있어 뺌 */
@@ -3560,18 +3563,24 @@ function renderSkills(sel) {
   const more = document.getElementById('skMore'); if (more) more.onclick = () => { const y = mainEl.scrollTop; S.skShown = n + 60; renderSkills(); mainEl.scrollTop = y; };
 }
 function crSet(k) {   // 마이커리어 정하기 · 바꾸기(늘 한 개, 사용자 지정 2026-12-04) — 새 커리어는 학습 기록이 없어 목표 커리어 구역 · 학습 현황 · 마이 스킬이 0부터
-  const had = S.careers.length; if (!S.crNew) S.crNew = new Set(); if (had) S.crNew.add(k);
+  // 전 기본 커리어는 내 커리어에 남음(2026-12-22 사용자 지정 「남기기」): 새 기본 바로 아래 첫 줄, 가진 스킬 기록도 그대로(S.crHad) — 다시 기본으로 바꾸면 기록이 돌아옴. 네 자리가 다 찼으면 맨 아래 하나가 빠짐(crOut, 되묻는 창 · 알림에서 알림)
+  const had = S.careers.length, old = S.careers[0], out = crOut(k); if (had && old !== k) {
+    if (!S.crHad) S.crHad = new Set(); if (!crNew(old)) S.crHad.add(old);
+    S.crInt = [...(S.crOff === old ? [] : [old]), ...crInt().filter(x => x !== k)].slice(0, CRI_MAX); S.crNew = new Set(S.crHad.has(k) ? [] : [k]); S.crwI = 0;
+  }
   S.careers = [k]; S.lvCount = !!had; S.dashRise = true;
-  toast(had ? `${crWord()}를 ${k}${josa(k, '으로', '로')} 바꿨어요` : `${k}${josa(k, '을', '를')} ${crWord()}로 정했어요`);
+  toast(had ? crDone(k, out) : `${k}${josa(k, '을', '를')} ${crWord()}로 정했어요`);
 }
+const crOut = k => { const L = crInt(); return S.careers.length && S.careers[0] !== k && !L.includes(k) && L.length >= CRI_MAX ? L[L.length - 1] : ''; };   // 기본 커리어를 k로 바꾸면 자리가 없어 빠질 커리어
+const crDone = (k, out) => `${crWord()}를 ${k}${josa(k, '으로', '로')} 바꿨어요${out ? `. ${out}${josa(out, '은', '는')} 내 커리어에서 빠졌어요.` : ''}`;
 const crWord = () => current[0] === 'dashboard' ? '기본 커리어' : '마이커리어';   // 마이클래스에서는 버튼 · 되묻는 창 · 알림 모두 「기본 커리어」(2026-12-22 사용자 지정)
 function crAsk(k, opener, after) {   // 마이커리어 정하기 · 바꾸기 — 이미 있으면 되물음(정책 마이커리어: 하나, 바꿀 때는 되물음)
-  const cur = S.careers[0], W = crWord();
+  const cur = S.careers[0], W = crWord(), out = crOut(k);
   const done = () => { crSet(k); if (PK && PK.sec.isConnected) peekDraw(); renderDash(); const y = mainEl.scrollTop; if (current[0] === 'myskills') renderMySkills(); else if (current[0] === 'home') ROUTES.home(); mainEl.scrollTop = y; if (after) after(); };
   if (!cur) return done();
   const o = document.createElement('div'); o.className = 'flt-ov';
   o.innerHTML = `<div class="flt rs-nf" role="alertdialog" aria-modal="true" aria-labelledby="crxT" aria-describedby="crxD">
-    <div class="rs-nf-b"><h2 id="crxT">${W}를 바꿀까요?</h2><p id="crxD">${W}는 하나만 정할 수 있어요. <b>${esc(cur)}</b>에서 <b>${esc(k)}</b>${josa(k, '으로', '로')} 바꾸면 목표 커리어 · 마이 스킬 · 맞춤 추천이 ${esc(k)} 기준으로 바뀌어요.</p></div>
+    <div class="rs-nf-b"><h2 id="crxT">${W}를 바꿀까요?</h2><p id="crxD">${W}는 하나만 정할 수 있어요. <b>${esc(cur)}</b>에서 <b>${esc(k)}</b>${josa(k, '으로', '로')} 바꾸면 목표 커리어 · 마이 스킬 · 맞춤 추천이 ${esc(k)} 기준으로 바뀌어요. ${esc(cur)}${josa(cur, '은', '는')} 마이클래스의 내 커리어에 남아요.${out ? ` 내 커리어 ${CRI_MAX + 1}개가 다 차 있어 맨 아래 <b>${esc(out)}</b>${josa(out, '은', '는')} 빠져요.` : ''}</p></div>
     <footer class="flt-f"><button type="button" class="btn line" data-crxno>취소</button><button type="button" class="btn ink" data-crxok>바꾸기</button></footer></div>`;
   document.body.appendChild(o); document.body.classList.add('flt-lock');
   const key = e => { if (e.key === 'Escape') { e.stopPropagation(); close(false); } };   // Esc = 이 창만 닫힘(뒤 정보 패널은 그대로)
@@ -5290,7 +5299,7 @@ function peekCareer(k) {
       stats: [['커리어 보유자', `${(hash(c.k) % 5000 + 800).toLocaleString()}명`], ['필요 스킬', `${c.pool.length}개`]] })}
     <div class="pk-s"><div class="lbl">필요 스킬</div><div class="pk-tags">${c.pool.map(x => skTagBtn(x)).join('')}</div></div>
     <div class="pk-s"><div class="lbl">이 커리어에서 많이 학습하는 콘텐츠</div>${cs.map(pkMini).join('')}</div>
-    <div class="pk-act">${mine ? '<button class="btn line" disabled>나의 마이커리어예요</button>' : `<button class="btn ink" data-save="k:${esc(c.k)}">${S.auth && S.careers.length ? '마이커리어로 바꾸기' : '마이커리어로 정하기'}</button>`}</div>`;   // 2026-12-04: 마이커리어는 늘 한 개(사용자 지정) — 담기(최대 3 · 빼기) 대신 정하기 / 바꾸기, 지금 커리어는 빼지 않음
+    <div class="pk-act">${S.auth && current[0] === 'dashboard' && MCB.on() ? (!MCB.has(c.k) ? `<button class="btn ink" data-mcr="${esc(c.k)}">내 커리어에 담기</button>` : MCB.one() ? '<button class="btn line" disabled>내 커리어예요</button>' : `<button class="btn line" data-mcr="${esc(c.k)}">내 커리어에서 빼기</button>`) : mine ? '<button class="btn line" disabled>나의 마이커리어예요</button>' : `<button class="btn ink" data-save="k:${esc(c.k)}">${S.auth && S.careers.length ? '마이커리어로 바꾸기' : '마이커리어로 정하기'}</button>`}</div>`;   // 2026-12-04: 마이커리어는 늘 한 개(사용자 지정) — 담기(최대 3 · 빼기) 대신 정하기 / 바꾸기, 지금 커리어는 빼지 않음
 }
 /* 47차: 정보 패널의 스킬 목록 — 마이 대시보드 '마이 스킬'과 같은 모양(분야 입체 아이콘 + 이름, 2열, 상자 없음), 글자는 15px로 조금 크게. 누르면 그 스킬 패널로 */
 const skLink = (k, tail = '') => { const s = skillOf(k), g = s ? s.g : 'plus'; return `<a class="msk on" title="${esc(k)}" href="#skills/${encodeURIComponent(k)}">${FI(g, 20)}<span>${esc(k)}</span>${tail}</a>`; };   // 48차: 상세 페이지용(누르면 스킬 상세로)
@@ -6170,7 +6179,7 @@ function pfCrPick(opener) {
   q.oninput = draw;
   const qx = o.querySelector('[data-crpqx]'); qx.onmousedown = e => e.preventDefault(); qx.onclick = () => { q.value = ''; draw(); q.focus(); };
   L.onclick = e => { const b = e.target.closest('[data-crk]'); if (!b || b.classList.contains('now')) return; pick = pick === b.dataset.crk ? '' : b.dataset.crk; const y = L.parentElement.scrollTop; draw(); L.parentElement.scrollTop = y; if (!e.detail) L.querySelector(`[data-crk="${CSS.escape(b.dataset.crk)}"]`)?.focus({ preventScroll: true }); };   // 키보드로 골랐을 때만 포커스 되돌림
-  ok.onclick = () => { if (!pick || pick === cur) return; const k = pick; close(); crSet(k); S.later = false; renderDash(); if (current[0] === 'profile') { const y = mainEl.scrollTop; renderProfile(current[1]); mainEl.scrollTop = y; } toast(`마이커리어를 ${k}${josa(k, '으로', '로')} 바꿨어요`); };
+  ok.onclick = () => { if (!pick || pick === cur) return; const k = pick, out = crOut(k); close(); crSet(k); S.later = false; renderDash(); if (current[0] === 'profile') { const y = mainEl.scrollTop; renderProfile(current[1]); mainEl.scrollTop = y; } toast(crDone(k, out)); };
   document.addEventListener('keydown', key, true); draw(); requestAnimationFrame(() => q.focus());
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-pfcr]'); if (b) pfCrPick(b); });
@@ -6539,7 +6548,7 @@ function ilAnswer(q) {
   const k = ilCareer();
   if (/강의 추천/.test(q)) return `<p>${esc(k)} 목표에 맞춰 같은 목표의 학습자가 많이 듣는 강의예요</p><ul class="il-l">${POP_PICKS.slice(0, 3).map(cd => { const c = course(cd); return c ? `<li><a href="#c/${cd}">${esc(c.title)}</a></li>` : ''; }).join('')}</ul>`;
   if (/필요한 스킬/.test(q)) { const c = careerOf(k); return `<p>${esc(k)}에게 많이 쓰이는 스킬이에요. 눌러서 바로 볼 수 있어요.</p><ul class="il-l">${(c ? c.pool.slice(0, 5) : []).map(x => `<li><a href="#skills/${encodeURIComponent(x)}">${esc(x)}</a></li>`).join('')}</ul>`; }
-  if (/스킬 포인트/.test(q)) return '<p>강의를 마치면 그 강의에 붙은 스킬마다 포인트가 쌓여요. 지금 <b>4,740pt</b>로, 같은 커리어 학습자 중 <b>상위 18%</b>예요.</p>';
+  if (/스킬 포인트/.test(q)) return '<p>강의를 마치면 그 강의에 붙은 스킬마다 포인트가 쌓여요. 지금 <b>' + MCB.pts() + 'pt</b>로, 같은 커리어 학습자 중 <b>상위 18%</b>예요.</p>';
   if (/갤럭시/.test(q)) return '<p>홈 맨 위 스킬 갤럭시는 나를 가운데에 두고 스킬 · 콘텐츠 · 커리어가 이어진 모습이에요. 점을 누르면 그쪽으로 펼쳐지고, 휠로 확대 · 축소해요.</p>';
   if (/멤버십/.test(q)) return '<p>멤버십이면 HU 멤버십 콘텐츠와 HU+ 구독서비스(휴넷CEO · 리더십저니)를 함께 볼 수 있어요</p>';
   return '<p>실제 답변은 아직 준비 중이에요. 위의 추천 질문을 눌러 보세요.</p>';
@@ -6654,7 +6663,7 @@ function render() {
   document.body.classList.toggle('bare', ['login', 'pkreg', 'onboard', 'mycareer', 'pickcareer', 'building'].includes(page));
   if (S.dash === 'full' && current[0] && (current[0] !== page || current[1] !== arg)) S.dash = 'open';   // 다른 화면으로 가면 크게 보기는 풀린다
   if (page !== 'search' && page !== 'srskills' && page !== 'srcareers') S.srRet = null;
-  if (page !== 'dashboard') S.rdMany = false;
+  if (page !== 'dashboard') { S.rdMany = false; S.mcV = ''; }   // 마이클래스는 들어올 때 늘 카드 보드
   if (page !== 'reviews') { S.rvSort = null; S.rvShown = null; }   // 스파이더 '스킬 많은 분야' 예시 스킬은 마이클래스를 떠나면 없앰
   if (page === 'dashboard' && current[0] !== 'dashboard') { S.skView = 'list'; S.crStatOn = false; S.stFor = null; }   // V5 4차(사용자 지정 2026-12-04): 마이클래스 마이 스킬은 들어올 때마다 늘 목록 보기가 기본(스파이더로 바꿔도 다음에 들어오면 목록)   // 통합검색 ↔ 스킬 전체보기 사이에서만 보던 자리로
   current = [page, arg];
@@ -7539,6 +7548,9 @@ const dnSec = (g, n) => { if (g === '앱 결제 · 패스키') return n.split(' 
 const dnShort = (g, n, sec) => { if (g === '앱 결제 · 패스키') return n.split(' · ').slice(2).join(' · '); if (g === '결제') { const p = n.match(/^(주문서|구매내역|주문 상세 · 멤버십|주문 상세|환불 신청)( · | |$)/); return p ? n.slice(p[0].length) || '기본' : n; } const big = n.startsWith('크게 보기'); if (g === '커리큘럼') return big ? '크게 보기' : '정보 패널'; if (sec === '목록') return n.replace(/^콘텐츠 목록( · )?/, '') || '기본';
   let b = n.replace(/^(정보 패널|크게 보기) · /, ''); if (b.startsWith(sec)) b = b.slice(sec.length); b = b.replace(/^ · /, ''); if (/^\(.*\)$/.test(b)) b = b.slice(1, -1);
   return big ? (b ? `크게 보기 · ${b}` : '크게 보기') : b || '기본'; };
+{ const a = DN.find(([g]) => g === '마이클래스')[1];   // 2026-12-22: 마이클래스 카드 보드 줄을 앞에, 전 두 구역 화면은 그대로 뒤에(열 때 S.mcV = 'crx')
+  a.forEach(it => { if (it[1] !== '#dashboard') return; const p = it[2], t = it[4]; it[2] = () => { S.mcV = 'crx'; S.fresh = false; if (p) p(); }; it[4] = () => S.mcV === 'crx' && (!t || t()); if (it[0] === '마이클래스') it[0] = '마이클래스 · 이전 화면'; });
+  a.unshift(...MCB.dn()); }
 DN.forEach(([g, a]) => { if (!dnRowed(g) || g === '커리큘럼' || g === '결제' || g === '앱 결제 · 패스키') return; const o = it => { const sec = dnSec(g, it[0]); return DN_ROW.indexOf(sec) * 3 + (!it[0].startsWith('크게 보기') ? 0 : dnShort(g, it[0], sec) === '크게 보기' ? 1 : 2); };   /* 정보 패널 → 크게 보기(기본) → 크게 보기 · 상태 */ a.sort((x, y) => o(x) - o(y)); });
 const DNI = DN.flatMap(([g, a], gi) => a.map(([n, to, prep, after, test], k) => ({ gi, k, n, h: to.startsWith('#') ? to : '', s: to.startsWith('#') ? '' : to, prep, after, test })));
 DNI.forEach(it => { const g = DN[it.gi][0]; if (!dnRowed(g)) return; it.sec = dnSec(g, it.n); it.sn = dnShort(g, it.n, it.sec); if (g === '커리큘럼') it.d = it.n.replace(/^(정보 패널|크게 보기) · CASE \S+ · /, ''); });
