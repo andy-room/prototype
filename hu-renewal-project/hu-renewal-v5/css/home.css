@@ -5443,19 +5443,23 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
 [data-theme='dark'] button.mc-cvb:hover{background:transparent}
 [data-theme='dark'] html[data-ac] .cvc:hover .mc-cvb{background:transparent}
 [data-theme='dark'] html[data-ac] button.mc-cvb:hover{background:transparent}
-/* 2026-12-06(사용자 지정): 구매내역 멤버십 줄 = 회색 썸네일 칸 없이 로고만, 로고 크기 = 썸네일 높이(정사각, 칸 왼쪽) */
-.od-it .od-tb.mb{display:flex;align-items:center;justify-content:flex-start;background:none;border-radius:0}
-.od-it .od-tb.mb svg{width:auto;height:100%;aspect-ratio:1;border-radius:22%}
+/* 2026-12-24: 구매내역 썸네일 확대(과정 · 멤버십 같은 16:9) — 태블릿 · PC 96×54(제목 한 줄 + 날짜 높이). 모바일은 아래에서 116×65. 멤버십 = 기존 HU 앱 아이콘(HU_APP) */
+.od-it .od-tb{width:96px}
+.od-it{column-gap:var(--spacing-8)}   /* 썸네일 ↔ 제목 12 → 16: 썸네일이 커져 좁아 보임 */
+/* 멤버십 = HU 앱 아이콘 정사각 — 전 화면 32(테두리 칸 안 위아래 여백 확보). 칸 폭은 과정과 같게 두고 가운데(제목 시작선 유지) */
+.od-it .od-tb.mb{display:flex;justify-content:center;align-items:center;background:none;border:1px solid var(--line);box-sizing:border-box}
+.od-it .od-tb.mb svg{width:32px;height:32px;border-radius:22%}
+/* 모바일: 제목 2줄 말줄임 + 글 영역 높이 고정, 썸네일 높이 = 제목 2줄 + 날짜 (116×65), 윗선 = 제목 윗선 */
+@media (max-width:767px){
+  .od-it .od-tb{width:116px;align-self:flex-start;margin-top:3px}
+  .od-it>.od-bds{padding-left:calc(116px + var(--spacing-8))}
+  .od-it .nl-b{align-self:flex-start;min-height:72px}
+  .od-it .nl-b b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden!important}
+}
 /* 결제내역 모달 아래 텍스트 버튼(두 버튼 아래 한 줄) — 구매내역에서 멤버십 결제 전체 보기 */
 .mb-bill .flt-f .mb-all{grid-column:1 / -1;justify-self:center;margin-top:var(--spacing-2);height:auto;padding:var(--spacing-2) var(--spacing-4);background:none;border:0;font-size:var(--fs-s);color:var(--typography-black-60);text-decoration:underline;text-underline-offset:2px;cursor:pointer;letter-spacing:var(--tracking-tight)}
 .mb-bill .flt-f .mb-all:hover{color:var(--ink)}
 .mb-bill .flt-f .btn.ink:first-child{grid-column:1 / -1}   /* 앱 결제 건 = 영수증 버튼 없음 → 확인이 한 줄 */
-/* 2026-12-06(사용자 지정): 멤버십 줄 로고와 제목 사이 간격 좁힘 — 칸 폭 = 로고 폭(썸네일 72 × 9/16 = 40.5 정사각) */
-.od-it .od-tb.mb{width:40.5px;height:40.5px;aspect-ratio:auto}
-@media (max-width:767px){ .od-it .od-tb.mb{width:31.5px;height:31.5px} }
-/* 2026-12-06(사용자 지정 — 12는 너무 좁음): 멤버십 줄 로고와 제목 사이 = 24 */
-.od-it .od-tb.mb{margin-right:var(--spacing-6)}
-@media (max-width:767px){ .od-it .od-tb.mb{margin-right:var(--spacing-4)} }
 /* 2026-12-06(사용자 지정): 회원 탈퇴 전체 흐름 폭 = 결제 화면 폭 — 탈퇴하기 · 확인 · 차단 = 주문서 640, 탈퇴 완료 = 결제 완료 560 */
 .msg.lvq{max-width:640px}
 .msg.lvq.lvq-done{max-width:560px}
@@ -8098,7 +8102,7 @@ html[data-ac] .crw-mb.on{background:color-mix(in srgb,var(--ac) 9%,var(--mixb))}
 button.crw-nd:hover .dot{transform:scale(1.08);box-shadow:inset 0 0 0 2px var(--key)}
 button.crw-nd:focus-visible{outline:none}
 button.crw-nd:focus-visible .dot{outline:2px solid var(--key);outline-offset:2px}
-.crw-nd .lb{position:absolute;left:calc(var(--lw) / -2);top:30px;width:var(--lw);font-size:var(--fs-s);line-height:var(--lh-heading);text-align:center;word-break:keep-all;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.crw-nd .lb{position:absolute;left:calc(var(--lw) / -2);top:30px;width:var(--lw);font-size:var(--fs-s);line-height:var(--lh-heading);text-align:center;word-break:keep-all;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden!important}
 .crw-nd.c .lb{font-weight:var(--font-bold)}
 .crw-nd.up .lb{top:auto;bottom:30px}
 .crw-map.v .crw-nd .lb{left:36px;top:0;transform:translateY(-50%);text-align:left}
@@ -8341,3 +8345,12 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 
 /* 2026-12-23 시안(261223_상세필터): 모바일 찾기 화면도 직군 칩은 글자만(직무 상자 안 아이콘은 그대로) */
 .fnd .ft-o>.ft-fj>.fo.fo .ci{display:none}
+
+/* 주문 상세 상품 자리 — 썸네일(과정) · HU 아이콘(멤버십) */
+.odd-prod{display:flex;align-items:center;gap:var(--spacing-8)}
+.odd-tb{flex:none;width:96px;aspect-ratio:16/9;border-radius:var(--radius-xs);overflow:hidden;background:var(--bg-faint)}
+.odd-tb img{width:100%;height:100%;object-fit:cover;display:block}
+.odd-ico{flex:none;width:48px;height:48px;border-radius:22%;overflow:hidden}
+.odd-ico svg{width:100%;height:100%;display:block}
+.odd-nm{min-width:0;display:flex;flex-direction:column;gap:var(--spacing-2)}
+.odd-nm p{margin:0;font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
