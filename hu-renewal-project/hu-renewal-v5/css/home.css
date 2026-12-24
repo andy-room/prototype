@@ -8341,3 +8341,9 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 
 /* 2026-12-23 시안(261223_상세필터): 모바일 찾기 화면도 직군 칩은 글자만(직무 상자 안 아이콘은 그대로) */
 .fnd .ft-o>.ft-fj>.fo.fo .ci{display:none}
+
+/* 2026-12-24 맨 위로 버튼(시안 261223_맨위로버튼) */
+.totop{position:fixed;right:var(--spacing-8);bottom:var(--spacing-12);z-index:39;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:var(--radius-full);background:rgba(255,255,255,.72);box-shadow:0 0 0 var(--border-1) rgba(17,17,26,.06),var(--shadow-md);color:var(--typography-black-80);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,bottom .2s,visibility 0s .2s}
+.totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s,bottom .2s}
+[data-theme='dark'] .totop{background:rgba(27,28,30,.78);box-shadow:0 0 0 var(--border-1) rgba(255,255,255,.08),var(--shadow-md)}   /* 재질 = 옆의 요약 바(.dt-sb)와 같게 */
+@media (prefers-reduced-motion:reduce){ .totop,.totop.on{transition:none} }
