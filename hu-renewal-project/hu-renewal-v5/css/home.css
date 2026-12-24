@@ -8352,3 +8352,7 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
   .tpol .cs-tabs.sf-l{--fl:40px}
   .tpol .cs-tabs.sf-r{--fr:40px}
 }
+/* 2026-12-24 개인정보 처리방침 본문: 목록 점 · 좁은 화면에서 표가 넘치지 않게 */
+.tpol-b ul{margin:var(--spacing-4) 0 0;padding-left:1.4em;list-style:disc}
+.tpol-b p+table,.tpol-b table+p,.tpol-b ul+p{margin-top:var(--spacing-4)}   /* 글 ↔ 표 · 목록 사이 = 조 제목 아래와 같은 8 */
+@media (max-width:767px){.tpol-b th,.tpol-b td{padding:var(--spacing-3) var(--spacing-2);white-space:normal;word-break:break-word;overflow-wrap:anywhere;font-size:var(--fs-xs,12px)}}
