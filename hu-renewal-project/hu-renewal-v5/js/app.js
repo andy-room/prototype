@@ -3851,7 +3851,7 @@ const LG_MEMBERS = ['kim.hunet@example.com', 'hana.lee@example.com', 'hunet1234'
 /* 휴넷 아이디 전환(「HU 회원 전환 플로우」 5402362238) 동작 메모(화면에는 안 보임): 기존 아이디 → 이름 · 가입할 때 등록한 이메일.
    hunet5678의 이메일은 이미 HU 계정이 있어 쓸 수 없음(used — 정책 T-07), hunet9012는 등록한 이메일이 없음(2026-12-17 — 새 이메일 입력 칸만), 표에 없는 아이디는 hunet1234 값을 씀 */
 const LG_LEGACY = { hunet1234: { name: '김휴넷', mail: 'kimhunet90@example.com' }, hunet5678: { name: '이하나', mail: 'hana.lee@example.com', used: true }, hunet9012: { name: '박지윤', mail: '' } };
-const LG_AGREE = [['req', '휴넷 유니버시티 이용약관'], ['req', '개인정보 수집 · 이용 동의'], ['req', '만 14세 이상이에요'], ['opt', '마케팅 정보 수신 동의(이메일)']];   // 2026-12-15(기획 댓글): HU는 문자 발송 채널이 없어 「문자」 뺌 — 가입 · SNS 가입 · 전환 약관 공통. 만 14세 = 「모두 동의하기」 안 세 번째 필수 줄(2026-12-16 기획 댓글 「현재는 디자인 그대로」 — 12-19에 따로 첫 줄로 뺐다가 같은 날 되돌림)
+const LG_AGREE = [['req', '휴넷 유니버시티 이용약관'], ['req', '개인정보 수집 · 이용 동의'], ['req', '만 14세 이상이에요'], ['opt', '마케팅 정보 수신 동의']];   // 2026-12-15(기획 댓글): HU는 문자 발송 채널이 없어 「문자」 뺌 — 가입 · SNS 가입 · 전환 약관 공통. 만 14세 = 「모두 동의하기」 안 세 번째 필수 줄(2026-12-16 기획 댓글 「현재는 디자인 그대로」 — 12-19에 따로 첫 줄로 뺐다가 같은 날 되돌림)
 /* 2026-12-19(사용자 지정 「만 14세 확인을 안 했을 때 오류 문구 — 14세 부분을 체크 해제하면 레드 안내 문구」 — 앱팀 고미정 12-17 말풍선 「만 14세 관련 오류 문구 추가」):
    만 14세 줄(또는 「모두 동의하기」)로 만 14세 체크를 풀면 목록 아래 빨간 한 줄 「만 14세 이상만 가입할 수 있어요」(LG_AGE_ERR), 다시 체크하면 사라짐.
    처음(필수 미리 체크)에는 없음 — 사용자가 직접 푼 때만(L.ageErr). 버튼은 필수 3개가 다 체크돼야 켜짐(lgReqOk). 가입 · SNS 가입 · 전환 약관 공통.
@@ -3881,7 +3881,7 @@ const LG_DOC = {
       <tr><td>접속 기록, 기기 정보</td><td>부정 이용 방지, 서비스 안정성 확보</td><td>3개월</td></tr></tbody></table>`)
     + lgA('2. 보유 및 이용 기간', lgP('회사는 회원 탈퇴 시 개인정보를 지체 없이 파기합니다. 다만 관련 법령에 따라 보존해야 하는 정보는 그 법령에서 정한 기간 동안 보관합니다.'))
     + lgA('3. 동의를 거부할 권리', lgP('개인정보 수집 · 이용에 동의하지 않을 수 있습니다. 다만 필수 항목에 동의하지 않으면 회원가입을 할 수 없습니다.')),
-  '마케팅 정보 수신 동의(이메일)':
+  '마케팅 정보 수신 동의':
     lgP('회사는 아래 목적으로 광고성 정보를 보내기 위해 동의를 받습니다.')
     + lgA('1. 이용 목적', lgP('새 콘텐츠, 이벤트, 할인 혜택 안내와 회원에게 맞춘 학습 정보 제공'))
     + lgA('2. 수집 항목', lgP('이메일'))
@@ -4066,7 +4066,7 @@ const lgAfter = () => { const f = S.lgFrom || ''; return !f || ['login', 'guest'
    (태블릿은 왼쪽 갤럭시 패널에 로고가 이미 있어 그대로) ② 화면 바닥 간단 푸터 = 이용약관 | 개인정보 처리방침 / Ⓒ HUNET Corp. | 고객행복센터(기획 참고 이미지 수준, 모양 = 축약 푸터 .ft-sep).
    PC = 바닥 푸터만(같은 날 오후 사용자 지정 「PC에도 넣어줘」 — 로고는 왼쪽 패널에 있음). HU-Library hu/footer type=auth · hu/screen/auth showLogo · showFooter와 같음 */
 const lgFt = () => `<footer class="lg-ft"><nav class="ft-sep" aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a></nav><p class="ft-sep"><small>Ⓒ HUNET Corp.</small><a href="${FT_CS}" target="_blank" rel="noopener noreferrer" title="고객행복센터(새 창)">고객행복센터</a></p></footer>`;
-document.addEventListener('click', e => { const a = e.target.closest('.lg-ft [data-ftx]'); if (a) { e.preventDefault(); toast(`${a.dataset.ftx}은 준비 중이에요`); } });   // 약식 푸터(로그인 관련 화면 전체) — 바닥 푸터와 같음(정책 §4.8 주소가 없는 항목 = 준비 중 알림)
+document.addEventListener('click', e => { const a = e.target.closest('.lg-ft [data-ftx]'); if (a) { e.preventDefault(); go('terms/' + TM_FT[a.dataset.ftx]); } });   // 약식 푸터(로그인 관련 화면 전체) — 바닥 푸터와 같음(정책 §4.8 주소가 없는 항목 = 준비 중 알림)
 function renderLogin(arg) {
   if (arg !== 'email') {   // ① 방법 고르기
     S.lg = lgFresh(); const pk = S.app && S.pk === 'on', last = (pk || lgLast() !== '패스키' ? lgLast() : '') || '카카오';   // 기록이 없어도 늘 한 곳에 표시(개발 참고용 기본값 = 카카오) · 2026-12-16: 앱 + 이 기기에 패스키가 켜져 있으면 [패스키로 로그인](최근 로그인 '패스키'는 이 버튼이 보일 때만)
@@ -5651,14 +5651,51 @@ function ftShow(page) {
   if (!f.dataset.bound) {
     f.dataset.bound = '1';
     f.addEventListener('click', e => {
-      const x = e.target.closest('[data-ftx]'); if (x) { e.preventDefault(); toast(`${x.dataset.ftx}은 준비 중이에요`); return; }   // 정책 §4.8 주소가 없는 항목 = 준비 중 알림
+      const x = e.target.closest('[data-ftx]'); if (x) { e.preventDefault(); const tm = TM_FT[x.dataset.ftx]; if (tm) go('terms/' + tm); else toast(`${x.dataset.ftx}은 준비 중이에요`); return; }   // 정책 §4.8 주소가 없는 항목 = 준비 중 알림
       const fb = e.target.closest('[data-ftfam]'); if (fb) { const w = fb.parentElement, open = !w.classList.contains('on'); w.classList.toggle('on', open); w.querySelector('.ft-pop').hidden = !open; fb.setAttribute('aria-expanded', open); }
     });
     document.addEventListener('click', e => { const w = f.querySelector('.ft-fam.on'); if (w && !w.contains(e.target)) { w.classList.remove('on'); w.querySelector('.ft-pop').hidden = true; w.querySelector('[data-ftfam]').setAttribute('aria-expanded', false); } });
   }
 }
 
-const ROUTES = { dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, pkreg: renderPkReg, onboard: renderOnboard, mycareer: renderMyCareer, pickcareer: renderPickCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), srskills: a => renderSrSkills(a || '기획'), srcareers: a => renderSrCareers(a || '기획'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile, order: renderOrder, purchases: renderPurchases, settings: renderSettings, bye: renderBye, myskills: renderMySkills, mycourses: renderMyCourses, mybadges: renderMyBadges, skc: renderSkillCourses, mygalaxy: renderMyGalaxy, reviews: a => renderReviews(a), cscenter: a => renderCs(a) };   // 2026-12-21: 고객행복센터(js/cscenter.js)
+/* 2026-12-24 약관 및 정책 화면(#terms/<탭>) — 「(완) 약관 및 정책」 §4.2 · §4.4: 푸터에서 같은 탭 이동 · 비로그인도 열람 · 약관 4종 탭 · 선택 탭은 주소에 남음.
+   머리 · 탭 모양 = 고객행복센터(.cs — 모바일만 고른 탭 밑줄), 본문 글 모양 = 약관 창(.lg-doc-b).
+   이용약관 본문 = 「약관 초안 · 서비스 이용약관」 v10 제1~3조(법무 검토 중 — 분류 표시 · 확인 메모 · 삭제 항목 뺌) · 시행일 2026년 12월 1일 = 임시 값.
+   유료서비스 · 취소·환불 = 멤버십 약관 창의 예시 문구 그대로 · 개인정보 처리방침 = 화면 확인용 예시 문구(실제 방침 아님) */
+const TM_TABS = [['service', '이용약관', '휴넷 유니버시티 이용약관'], ['paid', '유료서비스 이용약관', '유료서비스 이용약관'], ['privacy', '개인정보 처리방침', '개인정보 처리방침'], ['refund', '취소·환불 정책', '취소·환불 정책']];
+const TM_FT = { '이용약관': 'service', '개인정보 처리방침': 'privacy' };   // 푸터 링크 → 탭
+const TM_SERVICE = lgA('제1조 (목적)', lgP('본 약관은 ㈜휴넷(이하 "회사"라 함)이 제공하는 제반 서비스의 이용 등과 관련하여 "회사"와 "회원" 간의 권리, 의무, 기타 필요한 사항을 구체적으로 규정함을 목적으로 합니다.'))
+  + lgA('제2조 (용어의 정의)', lgP('① 본 약관에서 사용하는 용어의 정의는 다음과 같습니다.'), lgP('1. "사이트"라 함은 "회사"가 컴퓨터, 모바일 기기 등 정보통신설비를 이용하여 이용자에게 재화 또는 용역을 제공하기 위한 온라인 웹사이트 및 모바일 애플리케이션 등 가상의 영업장을 의미합니다.'), lgP('2. “회원”이라 함은 “회사”와 본 약관에 따른 “서비스” 이용계약을 체결하고 “사이트”에 접속하여 “서비스”를 이용할 수 있는 자를 의미합니다.'), lgP('2의2. "전환 회원"이라 함은 기존 휴넷 서비스의 개인 회원 중 제5조의2에 따라 회원정보가 "서비스"로 이관된 "회원"을 의미합니다.'), lgP('3. “비회원”이라 함은 “회사”와 본 약관에 따른 “서비스” 이용계약을 체결하지 않은 자로서, 회사가 제공하는 서비스를 제한적으로 이용할 수 있는 자를 의미합니다. “비회원”은 “회사”의 “서비스”를 이용하는 범위 내에서 “회원”에 준하여 본 약관의 적용을 받습니다.'), lgP('4. "아이디"라 함은 "회원"의 식별과 "서비스" 이용을 위하여 "회원"이 회원가입 시 등록한 이메일 주소 또는 "회원"이 회원가입에 이용한 소셜 계정(카카오, 네이버, 구글, 애플)을 의미합니다.'), lgP('5. "비밀번호"라 함은 이메일 주소로 가입한 "회원"이 "아이디"와 일치된 "회원"임을 확인하고 "회원"의 권익보호를 위하여 "회원"이 선정한 문자와 숫자의 조합을 의미합니다. 소셜 계정으로 가입한 "회원"에게는 "비밀번호"가 없으며, 해당 소셜 계정의 인증으로 본인 확인을 갈음합니다.'), lgP('6. “서비스”라 함은 “회사”가 “휴넷 유니버시티”라는 명칭으로 “사이트” 또는 오프라인에서 “회원”에게 제공하는 재화 또는 용역의 공급 등과 관련된 제반 서비스를 의미합니다.'), lgP('7. “유료서비스”라 함은 “회사”가 “회원”에게 유료로 제공하는 제반 “서비스”를 의미합니다.'), lgP('8. “탈퇴”라 함은 “회원”이 본 약관에 따른 “서비스” 이용계약을 해지하는 것을 의미합니다.'), lgP('② 본 약관에서 사용하는 용어의 정의는 본 조 제1항에서 정하는 것을 제외하고는 관련 법령에서 정하는 바에 따르며, 관련 법령에서 정하지 않는 것은 일반적인 상관례에 따릅니다.'))
+  + lgA('제3조 (약관의 명시와 개정)', lgP('① "회사"는 본 약관의 내용을 "회원"이 쉽게 알 수 있도록 "사이트" 초기화면에 게시하거나 기타의 방법으로 "회원"에게 공지합니다.'), lgP('② "회사"는 약관의 규제에 관한 법률, 전기통신기본법, 전기통신 사업법, 정보통신망 이용촉진 및 정보보호 등에 관한 법률 등 관련법령을 위배하지 않는 범위에서 본 약관을 개정할 수 있습니다.'), lgP('③ "회사"가 본 약관을 개정할 경우에는 시행일자 및 개정사유를 명시하여 현행약관과 함께 제1항의 방식에 따라 그 개정약관의 시행일자 7일 전부터 시행일자 전일까지 공지합니다. 단 "회원"의 권리, 의무에 중대한 영향을 주는 변경의 경우에는 시행일자 30일 전부터 공지합니다.'), lgP('④ "회사"는 "회원"에게 변경될 약관, 시행일자 및 변경사유(중요내용에 대한 변경인 경우 이에 대한 설명을 포함)를 "회원"이 등록한 이메일과 "서비스" 화면 내 배너로 공지하되, "회원"의 이메일 변경 등으로 인하여 이메일 통지가 어려운 경우에는 "서비스" 화면 내 배너 등을 통하여 공지함으로써 개별 통지된 것으로 간주합니다.'), lgP('⑤ "회원"은 변경된 약관에 동의하지 않을 경우 "탈퇴"를 요청할 수 있습니다. 필수 약관(서비스 이용약관 · 개인정보 처리방침 · 취소·환불 정책)이 개정되어 "회원"의 권리·의무에 영향을 주고 그 판이 「재동의 필요」로 등록된 경우, "회사"는 개정약관 시행 후 "회원"이 "서비스"에 처음 접속할 때 "회원"이 마지막으로 동의한 약관이 현행 약관과 다르면 개정약관에 대한 동의를 받으며, "회원"이 동의할 때까지 "서비스"의 이용을 제한할 수 있습니다. 다만 오탈자, 표기, 연락처, 조문 번호의 정정 등 "회원"의 권리·의무가 바뀌지 않는 경미한 개정은 본 조 제3항에 따른 공지로 갈음합니다. 유료서비스 이용약관은 멤버십 자동 갱신 중인 "회원"(결제 실패로 유예 중인 "회원"과 앱 스토어 자동 갱신 구독 "회원"을 포함합니다)에게만, 취소·환불 정책은 그 정책에 동의한 기록이 있는 "회원"에게만 같은 방식으로 동의를 받고, 그 밖의 "회원"은 다음 결제 때 현행 약관에 동의하도록 합니다.'));
+const tmTb = (h, rows) => `<table><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`, tmUL = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+const TM_PRIVACY = lgP('주식회사 휴넷(이하 "회사")은 회원의 개인정보를 소중하게 다루며, 관련 법령에 맞게 안전하게 관리해요. 어떤 정보를 왜 받고 얼마나 보관하는지 아래에서 안내해 드려요.')
+  + lgA('1. 수집하는 정보와 이용 목적', lgP('서비스를 제공하는 데 꼭 필요한 정보만 받아요.'), tmTb(['구분', '수집 항목', '이용 목적', '보관 기간'], [
+    ['가입 · 로그인', '이메일, 닉네임, 로그인 정보', '본인 계정 확인과 안내 발송', '탈퇴할 때까지'],
+    ['학습', '수강 · 진도 기록, 스킬 정보', '이어보기, 성장 현황 표시', '탈퇴할 때까지'],
+    ['증명서', '이름', '증명서 표기', '탈퇴할 때까지'],
+    ['결제', '주문 · 결제 내역', '결제와 환불 처리', '법령에서 정한 기간'],
+    ['문의', '문의 내용, 첨부 파일', '답변 안내', '처리에 필요한 기간']]))
+  + lgA('2. 만 14세 미만 아동', lgP('만 14세 미만 아동은 가입할 수 없고, 해당 정보를 수집하지 않아요.'))
+  + lgA('3. 제3자 제공', lgP('회원이 동의했거나 법령에 근거가 있는 경우가 아니면 개인정보를 외부에 제공하지 않아요.'))
+  + lgA('4. 처리 위탁', lgP('원활한 서비스 운영을 위해 아래 업무를 외부에 맡겨요.'), tmTb(['수탁자', '맡기는 업무'], [['결제대행사', '결제와 환불 처리'], ['클라우드 서비스 제공사', '데이터 보관과 서버 운영'], ['알림 발송 업체', '앱 알림 전송']]))
+  + lgA('5. 보관 기간이 지난 정보', lgP('보관 기간이 끝나거나 목적을 다한 정보는 바로 삭제해요. 다시 되살릴 수 없는 방법으로 지워요.'))
+  + lgA('6. 회원의 권리', lgP('회원은 언제든지 내 정보를 확인하고, 고치거나 삭제해 달라고 요청할 수 있어요.'), tmUL(['마이클래스의 「회원정보」에서 직접 수정 · 탈퇴', '고객행복센터(1588-6559)로 요청']))
+  + lgA('7. 안전하게 지키는 방법', tmUL(['개인정보를 다루는 인원 최소화와 정기 교육', '접근 권한 관리와 암호화', '접속 기록 보관과 보안 점검']))
+  + lgA('8. 문의처', lgP('개인정보와 관련한 문의는 고객행복센터(1588-6559)로 알려 주세요.'))
+  + lgA('9. 권익침해 구제', tmUL(['개인정보분쟁조정위원회: 1833-6972', '개인정보침해신고센터: 118']))
+  + lgA('10. 방침이 바뀌는 경우', lgP('내용이 바뀌면 시행 전에 서비스 화면에서 미리 알려 드려요.'));
+function renderTerms(arg) {
+  const [k, , title] = TM_TABS.find(([x]) => x === arg) || TM_TABS[0];
+  const body = { service: TM_SERVICE, paid: MB_DOC[0], privacy: TM_PRIVACY, refund: MB_DOC[2] }[k];
+  view.innerHTML = `<div class="cs tpol"><div class="cs-ph"><h1>약관 및 정책</h1></div>
+    <nav class="cs-tabs" aria-label="약관 종류">${TM_TABS.map(([x, t]) => `<button type="button" class="cs-tab${x === k ? ' cs-on' : ''}" data-tm="${x}"${x === k ? ' aria-current="page"' : ''}>${t}</button>`).join('')}</nav>
+    <div class="tpol-b lg-doc-b"><h2>${title}</h2>${body ? `<p class="lg-doc-meta"><span>시행일 ${LG_DOC_DATE}</span></p>${body}` : '<p class="tpol-none">본문은 준비 중이에요</p>'}</div></div>`;
+  view.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => location.replace('#terms/' + b.dataset.tm));
+  const nv = view.querySelector('.cs-tabs'); nv.scrollLeft = nv.querySelector('.cs-on').getBoundingClientRect().right - nv.getBoundingClientRect().right + 16;   // 좁은 화면: 고른 탭이 가려지지 않게 옆으로 밀기
+  const fade = () => { nv.classList.toggle('sf-l', nv.scrollLeft > 2); nv.classList.toggle('sf-r', nv.scrollLeft + nv.clientWidth < nv.scrollWidth - 2); };   // 더 넘길 탭이 있는 쪽만 흐리게
+  nv.onscroll = fade; new ResizeObserver(fade).observe(nv);
+}
+const ROUTES = { terms: renderTerms, dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, pkreg: renderPkReg, onboard: renderOnboard, mycareer: renderMyCareer, pickcareer: renderPickCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), srskills: a => renderSrSkills(a || '기획'), srcareers: a => renderSrCareers(a || '기획'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile, order: renderOrder, purchases: renderPurchases, settings: renderSettings, bye: renderBye, myskills: renderMySkills, mycourses: renderMyCourses, mybadges: renderMyBadges, skc: renderSkillCourses, mygalaxy: renderMyGalaxy, reviews: a => renderReviews(a), cscenter: a => renderCs(a) };   // 2026-12-21: 고객행복센터(js/cscenter.js)
 /* 55차(추가 제안): 회원정보 — 마이 대시보드 '편집'에서 옴(#profile). 위 = 프로필 사진 바꾸기, 아래 = 개인정보(알림 글처럼 가운데 콘텐츠 칸).
    알림 · 보안 같은 설정은 왼쪽 메뉴 '설정'에 이미 있으니 여기서는 안내만. 값은 시안용 예시(저장하면 이 화면 · 대시보드에 반영) */
 I.camera = ic('<path d="M2 8.3772c0-.3503 0-.5255.0146-.673.141-1.423 1.2667-2.5486 2.6896-2.6896C4.8517 5 5.0364 5 5.4056 5c.1423 0 .2134 0 .2738-.0037A2 2 0 0 0 7.414 3.746c.0226-.0561.0437-.1194.0859-.246s.0633-.1899.0859-.246a2 2 0 0 1 1.7347-1.2503C9.381 2 9.4477 2 9.5811 2h4.8378c.1334 0 .2001 0 .2605.0037a2 2 0 0 1 1.7347 1.2503c.0226.0561.0437.1194.0859.246s.0633.1899.0859.246a2 2 0 0 0 1.7347 1.2503C18.381 5 18.4521 5 18.5944 5c.3692 0 .5539 0 .7014.0146 1.4229.141 2.5486 1.2667 2.6896 2.6896.0146.1475.0146.3227.0146.673V16.2c0 1.6802 0 2.5202-.327 3.162a3 3 0 0 1-1.311 1.311C19.7202 21 18.8802 21 17.2 21H6.8c-1.6802 0-2.5202 0-3.162-.327a3 3 0 0 1-1.311-1.311C2 18.7202 2 17.8802 2 16.2z"/><path d="M12 16.5c2.2091 0 4-1.7909 4-4s-1.7909-4-4-4-4 1.7909-4 4 1.7909 4 4 4"/>', 16);
@@ -5698,7 +5735,7 @@ const PF_ACC = [['login', '로그인 방식', '휴넷 통합 계정']];   // 비
    가입(멤버십 고르기 + 주문 확인 + 약관 = 한 화면) · 멤버십 변경 · 정기결제 해지 · 되돌리기 확인은 카드 안에서 펼침. 결제창(결제 대행사)만 따로 뜸 — 카드번호 같은 정보는 받지 않음 */
 const MB_P = { m: { nm: '월간', won: 7900, per: '월', cyc: '매월', pay: '월 1회 결제', sh: '월' }, y: { nm: '연간', won: 79000, per: '년', cyc: '매년', pay: '연 1회 결제', sh: '연' } };
 const MB_OFF = Math.floor((MB_P.m.won * 12 - MB_P.y.won) * 100 / (MB_P.m.won * 12));   // 연간 할인율 = 월 요금 12번과 견줘 계산(16%)
-const MB_TERMS = ['유료서비스 이용약관', '서비스 이용약관', '개인정보 처리방침', '취소·환불 정책'];
+const MB_TERMS = ['유료서비스 이용약관', '서비스 이용약관', '취소·환불 정책'];   // 2026-12-24(약관 및 정책 §4.1 · 결제 정책 §3-2): 개인정보 처리방침은 동의 대상이 아니라 뺌 — 푸터 · 약관 화면에서 열람
 const MB_WHY = ['자주 이용 안 함', '가격 부담', '원하는 콘텐츠 부족', '다른 서비스 예정', '기타'];   // 해지 사유 다섯(선택, 하나만)
 const PG_CARDS = ['국민카드', '신한카드', '삼성카드', '현대카드', '롯데카드', '하나카드', '우리카드', 'BC카드', 'NH농협카드'];
 const mbName = k => `HU ${MB_P[k].nm} 멤버십`;
@@ -5715,7 +5752,7 @@ const MB_SCN = {   // 상태별 예시 값(오늘 = 2026년 12월 3일). hist = 
   none: { st: 'none', plan: 'y', hist: [] },
   trial: { st: 'trial', plan: 'y', end: '2026년 12월 12일', dday: 9, hist: [] },
 };
-const mbFresh = (k = 'y', o = {}) => Object.assign({ rsv: false, up: false, card: '국민카드 **** 9856', pick: 'y', ag: [false, false, false, false], mkt: false, fail: false, done: false, open: null, ask: null, busy: false, otFail: [], otBusy: null, why: null, opn: '', from: null, prev: null, pg: null }, JSON.parse(JSON.stringify(MB_SCN[k])), JSON.parse(JSON.stringify(o)));
+const mbFresh = (k = 'y', o = {}) => Object.assign({ rsv: false, up: false, card: '국민카드 **** 9856', pick: 'y', ag: [false, false, false], mkt: false, fail: false, done: false, open: null, ask: null, busy: false, otFail: [], otBusy: null, why: null, opn: '', from: null, prev: null, pg: null }, JSON.parse(JSON.stringify(MB_SCN[k])), JSON.parse(JSON.stringify(o)));
 S.mb = mbFresh('none');   // 처음 = 멤버십 아님(사용자 지정 2026-12-03 — 가입 전 · 가입 뒤 두 상황을 보려고). 구독중은 가입하거나 다이렉트 네비 '구독중'
 const mbMem = () => ['on', 'pay', 'quit'].includes(S.mb.st);   // 멤버십 혜택을 쓰는 중(구독중 · 결제 확인 필요 · 해지예약)
 const HU_APP = '<svg viewBox="0 0 180 180" aria-hidden="true"><rect width="180" height="180" fill="#FF0019"/><path fill="#fff" d="M67.7951 127.506V92.1616C67.7951 91.4885 66.9074 91.2448 66.5654 91.8233L39.2864 127.947C38.6934 128.951 37.6129 129.565 36.4486 129.565H24.5082C23.3694 129.565 22.449 128.641 22.449 127.506V53.7425C22.449 52.6038 23.3731 51.6797 24.5082 51.6797H35.3608C36.5032 51.6797 37.4237 52.6038 37.4237 53.7425V114.183C37.4237 114.911 38.2968 115.282 38.8207 114.776L64.5462 80.4795C65.1684 79.8355 66.027 79.4679 66.922 79.4679H80.7107C81.8494 79.4679 82.7698 80.392 82.7698 81.5272V127.506C82.7698 128.645 81.8457 129.565 80.7107 129.565H69.8579C68.7192 129.565 67.7987 128.641 67.7987 127.506H67.7951Z M80.5577 51.6797H70.0069C68.7854 51.6797 67.795 52.67 67.795 53.8917V64.4424C67.795 65.664 68.7854 66.6544 70.0069 66.6544H80.5577C81.7794 66.6544 82.7696 65.664 82.7696 64.4424V53.8917C82.7696 52.67 81.7794 51.6797 80.5577 51.6797Z M155.559 51.6797H144.735C143.596 51.6797 142.676 52.6038 142.676 53.7389V101.181C142.752 111.411 139.991 123.388 127.476 123.115C114.982 123.373 112.228 111.389 112.304 101.181V53.7389C112.304 52.6001 111.38 51.6797 110.245 51.6797H99.4217C98.283 51.6797 97.3624 52.6038 97.3624 53.7389V101.111C97.2607 117.618 110.864 131.723 127.476 131.625C144.098 131.748 157.731 117.629 157.625 101.111V53.7389C157.625 52.6001 156.701 51.6797 155.566 51.6797H155.559Z"/></svg>';   // HU 앱 아이콘(Figma HU_brand app-icon/red 144:884 — 브랜드 빨강 #FF0019 바탕 + 흰 HU 마크)
@@ -5723,7 +5760,7 @@ const mbBd = (c, t) => `<em class="ms-st ${c}">${t}</em>`;
 const mbSpin = t => `<i class="mb-spin" aria-hidden="true"></i>${t}`;
 const MB_MINOR = '<p class="mb-minor">만 19세 미만 미성년자의 멤버십 계약은 법정대리인의 동의 없이 체결된 경우 취소될 수 있어요</p>';
 const I_CARD = ic('<path d="M22 10H2m9 4H6M2 8.2v7.6c0 1.1201 0 1.6802.218 2.108.1917.3763.4977.6823.874.874C3.5198 19 4.08 19 5.2 19h13.6c1.1201 0 1.6802 0 2.108-.218a2 2 0 0 0 .874-.874C22 17.4802 22 16.9201 22 15.8V8.2c0-1.1201 0-1.6802-.218-2.108a2 2 0 0 0-.874-.874C20.4802 5 19.9201 5 18.8 5H5.2c-1.1201 0-1.6802 0-2.108.218a2 2 0 0 0-.874.874C2 6.5198 2 7.08 2 8.2"/>', 20);
-/* 약관 — 「필수 약관에 모두 동의합니다」(필수 넷을 한 번에) + 필수 넷 각각 + 선택 마케팅(묶음에 안 들어감 · 처음엔 꺼짐). 이름 오른쪽 > = 전문 보기 */
+/* 약관 — 「필수 약관에 모두 동의합니다」(필수 셋을 한 번에) + 필수 셋 각각 + 선택 마케팅(묶음에 안 들어감 · 처음엔 꺼짐). 이름 오른쪽 > = 전문 보기 */
 const mbAgree = () => {
   const M = S.mb, all = M.ag.every(Boolean);
   const it = (k, on, req, n) => `<li><button type="button" class="lg-ai" role="checkbox" aria-checked="${on}" data-mb="ag:${k}">${lgChk(on)}<em class="${req ? 'req' : 'opt'}">${req ? '필수' : '선택'}</em><span>${n}</span></button><button type="button" class="lg-view" data-mb="doc:${k}" aria-label="${n} 보기">${I.right}</button></li>`;
@@ -6076,9 +6113,6 @@ const MB_DOC = [
     + lgA('제3조 멤버십 변경', lgP('월간 멤버십을 연간 멤버십으로 바꾸면 바로 적용되고 차액이 결제됩니다. 연간 멤버십을 월간 멤버십으로 바꾸면 연간 멤버십 만료일에 적용됩니다.'))
     + lgA('제4조 청약철회 및 환불', lgP('청약철회와 환불은 취소·환불 정책을 따릅니다.')),
   null,   // 서비스 이용약관 = 가입 때 동의한 이용약관(LG_DOC)
-  lgP('회사는 멤버십 결제와 정기결제를 위해 아래 정보를 처리합니다.')
-    + lgA('1. 처리하는 정보', lgP('카드사 이름, 카드번호 마지막 네 자리, 결제 승인 번호, 결제 일시와 금액. 카드번호 전체 · 유효기간 · CVC는 결제 대행사만 처리하며 회사에 저장되지 않습니다.'))
-    + lgA('2. 보유 기간', lgP('전자상거래 등에서의 소비자보호에 관한 법률에 따라 대금 결제와 재화 등의 공급에 관한 기록은 5년간 보관합니다.')),
   lgP('멤버십 결제의 취소와 환불 기준입니다.')
     + lgA('1. 결제 취소', lgP('결제 후 7일 이내이고 멤버십 콘텐츠를 이용하지 않았다면 결제를 취소하고 전액 환불받을 수 있습니다.'))
     + lgA('2. 이용 후 환불', lgP('콘텐츠를 이용한 뒤에는 이용한 기간을 공제한 금액을 환불합니다. 연간 멤버십은 이용한 기간을 월간 정상가로 계산해 공제합니다.'))
@@ -6086,7 +6120,7 @@ const MB_DOC = [
 ];
 function mbDoc(k) {
   const M = S.mb, mkt = k === 'mkt', i = +k, n = mkt ? '마케팅 정보 수신 동의' : MB_TERMS[i];
-  const body = mkt ? LG_DOC['마케팅 정보 수신 동의(이메일)'] : MB_DOC[i] || LG_DOC['휴넷 유니버시티 이용약관'];
+  const body = mkt ? LG_DOC['마케팅 정보 수신 동의'] : MB_DOC[i] || LG_DOC['휴넷 유니버시티 이용약관'];
   const o = document.createElement('div'); o.className = 'flt-ov';
   o.innerHTML = `<div class="flt lg-doc" role="dialog" aria-modal="true" aria-labelledby="mbDocT">
     <header class="flt-h"><b id="mbDocT">${n}</b><button type="button" class="flt-x" data-dclose aria-label="닫기">${I.x}</button></header>
@@ -6134,7 +6168,7 @@ function mbAct(a, v) {
     case 'doc': return mbDoc(v);
     case 'pay': if (!ok || M.busy) return; M.busy = true; M.fail = false; mbRe(); return S.app ? mbStore() : mbPG('join');   // 2026-12-16: 앱 = 스토어 구독 시트
     case 'open': if (v === 'quit') { Object.assign(M, { open: null, ask: null, why: null, opn: '' }); return go('profile/quit'); }
-      M.open = M.open === v ? null : v; Object.assign(M, { ask: null, ag: [false, false, false, false], mkt: false, why: null, opn: '' }); mbRe();
+      M.open = M.open === v ? null : v; Object.assign(M, { ask: null, ag: [false, false, false], mkt: false, why: null, opn: '' }); mbRe();
       return document.querySelector('#mbPane, #mbJoin')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     case 'close': if (current[1] === 'quit') { S.mbFocus = '[data-mb="open:quit"]'; return go('profile'); }
       { const k = M.open; M.open = null; return mbRe(`[data-mb="open:${k}"]`); }
@@ -6906,7 +6940,7 @@ const odPending = () => odAsk({ t: '이미 주문하신 건이 있어요', d: '�
 function odDoc() {   // 취소·환불 정책 전문(멤버십 약관 창과 같은 틀 · 확인만)
   const o = document.createElement('div'); o.className = 'flt-ov';
   o.innerHTML = `<div class="flt lg-doc" role="dialog" aria-modal="true" aria-labelledby="odDocT"><header class="flt-h"><b id="odDocT">취소·환불 정책</b><button type="button" class="flt-x" data-dclose aria-label="닫기">${I.x}</button></header>
-    <div class="flt-b lg-doc-b" tabindex="0"><p class="lg-doc-meta"><span>시행일 ${LG_DOC_DATE}</span></p>${MB_DOC[3] || ''}</div><footer class="flt-f"><button type="button" class="btn ink" data-dclose>확인</button></footer></div>`;
+    <div class="flt-b lg-doc-b" tabindex="0"><p class="lg-doc-meta"><span>시행일 ${LG_DOC_DATE}</span></p>${MB_DOC[2] || ''}</div><footer class="flt-f"><button type="button" class="btn ink" data-dclose>확인</button></footer></div>`;
   document.body.appendChild(o); document.body.classList.add('flt-lock');
   const key = e => { if (e.key === 'Escape') close(); };
   const close = () => { o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key); document.querySelector('#view [data-oddoc]')?.focus(); };
@@ -7313,7 +7347,7 @@ const apDnItems = () => [['iOS', 'ios'], ['AOS', 'aos']].flatMap(([X, os]) => {
     [`${X} · 결제 · 결제 완료`, `#order/${c}/done`, () => { apDn(os)(); S.od = odFresh(c); S.od.from = 'c/' + c; apRes(odProd(c), S.od.ship); }, null, () => ord(c, 'done')],
     [`${X} · 결제 · 앱에서 구매할 수 없어요(프리미엄 · 50만 원 초과)`, '#c/' + pm, apDn(os), null, () => at(pm)],
     [`${X} · 결제 · 멤버십 가입`, '#profile', apMb(os), null, () => mb('none') && !appQ('.os-ov')],
-    [`${X} · 결제 · 멤버십 스토어 구독 시트`, '#profile', apMb(os, { ag: [true, true, true, true] }, () => document.querySelector('#view [data-mb="pay"]')?.click()), null, () => S.app && S.os === os && S.pfTab === 'ms' && !!appQ('.os-pay')],
+    [`${X} · 결제 · 멤버십 스토어 구독 시트`, '#profile', apMb(os, { ag: [true, true, true] }, () => document.querySelector('#view [data-mb="pay"]')?.click()), null, () => S.app && S.os === os && S.pfTab === 'ms' && !!appQ('.os-pay')],
     [`${X} · 결제 · 멤버십 결제 실패`, '#profile', apMb(os, { fail: true }), null, () => mb('none-fail')],
     [`${X} · 패스키 · 로그인(패스키로 로그인)`, '#login', apPk(os), null, () => lg() && !S.lgPkErr && !appQ('.os-ov')],
     [`${X} · 패스키 · 로그인 OS 창`, '#login', apPk(os, () => document.querySelector('#view [data-lgpk]')?.click()), null, () => lg() && !!appQ('.os-pk')],
@@ -7493,7 +7527,7 @@ const DN = [
     ['로그인 유도(로그아웃 · 학습하기)', '#contents', () => { S.auth = false; S.mb = mbFresh('none'); dnPk('시리즈')[0](); setTimeout(() => { if (!document.querySelector('.lgg')) lgGate({ sel: '.peek .pk-act [data-apply]' }); }, 900); }, null, () => !!document.querySelector('.lgg')]]],
   ['멤버십', [   // V5 4차: 정책서 「(완)멤버십」 상태 · 동작을 한 페이지에서
     ['미구독 · 가입', '#profile', mbDn('none'), null, () => S.pfTab === 'ms' && mbKey() === 'none'],
-    ['결제창', '#profile', mbDn('none', { ag: [true, true, true, true], busy: true, pgAuto: 'join' }), null, () => S.pfTab === 'ms' && mbKey() === 'none-pg'],
+    ['결제창', '#profile', mbDn('none', { ag: [true, true, true], busy: true, pgAuto: 'join' }), null, () => S.pfTab === 'ms' && mbKey() === 'none-pg'],
     ['결제 실패', '#profile', mbDn('none', { fail: true }), null, () => S.pfTab === 'ms' && mbKey() === 'none-fail'],
     ['가입 완료', '#profile', () => { mbDn('y', { done: true, since: '2026년 12월 3일', next: '2027년 12월 3일', end: '2027년 12월 2일', card: '국민카드 **** 7310', hist: [['연간', '2026.12.03 ~ 2027.12.02', 1]] })(); S.mbFrom = null; }, null, () => S.pfTab === 'ms' && mbKey() === 'on-done' && !S.mbFrom],
     ['가입 완료 · 콘텐츠에서 가입(이어서 학습하기 = 보던 콘텐츠로)', '#profile', () => { mbDn('y', { done: true, since: '2026년 12월 8일', next: '2027년 12월 8일', end: '2027년 12월 7일', card: '국민카드 **** 7310', hist: [['연간', '2026.12.08 ~ 2027.12.07', 1]] })(); const cd = (ALL.find(x => info(x.cd).type === '과정' && info(x.cd).pr.t === 'mem' && info(x.cd).showRate) || {}).cd; S.mbFrom = { from: 'contents', key: 'c/' + cd, top: 0, cd }; }, null, () => S.pfTab === 'ms' && mbKey() === 'on-done' && !!S.mbFrom],

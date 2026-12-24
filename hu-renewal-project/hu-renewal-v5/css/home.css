@@ -8346,6 +8346,21 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 /* 2026-12-23 시안(261223_상세필터): 모바일 찾기 화면도 직군 칩은 글자만(직무 상자 안 아이콘은 그대로) */
 .fnd .ft-o>.ft-fj>.fo.fo .ci{display:none}
 
+/* 2026-12-24 약관 및 정책 화면(#terms) */
+.tpol .tpol-b{padding-top:var(--spacing-12)}
+.tpol .tpol-b h2{margin:0 0 var(--spacing-3);font-size:var(--fs-l);font-weight:var(--font-bold);line-height:var(--lh-heading);color:var(--ink)}
+.tpol .tpol-none{padding:var(--spacing-20) 0;text-align:center;color:var(--typography-black-45)}
+.cs.tpol nav.cs-tabs{border-bottom-color:transparent}   /* 탭 아래 긴 선 없음 = 회원정보 탭처럼(선이 너무 많아 보임) */
+@media (max-width:767px){ .tpol .cs-tab{flex:none} .cs.tpol .cs-tab.cs-on::after{content:none} 
+  .tpol .cs-tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
+  .tpol .cs-tabs.sf-l{--fl:40px}
+  .tpol .cs-tabs.sf-r{--fr:40px}
+}
+/* 2026-12-24 개인정보 처리방침 본문: 목록 점 · 좁은 화면에서 표가 넘치지 않게 */
+.tpol-b ul{margin:var(--spacing-4) 0 0;padding-left:1.4em;list-style:disc}
+.tpol-b p+table,.tpol-b table+p,.tpol-b ul+p{margin-top:var(--spacing-4)}   /* 글 ↔ 표 · 목록 사이 = 조 제목 아래와 같은 8 */
+@media (max-width:767px){.tpol-b th,.tpol-b td{padding:var(--spacing-3) var(--spacing-2);white-space:normal;word-break:break-word;overflow-wrap:anywhere;font-size:var(--fs-xs,12px)}}
+
 /* 주문 상세 상품 자리 — 썸네일(과정) · HU 아이콘(멤버십) */
 .odd-prod{display:flex;align-items:center;gap:var(--spacing-8)}
 .odd-tb{flex:none;width:96px;aspect-ratio:16/9;border-radius:var(--radius-xs);overflow:hidden;background:var(--bg-faint)}
