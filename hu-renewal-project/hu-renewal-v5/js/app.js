@@ -3078,8 +3078,38 @@ const POP_PICKS = ['HLAP01419', 'HLSP91107', 'HLAP21002', 'HLSP88622', 'HLSP3486
 const FLT = {
   pay: [['free', '무료'], ['mem', '멤버십'], ['paid', '유료']],
   time: [['t1', '15분 이하', m => m <= 15], ['t2', '15~30분', m => m > 15 && m <= 30], ['t3', '30~60분', m => m > 30 && m < 60], ['t4', '1~3시간', m => m >= 60 && m <= 180], ['t5', '3시간 이상', m => m > 180]],
-  price: [['p1', '3만원 이하', w => w <= 30000], ['p2', '3~5만원', w => w > 30000 && w <= 50000], ['p3', '5~10만원', w => w > 50000 && w <= 100000], ['p4', '10만원 이상', w => w > 100000]],
+  price: [['p0', '무료', (w, f) => f.pr.t === 'free'], ['p1', '3만원 이하', w => w <= 30000], ['p2', '3~5만원', w => w > 30000 && w <= 50000], ['p3', '5~10만원', w => w > 50000 && w <= 100000], ['p4', '10만원 이상', w => w > 100000]],
 };
+/* 2026-12-23 상세 필터 직군 › 직무 = 정책서 「커리어 카테고리」 표(직무DB v1.0 스냅샷, 참조용 — 정본은 AI Lab SkillSet API). 직종은 감춤 · 내용 미정(TBD) 직군 둘은 뺌. 필터 전용(커리어 화면은 그대로) */
+const FJOBS = [['테크·데이터', ['IT 서비스 기획', 'IT 전략 기획', '테크니컬 라이팅', 'UI/UX 기획', '백엔드 개발', '프론트 개발', '풀스택 개발', '웹 개발', '앱 개발', '블록체인 개발', 'ERP 개발', '시스템 개발', 'AI 개발', '임베디드 SW 개발', '플랫폼 개발', '게임 개발', '소프트웨어 아키텍처', '솔루션 아키텍처', '클라우드 개발', '인프라 개발', 'IoT 개발', '네트워크 개발', '정보보호', '침해사고 대응', 'AI 보안', '인프라 운영', '플랫폼 운영', 'DevOps', 'SRE(Site Reliability Engineer)', '머신러닝 운영(MLOps)', 'QA', '소프트웨어 테스트', '자동화 테스트', '데이터 아키텍처', '데이터 분석', '데이터 라벨링', '데이터베이스 관리', '데이터 엔지니어']],
+  ['경영 기획·관리', ['경영 전략', '사업 기획', '상품 기획', '사업 분석', '리스크 관리', '리서치', 'M&A', 'ESG/CSR', '산업안전', '환경관리', '보건', 'PR', '사내커뮤니케이션', '대외협력', 'IR/공시']],
+  ['영업·마케팅', ['영업 전략', 'B2B 영업', 'B2C 영업', '기술 영업', '해외 영업', '영업 지원', '영업 교육', '마케팅 전략', '마케팅 분석(그로스해커, 퍼포먼스 마케팅)', 'SEO/SEM', 'MD', '디지털 마케팅', 'CRM 마케팅', '콘텐츠 마케팅', '브랜드 마케팅', '광고 기획', '카피라이팅']],
+  ['건설', ['건축가', '도시/조경설계', '건축기사', '토목기사', '시공기사', '전기기사', '환경기사', '비파괴검사', '감리원', '소방 설비', '공무', '건설사업 관리', '안전 관리', '현장 관리']],
+  ['HR', ['인사기획', '보상/복리후생/급여', '성과관리/평가', '채용', '노무', 'HR Analytics', '교육', '조직문화', 'DEI']],
+  ['F&B', ['요리사', '제과제빵사', '푸드 스타일리스트', '식품연구원', '바리스타', '소믈리에/바텐더', '영양사', '홀서버', '카페·레스토랑 운영', '단체급식/케이터링 운영', '연회/케이터링', '식음료 R&D', '식음료 기획', '품질/위생관리', '프랜차이즈 슈퍼바이저']],
+  ['재무·회계', ['재무 기획', '자금 관리', '해외법인 관리', '세무계획', '세무신고', '국제세무', '내부회계', '관리회계', '연결회계', '원가회계', '회계결산']],
+  ['의료·헬스케어', ['간호사', '의사', '수의사', '한의사', '병원코디네이터', '임상심리/임상연구', '제약연구원', '약사']],
+  ['사무·비서·시설', ['총무', '사무행정', '비서', '시설/건물 관리', '보안 관리']],
+  ['부동산', ['부동산 자산관리', '공인중개사', '감정평가사', '분양', '부동산 개발']],
+  ['공학·과학', ['제품 엔지니어링', '설비 엔지니어링', '제품 R&D']],
+  ['미디어·문화예술', ['PD/감독', '기자/리포터', '아나운서/앵커', '성우', '방송작가', '촬영감독', '방송 편집', '사운드엔지니어', '쇼호스트', '배급/제작자', '음반기획(A&R, 프로듀싱)', '음악감독/프로듀서', '작곡가/편곡가', '연주자', '음악/음향 엔지니어', 'DJ', '출판 기획', '출판 편집/교정', '인쇄/제본', '디지털퍼블리셔', '만화가/웹툰작가', '공연기획', '무대 연출', '뮤지컬/공연 배우', '음향/조명', '안무가', '문화예술 기획', '전시 기획', '예술 행정', '도슨트', '모델']],
+  ['금융·투자', ['DCM', 'ECM', '증권 리서치', '증권 트레이딩', 'Private Equity', 'Venture Capital', '부동산금융', '리스크관리', '금융상품 개발', '외환 거래', 'PB/WM', 'ETF운용', '주식 운용', '신탁/상속', '자산운용', '자금시장', '위험관리', '수입업무', '수출업무', '외국환 규정', '외환 컴플라이언스', '환리스크관리', '여신상담 및 상품', '신용분석/신용평가', '채권보전', '여신심사', '여신관리 및 회수', '보험계리', '보험상품 개발', '보험심사', '손해사정사']],
+  ['크리에이티브·디자인', ['일러스트레이터', '제품 디자인', '브랜드 디자인', '3D 디자인', 'UI/UX 디자인', '모션/영상 디자인', '캐릭터/애니메이션 디자인', '광고 디자인', '공간 디자인', '출판/편집 디자인', '패션 디자인']],
+  ['교육', ['교육 기획', '교육 행정', '연구·사업 운영', '유치원·보육 교사', '초등학교 교사', '중·고등학교 교사', '특수학교 교사', '대학 교수']],
+  ['공급망', ['자재 관리', '무역', '관세/통관', '구매/조달/소싱', '공급망 기획']],
+  ['PM', ['비즈니스 프로젝트 관리', '테크 프로젝트 관리', '테크 프로그램 관리']],
+  ['전문 서비스', ['변호사', '변리사', '회계사', '세무사']],
+  ['생산·제조', ['생산/공정 관리', '품질 관리', '포장/가공']],
+  ['고객 서비스', ['인바운드 CS', '아웃바운드 CS', 'CS 교육']],
+  ['법무·감사', ['IP관리', '계약관리', '법률자문', '내부통제', '준법감시', '감사']],
+  ['유통', ['유통 관리', '점포 관리']],
+  ['물류·운송', ['물류 관리', '운송 관리']],
+  ['호텔·관광', ['F&B 운영']]];
+/* 직무 ↔ 콘텐츠 매핑 데이터가 아직 없어 직군마다 비슷한 커리어의 스킬을 빌려 느슨하게 맞춤(직무마다 6개씩 다르게) */
+const FPROXY = {'경영 기획·관리': '경영기획 담당자', 'HR': 'HR 담당자', '재무·회계': '재무 담당자', '법무·감사': 'HR 담당자', '사무·비서·시설': '구매 담당자', '테크·데이터': '데이터 분석가', 'PM': '프로젝트 매니저', '크리에이티브·디자인': 'UX 디자이너', '영업·마케팅': '퍼포먼스 마케터', '고객 서비스': 'CS 매니저', '생산·제조': 'SCM 담당자', '공급망': 'SCM 담당자', '공학·과학': '데이터 분석가', '금융·투자': '재무 담당자', '부동산': '재무 담당자', '미디어·문화예술': '콘텐츠 기획자', 'F&B': '영업 관리자', '호텔·관광': 'CS 매니저', '교육': '교육 기획자', '건설': '프로젝트 매니저', '의료·헬스케어': '헬스케어 기획자', '유통': '그로스 마케터', '물류·운송': 'SCM 담당자', '전문 서비스': '전략 컨설턴트'};
+const FMINE = {'서비스 기획자': 'IT 서비스 기획', '프로젝트 매니저': '비즈니스 프로젝트 관리', '프로덕트 오너': '테크 프로젝트 관리', '팀장': '경영 전략', '파트장': '경영 전략', '조직 리더': '경영 전략', '경영기획 담당자': '경영 전략', '전략 컨설턴트': '사업 분석', 'HR 담당자': '인사기획', 'HRD 담당자': '교육', '채용 담당자': '채용', '재무 담당자': '재무 기획', '회계 담당자': '관리회계', '데이터 분석가': '데이터 분석', '데이터 엔지니어': '데이터 엔지니어', 'BI 분석가': '데이터 분석', 'AI 기획자': 'AI 개발', 'AI 프로덕트 매니저': 'AI 개발', 'UX 디자이너': 'UI/UX 디자인', '그래픽 디자이너': '브랜드 디자인', '퍼포먼스 마케터': '마케팅 분석(그로스해커, 퍼포먼스 마케팅)', '영업 관리자': '영업 지원', '그로스 마케터': '마케팅 분석(그로스해커, 퍼포먼스 마케팅)', 'CS 매니저': '인바운드 CS', 'SCM 담당자': '공급망 기획', '구매 담당자': '구매/조달/소싱', '콘텐츠 기획자': '콘텐츠 마케팅', '교육 기획자': '교육 기획', '사내 강사': '교육 행정', '헬스케어 기획자': '병원코디네이터', '카피라이터': '카피라이팅'};   // 마이커리어 → 정책서 직무
+const fjobFam = k => (FJOBS.find(([, js]) => js.includes(k)) || [''])[0];
+const fjobPool = job => { const fam = fjobFam(job); if (!fam) return careerOf(job).pool; const p = careerOf(FPROXY[fam]).pool, o = hash(job) % p.length; return [...p.slice(o), ...p.slice(0, o)].slice(0, 6); };
 const fltNew = () => ({ type: new Set(), pay: new Set(), time: new Set(), price: new Set(), level: new Set(), fam: '', job: '', sk: new Set(), lk: false });   // lk = 관심 목록만(2026-12-09)   // 2026-12-07(사용자 지정): 평점 필터 뺌
 const fltCopy = F => ({ ...F, type: new Set(F.type), pay: new Set(F.pay), time: new Set(F.time), price: new Set(F.price), level: new Set(F.level), sk: new Set(F.sk) });
 S.flt = fltNew(); S.sort = '인기순';
@@ -3107,14 +3137,14 @@ function recoQ() {
 S.recent = (() => { try { const v = JSON.parse(localStorage.getItem('hu-v5-recent')); if (Array.isArray(v)) return v; } catch (e) {} return ['리더십', '보고서 작성']; })();
 const SKSET = new Map();
 function jobSet(job, sk) {   // 직무만 고르면 그 직무 스킬 전체, 스킬을 고르면 고른 스킬에 맞는 강의(skillRank)
-  const ks = sk.size ? [...sk] : careerOf(job).pool, key = ks.join('|');
+  const ks = sk.size ? [...sk] : fjobPool(job), key = ks.join('|');
   if (!SKSET.has(key)) SKSET.set(key, new Set(ks.flatMap(k => skillRank(k).map(x => x.cd))));
   return SKSET.get(key);
 }
 function fltPass(x, F = S.flt) {
   const f = info(x.cd), won = f.pr.t === 'paid' ? f.pr.now : 0;
-  return (!F.type.size || F.type.has(f.type)) && (!F.pay.size || F.pay.has(f.pr.t)) && (!F.level.size || F.level.has(f.level))
-    && (!F.time.size || FLT.time.some(([k, , ok]) => F.time.has(k) && ok(f.mins))) && (!F.price.size || FLT.price.some(([k, , ok]) => F.price.has(k) && ok(won)))
+  return (!F.type.size || F.type.has(f.type) || (F.type.has('프리미엄') && !!pmOf(x.cd))) && (!F.pay.size || F.pay.has(f.pr.t)) && (!F.level.size || F.level.has(f.level))
+    && (!F.time.size || FLT.time.some(([k, , ok]) => F.time.has(k) && ok(f.mins))) && (!F.price.size || FLT.price.some(([k, , ok]) => F.price.has(k) && ok(won, f)))
     && ((!F.job && !F.sk.size) || jobSet(F.job, F.sk).has(x.cd))   // 2026-12-05: 직무 없이 스킬만 골라도 걸림
     && (!F.lk || !S.auth || S.saved.has(x.cd));   // 2026-12-09: 관심 목록만 = 핀으로 담은 콘텐츠만(로그인 회원)
 }
@@ -3235,7 +3265,7 @@ document.addEventListener('click', e => { if ((S.tdd || S.sdd) && !e.target.clos
    모양: 둥근 알약 버튼·체크박스 없이 글자만 있는 칸(1뎁스 메뉴와 같은 톤) — 고르면 회색 면 + 오른쪽 X(다시 누르면 해제). 칸 너비가 고정이라 X가 붙어도 옆 칸이 밀리지 않음 */
 let D = null;
 function openFilter() {
-  D = fltCopy(S.flt); if (!D.fam && D.job) D.fam = careerOf(D.job).fam;
+  D = fltCopy(S.flt); if (!D.fam && D.job) D.fam = fjobFam(D.job);
   const o = document.createElement('div'); o.id = 'fltOv'; o.className = 'flt-ov';
   o.innerHTML = `<div class="flt" role="dialog" aria-modal="true" aria-label="필터">
     <header class="flt-h"><b>필터</b><button class="flt-x" data-fclose aria-label="닫기">${I.x}</button></header>
@@ -3254,11 +3284,12 @@ const fltKey = e => { if (e.key === 'Escape') closeFilter(); };
 function fltPick(t) {   // 상세 필터 · 찾기 화면 본문 안 선택 → 임시 값 D에 반영(반영했으면 true)
   const d = t.dataset;
   if (d.g) { const g = D[d.g]; g.has(d.v) ? g.delete(d.v) : g.add(d.v); }
+  else if ('tyall' in d) { D.type.clear(); }
   else if (d.fam) { D.fam = D.fam === d.fam ? '' : d.fam; D.job = ''; }
   else if (d.job) { D.job = D.job === d.job ? '' : d.job; }   // 2026-12-05: 스킬은 직무와 따로 고르는 축 — 직무를 바꿔도 고른 스킬은 남음
   else if (d.sk) { D.sk.has(d.sk) ? D.sk.delete(d.sk) : D.sk.add(d.sk); }   // 고른 스킬 칩(✕) = 빼기
   else if ('lk' in d) { D.lk = !D.lk; }
-  else if ('mine' in d) { const m = S.careers[0] || '서비스 기획자'; D.job = m; D.fam = careerOf(m).fam; }
+  else if ('mine' in d) { const m = S.careers[0] || '서비스 기획자'; D.job = FMINE[m] || ''; D.fam = fjobFam(D.job); }
   else return false;
   return true;
 }
@@ -3266,16 +3297,14 @@ function fltPick(t) {   // 상세 필터 · 찾기 화면 본문 안 선택 → 
 const fOpt = (data, t, on) => `<button type="button" class="fo ${on ? 'on' : ''}" ${data} aria-pressed="${on}"${on ? ' title="누르면 해제"' : ''}><span>${t}</span>${on ? `<i class="fo-x" aria-hidden="true">${I.x}</i>` : ''}</button>`;
 const fMulti = (g, opts) => opts.map(([v, t]) => fOpt(`data-g="${g}" data-v="${esc(v)}"`, esc(t), D[g].has(v))).join('');
 const fRow = (lab, body, sub = '') => `<div class="ft-r"><div class="ft-l">${lab}${sub ? `<small>${sub}</small>` : ''}</div><div class="ft-o">${body}</div></div>`;
-const fltTypeRow = () => fRow('콘텐츠 유형', fMulti('type', TYPES.map(t => [t, t])));   // 2026-12-05(사용자 지정): 맨 위 = 콘텐츠 유형 — 필터바 '콘텐츠 유형' 드롭다운과 같은 값(S.flt.type)
+const fltTypeRow = () => fRow('콘텐츠 유형', fOpt('data-tyall', '전체', !D.type.size) + fMulti('type', [...TYPES, '프리미엄'].map(t => [t, t])));   // 2026-12-23 시안(261223_상세필터): 전체 · 프리미엄 추가 · 순서는 정책서 §4-3   // 2026-12-05(사용자 지정): 맨 위 = 콘텐츠 유형 — 필터바 '콘텐츠 유형' 드롭다운과 같은 값(S.flt.type)
 function fltRows(noType) {   // noType = 찾기 화면(콘텐츠 유형 줄을 카테고리 아래에 따로 둠)
-  const famCareers = D.fam ? CAREERS.filter(c => c.fam === D.fam) : [];
-  const mine = S.auth && (S.careers[0] || '서비스 기획자');
+  const famJobs = D.fam ? (FJOBS.find(([f]) => f === D.fam) || [, []])[1] : [];
+  const mine = S.auth && FMINE[S.careers[0] || '서비스 기획자'];
   return (noType ? '' : fltTypeRow())
-    + fRow('결제', fMulti('pay', FLT.pay))
     + fRow('학습시간', fMulti('time', FLT.time))
     + fRow('가격대', fMulti('price', FLT.price))
-    + fRow('난이도', fMulti('level', LEVELS.map(l => [l, l])))
-    + fRow('직군 · 직무', `<div class="ft-w ft-fj">${FAMS.map(f => fOpt(`data-fam="${esc(f)}"`, CI('', 16) + `<em>${esc(f)}</em>`, D.fam === f)).join('')}</div>${D.fam ? `<div class="ft-job"><p class="ft-jh"><b>${esc(D.fam)}</b>${I.right}<span>직무</span></p><div class="ft-w ft-fj">${famCareers.map(c => fOpt(`data-job="${esc(c.k)}"`, CI('', 16) + `<em>${esc(c.k)}</em>`, D.job === c.k)).join('')}</div></div>` : ''}`, mine && D.job !== mine ? `<button type="button" class="flt-mine" data-mine>마이커리어</button>` : '')   // 2026-12-06(사용자 지정): 버튼 이름 '마이커리어로 채우기' → '마이커리어' · 2026-12-05: 직무 = 고른 직군 아래 옅은 상자(머리 '직군 › 직무') — 위계가 보이게
+    + fRow('직군 · 직무', `<div class="ft-w ft-fj">${FJOBS.map(([f]) => fOpt(`data-fam="${esc(f)}"`, CI('', 16) + `<em>${esc(f)}</em>`, D.fam === f)).join('')}</div>${D.fam ? `<div class="ft-job"><p class="ft-jh"><b>${esc(D.fam)}</b>${I.right}<span>직무</span></p><div class="ft-w ft-fj">${famJobs.map(k => fOpt(`data-job="${esc(k)}"`, CI('', 16) + `<em>${esc(k)}</em>`, D.job === k)).join('')}</div></div>` : ''}`, mine && D.job !== mine ? `<button type="button" class="flt-mine" data-mine>마이커리어</button>` : '')   // 2026-12-06(사용자 지정): 버튼 이름 '마이커리어로 채우기' → '마이커리어' · 2026-12-05: 직무 = 고른 직군 아래 옅은 상자(머리 '직군 › 직무') — 위계가 보이게
     + fRow('스킬', `<div id="fltSkO">${fltSkOpts()}</div>`)
     + (S.auth ? fRow('관심 목록', fOpt('data-lk', `<i class="fo-ic" aria-hidden="true">${I.heart}</i>관심 목록만 보기<small class="num">${S.saved.size.toLocaleString()}</small>`, !!D.lk)) : '');   // 2026-12-09(사용자 지정): 맨 마지막 = 관심 목록만(핀으로 담은 콘텐츠) — 숫자 = 담은 수 · 앞에 관심 아이콘(나의 학습 관심 버튼과 같은 것, 2026-12-09 사용자 지정)   // 2026-12-07(사용자 지정): 평점 줄 뺌 · 2026-12-05: 축 이름 아래 보조 글('하나만' · '판매가 · 무료 제외') 없앰(사용자 지정)
 }
@@ -3312,7 +3341,7 @@ function fndBtnSync() { const n = fndN(); document.querySelectorAll('[data-fndop
 function openFinder() {
   if (vp() !== 'mo') return openFilter();
   closeFinder();
-  D = fltCopy(S.flt); if (!D.fam && D.job) D.fam = careerOf(D.job).fam;
+  D = fltCopy(S.flt); if (!D.fam && D.job) D.fam = fjobFam(D.job);
   DC = { cat: S.cat, cat2: S.cat2, sort: S.sort, lq: S.lq };
   const o = document.createElement('div'); o.id = 'fnd'; o.className = 'fnd'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'fndT');
   o.innerHTML = `<header class="fnd-h"><b id="fndT">필터</b><button type="button" class="flt-x" data-fndx aria-label="닫기">${I.x}</button></header>

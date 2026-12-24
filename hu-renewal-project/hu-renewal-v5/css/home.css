@@ -8338,3 +8338,6 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 .bdg-it.off,.bdg-it.off:hover{background:none;cursor:default}
 .bdg-it.off b{font-weight:var(--font-medium);color:var(--typography-black-60)}
 .bdg-it.off span{color:var(--typography-black-45)}
+
+/* 2026-12-23 시안(261223_상세필터): 모바일 찾기 화면도 직군 칩은 글자만(직무 상자 안 아이콘은 그대로) */
+.fnd .ft-o>.ft-fj>.fo.fo .ci{display:none}
