@@ -8341,3 +8341,10 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 
 /* 2026-12-23 시안(261223_상세필터): 모바일 찾기 화면도 직군 칩은 글자만(직무 상자 안 아이콘은 그대로) */
 .fnd .ft-o>.ft-fj>.fo.fo .ci{display:none}
+/* 2026-12-24 통합검색 콘텐츠 탭 [필터] — 탭 줄 오른쪽(스킬 탭 「관심 스킬」과 같은 자리) */
+.srpg .msa-f .sr-flt{margin-left:auto;flex:none}
+@media (max-width:767px){   /* 모바일 = 아이콘만(개수는 모서리) — 탭 4개(커리어까지)가 가려지지 않게 */
+  .srpg .msa-f .sr-flt>span{display:none}
+  .srpg .msa-f .sr-flt{position:relative;justify-content:center;width:36px;height:36px;padding:0}
+  .srpg .msa-f .sr-flt em{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;margin:0;font-size:11px}
+}

@@ -1087,7 +1087,7 @@ function renderChrome(page) {
   const mark = (t, q) => { const i = t.indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(q) + '</mark>' + esc(t.slice(i + q.length)); };
   /* 32차: 검색창을 누르면(비어 있을 때) 최근 검색어(지우기·전체 삭제) + (V5 4차) 추천 검색어 + 인기 검색어 1~8. 글자를 치면 기존 자동완성 */
   const ts = gq.closest('.tsearch'), saveRecent = () => { try { localStorage.setItem('hu-v5-recent', JSON.stringify(S.recent)); } catch (e) {} };
-  const doSearch = (q, tab = '전체', pk = null) => { q = (q || '').trim(); if (!q) return; S.recent = [q, ...S.recent.filter(x => x !== q)].slice(0, 10); saveRecent(); S.srTab = tab; S.srTy = '전체'; S.srPk = pk; gq.blur(); go('search/' + encodeURIComponent(q)); };   // 새로 검색하면 전체 탭부터(정책서 §4-13) · 추천 검색어는 그 탭 + 정보 패널(pk)
+  const doSearch = (q, tab = '전체', pk = null) => { q = (q || '').trim(); if (!q) return; S.srFlt = null; S.recent = [q, ...S.recent.filter(x => x !== q)].slice(0, 10); saveRecent(); S.srTab = tab; S.srTy = '전체'; S.srPk = pk; gq.blur(); go('search/' + encodeURIComponent(q)); };   // 새로 검색하면 전체 탭부터(정책서 §4-13) · 추천 검색어는 그 탭 + 정보 패널(pk)
   const focusPanel = () => {
     box.innerHTML = `<div class="sp-sec"><div class="sp-h"><b>최근 검색어</b>${S.recent.length ? '<button type="button" data-rclear>전체 삭제</button>' : ''}</div>${S.recent.length ? `<div class="sp-chips">${S.recent.map(q => `<span class="sp-chip"><button type="button" data-q="${esc(q)}">${esc(q)}</button><button type="button" class="x" data-rdel="${esc(q)}" aria-label="${esc(q)} 지우기">${I.x}</button></span>`).join('')}</div>` : '<p class="sp-empty">최근 검색어가 없어요</p>'}</div>
       ${(R => `<div class="sp-sec sp-rc"><div class="sp-h"><b>${R.mine ? '추천 검색어' : '요즘 많이 보는'}</b>${R.mine ? `<span>${esc(R.mine.k)} 커리어 기준</span>` : ''}</div><div class="sp-chips">${R.items.map(x => `<button type="button" class="sp-rq" data-rq="${esc(x.q)}" data-rk="${esc(x.k)}" data-rt="${x.t}" title="${esc(x.q)}">${SYM(x.d)}<span>${esc(x.q)}</span></button>`).join('')}</div></div>`)(recoQ())}
@@ -3264,8 +3264,14 @@ document.addEventListener('click', e => { if ((S.tdd || S.sdd) && !e.target.clos
    33차: 창(.flt)은 열 때 한 번만 만들고, 고를 때마다 본문(.flt-b)과 적용 버튼 글자만 바꾼다 — 전에는 창을 통째로 다시 만들어 열림 효과가 매번 되풀이돼 화면이 튀었다.
    모양: 둥근 알약 버튼·체크박스 없이 글자만 있는 칸(1뎁스 메뉴와 같은 톤) — 고르면 회색 면 + 오른쪽 X(다시 누르면 해제). 칸 너비가 고정이라 X가 붙어도 옆 칸이 밀리지 않음 */
 let D = null;
-function openFilter() {
-  D = fltCopy(S.flt); if (!D.fam && D.job) D.fam = fjobFam(D.job);
+/* 2026-12-24 통합검색 콘텐츠 탭 상세 필터(정책서 통합검색 §4-5 · HU-1483): 콘텐츠 목록과 같은 필터 창을 씀. FSR = 검색에서 열었을 때만 { q, ct, pr, types }.
+   다른 점 = 콘텐츠 유형은 하나만 고르고 유형 줄과 같은 값(S.srTy) · 버튼 숫자에서 유형은 뺌 · 프리미엄은 값이 없는 축(학습시간 · 직무 · 스킬)을 걸면 결과에서 빠짐 */
+let FSR = null;
+const noTy = F => ({ ...F, type: new Set() });
+const srPmPass = (p, F) => !F.time.size && !F.job && !F.sk.size && (!F.price.size || FLT.price.some(([k, , ok]) => F.price.has(k) && ok(p.now, { pr: { t: 'paid' } }))) && (!F.lk || !S.auth || S.saved.has(p.cd));
+const srFltN = F => { const t = [...F.type][0], G = noTy(F); return (t === '프리미엄' ? 0 : FSR.ct.filter(x => (!t || x.type === t) && fltPass(x, G)).length) + (!t || t === '프리미엄' ? FSR.pr.filter(p => srPmPass(p, G)).length : 0); };
+function openFilter(sr = null) {
+  FSR = sr; D = fltCopy(sr ? { ...S.srFlt, type: new Set(S.srTy && S.srTy !== '전체' ? [S.srTy] : []) } : S.flt); if (!D.fam && D.job) D.fam = fjobFam(D.job);
   const o = document.createElement('div'); o.id = 'fltOv'; o.className = 'flt-ov';
   o.innerHTML = `<div class="flt" role="dialog" aria-modal="true" aria-label="필터">
     <header class="flt-h"><b>필터</b><button class="flt-x" data-fclose aria-label="닫기">${I.x}</button></header>
@@ -3275,16 +3281,19 @@ function openFilter() {
   o.onclick = e => { if (e.target === o) closeFilter(); };
   o.querySelector('[data-fclose]').onclick = closeFilter;
   o.querySelector('[data-freset]').onclick = () => { D = fltNew(); drawFilter(); };
-  o.querySelector('[data-fapply]').onclick = () => { S.flt = D; S.shown = 24; closeFilter(); listPart(); barTop(); };
+  o.querySelector('[data-fapply]').onclick = () => {
+    if (!FSR) { S.flt = D; S.shown = 24; closeFilter(); listPart(); barTop(); return; }
+    const q = FSR.q, y = mainEl.scrollTop; S.srTy = [...D.type][0] || '전체'; S.srFlt = noTy(D); closeFilter(); renderSearch(q); mainEl.scrollTop = y; view.querySelector('[data-srfopen]')?.focus(); };
   o.querySelector('.flt-b').onclick = e => { const t = e.target.closest('button'); if (t && fltPick(t)) drawFilter(); };   // 본문 안 선택은 한 곳에서 받는다(다시 그려도 그대로) — 찾기 화면과 같은 처리(fltPick)
   drawFilter(); document.addEventListener('keydown', fltKey);
 }
-function closeFilter() { const o = document.getElementById('fltOv'); if (o) o.remove(); D = null; document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', fltKey); }
+function closeFilter() { const o = document.getElementById('fltOv'); if (o) o.remove(); D = null; FSR = null; document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', fltKey); }
 const fltKey = e => { if (e.key === 'Escape') closeFilter(); };
 function fltPick(t) {   // 상세 필터 · 찾기 화면 본문 안 선택 → 임시 값 D에 반영(반영했으면 true)
   const d = t.dataset;
   if (d.g) { const g = D[d.g]; g.has(d.v) ? g.delete(d.v) : g.add(d.v); }
   else if ('tyall' in d) { D.type.clear(); }
+  else if ('tyone' in d) { D.type = new Set(d.tyone && !D.type.has(d.tyone) ? [d.tyone] : []); }
   else if (d.fam) { D.fam = D.fam === d.fam ? '' : d.fam; D.job = ''; }
   else if (d.job) { D.job = D.job === d.job ? '' : d.job; }   // 2026-12-05: 스킬은 직무와 따로 고르는 축 — 직무를 바꿔도 고른 스킬은 남음
   else if (d.sk) { D.sk.has(d.sk) ? D.sk.delete(d.sk) : D.sk.add(d.sk); }   // 고른 스킬 칩(✕) = 빼기
@@ -3297,7 +3306,7 @@ function fltPick(t) {   // 상세 필터 · 찾기 화면 본문 안 선택 → 
 const fOpt = (data, t, on) => `<button type="button" class="fo ${on ? 'on' : ''}" ${data} aria-pressed="${on}"${on ? ' title="누르면 해제"' : ''}><span>${t}</span>${on ? `<i class="fo-x" aria-hidden="true">${I.x}</i>` : ''}</button>`;
 const fMulti = (g, opts) => opts.map(([v, t]) => fOpt(`data-g="${g}" data-v="${esc(v)}"`, esc(t), D[g].has(v))).join('');
 const fRow = (lab, body, sub = '') => `<div class="ft-r"><div class="ft-l">${lab}${sub ? `<small>${sub}</small>` : ''}</div><div class="ft-o">${body}</div></div>`;
-const fltTypeRow = () => fRow('콘텐츠 유형', fOpt('data-tyall', '전체', !D.type.size) + fMulti('type', [...TYPES, '프리미엄'].map(t => [t, t])));   // 2026-12-23 시안(261223_상세필터): 전체 · 프리미엄 추가 · 순서는 정책서 §4-3   // 2026-12-05(사용자 지정): 맨 위 = 콘텐츠 유형 — 필터바 '콘텐츠 유형' 드롭다운과 같은 값(S.flt.type)
+const fltTypeRow = () => FSR ? fRow('콘텐츠 유형', fOpt('data-tyone=""', '전체', !D.type.size) + FSR.types.map(t => fOpt(`data-tyone="${t}"`, t, D.type.has(t))).join('')) : fRow('콘텐츠 유형', fOpt('data-tyall', '전체', !D.type.size) + fMulti('type', [...TYPES, '프리미엄'].map(t => [t, t])));   // 2026-12-23 시안(261223_상세필터): 전체 · 프리미엄 추가 · 순서는 정책서 §4-3   // 2026-12-05(사용자 지정): 맨 위 = 콘텐츠 유형 — 필터바 '콘텐츠 유형' 드롭다운과 같은 값(S.flt.type)
 function fltRows(noType) {   // noType = 찾기 화면(콘텐츠 유형 줄을 카테고리 아래에 따로 둠)
   const famJobs = D.fam ? (FJOBS.find(([f]) => f === D.fam) || [, []])[1] : [];
   const mine = S.auth && FMINE[S.careers[0] || '서비스 기획자'];
@@ -3318,7 +3327,7 @@ function drawFilter() {   // 2026-12-05(사용자 지정 — 스타일 A안 · �
 }
 function fltNSync() {   // 아래 버튼 개수 = 지금 고른 조건에 맞는 콘텐츠 수(상세 필터 창 · 모바일 찾기 화면)
   const o = document.getElementById('fltOv'), f = document.getElementById('fnd');
-  if (o && D) { const n = baseList().filter(x => fltPass(x, D)).length, ap = o.querySelector('[data-fapply]'); ap.disabled = !n; ap.textContent = n ? `${n.toLocaleString()}개 콘텐츠 보기` : '맞는 콘텐츠가 없어요'; }
+  if (o && D) { const n = FSR ? srFltN(D) : baseList().filter(x => fltPass(x, D)).length, ap = o.querySelector('[data-fapply]'); ap.disabled = !n; ap.textContent = n ? `${n.toLocaleString()}개 콘텐츠 보기` : '맞는 콘텐츠가 없어요'; }
   if (f && D && DC) { const n = baseList(DC).filter(x => fltPass(x, D)).length, ap = f.querySelector('[data-fndapply]'); ap.disabled = !n; ap.innerHTML = n ? `적용하기<small class="num">${n.toLocaleString()}개</small>` : '맞는 콘텐츠가 없어요'; }
 }
 /* 2026-12-07(사용자 지정 — 모바일): 콘텐츠 「찾기」 = 전체 화면(모달 · 팝오버 아님 — 어두운 막 없이 화면에 꽉 차게, 오른쪽 위 X로 닫음).
@@ -3670,9 +3679,12 @@ function renderSearch(q) {
   const ct = ALL.filter(c => c.name.includes(q)).sort((a, b) => a.h - b.h), sk = srSkills(q, D), cr = srCareers(q);
   const pr = PREM_HOME.filter(p => p.nm.includes(q)), ctN = ct.length + pr.length;   // 프리미엄 과정 = 과정명만 맞춤(정책서 §4-1)
   /* 콘텐츠 탭 유형 칩(2026-12-05 사용자 지정 — 정책서 멤버십 · 과정 · 프리미엄 탭 대신 콘텐츠 탭 안에서 형태로 나눠 봄): 전체 · 영상 · 아티클 · 카드뉴스 · 시리즈 · 과정 · 프리미엄, 결과가 있는 유형만 */
-  const tyN = t => t === '전체' ? ctN : t === '프리미엄' ? pr.length : ct.filter(x => x.type === t).length;
-  const TYS = SR_TY.filter(t => tyN(t) > 0); if (!TYS.includes(S.srTy)) S.srTy = '전체';
-  const Y = S.srTy, ctY = Y === '전체' ? ct : Y === '프리미엄' ? [] : ct.filter(x => x.type === Y), prY = Y === '전체' || Y === '프리미엄' ? pr : [];
+  if (S.srFltQ !== q || !S.srFlt) { S.srFltQ = q; S.srFlt = fltNew(); }   // 새 검색 = 필터 초기화
+  const ctF = ct.filter(x => fltPass(x, S.srFlt)), prF = pr.filter(x => srPmPass(x, S.srFlt)), fN = fltCount(S.srFlt);   // 콘텐츠 탭에만 거는 결과(전체 탭 · 탭 건수는 그대로)
+  const tyIn = (t, c, m) => t === '전체' ? c.length + m.length : t === '프리미엄' ? m.length : c.filter(x => x.type === t).length;
+  const tyN = t => tyIn(t, ctF, prF);
+  const TYS = SR_TY.filter(t => t === '전체' || tyN(t) > 0); if (!TYS.includes(S.srTy)) S.srTy = '전체';
+  const Y = S.srTy, ctY = Y === '전체' ? ctF : Y === '프리미엄' ? [] : ctF.filter(x => x.type === Y), prY = Y === '전체' || Y === '프리미엄' ? prF : [];
   const T = S.srTab, tabs = [['전체', ctN + sk.length + cr.length], ['콘텐츠', ctN], ['스킬', sk.length], ['커리어', cr.length]];
   const skL = T === '스킬' && D && S.srLk ? sk.filter(x => S.liked.has(x.k)) : sk;   // 스킬 탭 '관심 스킬만'
   if (S.srSkQ !== q || T !== '스킬') { S.srSkQ = q; S.srSkN = SRS_N; } const skN = T === '전체' ? 24 : S.srSkN;   // 스킬 탭 = 30개씩 더보기(검색어 · 탭이 바뀌면 처음부터)
@@ -3680,14 +3692,16 @@ function renderSearch(q) {
   /* V5 4차(사용자 지정 2026-12-04): 통합검색 화면 전체 = 마이클래스 '마이 스킬 전체'(#myskills)와 같은 화면 부품 · 간격 · 크기(.msg.msa — 가운데 960 · 제목 · 설명 · 필터 줄 · 목록 제목 줄 · 목록).
      뒤로 링크는 없음(맨 위 화면). 탭 = 마이 스킬 전체 필터 칩, '전체' 탭의 구역 제목 = 목록 제목 줄(이름 20 볼드 · 개수 · 오른쪽 전체보기 ›), 탭 하나 = 요약 줄 */
   view.innerHTML = `<article class="msg msa srpg"><h1>‘${esc(q)}’ 검색 결과</h1>
-    <div class="msa-f"><div class="pills sr-tabs">${tabs.map(([t, c]) => `<button class="pill ${T === t ? 'on' : ''}" data-tab="${t}">${PT(`${t} ${c.toLocaleString()}`)}</button>`).join('')}</div>${T === '스킬' && D && sk.length ? srLkF(sk.filter(x => S.liked.has(x.k)).length) : ''}</div>
+    <div class="msa-f"><div class="pills sr-tabs">${tabs.map(([t, c]) => `<button class="pill ${T === t ? 'on' : ''}" data-tab="${t}">${PT(`${t} ${c.toLocaleString()}`)}</button>`).join('')}</div>${T === '스킬' && D && sk.length ? srLkF(sk.filter(x => S.liked.has(x.k)).length) : ''}${T === '콘텐츠' && ctN ? `<button type="button" class="pill sm flt-btn sr-flt ${fN ? 'on' : ''}" data-srfopen aria-label="필터">${I.filter}<span>필터</span>${fN ? `<em>${fN}</em>` : ''}</button>` : ''}</div>
     ${T === '콘텐츠' && ctN ? `<div class="cat2 sr-c2"><div class="cat2-in" role="group" aria-label="콘텐츠 유형">${TYS.map(t => `<button type="button" class="c2 ${Y === t ? 'on' : ''}" data-srty="${t}" aria-pressed="${Y === t}">${PT(t)}<small>${tyN(t).toLocaleString()}</small></button>`).join('')}</div></div>` : ''}
     ${T === '전체' && ctN ? `<section class="srpg-s">${srHead('콘텐츠', ctN, ctN > 6)}<div class="cards">${ct.slice(0, 6).map(cardPk).join('')}</div>${ct.length < 6 && pr.length ? `<div class="pv-grid sr-pv">${pr.slice(0, 6 - ct.length).map(pvCard).join('')}</div>` : ''}</section>` : ''}
-    ${T === '콘텐츠' && ctN ? `<section class="srpg-s sr-one">${ctY.length ? `<div class="cards">${ctY.slice(0, 36).map(cardPk).join('')}</div>` : ''}${prY.length ? `${Y === '전체' && ctY.length ? `<div class="msa-hd sr-pvh"><p class="msa-sum">프리미엄 <b class="num">${prY.length}</b></p></div>` : ''}<div class="pv-grid sr-pv">${prY.map(pvCard).join('')}</div>` : ''}</section>` : ''}
+    ${T === '콘텐츠' && ctN ? `<section class="srpg-s sr-one">${ctY.length ? `<div class="cards">${ctY.slice(0, 36).map(cardPk).join('')}</div>` : ''}${prY.length ? `${Y === '전체' && ctY.length ? `<div class="msa-hd sr-pvh"><p class="msa-sum">프리미엄 <b class="num">${prY.length}</b></p></div>` : ''}<div class="pv-grid sr-pv">${prY.map(pvCard).join('')}</div>` : ''}${ctY.length || prY.length ? '' : `<div class="nores" role="status"><span class="nores-ic">${I.filter}</span><b>조건에 맞는 콘텐츠가 없어요</b><button type="button" class="btn line" data-srfreset>필터 초기화</button></div>`}</section>` : ''}
     ${(T === '전체' || T === '스킬') && sk.length ? `<section class="srpg-s${T === '스킬' ? ' sr-one' : ''}">${T === '전체' ? srHead('스킬', sk.length, sk.length > 24, `#srskills/${encodeURIComponent(q)}`) : ''}${skL.length ? `<div class="msa-l sr-l">${skL.slice(0, skN).map(x => srSkRow(x, D)).join('')}</div>${T === '스킬' ? srMore(skN, skL.length, 'data-srskmore') : ''}` : NORES()}</section>` : ''}
     ${(T === '전체' || T === '커리어') && cr.length ? `<section class="srpg-s${T === '커리어' ? ' sr-one' : ''}">${T === '전체' ? srHead('커리어', cr.length, cr.length > 6, `#srcareers/${encodeURIComponent(q)}`) : ''}<div class="msa-l sr-l sr-cl">${cr.slice(0, T === '전체' ? 6 : 60).map(c => srCrRow(c)).join('')}</div></section>` : ''}
     ${n ? '' : NORES()}</article>`;   // 고른 탭에 결과가 없으면(전에는 빈 화면) 같은 안내
   const stc = document.getElementById('tcat'); if (stc) { stc.innerHTML = `<span>‘${esc(q)}’ 검색 결과</span>`; stc.setAttribute('aria-label', `‘${q}’ 검색 결과 — 검색어 바꾸기`); }   // 2026-12-09(사용자 지정 — 모바일): 내리면 위쪽 바 가운데 = 검색 결과 제목(콘텐츠 목록의 지금 카테고리와 같은 자리 · 모양)
+  view.querySelector('[data-srfopen]')?.addEventListener('click', () => openFilter({ q, ct, pr, types: SR_TY.slice(1).filter(t => tyIn(t, ct, pr) > 0) }));
+  view.querySelector('[data-srfreset]')?.addEventListener('click', () => { S.srFlt = fltNew(); renderSearch(q); });
   view.querySelectorAll('[data-srty]').forEach(b => b.onclick = () => { S.srTy = b.dataset.srty; renderSearch(q); });
   view.querySelectorAll('[data-tab]').forEach(a => a.onclick = () => { const top = a.classList.contains('sr-more'); S.srTab = a.dataset.tab; renderSearch(q); if (top) mainEl.scrollTo({ top: 0 }); });   // 전체보기 › = 그 탭으로 + 맨 위로
   view.querySelectorAll('[data-srall]').forEach(a => a.addEventListener('click', () => { S.srY = mainEl.scrollTop; S.srOwn = false; S.srCr = ''; S.srLk = false; }));
