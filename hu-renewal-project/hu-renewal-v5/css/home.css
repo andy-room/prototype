@@ -8341,3 +8341,9 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 
 /* 2026-12-23 시안(261223_상세필터): 모바일 찾기 화면도 직군 칩은 글자만(직무 상자 안 아이콘은 그대로) */
 .fnd .ft-o>.ft-fj>.fo.fo .ci{display:none}
+
+/* 2026-12-24 약관 및 정책 화면(#terms) */
+.tpol .tpol-b{padding-top:var(--spacing-12)}
+.tpol .tpol-b h2{margin:0 0 var(--spacing-3);font-size:var(--fs-l);font-weight:var(--font-bold);line-height:var(--lh-heading);color:var(--ink)}
+.tpol .tpol-none{padding:var(--spacing-20) 0;text-align:center;color:var(--typography-black-45)}
+@media (max-width:767px){ .tpol .cs-tab{flex:none} }
