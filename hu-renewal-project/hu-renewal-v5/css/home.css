@@ -8346,4 +8346,9 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 .tpol .tpol-b{padding-top:var(--spacing-12)}
 .tpol .tpol-b h2{margin:0 0 var(--spacing-3);font-size:var(--fs-l);font-weight:var(--font-bold);line-height:var(--lh-heading);color:var(--ink)}
 .tpol .tpol-none{padding:var(--spacing-20) 0;text-align:center;color:var(--typography-black-45)}
-@media (max-width:767px){ .tpol .cs-tab{flex:none} }
+.cs.tpol nav.cs-tabs{border-bottom-color:transparent}   /* 탭 아래 긴 선 없음 = 회원정보 탭처럼(선이 너무 많아 보임) */
+@media (max-width:767px){ .tpol .cs-tab{flex:none} .cs.tpol .cs-tab.cs-on::after{content:none} 
+  .tpol .cs-tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
+  .tpol .cs-tabs.sf-l{--fl:40px}
+  .tpol .cs-tabs.sf-r{--fr:40px}
+}
