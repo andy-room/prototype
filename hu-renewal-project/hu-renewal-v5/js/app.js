@@ -6848,7 +6848,7 @@ const OD_CS = 'https://www.hunet.co.kr/CustomerCenter/Index';
 const odCsBtn = (t = '고객행복센터 문의') => `<a class="btn line od-csb" href="${OD_CS}" target="_blank" rel="noopener noreferrer">${t}</a>`;
 const OD_WARN = ic('<path d="M11.9998 9v4m0 4h.01M10.6151 3.8917l-8.225 14.2066c-.4561.788-.6842 1.182-.6505 1.5054.0294.282.1772.5383.4065.7051.263.1912.7182.1912 1.6288.1912h16.4497c.9106 0 1.3658 0 1.6288-.1912a1 1 0 0 0 .4065-.7051c.0337-.3234-.1944-.7174-.6506-1.5054L13.3844 3.8917c-.4545-.7852-.6818-1.1777-.9783-1.3096a1 1 0 0 0-.8126 0c-.2966.1319-.5239.5244-.9784 1.3096"/>', 20);
 const OD_COPY = ic('<path d="M5 15c-.9319 0-1.3978 0-1.7654-.1522a2 2 0 0 1-1.0824-1.0824C2 13.3978 2 12.9319 2 12V5.2c0-1.1201 0-1.6802.218-2.108a2 2 0 0 1 .874-.874C3.5198 2 4.08 2 5.2 2H12c.9319 0 1.3978 0 1.7654.1522.49.203.8794.5924 1.0824 1.0824C15 3.6022 15 4.0681 15 5m-2.8 17h6.6c1.1201 0 1.6802 0 2.108-.218a2 2 0 0 0 .874-.874C22 20.4802 22 19.9201 22 18.8v-6.6c0-1.1201 0-1.6802-.218-2.108a2 2 0 0 0-.874-.874C20.4802 9 19.9201 9 18.8 9h-6.6c-1.1201 0-1.6802 0-2.108.218a2 2 0 0 0-.874.874C9 10.5198 9 11.0799 9 12.2v6.6c0 1.1201 0 1.6802.218 2.108.1917.3763.4977.6823.874.874.4278.218.9879.218 2.108.218"/>', 16);
-const odImg = cd => pmOf(cd) ? `img/premium/${cd}.webp` : `https://hunetdown.cdn.hunet.co.kr/cms/thumbnail/elearning/${cd}.png`;
+const odImg = cd => pmOf(cd) && cd !== 'HLSP87152' ? `img/premium/${cd}.webp` : `https://hunetdown.cdn.hunet.co.kr/cms/thumbnail/elearning/${cd}.png`;
 const odBook = cd => { const c = course(cd), p = pmOf(cd); return p ? `${p.nm} 워크북` : c.title.replace(/\[[^\]]*\]\s*/g, '').replace(/\([^)]*\)/g, '').trim(); };
 const odDue = d => { const x = new Date(d.getTime() + 864e5); return `${x.getMonth() + 1}월 ${x.getDate()}일 밤 12시`; };   // 가상계좌 입금 기한 = 발급일 다음 날 밤 12시
 const odTel = v => { const d = v.replace(/\D/g, '').slice(0, 11); return d.length < 4 ? d : d.length < 8 ? `${d.slice(0, 3)}-${d.slice(3)}` : `${d.slice(0, 3)}-${d.slice(3, d.length - 4)}-${d.slice(-4)}`; };
@@ -7189,7 +7189,9 @@ function renderOdDetail(no) {   // 구매내역 §4 — 카드(상태 · 주문�
   const o = odFind(no); if (!o) return go('purchases');
   const web = o.src === 'web';
   const pay = o.at ? odRow('결제일', `<span class="num">${o.at}</span>`) : '';
-  const head = o.kind === 'mb' ? `<dl class="od-dl">${odRow('멤버십명', o.mb.nm)}${odRow('멤버십 기간', `<span class="num">${o.mb.per}</span>`)}</dl>` : `<h2 class="odd-t">${esc(o.title)}</h2>${o.kind === 'prem' ? `<p class="odd-sub">${o.open} 개강</p>` : ''}`;
+  const head = o.kind === 'mb'   // 상품 자리: 멤버십 = 「현재 플랜 정보」처럼 HU 아이콘 + 이름 · 기간 / 과정 = 썸네일 + 상품명
+    ? `<div class="odd-prod"><span class="odd-ico" aria-hidden="true">${HU_APP}</span><div class="odd-nm"><h2 class="odd-t">${o.mb.nm}</h2><p>멤버십 기간 <span class="num">${o.mb.per}</span></p></div></div>`
+    : `<div class="odd-prod"><span class="odd-tb"><img src="${odImg(o.cd)}" alt=""></span><div class="odd-nm"><h2 class="odd-t">${esc(o.title)}</h2>${o.kind === 'prem' ? `<p>${o.open} 개강</p>` : ''}</div></div>`;
   const box = (t, rows, tail = '') => `<section class="odd-box"><h3>${t}</h3>${rows ? `<dl class="od-dl">${rows}</dl>` : ''}${tail}</section>`;
   let extra = '';
   if (o.st === 'wait') extra += o.src === 'app' ? `<p class="mb-info warn">결제를 확인하고 있어요. 계속되면 고객행복센터로 문의해 주세요.</p>`
