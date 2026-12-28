@@ -4111,19 +4111,17 @@ const lgFt = () => `<footer class="lg-ft"><nav class="ft-sep" aria-label="약관
 document.addEventListener('click', e => { const a = e.target.closest('.lg-ft [data-ftx]'); if (a) { e.preventDefault(); go('terms/' + TM_FT[a.dataset.ftx]); } });   // 약식 푸터(로그인 관련 화면 전체) — 바닥 푸터와 같음(정책 §4.8 주소가 없는 항목 = 준비 중 알림)
 function renderLogin(arg) {
   if (arg !== 'email') {   // ① 방법 고르기
-    S.lg = lgFresh(); const pk = S.app && S.pk === 'on', last = (pk || lgLast() !== '패스키' ? lgLast() : '') || '카카오';   // 기록이 없어도 늘 한 곳에 표시(개발 참고용 기본값 = 카카오) · 2026-12-16: 앱 + 이 기기에 패스키가 켜져 있으면 [패스키로 로그인](최근 로그인 '패스키'는 이 버튼이 보일 때만)
+    S.lg = lgFresh(); const last = (lgLast() !== '패스키' ? lgLast() : '') || '카카오';   // 기록이 없어도 늘 한 곳에 표시(개발 참고용 기본값 = 카카오)
+    /* 2026-12-28(사용자 지정 — Figma 3824:25992 김경훈 12-22 말풍선 → 홍순연 「정책서대로」 · 김나래 12-23 확정): 첫 화면 [패스키로 로그인] 버튼 없음(12-16에 넣었던 것 뺌).
+       패스키를 켜 둔 앱 = 앱을 켤 때 스플래시에서 OS 패스키 창이 자동으로 뜸(#ash, 다이렉트 네비 「앱 셸 · 권한」), 재시도는 OS 인증 시트가 맡음, 꺼진 패스키는 설정 › 보안설정에서 켬 */
     view.innerHTML = authShell(0, `<div class="lg lg-pick"><h1>오늘 배운 것이<br>내일의 커리어가 돼요</h1><p class="sub">로그인과 회원가입을 한 번에 할 수 있어요.<br>기존 휴넷 회원은 이메일로 전환해요.</p>
       <ul class="lg-sns">${LG_SNS.map(([k, n, svg]) => `<li><button type="button" class="lg-sb" data-lgsns="${n}" aria-label="${n}로 계속하기${last === n ? ' (최근 로그인)' : ''}">${last === n ? lgLastTag : ''}<span class="lg-${k}">${svg}</span><b>${n}</b></button></li>`).join('')}</ul>
       <div class="lg-or"><span>또는</span></div>
-      ${pk ? `<button type="button" class="lg-pill lg-pk" data-lgpk${last === '패스키' ? ' aria-label="패스키로 로그인 (최근 로그인)"' : ''}>${ic(OS_IC.key, 20)}패스키로 로그인${last === '패스키' ? lgLastTag : ''}</button>${S.lgPkErr ? '<p class="lg-err lg-pke" role="alert">패스키로 로그인하지 못했어요. 다시 시도하거나 다른 방법으로 로그인해 주세요.</p>' : ''}` : ''}
       <a class="lg-pill" href="#login/email"${last === '이메일' ? ' aria-label="이메일로 계속하기 (최근 로그인)"' : ''}>이메일로 계속하기${last === '이메일' ? lgLastTag : ''}</a>
       <div class="lg-foot"><a href="#guest">로그인 없이 둘러보기</a></div></div>`, lgFt());
     view.querySelector('.au-card').classList.add('lg-c');
     view.querySelectorAll('[data-lgsns]').forEach(b => b.onclick = () => snsStart(b.dataset.lgsns));
-    const pkb = view.querySelector('[data-lgpk]');   // 패스키 OS 창(iOS = 저장된 패스키 · Face ID / AOS = 저장된 패스키 · 지문) → 됨 = 로그인 / 취소 = 그대로 / 안 됨 = 버튼 아래 안내
-    if (pkb) pkb.onclick = () => osPk('login', { onDone: () => { S.lgPkErr = false; lgDone('로그인했어요', '패스키'); }, onCancel: () => pkb.focus(), onFail: () => { S.lgPkErr = true; renderLogin(arg); view.querySelector('[data-lgpk]')?.focus(); } });
-    S.lgPkErr = false;   // HU 소셜 로그인(기존 휴넷 아이디와는 매칭하지 않음) → 휴넷 계정 확인 → 닉네임 · 약관 단계 → 온보딩
-    return;
+    return;   // HU 소셜 로그인(기존 휴넷 아이디와는 매칭하지 않음) → 휴넷 계정 확인 → 닉네임 · 약관 단계 → 온보딩
   }
   view.innerHTML = authShell(0, '<div class="lg lg-step" id="lgStep"></div>');
   view.querySelector('.au-card').classList.add('lg-s');
@@ -7550,19 +7548,18 @@ const OD_SHIP = { name: '김휴넷', tel: '010-2468-1357', zip: '08378', base: '
 const odAt = () => current[0] === 'order' && !!S.od && !current[1].includes('/');
 
 S.bought = S.bought || new Set();
-/* 2026-12-16(사용자 지정): 다이렉트 네비 「앱 결제 · 패스키」 — iOS · AOS × 결제(확인 바텀시트 · 스토어 시트 · 실패 · 완료 · 앱에서 구매할 수 없어요 · 멤버십) · 패스키(로그인 · OS 창 · 실패 · 등록 화면(로그인 직후, 12-21) · 그 OS 창 · 실패 · 보안설정 등록 창).
+/* 2026-12-16(사용자 지정): 다이렉트 네비 「앱 결제 · 패스키」 — iOS · AOS × 결제(확인 바텀시트 · 스토어 시트 · 실패 · 완료 · 앱에서 구매할 수 없어요 · 멤버십) · 패스키(등록 화면(로그인 직후, 12-21) · 그 OS 창 · 실패 · 보안설정 등록 창 — 12-28: 로그인 첫 화면 [패스키로 로그인] · OS 창 · 실패 3단계는 버튼을 빼며 지움, 패스키 로그인 = 「앱 셸 · 권한」 실행 · 패스키 인증 창).
    prep은 바깥 페이지와 폰 틀 안(?dn=)에서 두 번 돎 — 창을 여는 동작(go)은 틀 안에서만 */
 const apFree = cd => !mcLearn().some(([x]) => x === cd) && !CERT_PDF.some(x => x.cd === cd) && !isEnded(cd);   // 상세 버튼이 [구매하기]인 과정
 const AP_DEMO = (() => { const L = ALL.map(x => x.cd).filter(cd => { const f = info(cd); return f.type === '과정' && f.pr.t === 'paid' && !pmOf(cd) && apFree(cd); }); return { c: L.find(cd => !hasBook(cd)), b: L.find(cd => hasBook(cd)) }; })();
 const apDn = (os, o = {}) => () => { dnA('gen'); S.app = true; S.os = os; S.osSim = o.fail ? 'fail' : ''; S.orders = null; S.bought = new Set(o.bought ? [o.bought] : []); if (INAPP && o.go) setTimeout(o.go, 600); };
 const apMb = (os, o = {}, go) => () => { mbDn('none', o)(); S.app = true; S.os = os; S.osSim = ''; if (INAPP && go) setTimeout(go, 600); };
-const apPk = (os, go, err) => () => { S.auth = false; S.app = true; S.os = os; S.pk = 'on'; S.pkErr = ''; S.osSim = ''; S.lgPkErr = !!err; S.lgRet = { from: 'c/' + AP_DEMO.c, sel: '#view .pk-act [data-buy]' }; S.lgArm = true; if (INAPP && go) setTimeout(go, 600); };   // 로그인하면 보던 상세로 돌아와 [구매하기]를 이어서 누름
 const apPkR = (os, o = {}) => () => { S.auth = true; S.app = true; S.os = os; S.pk = 'not'; S.pkLater = false; S.pkRegErr = o.err || ''; S.pkLast = ''; S.pkSim = ''; S.pkNext = null; S.osSim = ''; if (INAPP && o.go) setTimeout(o.go, 600); };   // 2026-12-21: 로그인 직후 패스키 등록 화면(마친 뒤 = 홈)
 const apDnItems = () => [['iOS', 'ios'], ['AOS', 'aos']].flatMap(([X, os]) => {
   const { c, b } = AP_DEMO, pm = OD_DEMO.p, at = cd => S.app && S.os === os && current[0] === 'c' && current[1] === cd;
   const buy = () => document.querySelector('#view .pk-act [data-buy]')?.click(), pay = () => { buy(); setTimeout(() => document.querySelector('#view [data-odpay]')?.click(), 450); };
   const ord = (cd, st) => S.app && S.os === os && current[0] === 'order' && current[1] === cd + (st ? '/' + st : '');
-  const mb = k => S.app && S.os === os && S.pfTab === 'ms' && mbKey() === k, lg = () => S.app && S.os === os && current[0] === 'login', pr = () => S.app && S.os === os && current[0] === 'pkreg';
+  const mb = k => S.app && S.os === os && S.pfTab === 'ms' && mbKey() === k, pr = () => S.app && S.os === os && current[0] === 'pkreg';
   return [
     [`${X} · 결제 · 상세(구매하기)`, '#c/' + c, apDn(os), null, () => at(c) && !S.bought.has(c) && !S.osSim && !appQ('.os-ov')],
     [`${X} · 결제 · 주문서`, '#c/' + c, apDn(os, { go: buy }), null, () => ord(c) && !appQ('.os-ov') && !(S.od && S.od.err)],
@@ -7574,9 +7571,6 @@ const apDnItems = () => [['iOS', 'ios'], ['AOS', 'aos']].flatMap(([X, os]) => {
     [`${X} · 결제 · 멤버십 가입`, '#profile', apMb(os), null, () => mb('none') && !appQ('.os-ov')],
     [`${X} · 결제 · 멤버십 스토어 구독 시트`, '#profile', apMb(os, { ag: [true, true, true] }, () => document.querySelector('#view [data-mb="pay"]')?.click()), null, () => S.app && S.os === os && S.pfTab === 'ms' && !!appQ('.os-pay')],
     [`${X} · 결제 · 멤버십 결제 실패`, '#profile', apMb(os, { fail: true }), null, () => mb('none-fail')],
-    [`${X} · 패스키 · 로그인(패스키로 로그인)`, '#login', apPk(os), null, () => lg() && !S.lgPkErr && !appQ('.os-ov')],
-    [`${X} · 패스키 · 로그인 OS 창`, '#login', apPk(os, () => document.querySelector('#view [data-lgpk]')?.click()), null, () => lg() && !!appQ('.os-pk')],
-    [`${X} · 패스키 · 로그인 실패`, '#login', apPk(os, null, true), null, () => lg() && S.lgPkErr],
     [`${X} · 패스키 · 등록 화면(로그인 직후)`, '#pkreg', apPkR(os), null, () => pr() && !S.pkRegErr && !appQ('.os-ov')],
     [`${X} · 패스키 · 등록 화면 OS 창`, '#pkreg', apPkR(os, { go: () => document.querySelector('#view [data-pkreg]')?.click() }), null, () => pr() && !!appQ('.os-pk')],
     [`${X} · 패스키 · 등록 화면 실패`, '#pkreg', apPkR(os, { err: 'fail' }), null, () => pr() && S.pkRegErr === 'fail'],
