@@ -3813,6 +3813,9 @@ html:has(.pk-dock.rz){user-select:none;cursor:col-resize}
 .nores-ic svg{width:24px;height:24px}
 .nores b{font-size:var(--fs-m);font-weight:var(--font-bold);line-height:var(--lh-heading);color:var(--ink);letter-spacing:var(--tracking-tight)}
 .nores p,.ac-box .nores p{margin:0;padding:0;font-size:var(--fs-s);line-height:var(--lh-body);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
+.nores.nores-flt{gap:var(--spacing-6)}
+.nores-flt .btn{margin-top:var(--spacing-6);min-width:120px;color:var(--ink)}
+@media (max-width:767px){.nores-flt .btn{min-width:167px}}
 .nores.sm{padding:var(--spacing-16) var(--spacing-8)}
 .nores.sm .nores-ic{width:44px;height:44px;margin-bottom:var(--spacing-3)}
 .nores.sm .nores-ic svg{width:20px;height:20px}
