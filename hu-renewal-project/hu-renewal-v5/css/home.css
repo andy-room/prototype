@@ -2595,7 +2595,7 @@ body[data-page="dashboard"].dash-full .dash>*{max-width:1800px}
 .nl-b{flex:1;min-width:0}
 .nl-b b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-m);font-weight:var(--font-normal);color:var(--typography-black-80);letter-spacing:var(--tracking-tight)}
 .nl-it.unread .nl-b b{font-weight:var(--font-bold);color:var(--ink)}
-.nl-it:not(.cv-it) .nl-b b{overflow:visible;text-overflow:clip;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:var(--lh-heading)}   /* 2026-12-09(사용자 지정): 알림 제목 = 말줄임 없이 줄바꿈(PC · 모바일) — 수강증 목록(.cv-it)은 그대로 한 줄 */
+.nl-it:not(.cv-it) .nl-b b{overflow:visible;text-overflow:clip;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:var(--lh-heading)}   /* 2026-12-09(사용자 지정): 알림 제목 = 말줄임 없이 줄바꿈(PC · 모바일) — 수강확인서 목록(.cv-it)은 그대로 한 줄 */
 .nl-b small{display:block;margin-top:var(--spacing-2);font-size:var(--fs-s);color:var(--typography-black-45);letter-spacing:var(--tracking-tight)}
 .nl-it .dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--heart)}
 .nl-it>svg{flex:none;width:16px;height:16px;color:var(--typography-black-25,#C5C6CA);transition:color .15s,transform .15s}
@@ -3383,7 +3383,7 @@ body.gx-page .top .tplus-b:hover,body.gx-page .top .tplus.on .tplus-b{background
 }
 @media (prefers-reduced-motion:reduce){ .dn{transition:opacity .2s} }
 
-/* V5 4차(사용자 지정) — 회원정보: 닉네임 옆 연필 → 가입 닉네임 칸과 같은 모양으로 바꾸기 · 커리어 칩 앞 커리어 아이콘(없으면 '등록하기') · 이름 옆 수료증 안내 · 주소 검색 안내 */
+/* V5 4차(사용자 지정) — 회원정보: 닉네임 옆 연필 → 가입 닉네임 칸과 같은 모양으로 바꾸기 · 커리어 칩 앞 커리어 아이콘(없으면 '등록하기') · 이름 옆 수강확인서 안내 · 주소 검색 안내 */
 .pf-nm{display:flex;align-items:center;gap:var(--spacing-1);min-width:0}
 .pf-nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pf-ned{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:var(--radius-sm);color:var(--typography-black-45);cursor:pointer;transition:background .15s,color .15s}
@@ -3852,7 +3852,7 @@ html:has(.pk-dock.rz){user-select:none;cursor:col-resize}
 .mcl-v{flex:none;margin-left:auto;padding-left:var(--spacing-4);font-size:var(--fs-s);color:var(--typography-black-45);white-space:nowrap;letter-spacing:var(--tracking-tight)}
 .mcl-x.on{color:var(--ink)}
 .mcl-nw{white-space:nowrap}
-/* 나의 강의 전체(#mycourses) — 강의 탭 = 통합검색 콘텐츠 카드(.cards), 증명서 탭 = 알림 목록 줄(.nl-box · .nl-it) + 수강증 보기 = 알림 글 보기 틀(사용자 지정 2026-12-04, 데이터 = 정책서 「(완) 증명서 관리」) */
+/* 나의 강의 전체(#mycourses) — 강의 탭 = 통합검색 콘텐츠 카드(.cards), 증명서 탭 = 알림 목록 줄(.nl-box · .nl-it) + 수강확인서 보기 = 알림 글 보기 틀(사용자 지정 2026-12-04, 데이터 = 정책서 「(완) 증명서 관리」) */
 .mcl .cards{margin-top:var(--spacing-10)}
 .mcl .mc-date{font-size:var(--fs-s);color:var(--typography-black-45);white-space:nowrap;letter-spacing:var(--tracking-tight)}
 .cv-hd{justify-content:space-between}
@@ -3875,7 +3875,7 @@ button.nl-it{width:100%;text-align:left;font:inherit;cursor:pointer}
 .cv-st.got{background:var(--te8f7ef);color:var(--c0e7a47)}
 .cv-st.exp{background:var(--fill);color:var(--typography-black-60)}
 .cv-note{margin-top:var(--spacing-8);font-size:var(--fs-s);line-height:var(--lh-body);color:var(--typography-black-45);letter-spacing:var(--tracking-tight)}
-/* 수강증 보기 — 본문 = 종이 한 장(양식 §8) */
+/* 수강확인서 보기 — 본문 = 종이 한 장(양식 §8) */
 .cv-v .msg-body{padding-top:var(--spacing-12)}
 .cv-doc{position:relative;max-width:640px;margin:0 auto;padding:var(--spacing-20) var(--spacing-24) var(--spacing-20);border-radius:var(--radius-xs);background:#fff;box-shadow:0 0 0 1px var(--line),var(--shadow-lg)}
 .cv-no{font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
@@ -3897,13 +3897,13 @@ button.nl-it{width:100%;text-align:left;font:inherit;cursor:pointer}
 .cv-it .nl-b b{overflow:hidden}
 .cv-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* 과정명 · 배지명 한 줄 말줄임(상태 칩은 늘 보임) */
 .cv-it .nl-b small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* 증명서 수강증 · 오픈배지 탭 = 고스트 탭(사용자 지정 2026-12-04 — 면 · 선 없이 고른 탭 = 검정 글자(미디엄), 안 고른 탭 = 옅은 회색 글자, 마우스 오버 옅은 면) */
+/* 증명서 수강확인서 · 오픈배지 탭 = 고스트 탭(사용자 지정 2026-12-04 — 면 · 선 없이 고른 탭 = 검정 글자(미디엄), 안 고른 탭 = 옅은 회색 글자, 마우스 오버 옅은 면) */
 .cv-hd .cv-t{gap:var(--spacing-1);margin-left:0}
 .cv-t .pill.sm{height:30px;padding:0 var(--spacing-4);border-radius:var(--radius-sm);background:transparent;box-shadow:none;color:var(--typography-black-60);transition:background .15s,color .15s}
 .cv-t .pill.sm:hover{background:var(--fill);box-shadow:none;color:var(--ink)}
 .cv-t .pill.sm.on{background:transparent;box-shadow:none;color:var(--ink);font-weight:var(--font-medium)}
 .cv-t .pill.sm.on:hover{background:var(--fill)}
-/* 수강증 보기 아래 버튼 = 문서 가운데(사용자 지정 2026-12-04) */
+/* 수강확인서 보기 아래 버튼 = 문서 가운데(사용자 지정 2026-12-04) */
 .cv-v .msg-act{justify-content:center}
 /* 오픈배지 줄 — 아이콘 ↔ 글 12 → 16 · 배지명 ↔ 아래 정보 4 → 6(사용자 지정 2026-12-04) */
 .cv-bd{margin-right:var(--spacing-2)}
@@ -3947,15 +3947,15 @@ html[data-ac] .cvc:hover .mc-cvb{background:var(--ac);color:var(--on-ac)}
 /* 마이클래스 상자 '증명서' 탭 = 전체보기와 같은 증명서 줄 목록(최근 5개) */
 .mc-cvhd{display:flex;align-items:center;margin-left:calc(var(--spacing-4) * -1)}
 .mc-box .cv-box{margin-top:var(--spacing-6)}
-/* 증명서 줄 목록 — 마지막 줄 아래 선 없앰 · 수강증 줄 왼쪽 강의 썸네일(16:9 80 × 45, 둥근 8 · 사용자 지정 2026-12-04) */
+/* 증명서 줄 목록 — 마지막 줄 아래 선 없앰 · 수강확인서 줄 왼쪽 강의 썸네일(16:9 80 × 45, 둥근 8 · 사용자 지정 2026-12-04) */
 .mc-box .cv-box .nl-it:last-child{border-bottom:0}   /* 마지막 줄 아래 선 없앰 = 마이클래스 상자 안에서만(전체보기 목록은 페이지네이션 위 선 그대로, 사용자 지정 2026-12-04) */
 .cv-it .th.cv-th{flex:none;width:80px;border-radius:var(--radius-sm);margin-right:var(--spacing-2)}
-/* 증명서 줄 — 수강증 썸네일 둥근 8 → 4 · 오픈배지 아이콘 상자 = 썸네일과 같은 높이 45 · 둥근 4 · 아이콘 20 → 24(사용자 지정 2026-12-04) */
+/* 증명서 줄 — 수강확인서 썸네일 둥근 8 → 4 · 오픈배지 아이콘 상자 = 썸네일과 같은 높이 45 · 둥근 4 · 아이콘 20 → 24(사용자 지정 2026-12-04) */
 .cv-it .th.cv-th{border-radius:var(--radius-xs)}
 .cv-bd{width:45px;height:45px;border-radius:var(--radius-xs)}
 .cv-bd svg{width:24px;height:24px}
 /* 2026-12-09(사용자 지정) 증명서 정리
-   ① 수강증 = 학습 완료와 같은 카드(.mc-cvc — 마이클래스 상자 · 나의 학습 전체): 강의명 줄바꿈(말줄임 없음) + 오른쪽 수강증 문서 아이콘 24(검정), 아래 줄 = 완료일 왼쪽, 진도 막대 · 시간 · 가격 없음, 썸네일 딤 없음
+   ① 수강확인서 = 학습 완료와 같은 카드(.mc-cvc — 마이클래스 상자 · 나의 학습 전체): 강의명 줄바꿈(말줄임 없음) + 오른쪽 수강확인서 문서 아이콘 24(검정), 아래 줄 = 완료일 왼쪽, 진도 막대 · 시간 · 가격 없음, 썸네일 딤 없음
    ② 오픈배지 줄 = 배지명 · 과정명 · 발행일 말줄임 없이 줄바꿈, 오른쪽 「상세보기 ↗」 없음, 줄 안쪽 왼쪽 = 위 제목 · 탭과 같은 선(줄 좌우 여백 0) */
 .cards .card.mc-cvc .ct{display:flex;align-items:flex-start;gap:var(--spacing-4)}
 .cards .card.mc-cvc .ct h3{flex:1;min-width:0;display:block;-webkit-line-clamp:unset;overflow:visible;word-break:keep-all;overflow-wrap:anywhere}
@@ -4122,7 +4122,7 @@ html[data-ac]{--key:var(--ac);--key-text:var(--ac-text)}
 .sp-rq .sym{flex:none;width:16px;height:16px;filter:grayscale(1);opacity:.6;transition:filter .15s,opacity .15s}
 .sp-rq:hover .sym,.sp-rq:focus-visible .sym{filter:none;opacity:1}
 /* 화면 맨 위 간격 통일(사용자 지정 2026-12-05) — 기준 = 마이클래스(위쪽 바 아래 52px = 본문 여백 32 + 20).
-   콘텐츠 · 프리미엄(제목 줄 · 검색창 32 → 52), 마이 스킬 전체 · 나의 학습 전체 · 수강증 보기 · 알림 글(뒤로 링크 72 → 52), 알림 목록(제목 68 → 52), 설정 · 회원정보 · 통합검색(제목 48 → 52) */
+   콘텐츠 · 프리미엄(제목 줄 · 검색창 32 → 52), 마이 스킬 전체 · 나의 학습 전체 · 수강확인서 보기 · 알림 글(뒤로 링크 72 → 52), 알림 목록(제목 68 → 52), 설정 · 회원정보 · 통합검색(제목 48 → 52) */
 @media (min-width:768px){
   body:is([data-page="contents"],[data-page="premium"]) #view>.mh:first-child{margin-top:var(--spacing-10)}
   .msg,.msg:has(> .msg-back){padding-top:var(--spacing-10)}
@@ -4452,7 +4452,7 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .pk-ci svg{width:12px;height:12px}
 .pk-ch li em{font-style:normal;font-size:var(--text-14);color:var(--ac-text,var(--ink));font-weight:var(--font-medium);letter-spacing:var(--tracking-tight)}
 .pk-ch li small{font-size:var(--text-14);color:var(--typography-black-45);letter-spacing:var(--tracking-tight)}
-/* 이수증 = 발급 조건만 */
+/* 수강확인서 = 발급 조건만 */
 .pk-cert{align-items:center}
 .pk-cert p{font-size:var(--text-14);color:var(--typography-black-80);letter-spacing:var(--tracking-tight)}
 .pk-cert p b{margin-right:var(--spacing-4);font-weight:var(--font-bold);color:var(--ink)}
@@ -4620,7 +4620,7 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .bk-tx small{font-size:var(--text-14);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
 .bk-note{display:flex;align-items:flex-start;gap:var(--spacing-3);margin:var(--spacing-4) 0 0;font-size:var(--text-14);line-height:var(--lh-body);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
 .bk-note svg{flex:none;margin-top:var(--spacing-1);width:16px;height:16px;color:var(--typography-black-45)}
-.dtp>:not(.dtp-h){--bg-surface:var(--dtp-s)}   /* 크게 보기는 바탕이 흰색 — 패널(회색 바탕 · 흰 카드)과 반대로 카드(교재 · 이수증 · 핵심 요약 · 입력칸 등)를 옅은 회색으로 */
+.dtp>:not(.dtp-h){--bg-surface:var(--dtp-s)}   /* 크게 보기는 바탕이 흰색 — 패널(회색 바탕 · 흰 카드)과 반대로 카드(교재 · 수강확인서 · 핵심 요약 · 입력칸 등)를 옅은 회색으로 */
 /* ===== 크게 보기(콘텐츠 상세) 다듬기(사용자 지정 2026-12-05) — 예전 상세처럼 머리 · 구역을 흰 상자 + 옅은 테두리로 묶고, 패널보다 글자 · 여백을 넉넉히(본문 16 이상, 아주 작은 보조값만 14).
    콘텐츠 목록과 이질감 없게: 상자 = .dt/.box와 같은 모양, 추천 = 목록과 같은 카드 격자 ===== */
 .dtp-h{box-shadow:0 0 0 var(--border-1) var(--soft);gap:var(--spacing-16);padding:var(--spacing-12);margin-bottom:0}
@@ -5356,7 +5356,7 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
 [data-theme='dark'] .ar-tools .btn,[data-theme='dark'] .dtp .card{background:var(--bg-surface)}
 [data-theme='dark'] .btn.au-go:not(:disabled){color:var(--on-ac)}
 [data-theme='dark'] .pf-save:disabled{background:var(--bg-faint)}
-[data-theme='dark'] .cv-doc{--ink:#171719;--ink-bg:var(--color-gray-1400);--typography-black-100:#171719;--typography-black-80:rgba(23,23,25,.8);--typography-black-60:rgba(23,23,25,.6);--typography-black-45:rgba(23,23,25,.45);--line:#E1E2E4;--line-layout:#E1E2E4;color:#171719}   /* 수강증 = 종이 문서라 흰 바탕 · 검정 글자 그대로 */
+[data-theme='dark'] .cv-doc{--ink:#171719;--ink-bg:var(--color-gray-1400);--typography-black-100:#171719;--typography-black-80:rgba(23,23,25,.8);--typography-black-60:rgba(23,23,25,.6);--typography-black-45:rgba(23,23,25,.45);--line:#E1E2E4;--line-layout:#E1E2E4;color:#171719}   /* 수강확인서 = 종이 문서라 흰 바탕 · 검정 글자 그대로 */
 /* 다크 — 학습 현황 그래프 트랙 · 가로 스크롤 바탕 · 커리어 줄 선 · 프라이머리 알림 옅은 면 */
 [data-theme='dark'] .hsd{--hs-tr:#2A2B2F;--hs-soft:#2D4E86}
 [data-theme='dark'] .cat2-in.hs{--hs-bg:var(--bg-surface)}
@@ -6057,8 +6057,8 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
 @media (min-width:768px){ .sec.forme.fm-later .fm-box{padding-bottom:var(--spacing-12)} }
 @media (min-width:768px) and (max-width:1023px){ .sec.forme.fm-later .fm-box{padding-bottom:var(--spacing-8)} }
 @media (max-width:767px){ .sec.forme.fm-later .fm-box{padding-bottom:var(--spacing-8)} }
-/* 2026-12-07(사용자 지정 — 전체 화면): 나의 학습 전체 › 증명서 = 왼쪽 고스트 탭(수강증 N · 오픈배지 N — 마이클래스 상자 증명서 탭과 같은 공통 부품 cvSubTabs) + 오른쪽 정렬.
-   전에 있던 왼쪽 「수강증 N」 요약 + 오른쪽 「수강증 ▾」 필터는 뺌. 고스트 탭 글자 = 왼쪽 선에 맞춤(탭 안 여백 8만큼 당김 — 마이클래스 상자와 같게) */
+/* 2026-12-07(사용자 지정 — 전체 화면): 나의 학습 전체 › 증명서 = 왼쪽 고스트 탭(수강확인서 N · 오픈배지 N — 마이클래스 상자 증명서 탭과 같은 공통 부품 cvSubTabs) + 오른쪽 정렬.
+   전에 있던 왼쪽 「수강확인서 N」 요약 + 오른쪽 「수강확인서 ▾」 필터는 뺌. 고스트 탭 글자 = 왼쪽 선에 맞춤(탭 안 여백 8만큼 당김 — 마이클래스 상자와 같게) */
 .msa-hd.cv-hd>.cv-t{margin-left:calc(var(--spacing-4) * -1)}
 /* 2026-12-07(사용자 지정 — 전체 화면): 상세 필터 · 모바일 찾기 화면 스킬 줄 = 이름 검색 칸 + 실시간 결과 목록(여러 개 고르기) + 고른 스킬 칩. 평점 줄은 뺌 */
 .ft-skq{position:relative;display:flex;align-items:center;gap:var(--spacing-4);max-width:420px;height:40px;margin:0 0 0 var(--spacing-4);padding:0 var(--spacing-3) 0 var(--spacing-6);border-radius:var(--radius-sm);box-shadow:inset 0 0 0 var(--border-1) var(--line);background:var(--bg-surface);color:var(--typography-black-45);transition:box-shadow .15s}
@@ -6188,7 +6188,7 @@ a.st-lk:focus-visible{outline:var(--border-2) solid var(--ink-bg);outline-offset
 }
 /* 강사 여러 명(2026-12-08 사용자 지정 — 강사 N명 시안 A안): 1명 모양(사진 56 · 이름 · 소속 · 소개)을 쌓고, 4명부터는 3명만 + 「강사 N명 더 보기」 · 「강사 정보」 옆 인원 */
 .pk-tl{display:flex;flex-direction:column;gap:var(--spacing-12)}
-.pk-tl.pk-tl-ni{gap:var(--spacing-8)}   /* 소개 글이 없으면 사진 줄끼리만. 2026-12-09: 이름 ni → pk-tl-ni — 왼쪽 메뉴 아이콘 .ni(24×24 고정)와 겹쳐 목록 폭이 24로 줄고 이름 · 소속이 줄바꿈되며 아래 이수증과 겹치던 것 */
+.pk-tl.pk-tl-ni{gap:var(--spacing-8)}   /* 소개 글이 없으면 사진 줄끼리만. 2026-12-09: 이름 ni → pk-tl-ni — 왼쪽 메뉴 아이콘 .ni(24×24 고정)와 겹쳐 목록 폭이 24로 줄고 이름 · 소속이 줄바꿈되며 아래 수강확인서와 겹치던 것 */
 .pk-tl:not(.open) .pk-tx{display:none}
 .pk-tchm{width:100%;margin-top:var(--spacing-10);padding:var(--spacing-3) 0;border:0;background:none;font-family:inherit;cursor:pointer}
 .pk-tchm svg{transition:transform .2s}
@@ -6780,7 +6780,7 @@ body[data-page="contents"] #view>.sec.list:first-child{margin-top:0;padding-top:
 /* ===== 2026-12-09(사용자 지정 — 탭 최종 정리 「전체 글자만 탭」) =====
    ① 글자만 탭 = 한 크기(PC · 모바일 모두 글자 16 · 높이 40 · 탭 사이 20 — 처음 16에서 「조금 좁아 보임 → HDS 눈금 한 단계 위」) — 상자 · 밑줄 · 테두리 없이 글자만, 고른 탭 = 검정 볼드, 나머지 = 회색(black-60) 보통, 마우스를 올리면 검정. 사이트 톤이면 고른 글자 = --ac-text
       회원정보 · 알림 분류 · 구매내역 종류 · 나의 학습 전체 · 마이클래스(학습 현황 기간 · 마이 스킬 · 나의 학습) · 통합검색 결과 종류 · 마이 스킬 전체 · 스킬 전체보기
-      그대로 두는 것: 증명서 종류 2뎁스(수강증 · 오픈배지 고스트 버튼, 고른 것 상자) · 통합검색 · 콘텐츠 2뎁스(작은 글자) · 스킬 전체보기 「모든 커리어」 · 비밀번호 재설정 / 휴넷 계정 찾기
+      그대로 두는 것: 증명서 종류 2뎁스(수강확인서 · 오픈배지 고스트 버튼, 고른 것 상자) · 통합검색 · 콘텐츠 2뎁스(작은 글자) · 스킬 전체보기 「모든 커리어」 · 비밀번호 재설정 / 휴넷 계정 찾기
    ② 탭 줄 아래 ↔ 내용 = 16 하나(PC · 모바일, 2뎁스가 있으면 2뎁스 아래 ↔ 내용)
    ③ 관심(스크랩) 버튼 = 고스트(테두리 · 바탕 없이 아이콘 + 숫자, 고르면 옅은 회색 바탕) — PC · 모바일
    ④ 통합검색 1뎁스 ↔ 2뎁스 사이 옅은 선(콘텐츠 목록 카테고리와 같게) */
@@ -6839,7 +6839,7 @@ body.cnfs-on{overflow:hidden}
 }
 /* 2026-12-09(사용자 지정): 태블릿 가로 정보 패널도 세로와 같게 위아래 꽉 — 위쪽 바 아래(위 88)에서 시작하던 것을 위 여백 12 = 아래 · 오른쪽 여백 12로(어두운 막이 위쪽 바까지 덮는 건 세로와 같음) */
 /* ===== 2026-12-09(사용자 지정 — 2뎁스 하나로 「증명서 2뎁스처럼, 고른 것 = 마우스를 올린 모습과 같게」) =====
-   2뎁스 = 고스트 버튼 한 가지: 증명서 종류(수강증 · 오픈배지, 마이클래스 · 나의 학습 전체) · 통합검색 콘텐츠 유형 · 콘텐츠 목록 세부 분류
+   2뎁스 = 고스트 버튼 한 가지: 증명서 종류(수강확인서 · 오픈배지, 마이클래스 · 나의 학습 전체) · 통합검색 콘텐츠 유형 · 콘텐츠 목록 세부 분류
    글자 14 · 높이 32 · 안쪽 좌우 8 · 모서리 8 · 버튼 사이 4. 기본 = 회색(black-60) 보통, 마우스를 올림 = 옅은 회색 상자(--fill) + 검정,
    고름 = 마우스를 올린 모습과 같은 상자 + 검정(글자만 미디엄 500 — 굵기가 바뀌어도 폭이 그대로인 .pt), 0.15초에 걸쳐 바뀜. 사이트 톤 · 다크 모드도 같은 규칙(상자 = --fill)
    첫 상자는 왼쪽으로 8 내밀어 첫 글자 = 1뎁스 첫 글자와 같은 선(전부터 증명서 2뎁스가 쓰던 방식 — 증명서는 원래 규칙 그대로, 콘텐츠 · 통합검색은 .hs-in −8) */
@@ -7171,7 +7171,7 @@ body.cnfs-on{overflow:hidden}
    - 마이클래스 사진 24 → 28(사용자 지정 「조금 더 키워」), 고름 = 사이트 톤 링 1.5 · 평소 line-strong 1(PC 왼쪽 메뉴 프로필과 같음), 안 읽은 알림 = PC와 같은 빨간 배지(사진 오른쪽 아래)
    - 고른 칸 뒤 렌즈(.bn-lens)가 다음 칸으로 미끄러져 따라감(스프링 .55s — 움직이는 동안 가로 1.18 · 세로 .84로 눌리던 것은 같은 날 사용자 지정 「찌그러지며 이동하는 것 없애기」로 뺌)
    - 태블릿 = 꽉 채우지 않고 최대 480(알약 + 검색) 가운데. 모바일은 화면 폭 - 32
-   - 숨김: 입력칸을 누른 동안(키보드) · 전체 화면 검색 · 자기 아래 고정 버튼이 있는 화면(body.bn-off — 콘텐츠 크게 보기 · 주문 · 결제 · 환불 신청 · 탈퇴 · 해지 · 수강증 · 로그인 등 bare)
+   - 숨김: 입력칸을 누른 동안(키보드) · 전체 화면 검색 · 자기 아래 고정 버튼이 있는 화면(body.bn-off — 콘텐츠 크게 보기 · 주문 · 결제 · 환불 신청 · 탈퇴 · 해지 · 수강확인서 · 로그인 등 bare)
    - 설정 맨 아래 「고객센터」 줄(.st-cs — 글로벌 메뉴에 있던 것, PC는 왼쪽 메뉴 맨 아래 고객행복센터라 숨김)
    - --tab = 바텀 메뉴가 차지하는 아래 높이(64 + 아래 여백) → 푸터 · 본문 아래 여백 · 토스트가 그 위로 */
 .bnav{display:none}
@@ -7854,7 +7854,7 @@ html[data-ac] .td-sk b{color:var(--ac-text)}
 .skc-sub{margin-top:var(--spacing-2);font-size:var(--fs-m);line-height:var(--lh-body);letter-spacing:var(--tracking-tight);color:var(--typography-black-60)}   /* 2026-12-21 5차: 스킬 정보 맨 위 「오늘 이 스킬을 키울 콘텐츠」(카드만 — 바로 학습하기 버튼은 같은 날 뺌) */
 .crx-pk>.pk-foot{position:sticky;bottom:0;z-index:3;margin:var(--spacing-8) 0 0;padding:var(--spacing-6) 0 0;border-top:var(--border-1) solid var(--line);background:var(--bg-surface)}
 /* 2026-12-21(사용자 지정 「우측 구역에 정보값의 박스가 잘 보이게」): 정보 패널은 회색 바탕 위 흰 상자라 흰 커리어 상자 안에서는 상자가 묻힘 →
-   구역 안 정보 상자 = 옅은 회색 면(--fill) + 1px 선(--line)으로 바탕과 확실히 나눔(보유자 · 연관 콘텐츠 수, 포인트, 핵심 요약, 커리큘럼, 이수증 등) */
+   구역 안 정보 상자 = 옅은 회색 면(--fill) + 1px 선(--line)으로 바탕과 확실히 나눔(보유자 · 연관 콘텐츠 수, 포인트, 핵심 요약, 커리큘럼, 수강확인서 등) */
 .crx-pk>.pk-b :is(.pk-stats>div,.pk-gb,.cc-ch,.pk-core>div,.pk-cert,.pk-eps,.pk-sumbox,.pk-lock,.pk-book,.pk-ch,.pk-kv div,.crx-skd){background:var(--fill);box-shadow:inset 0 0 0 var(--border-1) var(--line)}
 .crx-pk>.pk-b .pk-ch+.pk-ch{margin-top:var(--spacing-3)}
 .crx-pk>.pk-b :is(.pk-sum span,.pk-cat,.pk-inc,.pk-ep,.pk-media.icn,.cnv,.cnv-v){background:var(--fill)}

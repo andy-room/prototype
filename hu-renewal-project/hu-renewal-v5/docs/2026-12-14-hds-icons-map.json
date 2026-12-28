@@ -2611,7 +2611,7 @@
    },
    {
     "line": 1688,
-    "context": "view.innerHTML · .msg-back · 「수강증」",
+    "context": "view.innerHTML · .msg-back · 「수강확인서」",
     "size": 18,
     "hdsSize": 16
    },
@@ -3613,14 +3613,14 @@
  {
   "id": "award",
   "group": "기능",
-  "label": "증명서 · 이수증 · 오픈배지(메달)",
+  "label": "증명서 · 수강확인서 · 오픈배지(메달)",
   "needsPick": false,
   "keys": [
    "L1118",
    "L1638",
    "L4118",
    "pkSum.오픈배지",
-   "pkSum2.이수증"
+   "pkSum2.수강확인서"
   ],
   "uses": [
    {
@@ -3649,7 +3649,7 @@
    },
    {
     "line": 4109,
-    "context": "pkCourse · .pk-sum 「이수증」",
+    "context": "pkCourse · .pk-sum 「수강확인서」",
     "size": 15,
     "hdsSize": 16
    }
@@ -4026,7 +4026,7 @@
  {
   "id": "doc",
   "group": "기능",
-  "label": "문서(수강증 보기 · 열람)",
+  "label": "문서(수강확인서 보기 · 열람)",
   "needsPick": false,
   "keys": [
    "I.doc",
@@ -4035,7 +4035,7 @@
   "uses": [
    {
     "line": 2926,
-    "context": "mcDocBtn · .mc-cvb · \"수강증 보기\"",
+    "context": "mcDocBtn · .mc-cvb · \"수강확인서 보기\"",
     "size": 16,
     "hdsSize": 16
    },
