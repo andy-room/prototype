@@ -6217,10 +6217,6 @@ body.app-host .top,body.app-host .lnb,body.app-host .dash,body.app-host .ft{disp
 /* 2026-12-16(사용자 지정 — 앱 결제 · 패스키, 결제화면 §6 플랫폼 분기): AOS 폰 틀 = 상태 표시줄 가운데 카메라 구멍(iOS는 그대로) */
 .ah-sb{position:relative}
 .ah-cam{position:absolute;left:50%;top:var(--spacing-8);width:12px;height:12px;border-radius:var(--radius-full);background:var(--static-black);transform:translateX(-50%)}
-/* 앱 로그인 [패스키로 로그인] — 이 기기에 패스키가 켜져 있을 때만, 「또는」 아래 이메일보다 먼저(채운 알약) */
-.lg-pill.lg-pk{gap:var(--spacing-3);width:100%;margin-bottom:var(--spacing-4);background:var(--ink-bg);color:var(--on-ink);cursor:pointer}
-.lg-pill.lg-pk:hover{background:var(--ink-bg-hover)}
-.lg-pke{margin:calc(var(--spacing-2) * -1) 0 var(--spacing-4);text-align:center}
 /* OS 창(.os-ov) — 스토어 결제 · 구독 시트, 패스키 등록 · 로그인 창, 생체 인증. 기기 화면 흉내라 HU 토큰이 아닌 시스템 글꼴 · OS 색(로고 그림 없이 글자만) */
 .os-ov{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.4);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Roboto,"Noto Sans KR",sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased;animation:fltFade .2s ease}
 .os-ov.os-bio{background:rgba(0,0,0,.2)}
