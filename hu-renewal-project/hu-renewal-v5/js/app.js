@@ -3503,25 +3503,19 @@ const toTopPanel = () => innerWidth <= 767 ? toTopPkb() : null;   // 모바일 �
 /* PC · 태블릿 옆 정보 패널이 열려 있으면 버튼 두 개(각자 따로 스크롤) — 목록용(TOTOP, 56)은 패널 왼쪽, 패널용(TOTOP2, 40)은 패널 안 오른쪽 아래 */
 const TOTOP2 = TOTOP.cloneNode(true); TOTOP2.setAttribute('aria-label', '정보 패널 맨 위로'); TOTOP2.classList.add('sm'); document.body.appendChild(TOTOP2);
 const toTopBoxes = () => { const pb = toTopPanel(); return pb ? [pb] : [mainEl, ...(document.body.classList.contains('dash-full') ? [document.getElementById('dash')] : [])]; };   // 스크롤하는 칸: 모바일 상세 패널 / 본문 / PC 마이클래스(크게 보기)
-/* 2026-12-28(사용자 지정 「위로 올릴 때만」 · 「맨 위에 거의 다다랐을 때 사라짐」): 400px 넘게 내려간 적이 있고 위로 올리는 중이면 보임 · 맨 위 80px 안에 닿거나 다시 내리면 숨김 */
-const TT_DIR = new WeakMap();
-function toTopUp(e) {
-  const y = e.scrollTop; let s = TT_DIR.get(e); if (!s) TT_DIR.set(e, s = { up: false, deep: false, y });
-  if (Math.abs(y - s.y) >= 8) { s.up = y < s.y; s.y = y; }
-  if (y > 400) s.deep = true; else if (y <= 80) s.deep = false;
-  return s.up && s.deep && y > 80;
-}
+/* 2026-12-28(팀장님 결정 = B안): 400px 넘게 내려가 있으면 항상 보임 · 목록과 정보 패널이 함께 눌리는 화면에서는 목록 쪽 버튼만 */
+const toTopDeep = e => e.scrollTop > 400;
 function toTopSync() {
   const pb = toTopPanel();
   const peeking = !pb && PK && PK.sec.isConnected && PK.sec.classList.contains('peeking');   // PC · 태블릿 옆 정보 패널이 열려 있으면 숨김(버튼 자리와 겹침)
   const sp = peeking && !FT_HIDE.includes(current[0]) ? toTopPkb() : null, spr = sp && sp.getBoundingClientRect(), cw = document.documentElement.clientWidth;
   const shut = ['tcn-open', 'm-search', 'flt-lock', 'fnd-lock'].some(c => document.body.classList.contains(c));   // 시트 · 검색 화면 · 팝업이 열려 있으면 숨김
-  TOTOP2.classList.toggle('on', !!sp && toTopUp(sp) && !shut);
-  if (sp) { TOTOP2.style.right = Math.round(cw - spr.right + 16) + 'px'; TOTOP2.style.bottom = Math.round(innerHeight - spr.bottom + 12) + 'px'; }
-  const up = [...toTopBoxes(), ...(pb ? [] : [document.scrollingElement])].map(toTopUp).includes(true);   // map = 모든 칸의 방향을 갱신
   const sm = peeking && document.querySelector('.scrim'), dim = !!sm && getComputedStyle(sm).display !== 'none' && getComputedStyle(sm).pointerEvents !== 'none';   // 태블릿: 딤이 뒤 목록 스크롤을 막으면 목록 쪽 버튼은 숨김
+  TOTOP2.classList.toggle('on', !!sp && dim && toTopDeep(sp) && !shut);   // 패널 버튼은 목록이 딤에 막힌 태블릿에서만(PC는 목록 버튼 하나)
+  if (sp) { TOTOP2.style.right = Math.round(cw - spr.right + 16) + 'px'; TOTOP2.style.bottom = Math.round(innerHeight - spr.bottom + 12) + 'px'; }
+  const deep = [...toTopBoxes(), ...(pb ? [] : [document.scrollingElement])].some(e => e && toTopDeep(e));
   const sb = document.querySelector('.dt-sb'), sbGone = !!sb && !sb.classList.contains('on') && sb.getClientRects().length > 0;   // 2026-12-28(사용자 지정 「같이 사라져야」): 요약 바가 있는 화면은 바가 내려가면 버튼도 함께 숨김
-  const on = !FT_HIDE.includes(current[0]) && up && !shut && !dim && !sbGone;
+  const on = !FT_HIDE.includes(current[0]) && deep && !shut && !dim && !sbGone;
   TOTOP.classList.toggle('on', on); if (!on) return;
   const side = innerWidth <= 767 ? 16 : 24, x = cw - side - TOTOP.offsetWidth;   // 자리 = 화면 오른쪽 아래 구석
   let bottom = side, right = side;
