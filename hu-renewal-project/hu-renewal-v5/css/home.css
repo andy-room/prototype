@@ -8414,7 +8414,8 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 .ft{border-top:var(--border-1) solid var(--ink-bg)}
 .ft:not(.ft-sm){padding-top:0}
 .lg-ft[hidden]{display:none}
-.ftd-cs{display:grid;grid-template-columns:1.4fr 1fr 1fr;border-bottom:var(--border-1) solid var(--line)}
+/* 왼쪽 = 기업교육 | 휴넷 패밀리, 오른쪽 끝 = 고객행복센터, 남는 폭은 그 사이(2026-12-28 사용자 지정) */
+.ftd-cs{display:grid;grid-template-columns:auto auto 1fr;border-bottom:var(--border-1) solid var(--line)}
 .ftd-cs>section{padding:28px var(--spacing-16)}
 .ftd-cs>section:first-child{padding-left:0}
 .ftd-cs>section:last-child{padding-right:0}
@@ -8430,9 +8431,9 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 .ftd-biz>p{margin-top:var(--spacing-6)}   /* 설명 · 링크 줄을 휴넷 패밀리 두 줄과 같은 높이에 */
 .ftd-biz>ul{display:flex;flex-wrap:wrap;gap:var(--spacing-2) var(--spacing-8);margin-top:var(--spacing-3)}
 .ftd-fam>ul{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:var(--spacing-3) var(--spacing-12);margin-top:var(--spacing-6)}
-.ftd-tel{position:relative}
+.ftd-tel{position:relative;justify-self:end}
 /* 칸 전체 = 고스트 버튼(테두리 · 바탕 없음, 올림 · 누름만 옅은 바탕) → 고객행복센터 화면 */
-.ftd-tel h2 a::after{content:"";position:absolute;inset:var(--spacing-6) 0 var(--spacing-6) var(--spacing-8);border-radius:var(--radius-md);transition:background .15s}
+.ftd-tel h2 a::after{content:"";position:absolute;inset:var(--spacing-6) calc(-1 * var(--spacing-8)) var(--spacing-6) var(--spacing-8);border-radius:var(--radius-md);transition:background .15s}
 .ftd-tel h2 a:hover::after{background:var(--role-hover)}
 .ftd-tel h2 a:active::after{background:var(--role-pressed)}
 .ftd-tel h2 a:focus-visible{outline:none}
@@ -8458,9 +8459,8 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 .ftd-cert button{padding:0;font-size:var(--fs-s);line-height:inherit;letter-spacing:var(--tracking-tight);color:var(--typography-black-60)}
 .ft-app{margin-top:var(--spacing-8)}
 @media (max-width:1023px){
-  .ftd-cs{grid-template-columns:auto auto auto}
   .ftd-cs>section{padding-inline:var(--spacing-12)}
-  .ftd-tel h2 a::after{left:var(--spacing-6)}
+  .ftd-tel h2 a::after{left:var(--spacing-6);right:calc(-1 * var(--spacing-6))}
   .ftd-cert{margin-left:0}
 }
 @media (max-width:767px){
@@ -8469,6 +8469,7 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
   .ftd-biz>p{margin-top:var(--spacing-4)}
   .ftd-cs>section+section{border-left:0;border-top:var(--border-1) solid var(--line)}
   .ftd-fam>ul{grid-template-columns:repeat(2,1fr);justify-content:stretch;column-gap:0;margin-top:var(--spacing-4)}
+  .ftd-tel{justify-self:stretch}
   .ftd-tel h2 a::after{inset:var(--spacing-3) calc(-1 * var(--spacing-4))}
   .ftd-num{position:relative;z-index:1;pointer-events:auto}   /* 모바일만 번호 = 전화 걸기 */
   .ft:not(.ft-sm):not([hidden]){display:flex;flex-direction:column}
@@ -8487,13 +8488,12 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 @media (min-width:1024px){
   .ft{container-type:inline-size}
   @container (max-width:840px){
-    .ftd-cs{grid-template-columns:auto auto auto}
-    .ftd-cs>section{padding-inline:var(--spacing-12)}
-    .ftd-tel h2 a::after{left:var(--spacing-6)}
+      .ftd-cs>section{padding-inline:var(--spacing-12)}
+    .ftd-tel h2 a::after{left:var(--spacing-6);right:calc(-1 * var(--spacing-6))}
     .ftd-cert{margin-left:0}
   }
   @container (max-width:560px){
-    .ftd-cs{grid-template-columns:auto auto}
+    .ftd-cs{grid-template-columns:auto 1fr}
     .ftd-cs>section.ftd-biz{grid-column:1/-1;padding-block:var(--spacing-12);border-bottom:var(--border-1) solid var(--line)}
     .ftd-cs>section.ftd-fam{padding-left:0;border-left:0}
   }
