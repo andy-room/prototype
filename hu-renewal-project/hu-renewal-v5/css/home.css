@@ -8397,11 +8397,6 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 .odd-nm{min-width:0;display:flex;flex-direction:column;gap:var(--spacing-2)}
 .odd-nm p{margin:0;font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
 
-/* 2026-12-24 맨 위로 버튼(시안 261223_맨위로버튼) */
-.totop{position:fixed;right:var(--spacing-8);bottom:var(--spacing-12);z-index:39;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:var(--radius-full);background:rgba(255,255,255,.72);box-shadow:0 0 0 var(--border-1) rgba(17,17,26,.06),var(--shadow-md);color:var(--typography-black-80);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,bottom .2s,visibility 0s .2s}
-.totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s,bottom .2s}
-[data-theme='dark'] .totop{background:rgba(27,28,30,.78);box-shadow:0 0 0 var(--border-1) rgba(255,255,255,.08),var(--shadow-md)}   /* 재질 = 옆의 요약 바(.dt-sb)와 같게 */
-@media (prefers-reduced-motion:reduce){ .totop,.totop.on{transition:none} }
 
 /* 2026-12-28(앱설정 §2 홈 푸터(앱) — 사용자 지정 「푸터 앱 버전 줄 v5에 넣어줘」): 앱 안 홈 전체 푸터 맨 아래 줄 — 앱 버전(회사 정보 색) · 새 버전 + [업데이트] | 오픈소스 라이선스(메뉴 색)
    모바일에서 새 버전이 있으면 오픈소스 라이선스는 다음 줄(구분선 없이) */
@@ -8479,3 +8474,10 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 /* 화면 틀 안 오류(§7 화면 데이터 전체 실패) = 메뉴 · 푸터 그대로, 본문만 한 장 — V5 완료 화면과 같은 결(아이콘 원 56 · 24) */
 .err-in{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:min(72vh,640px);max-width:400px;margin:0 auto;padding:var(--spacing-16) var(--spacing-8);text-align:center}
 .err-in .lvq-ic{margin-bottom:var(--spacing-10)}
+/* 2026-12-24 맨 위로 버튼(시안 261223_맨위로버튼) */
+/* 2026-12-28(사용자 지정): 전 폭 · 전 화면 44(아이콘 20) · 유리 */
+.totop{position:fixed;right:var(--spacing-8);bottom:var(--spacing-12);z-index:80;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--radius-full);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.5),0 0 0 .5px rgba(0,0,0,.06),var(--shadow-lg);color:var(--ink);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
+.totop.on{opacity:1;visibility:visible;transition:opacity .2s ease}   /* 2026-12-28(사용자 지정): 움직임 없이 짧은 디졸브만 */
+@media (prefers-reduced-motion:reduce){ .totop,.totop.on{transition:none} }
+.totop svg{width:20px;height:20px}
+[data-theme='dark'] .totop{background:rgba(27,28,30,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 16px 32px -4px rgba(0,0,0,.5)}
