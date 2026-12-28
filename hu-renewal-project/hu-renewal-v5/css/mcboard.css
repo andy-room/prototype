@@ -167,3 +167,6 @@ body[data-page="dashboard"].dash-full .dash>.mcb{max-width:none;margin:0}
 @media (min-width:768px){ .b-card .b-ch{flex-wrap:wrap} }   /* 좁아지면 칩은 잘리지 않고 다음 줄로 */
 /* 학습 기록 · 돌아보기 */
 .b-card>.b-pr.r{justify-content:flex-start;margin-bottom:var(--spacing-6)} .c-rec .b-vs{margin-top:var(--spacing-4)}
+/* 2026-12-28: 마이클래스에도 축약 푸터(.ft-dash, js/app.js ftDash — 푸터 정책 §4.1 「홈 외 모든 화면」). 폭 · 좌우 선 = 카드 구역(.b-w)과 같게, 카드 ↔ 푸터 = 카드 구역 아래 여백만 */
+body[data-page="dashboard"].dash-full .dash:has(>.mcb)>.ft-dash{width:calc(100% - var(--spacing-16) * 2);max-width:calc(1200px - var(--spacing-16) * 2);margin-top:0}
+@media (max-width:767px){ body[data-page="dashboard"].dash-full .dash>.ft-dash.ft-dash{width:calc(100% - var(--spacing-8) * 2)} body[data-page="dashboard"].dash-full .dash:has(>.ft-dash) .b-bd{padding-bottom:var(--spacing-16)} body[data-page="dashboard"].dash-full .dash.dash:has(>.ft-dash){padding-bottom:0} }
