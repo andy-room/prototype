@@ -4703,6 +4703,7 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .dtp .ar-body.dtp-box{margin-top:var(--spacing-16)}
 .dtp-recs{margin-top:var(--spacing-20,40px);--bg-surface:var(--dtp-w)}
 .dtp>.dtp-recs{--bg-surface:var(--dtp-w)}   /* 위 '.dtp>:not(.dtp-h)' 회색 덮기보다 우선 — 추천 카드는 목록과 같은 흰 카드 · 같은 오버 반응 */
+.dtp .tdd-m{--bg-surface:var(--dtp-w)}   /* 2026-12-28(사용자 지정 「이건 왜 그레이로 나오지?」): 크게 보기 안 드롭다운(리뷰 · 댓글 정렬 · 회차 고르기 · 공유 메뉴) = 다른 화면과 같은 흰 면 — 위 카드 회색 덮기를 따라 회색이 되던 것 */
 /* 크게 보기 스킬 · 커리어 태그 = 예전 상세의 큰 태그(.sk-tag.lg)와 같은 크기(높이 44 · 글자 16 medium · 아이콘 22 · 간격 8) + 아이콘 · 글자 세로 가운데(사용자 지정 2026-12-05) */
 .dtp .pk-tags .sk-tag{height:44px;padding:0 var(--spacing-8) 0 var(--spacing-6);gap:var(--spacing-4);border-radius:var(--radius-sm);font-size:var(--text-16);font-weight:var(--font-medium);line-height:1;align-items:center;letter-spacing:var(--tracking-tight)}
 .dtp .pk-tags .sk-tag svg{display:block;width:22px;height:22px;flex:none}
@@ -7932,6 +7933,14 @@ body.vp-on .toast{z-index:195}
 .vp-fr{width:var(--vpw);height:var(--vph);transform:scale(var(--vps));transform-origin:0 0}
 .vp-if{display:block;width:100%;height:100%;border:0;background:var(--bg-surface)}
 @media (max-width:767px){ .dn-vp{display:none} }   /* 모바일 창에서는 미리보기 버튼 없음 */
+/* 2026-12-28(사용자 지정 「한번 모바일 뷰로 갔어도 다시 PC로 볼 수 있게」): 미리보기를 끄는 길을 늘 보이게 — 위 이름표 줄 오른쪽 [× 원래 화면으로] + 바로 가기 [PC · TAB · MO] 옆 [×](미리보기 중에만). 고른 버튼을 다시 눌러 끄는 것도 그대로 */
+.vp-top{display:flex;align-items:center;gap:var(--spacing-6);height:32px}
+.vp-x{display:inline-flex;align-items:center;gap:var(--spacing-2);height:32px;padding:0 var(--spacing-6) 0 var(--spacing-4);border:0;border-radius:var(--radius-full);background:var(--bg-surface);box-shadow:inset 0 0 0 var(--border-1) var(--line-outline);font:inherit;font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--ink);letter-spacing:var(--tracking-tight);cursor:pointer;transition:background .15s}
+.vp-x:hover{background:var(--bg-faint)}
+.vp-x .ic{width:16px;height:16px}
+.dn-vp .vp-off{display:none;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:none;color:rgba(255,255,255,.65);cursor:pointer}
+.dn-vp .vp-off:hover{color:var(--static-white);background:rgba(255,255,255,.12)}
+.dn-vp.vp-is .vp-off{display:grid}
 
 /* 2026-12-21(11번 상단 고정탭 · Figma 「크게 보기 스크롤 전/후」 시안): 헤드 카드 아래 밑줄 탭(.pills.ut) — 글자 16 · 선택 검정 100% 굵게 · 나머지 검정 60% · 탭 간격 24 · 아래 옅은 구분선.
    스크롤하면 구분선이 사라지고 화면 위(위쪽 바 바로 아래)에 가로 전체 흰색 72% + 배경 흐림 18 막대(높이 48 · 모서리 · 그림자 없음)로 붙는다. 가로 끝은 JS가 --bl · --br로 맞춤 */
@@ -8450,12 +8459,12 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 .pfp-l button:hover{background:var(--bg-faint)}
 .flt.pfp .flt-f{grid-template-columns:1fr}   /* 버튼 하나(취소) = 꽉 차게 */
 /* 2026-12-28(사용자 지정 「오류 페이지 디자인 — 화면 전체 오류는 유아이볼 참고, 화면 틀 안 오류는 V5」 — 정책서 「(완) 에러페이지」 v18 · Jira HU-19)
-   화면 전체 오류(#err) = 단독 화면(body.bare — 위쪽 · 왼쪽 · 바텀 메뉴 · 푸터 없음): 맨 위 가운데 HU 로고(PC 전체 로고 · ~1023 심볼) + 가운데 아이콘 원 80(HDS 40, 회색 — 사고처럼 보이지 않게) · 제목 · 설명 · 버튼(최대 폭 400)
+   화면 전체 오류(#err) = 단독 화면(body.bare — 위쪽 · 왼쪽 · 바텀 메뉴 · 푸터 없음): 맨 위 왼쪽 HU 로고(PC 전체 로고 · ~1023 심볼, 2026-12-28 가운데 → 왼쪽 위) + 가운데 아이콘 원 56(HDS 24, 회색 — 사고처럼 보이지 않게) · 제목 · 설명 · 버튼(최대 폭 400)
    참고 = 유아이볼 Npay 증권 오류 페이지(로고만 남긴 단독 화면 · 가운데 정렬). 버튼 = 주요(꽉 찬 검정) 위 · 보조(테두리) 아래 한 줄 나란히 · 503 = 대표번호 줄 */
 .err-pg{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:var(--bg-surface)}
-.err-h{display:flex;flex:none;align-items:center;justify-content:center;height:72px}
-.err-b{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:448px;margin:0 auto;padding:var(--spacing-12) var(--spacing-12) calc(72px + var(--spacing-12));text-align:center}
-.err-ic{display:grid;place-items:center;width:80px;height:80px;margin-bottom:var(--spacing-12);border-radius:50%;background:var(--fill);color:var(--icon-solid)}
+.err-h{display:flex;flex:none;align-items:center;justify-content:flex-start;height:76px;padding:0 var(--spacing-12)}   /* 2026-12-28(사용자 지정 「상단 로고는 중앙 말고 좌상단을 기본으로 — 오류 페이지 모두」): 로고 = 왼쪽 위, PC 위쪽 바 로고 자리(높이 76 · 왼쪽 24) 그대로 */
+.err-b{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:448px;margin:0 auto;padding:var(--spacing-12) var(--spacing-12) calc(76px + var(--spacing-12));text-align:center}
+.err-ic{display:grid;place-items:center;width:56px;height:56px;margin-bottom:var(--spacing-10);border-radius:50%;background:var(--fill);color:var(--icon-solid)}   /* 2026-12-28(사용자 지정 「아이콘 크기가 달라」): V5 안내 아이콘 원과 같게 = 56 · 아이콘 24(.lvq-ic · .nores-ic · .cs-ic) */
 .err-b h1,.err-in h1{font-size:var(--fs-xl);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--trk-xl);color:var(--ink);word-break:keep-all}
 .err-d{margin-top:var(--spacing-4);font-size:var(--fs-m);line-height:var(--lh-body);color:var(--typography-black-60);letter-spacing:var(--tracking-tight);word-break:keep-all}
 .err-act,.err-in-act{display:flex;flex-direction:column;gap:var(--spacing-4);width:100%;margin-top:var(--spacing-16)}
@@ -8464,7 +8473,8 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 .err-act-s .btn,.err-in-act-s .btn{flex:1;min-width:0;padding:0 var(--spacing-4)}
 .err-tel{margin-top:var(--spacing-8);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
 .err-tel a{margin-left:var(--spacing-2);font-weight:var(--font-bold);color:var(--ink)}
-@media (max-width:767px){ .err-h{height:56px} .err-b{padding:var(--spacing-8) var(--spacing-8) calc(56px + var(--spacing-8))} .err-ic{width:72px;height:72px;margin-bottom:var(--spacing-10)} .err-ic .ic{width:32px;height:32px} }
+@media (max-width:1023px){ .err-h{height:56px;padding:0 var(--spacing-8)} .err-b{padding-bottom:calc(56px + var(--spacing-12))} }   /* 모바일 · 태블릿 = 로그인 첫 화면 왼쪽 위 심볼 자리(왼쪽 16) */
+@media (max-width:767px){ .err-b{padding:var(--spacing-8) var(--spacing-8) calc(56px + var(--spacing-8))} }
 /* 화면 틀 안 오류(§7 화면 데이터 전체 실패) = 메뉴 · 푸터 그대로, 본문만 한 장 — V5 완료 화면과 같은 결(아이콘 원 56 · 24) */
 .err-in{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:min(72vh,640px);max-width:400px;margin:0 auto;padding:var(--spacing-16) var(--spacing-8);text-align:center}
 .err-in .lvq-ic{margin-bottom:var(--spacing-10)}

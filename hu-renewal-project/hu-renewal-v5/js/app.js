@@ -1373,6 +1373,12 @@ const AH_WEB = ['home', 'guest', 'mycourses'];   // 2026-12-28: + 마이클래�
 S.ntAsk = false; S.appVer = 'latest'; S.dev = 'phone';
 S.devOff = false; S.app = INAPP; S.os = new URLSearchParams(location.search).get('os') === 'aos' ? 'aos' : 'ios'; S.osSim = ''; S.appDn = null; S.pk = 'not'; S.pkErr = ''; S.pkSim = ''; S.pwFrom = null;   // 2026-12-07: 앱 보안설정(#settings/security) · osSim = 'fail'이면 다음 스토어 · 패스키 창이 실패(다이렉트 네비 흉내)
 const VPF = !INAPP && new URLSearchParams(location.search).has('vp') && window.parent !== window;   // 2026-12-13: 해상도 미리보기 틀 안(?vp=1) — 다이렉트 네비는 바깥 것이 이 화면을 움직임(아래 「해상도 미리보기」)
+/* 2026-12-28(사용자 지정 「강력한 새로고침 하면 디바이스 설정 모두 풀리게」): 강력 새로고침(⌘⇧R · Ctrl+Shift+R · Shift+F5 · Shift+새로고침 버튼)이면 디바이스 설정을 처음으로 = 해상도 미리보기(PC · TAB · MO, hu-v5-vp2) · 앱 기기(폰 · 패드, hu-v5-appdev).
+   평소 새로고침은 그대로 기억. 알아보는 법 = 빈 서비스 워커(sw-reset.js)가 평소에는 페이지를 맡고 강력 새로고침에서만 빠짐. 워커가 한 번이라도 맡은 브라우저(hu-v5-sw)에서만 지움(워커를 못 쓰는 곳에서 매번 지우지 않게). 톤 · 다크 모드는 그대로 */
+if (!INAPP && !VPF && window.isSecureContext && 'serviceWorker' in navigator) {
+  try { if (navigator.serviceWorker.controller) localStorage.setItem('hu-v5-sw', '1'); else if (localStorage.getItem('hu-v5-sw')) ['hu-v5-vp2', 'hu-v5-vp', 'hu-v5-appdev'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  addEventListener('load', () => navigator.serviceWorker.register('sw-reset.js').catch(() => {}));
+}
 if (VPF) document.body.classList.add('vpf');
 S.panel = 'dash'; S.nf = '전체'; S.set = { remind: true, rec: true, point: true, mkt: false, daily: '30분', autoplay: true, caption: false, theme: '라이트', font: '보통', open: true, mailLearn: true, mailMb: true, mailMkt: false, pushLearn: true, pushMb: true, pushMkt: false, quiet: true, qFrom: 21, qTo: 8, auto: (() => { try { return localStorage.getItem('hu-v5-autologin') === '1'; } catch (e) { return false; } })() };   // auto = 이 기기에서 자동 로그인(기기마다 따로 — 이 브라우저에 저장)
 const unread = () => NOTI.filter(n => !n.read).length;
@@ -6657,7 +6663,7 @@ const errBtns = (E, cls) => `<div class="${cls}"><button type="button" class="bt
 function renderErr(arg) {   // 없는 주소(ROUTES에 없음)도 여기로 = 404
   const k = ERR_T[arg] ? arg : '404', E = ERR_T[k];
   view.innerHTML = `<div class="err-pg" data-err-k="${k}"><header class="err-h"><a class="brand" href="#${S.auth ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}${HU_MARK}</a></header>
-    <section class="err-b" aria-labelledby="errT"><span class="err-ic" aria-hidden="true">${ic(E.ic, 40)}</span><h1 id="errT">${E.t}</h1><p class="err-d">${E.d}</p>${errBtns(E, 'err-act')}</section></div>`;
+    <section class="err-b" aria-labelledby="errT"><span class="err-ic" aria-hidden="true">${ic(E.ic, 24)}</span><h1 id="errT">${E.t}</h1><p class="err-d">${E.d}</p>${errBtns(E, 'err-act')}</section></div>`;
 }
 function errBodyHTML() {   // §7 화면 데이터 전체 실패 — 본문만 한 장(문구 · 버튼 = §6의 503), 위쪽 · 왼쪽 · 바텀 메뉴 · 푸터 그대로
   const E = ERR_T[503];
@@ -7906,13 +7912,13 @@ let vpMode = '', vpPend = -1;
 const vpWin = () => { try { const w = document.querySelector('.vp-if')?.contentWindow; return w && typeof w.dnGo === 'function' ? w : null; } catch (e) { return null; } };
 function vpFit() {
   const v = document.getElementById('vp'), m = VP[vpMode]; if (!v || !m) return;
-  const aw = innerWidth - 48, ah = innerHeight - 48 - 32;   // 바깥 여백 24 · 위 이름표 줄(20 + 간격 12)
+  const aw = innerWidth - 48, ah = innerHeight - 48 - 44;   // 바깥 여백 24 · 위 이름표 줄(32 + 간격 12 — 2026-12-28 [원래 화면으로] 버튼이 들어가 20 → 32)
   const s = Math.min(1, aw / m.w, m.h ? ah / m.h : 1), h = m.h || Math.round(ah / s);
   v.style.setProperty('--vpw', m.w + 'px'); v.style.setProperty('--vph', h + 'px'); v.style.setProperty('--vps', s.toFixed(4));
   v.querySelector('.vp-lb').innerHTML = `<b>${m.n}</b><span class="num">${m.w} × ${h}</span>${s < 1 ? `<span class="num">${Math.round(s * 100)}%</span>` : ''}`;
 }
 addEventListener('resize', vpFit);
-const vpBtns = () => document.querySelectorAll('[data-vpm]').forEach(b => { const on = b.dataset.vpm === vpMode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+const vpBtns = () => { document.querySelectorAll('.dn-vp [data-vpm]').forEach(b => { const on = b.dataset.vpm === vpMode; b.classList.toggle('on', on); if (b.dataset.vpm !== 'off') b.setAttribute('aria-pressed', String(on)); }); document.querySelectorAll('.dn-vp').forEach(g => g.classList.toggle('vp-is', !!vpMode)); };   // 미리보기 중에만 [끄기] 보임
 function vpSet(m, once) {   // once = 주소 ?vpm=로 연 것 = 이번만(저장 안 함)
   if (INAPP || VPF) return;
   if (!VP[m] || m === vpMode) {   // 끔 → 틀 안에서 보던 화면을 원래 창에서 그대로
@@ -7928,8 +7934,8 @@ function vpSet(m, once) {   // once = 주소 ?vpm=로 연 것 = 이번만(저장
   if (!once) try { localStorage.setItem('hu-v5-vp2', m); } catch (e) {}
   if (!was) {   // 켬 → 지금 화면(네비 항목이면 그 상태까지)을 틀 안에서 다시 엶. 폭만 바꿀 때는 틀 크기만 바꿈(틀 안 화면 · 상태 그대로)
     const v = document.createElement('div'); v.id = 'vp'; v.className = 'vp';
-    v.innerHTML = `<div class="vp-lb" aria-live="polite"></div><div class="vp-bx"><div class="vp-fr"><iframe class="vp-if" title="해상도 미리보기" src="index.html?vp=1${dnCur >= 0 ? '&dn=' + DN_ID[dnCur] : ''}${location.hash}"></iframe></div></div>`;
-    document.body.appendChild(v); document.body.classList.add('vp-on');
+    v.innerHTML = `<div class="vp-top"><div class="vp-lb" aria-live="polite"></div><button type="button" class="vp-x" data-vpm="off">${ic('<path d="M18 6 6 18M6 6l12 12"/>', 16)}원래 화면으로</button></div><div class="vp-bx"><div class="vp-fr"><iframe class="vp-if" title="해상도 미리보기" src="index.html?vp=1${dnCur >= 0 ? '&dn=' + DN_ID[dnCur] : ''}${location.hash}"></iframe></div></div>`;
+    document.body.appendChild(v); document.body.classList.add('vp-on'); v.querySelector('.vp-x').onclick = () => vpSet('off');   // 2026-12-28(사용자 지정 「모바일 뷰에 들어가면 다시 PC로 볼 방법이 없음」): 미리보기 위 이름표 옆 [원래 화면으로] — 늘 보임
     dnClean(); view.innerHTML = ''; mountGalaxy(false);   // 바깥 화면은 비움(가려진 채 창 · 이벤트 팝업이 ←/→를 먹거나 갤럭시가 돌지 않게) — 끄면 다시 그림
     v.querySelector('.vp-if').addEventListener('load', () => { const w = vpWin(); if (w && vpPend >= 0) { w.dnGo(vpPend); vpPend = -1; } dnSync(); });
   }
@@ -7997,7 +8003,7 @@ if (VPF) {
   const dn = document.createElement('div'); dn.id = 'dn'; dn.className = 'dn'; dn.setAttribute('role', 'navigation'); dn.setAttribute('aria-label', '바로 가기');
   dn.innerHTML = `<div class="dn-h"><button type="button" class="dn-ar" data-dnstep="-1" aria-label="이전 화면">${I.left}</button><button type="button" class="dn-ar" data-dnstep="1" aria-label="다음 화면">${I.right}</button><span class="dn-n" aria-live="polite"></span>
     <div class="dn-g" role="tablist" aria-label="화면 묶음">${DN.map(([g], i) => `<button type="button" role="tab" data-dng="${i}">${g}</button>`).join('')}</div>
-    <div class="dn-vp" role="group" aria-label="해상도 미리보기">${Object.entries(VP).map(([k, v]) => `<button type="button" data-vpm="${k}" aria-pressed="false" title="${v.n} ${v.w}${v.h ? ' × ' + v.h : ''} — 다시 누르면 원래 창" aria-label="${v.n} ${v.w} 폭으로 보기">${v.n}</button>`).join('')}</div>
+    <div class="dn-vp" role="group" aria-label="해상도 미리보기">${Object.entries(VP).map(([k, v]) => `<button type="button" data-vpm="${k}" aria-pressed="false" title="${v.n} ${v.w}${v.h ? ' × ' + v.h : ''} — 다시 누르면 원래 창" aria-label="${v.n} ${v.w} 폭으로 보기">${v.n}</button>`).join('')}<button type="button" class="vp-off" data-vpm="off" title="미리보기 끄고 원래 창으로" aria-label="해상도 미리보기 끄기">${ic('<path d="M18 6 6 18M6 6l12 12"/>', 16)}</button></div>
     <div class="tool-ac" role="group" aria-label="사이트 톤 바꾸기"><button data-accent="base" title="기본" aria-label="기본 톤"></button><button data-accent="red" title="레드" aria-label="레드 톤"></button><button data-accent="blue" title="블루" aria-label="블루 톤"></button><button data-accent="violet" title="보라" aria-label="보라 톤"></button></div><button type="button" class="dn-thm" data-dnthm aria-label="다크 모드로 보기" title="라이트 ↔ 다크"></button>
     <button type="button" class="dn-x" data-dnx aria-label="바로 가기 닫기">${I.x}</button></div>
     <div class="dn-l" role="group" aria-label="화면"></div>`;
