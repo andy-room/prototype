@@ -3599,6 +3599,7 @@ a.pf-cr.none:hover{color:var(--ink)}
 .lvq-done{text-align:center}
 .lvq-done .mbq-act{justify-content:center}
 .lvq-ic{display:grid;place-items:center;width:56px;height:56px;margin:0 auto var(--spacing-10);border-radius:50%;background:var(--fill);color:var(--ink)}
+.lvq-ic svg,.err-ic svg{width:24px;height:24px}   /* 2026-12-28(사용자 지정 「모바일에서 아이콘이 너무 작음」): 공통 .ic(20)가 ic(…, 24)를 덮어 20으로 그려지던 것 — Figma hu/empty-state · .nores-ic · .cs-ic처럼 24 */
 /* 비밀번호 변경(사용자 지정 2026-12-04): 기본 정보 아이디 줄 오른쪽 [비밀번호 변경] → 따로 페이지 #profile/pw(.mbq 틀 · 로그인 칸 양식) */
 .pf-tile.pf-id{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-auto-rows:auto;align-content:center;align-items:center;column-gap:var(--spacing-6);row-gap:var(--spacing-2);padding-right:var(--spacing-6)}
 .pf-id>.pf-l,.pf-id>.pf-val,.pf-id>.pf-nopw{grid-column:1}
