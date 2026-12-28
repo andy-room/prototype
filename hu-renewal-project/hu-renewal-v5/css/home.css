@@ -6202,10 +6202,11 @@ a.st-lk:focus-visible{outline:var(--border-2) solid var(--ink-bg);outline-offset
 /* 2026-12-08 앱 화면 = 폰 틀(사용자 지정 「앱은 앱처럼, 웹은 웹처럼」) — 앱 상태(설정(앱) · 보안설정(앱) · 거기서 들어가는 회원정보 · 비밀번호 변경)
    바깥(body.app-host) = 웹 위쪽 바 · 왼쪽 메뉴 · 푸터 없이 회색 바탕 가운데 폰 틀(화면 375 × 812, 테두리 12, 창이 작으면 --ahs 비율로 줄임), 모바일은 틀 없이 화면 전체
    틀 안(body.inapp, iframe ?inapp=1) = 같은 화면을 375 폭으로 — 웹 위쪽 바 · 왼쪽 메뉴 · 푸터 · 바로 가기 없음 */
-body.inapp .top,body.inapp .lnb,body.inapp .dash,body.inapp .ft,body.inapp .dn-tab{display:none}
+body.inapp .top,body.inapp .lnb,body.inapp .dash,body.inapp:not(.ah-web) .ft,body.inapp .dn-tab{display:none}   /* 2026-12-28: 앱 안 홈(ah-web)은 전체 푸터 그대로(앱 버전 줄) */
 body.inapp,body.inapp .main{background:var(--bg-surface)}
 body.inapp .app{display:block;height:auto}
-body.inapp .main{padding:var(--spacing-8) var(--spacing-8) var(--spacing-20)}   /* 모바일 본문 여백(16)과 같게, 아래 메뉴 자리는 없음 */
+body.inapp:not(.ah-web) .main{padding:var(--spacing-8) var(--spacing-8) var(--spacing-20)}   /* 모바일 본문 여백(16)과 같게, 아래 메뉴 자리는 없음 — 앱 안 홈(ah-web)은 웹 홈 여백 그대로(바텀 메뉴 자리 포함) */
+@media (min-width:768px){ body.inapp:not(.ah-web) .main{padding:var(--spacing-16) var(--spacing-16) var(--spacing-20)} }   /* 2026-12-28 패드 틀(768 폭) = 웹 태블릿 본문 여백(32) */
 body.inapp.bare .main{padding:0}   /* 2026-12-21: 앱 안 로그인 · 패스키 등록 화면 = 모바일 웹 로그인처럼 여백 없이(위 여백이 붙어 화면이 56 넘쳐 스크롤되던 것) */
 body.app-host .top,body.app-host .lnb,body.app-host .dash,body.app-host .ft{display:none}
 .ah{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;background:var(--bg-faint)}
@@ -6216,11 +6217,24 @@ body.app-host .top,body.app-host .lnb,body.app-host .dash,body.app-host .ft{disp
 .ah-bt{display:flex;width:26px;height:13px;padding:var(--spacing-1);border:var(--border-1) solid currentColor;border-radius:var(--radius-xs);opacity:.9}
 .ah-bt>i{flex:1;border-radius:var(--spacing-1);background:currentColor}
 .ah-if{display:block;flex:1;width:100%;min-height:0;border:0;background:var(--bg-surface)}
-@media (max-width:767px){
+/* 2026-12-28 패드 틀(사용자 지정 「앱 설정 화면은 패드에서도」) — 화면 크기 = 변수(폰 375 × 812 · 패드 768 × 1024), 틀 위 가운데 [폰] [패드](PC만) */
+.ah{--ahw:375px;--ahh:812px}
+.ah.pad{--ahw:768px;--ahh:1024px}
+.ah-ph{width:calc(var(--ahw) + var(--spacing-6) * 2);height:calc(var(--ahh) + var(--spacing-6) * 2)}
+.ah.pad .ah-ph{border-radius:calc(var(--radius-2xl) + var(--spacing-6))}
+.ah.pad .ah-sc{border-radius:var(--radius-2xl)}
+.ah.pad .ah-sb{height:32px;padding:0 var(--spacing-12);font-size:var(--text-14)}
+.ah-dev{position:absolute;top:var(--spacing-8);left:50%;z-index:1;display:flex;padding:var(--spacing-1);border-radius:var(--radius-full);background:var(--bg-surface);box-shadow:0 0 0 var(--border-1) var(--line-outline);transform:translateX(-50%)}
+.ah-dev button{height:32px;padding:0 var(--spacing-8);border-radius:var(--radius-full);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-60);letter-spacing:var(--tracking-tight);cursor:pointer}
+.ah-dev button:hover{color:var(--ink)}
+.ah-dev [aria-checked="true"]{background:var(--ink-bg);color:var(--on-ink)}
+.ah-dev [aria-checked="true"]:hover{color:var(--on-ink)}
+/* 틀 없이 화면 전체 — ~767 = 폰, 768~1023 = 패드(2026-12-28: 전에는 767까지만, 태블릿 창에서도 폰 틀을 줄여 보였음) */
+@media (max-width:1023px){
   .ah{background:var(--bg-surface)}
   .ah-ph{width:100%;height:100%;padding:0;border-radius:0;background:none;box-shadow:none;transform:none}
-  .ah-sc{border-radius:0}
-  .ah-sb{display:none}
+  .ah-sc,.ah.pad .ah-sc{border-radius:0}
+  .ah-sb,.ah-dev{display:none}
 }
 /* 2026-12-16(사용자 지정 — 앱 결제 · 패스키, 결제화면 §6 플랫폼 분기): AOS 폰 틀 = 상태 표시줄 가운데 카메라 구멍(iOS는 그대로) */
 .ah-sb{position:relative}
@@ -7306,7 +7320,7 @@ body.cnfs-on{overflow:hidden}
   body:not(.m-search) .top>:not(.tcat):not(.tcat-f){display:none!important}
   body.m-search .top{position:fixed;left:0;right:0;top:0;border-bottom:0;transform:none}
   .mlogo{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-4);height:56px;box-sizing:border-box}
-  body.no-mlogo .mlogo,body.bare .mlogo,body.inapp .mlogo{display:none}
+  body.no-mlogo .mlogo,body.bare .mlogo,body.inapp:not(.ah-web) .mlogo{display:none}
   .mlogo .tplus-b{height:40px;margin-right:calc(-1 * var(--spacing-4));font-size:var(--fs-m);color:var(--ink)}
   .mlogo .tplus-pop{width:min(320px,calc(100vw - 2 * var(--spacing-8)))}
   .ft-nav>a.ft-bz{display:inline-flex;align-items:center;gap:var(--spacing-2)}
@@ -8378,3 +8392,79 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 .totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s,bottom .2s}
 [data-theme='dark'] .totop{background:rgba(27,28,30,.78);box-shadow:0 0 0 var(--border-1) rgba(255,255,255,.08),var(--shadow-md)}   /* 재질 = 옆의 요약 바(.dt-sb)와 같게 */
 @media (prefers-reduced-motion:reduce){ .totop,.totop.on{transition:none} }
+
+/* 2026-12-28(앱설정 §2 홈 푸터(앱) — 사용자 지정 「푸터 앱 버전 줄 v5에 넣어줘」): 앱 안 홈 전체 푸터 맨 아래 줄 — 앱 버전(회사 정보 색) · 새 버전 + [업데이트] | 오픈소스 라이선스(메뉴 색)
+   모바일에서 새 버전이 있으면 오픈소스 라이선스는 다음 줄(구분선 없이) */
+.ft-app{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-4) var(--spacing-6);margin-top:var(--spacing-10);color:var(--typography-black-45)}
+.ft-app-n{display:inline-flex;align-items:center;gap:var(--spacing-4);color:var(--typography-black-80);font-weight:var(--font-medium)}
+.ft-app .ft-app-up{height:32px;padding:0 var(--spacing-6);border-radius:var(--radius-sm);font-size:var(--fs-s);color:var(--ink)}
+.ft-oss{display:inline-flex;align-items:center;color:var(--typography-black-80);font-weight:var(--font-medium)}
+.ft-oss::before{content:"";flex:none;width:1px;height:12px;margin-right:var(--spacing-6);background:var(--line-outline)}
+.ft-oss:hover{color:var(--ink)}
+@media (max-width:767px){ .ft-app.new .ft-oss{flex-basis:100%} .ft-app.new .ft-oss::before{display:none} }
+/* 2026-12-28 오픈소스 라이선스(#oss · 앱이 그리는 화면) — 목록 = 이름 · 라이선스 + ›, 전문 = 원문 그대로 */
+.oss-d{margin-top:var(--spacing-2);font-size:var(--fs-m);line-height:var(--lh-body);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
+.oss-l{margin-top:var(--spacing-10);list-style:none;padding:0}
+.oss-l li+li{border-top:var(--border-1) solid var(--line)}
+.oss-l a{display:flex;align-items:center;gap:var(--spacing-6);padding:var(--spacing-8) 0;color:var(--icon-solid)}
+.oss-l a>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--spacing-1)}
+.oss-l b{font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);letter-spacing:var(--tracking-tight)}
+.oss-l small{font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
+.oss-l .ic{flex:none;width:20px;height:20px}
+.oss-tx{margin-top:var(--spacing-12);display:flex;flex-direction:column;gap:var(--spacing-8);font-size:var(--fs-s);line-height:var(--lh-body);color:var(--typography-black-80);word-break:break-word}
+/* 2026-12-28 OS 알림 권한 창(흉내 — 시스템 글꼴 · OS 색): iOS 가운데 알림 창 / AOS 13~ 권한 대화상자 */
+.os-ov.os-alert{align-items:center;padding:24px}
+.os-al{width:270px;overflow:hidden;animation:fltIn .24s cubic-bezier(.22,.9,.25,1)}
+.os-ios .os-al{border-radius:14px;background:rgba(242,242,247,.96);color:#000;text-align:center;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.os-ios .os-al-b{padding:19px 16px 18px}
+.os-ios .os-al-b b{display:block;font-size:17px;font-weight:600;line-height:1.3;word-break:keep-all}
+.os-ios .os-al-b p{margin-top:4px;font-size:13px;line-height:1.35;word-break:keep-all}
+.os-ios .os-al-f{display:grid;grid-template-columns:1fr 1fr;border-top:.5px solid rgba(60,60,67,.36)}
+.os-ios .os-al-f button{height:44px;font:inherit;font-size:17px;color:#007AFF;cursor:pointer}
+.os-ios .os-al-f button+button{border-left:.5px solid rgba(60,60,67,.36);font-weight:600}
+.os-aos .os-al{display:flex;flex-direction:column;align-items:center;width:312px;padding:24px;border-radius:28px;background:#fff;color:#1F1F1F;text-align:center}
+.os-al-ic{display:flex;color:#0B57D0}
+.os-aos .os-al b{margin:16px 0 24px;font-size:20px;font-weight:400;line-height:1.4;word-break:keep-all}
+.os-aos .os-al-f{display:flex;flex-direction:column;gap:2px;width:100%}
+.os-aos .os-al-f button{height:56px;border-radius:4px;background:#E9EEF6;font:inherit;font-size:14px;font-weight:500;color:#0B57D0;cursor:pointer}
+.os-aos .os-al-f button:first-child{border-radius:20px 20px 4px 4px}
+.os-aos .os-al-f button:last-child{border-radius:4px 4px 20px 20px}
+/* 2026-12-28(앱 셸 명세 §3 — 사용자 지정 「Figma 디자인은 빼고 정책서 기준으로 v5에」): 앱이 그리는 화면(#ash, 앱 틀 안 화면 전체를 덮음 — 위쪽 바 · 바텀 메뉴 · 푸터 없음)
+   스플래시 = 흰 바탕 가운데 빨간 HU 심볼 112(다크 모드 = 앱 2차라 늘 흰 바탕) · 강제 업데이트 · 설치할 수 없는 기기 · 인터넷 끊김 = 탈퇴 완료와 같은 가운데 정렬(아이콘 원 56 · 제목 · 설명 · 버튼), 최대 폭 400 */
+.ash-sp{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#fff}
+.ash-sp svg{width:112px;height:auto;display:block;animation:ash-in 1s cubic-bezier(.4,0,.2,1) .2s both}   /* 2026-12-28(사용자 지정 「스플래시 HU 로고는 서서히 등장」): 투명 → 선명(opacity 0 → 1), 0.2초 뒤 1초 동안 cubic-bezier(.4,0,.2,1), 크기 · 위치는 그대로 · 동작 줄이기 설정이면 바로 보임 */
+@keyframes ash-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){ .ash-sp svg{animation:none} }
+.ash{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:var(--spacing-12) var(--spacing-8);overflow-y:auto;background:var(--bg-surface);text-align:center}
+.ash-in{width:100%;max-width:400px}
+.ash h1{font-size:var(--fs-xl);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--trk-xl);color:var(--ink);word-break:keep-all}
+.ash-d{margin-top:var(--spacing-4);font-size:var(--fs-m);line-height:var(--lh-body);color:var(--typography-black-60);letter-spacing:var(--tracking-tight);word-break:keep-all}
+.ash-note{display:flex;flex-direction:column;gap:var(--spacing-3);margin:var(--spacing-8) 0 0;padding:var(--spacing-8);list-style:none;border-radius:var(--radius-md);background:var(--bg-faint);text-align:left}   /* 강제 릴리즈 고객용 릴리즈 노트(3줄 · 한 줄 40자까지) */
+.ash-note li{position:relative;padding-left:var(--spacing-6);font-size:var(--fs-s);line-height:var(--lh-body);color:var(--typography-black-80);letter-spacing:var(--tracking-tight);word-break:keep-all}
+.ash-note li::before{content:"";position:absolute;left:var(--spacing-1);top:.72em;width:4px;height:4px;border-radius:50%;background:currentColor}
+.ash-act{margin-top:var(--spacing-16)}
+/* 앱 회원정보 사진 바꾸기 = 촬영 · 앨범에서 선택(앱 셸 §4 카메라 — 확인 창 .rs-nf 안 줄 두 개) */
+.pfp-l{display:flex;flex-direction:column;margin:var(--spacing-6) var(--spacing-8) 0}
+.pfp-l button{display:flex;align-items:center;gap:var(--spacing-6);height:52px;padding:0 var(--spacing-4);border-radius:var(--radius-sm);font-size:var(--fs-m);color:var(--ink);letter-spacing:var(--tracking-tight);text-align:left}
+.pfp-l button .ic{flex:none;color:var(--icon-solid)}
+.pfp-l button:hover{background:var(--bg-faint)}
+.flt.pfp .flt-f{grid-template-columns:1fr}   /* 버튼 하나(취소) = 꽉 차게 */
+/* 2026-12-28(사용자 지정 「오류 페이지 디자인 — 화면 전체 오류는 유아이볼 참고, 화면 틀 안 오류는 V5」 — 정책서 「(완) 에러페이지」 v18 · Jira HU-19)
+   화면 전체 오류(#err) = 단독 화면(body.bare — 위쪽 · 왼쪽 · 바텀 메뉴 · 푸터 없음): 맨 위 가운데 HU 로고(PC 전체 로고 · ~1023 심볼) + 가운데 아이콘 원 80(HDS 40, 회색 — 사고처럼 보이지 않게) · 제목 · 설명 · 버튼(최대 폭 400)
+   참고 = 유아이볼 Npay 증권 오류 페이지(로고만 남긴 단독 화면 · 가운데 정렬). 버튼 = 주요(꽉 찬 검정) 위 · 보조(테두리) 아래 한 줄 나란히 · 503 = 대표번호 줄 */
+.err-pg{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:var(--bg-surface)}
+.err-h{display:flex;flex:none;align-items:center;justify-content:center;height:72px}
+.err-b{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:448px;margin:0 auto;padding:var(--spacing-12) var(--spacing-12) calc(72px + var(--spacing-12));text-align:center}
+.err-ic{display:grid;place-items:center;width:80px;height:80px;margin-bottom:var(--spacing-12);border-radius:50%;background:var(--fill);color:var(--icon-solid)}
+.err-b h1,.err-in h1{font-size:var(--fs-xl);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--trk-xl);color:var(--ink);word-break:keep-all}
+.err-d{margin-top:var(--spacing-4);font-size:var(--fs-m);line-height:var(--lh-body);color:var(--typography-black-60);letter-spacing:var(--tracking-tight);word-break:keep-all}
+.err-act,.err-in-act{display:flex;flex-direction:column;gap:var(--spacing-4);width:100%;margin-top:var(--spacing-16)}
+.err-act .btn,.err-in-act .btn{width:100%;height:52px;border-radius:var(--radius-md)}
+.err-act-s,.err-in-act-s{display:flex;gap:var(--spacing-4)}
+.err-act-s .btn,.err-in-act-s .btn{flex:1;min-width:0;padding:0 var(--spacing-4)}
+.err-tel{margin-top:var(--spacing-8);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
+.err-tel a{margin-left:var(--spacing-2);font-weight:var(--font-bold);color:var(--ink)}
+@media (max-width:767px){ .err-h{height:56px} .err-b{padding:var(--spacing-8) var(--spacing-8) calc(56px + var(--spacing-8))} .err-ic{width:72px;height:72px;margin-bottom:var(--spacing-10)} .err-ic .ic{width:32px;height:32px} }
+/* 화면 틀 안 오류(§7 화면 데이터 전체 실패) = 메뉴 · 푸터 그대로, 본문만 한 장 — V5 완료 화면과 같은 결(아이콘 원 56 · 24) */
+.err-in{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:min(72vh,640px);max-width:400px;margin:0 auto;padding:var(--spacing-16) var(--spacing-8);text-align:center}
+.err-in .lvq-ic{margin-bottom:var(--spacing-10)}

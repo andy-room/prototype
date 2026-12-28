@@ -1233,7 +1233,7 @@ const ntLbl = () => { const k = S.auth ? unread() : 0; return k ? `알림 — �
    검색 = 위쪽 바 전체가 검색 칸 + 화면 전체(전에 위쪽 바 돋보기가 열던 m-search 그대로). 위쪽 바 햄버거 · 돋보기 · 글로벌 메뉴는 쓰지 않음.
    바텀 메뉴를 숨기는 화면(자기 아래 고정 버튼 · 결제 같은 한 줄기 흐름) = bnOff */
 const BN_K = ['home', 'galaxy', 'contents', 'me'];
-const bnOff = (p, a) => document.body.classList.contains('bare') || INAPP || ['c', 'order', 'bye'].includes(p) || (p === 'purchases' && /^refund\//.test(a || '')) || (p === 'profile' && (a === 'leave' || a === 'quit')) || (p === 'mycourses' && !!a);
+const bnOff = (p, a) => document.body.classList.contains('bare') || (INAPP && !AH_WEB.includes(p)) || ['c', 'order', 'bye'].includes(p) || (p === 'purchases' && /^refund\//.test(a || '')) || (p === 'profile' && (a === 'leave' || a === 'quit')) || (p === 'mycourses' && !!a);
 let bnIdx = -1;
 function bnavHTML() {
   const au = S.auth, n = au ? unread() : 0;
@@ -1366,7 +1366,11 @@ const INAPP = new URLSearchParams(location.search).has('inapp') && window.parent
 if (INAPP) document.body.classList.add('inapp');
 /* 2026-12-16(사용자 지정 — 앱 결제 · 패스키): 폰 틀 안 화면 = 설정 · 회원정보 + 콘텐츠 상세(크게 보기 #c) + 주문서 · 결제 완료(#order — 같은 날 「페이지로 바꾸기」, 전에는 확인 바텀시트) + 로그인(패스키로 로그인).
    S.os = 'ios' | 'aos' — 스토어 결제 시트 · 패스키 OS 창 · 폰 틀 상태 표시줄이 갈림(틀 안에는 ?os=로 넘김) */
-const APP_PG = ['settings', 'profile', 'c', 'order', 'login', 'pkreg'];   // 2026-12-21: + 패스키 등록 화면(로그인 직후)
+const APP_PG = ['settings', 'profile', 'c', 'order', 'login', 'pkreg', 'home', 'guest', 'oss', 'ash', 'mycourses', 'err'];   // 2026-12-21: + 패스키 등록 화면(로그인 직후) · 2026-12-28: + 홈 · 비로그인 홈(앱 셸 — 알림 안내 시트 · 푸터 앱 버전 줄) · 오픈소스 라이선스(#oss, 앱이 그리는 화면)
+/* 2026-12-28(사용자 지정 「알림 시트랑 푸터 앱 버전 줄 v5에 넣어줘」 · 「앱 설정 화면은 패드에서도 있을건데 패드 관련해서도」): 앱 안 홈 = 모바일 · 태블릿 웹 홈 그대로(로고 줄 · 바텀 메뉴 · 전체 푸터) — 틀 안 다른 앱 화면처럼 바텀 메뉴 · 푸터를 끄지 않음(body.ah-web).
+   S.ntAsk = 처음 실행 알림 안내 시트를 띄울 차례(다이렉트 네비), S.appVer = 'new'(새 버전 있음) | 'latest'(최신) — 홈 푸터 앱 버전 줄(앱설정 §2), S.dev = 'phone' | 'pad'(PC에서 보는 앱 틀 — 768~1023 창은 틀 없이 패드) */
+const AH_WEB = ['home', 'guest', 'mycourses'];   // 2026-12-28: + 마이클래스 증명서(앱 파일 저장 권한 — 앱 셸 §4)
+S.ntAsk = false; S.appVer = 'latest'; S.dev = 'phone';
 S.devOff = false; S.app = INAPP; S.os = new URLSearchParams(location.search).get('os') === 'aos' ? 'aos' : 'ios'; S.osSim = ''; S.appDn = null; S.pk = 'not'; S.pkErr = ''; S.pkSim = ''; S.pwFrom = null;   // 2026-12-07: 앱 보안설정(#settings/security) · osSim = 'fail'이면 다음 스토어 · 패스키 창이 실패(다이렉트 네비 흉내)
 const VPF = !INAPP && new URLSearchParams(location.search).has('vp') && window.parent !== window;   // 2026-12-13: 해상도 미리보기 틀 안(?vp=1) — 다이렉트 네비는 바깥 것이 이 화면을 움직임(아래 「해상도 미리보기」)
 if (VPF) document.body.classList.add('vpf');
@@ -1925,7 +1929,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-cvsort]')) { S.cvAsc = !S.cvAsc; S.cvPg = 1; keepY(); document.querySelector('[data-cvsort]')?.focus(); return; }
   const ob = e.target.closest('[data-cvopen]'); if (ob) { cvGo(ob.dataset.cvopen); return; }   // 2026-12-04: 목록에서는 바로 수강확인서 보기로(성명 확인 창은 그 안에서)
   const nb = e.target.closest('[data-cvname]'); if (nb) { cvName(nb.dataset.cvname, nb); return; }
-  if (e.target.closest('[data-cvpdf]')) toast('수강확인서 PDF를 내려받았어요');
+  if (e.target.closest('[data-cvpdf]')) stSave(() => toast('수강확인서 PDF를 내려받았어요'));   // Android 앱 = 처음 저장 때 OS 저장 공간 권한(앱 셸 §4)
 });
 const CR_DEF = ['서비스 기획자'];   // 최초 로그인 마이커리어 — 마이커리어는 늘 한 개(사용자 지정 2026-12-04, 여러 개 담기 · 마이커리어 추가 창 없앰)
 /* ---------- 마이클래스 맨 위 커리어 바(2026-12-19, 사용자 지정) ----------
@@ -2498,6 +2502,7 @@ function renderDash(syncLp = true) {
   const keepY = el.dataset.pv === S.panel ? el.scrollTop : 0; el.dataset.pv = mode !== 'full' ? S.panel : '';   // 같은 패널을 다시 그리면(알림을 누름 등) 스크롤 위치 유지
   const skY = document.querySelector('.crx .crx-sk :is(.msk-l,.scr-l)')?.scrollTop || 0;   // 2026-12-21: 다시 그려도(찜 등) 오른쪽 정보 구역 보던 위치 그대로
   if (S.panel !== 'dash' && mode !== 'full') { el.innerHTML = S.panel === 'noti' ? notiPanel() : setPanel(); bindPanel(el); el.querySelectorAll('[data-dclose]').forEach(b => b.onclick = () => dovSet(false)); el.querySelectorAll('[data-dmode]').forEach(b => b.onclick = () => setDash(b.dataset.dmode)); el.querySelectorAll('[data-logout]').forEach(b => b.onclick = () => { S.auth = false; S.panel = 'dash'; S.nudged = false; S.careers = []; S.fresh = false; S.later = false; S.joined = false; toast('로그아웃했어요'); go('guest'); }); el.scrollTop = keepY; return; }
+  if (mode === 'full' && S.errBody === 'dashboard' && current[0] === 'dashboard') { el.innerHTML = errBodyHTML(); return; }   // 2026-12-28: 마이클래스 데이터 통째로 못 받음(에러페이지 §7) = 이 칸만 503 한 장
   if (mode === 'full' && MCB.on()) {   // 2026-12-22(브랜치 hu-v5-myclass-dash): 마이클래스 = 카드 보드(js/mcboard.js) — S.mcV === 'crx'면 전 두 구역 화면
     el.innerHTML = MCB.html(); MCB.after(); pkOnSync(); el.querySelectorAll('[data-logout]').forEach(b => b.onclick = doLogout); return; }
   if (S.skFor !== crCur()) { S.skFor = crCur(); S.crIn = ''; S.crInH = []; }   // 3차: 커리어를 바꾸면 고른 스킬 · 나의 학습 탭 풀림
@@ -5551,7 +5556,7 @@ let current = ['guest', ''];
    Esc · 바깥 누름 = 닫기, 열리면 [닫기]로 포커스 · 닫으면 원래 자리로 */
 const EVP_KEY = 'hu-v5-evpop', evpDay = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 function evPop(page) {
-  if (!['home', 'guest'].includes(page) || S.evSeen || document.querySelector('.evp-ov')) return;
+  if (INAPP || !['home', 'guest'].includes(page) || S.evSeen || document.querySelector('.evp-ov')) return;   // 2026-12-28: 앱 안 홈(앱 셸)에는 띄우지 않음 — 처음 실행 알림 안내 시트와 겹침
   try { if (localStorage.getItem(EVP_KEY) === evpDay()) return; } catch (e) {}
   S.evSeen = true; setTimeout(() => { if (['home', 'guest'].includes(current[0]) && !document.body.classList.contains('vp-on')) evPopOpen(); }, 400);
 }
@@ -5593,7 +5598,7 @@ function evPopOpen() {
 }
 /* 크게 보기 「패널로 줄이기」 버튼 — 정보 패널에서 크게 보기로 들어온 동안만(107차: 상세 위 줄 오른쪽, 12-07: 아이콘 버튼). 2026-12-14(사용자 지정 「확장패널에서 스크랩을 하면 접는 아이콘 · 기능이 사라짐」): 스크랩처럼 renderAll로 다시 그려도 다시 붙임 */
 function dtShrink() { if (!S.fromPeek || location.hash.slice(1) !== S.fromPeek.key || view.querySelector('[data-shrink]')) return; const shrink = `<button class="btn line sm ic-only" data-shrink title="패널로 줄이기" aria-label="목록 옆 패널로 줄이기">${I.shrink}</button>`, dr = view.querySelector('.dt-top .dt-r'); if (dr) dr.insertAdjacentHTML('afterbegin', shrink); else view.insertAdjacentHTML('afterbegin', `<div class="dt-tools">${shrink}</div>`); }
-function renderAll() { const [page, arg] = current; if (S.setFrom && page !== 'settings') { if (page === 'noti' && S.setFrom.mc) S.mcFrom = 'noti'; S.setFrom = null; }   /* 설정 「‹ 알림」 · 브라우저 뒤로 가기 모두 */ if (S.mcFrom && S.mcFrom !== page) S.mcFrom = null; if (!APP_PG.includes(page)) { S.app = false; S.pwFrom = null; }   /* 앱 보안설정(다이렉트 네비) = 설정 · 회원정보 밖으로 나가면 웹 화면으로 */   /* 마이클래스에서 들어온 회원정보 · 설정 = 다른 화면으로 가면 「‹ 마이클래스」 없앰 */ document.body.classList.toggle('gx-page', gxPg(page)); document.body.dataset.page = page; renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); { const host = !INAPP && S.app && APP_PG.includes(page); document.body.classList.toggle('app-host', host); if (host) appHost(page, arg); else ROUTES[page](arg); }   /* 앱 상태 = 폰 틀 */ mountGalaxy(page === 'home' || page === 'guest' || gxPg(page)); const resumed = page === 'galaxy' && gxResume(); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone && !resumed); gxCold(page === 'galaxy' && !S.auth); gxRzSync(); gxBackBtn(); gxTheme(); ftShow(page); evPop(page); dtShrink(); }   // 72차: 이용 안내가 떠 있는 동안에도 오른쪽 '처음 오셨나요?' 패널
+function renderAll() { const [page, arg] = current; if (S.setFrom && page !== 'settings') { if (page === 'noti' && S.setFrom.mc) S.mcFrom = 'noti'; S.setFrom = null; }   /* 설정 「‹ 알림」 · 브라우저 뒤로 가기 모두 */ if (S.mcFrom && S.mcFrom !== page) S.mcFrom = null; if (!APP_PG.includes(page)) { S.app = false; S.pwFrom = null; }   /* 앱 보안설정(다이렉트 네비) = 설정 · 회원정보 밖으로 나가면 웹 화면으로 */   /* 마이클래스에서 들어온 회원정보 · 설정 = 다른 화면으로 가면 「‹ 마이클래스」 없앰 */ document.body.classList.toggle('gx-page', gxPg(page)); document.body.dataset.page = page; document.body.classList.toggle('ah-web', INAPP && AH_WEB.includes(page)); renderChrome(page); if (!document.body.classList.contains('bare')) renderDash(); const host = !INAPP && S.app && APP_PG.includes(page); { document.body.classList.toggle('app-host', host); if (host) appHost(page, arg); else { ROUTES[page](arg); if (S.errBody && S.errBody === page) { if (page !== 'dashboard') view.innerHTML = errBodyHTML(); } else S.errBody = '';   /* 마이클래스는 #dash 칸(renderDash)에서 */ } }   /* 2026-12-28: 화면 데이터 전체 실패(에러페이지 §7) = 본문만 503 */ if (S.netOff && S.netOff !== page) S.netOff = '';   /* 앱 상태 = 폰 틀 · 앱 안 홈 = 바텀 메뉴 · 푸터 그대로(ah-web) */ mountGalaxy(!host && (page === 'home' || page === 'guest' || gxPg(page))); const resumed = page === 'galaxy' && gxResume(); gxIntro(page === 'galaxy' && !S.auth && !S.gxIntroDone && !resumed); gxCold(page === 'galaxy' && !S.auth); gxRzSync(); gxBackBtn(); gxTheme(); ftShow(page); if (!host) evPop(page); if (INAPP && AH_WEB.includes(page) && S.wvOld) { S.wvOld = false; setTimeout(wvAsk, 500); } if (INAPP && AH_WEB.includes(page) && S.ntAsk) { S.ntAsk = false; setTimeout(ntAsk, 500); } dtShrink(); }   // 72차: 이용 안내가 떠 있는 동안에도 오른쪽 '처음 오셨나요?' 패널
 /* 2026-12-07(사용자 지정 — 추가 제안): 나의 갤럭시(#mygalaxy) — 마이클래스 프로필 사진의 갤럭시 버튼으로 들어옴.
    화면은 기존 갤럭시 화면(#galaxy) 그대로(전체 다크 · 왼쪽 메뉴까지 다크 · 왼쪽 위 도구 · 범례 · 갤럭시 오른쪽 패널 · 패널 너비 손잡이) — 같은 갤럭시 칸(#gx)을 씀.
    데이터만 다름: 가운데 '나' + 내가 가진 스킬 + 학습한 강의(학습 중 · 학습 완료)를 '나'에서 바로 이어 둠(HU_GX.mine).
@@ -5644,7 +5649,7 @@ const FT_SNS = [   // [이름, 주소(없으면 준비 중 안내), HDS sns 기�
 const ftSns = () => `<ul class="ft-sns">${FT_SNS.map(([n, h, d]) => { const g = `<svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">${d}</svg>`;
   return `<li>${h ? `<a href="${h}" target="_blank" rel="noopener noreferrer" aria-label="${n}" title="${n}">${g}</a>` : `<button type="button" data-ftx="${n}" aria-label="${n}" title="${n}">${g}</button>`}</li>`; }).join('')}</ul>`;
 const FT_CERT = ['ISMS 정보보호 관리체계 인증', 'ADL SCORM 2004 인증 학습관리시스템', '인적자원개발 우수기관 인증'];
-const FT_HIDE = ['galaxy', 'mygalaxy', 'login', 'pkreg', 'onboard', 'mycareer', 'pickcareer', 'building'];
+const FT_HIDE = ['galaxy', 'mygalaxy', 'login', 'pkreg', 'onboard', 'mycareer', 'pickcareer', 'building', 'err'];
 const FT_CO = 'https://company.hunet.co.kr/Main';   // 휴넷 회사소개(푸터 로고)
 const ftLink = (href, body, cls = '') => `<a ${cls ? `class="${cls}" ` : ''}href="${href}" target="_blank" rel="noopener noreferrer">${body}</a>`;
 /* 푸터 정책(「(완) 푸터」 §4.1 세 등급): 전체 = 홈(로그인 전 · 후, 1차) · 축약 = 그 밖의 모든 화면(약관 2종 · 회사 정보 · 저작권 한 줄, 넘치면 줄바꿈)
@@ -5661,14 +5666,20 @@ const FT_BIZ = 'https://www.ftc.go.kr/bizCommPop.do?wrkr_no=2148638356';
 const FT_CS = 'https://www.hunet.co.kr/CustomerCenter/Index', FT_TEL = '1588-6559';
 const ftCsLine = () => `<div class="ft-csl"><a class="ft-csl-go" href="#cscenter" title="고객행복센터">고객행복센터</a><a class="ft-csl-tel num" href="tel:${FT_TEL.replace(/-/g, '')}" aria-label="고객행복센터 전화 걸기 ${FT_TEL}">${FT_TEL}</a>${I.right}</div>`;
 const ftMini = () => `<div class="ft-a-grid"><nav class="ft-sep" aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a>${ftLink(FT_BIZ, '사업자정보확인<span aria-hidden="true">↗</span>')}</nav>${ftCsLine()}<small>Ⓒ HUNET Corp.</small>${ftSns()}</div>`;   // 12-16 이어서(사용자 지정): 왼쪽 = 링크 줄 · 그 아래 저작권, 오른쪽 끝 SNS = 링크 줄과 위를 맞춤(모바일은 SNS 맨 윗줄 → 링크 → 저작권)
+/* 2026-12-28(앱설정 §2 홈 푸터(앱) — 사용자 지정 「푸터 앱 버전 줄 v5에 넣어줘」): 앱 안 홈 전체 푸터 맨 아래 줄 = 앱 버전 · (새 버전이 있으면) 새 버전 + [업데이트] | 오픈소스 라이선스.
+   버전 = 1.2.0 형식(빌드 번호 없음), 최신이면 「앱 버전 1.2.0 | 오픈소스 라이선스」만 · 최신 버전을 못 가져오면 안내 · 버튼 없이 같은 모양. 선택 업데이트는 팝업 없이 여기 [업데이트]만(앱 셸 §3).
+   모바일에서 새 버전이 있으면 오픈소스 라이선스가 다음 줄로(구분선 없이). 오픈소스 라이선스 → #oss(앱이 그리는 화면) */
+const APP_VER = { cur: '1.1.0', latest: '1.2.0' };
+const ftApp = () => { const nw = S.appVer === 'new', old = nw || S.appVer === 'oslow';   // oslow = 새 버전이 있어도 기기 OS가 최소 OS보다 낮아 [업데이트] 안 보임(앱 셸 §2 표)
+  return `<div class="ft-app${nw ? ' new' : ''}"><span class="ft-app-v">앱 버전 <span class="num">${old ? APP_VER.cur : APP_VER.latest}</span></span>${nw ? `<span class="ft-app-n">새 버전 <span class="num">${APP_VER.latest}</span><button type="button" class="btn line ft-app-up" data-appupd>업데이트</button></span>` : ''}<a class="ft-oss" href="#oss">오픈소스 라이선스</a></div>`; };
 function ftShow(page) {
   const f = document.getElementById('ft'); if (!f) return;
   const on = !FT_HIDE.includes(page); f.hidden = !on; document.body.classList.toggle('has-ft', on);
   if (!on) return;
-  const mode = FT_FULL.includes(page) ? 'full' : 'mini'; f.classList.toggle('ft-sm', mode === 'mini');
+  const mode = (FT_FULL.includes(page) ? 'full' : 'mini') + (INAPP ? '-' + S.appVer + '-' + S.os : ''); f.classList.toggle('ft-sm', mode.startsWith('mini'));
   if (f.dataset.mode === mode) return;
   f.dataset.mode = mode;
-  if (mode === 'mini') f.innerHTML = ftMini();
+  if (mode.startsWith('mini')) f.innerHTML = ftMini();
   else {
     /* 2026-12-16(사용자 지정 「푸터 일괄 수정」): 전체 푸터 순서 = ① 메뉴(기업교육 · 휴넷 패밀리 · 이용약관 · 개인정보 처리방침, 첫 글자 = 왼쪽 끝) ↔ SNS(오른쪽 끝)
        ② 회사 정보 ↔ 고객행복센터(오른쪽 끝 — 전에 SNS 자리, SNS와 맞바꿈) ③ 저작권(왼쪽) ↔ 인증 3개(오른쪽 끝) — 로고는 같은 날 뺌. 전에는 로고가 맨 위 줄 왼쪽, 인증이 아래 줄 왼쪽 · 저작권이 오른쪽.
@@ -5678,11 +5689,12 @@ function ftShow(page) {
       ${ftSns()}</div>
     <div class="ft-mid"><p class="ft-info"><span>(주)휴넷 대표이사 : 조영탁</span><i></i><span>사업자등록번호 : 214-86-38356</span><i></i><span>통신판매업신고 : 제 2008-서울 구로-0308호${ftLink(FT_BIZ, '사업자정보확인', 'ft-biz')}</span><br><span>(08389) 서울시 구로구 디지털로 26길 5 (구로3동 235-2) 에이스하이엔드타워 1차 8층 (주)휴넷</span><br><span>고객행복센터 : 1588-6559</span><i></i><span>이메일 : ${FT_MAIL}</span><i></i><span>상담 시간 : ${FT_HOURS}<button type="button" data-ftx="찾아오시는 길">찾아오시는 길</button></span></p>
       <a class="ft-cs" href="#cscenter"><span>고객행복센터</span><b>1588-6559</b>${I.right}</a></div>
-    <div class="ft-bot"><div class="ft-brand"><a class="ft-logo" href="${FT_CO}" target="_blank" rel="noopener noreferrer" aria-label="휴넷 회사소개(새 창)" title="휴넷 회사소개(새 창)">${FT_LOGO}</a><small>Ⓒ HUNET Corp.</small></div><ul class="ft-cert">${FT_CERT.map(t => `<li>${ic('<path d="m9 11.4999 2 2 4.5-4.5m4.5 3c0 4.9084-5.354 8.4784-7.302 9.6148-.2214.1292-.3321.1938-.4883.2273-.1213.026-.2981.026-.4194 0-.1562-.0335-.2669-.0981-.4883-.2273C9.354 20.4783 4 16.9083 4 11.9999V7.2175c0-.7995 0-1.1993.1308-1.543a2 2 0 0 1 .5469-.7891c.2758-.243.6501-.3834 1.3987-.6642l5.3618-2.0107c.2079-.078.3118-.1169.4188-.1324a1 1 0 0 1 .286 0c.107.0155.2109.0545.4188.1324l5.3618 2.0107c.7486.2808 1.1229.4211 1.3987.6642.2437.2148.4314.4856.5469.7892C20 6.0182 20 6.418 20 7.2175z"/>', 16)}${t}</li>`).join('')}</ul></div>`;
+    <div class="ft-bot"><div class="ft-brand"><a class="ft-logo" href="${FT_CO}" target="_blank" rel="noopener noreferrer" aria-label="휴넷 회사소개(새 창)" title="휴넷 회사소개(새 창)">${FT_LOGO}</a><small>Ⓒ HUNET Corp.</small></div><ul class="ft-cert">${FT_CERT.map(t => `<li>${ic('<path d="m9 11.4999 2 2 4.5-4.5m4.5 3c0 4.9084-5.354 8.4784-7.302 9.6148-.2214.1292-.3321.1938-.4883.2273-.1213.026-.2981.026-.4194 0-.1562-.0335-.2669-.0981-.4883-.2273C9.354 20.4783 4 16.9083 4 11.9999V7.2175c0-.7995 0-1.1993.1308-1.543a2 2 0 0 1 .5469-.7891c.2758-.243.6501-.3834 1.3987-.6642l5.3618-2.0107c.2079-.078.3118-.1169.4188-.1324a1 1 0 0 1 .286 0c.107.0155.2109.0545.4188.1324l5.3618 2.0107c.7486.2808 1.1229.4211 1.3987.6642.2437.2148.4314.4856.5469.7892C20 6.0182 20 6.418 20 7.2175z"/>', 16)}${t}</li>`).join('')}</ul></div>${INAPP ? ftApp() : ''}`;
   }
   if (!f.dataset.bound) {
     f.dataset.bound = '1';
     f.addEventListener('click', e => {
+      if (e.target.closest('[data-appupd]')) { toast(`${appStore()}의 HU 앱 페이지로 이동해요`); return; }   // 2026-12-28: 앱 버전 줄 [업데이트] = 스토어(프로토타입은 안내만)
       const x = e.target.closest('[data-ftx]'); if (x) { e.preventDefault(); const tm = TM_FT[x.dataset.ftx]; if (tm) go('terms/' + tm); else toast(`${x.dataset.ftx}은 준비 중이에요`); return; }   // 정책 §4.8 주소가 없는 항목 = 준비 중 알림
       const fb = e.target.closest('[data-ftfam]'); if (fb) { const w = fb.parentElement, open = !w.classList.contains('on'); w.classList.toggle('on', open); w.querySelector('.ft-pop').hidden = !open; fb.setAttribute('aria-expanded', open); }
     });
@@ -5727,7 +5739,7 @@ function renderTerms(arg) {
   const fade = () => { nv.classList.toggle('sf-l', nv.scrollLeft > 2); nv.classList.toggle('sf-r', nv.scrollLeft + nv.clientWidth < nv.scrollWidth - 2); };   // 더 넘길 탭이 있는 쪽만 흐리게
   nv.onscroll = fade; new ResizeObserver(fade).observe(nv);
 }
-const ROUTES = { terms: renderTerms, dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, pkreg: renderPkReg, onboard: renderOnboard, mycareer: renderMyCareer, pickcareer: renderPickCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), srskills: a => renderSrSkills(a || '기획'), srcareers: a => renderSrCareers(a || '기획'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile, order: renderOrder, purchases: renderPurchases, settings: renderSettings, bye: renderBye, myskills: renderMySkills, mycourses: renderMyCourses, mybadges: renderMyBadges, skc: renderSkillCourses, mygalaxy: renderMyGalaxy, reviews: a => renderReviews(a), cscenter: a => renderCs(a) };   // 2026-12-21: 고객행복센터(js/cscenter.js)
+const ROUTES = { terms: renderTerms, dashboard: renderDashPage, galaxy: renderGalaxyPage, guest: renderGuest, home: renderHome, login: renderLogin, pkreg: renderPkReg, ash: renderAsh, err: renderErr, onboard: renderOnboard, mycareer: renderMyCareer, pickcareer: renderPickCareer, building: renderBuilding, contents: renderContents, c: renderContent, skills: renderSkills, careers: renderCareers, premium: renderPremium, search: a => renderSearch(a || 'AI'), srskills: a => renderSrSkills(a || '기획'), srcareers: a => renderSrCareers(a || '기획'), myclass: renderMyclass, noti: renderNoti, profile: renderProfile, order: renderOrder, purchases: renderPurchases, settings: renderSettings, oss: renderOss, bye: renderBye, myskills: renderMySkills, mycourses: renderMyCourses, mybadges: renderMyBadges, skc: renderSkillCourses, mygalaxy: renderMyGalaxy, reviews: a => renderReviews(a), cscenter: a => renderCs(a) };   // 2026-12-21: 고객행복센터(js/cscenter.js)
 /* 55차(추가 제안): 회원정보 — 마이 대시보드 '편집'에서 옴(#profile). 위 = 프로필 사진 바꾸기, 아래 = 개인정보(알림 글처럼 가운데 콘텐츠 칸).
    알림 · 보안 같은 설정은 왼쪽 메뉴 '설정'에 이미 있으니 여기서는 안내만. 값은 시안용 예시(저장하면 이 화면 · 대시보드에 반영) */
 I.camera = ic('<path d="M2 8.3772c0-.3503 0-.5255.0146-.673.141-1.423 1.2667-2.5486 2.6896-2.6896C4.8517 5 5.0364 5 5.4056 5c.1423 0 .2134 0 .2738-.0037A2 2 0 0 0 7.414 3.746c.0226-.0561.0437-.1194.0859-.246s.0633-.1899.0859-.246a2 2 0 0 1 1.7347-1.2503C9.381 2 9.4477 2 9.5811 2h4.8378c.1334 0 .2001 0 .2605.0037a2 2 0 0 1 1.7347 1.2503c.0226.0561.0437.1194.0859.246s.0633.1899.0859.246a2 2 0 0 0 1.7347 1.2503C18.381 5 18.4521 5 18.5944 5c.3692 0 .5539 0 .7014.0146 1.4229.141 2.5486 1.2667 2.6896 2.6896.0146.1475.0146.3227.0146.673V16.2c0 1.6802 0 2.5202-.327 3.162a3 3 0 0 1-1.311 1.311C19.7202 21 18.8802 21 17.2 21H6.8c-1.6802 0-2.5202 0-3.162-.327a3 3 0 0 1-1.311-1.311C2 18.7202 2 17.8802 2 16.2z"/><path d="M12 16.5c2.2091 0 4-1.7909 4-4s-1.7909-4-4-4-4 1.7909-4 4 1.7909 4 4 4"/>', 16);
@@ -6493,6 +6505,182 @@ function pkToggle(btn) {
    거절해도 보안설정 › 패스키에서는 언제든 켤 수 있음(처음 등록 = 등록 창). 서버에 이미 패스키가 있는 기기(재설치 등 §4-6 D~F = 등록 대신 인증)는 그리지 않음 */
 S.pkLater = false; S.pkRegErr = ''; S.pkLast = ''; S.pkNext = null;
 const pkAsk = () => S.app && S.pk === 'not' && !S.pkLater;
+/* 2026-12-28(앱 셸 §4-1 — 사용자 지정 「알림 시트 v5에 넣어줘」, Figma HU 파일 「◇ 앱 셸 · 권한」 11): 앱을 처음 실행해 홈이 뜨면 웹이 1번만 띄우는 알림 안내 시트(모바일 = 바텀시트 · 패드 = 가운데 창, 확인 창 .rs-nf).
+   [계속] 하나만(허용 · 거부처럼 보이는 버튼 · 닫기 · 바깥 누름 닫기 없음, 마케팅 언급 없음) → OS 알림 권한 창. 허용 안 함이면 다시 묻지 않고 설정 › 알림설정 「기기 알림이 꺼져 있어요」(S.devOff)가 안내 */
+function ntAsk() {
+  if (document.querySelector('.nt-ask')) return;
+  const o = document.createElement('div'); o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt rs-nf nt-ask" role="dialog" aria-modal="true" aria-labelledby="ntT" aria-describedby="ntD">
+    <div class="rs-nf-b"><h2 id="ntT">학습 알림을 받아 보세요</h2><p id="ntD">이어서 들을 강의와 결제 · 문의 답변 소식을 알려 드려요. 알림설정에서 언제든 바꿀 수 있어요.</p></div>
+    <footer class="flt-f"><button type="button" class="btn ink" data-ntgo>계속</button></footer></div>`;
+  document.body.appendChild(o); document.body.classList.add('flt-lock');
+  o.querySelector('[data-ntgo]').onclick = () => { o.remove(); document.body.classList.remove('flt-lock'); osNtPerm(); };
+  requestAnimationFrame(() => o.querySelector('[data-ntgo]').focus());
+}
+/* OS 알림 권한 창(흉내 — 시스템 글꼴 · OS 문구 그대로): iOS = 가운데 알림 창 [허용 안 함] [허용], AOS(13~) = 종 아이콘 + 세로 버튼 [허용] [허용 안함] */
+function osNtPerm() { osPerm('nt', { onOk: () => { S.devOff = false; }, onNo: () => { S.devOff = true; } }); }
+/* 2026-12-28(앱설정 §2 · 앱 셸 — Figma 「◇ 앱 셸 · 권한」 05 · 06): 오픈소스 라이선스 = 앱이 그리는 화면(#oss 목록 · #oss/<id> 전문). 홈 푸터(앱) 「오픈소스 라이선스」로 들어옴.
+   줄 = 이름 · 라이선스, 누르면 전문(원문 그대로) · 목록 [이전 화면] = 홈. 목록은 빌드 때 자동 생성(Android · iOS 따로) — 여기 이름 · 문구는 예시. 웹에서는 없음(홈으로) */
+const OSS_APACHE = ['Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at', 'http://www.apache.org/licenses/LICENSE-2.0', 'Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.'];
+const OSS_MIT = ['Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:', 'The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.', 'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.'];
+const OSS_BSD = ['Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:', '1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.', '2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.', 'THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.'];
+const OSS = {
+  aos: [['androidx-core', 'AndroidX Core', 'Apache License 2.0', 'Copyright 2018 The Android Open Source Project'], ['androidx-webkit', 'AndroidX WebKit', 'Apache License 2.0', 'Copyright 2018 The Android Open Source Project'], ['firebase-messaging', 'Firebase Cloud Messaging', 'Apache License 2.0', 'Copyright 2020 Google LLC'], ['kotlinx-coroutines', 'Kotlin Coroutines', 'Apache License 2.0', 'Copyright 2016-2024 JetBrains s.r.o. and contributors'], ['okhttp', 'OkHttp', 'Apache License 2.0', 'Copyright 2019 Square, Inc.'], ['glide', 'Glide', 'BSD 2-Clause · MIT · Apache License 2.0', 'Copyright 2014 Google, Inc. All rights reserved.'], ['lottie-android', 'Lottie for Android', 'Apache License 2.0', 'Copyright 2018 Airbnb, Inc.']],
+  ios: [['alamofire', 'Alamofire', 'MIT License', 'Copyright (c) 2014-2024 Alamofire Software Foundation'], ['firebase-ios', 'Firebase iOS SDK', 'Apache License 2.0', 'Copyright 2020 Google LLC'], ['kingfisher', 'Kingfisher', 'MIT License', 'Copyright (c) 2019 Wei Wang'], ['lottie-ios', 'Lottie for iOS', 'Apache License 2.0', 'Copyright 2018 Airbnb, Inc.'], ['snapkit', 'SnapKit', 'MIT License', 'Copyright (c) 2011-Present SnapKit Team']] };
+function renderOss(arg) {
+  if (!S.app) return go(S.auth ? 'home' : 'guest');
+  const L = OSS[S.os === 'aos' ? 'aos' : 'ios'], x = arg && L.find(r => r[0] === arg);
+  if (x) { view.innerHTML = `<article class="msg oss"><a class="msg-back" href="#oss">${I.left}<span>이전 화면</span></a><h1>${esc(x[1])}</h1><p class="oss-d">${x[2]}</p>
+    <div class="oss-tx"><p>${esc(x[3])}</p>${(x[2].startsWith('MIT') ? OSS_MIT : x[2].startsWith('BSD') ? OSS_BSD : OSS_APACHE).map(t => `<p>${esc(t)}</p>`).join('')}</div></article>`; return; }
+  view.innerHTML = `<article class="msg oss"><a class="msg-back" href="#${S.auth ? 'home' : 'guest'}">${I.left}<span>이전 화면</span></a><h1>오픈소스 라이선스</h1><p class="oss-d">HU 앱에 쓰인 오픈소스 소프트웨어예요</p>
+    <ul class="oss-l">${L.map(([id, n, lic]) => `<li><a href="#oss/${id}"><span><b>${esc(n)}</b><small>${lic}</small></span>${I.right}</a></li>`).join('')}</ul></article>`;
+}
+/* 2026-12-28(사용자 지정 「Figma 디자인은 빼고 앱 셸 명세 기준으로 v5에」 — 정책서 「(완)앱 셸 명세」 v28 §2 · §3 · §4): 앱이 그리는 화면(#ash/<종류>, 앱 틀 안에서만 — 웹이면 홈으로).
+   스플래시(§3-1) = 흰 바탕 가운데 빨간 HU 심볼만(문구 · 버튼 없음, 다크 모드는 앱 2차라 늘 흰 바탕) · 연결 · 버전 · 로그인 확인은 이 화면이 떠 있는 동안.
+   강제 업데이트(§3-2) = 닫기 · 뒤로 가기 없음, 설명 = 강제 릴리즈의 고객용 릴리즈 노트(3줄 · 한 줄 40자까지) · 없으면 기본 설명, [업데이트하기] = 스토어 HU 앱 페이지(돌아와도 버전이 그대로면 이 화면).
+   설치할 수 없는 기기(§2 표) = 강제 릴리즈인데 기기 OS가 최소 OS보다 낮을 때 — 버튼 없이 앱 이용 차단. 인터넷 끊김(§3-3) = 웹뷰 자체를 못 띄울 때만, [다시 시도] = 연결 확인부터 다시(여전히 안 되면 이 화면). */
+const HU_SYM = HU_APP.replace('<rect width="180" height="180" fill="#FF0019"/>', '').replace('fill="#fff"', 'fill="#FF0019"').replace('viewBox="0 0 180 180"', 'viewBox="22 51 136 81"');   // 스플래시 = 앱 아이콘 속 HU 글자만 빨갛게(HU_brand 스플래시 기본)
+const ASH_IC = { up: '<path d="m16 12-4-4m0 0-4 4m4-4v8m10-4c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>', alert: '<path d="M12 8v4m0 4h.01M22 12c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>',
+  off: '<path d="m2 2 20 20M8.5 16.43a6 6 0 0 1 7 0M12 20h.01M5.1 12.6a10 10 0 0 1 4.4-2.3m9.4 2.3a10 10 0 0 0-1.8-1.3M2 8.8a15 15 0 0 1 4.1-2.6M22 8.8A15 15 0 0 0 10.5 5.1"/>' };
+const ASH = {
+  force: { ic: 'up', t: '최신 버전으로 업데이트해 주세요', d: '더 안정적인 학습 환경을 준비했어요. 업데이트하고 이어서 학습해 보세요.', b: ['업데이트하기', 'ashup'] },
+  note: { ic: 'up', t: '최신 버전으로 업데이트해 주세요', note: ['스토어 결제 방식을 최신 기준에 맞게 바꿨어요', '결제 · 로그인 보안을 강화했어요', '학습 기록이 더 안정적으로 저장돼요'], b: ['업데이트하기', 'ashup'] },   // 노트 = 예시(강제 릴리즈 = API 호환 · 인증 · 결제 보안 · 스토어 결제 라이브러리)
+  oslow: { ic: 'alert', t: '이 기기에서는 최신 버전을 설치할 수 없어요', d: '기기의 OS를 업데이트해 주세요' },
+  offline: { ic: 'off', t: '인터넷에 연결되지 않았어요', d: '와이파이나 모바일 데이터를 확인한 뒤 다시 시도해 주세요', b: ['다시 시도', 'ashre'] } };
+S.ashGo = null; S.ashNet = ''; S.camPerm = 'ask'; S.stPerm = 'ask'; S.wvOld = false;
+function renderAsh(arg) {
+  if (!S.app) return go(S.auth ? 'home' : 'guest');
+  if (!ASH[arg]) {   // 스플래시 — S.ashGo = 이어서 갈 곳(다이렉트 네비 「앱 실행」 · 인터넷 다시 연결됨): 비로그인 홈 · 홈 · 패스키 인증 창
+    view.innerHTML = `<div class="ash-sp" role="img" aria-label="HU">${HU_SYM}</div>`;
+    const g = S.ashGo; S.ashGo = null;
+    if (g) setTimeout(() => { if (current[0] === 'ash' && !ASH[current[1]]) ashNext(g); }, g === 'pk' ? 1300 : 1800);   // 로고가 다 나타난 뒤(모션 1.2초) 패스키 창 · 다음 화면
+    return;
+  }
+  const A = ASH[arg];
+  view.innerHTML = `<article class="ash" aria-labelledby="ashT"><div class="ash-in"><span class="lvq-ic ash-ic" aria-hidden="true">${ic(ASH_IC[A.ic], 24)}</span><h1 id="ashT">${A.t}</h1>
+    ${A.note ? `<ul class="ash-note" aria-label="업데이트 내용">${A.note.map(t => `<li>${t}</li>`).join('')}</ul>` : `<p class="ash-d">${A.d}</p>`}
+    ${A.b ? `<div class="ash-act"><button type="button" class="btn au-go" data-${A.b[1]}>${A.b[0]}</button></div>` : ''}</div></article>`;
+}
+function ashNext(g) {   // 스플래시 다음(웹뷰 첫 화면이 뜨면 스플래시를 내림)
+  if (g !== 'pk') { if (g === 'guest') S.auth = false; location.replace('#' + g); return; }
+  const fail = () => { toast('패스키로 로그인하지 못했어요'); location.replace('#login'); };   // §2 표: 실패 · 취소 = 토스트 뒤 로그인 화면(이메일 로그인으로 이어서), 따로 대기 화면 · 다시 시도 버튼 없음
+  osPk('login', { onDone: () => { S.auth = true; location.replace('#home'); }, onCancel: fail, onFail: fail });
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-ashup]')) { toast(`${appStore()}의 HU 앱 페이지로 이동해요`); return; }   // 돌아와도 버전이 그대로면 이 화면 그대로
+  const re = e.target.closest('[data-ashre]'); if (!re || re.disabled) return;
+  re.disabled = true; re.setAttribute('aria-busy', 'true'); re.textContent = '연결 확인 중…';
+  setTimeout(() => { if (S.ashNet === 'ok') { S.ashNet = ''; S.ashGo = 'guest'; location.replace('#ash/splash'); return; } re.disabled = false; re.removeAttribute('aria-busy'); re.textContent = '다시 시도'; re.focus(); }, 900);   // 여전히 안 되면 이 화면 유지(문구 없음)
+});
+/* §4 권한 — 알림(처음 실행 웹 안내 → OS 창) · 카메라(프로필 사진 「촬영」을 처음 누를 때 OS 창) · 파일 저장(Android, 「저장」을 처음 누를 때 OS 창).
+   거부한 뒤 카메라 · 저장을 다시 누르면 웹 팝업 「기기 설정에서 ○○를 허용해 주세요」 + [설정으로 이동](이 앱의 기기 설정) · 닫으면 보던 화면 그대로. iOS 저장 = 공유 시트(권한 없음) */
+const OS_PERM = {
+  nt: { ic: '<path d="M9.354 21c.705.622 1.632 1 2.646 1s1.94-.378 2.646-1M18 8A6 6 0 0 0 6 8c0 3.09-.78 5.206-1.65 6.605-.735 1.18-1.102 1.771-1.089 1.936.015.182.054.252.2.36.133.099.732.099 1.928.099h13.222c1.197 0 1.795 0 1.927-.098.147-.11.186-.179.2-.361.014-.165-.353-.755-1.088-1.936C18.78 13.206 18 11.09 18 8"/>',
+    ios: ['‘HU’에서 알림을 보내고자 합니다', '경고, 사운드 및 아이콘 배지가 알림에 포함될 수 있습니다. 설정에서 이를 구성할 수 있습니다.'], aos: 'HU에서 알림을 보내도록 허용하시겠습니까?', ok: ['허용'] },
+  cam: { ic: '<path d="M2 8.3772c0-.3503 0-.5255.0146-.673.141-1.423 1.2667-2.5486 2.6896-2.6896C4.8517 5 5.0364 5 5.4056 5c.1423 0 .2134 0 .2738-.0037A2 2 0 0 0 7.414 3.746c.0226-.0561.0437-.1194.0859-.246s.0633-.1899.0859-.246a2 2 0 0 1 1.7347-1.2503C9.381 2 9.4477 2 9.5811 2h4.8378c.1334 0 .2001 0 .2605.0037a2 2 0 0 1 1.7347 1.2503c.0226.0561.0437.1194.0859.246s.0633.1899.0859.246a2 2 0 0 0 1.7347 1.2503C18.381 5 18.4521 5 18.5944 5c.3692 0 .5539 0 .7014.0146 1.4229.141 2.5486 1.2667 2.6896 2.6896.0146.1475.0146.3227.0146.673V16.2c0 1.6802 0 2.5202-.327 3.162a3 3 0 0 1-1.311 1.311C19.7202 21 18.8802 21 17.2 21H6.8c-1.6802 0-2.5202 0-3.162-.327a3 3 0 0 1-1.311-1.311C2 18.7202 2 17.8802 2 16.2z"/><path d="M12 16.5c2.2091 0 4-1.7909 4-4s-1.7909-4-4-4-4 1.7909-4 4 1.7909 4 4 4"/>',
+    ios: ['‘HU’에서 카메라에 접근하려고 합니다', '프로필 사진을 촬영하는 데 사용해요.'], aos: 'HU에서 사진을 촬영하고 동영상을 녹화하도록 허용하시겠습니까?', ok: ['앱 사용 중에만 허용', '이번만 허용'] },
+  st: { ic: '<path d="M13 7 11.8845 4.7689c-.3211-.6422-.4816-.9633-.7211-1.1979a2 2 0 0 0-.7468-.4618C10.0996 3 9.7406 3 9.0226 3H5.2c-1.1201 0-1.6802 0-2.108.218a2 2 0 0 0-.874.874C2 4.5198 2 5.08 2 6.2V7m0 0h15.2c1.6802 0 2.5202 0 3.162.327a3 3 0 0 1 1.311 1.311C22 9.2798 22 10.1198 22 11.8v4.4c0 1.6802 0 2.5202-.327 3.162a3 3 0 0 1-1.311 1.311C19.7202 21 18.8802 21 17.2 21H6.8c-1.6802 0-2.5202 0-3.162-.327a3 3 0 0 1-1.311-1.311C2 18.7202 2 17.8802 2 16.2z"/>',
+    aos: 'HU에서 기기의 사진, 미디어, 파일에 액세스하도록 허용하시겠습니까?', ok: ['허용'] } };
+function osPerm(k, { onOk, onNo } = {}) {   // OS 권한 창(흉내 — 시스템 글꼴 · OS 문구): iOS = 가운데 알림 창 [허용 안 함] [허용] · AOS(13~) = 아이콘 + 세로 버튼
+  const P = OS_PERM[k], aos = S.os === 'aos' || !P.ios;
+  const inner = aos
+    ? `<div class="os-al" role="alertdialog" aria-modal="true" aria-labelledby="osAlT"><span class="os-al-ic">${ic(P.ic, 24)}</span><b id="osAlT">${P.aos}</b><div class="os-al-f">${P.ok.map(t => `<button type="button" data-osok>${t}</button>`).join('')}<button type="button" data-osno>허용 안함</button></div></div>`
+    : `<div class="os-al" role="alertdialog" aria-modal="true" aria-labelledby="osAlT" aria-describedby="osAlD"><div class="os-al-b"><b id="osAlT">${P.ios[0]}</b><p id="osAlD">${P.ios[1]}</p></div><div class="os-al-f"><button type="button" data-osno>허용 안 함</button><button type="button" data-osok>허용</button></div></div>`;
+  const { o, shut } = osSheet('alert', inner);
+  o.querySelectorAll('[data-osok]').forEach(b => b.onclick = () => { shut(); if (onOk) onOk(); });
+  o.querySelector('[data-osno]').onclick = () => { shut(); if (onNo) onNo(); };
+}
+function permSet(what) {   // 거부한 권한을 다시 쓰려 할 때(웹 팝업) — [설정으로 이동] = 이 앱의 기기 설정 화면
+  if (document.querySelector('.perm-set')) return;
+  const o = document.createElement('div'), opener = document.activeElement; o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt rs-nf perm-set" role="alertdialog" aria-modal="true" aria-labelledby="permT"><div class="rs-nf-b"><h2 id="permT">기기 설정에서 ${what} 허용해 주세요</h2></div>
+    <footer class="flt-f"><button type="button" class="btn line" data-permx>닫기</button><button type="button" class="btn ink" data-permgo>설정으로 이동</button></footer></div>`;
+  const key = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  const close = () => { o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key, true); if (opener && opener.isConnected) opener.focus(); };
+  document.body.appendChild(o); document.body.classList.add('flt-lock'); document.addEventListener('keydown', key, true);
+  o.onclick = e => { if (e.target === o || e.target.closest('[data-permx]')) close(); else if (e.target.closest('[data-permgo]')) { close(); toast('기기 설정의 HU 앱 화면으로 이동해요'); } };
+  requestAnimationFrame(() => o.querySelector('[data-permgo]').focus());
+}
+function camShot() {   // 프로필 사진 「촬영」 — 처음 = OS 카메라 권한 창, 거부한 뒤 = 설정 안내 팝업(촬영만 안 됨)
+  if (S.camPerm === 'no') return permSet('카메라를');
+  const open = () => toast('카메라가 열려요');
+  if (S.camPerm === 'ok') return open();
+  osPerm('cam', { onOk: () => { S.camPerm = 'ok'; open(); }, onNo: () => { S.camPerm = 'no'; } });
+}
+function pfPhoto() {   // 앱 회원정보 사진 바꾸기 = 「촬영」(카메라 권한) · 「앨범에서 선택」(OS 포토 피커, 권한 없음)
+  if (document.querySelector('.pfp')) return;
+  const o = document.createElement('div'), opener = document.activeElement; o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt rs-nf pfp" role="dialog" aria-modal="true" aria-labelledby="pfpT"><div class="rs-nf-b"><h2 id="pfpT">프로필 사진 바꾸기</h2></div>
+    <div class="pfp-l"><button type="button" data-pfshot>${ic(OS_PERM.cam.ic)}<span>촬영</span></button><button type="button" data-pfalb>${ic('<path d="M16.2 21H6.9319c-.6058 0-.9087 0-1.049-.1198a.5.5 0 0 1-.1735-.4199c.0143-.1839.2285-.3981.6569-.8264l8.5038-8.5039c.396-.396.594-.594.8223-.6682a1 1 0 0 1 .618 0c.2283.0742.4263.2722.8223.6682L21 15v1.2M16.2 21c1.6802 0 2.5202 0 3.162-.327a3 3 0 0 0 1.311-1.311C21 18.7202 21 17.8802 21 16.2M16.2 21H7.8c-1.6802 0-2.5202 0-3.162-.327a3 3 0 0 1-1.311-1.311C3 18.7202 3 17.8802 3 16.2V7.8c0-1.6802 0-2.5202.327-3.162a3 3 0 0 1 1.311-1.311C5.2798 3 6.1198 3 7.8 3h8.4c1.6802 0 2.5202 0 3.162.327a3 3 0 0 1 1.311 1.311C21 5.2798 21 6.1198 21 7.8v8.4M10.5 8.5c0 1.1046-.8954 2-2 2s-2-.8954-2-2 .8954-2 2-2 2 .8954 2 2"/>')}<span>앨범에서 선택</span></button></div>
+    <footer class="flt-f"><button type="button" class="btn line" data-pfpx>취소</button></footer></div>`;
+  const key = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  const close = back => { o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key, true); if (back !== false && opener && opener.isConnected) opener.focus(); };
+  document.body.appendChild(o); document.body.classList.add('flt-lock'); document.addEventListener('keydown', key, true);
+  o.onclick = e => { if (e.target === o || e.target.closest('[data-pfpx]')) close(); else if (e.target.closest('[data-pfshot]')) { close(); camShot(); } else if (e.target.closest('[data-pfalb]')) { close(); document.getElementById('pfFile')?.click(); } };
+  requestAnimationFrame(() => o.querySelector('[data-pfshot]').focus());
+}
+function stSave(done) {   // 파일 저장(Android 앱) — 처음 = OS 저장 공간 권한 창, 거부한 뒤 = 설정 안내 팝업(저장만 안 됨) · iOS · 웹 = 바로 저장(iOS는 공유 시트)
+  if (!S.app || S.os !== 'aos' || S.stPerm === 'ok') return done();
+  if (S.stPerm === 'no') return permSet('저장 공간을');
+  osPerm('st', { onOk: () => { S.stPerm = 'ok'; done(); }, onNo: () => { S.stPerm = 'no'; } });
+}
+/* §2 표 — Android 기기 WebView 111 미만(최소 OS는 충족): 앱 이용은 막지 않고 WebView(또는 Chrome) 업데이트 안내. 기준 = 지원 브라우저 · OS 정책 「Android 웹뷰」
+   문구 · 뜨는 때(실행해 첫 화면이 뜬 직후)는 정책서에 없어 맞춘 것 — 기획 확인 필요. [업데이트] = Google Play의 Android System WebView 페이지 */
+function wvAsk() {
+  if (document.querySelector('.wv-ask')) return;
+  const o = document.createElement('div'); o.className = 'flt-ov';
+  o.innerHTML = `<div class="flt rs-nf wv-ask" role="alertdialog" aria-modal="true" aria-labelledby="wvT" aria-describedby="wvD"><div class="rs-nf-b"><h2 id="wvT">화면이 깨져 보일 수 있어요</h2><p id="wvD">이 기기의 Android System WebView 버전이 낮아요. Play 스토어에서 Chrome 또는 Android System WebView를 업데이트해 주세요.</p></div>
+    <footer class="flt-f"><button type="button" class="btn line" data-wvx>닫기</button><button type="button" class="btn ink" data-wvgo>업데이트</button></footer></div>`;
+  const key = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  const close = () => { o.remove(); document.body.classList.remove('flt-lock'); document.removeEventListener('keydown', key, true); };
+  document.body.appendChild(o); document.body.classList.add('flt-lock'); document.addEventListener('keydown', key, true);
+  o.onclick = e => { if (e.target === o || e.target.closest('[data-wvx]')) close(); else if (e.target.closest('[data-wvgo]')) { close(); toast('Google Play의 Android System WebView 페이지로 이동해요'); } };
+  requestAnimationFrame(() => o.querySelector('[data-wvgo]').focus());
+}
+/* 2026-12-28(사용자 지정 「오류 페이지 디자인 잡아줘 — 화면 전체를 바꾸는 오류(404 등)는 유아이볼 참고, 화면 틀 안 오류는 V5 디자인, 다이렉트 네비 별도 메뉴」 — 정책서 「(완) 에러페이지」 v18 · Jira HU-19)
+   화면 전체 오류(§4 · §4.6) = 단독 화면 #err/<403 · 404 · 503 · hidden>(없는 주소도 404): 위쪽 메뉴 · 왼쪽 메뉴 · 바텀 메뉴 · 푸터 없음(body.bare), 맨 위 가운데 HU 로고(홈)만.
+   유아이볼 참고 = Npay 증권 오류 페이지(로고만 남긴 단독 화면 · 가운데 제목 · 설명 · 버튼) — 아이콘은 회색 원(사고처럼 보이지 않게, 빨강 · 경고 노랑 안 씀 · 에러 코드 숫자 안 보임 §2).
+   버튼 = 주요 1개(꽉 찬 검정) + 보조(테두리, 한 줄에 나란히) · 503 = 대표번호 1588-6559 글자로(§6). 문구 = §6 그대로(한 문장이면 마침표 없음 — V5 규칙)
+   화면 틀 안 오류(§7) = V5 디자인: 데이터 통째로 못 받음 = 메뉴 · 푸터 그대로 두고 본문만 503 한 장(S.errBody) · 버튼을 눌렀는데 인터넷 끊김 = 화면 그대로 토스트(S.netOff) */
+const ERR_T = {
+  403: { ic: '<path d="M17 10V8c0-2.7614-2.2386-5-5-5S7 5.2386 7 8v2m5 4.5v2M8.8 21h6.4c1.6802 0 2.5202 0 3.162-.327a3 3 0 0 0 1.311-1.311C20 18.7202 20 17.8802 20 16.2v-1.4c0-1.6802 0-2.5202-.327-3.162a3 3 0 0 0-1.311-1.311C17.7202 10 16.8802 10 15.2 10H8.8c-1.6802 0-2.5202 0-3.162.327a3 3 0 0 0-1.311 1.311C4 12.2798 4 13.1198 4 14.8v1.4c0 1.6802 0 2.5202.327 3.162a3 3 0 0 0 1.311 1.311C6.2798 21 7.1198 21 8.8 21"/>',
+    t: '접근할 수 없는 페이지입니다', d: '접근 권한이 없습니다', p: ['홈으로 이동', 'home'], s: [['고객행복센터', 'cs']] },
+  404: { ic: '<path d="m21 21-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/>',
+    t: '페이지를 찾을 수 없습니다', d: '요청하신 페이지가 없거나 삭제되었습니다', p: ['홈으로 이동', 'home'], s: [['이전 페이지로', 'back']] },
+  503: { ic: '<path d="M12 6v6l4 2m6-2c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>',
+    t: '지금은 이용할 수 없어요', d: '점검 중이거나 일시적인 문제일 수 있어요. 잠시 뒤에 다시 시도해 주세요.', p: ['다시 시도하기', 'retry'], s: [['홈으로 이동', 'home'], ['고객행복센터', 'cs']], tel: true },
+  hidden: { ic: '<path d="M10.7429 5.0923A8.6 8.6 0 0 1 12.0004 5c5.105 0 8.4549 4.5048 9.5803 6.2868.1362.2157.2043.3235.2424.4899.0287.1249.0286.322 0 .4469-.0382.1663-.1067.2749-.2439.492a17.5 17.5 0 0 1-1.3627 1.8649M6.7243 6.715c-2.162 1.4667-3.6298 3.5044-4.3032 4.5703-.1368.2166-.2052.3249-.2434.4912-.0286.1249-.0286.3219 0 .4469.0381.1663.1062.2741.2424.4898C3.5455 14.4952 6.8954 19 12.0004 19c2.0584 0 3.8315-.7324 5.2884-1.7234M3.0004 3l18 18M9.8791 9.8787c-.5429.5429-.8787 1.2929-.8787 2.1213 0 1.6569 1.3432 3 3 3 .8284 0 1.5784-.3358 2.1213-.8787"/>',
+    t: '지금은 볼 수 없는 콘텐츠입니다', d: '관리자가 이 콘텐츠를 숨겼습니다. 구매 내역과 학습 이력은 그대로 남아 있습니다.', p: ['고객행복센터', 'cs'], s: [['홈으로 이동', 'home'], ['이전 페이지로', 'back']] } };   // 숨겨진 콘텐츠 설명 뒷문장은 줄이지 않음(§6)
+S.errBody = ''; S.errOk = false; S.netOff = ''; S.errDone = '';
+const errBtns = (E, cls) => `<div class="${cls}"><button type="button" class="btn ink" data-err="${E.p[1]}">${E.p[0]}</button>${E.s.length ? `<div class="${cls}-s">${E.s.map(([t, a]) => `<button type="button" class="btn line" data-err="${a}">${t}</button>`).join('')}</div>` : ''}</div>
+  ${E.tel ? `<p class="err-tel">고객행복센터 <a href="tel:1588-6559" class="num">1588-6559</a></p>` : ''}`;
+function renderErr(arg) {   // 없는 주소(ROUTES에 없음)도 여기로 = 404
+  const k = ERR_T[arg] ? arg : '404', E = ERR_T[k];
+  view.innerHTML = `<div class="err-pg" data-err-k="${k}"><header class="err-h"><a class="brand" href="#${S.auth ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}${HU_MARK}</a></header>
+    <section class="err-b" aria-labelledby="errT"><span class="err-ic" aria-hidden="true">${ic(E.ic, 40)}</span><h1 id="errT">${E.t}</h1><p class="err-d">${E.d}</p>${errBtns(E, 'err-act')}</section></div>`;
+}
+function errBodyHTML() {   // §7 화면 데이터 전체 실패 — 본문만 한 장(문구 · 버튼 = §6의 503), 위쪽 · 왼쪽 · 바텀 메뉴 · 푸터 그대로
+  const E = ERR_T[503];
+  return `<section class="err-in" aria-labelledby="errInT"><span class="lvq-ic" aria-hidden="true">${ic(E.ic, 24)}</span><h1 id="errInT">${E.t}</h1><p class="err-d">${E.d}</p>${errBtns(E, 'err-in-act')}</section>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-err]'); if (!b || b.disabled) return;
+  const a = b.dataset.err;
+  if (a === 'home') return go(S.auth ? 'home' : 'guest');
+  if (a === 'cs') return go('cscenter');   // 어느 화면에서 왔는지는 1차에서 넘기지 않음(§5)
+  if (a === 'back') { if (history.length > 1) history.back(); else go(S.auth ? 'home' : 'guest'); return; }
+  if (a !== 'retry') return;   // 다시 시도하기 = 새로고침(점검이 끝나도 자동으로 옮기지 않음 §4.7)
+  b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = '다시 시도하는 중…';
+  setTimeout(() => {
+    if (S.errOk) { const t = S.errOk; S.errOk = false; S.errDone = current[0] === 'err' ? 'full' : 'body'; if (current[0] === 'err') return go(typeof t === 'string' ? t : S.auth ? 'home' : 'guest'); S.errBody = ''; renderAll(); return; }   // 다이렉트 네비 「다시 시도 → 열림」 = 보려던 화면(본문 대체는 그 화면 그대로)
+    b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = '다시 시도하기'; b.focus();
+  }, 900);
+});
+document.addEventListener('click', e => {   // §7 버튼을 눌렀는데 인터넷이 끊겨 실패 — 화면은 그대로 두고 토스트(알림 정책서 §8.2 기본 문구)
+  if (!S.netOff || current[0] !== S.netOff) return;
+  const b = e.target.closest('#view button'); if (!b) return;
+  e.preventDefault(); e.stopImmediatePropagation(); toast('연결이 불안정해요. 다시 시도해 주세요.');
+}, true);
 const pkGoOn = () => { const n = S.pkNext; S.pkNext = null; S.pkRegErr = ''; S.pkLast = ''; if (n) n(); else go('home'); };   // 가려던 화면(다이렉트 네비로 바로 열면 홈)
 function renderPkReg() {
   if (!S.app) return go(S.auth ? 'home' : 'guest');   // 웹 = 패스키 없음(1차 앱 전용)
@@ -6602,7 +6790,7 @@ document.addEventListener('click', e => {
   else if ('pfc' in d) { S.pfEdit = null; renderProfile(); }
   else if (d.pfs) { if (!t.disabled) pfSave(d.pfs); }
   else if ('pfpc' in d) pfAddrModal();
-  else if ('pfpic' in d) document.getElementById('pfFile').click();
+  else if ('pfpic' in d) { if (S.app) pfPhoto(); else document.getElementById('pfFile').click(); }   // 앱 = 촬영 · 앨범에서 선택(앱 셸 §4 카메라)
   else if ('pfdef' in d) { AV = AV0; renderChrome(current[0]); renderDash(); renderProfile(); toast('기본 사진으로 바꿨어요'); }
   else if ('pfset' in d) openPanel('set');
   else if ('pfout' in d) { S.lv = lvFresh(); go('profile/leave'); }
@@ -6728,7 +6916,7 @@ function render() {
     if (key && (p === 'skills' ? skillOf(arg) : careerOf(arg))) requestAnimationFrame(() => { if (current[0] === 'galaxy') return gxFocus(key); if (!(PK && PK.key === key && PK.sec.classList.contains('peeking'))) openPeek(pkDock(), key); });
     return;
   }
-  const page = ROUTES[p] ? p : 'guest';
+  const page = ROUTES[p] ? p : p ? 'err' : 'guest';   // 2026-12-28: 없는 주소 = 404 오류 화면(에러페이지 §4.4), 빈 주소만 홈
   if (INAPP && !APP_PG.includes(page)) { try { parent.location.hash = location.hash; } catch (e) {} return; }   // 앱 폰 틀 안: 앱 화면(APP_PG) 밖으로 가면 틀을 닫고 바깥(웹)에서 그 화면
   mnavClose();   // 2026-12-07: 전체 메뉴에서 화면을 고르면 메뉴는 닫힘
   closeFinder();   // 2026-12-07: 모바일 찾기 화면은 화면이 바뀌면 닫힘(아래 메뉴 「찾기」는 콘텐츠 목록을 그린 뒤 다시 엶)
@@ -6744,7 +6932,7 @@ function render() {
   if (page === 'guest' || page === 'login') S.auth = false;
   if ((wasAuth && !S.auth) || (page === 'galaxy' && !S.auth && current[0] !== 'galaxy' && !S.gxFocus)) { S.gxIntroDone = false; S.gxGoal = null; try { localStorage.removeItem(GX_LAST_K); } catch (e) {} }   // 110차: 로그아웃하거나 로그인 전 상태로 갤럭시 화면에 들어오면 늘 이용 안내(온보딩)부터('갤럭시에서 보기'로 온 경우만 빼고)
   if (['home', 'myclass', 'dashboard', 'myskills', 'mycourses', 'mybadges', 'skc', 'mygalaxy', 'profile', 'settings', 'noti'].includes(page) && S.auth && !S.careers.length && !S.later) S.careers = [...CR_DEF];   // 최초 로그인 = 마이커리어(서비스 기획자) — 마이커리어는 늘 한 개(사용자 지정 2026-12-04)
-  document.body.classList.toggle('bare', ['login', 'pkreg', 'onboard', 'mycareer', 'pickcareer', 'building'].includes(page));
+  document.body.classList.toggle('bare', ['login', 'pkreg', 'onboard', 'mycareer', 'pickcareer', 'building', 'err'].includes(page));   // err = 오류 화면(메뉴 · 푸터 없음)
   if (S.dash === 'full' && current[0] && (current[0] !== page || current[1] !== arg)) S.dash = 'open';   // 다른 화면으로 가면 크게 보기는 풀린다
   if (page !== 'search' && page !== 'srskills' && page !== 'srcareers') S.srRet = null;
   if (page !== 'dashboard') { S.rdMany = false; S.mcV = ''; }   // 마이클래스는 들어올 때 늘 카드 보드
@@ -7389,6 +7577,61 @@ const apDnItems = () => [['iOS', 'ios'], ['AOS', 'aos']].flatMap(([X, os]) => {
     [`${X} · 패스키 · 등록 화면 실패`, '#pkreg', apPkR(os, { err: 'fail' }), null, () => pr() && S.pkRegErr === 'fail'],
     [`${X} · 패스키 · 등록 창(보안설정 켜기)`, '#settings/security', () => { secDn(); S.os = os; if (INAPP) setTimeout(() => document.querySelector('#view [data-pk]')?.click(), 600); }, null, () => S.app && S.os === os && current[1] === 'security' && !!appQ('.os-pk')]];
 });
+/* 2026-12-28(사용자 지정 「알림 시트랑 푸터 앱 버전 줄 v5에 넣어줘」 → 같은 날 「앱 셸 명세 기준으로 v5에, 다이렉트 네비 별도 메뉴로 모아줘」): 다이렉트 네비 「앱 셸 · 권한」 —
+   iOS · AOS × 실행(스플래시 · 처음 실행 · 자동 로그인 · 패스키 인증) · 업데이트(강제 업데이트 · 설치할 수 없는 기기 · 홈 푸터 앱 버전 줄 · AOS WebView) · 연결(인터넷 끊김) · 권한(알림 · 카메라 · AOS 파일 저장) · 앱 정보(오픈소스 라이선스).
+   처음 실행 = 로그인 전(비로그인 홈), 푸터 = 로그인 홈 맨 아래까지 내려 둠. 홈 이벤트 팝업은 띄우지 않음(S.evSeen). 폰 · 패드는 앱 틀 위 [폰] [패드](PC) · 768~1023 창 = 패드.
+   바깥 페이지는 틀 안 화면을 따라가지 않으므로 현재 표시는 고른 상태(S.ashGo · S.ntAsk 등)로 가림 */
+const apSh = (os, o = {}) => () => { S.app = true; S.os = os; S.osSim = o.fail ? 'fail' : ''; S.evSeen = true; S.auth = !o.guest; S.ntAsk = !!o.nt; S.wvOld = !!o.wv; S.appVer = o.ver || 'latest'; S.ashGo = o.next || null; S.ashNet = o.net || ''; S.pk = o.pk || 'not'; S.camPerm = o.cam || 'ask'; S.stPerm = o.st || 'ask'; S.pfTab = 'info'; S.pfEdit = null; if (o.pre) o.pre(); if (INAPP && o.go) setTimeout(o.go, o.wait || 600); };
+const apBottom = () => { const e = document.scrollingElement; e.scrollTo({ top: e.scrollHeight, behavior: 'smooth' }); };
+const apPhoto = shot => () => { document.querySelector('#view [data-pfpic]')?.click(); if (shot) setTimeout(() => document.querySelector('.pfp [data-pfshot]')?.click(), 450); };
+const apShItems = () => [['iOS', 'ios'], ['AOS', 'aos']].flatMap(([X, os]) => {
+  const at = (pg, a) => S.app && S.os === os && current[0] === pg && (a === undefined || current[1] === a), sp = () => at('ash', 'splash'), cv = CERT_PDF[0].cd, aos = os === 'aos';
+  const cvPre = () => { if (!S.me.name) S.me.name = '김휴넷'; S.cvFrom = null; }, cvSave = () => document.querySelector('#view [data-cvpdf]')?.click();
+  return [
+    [`${X} · 실행 · 스플래시(로고 서서히 등장)`, '#ash/splash', apSh(os, { guest: true }), null, () => sp() && !S.ashGo],   // 다시 누르면 모션 다시 보기(틀을 새로 띄움)
+    [`${X} · 실행 · 처음 실행(스플래시 → 비로그인 홈 → 알림 안내)`, '#ash/splash', apSh(os, { guest: true, nt: true, next: 'guest' }), null, () => sp() && S.ashGo === 'guest'],
+    [`${X} · 실행 · 자동 로그인(스플래시 → 로그인 홈)`, '#ash/splash', apSh(os, { next: 'home' }), null, () => sp() && S.ashGo === 'home'],
+    [`${X} · 실행 · 패스키 인증 창(스플래시 위)`, '#ash/splash', apSh(os, { guest: true, pk: 'on', next: 'pk' }), null, () => sp() && S.ashGo === 'pk' && !S.osSim],
+    [`${X} · 실행 · 패스키 인증 실패 → 로그인 화면`, '#ash/splash', apSh(os, { guest: true, pk: 'on', next: 'pk', fail: true, wait: 1800, go: () => { document.querySelector('.os-ov [data-osok]')?.click(); if (aos) setTimeout(() => document.querySelector('.os-ov [data-osfp]')?.click(), 700); } }), null, () => sp() && S.ashGo === 'pk' && S.osSim === 'fail'],   // AOS = 계속 → 지문 센서 터치
+    [`${X} · 업데이트 · 강제 업데이트(기본 설명)`, '#ash/force', apSh(os), null, () => at('ash', 'force')],
+    [`${X} · 업데이트 · 강제 업데이트(릴리즈 노트)`, '#ash/note', apSh(os), null, () => at('ash', 'note')],
+    [`${X} · 업데이트 · 설치할 수 없는 기기(OS 낮음)`, '#ash/oslow', apSh(os), null, () => at('ash', 'oslow')],
+    [`${X} · 업데이트 · 홈 푸터 새 버전 있음`, '#home', apSh(os, { ver: 'new', go: apBottom, wait: 900 }), null, () => at('home') && S.appVer === 'new'],
+    [`${X} · 업데이트 · 홈 푸터 최신 버전`, '#home', apSh(os, { go: apBottom, wait: 900 }), null, () => at('home') && S.appVer === 'latest'],
+    [`${X} · 업데이트 · 홈 푸터 OS 낮음([업데이트] 없음)`, '#home', apSh(os, { ver: 'oslow', go: apBottom, wait: 900 }), null, () => at('home') && S.appVer === 'oslow'],
+    ...(aos ? [[`${X} · 업데이트 · WebView 업데이트 안내(111 미만)`, '#guest', apSh(os, { guest: true, wv: true }), null, () => at('guest') && S.wvOld]] : []),
+    [`${X} · 연결 · 인터넷 끊김`, '#ash/offline', apSh(os), null, () => at('ash', 'offline') && !S.ashNet],
+    [`${X} · 연결 · 인터넷 끊김 → 다시 시도 연결됨`, '#ash/offline', apSh(os, { guest: true, net: 'ok', wait: 1200, go: () => document.querySelector('#view [data-ashre]')?.click() }), null, () => at('ash', 'offline') && S.ashNet === 'ok'],
+    [`${X} · 권한 · 알림 안내 시트(처음 실행)`, '#guest', apSh(os, { guest: true, nt: true }), null, () => at('guest') && S.ntAsk && !appQ('.os-alert')],
+    [`${X} · 권한 · 알림 권한 OS 창`, '#guest', apSh(os, { guest: true, nt: true, wait: 1100, go: () => document.querySelector('[data-ntgo]')?.click() }), null, () => at('guest') && S.ntAsk && !!appQ('.os-alert')],
+    [`${X} · 권한 · 프로필 사진 바꾸기(촬영 · 앨범에서 선택)`, '#profile', apSh(os, { go: apPhoto() }), null, () => at('profile') && S.camPerm === 'ask' && !appQ('.os-alert')],
+    [`${X} · 권한 · 카메라 OS 창(처음 촬영)`, '#profile', apSh(os, { go: apPhoto(true) }), null, () => at('profile') && S.camPerm === 'ask' && !!appQ('.os-alert')],
+    [`${X} · 권한 · 카메라 허용 안내(거부 뒤 다시 촬영)`, '#profile', apSh(os, { cam: 'no', go: apPhoto(true) }), null, () => at('profile') && S.camPerm === 'no'],
+    ...(aos ? [
+      [`${X} · 권한 · 파일 저장 OS 창(처음 저장)`, '#mycourses/' + cv, apSh(os, { pre: cvPre, go: cvSave }), null, () => at('mycourses', cv) && S.stPerm === 'ask'],
+      [`${X} · 권한 · 저장 공간 허용 안내(거부 뒤 다시 저장)`, '#mycourses/' + cv, apSh(os, { st: 'no', pre: cvPre, go: cvSave }), null, () => at('mycourses', cv) && S.stPerm === 'no']] : []),
+    [`${X} · 앱 정보 · 오픈소스 라이선스`, '#oss', apSh(os), null, () => at('oss', '')],
+    [`${X} · 앱 정보 · 오픈소스 라이선스 전문`, '#oss/' + (aos ? 'okhttp' : 'alamofire'), apSh(os), null, () => at('oss') && !!current[1]]];
+});
+/* 2026-12-28(사용자 지정 「오류 페이지도 별도 프레임으로 다이렉트 네비에」): 「오류 페이지」 — 화면 전체(단독 화면 · 유아이볼 참고) · 본문 대체(V5) · 토스트(V5) · 앱 */
+const erDn = (o = {}) => () => { S.auth = !o.guest; S.errOk = o.ok || false; S.errBody = o.body || ''; S.netOff = o.net || ''; if (o.app) { S.app = true; S.os = o.app; S.evSeen = true; S.ashNet = ''; S.ashGo = null; } if (INAPP || !o.app) { if (o.go) setTimeout(o.go, o.wait || 700); } };
+const erItems = () => { const c = AP_DEMO.c, at = (pg, a) => current[0] === pg && (a === undefined || current[1] === a), retry = () => document.querySelector('#view [data-err="retry"]')?.click();
+  return [
+    ['화면 전체 · 404 페이지 없음', '#err/404', erDn(), null, () => at('err', '404') && !S.app],
+    ['화면 전체 · 404 없는 주소로 들어옴', '#hu-none-page', erDn(), null, () => at('err') && !ERR_T[current[1]] && !S.app],
+    ['화면 전체 · 403 접근 권한 없음', '#err/403', erDn(), null, () => at('err', '403')],
+    ['화면 전체 · 503 지금 이용할 수 없음(점검 포함)', '#err/503', erDn(), null, () => at('err', '503') && !S.errOk],
+    ['화면 전체 · 503 다시 시도 → 열림', '#err/503', erDn({ ok: 'c/' + c, go: retry }), null, () => S.errDone === 'full' || (at('err', '503') && !!S.errOk)],
+    ['화면 전체 · 숨겨진 콘텐츠(구매한 사람)', '#err/hidden', erDn(), null, () => at('err', 'hidden')],
+    ['화면 전체 · 비로그인 404', '#err/404', erDn({ guest: true }), null, () => at('err', '404') && !S.auth],
+    ['본문 대체 · 콘텐츠 목록 데이터 못 받음', '#contents', erDn({ body: 'contents' }), null, () => at('contents') && S.errBody === 'contents' && !S.errOk],
+    ['본문 대체 · 마이클래스 데이터 못 받음', '#dashboard', erDn({ body: 'dashboard' }), null, () => at('dashboard') && S.errBody === 'dashboard'],
+    ['본문 대체 · 다시 시도 → 열림', '#contents', erDn({ body: 'contents', ok: true, go: retry }), null, () => (S.errDone === 'body' && at('contents')) || (at('contents') && !!S.errOk)],
+    ['토스트 · 버튼을 눌렀는데 인터넷 끊김', '#c/' + c, erDn({ net: 'c', go: () => document.querySelector('#view .pk-act [data-buy]')?.click(), wait: 900 }), null, () => at('c', c) && S.netOff === 'c'],
+    ['앱 · 404 페이지 없음(iOS)', '#err/404', erDn({ app: 'ios' }), null, () => at('err', '404') && S.app && S.os === 'ios'],
+    ['앱 · 503 지금 이용할 수 없음(AOS)', '#err/503', erDn({ app: 'aos' }), null, () => at('err', '503') && S.app && S.os === 'aos'],
+    ['앱 · 켤 때부터 인터넷 없음(앱 셸 인터넷 끊김)', '#ash/offline', erDn({ app: 'ios' }), null, () => at('ash', 'offline') && S.app && !S.ashNet && dnG === DN.findIndex(([g]) => g === '오류 페이지')]];
+};
 const DN = [
   /* 2026-12-08(사용자 지정): 묶음 순서 = 주요 화면 → 계정(로그인 · 가입 · 휴넷 아이디 전환 · 비밀번호 재설정 · 휴넷 계정 찾기 · 마이클래스 · 회원정보 · 설정 · 회원 탈퇴) → 콘텐츠 · 커리큘럼 · 모달 → 멤버십 · 결제
      2026-12-15(사용자 지정 「다이렉트 네비 순서 정리」): 묶음 순서는 그대로, 묶음 안 = 화면이 나오는 차례 · 갈래 화면은 갈라지는 화면 바로 뒤 — 통합검색 관심 스킬만 = 스킬 전체보기 갈래 뒤, 비밀번호 변경 = 현재와 같음 → 새 비밀번호 확인 → 현재 비밀번호 틀림, 멤버십 = 가입 → 결제창 → 실패 → 완료 → 구독중 · 무료체험 → 변경 → 해지 → 결제 확인 필요 → 만료, 모달 = 뜨는 화면의 묶음 순서 */
@@ -7621,7 +7864,9 @@ const DN = [
     ['환불 신청', '#purchases/refund/HU-20261205-384751', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/HU-20261205-384751'],
     ['환불 신청 · 가상계좌(환불 받을 계좌)', '#purchases/refund/HU-20261203-640218', odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/HU-20261203-640218'],
     ['환불 신청 · 연간 멤버십 잔여 환불', '#purchases/refund/' + OD_MBY[0], odDnNo(), null, () => current[0] === 'purchases' && current[1] === 'refund/' + OD_MBY[0]]]],
-  ['앱 결제 · 패스키', apDnItems()]
+  ['앱 결제 · 패스키', apDnItems()],
+  ['앱 셸 · 권한', apShItems()],
+  ['오류 페이지', erItems()]
 ];
 /* 2026-12-09(사용자 지정 — 콘텐츠 구역 항목이 많아져 보기 어려움): 콘텐츠 · 로그아웃 / 일반 회원 / 멤버십 회원 = 콘텐츠 유형별 줄(목록 · 영상 · 과정 · 스킬 · 시리즈 · 아티클 · 카드뉴스 · 프리미엄).
    줄 안은 정보 패널 먼저 · 크게 보기 뒤. 칩 = 줄 이름과 겹치는 앞말을 뺀 짧은 이름(전체 이름은 마우스를 올리면). 커리큘럼 = CASE별 줄(정보 패널 · 크게 보기 + 설명).
@@ -7630,16 +7875,16 @@ const DN_ROW = ['목록', '영상', '과정', '스킬', '시리즈', '아티클'
 /* 2026-12-09(사용자 지정 — 콘텐츠 구역처럼): 결제 = 단계별 줄(주문서 · 결제 · 구매내역 · 주문 상세 · 멤버십 주문 · 환불 신청). 항목 순서 · 이름은 그대로,
    칩 = 줄 이름 앞말을 뺀 짧은 이름(예 「주문서 · 가상계좌」 → 주문서 줄 「가상계좌」, 「주문 상세 · 멤버십 연간 환불진행중」 → 멤버십 주문 줄 「연간 환불진행중」, 앞말뿐이면 「기본」) */
 const DN_PAY = [['주문서', /^주문서/], ['구매내역', /^구매내역/], ['멤버십 주문', /^주문 상세 · 멤버십/], ['주문 상세', /^(주문 상세|주문 취소 확인|계좌 다시 입력)/], ['환불 신청', /^환불 신청/], ['결제', /./]];
-const dnRowed = g => g.startsWith('콘텐츠 · ') || g === '커리큘럼' || g === '결제' || g === '앱 결제 · 패스키';   // 앱 결제 · 패스키 = iOS 결제 · iOS 패스키 · AOS 결제 · AOS 패스키 줄
-const dnSec = (g, n) => { if (g === '앱 결제 · 패스키') return n.split(' · ').slice(0, 2).join(' '); if (g === '결제') return DN_PAY.find(([, re]) => re.test(n))[0]; if (g === '커리큘럼') return (n.match(/CASE \S+/) || [''])[0]; if (/^(콘텐츠 목록|찾기)/.test(n)) return '목록';
+const dnRowed = g => g.startsWith('콘텐츠 · ') || g === '커리큘럼' || g === '결제' || g === '앱 결제 · 패스키' || g === '앱 셸 · 권한' || g === '오류 페이지';   // 앱 결제 · 패스키 = iOS 결제 · iOS 패스키 · AOS 결제 · AOS 패스키 줄
+const dnSec = (g, n) => { if (g === '오류 페이지') return n.split(' · ')[0]; if (g === '앱 결제 · 패스키' || g === '앱 셸 · 권한') return n.split(' · ').slice(0, 2).join(' '); if (g === '결제') return DN_PAY.find(([, re]) => re.test(n))[0]; if (g === '커리큘럼') return (n.match(/CASE \S+/) || [''])[0]; if (/^(콘텐츠 목록|찾기)/.test(n)) return '목록';
   const b = n.replace(/^(정보 패널|크게 보기) · /, ''); return DN_ROW.find(t => t !== '목록' && t !== '과정' && b.startsWith(t)) || '과정'; };
-const dnShort = (g, n, sec) => { if (g === '앱 결제 · 패스키') return n.split(' · ').slice(2).join(' · '); if (g === '결제') { const p = n.match(/^(주문서|구매내역|주문 상세 · 멤버십|주문 상세|환불 신청)( · | |$)/); return p ? n.slice(p[0].length) || '기본' : n; } const big = n.startsWith('크게 보기'); if (g === '커리큘럼') return big ? '크게 보기' : '정보 패널'; if (sec === '목록') return n.replace(/^콘텐츠 목록( · )?/, '') || '기본';
+const dnShort = (g, n, sec) => { if (g === '오류 페이지') return n.split(' · ').slice(1).join(' · '); if (g === '앱 결제 · 패스키' || g === '앱 셸 · 권한') return n.split(' · ').slice(2).join(' · '); if (g === '결제') { const p = n.match(/^(주문서|구매내역|주문 상세 · 멤버십|주문 상세|환불 신청)( · | |$)/); return p ? n.slice(p[0].length) || '기본' : n; } const big = n.startsWith('크게 보기'); if (g === '커리큘럼') return big ? '크게 보기' : '정보 패널'; if (sec === '목록') return n.replace(/^콘텐츠 목록( · )?/, '') || '기본';
   let b = n.replace(/^(정보 패널|크게 보기) · /, ''); if (b.startsWith(sec)) b = b.slice(sec.length); b = b.replace(/^ · /, ''); if (/^\(.*\)$/.test(b)) b = b.slice(1, -1);
   return big ? (b ? `크게 보기 · ${b}` : '크게 보기') : b || '기본'; };
 { const a = DN.find(([g]) => g === '마이클래스')[1];   // 2026-12-22: 마이클래스 카드 보드 줄을 앞에, 전 두 구역 화면은 그대로 뒤에(열 때 S.mcV = 'crx')
   a.forEach(it => { if (it[1] !== '#dashboard') return; const p = it[2], t = it[4]; it[2] = () => { S.mcV = 'crx'; S.fresh = false; if (p) p(); }; it[4] = () => S.mcV === 'crx' && (!t || t()); if (it[0] === '마이클래스') it[0] = '마이클래스 · 이전 화면'; });
   a.unshift(...MCB.dn()); }
-DN.forEach(([g, a]) => { if (!dnRowed(g) || g === '커리큘럼' || g === '결제' || g === '앱 결제 · 패스키') return; const o = it => { const sec = dnSec(g, it[0]); return DN_ROW.indexOf(sec) * 3 + (!it[0].startsWith('크게 보기') ? 0 : dnShort(g, it[0], sec) === '크게 보기' ? 1 : 2); };   /* 정보 패널 → 크게 보기(기본) → 크게 보기 · 상태 */ a.sort((x, y) => o(x) - o(y)); });
+DN.forEach(([g, a]) => { if (!dnRowed(g) || g === '커리큘럼' || g === '결제' || g === '앱 결제 · 패스키' || g === '앱 셸 · 권한' || g === '오류 페이지') return; const o = it => { const sec = dnSec(g, it[0]); return DN_ROW.indexOf(sec) * 3 + (!it[0].startsWith('크게 보기') ? 0 : dnShort(g, it[0], sec) === '크게 보기' ? 1 : 2); };   /* 정보 패널 → 크게 보기(기본) → 크게 보기 · 상태 */ a.sort((x, y) => o(x) - o(y)); });
 const DNI = DN.flatMap(([g, a], gi) => a.map(([n, to, prep, after, test], k) => ({ gi, k, n, h: to.startsWith('#') ? to : '', s: to.startsWith('#') ? '' : to, prep, after, test })));
 DNI.forEach(it => { const g = DN[it.gi][0]; if (!dnRowed(g)) return; it.sec = dnSec(g, it.n); it.sn = dnShort(g, it.n, it.sec); if (g === '커리큘럼') it.d = it.n.replace(/^(정보 패널|크게 보기) · CASE \S+ · /, ''); });
 let dnCur = -1, dnG = 0, dnLast = -1, dnAt = 0;
@@ -7718,7 +7963,7 @@ function dnClean() {   // 열린 창은 닫고(2026-12-13: 홈 이벤트 팝업�
 function dnGo(i) {
   const it = DNI[i]; if (!it) return;
   if (vpMode) { dnCur = dnLast = i; dnG = it.gi; dnAt = Date.now(); const w = vpWin(); if (w) w.dnGo(i); else vpPend = i; return dnList(); }   // 해상도 미리보기 중 = 틀 안 화면을 엶(틀이 아직 안 떴으면 뜬 뒤에)
-  S.lgNote = ''; S.lgDocFail = 0; S.termsNew = false; document.getElementById('toast')?.classList.remove('on'); dnCur = dnLast = i; S.appDn = DN_ID[i]; dnG = it.gi; dnAt = Date.now(); S.app = INAPP; S.osSim = '';   // 2026-12-16: 앱 화면(폰 틀)은 그 항목 prep이 켬 — 콘텐츠 상세 · 로그인이 앱 화면이 된 뒤로 웹 항목이 틀에 남지 않게
+  S.lgNote = ''; S.lgDocFail = 0; S.termsNew = false; document.getElementById('toast')?.classList.remove('on'); dnCur = dnLast = i; S.appDn = DN_ID[i]; dnG = it.gi; dnAt = Date.now(); S.app = INAPP; S.osSim = ''; S.errBody = ''; S.errOk = false; S.netOff = ''; S.errDone = '';   // 2026-12-16: 앱 화면(폰 틀)은 그 항목 prep이 켬 — 콘텐츠 상세 · 로그인이 앱 화면이 된 뒤로 웹 항목이 틀에 남지 않게
   dnClean();
   if (it.h) { if (it.prep) it.prep(); if (location.hash === it.h) render(); else location.hash = it.h; return dnList(); }
   const L = lgFresh(); L.rsFrom = 'pw'; if (it.prep) it.prep(L); L.step = it.s; S.lg = L;
@@ -7865,15 +8110,20 @@ if (VPF) {
 })();
 /* 앱 폰 틀(바깥 페이지): 앱 상태(S.app)의 설정 · 회원정보 = 회색 바탕 가운데 폰 틀 안 iframe(index.html?inapp=1) — 모바일(~767)은 틀 없이 화면 전체.
    다이렉트 네비 상태(패스키 켬 · 실패 · 소셜 계정 · 자동 로그인 확인)는 고른 항목 아이디(S.appDn)를 ?dn=으로 넘겨 틀 안에서 다시 만듦 */
-const AH_W = 375, AH_H = 812, AH_B = 12;   // 화면 폭 · 높이 · 테두리
+/* 2026-12-28(사용자 지정 「앱 설정 화면은 패드에서도 있을건데 패드 관련해서도 작업해주고」): 패드 틀 = 화면 768 × 1024(HU 태블릿 확인 크기) — 틀 안이 768 폭이라 웹 태블릿 규칙이 그대로 먹음.
+   PC(1024~)에서는 틀 위 [폰] [패드]로 고름(이 브라우저에 기억 hu-v5-appdev), 768~1023 창(실제 패드 · 해상도 미리보기 태블릿)은 틀 없이 화면 전체 = 패드, ~767은 틀 없이 폰 */
+const AH_DEV = { phone: [375, 812], pad: [768, 1024] }, AH_B = 12;   // 화면 폭 · 높이 · 테두리
+try { if (localStorage.getItem('hu-v5-appdev') === 'pad') S.dev = 'pad'; } catch (e) {}
 const appQ = s => (document.querySelector('.ah-if')?.contentDocument || document).querySelector(s);   // 다이렉트 네비 앱 항목 표시용 — 틀 안 문서에서 찾기
-function ahFit() { const ah = document.querySelector('.ah'); if (!ah) return; ah.style.setProperty('--ahs', Math.min(1, (innerHeight - 48) / (AH_H + AH_B * 2), (innerWidth - 32) / (AH_W + AH_B * 2)).toFixed(3)); }
+function ahFit() { const ah = document.querySelector('.ah'); if (!ah) return; const [w, h] = AH_DEV[S.dev] || AH_DEV.phone; ah.style.setProperty('--ahs', Math.min(1, (innerHeight - 112) / (h + AH_B * 2), (innerWidth - 32) / (w + AH_B * 2)).toFixed(3)); }
 addEventListener('resize', ahFit);
 const AH_SB = `<div class="ah-sb" aria-hidden="true"><b>9:41</b><span>${ic('<path d="M3 17v4M15 8v13m-6-8v8M21 3v18"/>', 16)}${ic('<path d="M12 19.5h.01M22.8064 8.7008C19.9595 6.092 16.1656 4.5 11.9999 4.5S4.0402 6.092 1.1934 8.7008m3.5385 3.5422C6.6701 10.5357 9.2141 9.5 12 9.5s5.3299 1.0357 7.268 2.743m-3.5697 3.5321A5.974 5.974 0 0 0 11.9999 14.5a5.975 5.975 0 0 0-3.7445 1.3116"/>', 16)}<i class="ah-bt"><i></i></i></span></div>`;
 function appHost(page, arg) {
   S.alAsk = false;   // 「보안설정 · 자동 로그인 켜기 확인(앱)」 = 틀 안에서 띄움(바깥에 남으면 웹 설정에서 잘못 뜸)
   const aos = S.os === 'aos', src = `index.html?inapp=1${aos ? '&os=aos' : ''}${S.appDn ? '&dn=' + S.appDn : ''}#${page}${arg ? '/' + encodeURIComponent(arg) : ''}`;   // 2026-12-16: AOS = 상태 표시줄 가운데 카메라 구멍(.ah-cam), 틀 안에도 ?os=aos
-  view.innerHTML = `<div class="ah${aos ? ' aos' : ''}"><div class="ah-ph"><div class="ah-sc">${aos ? AH_SB.replace('<span>', '<i class="ah-cam"></i><span>') : AH_SB}<iframe class="ah-if" title="앱 화면" src="${src}"></iframe></div></div></div>`;
+  const pad = S.dev === 'pad', sb = aos && !pad ? AH_SB.replace('<span>', '<i class="ah-cam"></i><span>') : AH_SB;   // 패드 = 카메라가 테두리에 있어 상태 표시줄 구멍 없음
+  view.innerHTML = `<div class="ah${aos ? ' aos' : ''}${pad ? ' pad' : ''}"><div class="ah-dev" role="radiogroup" aria-label="앱 기기">${[['phone', '폰'], ['pad', '패드']].map(([k, t]) => `<button type="button" role="radio" aria-checked="${S.dev === k}" data-ahdev="${k}">${t}</button>`).join('')}</div><div class="ah-ph"><div class="ah-sc">${sb}<iframe class="ah-if" title="앱 화면" src="${src}"></iframe></div></div></div>`;
+  view.querySelector('.ah-dev').onclick = e => { const b = e.target.closest('[data-ahdev]'); if (!b || b.dataset.ahdev === S.dev) return; S.dev = b.dataset.ahdev; try { localStorage.setItem('hu-v5-appdev', S.dev); } catch (e2) {} appHost(page, arg); };   // 고른 기기로 틀만 다시(같은 항목 · 같은 화면 — ?dn=으로 상태도 다시 만듦)
   ahFit();
 }
 addEventListener('hashchange', render);
