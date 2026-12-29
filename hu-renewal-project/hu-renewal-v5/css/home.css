@@ -322,6 +322,7 @@ body.bare .main{padding:0;background:none}
 /* ---------- 토스트 ---------- */
 .toast{position:fixed;left:50%;bottom:96px;z-index:40;transform:translate(-50%,12px);opacity:0;pointer-events:none;padding:var(--spacing-6) var(--spacing-10);border-radius:var(--radius-full);background:var(--ink-bg);color:var(--on-ink);font-size:var(--fs-m);transition:opacity .2s,transform .2s;width:max-content;max-width:calc(100vw - 32px);white-space:normal;word-break:keep-all;text-align:center;line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}   /* 2026-12-19: 긴 토스트는 두 줄로 감쌈(전에는 한 줄 고정이라 375 폭에서 화면 밖으로 넘침) — 두 줄이면 .ml = 알림형 토스트와 같은 모서리 */
 .toast.ml{border-radius:var(--radius-lg)}
+.kp{display:inline-block}   /* 2026-12-29(사용자 지정 「문장이 끊어지지 않게」): 문장 · 구절 묶음 — 자리가 모자라면 묶음 사이에서만 줄바꿈(한 줄에 들어가면 그대로 한 줄). 토스트 문장 · 잠금 문구 · 갤럭시 만들기 설명 */
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* 처리 결과 고지 토스트(마케팅 수신 동의 · 철회) — 체크 아이콘 + '[HU] 날짜'를 옅게, 좁은 화면에서는 줄바꿈 */
 .toast.tn{display:flex;align-items:center;gap:var(--spacing-4);width:max-content;max-width:calc(100vw - 32px);padding:var(--spacing-6) var(--spacing-10) var(--spacing-6) var(--spacing-8);border-radius:var(--radius-lg);white-space:normal;line-height:var(--lh-body)}

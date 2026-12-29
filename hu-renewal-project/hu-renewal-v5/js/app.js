@@ -250,7 +250,7 @@ function toastFloor() {   // 모바일: 아래쪽에 붙은 것(아래 메뉴 ·
   document.querySelectorAll('.lnb, #bnav, .peek .pk-foot, .flt-f, .dt .act').forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.top > H / 2 && r.top < floor && getComputedStyle(e).visibility !== 'hidden') floor = r.top; });
   return Math.max(0, Math.round(H - floor));
 }
-const toast = (m, note) => { const t = document.getElementById('toast'); t.className = 'toast' + (note ? ' tn' : ''); if (note) t.innerHTML = m; else t.textContent = m; if (!note && t.offsetHeight > 60) t.classList.add('ml'); if (innerWidth <= 1023) t.style.setProperty('--tb', toastFloor() + 'px'); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), note ? 3600 : 2400); };
+const toast = (m, note) => { const t = document.getElementById('toast'); t.className = 'toast' + (note ? ' tn' : ''); if (note) t.innerHTML = m; else if (/[.?!] \S/.test(m)) t.innerHTML = esc(m).split(/(?<=[.?!]) (?=\S)/).map(x => `<span class="kp">${x}</span>`).join(' '); else t.textContent = m;   /* 2026-12-29(사용자 지정 「문장이 끊어지지 않게」): 두 문장 이상 = 문장마다 묶음(.kp) — 좁으면 문장 사이에서만 줄바꿈 */ if (!note && t.offsetHeight > 60) t.classList.add('ml'); if (innerWidth <= 1023) t.style.setProperty('--tb', toastFloor() + 'px'); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), note ? 3600 : 2400); };
 window.huToast = toast;   // 2026-12-21: 앱 폰 틀 안에서 틀 밖(웹)으로 나가며 띄우는 토스트(패스키 등록 화면 → 가려던 화면)   // note = 처리 결과 고지(체크 아이콘 + HTML, 조금 더 오래)
 const TOTAL = ALL.length;
 const PREM = ALL.filter(x => x.cat2 === 'MBA' || /MBA/.test(x.name)).filter(x => !/도서/.test(x.name)).slice(0, 12).map(x => x.cd);
@@ -4765,7 +4765,7 @@ function buildArt(custom) {
 function renderBuilding() {
   const custom = S.careers.length > 0, items = custom ? ['마이커리어 분석', '필요한 스킬 잇기', '맞춤 콘텐츠 매칭', '나만의 홈 구성'] : ['인기 커리어 모으기', '많이 보는 스킬 잇기', '추천 콘텐츠 고르기', '홈 구성'];
   view.innerHTML = `<div class="au-build"><canvas class="au-sky" aria-hidden="true"></canvas><div class="bd-vis">${gxGuestArt()}</div>
-    <div class="bd-copy"><h1>${NAME}님의<br class="bd-mo"> 스킬 갤럭시를<br class="bd-pc"> 만들고 있어요</h1><p>${custom ? `${S.careers.map(esc).join(' · ')}에서 필요한 스킬과 콘텐츠로 뻗어 나가요` : '많이 찾는 커리어에서 스킬과 콘텐츠로 뻗어 나가요'}</p>
+    <div class="bd-copy"><h1>${NAME}님의<br class="bd-mo"> 스킬 갤럭시를<br class="bd-pc"> 만들고 있어요</h1><p>${custom ? `${S.careers.map(esc).join(' · ')}에서 <span class="kp">필요한 스킬과 콘텐츠로 뻗어 나가요</span>` : '많이 찾는 커리어에서 <span class="kp">스킬과 콘텐츠로 뻗어 나가요</span>'}</p>
     <div class="bd-bar"><i id="bdBar"></i></div><ul class="bd-steps">${items.map(t => `<li><i>✓</i>${t}</li>`).join('')}</ul></div></div>`;
   skyMount();
   buildT.forEach(clearTimeout); buildT = [];
@@ -4934,9 +4934,9 @@ const CMT_EX = [['학습자_2381', '정리가 깔끔해서 팀원들에게도 �
 const pkMore = n => n > FB_N ? `<button type="button" class="fb-more" data-pkmore>더보기 <span class="num">${FB_N} / ${n}</span>${I.down}</button>` : '';   // 정보 패널 목록 더보기 = 댓글과 같은 UI · 5개씩(2026-12-06 사용자 지정: 추천 · 포함 과정 · 댓글 통일)
 const pkRecs = (c, f, cd) => { const rel = match([c.cat3 || c.cat2, ...f.sks], 8, new Set([cd])), crs = CAREERS.filter(x => x.pool.some(k => f.sks.includes(k))).slice(0, 3);
   return `<div class="pk-s" data-recs><div class="lbl">이런 콘텐츠는 어때요?</div>${rel.map((x, i) => i >= FB_N ? pkMini(x).replace('<button class="pk-mini"', '<button class="pk-mini" hidden') : pkMini(x)).join('')}${pkMore(rel.length)}</div>${crs.length ? `<div class="pk-s" data-crs><div class="lbl">이런 커리어는 어때요?</div><div class="pk-tags">${crs.map(x => `<button type="button" class="sk-tag pk-crt" data-peek="careers/${encodeURIComponent(x.k)}">${CI(x.tags[0], 16)}${esc(x.k)}</button>`).join('')}</div></div>` : ''}`; };
-const pkLock = (what) => S.auth && trialDone() ? `<div class="pk-lock"><b>여기부터는 멤버십 전용이에요</b><p>멤버십에 가입하면 이어서 ${what} 수 있어요</p><button type="button" class="btn ink" data-goms>멤버십 가입하기</button></div>`   // 2026-12-06: 무료체험을 이미 썼으면 가입으로(정책서 §5-3 · §6-3)
-  : !S.auth ? `<div class="pk-lock"><b>여기부터는 멤버십 전용이에요</b><p>로그인하면 이어서 ${what} 수 있어요</p><button type="button" class="btn ink" data-lklg>로그인하기</button></div>`   // 2026-12-08(사용자 지정): 로그아웃 = 로그인하기(전에는 「로그인하고 무료체험을 시작하면…」 + [무료체험 시작하기])
-  : `<div class="pk-lock"><b>여기부터는 멤버십 전용이에요</b><p>무료체험을 시작하면 바로 이어서 ${what} 수 있어요</p><button type="button" class="btn ink" data-trial>무료체험 시작하기</button></div>`;   // 2026-12-05: 위 글이 점점 흐려진 끝에 문구 · 버튼(상자 · 자물쇠 없음)
+const pkLock = (what) => S.auth && trialDone() ? `<div class="pk-lock"><b>여기부터는 <span class="kp">멤버십 전용이에요</span></b><p>멤버십에 가입하면 <span class="kp">이어서 ${what} 수 있어요</span></p><button type="button" class="btn ink" data-goms>멤버십 가입하기</button></div>`   // 2026-12-06: 무료체험을 이미 썼으면 가입으로(정책서 §5-3 · §6-3)
+  : !S.auth ? `<div class="pk-lock"><b>여기부터는 <span class="kp">멤버십 전용이에요</span></b><p>로그인하면 <span class="kp">이어서 ${what} 수 있어요</span></p><button type="button" class="btn ink" data-lklg>로그인하기</button></div>`   // 2026-12-08(사용자 지정): 로그아웃 = 로그인하기(전에는 「로그인하고 무료체험을 시작하면…」 + [무료체험 시작하기])
+  : `<div class="pk-lock"><b>여기부터는 <span class="kp">멤버십 전용이에요</span></b><p>무료체험을 시작하면 <span class="kp">바로 이어서 ${what} 수 있어요</span></p><button type="button" class="btn ink" data-trial>무료체험 시작하기</button></div>`;   // 2026-12-05: 위 글이 점점 흐려진 끝에 문구 · 버튼(상자 · 자물쇠 없음)
 /* 교재 정보(정책서 「(완)콘텐츠 상세」 §3-5 — 교재 있는 과정만, 사용자 지정 2026-12-05): 강사 정보 다음 · 수강확인서 앞. 섹션 제목 '교재 정보',
    교재 이미지 · 제목 · 저자('홍길동 저') + 교재비 차감 안내 '교재를 받은 뒤 환불하면 교재비를 뺀 금액이 환불돼요'. 교재 없는 과정은 구역 없음. 표지 = 실제 이미지가 없어 코드로 그린 표지(분야 · 제목) */
 const hasBook = cd => !!pmOf(cd) || (info(cd).type === '과정' && hash(cd + '교재') % 5 < 2);   // 2026-12-06: 프리미엄 과정 = 늘 교재 포함(결제 정책 §1 'HU 결제창에서 한 번 결제(교재 배송지 포함)')
@@ -6612,10 +6612,10 @@ const HU_SYM = HU_APP.replace('<rect width="180" height="180" fill="#FF0019"/>',
 const ASH_IC = { up: '<path d="m16 12-4-4m0 0-4 4m4-4v8m10-4c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>', alert: '<path d="M12 8v4m0 4h.01M22 12c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>',
   off: '<path d="m2 2 20 20M8.5 16.43a6 6 0 0 1 7 0M12 20h.01M5.1 12.6a10 10 0 0 1 4.4-2.3m9.4 2.3a10 10 0 0 0-1.8-1.3M2 8.8a15 15 0 0 1 4.1-2.6M22 8.8A15 15 0 0 0 10.5 5.1"/>' };
 const ASH = {
-  force: { ic: 'up', t: '최신 버전으로 업데이트해 주세요', d: '더 안정적인 학습 환경을 준비했어요. 업데이트하고 이어서 학습해 보세요.', b: ['업데이트하기', 'ashup'] },
+  force: { ic: 'up', t: '최신 버전으로 업데이트해 주세요', d: '더 안정적인 학습 환경을 준비했어요.<br>업데이트하고 이어서 학습해 보세요.', b: ['업데이트하기', 'ashup'] },
   note: { ic: 'up', t: '최신 버전으로 업데이트해 주세요', note: ['스토어 결제 방식을 최신 기준에 맞게 바꿨어요', '결제 · 로그인 보안을 강화했어요', '학습 기록이 더 안정적으로 저장돼요'], b: ['업데이트하기', 'ashup'] },   // 노트 = 예시(강제 릴리즈 = API 호환 · 인증 · 결제 보안 · 스토어 결제 라이브러리)
   oslow: { ic: 'alert', t: '이 기기에서는 최신 버전을 설치할 수 없어요', d: '기기의 OS를 업데이트해 주세요' },
-  offline: { ic: 'off', t: '인터넷에 연결되지 않았어요', d: '와이파이나 모바일 데이터를 확인한 뒤 다시 시도해 주세요', b: ['다시 시도', 'ashre'] } };
+  offline: { ic: 'off', t: '인터넷에 연결되지 않았어요', d: '와이파이나 모바일 데이터를 확인한 뒤<br>다시 시도해 주세요', b: ['다시 시도', 'ashre'] } };
 S.ashGo = null; S.ashNet = ''; S.camPerm = 'ask'; S.stPerm = 'ask'; S.wvOld = false;
 function renderAsh(arg) {
   if (!S.app) return go(S.auth ? 'home' : 'guest');
@@ -6719,7 +6719,7 @@ const ERR_T = {
   503: { ic: '<path d="M6 6L10.5 10.5M6 6H3L2 3L3 2L6 3V6ZM19.259 2.74101L16.6314 5.36863C16.2354 5.76465 16.0373 5.96265 15.9632 6.19098C15.8979 6.39183 15.8979 6.60817 15.9632 6.80902C16.0373 7.03735 16.2354 7.23535 16.6314 7.63137L16.8686 7.86863C17.2646 8.26465 17.4627 8.46265 17.691 8.53684C17.8918 8.6021 18.1082 8.6021 18.309 8.53684C18.5373 8.46265 18.7354 8.26465 19.1314 7.86863L21.5893 5.41072C21.854 6.05488 22 6.76039 22 7.5C22 10.5376 19.5376 13 16.5 13C16.1338 13 15.7759 12.9642 15.4298 12.8959C14.9436 12.8001 14.7005 12.7521 14.5532 12.7668C14.3965 12.7824 14.3193 12.8059 14.1805 12.8802C14.0499 12.9501 13.919 13.081 13.657 13.343L6.5 20.5C5.67157 21.3284 4.32843 21.3284 3.5 20.5C2.67157 19.6716 2.67157 18.3284 3.5 17.5L10.657 10.343C10.919 10.081 11.0499 9.95005 11.1198 9.81949C11.1941 9.68068 11.2176 9.60347 11.2332 9.44681C11.2479 9.29945 11.1999 9.05638 11.1041 8.57024C11.0358 8.22406 11 7.86621 11 7.5C11 4.46243 13.4624 2 16.5 2C17.5055 2 18.448 2.26982 19.259 2.74101ZM12.0001 14.9999L17.5 20.4999C18.3284 21.3283 19.6716 21.3283 20.5 20.4999C21.3284 19.6715 21.3284 18.3283 20.5 17.4999L15.9753 12.9753C15.655 12.945 15.3427 12.8872 15.0408 12.8043C14.6517 12.6975 14.2249 12.7751 13.9397 13.0603L12.0001 14.9999Z"/>',   /* 2026-12-29(사용자 지정 「지금은 이용할 수 없어요도 시계는 이상함」): 시계 → HDS general/tool-02(공구 = 점검 · 수리) */
     t: '지금은 이용할 수 없어요', d: '점검 중이거나 일시적인 문제일 수 있어요.<br>잠시 뒤에 다시 시도해 주세요.', p: ['다시 시도하기', 'retry'], s: [['홈으로 이동', 'home'], ['고객행복센터', 'cs']], tel: true },
   hidden: { ic: '<path d="M10.7429 5.0923A8.6 8.6 0 0 1 12.0004 5c5.105 0 8.4549 4.5048 9.5803 6.2868.1362.2157.2043.3235.2424.4899.0287.1249.0286.322 0 .4469-.0382.1663-.1067.2749-.2439.492a17.5 17.5 0 0 1-1.3627 1.8649M6.7243 6.715c-2.162 1.4667-3.6298 3.5044-4.3032 4.5703-.1368.2166-.2052.3249-.2434.4912-.0286.1249-.0286.3219 0 .4469.0381.1663.1062.2741.2424.4898C3.5455 14.4952 6.8954 19 12.0004 19c2.0584 0 3.8315-.7324 5.2884-1.7234M3.0004 3l18 18M9.8791 9.8787c-.5429.5429-.8787 1.2929-.8787 2.1213 0 1.6569 1.3432 3 3 3 .8284 0 1.5784-.3358 2.1213-.8787"/>',
-    t: '지금은 볼 수 없는 콘텐츠입니다', d: '관리자가 이 콘텐츠를 숨겼습니다. 구매 내역과 학습 이력은 그대로 남아 있습니다.', p: ['고객행복센터', 'cs'], s: [['홈으로 이동', 'home'], ['이전 페이지로', 'back']] } };   // 숨겨진 콘텐츠 설명 뒷문장은 줄이지 않음(§6)
+    t: '지금은 볼 수 없는 콘텐츠입니다', d: '관리자가 이 콘텐츠를 숨겼습니다.<br>구매 내역과 학습 이력은 그대로 남아 있습니다.', p: ['고객행복센터', 'cs'], s: [['홈으로 이동', 'home'], ['이전 페이지로', 'back']] } };   // 숨겨진 콘텐츠 설명 뒷문장은 줄이지 않음(§6)
 S.errBody = ''; S.errOk = false; S.netOff = ''; S.errDone = '';
 const errBtns = (E, cls) => `<div class="${cls}"><button type="button" class="btn ink" data-err="${E.p[1]}">${E.p[0]}</button>${E.s.length ? `<div class="${cls}-s">${E.s.map(([t, a]) => `<button type="button" class="btn line" data-err="${a}">${t}</button>`).join('')}</div>` : ''}</div>
   ${E.tel ? `<p class="err-tel">고객행복센터 <a href="tel:1588-6559" class="num">1588-6559</a></p>` : ''}`;
