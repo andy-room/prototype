@@ -8376,7 +8376,7 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 .err-b h1,.err-in h1{font-size:var(--fs-xl);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--trk-xl);color:var(--ink);word-break:keep-all}
 .err-d{margin-top:var(--spacing-4);font-size:var(--fs-m);line-height:var(--lh-body);color:var(--typography-black-60);letter-spacing:var(--tracking-tight);word-break:keep-all}
 .err-act,.err-in-act{display:flex;flex-direction:column;gap:var(--spacing-4);width:100%;margin-top:var(--spacing-16)}
-.err-act .btn,.err-in-act .btn{width:100%;height:52px;border-radius:var(--radius-md)}
+.err-act .btn,.err-in-act .btn{width:100%}   /* 2026-12-29(사용자 지정 「사용된 버튼들은 모두 md 사이즈」): 52 · 모서리 md → 기본 .btn = HDS button md(48 · 모서리 sm 8), Figma hu/button size=md와 같음 */
 .err-act-s,.err-in-act-s{display:flex;gap:var(--spacing-4)}
 .err-act-s .btn,.err-in-act-s .btn{flex:1;min-width:0;padding:0 var(--spacing-4)}
 .err-tel{margin-top:var(--spacing-8);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
