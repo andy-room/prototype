@@ -8391,7 +8391,7 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 .ft:not(.ft-sm){padding-top:0}
 .lg-ft[hidden]{display:none}
 /* 메뉴 줄: 제목 = 고객행복센터 제목과 같은 16 볼드, 항목 16(2026-12-29 사용자 지정 — 14로 내렸다가 다시 16), 항목 사이 20, 두 묶음 사이 = 선 양옆 24 */
-.ftd-m{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-4) var(--spacing-12);padding:var(--spacing-8) 0;border-bottom:var(--border-1) solid var(--line);font-size:var(--fs-m);white-space:nowrap}
+.ftd-m{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-4) var(--spacing-12);padding:var(--spacing-10) 0;border-bottom:var(--border-1) solid var(--line);font-size:var(--fs-m);white-space:nowrap}
 .ftd-m section,.ftd-m ul{display:flex;align-items:center;gap:var(--spacing-10)}
 .ftd-m section+section::before{content:"";flex:none;width:1px;height:14px;margin-right:var(--spacing-2);background:var(--line-outline)}
 .ftd-m h2,.ftd-tel h2{margin:0;color:var(--ink);font-size:var(--fs-m);font-weight:var(--font-bold);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}
@@ -8438,8 +8438,8 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
   .ftd-m section+section::before{content:none}
   .ftd-m ul{flex-wrap:wrap;row-gap:var(--spacing-3)}
   .ftd-b{flex-direction:column;padding-top:0}
-  .ftd-tel{order:-1;width:auto;padding:var(--spacing-8) 0;border-left:0;border-bottom:var(--border-1) solid var(--line)}
-  .ftd-co{margin:0;padding:var(--spacing-8) 0 0}
+  .ftd-tel{order:-1;width:auto;padding:var(--spacing-10) 0;border-left:0;border-bottom:var(--border-1) solid var(--line)}
+  .ftd-co{margin:0;padding:var(--spacing-10) 0 0}
 }
 @media (max-width:767px){
   .ftd-m{column-gap:var(--spacing-8)}
@@ -8461,8 +8461,8 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
     .ftd-m section+section::before{content:none}
     .ftd-m ul{flex-wrap:wrap;row-gap:var(--spacing-3)}
     .ftd-b{flex-direction:column;padding-top:0}
-    .ftd-tel{order:-1;width:auto;padding:var(--spacing-8) 0;border-left:0;border-bottom:var(--border-1) solid var(--line)}
-    .ftd-co{margin:0;padding:var(--spacing-8) 0 0}
+    .ftd-tel{order:-1;width:auto;padding:var(--spacing-10) 0;border-left:0;border-bottom:var(--border-1) solid var(--line)}
+    .ftd-co{margin:0;padding:var(--spacing-10) 0 0}
     .ft .ft-a-row{flex-direction:column}
     .ft .ft-a-cs{order:1;flex:none;margin:0;padding:0;border:0}
     .ft .ft-a-row>small{order:2}
