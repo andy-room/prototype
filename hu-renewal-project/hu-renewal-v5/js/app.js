@@ -3498,24 +3498,59 @@ function dtSbLift() { const b = document.querySelector('.dt-sb'); if (!b) return
   const lift = f && !f.hidden && f.getClientRects().length ? Math.max(0, Math.round(innerHeight - f.getBoundingClientRect().top)) : 0; b.style.setProperty('--dt-sb-lift', lift + 'px'); }
 document.addEventListener('scroll', dtSbLift, { capture: true, passive: true }); addEventListener('resize', dtSbLift);
 addEventListener('resize', () => document.querySelector('.dt-sb')?._place?.());   // 2026-12-24: 화면을 넓히면 본문 폭은 그대로여도 위치가 옮겨 감 — 요약 바도 다시 맞춤
-/* 2026-12-24 맨 위로 버튼(시안 261223_맨위로버튼): 콘텐츠(목록 · 상세 크게 보기)를 아래로 내리면 오른쪽 아래에 뜸 — 화면 오른쪽 아래 구석(PC · 태블릿 24, 모바일 16), 화면 아래에 붙은 막대(요약 바 · 구매 버튼 · 탭 바) 위 12 */
+/* 2026-12-24 맨 위로 버튼(시안 261223_맨위로버튼) · 2026-12-28 앤디님 수정 요청(PR #10): 로그인 흐름 · 스킬갤럭시(FT_HIDE)를 뺀 모든 화면, 모바일 콘텐츠 상세(화면을 덮는 정보 패널)에도 — 오른쪽 아래 구석(PC · 태블릿 24, 모바일 16), 화면 아래에 붙은 막대(요약 바 · 구매 버튼 · 탭 바) 위 12. 푸터에서는 밀려 올라가지 않고 제자리에서 위에 겹쳐 보임(팝업 딤보다는 아래), 나타남 · 사라짐은 효과 없이 바로 */
 const TOTOP = document.createElement('button'); TOTOP.type = 'button'; TOTOP.className = 'totop'; TOTOP.setAttribute('aria-label', '맨 위로'); TOTOP.innerHTML = ic('<path d="M12 19V5M19 12l-7-7-7 7"/>', 20); document.body.appendChild(TOTOP);
+const toTopPkb = () => [...document.querySelectorAll('.peek .pk-b')].find(e => { const r = e.getBoundingClientRect(); return r.height && r.left < innerWidth - 1 && r.right > 1 && r.top < innerHeight - 1 && getComputedStyle(e).visibility !== 'hidden'; });
+const toTopPanel = () => innerWidth <= 767 ? toTopPkb() : null;   // 모바일 콘텐츠 상세 = 화면을 덮는 정보 패널(그 안에서 스크롤)
+/* PC · 태블릿 옆 정보 패널이 열려 있으면 버튼 두 개(각자 따로 스크롤) — 목록용(TOTOP, 56)은 패널 왼쪽, 패널용(TOTOP2, 40)은 패널 안 오른쪽 아래 */
+const TOTOP2 = TOTOP.cloneNode(true); TOTOP2.setAttribute('aria-label', '정보 패널 맨 위로'); TOTOP2.classList.add('sm'); document.body.appendChild(TOTOP2);
+const toTopBoxes = () => { const pb = toTopPanel(); return pb ? [pb] : [mainEl, ...(document.body.classList.contains('dash-full') ? [document.getElementById('dash')] : [])]; };   // 스크롤하는 칸: 모바일 상세 패널 / 본문 / PC 마이클래스(크게 보기)
+/* 2026-12-28(팀장님 결정 = B안): 400px 넘게 내려가 있으면 항상 보임 · 목록과 정보 패널이 함께 눌리는 화면에서는 목록 쪽 버튼만 */
+const toTopDeep = e => e.scrollTop > 400;
 function toTopSync() {
-  const on = (current[0] === 'contents' || !!view.querySelector('.dtp')) && Math.max(mainEl.scrollTop, scrollY) > 400 && !(PK && PK.sec.isConnected && PK.sec.classList.contains('peeking'));   // 화면에 없는 옛 정보 패널은 세지 않음
+  const pb = toTopPanel();
+  const peeking = !pb && PK && PK.sec.isConnected && PK.sec.classList.contains('peeking');   // PC · 태블릿 옆 정보 패널이 열려 있으면 숨김(버튼 자리와 겹침)
+  const sp = peeking && !FT_HIDE.includes(current[0]) ? toTopPkb() : null, spr = sp && sp.getBoundingClientRect(), cw = document.documentElement.clientWidth;
+  const shut = ['tcn-open', 'm-search', 'flt-lock', 'fnd-lock'].some(c => document.body.classList.contains(c));   // 시트 · 검색 화면 · 팝업이 열려 있으면 숨김
+  const sm = peeking && document.querySelector('.scrim'), dim = !!sm && getComputedStyle(sm).display !== 'none' && getComputedStyle(sm).pointerEvents !== 'none';   // 태블릿: 딤이 뒤 목록 스크롤을 막으면 목록 쪽 버튼은 숨김
+  TOTOP2.classList.toggle('on', !!sp && dim && toTopDeep(sp) && !shut);   // 패널 버튼은 목록이 딤에 막힌 태블릿에서만(PC는 목록 버튼 하나)
+  if (sp) { TOTOP2.style.right = Math.round(cw - spr.right + 16) + 'px'; TOTOP2.style.bottom = Math.round(innerHeight - spr.bottom + 12) + 'px'; }
+  const deep = [...toTopBoxes(), ...(pb ? [] : [document.scrollingElement])].some(e => e && toTopDeep(e));
+  const sb = document.querySelector('.dt-sb'), sbGone = !!sb && !sb.classList.contains('on') && sb.getClientRects().length > 0;   // 2026-12-28(사용자 지정 「같이 사라져야」): 요약 바가 있는 화면은 바가 내려가면 버튼도 함께 숨김
+  const on = !FT_HIDE.includes(current[0]) && deep && !shut && !dim && !sbGone;
   TOTOP.classList.toggle('on', on); if (!on) return;
-  const side = innerWidth <= 767 ? 16 : 24, x = document.documentElement.clientWidth - side - TOTOP.offsetWidth;   // 자리 = 화면 오른쪽 아래 구석
+  const side = innerWidth <= 767 ? 16 : 24, x = cw - side - TOTOP.offsetWidth;   // 자리 = 화면 오른쪽 아래 구석
   let bottom = side, right = side;
-  document.querySelectorAll('.dt-sb.on, .dtp .dtp-hs>.pk-act, .dtp>.tts, .bnav').forEach(b => { const cs = getComputedStyle(b), r = b.getBoundingClientRect();
-    if (cs.position !== 'fixed' || cs.visibility === 'hidden' || !r.height || r.right <= x - 8) return;   // 옆으로 겹치지 않으면 올리지 않음
+  const bars = pb ? pb.closest('.peek').querySelectorAll('.pk-foot') : document.querySelectorAll('.dt-sb.on, .dtp .dtp-hs>.pk-act, .dtp>.tts, .bnav');
+  bars.forEach(b => { const cs = getComputedStyle(b), r = b.getBoundingClientRect();
+    if ((!pb && cs.position !== 'fixed') || cs.visibility === 'hidden' || !r.height || r.right <= x - 8) return;   // 옆으로 겹치지 않으면 올리지 않음
     const lift = b.matches('.dt-sb') ? parseFloat(cs.bottom) + b.offsetHeight : r.top < innerHeight ? innerHeight - r.top : 0;   // 요약 바는 올라오는 중에도 다 올라온 높이로
     if (lift) bottom = Math.max(bottom, lift + 12);
     if (lift && b.matches('.dt-sb')) right = Math.round(document.documentElement.clientWidth - r.right); });   // 요약 바 위에 얹힐 때는 바의 오른쪽 선에 맞춤
-  const f = document.getElementById('ft'); if (f && !f.hidden && f.getClientRects().length) bottom = Math.max(bottom, innerHeight - f.getBoundingClientRect().top + 12);
+  const nav = !pb && document.querySelector('.bnav'), ncs = nav && getComputedStyle(nav);   // 태블릿: 탭 바와 옆으로 겹치지 않으면 같은 줄(아래 선 맞춤)
+  if (ncs && ncs.display !== 'none' && ncs.visibility !== 'hidden' && bottom === side && nav.getBoundingClientRect().right <= x - 8) bottom = parseFloat(ncs.bottom) + (nav.offsetHeight - TOTOP.offsetHeight) / 2;   // 같은 줄 = 가운데 맞춤
+  if (sp) right = Math.round(cw - sp.closest('.peek').getBoundingClientRect().left + 16);   // 옆 패널이 열리면 목록 영역의 오른쪽 아래로
+  const sr = !pb && innerWidth <= 767 && document.querySelector('.bn-sr'), rr = sr && sr.getBoundingClientRect();   // 모바일 = 아래 검색 동그라미와 가운데 맞춤
+  if (rr && rr.width && bottom > side && cw - rr.right <= side + 8) right = Math.round(cw - rr.left - rr.width / 2 - TOTOP.offsetWidth / 2);   // 검색이 구석에 있고 버튼이 그 위에 쌓일 때만(탭 바가 가운데로 모이는 너비에서는 겹쳐짐)
   TOTOP.style.bottom = Math.round(bottom) + 'px'; TOTOP.style.right = right + 'px';
 }
 let toTopT = 0; const toTopQueue = () => { requestAnimationFrame(toTopSync); clearTimeout(toTopT); toTopT = setTimeout(toTopSync, 320); };   // 320 = 요약 바 · 탭 바가 움직인 뒤 다시
 document.addEventListener('scroll', toTopQueue, { capture: true, passive: true }); addEventListener('resize', toTopQueue); addEventListener('hashchange', toTopQueue); document.addEventListener('click', toTopQueue);
-TOTOP.onclick = () => { const o = { top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }; mainEl.scrollTo(o); scrollTo(o); };
+/* 2026-12-28(사용자 지정 「덜커덩」): 브라우저 기본 부드러운 스크롤 대신 천천히 출발 · 천천히 멈추는 한 가지 움직임(0.35~0.7초). 직접 휠 · 터치하면 바로 멈춤, 「동작 줄이기」면 바로 이동 */
+let toTopRaf = 0;
+function toTopGo(els) {
+  cancelAnimationFrame(toTopRaf);
+  const L = els.filter(e => e && e.scrollTop > 0).map(e => [e, e.scrollTop]); if (!L.length) return;
+  const to = k => L.forEach(([e, y]) => e.scrollTo({ top: y * (1 - k), behavior: 'instant' }));
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return to(1);
+  const dur = Math.min(700, 350 + Math.max(...L.map(x => x[1])) * .12), ev = ['wheel', 'touchstart'];
+  const stop = () => { cancelAnimationFrame(toTopRaf); ev.forEach(t => removeEventListener(t, stop, true)); };
+  ev.forEach(t => addEventListener(t, stop, { capture: true, passive: true }));
+  let t0; const step = now => { t0 ??= now; const p = Math.min(1, (now - t0) / dur); to(p < .5 ? 4 * p * p * p : 1 - (2 - 2 * p) ** 3 / 2); if (p < 1) toTopRaf = requestAnimationFrame(step); else stop(); };
+  toTopRaf = requestAnimationFrame(step);
+}
+TOTOP.onclick = () => toTopGo([...toTopBoxes(), ...(toTopPanel() ? [] : [document.scrollingElement])]);
+TOTOP2.onclick = () => toTopGo([toTopPkb()]);
 function dtSumBar(cd, A) {
   if (DT_SB_IO) DT_SB_IO.disconnect(); if (DT_SB_RO) DT_SB_RO.disconnect(); DT_SB_IO = DT_SB_RO = null;
   if (S.dtSbX && S.dtSbX !== cd) S.dtSbX = null;
@@ -3529,7 +3564,7 @@ function dtSumBar(cd, A) {
   const place = () => { if (!A.isConnected) return; const r = A.getBoundingClientRect(); bar.style.left = r.left + 'px'; bar.style.width = r.width + 'px'; chips.forEach(s => s.classList.remove('off')); for (let i = chips.length - 1; i >= 0 && cw.scrollWidth > cw.clientWidth + 1; i--) chips[i].classList.add('off'); };
   bar._place = place;
   place(); dtSbLift(); if (window.ResizeObserver) { DT_SB_RO = new ResizeObserver(place); DT_SB_RO.observe(A); }
-  DT_SB_IO = new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < innerHeight / 2; if (on) place(); bar.classList.toggle('on', on); bar.inert = !on; }, { threshold: 0 });
+  DT_SB_IO = new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < innerHeight / 2; if (on) place(); bar.classList.toggle('on', on); bar.inert = !on; toTopSync(); }, { threshold: 0 });
   DT_SB_IO.observe(hero);
 }
 /* 2026-12-21(11번 상단 고정탭): 크게 보기 = 헤드 카드 바로 아래 · 첫 구역 위에 밑줄 탭(.pills.ut 재사용). 구역이 있는 것만 · 누르면 그 구역으로 · 스크롤하면 지금 구역이 켜짐
