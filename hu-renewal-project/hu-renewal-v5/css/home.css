@@ -8382,9 +8382,8 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 /* 화면 틀 안 오류(§7 화면 데이터 전체 실패) = 메뉴 · 푸터 그대로, 본문만 한 장 — V5 완료 화면과 같은 결(아이콘 원 56 · 24) */
 .err-in{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:min(72vh,640px);max-width:400px;margin:0 auto;padding:var(--spacing-16) var(--spacing-8);text-align:center}
 .err-in .lvq-ic{margin-bottom:var(--spacing-10)}
-/* 푸터 = 전체(홈) · 축약(나머지 · 로그인) 두 가지(2026-12-28 사용자 지정), 둘 다 맨 윗선 = 중간 선보다 진한 회색(--line-strong, 검정 아님 — 12-29 사용자 지정).
+/* 푸터 = 전체(홈) · 축약(나머지 · 로그인) 두 가지(2026-12-28 사용자 지정), 둘 다 맨 윗선 = 아래 선들과 같은 회색(--line, 위쪽 .ft 규칙 — 12-29 사용자 지정, 같은 날 --line-strong에서 되돌림).
    전체 = 10-1안(2026-12-29 사용자 지정, 12-28의 정리안 D 대신) = 메뉴 줄(Service · Family) → 왼쪽 회사 정보 ↔ 오른쪽 고객행복센터. 마크업 = js/app.js ftShow */
-.ft{border-top:var(--border-1) solid var(--line-strong)}
 .ft:not(.ft-sm){padding-top:0}
 .lg-ft[hidden]{display:none}
 /* 메뉴 줄: 제목 = 고객행복센터 제목과 같은 16 볼드, 항목 16(2026-12-29 사용자 지정 — 14로 내렸다가 다시 16), 항목 사이 20, 두 묶음 사이 = 선 양옆 24 */
