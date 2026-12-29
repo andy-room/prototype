@@ -2462,7 +2462,7 @@ body[data-page="search"] #view{max-width:960px}   /* V5 4차: 통합검색 = 축
 @media (min-width:1024px){
   .sec.pk-ready,.sec.pk-ready.peeking{display:block}
   .peek{position:fixed;z-index:40;top:calc(var(--top) + 12px);right:12px;bottom:12px;left:auto;width:var(--pkw,var(--pkd));height:auto!important;max-height:none!important;
-    display:flex;flex-direction:column;align-self:stretch;justify-self:stretch;border-radius:var(--radius-lg);background:var(--nf6f6f7);box-shadow:0 0 0 1px var(--line),var(--shadow-lg);overflow:hidden;
+    display:flex;flex-direction:column;align-self:stretch;justify-self:stretch;border-radius:var(--radius-lg);background:var(--nf6f6f7);box-shadow:0 0 0 1px var(--color-gray-600);overflow:hidden;
     opacity:0;transform:translateX(28px);visibility:hidden;pointer-events:none;transition:opacity .25s,transform .38s cubic-bezier(.22,.9,.25,1),visibility 0s linear .38s}
   .peeking .peek{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .25s,transform .38s cubic-bezier(.22,.9,.25,1)}
   .peek .pk-b{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
@@ -2635,8 +2635,9 @@ body.pk-instant .peek,body.pk-instant .pk-rz{transition:none!important}
 .nl-pg button svg{width:16px;height:16px}
 /* 105차: 태블릿 정보 패널 = 갤럭시 오른쪽 패널과 같은 떠 있는 둥근 상자(위 · 오른쪽 · 아래 12px, 너비 = 같은 기본 너비) — 갤럭시로 가고 올 때 패널 크기 · 자리가 그대로 이어지게(전에는 화면 끝에 붙은 460px 시트) */
 @media (min-width:768px) and (max-width:1023px){
-  .peek{top:calc(var(--top) + 12px);right:12px;bottom:12px;width:var(--pkw,var(--pkd));border-radius:var(--radius-lg);box-shadow:0 0 0 1px var(--line),var(--shadow-lg);transform:translateX(calc(100% + 24px))}
+  .peek{top:calc(var(--top) + 12px);right:12px;bottom:12px;width:var(--pkw,var(--pkd));border-radius:var(--radius-lg);box-shadow:0 0 0 1px var(--color-gray-600);transform:translateX(calc(100% + 24px))}
 }
+@media (min-width:768px){ [data-theme='dark'] .peek{box-shadow:0 0 0 1px var(--line),var(--shadow-lg)} }   /* 정보 패널 테두리 gray-600 · 그림자 없음은 라이트만 — 다크는 기존 그대로 */
 
 /* 106차: 마이클래스 화면(#dashboard) — 왼쪽(프로필 · 목표 커리어 상자 → 마이 스킬) · 오른쪽 학습 현황 정사각형 상자(학습 시간 분포 포함) · 아래 나의 강의(콘텐츠 카드) */
 .fd2{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:var(--spacing-8);align-items:stretch}
@@ -5034,49 +5035,35 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .pk-cps-act .btn.hb.on{color:var(--heart)}
 /* 2026-12-06(사용자 지정 · 시안 A 줄 정리형): 축약 푸터 — 링크 줄 + 저작권(양 끝) / 회사 정보 세 줄. 항목 사이 세로선 1px · 11, 넘치면 항목째 다음 줄 */
 .ft.ft-sm{line-height:var(--lh-body)}
-/* 2026-12-16(사용자 지정): 약식 푸터 고객행복센터 = 링크 줄 다음 줄 글자 버튼 「고객행복센터 1588-6559 ›」 — 줄 전체 = 고객행복센터 페이지(::after가 덮음), 모바일만 번호 = 전화 걸기 */
-.ft-csl{position:relative;display:inline-flex;align-items:center;gap:var(--spacing-3);font-size:var(--fs-s);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}
-.ft-csl-go{color:var(--typography-black-80);font-weight:var(--font-medium)}
-.ft-csl-go::after{content:"";position:absolute;inset:calc(var(--spacing-2) * -1)}
-.ft-csl-tel{font-weight:var(--font-bold);color:var(--ink);pointer-events:none}
-.ft-csl svg{flex:none;width:16px;height:16px;color:var(--icon-solid)}
-.ft-csl:hover .ft-csl-go{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* 2026-12-16(사용자 지정): 약식 푸터 고객행복센터 = 「고객행복센터 1588-6559 ›」 글자 버튼 — 전체 = 고객행복센터 페이지(::after가 덮음), 번호 = 전화 걸기(2026-12-29부터 전 기기) */
+.ft-csl{position:relative;display:inline-flex;align-items:center;gap:var(--spacing-3);white-space:nowrap}
+.ft-csl-go{color:var(--typography-black-80)}
+.ft-csl-go::after{content:"";position:absolute;inset:calc(var(--spacing-4) * -1) calc(var(--spacing-2) * -1)}
+.ft-csl-tel{position:relative;z-index:1;padding:var(--spacing-2) 0;margin:calc(var(--spacing-2) * -1) 0;font-weight:var(--font-bold);color:var(--ink)}
+.ft-csl svg{flex:none;width:16px;height:16px;margin-left:calc(var(--spacing-1) * -1);color:var(--icon-solid)}
+.ft-csl-tel:hover,.ft-csl:not(:has(.ft-csl-tel:hover)):hover .ft-csl-go{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .ft-csl-go:focus-visible{outline:var(--border-2) solid var(--ac);outline-offset:2px;border-radius:var(--radius-xs,2px)}
-@media (max-width:767px){ .ft-csl-tel{position:relative;z-index:1;pointer-events:auto;padding:var(--spacing-2) 0;margin:calc(var(--spacing-2) * -1) 0} }
-.ft-sep{display:flex;flex-wrap:wrap;align-items:center;row-gap:var(--spacing-1);margin:0}
-.ft-sep>*{position:relative;padding:0 var(--spacing-6);word-break:keep-all}
-.ft-sep>*:first-child{padding-left:0}
-.ft-sep>*+*::before{content:"";position:absolute;left:0;top:50%;width:1px;height:11px;margin-top:-5.5px;background:var(--line)}
-.ft-sep a{color:var(--typography-black-80);font-weight:var(--font-medium)}
-.ft-sep a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.ft-sep a b{font-weight:var(--font-bold);color:var(--ink)}
-.ft-sep a span{margin-left:var(--spacing-1);color:var(--typography-black-45)}
-@media (max-width:767px){.ft-sep>*{padding:0 var(--spacing-4)}.ft-sep>*:first-child{padding-left:0}}
-/* 2026-12-28(사용자 지정 「모바일 · 패드 중앙 배치 · 가능하면 가로 1열 · 모바일은 고객센터만 내려가게 · 로그인도 공통」): 축약 푸터 = 한 줄(.ft-a-row).
-   PC = 왼쪽부터 + 저작권 오른쪽 끝(앞 선 없음) · 태블릿 = 가운데 한 줄 · 모바일 = 약관 2종 | 회사 정보 한 줄 → 고객행복센터 → 저작권 맨 아래(order) — 저작권은 같은 날 사용자 지정 「가로폭이 줄었을 때 제일 아래로」 */
-.ft-a-row{font-size:var(--fs-s);letter-spacing:var(--tracking-tight)}
-.ft-a-row>small{font-size:var(--fs-s);color:var(--typography-black-45);white-space:nowrap}
-.ft-a-row>*:last-child{padding-right:0}
-.ft-a-row .ft-csl-tel{font-weight:var(--font-bold);color:var(--ink)}
-.ft-a-row .ft-csl-go::after{inset:calc(var(--spacing-2) * -1) var(--spacing-4)}
-@media (min-width:1024px){ .ft .ft-a-row>small{margin-left:auto} .ft .ft-a-row>small::before{content:none} }
-@media (max-width:1023px){ .ft-a-row{justify-content:center} }
-@media (max-width:767px){
-  .ft-a-row{row-gap:var(--spacing-4)}
-  .ft-a-row>*,.ft-a-row>*:first-child{padding:0 var(--spacing-3)}
-  .ft-a-row>*:first-child{padding-left:0}
-  .ft-a-row>.ft-csl{order:1;flex:0 0 100%;justify-content:center;padding:0}
-  .ft-a-row>small:last-child{order:2;flex:0 0 100%;padding:0;text-align:center}
-  .ft-a-row>.ft-csl::before,.ft-a-row>small::before{content:none}
-}
+/* 2026-12-29(사용자 지정 「정책서 기반으로 약식도」 — 전체 푸터 10-1안과 같은 결, 항목 = 「(완) 푸터」 §4.1): 축약 푸터(.ft-a-row) = 항목 사이 선 없이 간격 20.
+   PC · 태블릿 = 약관 2종 · 회사 정보 · Ⓒ 왼쪽 ↔ 고객행복센터 오른쪽 끝, 세로선 없음(같은 날 사용자 지정 「서브페이지에서 고객센터를 우측 끝으로 · 중간 라인도 빼주고」)
+   · 모바일 · 정보 패널로 좁아진 PC = 약관 2종 · 회사 정보 → 고객행복센터 → Ⓒ 세 줄 가운데 · 로그인(.lg-ft) = 아래 따로 */
+.ft-a-row{display:flex;align-items:center;gap:var(--spacing-4) var(--spacing-10);font-size:var(--fs-s);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}
+.ft-a-row nav{display:flex;gap:var(--spacing-10);white-space:nowrap}
+.ft-a-row nav a{color:var(--typography-black-80)}
+.ft-a-row nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.ft-a-row nav b{font-weight:var(--font-bold);color:var(--ink)}
+.ft-a-row>small{font-family:var(--font-number);font-size:var(--fs-s);color:var(--typography-black-45);white-space:nowrap}
+@media (min-width:768px){ .ft .ft-a-cs{order:1;margin-left:auto} }
+@media (max-width:767px){ .ft .ft-a-row{flex-direction:column} }
 /* ===== 결제 · 구매내역(2026-12-06 사용자 지정 — 톤 = 설정 · 회원정보 · 마이클래스: .msg 페이지 · 옅은 회색 면 상자 · 상태 배지 .ms-st · 고스트 탭 · 게시판형 줄) =====
    주문서 = 한 칸(폭 640), 섹션은 카드를 겹치지 않고 구분선으로 나눔(정책서 §2-1) · 모바일은 결제 금액 + 결제하기가 아래에 붙음 */
 .msg.od{max-width:640px}
 .msg.od.odd,.msg.od.odr{max-width:720px}
 .od h1{margin-top:0}
 .od-ban{display:flex;gap:var(--spacing-6);margin-top:var(--spacing-10);padding:var(--spacing-6) var(--spacing-8);border-radius:var(--radius-md);background:var(--st-err-bg);color:var(--st-err)}
-.od-ban svg{flex:none;width:20px;height:20px;margin-top:1px}
-.od-ban b{display:block;font-size:var(--fs-m);font-weight:var(--font-bold);letter-spacing:var(--tracking-tight)}
+.od-ban svg{flex:none;width:20px;height:calc(var(--fs-m) * var(--lh-body))}   /* 2026-12-29: 아이콘 20은 그대로, 칸 높이 = 제목 첫 줄 → 글자와 세로 가운데가 맞음 */
+.od-ban b{display:block;font-size:var(--fs-m);font-weight:var(--font-normal);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}   /* 2026-12-29 사용자 지정: 결제 실패 경고문 = 오류 색 16 레귤러(HU-Library hu/banner error) */
+.od-ban.end b{font-weight:var(--font-bold)}   /* 노란 안내는 볼드 그대로 */
+.od-ban.mb-ban{margin-top:0}   /* 앱 멤버십 결제 실패 — 주문 결제 실패와 같은 모양 */
 .od-ban p{margin-top:var(--spacing-1);font-size:var(--fs-s);line-height:var(--lh-body);color:var(--typography-black-80);letter-spacing:var(--tracking-tight)}
 .od-ban.end{background:var(--fill);color:var(--ink)}
 .od-ban.end svg{color:var(--typography-black-45)}
@@ -5495,19 +5482,15 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
 /* 2026-12-19(사용자 지정 「모바일 · 타블렛 첫 로그인 페이지 왼쪽 위 로고(앞 심볼만) · 푸터(첫 로그인 페이지만, 기획 코멘트 수준 정보, 화면 바닥), 스타일은 v5 유지」):
    ① 모바일 = 왼쪽 위 HU 심볼(마크만, 37×22 = 홈 로고 줄 · 위쪽 바 마크와 같은 크기 · 색 #FF0019) — X(오른쪽 위)와 같은 줄(위 8 · 높이 40), 왼쪽 16 = 본문 선.
       태블릿은 왼쪽 갤럭시 패널에 로고가 이미 있어 넣지 않음 ② 모바일 · 태블릿 = .au-main 바닥 푸터(내용은 남은 공간 가운데, 푸터와 최소 32 · 바닥 24),
-      2026-12-28부터 축약 푸터와 똑같음(.ft-a-row, 가운데), 모양 = 축약 푸터(.ft-sep 1px 선 · 글자 14 · 검정 80 · Ⓒ 검정 45). PC도 같은 푸터(12-19 오후) */
+      2026-12-28부터 축약 푸터와 똑같음(.ft-a-row, 가운데), 모양 = 축약 푸터(글자 14 · 검정 80 · Ⓒ 검정 45). PC도 같은 푸터(12-19 오후) */
 .lg-logo{display:none}   /* 2026-12-19(사용자 지정 「PC에도 넣어줘」 — 정책서 2번 푸터 「항상」): 바닥 푸터는 PC도 같음(오른쪽 영역 바닥) */
 .au-main:has(>.lg-ft){flex-direction:column;align-items:center;justify-content:flex-start;padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--spacing-12))}
 .au-main:has(>.lg-ft)>.au-card{margin-block:auto}
 /* 2026-12-28(사용자 지정 「로그인도 축약 버전 공통으로」): 내용 · 모양 = 축약 푸터(.ft-a-row) 그대로, 오른쪽 영역(PC 반 화면) 가운데 */
-.lg-ft{container-type:inline-size;width:100%;margin-top:var(--spacing-16);font-size:var(--fs-s);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}
-.lg-ft .ft-a-row{justify-content:center}
-@container (max-width:485px){   /* 오른쪽 영역이 좁아 한 줄에 안 들어가면(PC 1024 등) 모바일처럼 고객행복센터 → 저작권 순서로 내려감 */
-  .lg-ft .ft-a-row{row-gap:var(--spacing-4)}
-  .lg-ft .ft-a-row>.ft-csl{order:1;flex:0 0 100%;justify-content:center;padding:0}
-  .lg-ft .ft-a-row>small:last-child{order:2;flex:0 0 100%;padding:0;text-align:center}
-  .lg-ft .ft-a-row>.ft-csl::before,.lg-ft .ft-a-row>small::before{content:none}
-}
+.lg-ft{width:100%;margin-top:var(--spacing-16);font-size:var(--fs-s);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}
+/* 2026-12-29(사용자 지정 「로그인 축약 정보는 디바이스 상관없이 모바일 폭 형태로」): PC · 태블릿도 가운데
+   → 같은 날(「모바일 약식 푸터와 동일하게, 회사 정보만 빼줘」): 모든 폭 = 약관 2종 → 고객행복센터 → Ⓒ 세 줄 */
+.lg-ft .ft-a-row{flex-direction:column}
 @media (max-width:767px){
   .lg-logo{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:var(--spacing-8);display:flex;align-items:center;height:40px;color:#000}
   .lg-logo svg{display:block;width:auto;height:22px}
@@ -7396,8 +7379,6 @@ body.cnfs-on{overflow:hidden}
 /* 2026-12-16(사용자 지정 「푸터 축약 버전 & 모바일에서 중앙 정렬」 → 「타블렛도」 → 같은 날 바로잡음 「모바일 축약버전일 때 · 서브일 때 두 가지 모두 충족할 때만 중앙 정렬」):
    가운데 정렬 = 모바일(~767) 축약 푸터(서브 화면)만 — SNS → 링크 줄 → Ⓒ 가운데. 전체 푸터(홈 · 모든 기기) · 태블릿 · PC 축약 푸터는 왼쪽 정렬 그대로 */
 @media (max-width:767px){
-  .ft-sep{justify-content:center}
-  .ft-sep>*:last-child{padding-right:0}
 }
 /* 2026-12-16(사용자 지정 「모바일에서 로고와 저작권 부분 맨 아래로 · 타블렛도 · 위에 인증 삼형제와 간격 좀 띄우기」): 모바일 · 태블릿(~1023) 전체 푸터 맨 아래 =
    인증 3개 → 로고 + Ⓒ(맨 끝). 인증 ↔ 로고 사이 = 24(줄 사이 16 + 8, 처음 32에서 줄임). PC는 그대로(로고 + Ⓒ 왼쪽 ↔ 인증 오른쪽) */
@@ -8405,93 +8386,85 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 /* 화면 틀 안 오류(§7 화면 데이터 전체 실패) = 메뉴 · 푸터 그대로, 본문만 한 장 — V5 완료 화면과 같은 결(아이콘 원 56 · 24) */
 .err-in{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:min(72vh,640px);max-width:400px;margin:0 auto;padding:var(--spacing-16) var(--spacing-8);text-align:center}
 .err-in .lvq-ic{margin-bottom:var(--spacing-10)}
-/* 2026-12-28(사용자 지정 「D 안으로 v5에 · 타입은 풀과 축약 두개만」 → 「고객센터와 휴넷 패밀리 위치 교체」): 푸터 = 전체(홈) · 축약(나머지 · 로그인) 두 가지, 둘 다 진한 윗선 1(--ink-bg).
-   전체 = 세 칸(기업교육 | 휴넷 패밀리 | 고객행복센터) → 약관 ↔ SNS → 회사 정보(항목 옅게 · 값 진하게) → (앱 홈) 앱 버전 → 로고 + © ↔ 인증. 마크업 = js/app.js ftShow */
-.ft{border-top:var(--border-1) solid var(--ink-bg)}
+/* 푸터 = 전체(홈) · 축약(나머지 · 로그인) 두 가지(2026-12-28 사용자 지정), 둘 다 맨 윗선 = 아래 선들과 같은 회색(--line, 위쪽 .ft 규칙 — 12-29 사용자 지정, 같은 날 --line-strong에서 되돌림).
+   전체 = 10-1안(2026-12-29 사용자 지정, 12-28의 정리안 D 대신) = 메뉴 줄(Service · Family) → 왼쪽 회사 정보 ↔ 오른쪽 고객행복센터. 마크업 = js/app.js ftShow */
 .ft:not(.ft-sm){padding-top:0}
 .lg-ft[hidden]{display:none}
-/* 왼쪽 = 기업교육 | 휴넷 패밀리, 오른쪽 끝 = 고객행복센터, 남는 폭은 그 사이(2026-12-28 사용자 지정) */
-.ftd-cs{display:grid;grid-template-columns:auto auto 1fr;border-bottom:var(--border-1) solid var(--line)}
-.ftd-cs>section{padding:28px var(--spacing-16)}
-.ftd-cs>section:first-child{padding-left:0}
-.ftd-cs>section:last-child{padding-right:0}
-.ftd-cs>section+section{border-left:var(--border-1) solid var(--line)}
-.ft h2{margin:0;color:var(--ink);font-size:var(--fs-s);font-weight:var(--font-bold);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}
-.ftd-cs p{margin:var(--spacing-2) 0 0;font-size:var(--fs-s);color:var(--typography-black-60)}
-.ftd-cs li a{color:var(--typography-black-80);white-space:nowrap}
-.ftd-cs li a:hover,.ftd-lk nav a:hover,.ftd-cert button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.ftd-biz h2 a,.ftd-tel h2 a{display:flex;align-items:center;gap:var(--spacing-1);width:fit-content}
-.ftd-cs h2 svg{flex:none;width:16px;height:16px;color:var(--icon-solid);transition:transform .15s}
-.ftd-cs h2 a:hover svg:last-child{transform:translateX(2px)}
-.ftd-biz h2 svg:first-child{margin-right:var(--spacing-1)}   /* 기업교육 = 앞 빌딩 아이콘 + 제목 + 화살표(바로가기) */
-.ftd-biz>p{margin-top:var(--spacing-6)}   /* 설명 · 링크 줄을 휴넷 패밀리 두 줄과 같은 높이에 */
-.ftd-biz>ul{display:flex;flex-wrap:wrap;gap:var(--spacing-2) var(--spacing-8);margin-top:var(--spacing-3)}
-.ftd-fam>ul{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:var(--spacing-3) var(--spacing-12);margin-top:var(--spacing-6)}
-.ftd-tel{position:relative;justify-self:end}
-/* 칸 전체 = 고스트 버튼(테두리 · 바탕 없음, 올림 · 누름만 옅은 바탕) → 고객행복센터 화면 */
-.ftd-tel h2 a::after{content:"";position:absolute;inset:var(--spacing-6) calc(-1 * var(--spacing-8)) var(--spacing-6) var(--spacing-8);border-radius:var(--radius-md);transition:background .15s}
-.ftd-tel h2 a:hover::after{background:var(--role-hover)}
-.ftd-tel h2 a:active::after{background:var(--role-pressed)}
+/* 메뉴 줄: 제목 = 고객행복센터 제목과 같은 16 볼드, 항목 16(2026-12-29 사용자 지정 — 14로 내렸다가 다시 16), 항목 사이 20, 두 묶음 사이 = 선 양옆 24 */
+.ftd-m{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-4) var(--spacing-12);padding:var(--spacing-10) 0;border-bottom:var(--border-1) solid var(--line);font-size:var(--fs-m);white-space:nowrap}
+.ftd-m section,.ftd-m ul{display:flex;align-items:center;gap:var(--spacing-10)}
+.ftd-m section+section::before{content:"";flex:none;width:1px;height:14px;margin-right:var(--spacing-2);background:var(--line-outline)}
+.ftd-m h2,.ftd-tel h2{margin:0;color:var(--ink);font-size:var(--fs-m);font-weight:var(--font-bold);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}
+.ftd-m li a{color:var(--typography-black-80)}
+.ftd-m li a:hover,.ftd-lk a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* 아래: 회사 정보 ↔ 세로선 + 고객행복센터(선에서 56, 오른쪽 여백 218 — 어느 PC 폭에서도 같음) */
+.ftd-b{display:flex;padding-top:var(--spacing-16)}
+.ftd-co{flex:0 1 auto;min-width:0;margin-right:auto;padding-right:var(--spacing-16)}
+.ftd-tel{flex:none;width:392px;box-sizing:border-box;padding-left:56px;border-left:var(--border-1) solid var(--line)}
+.ftd-tel>div{position:relative;width:max-content}
+.ftd-tel h2 a{display:inline-flex;align-items:center;gap:var(--spacing-2);color:inherit}
+.ftd-tel h2 a::after{content:"";position:absolute;inset:calc(var(--spacing-2) * -1) calc(var(--spacing-4) * -1);border-radius:var(--radius-sm)}   /* 제목 · 시간 = 고객행복센터 화면으로, 번호만 전화 걸기 */
 .ftd-tel h2 a:focus-visible{outline:none}
-.ftd-tel h2 a:focus-visible::after{outline:var(--border-2) solid var(--ac);outline-offset:-2px}
-.ftd-num{display:block;width:fit-content;margin-top:var(--spacing-4);color:var(--ink);font-size:var(--fs-l);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--trk-l);pointer-events:none}
-.ftd-lk{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-8);margin-top:var(--spacing-10)}
-.ftd-lk nav{display:flex;flex-wrap:wrap;gap:var(--spacing-2) var(--spacing-10)}
-.ftd-lk nav a{color:var(--typography-black-80);font-weight:var(--font-medium)}
-.ftd-lk nav b{font-weight:var(--font-bold);color:var(--ink)}
-.ftd-lk .ft-sns{margin-right:calc(-1 * var(--spacing-3))}
-.ftd-info{display:flex;flex-wrap:wrap;gap:var(--spacing-1) var(--spacing-10);margin:var(--spacing-6) 0 0}
+.ftd-tel h2 a:focus-visible::after{outline:var(--border-2) solid var(--ac)}
+.ftd-num:hover,.ftd-ph:hover,.ftd-tel>div:not(:has(.ftd-num:hover)):hover h2 a{text-decoration:underline;text-underline-offset:3px}
+.ftd-tel svg{flex:none;width:16px;height:16px;color:var(--icon-solid)}
+.ftd-num{position:relative;z-index:1;display:block;width:max-content;margin:var(--spacing-4) 0 var(--spacing-2);color:var(--ink);font-family:var(--font-number);font-size:var(--text-24);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--trk-l)}
+.ftd-tel p{margin:0}
+.ftd-lk{display:flex;gap:var(--spacing-10)}
+.ftd-lk a{color:var(--typography-black-80)}
+.ftd-lk b{font-weight:var(--font-bold);color:var(--ink)}
+/* 회사 정보 = 「항목 : 값」 같은 글자, 줄 간격 21(1.5 — 사용자 지정 「주소줄 행간 좁히기」), 주소는 늘 새 줄 */
+.ftd-info{margin-top:var(--spacing-6);line-height:1.5}
 .ftd-info:focus{outline:none}
-.ftd-info>div{display:flex;gap:var(--spacing-3)}
-.ftd-info dt{flex:none;color:var(--typography-black-45);white-space:nowrap}
-.ftd-info dd{margin:0;color:var(--typography-black-80)}
-.ftd-u{margin-left:var(--spacing-3);padding:0;font-size:inherit;line-height:inherit;letter-spacing:inherit;color:var(--typography-black-60);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-outline);white-space:nowrap}
-.ftd-u:hover{color:var(--ink);text-decoration-color:currentColor}
-.ftd-end{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--spacing-2) var(--spacing-8);margin-top:var(--spacing-8);color:var(--typography-black-45)}
-.ftd-logo{display:flex;color:var(--typography-black-45);transition:color .15s}
-.ftd-logo:hover{color:var(--ink)}
-.ftd-logo svg{display:block;width:auto;height:16px}
-.ftd-cert{display:flex;flex-wrap:wrap;gap:var(--spacing-1) var(--spacing-8);margin:0 0 0 auto}
-.ftd-cert button{padding:0;font-size:var(--fs-s);line-height:inherit;letter-spacing:var(--tracking-tight);color:var(--typography-black-60)}
+.ftd-info dl{display:flex;flex-wrap:wrap;column-gap:var(--spacing-10);margin:0}
+.ftd-info dt,.ftd-info dd{display:inline;margin:0}
+.ftd-u{margin-left:var(--spacing-4);padding:0;font-size:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-outline);white-space:nowrap}
+.ftd-u:hover,.ftd-cert button:hover span{color:var(--ink);text-decoration-color:currentColor}
+/* 인증 = 방패 16 + 밑줄 글자(「사업자정보확인」과 같은 모양), 주소 줄과 4 */
+.ftd-cert{display:flex;flex-wrap:wrap;column-gap:var(--spacing-10);margin:var(--spacing-2) 0 0;line-height:1.5}
+.ftd-cert button{display:inline-flex;align-items:center;gap:var(--spacing-3);padding:0;font-size:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;white-space:nowrap}
+.ftd-cert span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-outline)}
+.ftd-cert svg{flex:none;width:16px;height:16px;color:var(--icon-solid)}
 .ft-app{margin-top:var(--spacing-8)}
+.ftd-end{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-4) var(--spacing-8);margin-top:var(--spacing-10)}
+.ftd-logo{display:flex;color:var(--ink-bg)}
+.ftd-logo svg{display:block;width:auto;height:20px}
+[data-theme='dark'] .ftd-logo{color:var(--icon-solid)}   /* 다크의 --ink-bg는 버튼용 회색이라 로고가 흐려 보임 → SNS 기호와 같은 색 */
+.ftd-end .ft-sns{margin-left:var(--spacing-2)}
+/* 태블릿 · 모바일 = Service · Family 두 줄(항목 시작 자리 맞춤) → 고객행복센터(위아래 선, 왼쪽) → 회사 정보(2026-12-29 사용자 지정 「768일 때도 모바일과 같은 형태」) */
 @media (max-width:1023px){
-  .ftd-cs>section{padding-inline:var(--spacing-12)}
-  .ftd-tel h2 a::after{left:var(--spacing-6);right:calc(-1 * var(--spacing-6))}
-  .ftd-cert{margin-left:0}
+  .ftd-m{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--spacing-6) var(--spacing-10);align-items:baseline}
+  .ftd-m section{display:contents}
+  .ftd-m section+section::before{content:none}
+  .ftd-m ul{flex-wrap:wrap;row-gap:var(--spacing-3)}
+  .ftd-b{flex-direction:column;padding-top:0}
+  .ftd-tel{order:-1;width:auto;padding:var(--spacing-10) 0;border-left:0;border-bottom:var(--border-1) solid var(--line)}
+  .ftd-co{margin:0;padding:var(--spacing-10) 0 0}
 }
 @media (max-width:767px){
-  .ftd-cs{grid-template-columns:minmax(0,1fr)}
-  .ftd-cs>section{padding:var(--spacing-8) 0}
-  .ftd-biz>p{margin-top:var(--spacing-4)}
-  .ftd-cs>section+section{border-left:0;border-top:var(--border-1) solid var(--line)}
-  .ftd-fam>ul{grid-template-columns:repeat(2,1fr);justify-content:stretch;column-gap:0;margin-top:var(--spacing-4)}
-  .ftd-tel{justify-self:stretch}
-  .ftd-tel h2 a::after{inset:var(--spacing-3) calc(-1 * var(--spacing-4))}
-  .ftd-num{position:relative;z-index:1;pointer-events:auto}   /* 모바일만 번호 = 전화 걸기 */
-  .ft:not(.ft-sm):not([hidden]){display:flex;flex-direction:column}
-  .ftd-lk{display:contents}
-  .ftd-lk nav{order:1;margin-top:var(--spacing-10)}
-  .ftd-info{order:2;display:grid;gap:var(--spacing-1)}
-  .ftd-info>div{gap:var(--spacing-6)}
-  .ftd-info dt{width:92px}
-  .ftd-info .ftd-u[data-ftx]{display:block;margin:var(--spacing-1) 0 0}
-  .ftd-lk .ft-sns{order:3;margin:var(--spacing-8) 0 0 calc(-1 * var(--spacing-3))}
-  .ft>.ft-app{order:4}
-  .ftd-end{order:5}
-  .ftd-cert{flex:0 0 100%}
+  .ftd-m,.ftd-m h2,.ftd-tel h2{font-size:var(--fs-s)}   /* 모바일만 메뉴 줄 · 고객행복센터 제목 16 → 14(2026-12-29 사용자 지정) */
+  .ftd-m{column-gap:var(--spacing-8)}
+  .ftd-m ul{gap:var(--spacing-4) var(--spacing-8)}
+  .ftd-cert{margin-top:var(--spacing-4);row-gap:var(--spacing-2)}
+  .ftd-end{row-gap:var(--spacing-6)}
+  .ftd-end .ft-sns{flex-basis:100%;margin-left:calc(var(--spacing-4) * -1)}
 }
-/* PC에서 정보 패널이 밀고 들어와 푸터가 840보다 좁아지면 태블릿 배치로, 560보다 좁으면 기업교육 한 줄 + 아래 두 칸 */
+/* 축약 푸터 위아래 여백(아래 = 바텀 메뉴 위로 24) */
+.ft.ft-sm{padding-top:var(--spacing-12)}
+@media (max-width:1023px){ body:not(.bn-off) .ft.ft-sm{padding-bottom:calc(var(--tab) + var(--spacing-12))} }
+/* PC에서 정보 패널이 밀고 들어와 푸터가 840보다 좁아지면 위 태블릿 · 모바일 배치로 */
 @media (min-width:1024px){
   .ft{container-type:inline-size}
   @container (max-width:840px){
-      .ftd-cs>section{padding-inline:var(--spacing-12)}
-    .ftd-tel h2 a::after{left:var(--spacing-6);right:calc(-1 * var(--spacing-6))}
-    .ftd-cert{margin-left:0}
-  }
-  @container (max-width:560px){
-    .ftd-cs{grid-template-columns:auto 1fr}
-    .ftd-cs>section.ftd-biz{grid-column:1/-1;padding-block:var(--spacing-12);border-bottom:var(--border-1) solid var(--line)}
-    .ftd-cs>section.ftd-fam{padding-left:0;border-left:0}
+    .ftd-m{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--spacing-6) var(--spacing-10);align-items:baseline}
+    .ftd-m section{display:contents}
+    .ftd-m section+section::before{content:none}
+    .ftd-m ul{flex-wrap:wrap;row-gap:var(--spacing-3)}
+    .ftd-b{flex-direction:column;padding-top:0}
+    .ftd-tel{order:-1;width:auto;padding:var(--spacing-10) 0;border-left:0;border-bottom:var(--border-1) solid var(--line)}
+    .ftd-co{margin:0;padding:var(--spacing-10) 0 0}
+    .ft .ft-a-row{flex-direction:column}
+    .ft .ft-a-cs{order:0;margin-left:0}
   }
 }
 /* 2026-12-24 맨 위로 버튼(시안 261223_맨위로버튼) */
