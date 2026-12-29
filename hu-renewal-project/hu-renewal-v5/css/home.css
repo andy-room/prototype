@@ -5042,7 +5042,7 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .ft-csl-tel:hover,.ft-csl:not(:has(.ft-csl-tel:hover)):hover .ft-csl-go{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .ft-csl-go:focus-visible{outline:var(--border-2) solid var(--ac);outline-offset:2px;border-radius:var(--radius-xs,2px)}
 /* 2026-12-29(사용자 지정 「정책서 기반으로 약식도」 — 전체 푸터 10-1안과 같은 결, 항목 = 「(완) 푸터」 §4.1): 축약 푸터(.ft-a-row) = 항목 사이 선 없이 간격 20.
-   PC · 태블릿 = 약관 2종 · 회사 정보 · 고객행복센터 왼쪽 ↔ Ⓒ 오른쪽 끝(같은 날 사용자 지정 「전체 좌 정렬 · 저작권 맨 우측 · 모바일은 중앙 유지」)
+   PC · 태블릿 = 약관 2종 · 회사 정보 · Ⓒ 왼쪽 ↔ 고객행복센터 오른쪽 끝, 세로선 없음(같은 날 사용자 지정 「서브페이지에서 고객센터를 우측 끝으로 · 중간 라인도 빼주고」)
    · 모바일 · 정보 패널로 좁아진 PC = 약관 2종 · 회사 정보 → 고객행복센터 → Ⓒ 세 줄 가운데 · 로그인(.lg-ft) = 아래 따로 */
 .ft-a-row{display:flex;align-items:center;gap:var(--spacing-4) var(--spacing-10);font-size:var(--fs-s);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}
 .ft-a-row nav{display:flex;gap:var(--spacing-10);white-space:nowrap}
@@ -5050,7 +5050,7 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .ft-a-row nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .ft-a-row nav b{font-weight:var(--font-bold);color:var(--ink)}
 .ft-a-row>small{font-family:var(--font-number);font-size:var(--fs-s);color:var(--typography-black-45);white-space:nowrap}
-@media (min-width:768px){ .ft .ft-a-row>small{margin-left:auto} }
+@media (min-width:768px){ .ft .ft-a-cs{order:1;margin-left:auto} }
 @media (max-width:767px){ .ft .ft-a-row{flex-direction:column} }
 /* ===== 결제 · 구매내역(2026-12-06 사용자 지정 — 톤 = 설정 · 회원정보 · 마이클래스: .msg 페이지 · 옅은 회색 면 상자 · 상태 배지 .ms-st · 고스트 탭 · 게시판형 줄) =====
    주문서 = 한 칸(폭 640), 섹션은 카드를 겹치지 않고 구분선으로 나눔(정책서 §2-1) · 모바일은 결제 금액 + 결제하기가 아래에 붙음 */
@@ -8461,7 +8461,7 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
     .ftd-tel{order:-1;width:auto;padding:var(--spacing-10) 0;border-left:0;border-bottom:var(--border-1) solid var(--line)}
     .ftd-co{margin:0;padding:var(--spacing-10) 0 0}
     .ft .ft-a-row{flex-direction:column}
-    .ft .ft-a-row>small{margin-left:0}
+    .ft .ft-a-cs{order:0;margin-left:0}
   }
 }
 /* 2026-12-24 맨 위로 버튼(시안 261223_맨위로버튼) */
