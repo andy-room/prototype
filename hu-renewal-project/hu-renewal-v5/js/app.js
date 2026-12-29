@@ -5892,7 +5892,7 @@ function mbJoin(trial = false, shut = true) {   // shut = [닫기](미구독은 
       <span class="mb-pn">${q.nm} 멤버십<small>${k === 'y' ? `<em>${MB_OFF}% 할인</em> · ` : ''}${q.cyc} 자동 결제</small></span><span class="mb-pp"><b>${won(q.won)}</b> / ${q.per}</span></button>`; };
   return `<div class="mb-pane mb-two" id="mbJoin"><div class="mb-col"><h3 class="mb-h3" id="mbPickT">멤버십 선택</h3>
       <div class="mb-plans" role="radiogroup" aria-labelledby="mbPickT">${plan('m')}${plan('y')}</div>
-      ${S.app ? '' : '<p class="mb-info">신용·체크카드로 정기결제되고, 언제든 해지할 수 있어요</p>'}
+      ${S.app ? '' : `<p class="mb-info">오늘 결제되고 ${p.cyc} 같은 금액이 자동으로 청구돼요. 언제든 해지할 수 있어요.</p>`}
       ${trial ? '<p class="mb-info warn">지금 가입하면 무료체험이 끝나요. 남은 체험 기간은 사라져요.</p>' : ''}</div>
     <div class="mb-col">${M.fail ? (S.app ? '<div class="mb-fail" role="alert"><b>결제가 완료되지 않았어요. 다시 시도해 주세요.</b></div>' : '<div class="mb-fail" role="alert"><b>결제에 실패했어요. 다시 시도해 주세요.</b><span>카드 한도가 부족해요. 다른 카드로 결제하거나 카드사에 문의해 주세요.</span></div>') : ''}
       ${mbAgree()}${MB_MINOR}
