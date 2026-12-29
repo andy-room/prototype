@@ -5059,8 +5059,10 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .msg.od.odd,.msg.od.odr{max-width:720px}
 .od h1{margin-top:0}
 .od-ban{display:flex;gap:var(--spacing-6);margin-top:var(--spacing-10);padding:var(--spacing-6) var(--spacing-8);border-radius:var(--radius-md);background:var(--st-err-bg);color:var(--st-err)}
-.od-ban svg{flex:none;width:20px;height:20px;margin-top:1px}
-.od-ban b{display:block;font-size:var(--fs-m);font-weight:var(--font-bold);letter-spacing:var(--tracking-tight)}
+.od-ban svg{flex:none;width:20px;height:calc(var(--fs-m) * var(--lh-body))}   /* 2026-12-29: 아이콘 20은 그대로, 칸 높이 = 제목 첫 줄 → 글자와 세로 가운데가 맞음 */
+.od-ban b{display:block;font-size:var(--fs-m);font-weight:var(--font-normal);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}   /* 2026-12-29 사용자 지정: 결제 실패 경고문 = 오류 색 16 레귤러(HU-Library hu/banner error) */
+.od-ban.end b{font-weight:var(--font-bold)}   /* 노란 안내는 볼드 그대로 */
+.od-ban.mb-ban{margin-top:0}   /* 앱 멤버십 결제 실패 — 주문 결제 실패와 같은 모양 */
 .od-ban p{margin-top:var(--spacing-1);font-size:var(--fs-s);line-height:var(--lh-body);color:var(--typography-black-80);letter-spacing:var(--tracking-tight)}
 .od-ban.end{background:var(--fill);color:var(--ink)}
 .od-ban.end svg{color:var(--typography-black-45)}

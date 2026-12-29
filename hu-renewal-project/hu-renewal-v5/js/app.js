@@ -5894,7 +5894,7 @@ function mbJoin(trial = false, shut = true) {   // shut = [닫기](미구독은 
       <div class="mb-plans" role="radiogroup" aria-labelledby="mbPickT">${plan('m')}${plan('y')}</div>
       ${S.app ? '' : `<p class="mb-info">오늘 결제되고 ${p.cyc} 같은 금액이 자동으로 청구돼요. 언제든 해지할 수 있어요.</p>`}
       ${trial ? '<p class="mb-info warn">지금 가입하면 무료체험이 끝나요. 남은 체험 기간은 사라져요.</p>' : ''}</div>
-    <div class="mb-col">${M.fail ? (S.app ? '<div class="mb-fail" role="alert"><b>결제가 완료되지 않았어요. 다시 시도해 주세요.</b></div>' : '<div class="mb-fail" role="alert"><b>결제에 실패했어요. 다시 시도해 주세요.</b><span>카드 한도가 부족해요. 다른 카드로 결제하거나 카드사에 문의해 주세요.</span></div>') : ''}
+    <div class="mb-col">${M.fail ? (S.app ? `<div class="od-ban mb-ban" role="alert">${OD_WARN}<div><b>결제가 완료되지 않았어요. 다시 시도해 주세요.</b></div></div>` : '<div class="mb-fail" role="alert"><b>결제에 실패했어요. 다시 시도해 주세요.</b><span>카드 한도가 부족해요. 다른 카드로 결제하거나 카드사에 문의해 주세요.</span></div>') : ''}
       ${mbAgree()}${MB_MINOR}
       <div class="mb-pact">${shut ? '<button type="button" class="btn line sm" data-mb="close">닫기</button>' : ''}<button type="button" class="btn ink sm" data-mb="pay"${ok && !M.busy ? '' : ' disabled'}${M.busy ? ' aria-busy="true"' : ''}>${M.busy ? mbSpin('결제 중이에요') : `${won(p.won)} 결제하기`}</button></div>
       ${ok || M.busy ? '' : '<p class="mb-why r">필수 약관에 동의해야 멤버십을 시작할 수 있어요</p>'}</div></div>`;
