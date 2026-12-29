@@ -8439,6 +8439,7 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
   .ftd-co{margin:0;padding:var(--spacing-10) 0 0}
 }
 @media (max-width:767px){
+  .ftd-m,.ftd-m h2,.ftd-tel h2{font-size:var(--fs-s)}   /* 모바일만 메뉴 줄 · 고객행복센터 제목 16 → 14(2026-12-29 사용자 지정) */
   .ftd-m{column-gap:var(--spacing-8)}
   .ftd-m ul{gap:var(--spacing-4) var(--spacing-8)}
   .ftd-cert{margin-top:var(--spacing-4);row-gap:var(--spacing-2)}
