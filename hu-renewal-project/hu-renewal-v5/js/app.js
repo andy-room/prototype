@@ -5679,8 +5679,8 @@ function renderDashPage() { view.innerHTML = ''; }   // 67차: 태블릿도 화�
    전체 푸터 맨 아래 저작권 앞 작은 휴넷 로고(높이 14 — 저작권 글자 크기, 색 = 저작권과 같은 회색) · 누르면 휴넷 회사소개(company.hunet.co.kr/Main) 새 창. 전에는 크게(62×22) 맨 위 · 누르면 홈 */
 const FT_LOGO = '<svg class="ft-logo-svg" width="40" height="14" viewBox="0 0 69 24" fill="none" aria-hidden="true"><path d="M24.959 17.9387C24.959 19.769 23.3608 21.2059 21.3175 21.2059C19.2741 21.2059 17.7445 19.769 17.7445 17.9387V7.62933H15.0391V18.1439C15.0391 21.4283 17.7959 23.9999 21.3175 23.9999C24.8391 23.9999 27.6473 21.4283 27.6473 18.1439V7.62933H24.959V17.9444V17.9387Z" fill="currentColor"/><path d="M36.3575 6.85952C32.8359 6.85952 30.0791 9.43115 30.0791 12.7155V23.4411H32.7845V12.9208C32.7845 11.0904 34.3541 9.65353 36.3575 9.65353C38.3609 9.65353 39.999 11.0904 39.999 12.9208V23.4411H42.6873V12.7155C42.6873 9.43115 39.9077 6.85952 36.3575 6.85952Z" fill="currentColor"/><path d="M62.8695 1.38581C62.8695 0.621736 62.2645 0.0230197 61.4997 0.0344238C60.7519 0.045828 60.1641 0.684458 60.1641 1.43143V5.06364H62.8695V1.38581Z" fill="currentColor"/><path d="M67.681 20.7783H65.0783C63.6743 20.7783 62.8695 19.8089 62.8695 18.1268V10.0128L62.8581 10.0014H67.7039C68.4344 10.0014 69.0109 9.42549 68.9995 8.68993C68.9881 7.97147 68.3717 7.41267 67.6582 7.41267H60.1698V7.42977H60.1641V18.3435C60.1641 21.4739 61.9448 23.4126 64.8044 23.4126H67.681C68.4116 23.4126 68.9995 22.8253 68.9995 22.0955C68.9995 21.3656 68.4059 20.7783 67.681 20.7783Z" fill="currentColor"/><path d="M6.27842 7.41268H2.70543V1.3685C2.70543 0.58732 2.12325 7.62939e-06 1.35271 7.62939e-06C0.58218 7.62939e-06 0 0.598724 0 1.3685V23.4412H2.70543V10.0128H6.27842C8.32175 10.0128 9.9199 11.4497 9.9199 13.2801V23.4412H12.6082V13.2687C12.6082 9.98431 9.82857 7.41268 6.27842 7.41268Z" fill="currentColor"/><path d="M51.3976 6.86539C47.8759 6.86539 45.1191 9.43702 45.1191 12.7214V18.1384C45.1191 21.4227 47.8988 23.9944 51.4489 23.9944C53.966 23.9944 56.095 22.6772 57.0995 20.7271C57.5104 19.9288 57.0595 18.9538 56.1863 18.7428C55.5813 18.5945 54.9363 18.8625 54.6452 19.4156C54.0687 20.4876 52.8701 21.2118 51.4489 21.2118C49.4056 21.2118 47.8074 19.7748 47.8246 17.9445V16.7927H56.3975H57.7216V12.7271C57.7216 9.44272 54.942 6.87109 51.3918 6.87109L51.3976 6.86539ZM47.8246 12.9153C47.8246 11.0849 49.3942 9.64799 51.3976 9.64799C53.4009 9.64799 55.039 11.0849 55.0219 12.9153V14.2039H47.8246V12.9153Z" fill="currentColor"/></svg>';
 const FT_FAMILY = [['행복한 성공', 'https://www.happyceo.or.kr/'], ['탤런트뱅크', 'https://www.talentbank.co.kr/'], ['쉬플리', 'http://shipleywins.co.kr/'], ['휴넷평생교육원', 'https://edubank.hunet.co.kr/']];   // 이름 · 순서 · 주소 = 정책 §4.3.2
-/* 휴넷 서비스 = 정책 §4.3.1(기업교육 · 컴패니 · 캠퍼스). 12-16에 뺐던 것을 2026-12-28 사용자 지정 「D 디자인에서 정책에 맞게 조정」으로 다시 넣음 */
-const FT_BIZEDU = 'https://hrd.hunet.co.kr/', FT_SVC = [['휴넷 컴패니', 'https://company.hunet.co.kr/Main'], ['휴넷 캠퍼스', 'https://campus.hunet.co.kr/']];
+/* 휴넷 서비스 = 정책 §4.3.1(기업교육 · 컴퍼니 · 캠퍼스 — 정책서 표기는 「컴패니」, 2026-12-29 사용자 지정으로 외래어 표기법대로 「컴퍼니」). 12-16에 뺐던 것을 2026-12-28 사용자 지정 「D 디자인에서 정책에 맞게 조정」으로 다시 넣음 */
+const FT_BIZEDU = 'https://hrd.hunet.co.kr/', FT_SVC = [['휴넷 컴퍼니', 'https://company.hunet.co.kr/Main'], ['휴넷 캠퍼스', 'https://campus.hunet.co.kr/']];
 /* 2026-12-16(사용자 지정): SNS = HDS sns/*-color-round 아이콘 모양을 모노톤으로(HU-Library hu/footer-sns와 같음) — 원 = background/bg-page, 기호 = icon/solid. 기호는 32 격자 채움 도형 */
 const FT_SNS = [   // [이름, 주소(없으면 준비 중 안내), HDS sns 기호(32 격자)]
   ['휴넷 유튜브', 'https://www.youtube.com/channel/UCHFx6mZWXtabMMh3cCRfPWQ', '<path fill-rule="evenodd" clip-rule="evenodd" d="M14.3013 18.5716L14.3008 13.4287L18.5508 16.009L14.3013 18.5716ZM24.33 12.5885C24.33 12.5885 24.1637 11.4129 23.6542 10.8952C23.0077 10.2154 22.2831 10.2122 21.9511 10.1727C19.5721 10 16.0037 10 16.0037 10H15.9963C15.9963 10 12.4279 10 10.0489 10.1727C9.71638 10.2122 8.99228 10.2154 8.34522 10.8952C7.83575 11.4129 7.67 12.5885 7.67 12.5885C7.67 12.5885 7.5 13.9694 7.5 15.3498V16.6443C7.5 18.0252 7.67 19.4056 7.67 19.4056C7.67 19.4056 7.83575 20.5812 8.34522 21.0989C8.99228 21.7787 9.84175 21.7574 10.22 21.8283C11.58 21.9595 16 22 16 22C16 22 19.5721 21.9947 21.9511 21.8219C22.2831 21.7819 23.0077 21.7787 23.6542 21.0989C24.1637 20.5812 24.33 19.4056 24.33 19.4056C24.33 19.4056 24.5 18.0252 24.5 16.6443V15.3498C24.5 13.9694 24.33 12.5885 24.33 12.5885Z"/>'],
@@ -5691,7 +5691,7 @@ const FT_SNS = [   // [이름, 주소(없으면 준비 중 안내), HDS sns 기�
   ['휴넷 카카오톡', '', '<path fill-rule="evenodd" clip-rule="evenodd" d="M16 9C11.5816 9 8 11.8893 8 15.454C8 17.774 9.51756 19.8072 11.7952 20.9448C11.6279 21.5824 11.1893 23.2545 11.1013 23.6122C10.993 24.0562 11.2609 24.0502 11.4363 23.9306C11.5738 23.8371 13.6285 22.4119 14.5151 21.7966C14.9961 21.8693 15.4924 21.908 16 21.908C20.4183 21.908 24 19.0181 24 15.454C24 11.8893 20.4183 9 16 9"/>']];
 const ftSns = () => `<ul class="ft-sns">${FT_SNS.map(([n, h, d]) => { const g = `<svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">${d}</svg>`;
   return `<li>${h ? `<a href="${h}" target="_blank" rel="noopener noreferrer" aria-label="${n}" title="${n}">${g}</a>` : `<button type="button" data-ftx="${n}" aria-label="${n}" title="${n}">${g}</button>`}</li>`; }).join('')}</ul>`;
-const FT_CERT = ['ISMS 정보보호 관리체계', 'ADL SCORM 2004', '인적자원개발 우수기관'];
+const FT_CERT = ['ISMS 정보보호 관리체계 인증', 'ADL SCORM 2004 인증 학습관리시스템', '인적자원개발 우수기관 인증'];
 const FT_HIDE = ['galaxy', 'mygalaxy', 'login', 'pkreg', 'onboard', 'mycareer', 'pickcareer', 'building', 'err', 'ash'];
 const FT_CO = 'https://company.hunet.co.kr/Main';   // 휴넷 회사소개(푸터 로고)
 const ftLink = (href, body, cls = '') => `<a ${cls ? `class="${cls}" ` : ''}href="${href}" target="_blank" rel="noopener noreferrer">${body}</a>`;
@@ -5712,9 +5712,10 @@ const ftCsLine = () => `<div class="ft-csl"><a class="ft-csl-go" href="#cscenter
 /* 2026-12-28(푸터 정책 §4.1 · §4.4 · §4.7 + Figma HU 댓글 — 김나래 12-23 · 시안 확인 12-24, 고미정 12-28 「일괄적용」): 축약 푸터 = 웹 · 앱 같게
    이용약관 | 개인정보 처리방침 | 회사 정보 ↔ Ⓒ(오른쪽 끝) / 고객행복센터 1588-6559 ›. SNS 6개는 전체 푸터(홈)에만, 「사업자정보확인 ↗」 → 「회사 정보」(홈 전체 푸터의 회사 정보 자리로, ftCoGo) */
 /* 2026-12-28(사용자 지정 「축약 버전 모바일 · 패드 중앙 배치, 가능하면 가로 1열, 모바일은 고객센터만 내려가게 · 로그인도 공통」): 한 줄 = 이용약관 | 개인정보 처리방침 | 회사 정보 | 고객행복센터 1588-6559 › | Ⓒ.
-   PC = 왼쪽부터 한 줄 + Ⓒ 오른쪽 끝, 태블릿 = 한 줄 가운데, 모바일 = 약관 2종 · 회사 정보 → 고객행복센터 → Ⓒ 맨 아래(모두 가운데) */
+   → 2026-12-29(사용자 지정 「정책서 기반으로 약식도」): 전체 푸터 10-1안과 같은 결 — 항목 사이 선 없이 간격 20, 순서 = 정책 §4.1(이용약관 · 개인정보 처리방침 · 회사 정보 · Ⓒ) + 고객행복센터.
+   PC = 왼쪽 한 줄 ↔ 세로선 + 고객행복센터(전체 푸터와 같은 자리), 태블릿 = 한 줄 가운데, 모바일 = 약관 2종 · 회사 정보 → 고객행복센터 → Ⓒ 맨 아래(모두 가운데) */
 /* co = false(로그인 · 가입 · 온보딩, 정책 §4.1): 같은 축약 푸터에서 「회사 정보」(홈으로 나감)만 뺌 */
-const ftMini = (co = true) => `<div class="ft-a-row ft-sep"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a>${co ? '<a href="#home" data-ftco>회사 정보</a>' : ''}${ftCsLine()}<small>© HUNET Corp.</small></div>`;
+const ftMini = (co = true) => `<div class="ft-a-row"><nav aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a>${co ? '<a href="#home" data-ftco>회사 정보</a>' : ''}</nav><small>© HUNET Corp.</small><div class="ft-a-cs">${ftCsLine()}</div></div>`;
 /* 「회사 정보」 = 홈(비로그인은 비로그인 홈)으로 가서 전체 푸터의 회사 정보가 보이게 내림. 홈 그림이 늦게 떠 높이가 바뀌면 0.8초까지 다시 맞추고, 그 사이 사용자가 움직이면 멈춤 */
 function ftCoGo() {
   S.ftCo = false; const el = document.querySelector('#ft .ftd-info'); if (!el) return;
@@ -5746,21 +5747,20 @@ function ftShow(page) {
   f.dataset.mode = mode;
   if (mode.startsWith('mini')) f.innerHTML = ftMini();
   else {
-    /* 2026-12-28(사용자 지정 「D 안으로」 → 「기존 거에서 고객센터와 휴넷 패밀리 위치 교체」 — 정리안 D, 12-16의 네 줄 구성 대신): 진한 윗선 1 아래
-       ① 세 칸: 휴넷 서비스(기업교육 = 다른 제목과 같은 크기 + 앞 빌딩 아이콘 + 옆 화살표가 곧 바로가기, 아래 왼쪽부터 컴패니 · 캠퍼스 — 같은 날 사용자 지정, 전에는 테두리 버튼) | 휴넷 패밀리(네 곳 펼침) | 고객행복센터(제목 옆 화살표 · 큰 번호 · 상담 시간, 칸 전체 = 고스트 버튼 → #cscenter, 모바일 번호 = 전화 걸기)
-       ② 약관 2종 ↔ SNS ③ 회사 정보(찾아오시는 길 맨 끝) ④ (앱 홈만) 앱 버전 ⑤ 로고 + © ↔ 인증 3개(기관 주소가 없어 누르면 준비 중).
-       항목 · 링크 = 정책서 「(완) 푸터」 v19(전자우편주소만 법무 회신 2027-01-07 전에 먼저 넣음 — 2026-12-28 사용자 지정, 법정 표시 사항 §8). 배치만 §4.2 「다섯 그룹 한 줄」 · §4.3.1 「고객행복센터 = 회사 정보 줄 오른쪽」과 다름
-       태블릿 = PC처럼 세 칸, 모바일 = 한 칸씩 쌓고 SNS는 회사 정보 아래 */
-    const co = [['(주)휴넷', '대표이사 조영탁'], ['사업자등록번호', `214-86-38356${ftLink(FT_BIZ, '사업자정보확인', 'ftd-u')}`], ['통신판매업신고', '제 2008-서울 구로-0308호'],
-      ['주소', '(08389) 서울시 구로구 디지털로 26길 5 (구로3동&nbsp;235-2) 에이스하이엔드타워&nbsp;1차&nbsp;8층'], ['연락처', `${FT_TEL} · Fax ${FT_FAX}`], ['이메일', `${FT_MAIL}<button type="button" class="ftd-u" data-ftx="찾아오시는 길">찾아오시는 길</button>`]];
-    const ul = L => `<ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>`;
-    f.innerHTML = `<div class="ftd-cs">
-      <section class="ftd-biz"><h2>${ftLink(FT_BIZEDU, `${I.biz}기업교육${I.right}`).replace('<a ', '<a aria-label="기업교육 바로가기(새 창)" ')}</h2><p>기업에 맞는 교육을 상담해요</p>${ul(FT_SVC.map(([n, h]) => ftLink(h, n)))}</section>
-      <section class="ftd-fam"><h2>휴넷 패밀리</h2>${ul(FT_FAMILY.map(([n, h]) => ftLink(h, n)))}</section>
-      <section class="ftd-tel"><h2><a href="#cscenter">고객행복센터${I.right}</a></h2><div><a class="ftd-num num" href="tel:${FT_TEL.replace(/-/g, '')}" aria-label="고객행복센터 전화 걸기 ${FT_TEL}">${FT_TEL}</a><p>${FT_HOURS}</p></div></section></div>
-    <div class="ftd-lk"><nav aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a></nav>${ftSns()}</div>
-    <dl class="ftd-info">${co.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    ${INAPP ? ftApp() : ''}<div class="ftd-end"><a class="ftd-logo" href="${FT_CO}" target="_blank" rel="noopener noreferrer" aria-label="휴넷 회사소개(새 창)" title="휴넷 회사소개(새 창)">${FT_LOGO}</a><small>© HUNET Corp.</small><p class="ftd-cert">${FT_CERT.map(t => `<button type="button" data-ftx="${t}">${t}</button>`).join('')}</p></div>`;
+    /* 2026-12-29(사용자 지정 — 푸터 10-1안, 12-28의 정리안 D 대신): 윗선(--line-strong) 아래
+       ① 메뉴 줄 = Service(기업교육 · 컴퍼니 · 캠퍼스) | Family(네 곳) ② 왼쪽 = 약관 2종 → 회사 정보(「항목 : 값」, 주소부터 늘 다음 줄 · 찾아오시는 길 맨 끝) → 인증 3개(기관 주소가 없어 누르면 준비 중) → (앱 홈만) 앱 버전 → 로고 + © + SNS
+       ③ 오른쪽(세로선) = 고객행복센터 › · 큰 번호 · 상담 시간(전체 → #cscenter, 모바일 번호 = 전화 걸기). 태블릿 · 모바일 = ① → ③ → ②로 쌓음
+       항목 · 링크 = 정책서 「(완) 푸터」 v19(전자우편주소만 법무 회신 2027-01-07 전에 먼저 넣음 — 2026-12-28 사용자 지정, 법정 표시 사항 §8). 배치 · 묶음 이름(정책 「휴넷 서비스」 · 「휴넷 패밀리」 → Service · Family) · 「컴퍼니」 표기는 정책서와 다름 */
+    const co = [[['', '(주)휴넷'], ['대표이사', '조영탁'], ['사업자등록번호', `214-86-38356${ftLink(FT_BIZ, '사업자정보확인', 'ftd-u')}`], ['통신판매업신고', '제 2008-서울 구로-0308호']],
+      [['주소', '(08389) 서울시 구로구 디지털로 26길 5 (구로3동&nbsp;235-2) 에이스하이엔드타워&nbsp;1차&nbsp;8층'], ['연락처', FT_TEL], ['Fax', FT_FAX], ['이메일', `${FT_MAIL}<button type="button" class="ftd-u" data-ftx="찾아오시는 길">찾아오시는 길</button>`]]];
+    const menu = (t, L) => `<section><h2>${t}</h2><ul>${L.map(([n, h]) => `<li>${ftLink(h, n)}</li>`).join('')}</ul></section>`;
+    f.innerHTML = `<div class="ftd-m">${menu('Service', [['기업교육', FT_BIZEDU], ...FT_SVC])}${menu('Family', FT_FAMILY)}</div>
+    <div class="ftd-b"><div class="ftd-co">
+      <nav class="ftd-lk" aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a></nav>
+      <div class="ftd-info">${co.map(L => `<dl>${L.map(([k, v]) => `<div>${k ? `<dt>${k} : </dt>` : '<dt class="lk-b">상호</dt>'}<dd>${v}</dd></div>`).join('')}</dl>`).join('')}</div>
+      <p class="ftd-cert">${FT_CERT.map(t => `<button type="button" data-ftx="${t}">${ic(GL.shield)}<span>${t}</span></button>`).join('')}</p>
+      ${INAPP ? ftApp() : ''}<div class="ftd-end"><a class="ftd-logo" href="${FT_CO}" target="_blank" rel="noopener noreferrer" aria-label="휴넷 회사소개(새 창)" title="휴넷 회사소개(새 창)">${FT_LOGO}</a><small>© HUNET Corp.</small>${ftSns()}</div></div>
+      <section class="ftd-tel"><div><h2><a href="#cscenter">고객행복센터${I.right}</a></h2><a class="ftd-num" href="tel:${FT_TEL.replace(/-/g, '')}" aria-label="고객행복센터 전화 걸기 ${FT_TEL}">${FT_TEL}</a><p>${FT_HOURS}</p></div></section></div>`;
   }
   if (!f.dataset.bound) {
     f.dataset.bound = '1';
