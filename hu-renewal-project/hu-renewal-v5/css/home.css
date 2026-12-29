@@ -8390,11 +8390,11 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 .ft{border-top:var(--border-1) solid var(--line-strong)}
 .ft:not(.ft-sm){padding-top:0}
 .lg-ft[hidden]{display:none}
-/* 메뉴 줄: 제목 = 고객행복센터 제목과 같은 14 볼드, 항목 14(2026-12-29 사용자 지정 「한 눈금 내려주고」 — 푸터의 16을 모두 14로), 항목 사이 20, 두 묶음 사이 = 선 양옆 24 */
-.ftd-m{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-4) var(--spacing-12);padding:var(--spacing-8) 0;border-bottom:var(--border-1) solid var(--line);font-size:var(--fs-s);white-space:nowrap}
+/* 메뉴 줄: 제목 = 고객행복센터 제목과 같은 16 볼드, 항목 16(2026-12-29 사용자 지정 — 14로 내렸다가 다시 16), 항목 사이 20, 두 묶음 사이 = 선 양옆 24 */
+.ftd-m{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-4) var(--spacing-12);padding:var(--spacing-8) 0;border-bottom:var(--border-1) solid var(--line);font-size:var(--fs-m);white-space:nowrap}
 .ftd-m section,.ftd-m ul{display:flex;align-items:center;gap:var(--spacing-10)}
 .ftd-m section+section::before{content:"";flex:none;width:1px;height:14px;margin-right:var(--spacing-2);background:var(--line-outline)}
-.ftd-m h2,.ftd-tel h2{margin:0;color:var(--ink);font-size:var(--fs-s);font-weight:var(--font-bold);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}
+.ftd-m h2,.ftd-tel h2{margin:0;color:var(--ink);font-size:var(--fs-m);font-weight:var(--font-bold);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}
 .ftd-m li a{color:var(--typography-black-80)}
 .ftd-m li a:hover,.ftd-lk a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 /* 아래: 회사 정보 ↔ 세로선 + 고객행복센터(선에서 56, 오른쪽 여백 218 — 어느 PC 폭에서도 같음) */
