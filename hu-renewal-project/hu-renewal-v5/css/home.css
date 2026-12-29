@@ -2461,7 +2461,7 @@ body[data-page="search"] #view{max-width:960px}   /* V5 4차: 통합검색 = 축
 @media (min-width:1024px){
   .sec.pk-ready,.sec.pk-ready.peeking{display:block}
   .peek{position:fixed;z-index:40;top:calc(var(--top) + 12px);right:12px;bottom:12px;left:auto;width:var(--pkw,var(--pkd));height:auto!important;max-height:none!important;
-    display:flex;flex-direction:column;align-self:stretch;justify-self:stretch;border-radius:var(--radius-lg);background:var(--nf6f6f7);box-shadow:0 0 0 1px var(--line),var(--shadow-lg);overflow:hidden;
+    display:flex;flex-direction:column;align-self:stretch;justify-self:stretch;border-radius:var(--radius-lg);background:var(--nf6f6f7);box-shadow:0 0 0 1px var(--color-gray-600);overflow:hidden;
     opacity:0;transform:translateX(28px);visibility:hidden;pointer-events:none;transition:opacity .25s,transform .38s cubic-bezier(.22,.9,.25,1),visibility 0s linear .38s}
   .peeking .peek{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .25s,transform .38s cubic-bezier(.22,.9,.25,1)}
   .peek .pk-b{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
@@ -2634,8 +2634,9 @@ body.pk-instant .peek,body.pk-instant .pk-rz{transition:none!important}
 .nl-pg button svg{width:16px;height:16px}
 /* 105차: 태블릿 정보 패널 = 갤럭시 오른쪽 패널과 같은 떠 있는 둥근 상자(위 · 오른쪽 · 아래 12px, 너비 = 같은 기본 너비) — 갤럭시로 가고 올 때 패널 크기 · 자리가 그대로 이어지게(전에는 화면 끝에 붙은 460px 시트) */
 @media (min-width:768px) and (max-width:1023px){
-  .peek{top:calc(var(--top) + 12px);right:12px;bottom:12px;width:var(--pkw,var(--pkd));border-radius:var(--radius-lg);box-shadow:0 0 0 1px var(--line),var(--shadow-lg);transform:translateX(calc(100% + 24px))}
+  .peek{top:calc(var(--top) + 12px);right:12px;bottom:12px;width:var(--pkw,var(--pkd));border-radius:var(--radius-lg);box-shadow:0 0 0 1px var(--color-gray-600);transform:translateX(calc(100% + 24px))}
 }
+@media (min-width:768px){ [data-theme='dark'] .peek{box-shadow:0 0 0 1px var(--line),var(--shadow-lg)} }   /* 정보 패널 테두리 gray-600 · 그림자 없음은 라이트만 — 다크는 기존 그대로 */
 
 /* 106차: 마이클래스 화면(#dashboard) — 왼쪽(프로필 · 목표 커리어 상자 → 마이 스킬) · 오른쪽 학습 현황 정사각형 상자(학습 시간 분포 포함) · 아래 나의 강의(콘텐츠 카드) */
 .fd2{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:var(--spacing-8);align-items:stretch}
