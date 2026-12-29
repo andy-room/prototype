@@ -4145,7 +4145,8 @@ const lgAfter = () => { const f = S.lgFrom || ''; return !f || ['login', 'guest'
    (태블릿은 왼쪽 갤럭시 패널에 로고가 이미 있어 그대로) ② 화면 바닥 간단 푸터 = 이용약관 | 개인정보 처리방침 / 고객행복센터 1588-6559 › / Ⓒ HUNET Corp.(2026-12-28 축약 푸터로 합침 — 기획 참고 이미지 수준, 모양 = 축약 푸터 .ft-sep).
    PC = 바닥 푸터만(같은 날 오후 사용자 지정 「PC에도 넣어줘」 — 로고는 왼쪽 패널에 있음). HU-Library hu/footer type=auth · hu/screen/auth showLogo · showFooter와 같음 */
 /* 2026-12-28(사용자 지정 「로그인 축약 버전도 축약 버전 공통으로 사용해줘」): 로그인 관련 화면도 축약 푸터(ftMini)를 그대로 씀 — 항목 · 이동 같음, 「회사 정보」만 뺌(정책 §4.1) */
-const lgFt = () => `<footer class="lg-ft" aria-label="사이트 정보">${ftMini(false)}</footer>`;
+/* 2026-12-29(사용자 지정 「고센 번호 · 화살표 빼고 약관 · 처리방침 · 고센 세 가지」): 로그인 푸터 = 이용약관 · 개인정보 처리방침 · 고객행복센터(글자만, 누르면 #cscenter) 한 줄 + Ⓒ. 번호가 붙는 축약 푸터(ftMini)와 다른 푸터라 따로 둠(정책 §4.1은 대표번호와 함께) */
+const lgFt = () => `<footer class="lg-ft" aria-label="사이트 정보"><div class="ft-a-row"><nav aria-label="약관 · 고객행복센터"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a><a href="#cscenter">고객행복센터</a></nav><small>© HUNET Corp.</small></div></footer>`;
 document.addEventListener('click', e => { if (e.target.closest('.lg-ft')) ftClick(e); });   // 로그인 관련 화면의 축약 푸터 = 바닥 푸터(#ft)와 같은 동작
 function renderLogin(arg) {
   if (arg !== 'email') {   // ① 방법 고르기
@@ -4179,7 +4180,7 @@ function lgDraw(focus) {
   if (S.lg.step !== 'email' || S.lg.join) { S.lg.pwNew = false; S.lg.dup = ''; }
   if (S.lg.step === 'newpw') S.lg.pw2 = '';   // 비밀번호를 다시 고치러 오면 확인 칸은 비움   // 비밀번호를 바꾼 직후 · 가입된 이메일 안내는 로그인 화면에서만
   if (typeof dnSync === 'function' && document.getElementById('dn')) dnSync();
-  { const f = view.querySelector('.lg-ft'); if (f) f.hidden = /^(rs|fd)/.test(S.lg.step); }   // 비밀번호 재설정 · 휴넷 계정 찾기 = 푸터 없음(푸터 정책 §4.1 「비밀번호 찾기」)
+  { const f = view.querySelector('.lg-ft'); if (f) f.hidden = /^(rs|fd)/.test(S.lg.step) || !!(S.lg.conv && S.lg.cv && S.lg.step !== 'cvdone'); }   // 비밀번호 재설정 · 휴넷 계정 찾기 · 휴넷 아이디 전환(이메일 · 인증번호 · 비밀번호 · 약관) = 푸터 없음(2026-12-29 푸터 정책 §4.1 · 회원 전환 플로우 §2). 전환 완료 = 가입 완료와 같은 화면이라 로그인 푸터
   if (S.lg.step === 'email' && !S.lg.join) return lgFormDraw(el, focus);   // 2026-12-08: 이메일(휴넷 아이디) + 비밀번호 한 화면
   if (/^(rs|fd|cv)/.test(S.lg.step) || S.lg.step === 'verify') return rsDraw(el, focus);   // 인증번호 · 비밀번호 재설정 · 휴넷 계정 찾기 · 휴넷 아이디 전환 단계는 따로 그림
   const L = S.lg, cvAg = L.conv && L.cv && L.step === 'agree', st = cvAg ? { ...LG_STEP.agree, go: '동의하고 전환하기', back: 'cv3' } : L.step === 'sns' ? { ...LG_STEP.sns, d: `${esc(L.sns)} 계정으로 간편하게 시작해요` } : L.join && LG_JOIN[L.step] ? { ...LG_STEP[L.step], ...LG_JOIN[L.step] } : LG_STEP[L.step];   // 전환 ③ 약관 동의(정책 Step 3)
@@ -5699,7 +5700,7 @@ const ftLink = (href, body, cls = '') => `<a ${cls ? `class="${cls}" ` : ''}href
    · 없음 = 로그인 · 가입 · 온보딩(마이커리어 · 갤럭시 만들기 포함)과 갤럭시 전체 화면(FT_HIDE). 회사 정보는 법정 표시 사항이라 축약에도 「회사 정보」 한 항목으로 남김(§4.4 · §8)
    · 앱(폰 · 패드 틀)도 웹과 같은 세 등급(§4.7, 2026-12-28 — 전에는 앱 하위 화면에 푸터 없음), 앱 버전 · 오픈소스 라이선스는 앱 홈만 */
 const FT_FULL = ['home', 'guest'];
-const FT_HOURS = '평일 09:00~18:00', FT_FAX = '02-6220-2581';   // 상담 가능 시간 = 정책 §6 임시 값 · Fax = 정책 §4.4 · 전자우편주소 = 법무 회신(2027-01-07) 전까지 넣지 않음(2026-12-29 사용자 지정, 정책 §4.4 — 회신 뒤 연락처 다음 자리에 넣음)
+const FT_FAX = '02-6220-2581';   // 상담 가능 시간 = 실제 운영 시간을 확인할 때까지 안 보임(2026-12-29 사용자 지정 「상담 시간 빼기」 · 정책 §4.4 — 확인되면 전체 푸터 고객행복센터 번호 아래) · Fax = 정책 §4.4 · 전자우편주소 = 법무 회신(2027-01-07) 전까지 넣지 않음(2026-12-29 사용자 지정, 정책 §4.4 — 회신 뒤 연락처 다음 자리에 넣음)
 /* 2026-12-06(사용자 지정 · 시안 A 줄 정리형): 축약 푸터 = 위 링크 줄 + 오른쪽 끝 저작권, 아래 회사 정보 세 줄
    → 2026-12-16(사용자 지정 · 모바일 웹 서브 시안 수준으로 축약): 위 = 이용약관 · 개인정보 처리방침(굵게) · 사업자정보확인 ↗(공정위 사업자정보 새 창),
    왼쪽 아래 = 저작권, 오른쪽 끝 = SNS(전체 푸터와 같은 모노톤 — PC · 태블릿은 링크 줄과 위를 맞춤, 모바일은 맨 윗줄). 찾아오시는 길 · 회사 정보 세 줄은 뺌(회사 정보는 전체 푸터 · 사업자정보확인에서) */
@@ -5714,8 +5715,7 @@ const ftCsLine = () => `<div class="ft-csl"><a class="ft-csl-go" href="#cscenter
 /* 2026-12-28(사용자 지정 「축약 버전 모바일 · 패드 중앙 배치, 가능하면 가로 1열, 모바일은 고객센터만 내려가게 · 로그인도 공통」): 한 줄 = 이용약관 | 개인정보 처리방침 | 회사 정보 | 고객행복센터 1588-6559 › | Ⓒ.
    → 2026-12-29(사용자 지정 「정책서 기반으로 약식도」): 전체 푸터 10-1안과 같은 결 — 항목 사이 선 없이 간격 20, 순서 = 정책 §4.1(이용약관 · 개인정보 처리방침 · 회사 정보 · Ⓒ) + 고객행복센터.
    → 같은 날(사용자 지정 「전체 좌 정렬 · 저작권 맨 우측 · 모바일은 중앙 유지」): PC · 태블릿 = 약관 2종 · 회사 정보 · Ⓒ 왼쪽 ↔ 고객행복센터 오른쪽 끝(이어서 「고객센터를 우측 끝으로 · 중간 라인도 빼주고」), 모바일 = 약관 2종 · 회사 정보 → 고객행복센터 → Ⓒ 맨 아래(모두 가운데) */
-/* co = false(로그인 · 가입 · 온보딩, 정책 §4.1): 모바일 축약 푸터와 똑같고 「회사 정보」(홈으로 나감)만 뺌 — 기기와 상관없이 약관 2종 → 고객행복센터 → Ⓒ 세 줄 가운데(2026-12-29 사용자 지정 「모바일 약식 푸터와 동일하게 해주고 회사정보만 빼줘」, 정책 순서는 Ⓒ → 고객행복센터) */
-const ftMini = (co = true) => `<div class="ft-a-row"><nav aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a>${co ? '<a href="#home" data-ftco>회사 정보</a>' : ''}</nav><div class="ft-a-cs">${ftCsLine()}</div><small>© HUNET Corp.</small></div>`;
+const ftMini = () => `<div class="ft-a-row"><nav aria-label="약관"><a href="javascript:void 0" data-ftx="이용약관">이용약관</a><a href="javascript:void 0" data-ftx="개인정보 처리방침"><b>개인정보 처리방침</b></a><a href="#home" data-ftco>회사 정보</a></nav><div class="ft-a-cs">${ftCsLine()}</div><small>© HUNET Corp.</small></div>`;
 /* 「회사 정보」 = 홈(비로그인은 비로그인 홈)으로 가서 전체 푸터의 회사 정보가 보이게 내림. 홈 그림이 늦게 떠 높이가 바뀌면 0.8초까지 다시 맞추고, 그 사이 사용자가 움직이면 멈춤 */
 function ftCoGo() {
   S.ftCo = false; const el = document.querySelector('#ft .ftd-info'); if (!el) return;
@@ -5749,7 +5749,7 @@ function ftShow(page) {
   else {
     /* 2026-12-29(사용자 지정 — 푸터 10-1안, 12-28의 정리안 D 대신): 윗선(--line-strong) 아래
        ① 메뉴 줄 = Service(기업교육 · 컴퍼니 · 캠퍼스) | Family(네 곳) ② 왼쪽 = 약관 2종 → 회사 정보(「항목 : 값」, 주소부터 늘 다음 줄 · 찾아오시는 길 맨 끝) → 인증 3개(기관 주소가 없어 누르면 준비 중) → (앱 홈만) 앱 버전 → 로고 + © + SNS
-       ③ 오른쪽(세로선) = 고객행복센터 › · 큰 번호 · 상담 시간(제목 · 시간 → #cscenter, 번호 = 전화 걸기). 태블릿 · 모바일 = ① → ③ → ②로 쌓음
+       ③ 오른쪽(세로선) = 고객행복센터 › · 큰 번호(제목 → #cscenter, 번호 = 전화 걸기). 태블릿 · 모바일 = ① → ③ → ②로 쌓음
        항목 · 링크 = 정책서 「(완) 푸터」 v19(전자우편주소는 법무 회신 2027-01-07 전까지 넣지 않음 — 2026-12-29 사용자 지정). 배치 · 묶음 이름(정책 「휴넷 서비스」 · 「휴넷 패밀리」 → Service · Family) · 「컴퍼니」 표기는 정책서와 다름 */
     const co = [[['', '(주)휴넷'], ['대표이사', '조영탁'], ['사업자등록번호', `214-86-38356${ftLink(FT_BIZ, '사업자정보확인', 'ftd-u')}`], ['통신판매업신고', '제 2008-서울 구로-0308호']],
       [['주소', '(08389) 서울시 구로구 디지털로 26길 5 (구로3동&nbsp;235-2) 에이스하이엔드타워&nbsp;1차&nbsp;8층'], ['연락처', `<a class="ftd-ph" href="tel:${FT_TEL.replace(/-/g, '')}" aria-label="전화 걸기 ${FT_TEL}">${FT_TEL}</a>`], ['Fax', `${FT_FAX}<button type="button" class="ftd-u" data-ftx="찾아오시는 길">찾아오시는 길</button>`]]];
@@ -5760,7 +5760,7 @@ function ftShow(page) {
       <div class="ftd-info">${co.map(L => `<dl>${L.map(([k, v]) => `<div>${k ? `<dt>${k} : </dt>` : '<dt class="lk-b">상호</dt>'}<dd>${v}</dd></div>`).join('')}</dl>`).join('')}</div>
       <p class="ftd-cert">${FT_CERT.map(t => `<button type="button" data-ftx="인증기관 확인 페이지">${ic(GL.shield)}<span>${t}</span></button>`).join('')}</p>
       ${INAPP ? ftApp() : ''}<div class="ftd-end"><a class="ftd-logo" href="${FT_CO}" target="_blank" rel="noopener noreferrer" aria-label="휴넷 회사소개(새 창)" title="휴넷 회사소개(새 창)">${FT_LOGO}</a><small>© HUNET Corp.</small>${ftSns()}</div></div>
-      <section class="ftd-tel"><div><h2><a href="#cscenter">고객행복센터${I.right}</a></h2><a class="ftd-num" href="tel:${FT_TEL.replace(/-/g, '')}" aria-label="고객행복센터 전화 걸기 ${FT_TEL}">${FT_TEL}</a><p>${FT_HOURS}</p></div></section></div>`;
+      <section class="ftd-tel"><div><h2><a href="#cscenter">고객행복센터${I.right}</a></h2><a class="ftd-num" href="tel:${FT_TEL.replace(/-/g, '')}" aria-label="고객행복센터 전화 걸기 ${FT_TEL}">${FT_TEL}</a></div></section></div>`;
   }
   if (!f.dataset.bound) {
     f.dataset.bound = '1';

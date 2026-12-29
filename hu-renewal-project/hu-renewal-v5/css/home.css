@@ -5489,7 +5489,8 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
 /* 2026-12-28(사용자 지정 「로그인도 축약 버전 공통으로」): 내용 · 모양 = 축약 푸터(.ft-a-row) 그대로, 오른쪽 영역(PC 반 화면) 가운데 */
 .lg-ft{width:100%;margin-top:var(--spacing-16);font-size:var(--fs-s);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}
 /* 2026-12-29(사용자 지정 「로그인 축약 정보는 디바이스 상관없이 모바일 폭 형태로」): PC · 태블릿도 가운데
-   → 같은 날(「모바일 약식 푸터와 동일하게, 회사 정보만 빼줘」): 모든 폭 = 약관 2종 → 고객행복센터 → Ⓒ 세 줄 */
+   → 같은 날(「모바일 약식 푸터와 동일하게, 회사 정보만 빼줘」): 모든 폭 = 약관 2종 → 고객행복센터 → Ⓒ 세 줄
+   → 같은 날(「고센 번호 · 화살표 빼고 세 가지만」): 이용약관 · 개인정보 처리방침 · 고객행복센터 한 줄 → Ⓒ 두 줄 */
 .lg-ft .ft-a-row{flex-direction:column}
 @media (max-width:767px){
   .lg-logo{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:var(--spacing-8);display:flex;align-items:center;height:40px;color:#000}
@@ -8403,13 +8404,12 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 .ftd-tel{flex:none;width:392px;box-sizing:border-box;padding-left:56px;border-left:var(--border-1) solid var(--line)}
 .ftd-tel>div{position:relative;width:max-content}
 .ftd-tel h2 a{display:inline-flex;align-items:center;gap:var(--spacing-2);color:inherit}
-.ftd-tel h2 a::after{content:"";position:absolute;inset:calc(var(--spacing-2) * -1) calc(var(--spacing-4) * -1);border-radius:var(--radius-sm)}   /* 제목 · 시간 = 고객행복센터 화면으로, 번호만 전화 걸기 */
+.ftd-tel h2 a::after{content:"";position:absolute;inset:calc(var(--spacing-2) * -1) calc(var(--spacing-4) * -1);border-radius:var(--radius-sm)}   /* 제목 = 고객행복센터 화면으로, 번호만 전화 걸기 */
 .ftd-tel h2 a:focus-visible{outline:none}
 .ftd-tel h2 a:focus-visible::after{outline:var(--border-2) solid var(--ac)}
 .ftd-num:hover,.ftd-ph:hover,.ftd-tel>div:not(:has(.ftd-num:hover)):hover h2 a{text-decoration:underline;text-underline-offset:3px}
 .ftd-tel svg{flex:none;width:16px;height:16px;color:var(--icon-solid)}
-.ftd-num{position:relative;z-index:1;display:block;width:max-content;margin:var(--spacing-4) 0 var(--spacing-2);color:var(--ink);font-family:var(--font-number);font-size:var(--text-24);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--trk-l)}
-.ftd-tel p{margin:0}
+.ftd-num{position:relative;z-index:1;display:block;width:max-content;margin:var(--spacing-4) 0 0;color:var(--ink);font-family:var(--font-number);font-size:var(--text-24);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--trk-l)}
 .ftd-lk{display:flex;gap:var(--spacing-10)}
 .ftd-lk a{color:var(--typography-black-80)}
 .ftd-lk b{font-weight:var(--font-bold);color:var(--ink)}
