@@ -6104,7 +6104,10 @@ document.addEventListener('click', e => {
     NOTI.unshift({ id: 'pw' + d.getTime(), type: '계정', title: '비밀번호가 변경됐어요', time: '오늘 ' + ymd(d, 1).slice(11), read: false,
       body: [`${ymd(d, 1)}에 ${sec ? '보안설정' : '회원정보'}에서 비밀번호를 바꿨어요.`, '직접 바꾸지 않았다면 고객행복센터로 바로 알려 주세요.'] });
     syncLnbPanel(); syncTopM();
-    go(sec ? 'settings/security' : 'profile'); toast('비밀번호를 바꿨어요');
+    /* 2026-12-30(김나래 Figma 답 2056998255 「로그아웃이 맞습니다」 → 로그인 화면으로): 보안설정 · 회원정보 어디서 바꾸든 로그아웃 →
+       이메일 로그인(이메일 채움) + 「비밀번호가 변경됐어요 / 새 비밀번호로 다시 로그인해 주세요」 — 비밀번호 재설정 완료 화면과 같은 것. 전에는 로그인 유지 + 토스트 */
+    S.auth = false; S.panel = 'dash'; S.nudged = false; S.fresh = false; S.later = false; S.joined = false; S.secFocus = S.pfFocus = null;
+    const L = lgFresh(); L.email = S.me.email; L.pwNew = true; L.pwChg = true; S.lg = L; location.hash = '#login/email';
   }, 700);
 });
 /* 현재 플랜 정보 — 상태별 카드(정책서 §5-1): 미구독 · 구독 만료 · 무료체험 중 · 구독중(변경예약 · 변경 당일) · 결제 확인 필요 · 해지예약 */
@@ -6498,10 +6501,10 @@ thmApply(); thmMQ.addEventListener?.('change', () => { if (S.set.theme === '시�
 addEventListener('storage', e => { if (e.key !== 'hu-v5-theme' || !['라이트', '다크', '시스템'].includes(e.newValue)) return; S.set.theme = e.newValue; thmApply(); window.thmSync?.(); if (current[0] === 'settings' && !document.body.classList.contains('app-host')) pfRe(); });   // 앱 폰 틀 안팎(같은 저장값) — 한쪽에서 테마를 바꾸면 다른 쪽도
 const ST_THM = [['라이트', '<path d="M12 2v2m0 16v2M4 12H2m4.3141-5.6859L4.9 4.9m12.786 1.4142L19.1001 4.9M6.3141 17.69 4.9 19.1042M17.686 17.69l1.4142 1.4142M22 12h-2m-3 0c0 2.7614-2.2386 5-5 5s-5-2.2386-5-5 2.2386-5 5-5 5 2.2386 5 5"/>'], ['다크', '<path d="M22 15.8442c-1.3134.594-2.7714.9246-4.3065.9246-5.7782 0-10.4623-4.6841-10.4623-10.4623 0-1.5351.3306-2.9931.9246-4.3065C4.5258 3.6416 2 7.2947 2 11.5377 2 17.3159 6.6841 22 12.4623 22c4.243 0 7.8961-2.5258 9.5377-6.1558"/>'], ['시스템', '']];   // 테마 = 아이콘 + 글자 버튼(시스템은 글자만, 사용자 지정 2026-12-04)
 /* 2026-12-21 Figma 4116:155759 시안 1(펼침형, 최현태 코멘트 2050647659) — 앱 전용: 항목마다 알림함(항상) · 이메일 · 앱 푸시를 한 화면에서 바로 켜고 끔.
-   기기 알림이 꺼져 있으면(S.devOff) 앱 푸시 = 비활성 + 안내 상자. 마케팅은 수신 동의 전까지 이메일 · 앱 푸시 꺼짐 */
+   기기 알림이 꺼져 있으면(S.devOff) 위에 안내 상자(2026-12-30부터 앱 푸시 토글은 그대로 켜고 끔). 마케팅은 수신 동의 전까지 이메일 · 앱 푸시 꺼짐 */
 function stApp(Q, always) {
   const dev = S.devOff, r = (t, d, c) => `<div class="st-ar"><div><b>${t}</b><small>${d}</small></div>${c}</div>`;
-  const push = (k, t, off) => r('앱 푸시', dev ? '기기에서 알림이 꺼져 있어요' : off ? '수신 동의 후 켤 수 있어요' : '휴대폰 알림으로 받아요', stSw(k, `${t} 앱 푸시로 받기`, dev || off));
+  const push = (k, t, off) => r('앱 푸시', off ? '수신 동의 후 켤 수 있어요' : '휴대폰 알림으로 받아요', stSw(k, `${t} 앱 푸시로 받기`, off));   // 2026-12-30(김나래 Figma 답 2055725800 「정책 유지」 — 정책 4-3): 기기 알림이 꺼져 있어도 토글은 켜고 끔 · 문구 그대로, 위 안내 상자로만 알림
   const grp = (t, d, body) => `<h3 class="st-gh">${t}</h3><p class="st-gd">${d}</p><div class="st-nt st-ag">${body}</div>`;
   return ST_NT.map(([k, t, d]) => grp(t, d, r('알림함', '앱 안 알림함에서 받아요', always) + r('이메일', '등록한 이메일로 받아요', stSw(k, `${t} 이메일로 받기`)) + push(k.replace('mail', 'push'), t))).join('')
     + grp('마케팅 · 혜택 알림', '새 콘텐츠 · 기획전 · 이벤트 소식 · 수신 동의(선택)', r('알림함', '마케팅 소식을 알림함으로 받아요(수신 동의)', stSw('mkt', '마케팅 · 혜택 알림 받기(수신 동의)', false, 'data-set')) + r('이메일', Q.mkt ? '등록한 이메일로 받아요' : '수신 동의 후 켤 수 있어요', stSw('mailMkt', '마케팅 · 혜택 알림 이메일로 받기', !Q.mkt)) + push('pushMkt', '마케팅 · 혜택 알림', !Q.mkt));
@@ -6517,7 +6520,7 @@ function pfSettings() {
     <p class="st-note">${ic('<path d="M12 16v-4m0-4h.01M22 12c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>', 16)}결제·환불·과정 완료·계정·보안·약관 변경·고객센터 문의 답변 알림은 항상 받아요</p>
     <h2 class="pf-sub">로그인</h2>
     ${S.app ? `<div class="st-nt st-q"><a class="st-qr st-lk" href="#settings/security"><div><b>보안설정</b><small>자동 로그인 · 패스키 · 비밀번호 변경</small></div>${I.right}</a></div>` : `<div class="st-nt st-q"><div class="st-qr"><div><b>이 기기에서 자동 로그인</b><small>${Q.auto ? '이 기기에서는 로그아웃하기 전까지(마지막 사용 기준 최대 30일) 로그인 상태가 유지돼요. 다른 기기에는 적용되지 않아요.' : '이 기기에만 적용돼요. 켜 두면 로그아웃하기 전까지(마지막 사용 기준 최대 30일) 다시 로그인하지 않아도 돼요.'}</small></div>${stSw('auto', '이 기기에서 자동 로그인', false, 'data-sta')}</div></div>`}
-    <h2 class="pf-sub">화면</h2><div class="pf-grid st-one"><div class="pf-tile pf-pick"><span class="pf-l" id="stThmL">테마</span><div class="st-thm" role="radiogroup" aria-labelledby="stThmL">${ST_THM.map(([t, g]) => `<button type="button" class="${Q.theme === t ? 'on' : ''}" role="radio" aria-checked="${Q.theme === t}" data-thm="${t}">${g ? ic(g, 16) : ''}${t}</button>`).join('')}</div></div></div>`;
+    ${''/* 2026-12-30(김나래 Figma 답 2054059618 「1차 개발 범위 미포함」): 설정 「화면 › 테마」 줄 뺌 — 다크 모드 미리보기는 다이렉트 네비 해/달 버튼으로 */}`;
 }
 /* 2026-12-16(바텀 메뉴): 글로벌 메뉴의 「고객센터」 자리 = 설정 맨 아래 줄(모바일 · 태블릿만 — PC는 왼쪽 메뉴 맨 아래 고객행복센터) */
 const stCsHTML = () => `<h2 class="pf-sub st-cs">고객센터</h2><div class="st-nt st-q st-cs"><a class="st-qr st-lk" href="#cscenter" title="고객행복센터"><div><b>고객행복센터</b><small>1588-6559</small></div>${I.right}</a></div>`;
@@ -6527,7 +6530,7 @@ function renderSettings(arg) {   // 109차: 설정 = 별도 화면 — 알림 �
   S.pwFrom = null;
   if (S.alAsk) { S.alAsk = false; requestAnimationFrame(autoAsk); }   // 다이렉트 네비 '자동 로그인 켜기 확인'
   if (arg === 'security') return S.app ? renderSecurity() : go('settings');   // 보안설정 = 앱 화면에만(웹은 설정 › 로그인 구역 그대로)
-  view.innerHTML = `<article class="msg pf st">${mcBack('settings') || (S.setFrom ? `<a class="msg-back" href="#noti">${I.left}<span>알림</span></a>` : '')}<h1>설정</h1>${''/* 2026-12-09(사용자 지정): 제목 아래 부가 설명(st-intro) 없앰 — 설정 · 보안설정 · 구매내역 모두, PC · 모바일 모두 */}${pfSettings()}${stCsHTML()}</article>`;
+  view.innerHTML = `<article class="msg pf st">${mcBack('settings') || (S.setFrom ? `<a class="msg-back" href="#noti">${I.left}<span>알림</span></a>` : S.app ? `<a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a>` : '')/* 2026-12-30(고미정 Figma 2060250317): 앱 설정은 바텀 메뉴가 없어 늘 뒤로 가기 — 알림에서 왔으면 알림, 그 밖은 마이클래스 */}<h1>설정</h1>${''/* 2026-12-09(사용자 지정): 제목 아래 부가 설명(st-intro) 없앰 — 설정 · 보안설정 · 구매내역 모두, PC · 모바일 모두 */}${pfSettings()}${stCsHTML()}</article>`;
 }
 const pfRe = () => current[0] === 'settings' ? renderSettings(current[1]) : renderProfile();
 
@@ -7757,7 +7760,7 @@ const DN = [
     ['새 비밀번호', 'rs3', dnRs, null, () => !S.lg.rs?.c && !S.lg.rs?.oldHit],
     ['같은 비밀번호', 'rs3', L => { dnRs(L); L.rs.np = RS_OLD; }, () => rsPwOpen(), () => !S.lg.rs?.c && !!S.lg.rs?.oldHit],   // 2026-12-15: 새 비밀번호 칸에서 [다음]을 누를 때 확인
     ['새 비밀번호 확인', 'rs3', L => { dnRs(L); L.rs.np = 'hunet2027'; L.rs.c = true; }, null, () => !!S.lg.rs?.c],
-    ['변경 완료 · 로그인', 'email', L => { L.email = DN_MEM; L.pwNew = true; }, null, () => !!S.lg.pwNew]]],
+    ['변경 완료 · 로그인', 'email', L => { L.email = DN_MEM; L.pwNew = true; }, null, () => !!S.lg.pwNew && !S.lg.pwChg]]],
   ['휴넷 계정 찾기', [
     ['아이디 찾기', 'fd', dnFd({}), null, () => dnF('mode', 'id')() && dnF('via', 'mail')()],
     ['휴대폰 번호로', 'fd', dnFd({ via: 'tel' }), null, dnF('via', 'tel')],
@@ -7800,6 +7803,7 @@ const DN = [
     ['비밀번호 변경 · 현재와 같음', '#profile/pw', () => { pfDn('info'); S.pw = pwFresh({ cur: 'hunet2026', np: 'hunet2026', err: { np: PW_SAME } }); }, null, () => current[1] === 'pw' && !!S.pw && !!S.pw.err.np],
     ['비밀번호 변경 · 새 비밀번호 확인', '#profile/pw', () => { pfDn('info'); S.pw = pwFresh({ cur: 'hunet2026', np: 'hunet2027', c: true }); }, null, () => current[1] === 'pw' && !!S.pw && !!S.pw.c && !S.pw.err.cur],   // 2026-12-15: [다음] → 확인 칸 추가(12-16부터 새 비밀번호 아래)
     ['비밀번호 변경 · 현재 비밀번호 틀림', '#profile/pw', () => { pfDn('info'); S.pw = pwFresh({ cur: 'hunet12', np: 'hunet2027', np2: 'hunet2027', c: true, err: { cur: PW_BAD } }); }, null, () => current[1] === 'pw' && !!S.pw && !!S.pw.err.cur],
+    ['비밀번호 변경 완료 · 다시 로그인', 'email', L => { S.auth = false; L.email = DN_MEM; L.pwNew = true; L.pwChg = true; }, null, () => !!S.lg.pwNew && !!S.lg.pwChg],   // 2026-12-30(김나래 Figma 답 2056998255): 비밀번호를 바꾸면 로그아웃 → 재설정 완료와 같은 로그인 화면
     ['닉네임 바꾸기', '#profile', () => pfDn('info', 'nick'), null, () => S.pfTab !== 'ms' && S.pfEdit === 'nick'],
     ['이름 등록', '#profile', () => pfDn('info', 'name'), null, () => S.pfTab !== 'ms' && S.pfEdit === 'name' && !pfErrOn()],
     ['이름 형식 오류', '#profile', () => pfDn('info', 'name', { v: '김휴넷1' }), null, () => S.pfTab !== 'ms' && S.pfEdit === 'name' && pfErrOn()],
