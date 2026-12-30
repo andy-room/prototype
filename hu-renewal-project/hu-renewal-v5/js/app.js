@@ -7035,6 +7035,7 @@ document.addEventListener('click', e => {
     if (sv.closest('.sec, .peek, .sr-l, .lkh, .crx-sk')) {   // 목록·패널 안에서는 그 자리만 바꾼다(패널이 닫히지 않게)
       document.querySelectorAll('.card [data-save]').forEach(b => b.classList.toggle('on', savedOn(b.dataset.save)));
       document.querySelectorAll('.cd-hrt').forEach(b => { const on = savedOn(b.dataset.save); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `관심 목록${on ? '에서 빼기' : '에 담기'}`); });   // 2026-12-30 카드 하트
+      if (sv.classList.contains('cd-hrt') && savedOn(k)) { sv.classList.remove('beat'); void sv.offsetWidth; sv.classList.add('beat'); sv.addEventListener('animationend', () => sv.classList.remove('beat'), { once: true }); }   // 2026-12-30: 켤 때만 심장 뛰듯 움직임(끌 때는 바로)
       if (current[0] === 'contents' && lkOn() && sv.closest('#clist')) { const y = mainEl.scrollTop; listPart(); mainEl.scrollTop = y; }   // 「관심 목록만」 보는 중에 카드 하트를 끄면 그 카드는 목록에서 빠짐
       if (PK && PK.sec.isConnected) { const y = PK.sec.querySelector(':scope > .peek .pk-b')?.scrollTop || 0; peekDraw(); const b2 = PK.sec.querySelector(':scope > .peek .pk-b'); if (b2) b2.scrollTop = y; }   // 칩 줄의 찜을 눌러도 읽던 자리 그대로
       renderDash();
