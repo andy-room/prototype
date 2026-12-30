@@ -8516,3 +8516,33 @@ body.gx-page .tmb :is(a,button):focus-visible{outline-color:#fff}
 .tpol-nx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--spacing-2) var(--spacing-8);margin:var(--spacing-6) 0 var(--spacing-8);padding:var(--spacing-6) var(--spacing-8);border-radius:var(--radius-md);background:var(--fill);font-size:var(--fs-s);line-height:var(--lh-body);letter-spacing:var(--tracking-tight);color:var(--typography-black-80)}
 .tpol-nx button{display:inline-flex;align-items:center;gap:var(--spacing-1);min-height:32px;padding:0;border:0;background:none;font:inherit;font-weight:var(--font-bold);color:var(--ink);cursor:pointer}
 .tpol-nx button svg{width:16px;height:16px;color:var(--icon-solid)}
+
+/* 홈 맨 위 배너 구역(2026-12-30 사용자 지정 「상단 갤럭시를 좌측으로 두고 우측 1/3에 배너 구역 — 메인에 모달로 뜨던 애들이 그리 들어감」, js hbDraw · #hmBan)
+   PC · 태블릿 = 갤럭시 배너(.gx-mini) 왼쪽 2/3 │ 배너 오른쪽 1/3, 높이는 갤럭시 배너와 같음. 모바일 = 갤럭시 아래 한 줄(높이 = 갤럭시 배너 높이 GX_BAN 320, JS가 --hmb-h로 넣음). 갤럭시 화면 · 크게 보기 · 전체 화면에는 없음 */
+.hmb{position:relative;display:none;min-width:0;border-radius:var(--radius-xl);overflow:hidden;background:var(--fill)}
+.hmb-vp{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
+.hmb-tr{display:flex;height:100%;transition:transform .42s cubic-bezier(.22,.9,.25,1)}
+.hmb-tr.drag{transition:none}
+.hmb-sl{flex:0 0 100%;height:100%;padding:0;border:0;cursor:pointer}
+.hmb-sl img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.hmb-sl:focus-visible{outline:var(--border-2) solid var(--ink-bg);outline-offset:calc(var(--spacing-2) * -1)}
+.hmb-ar{position:absolute;top:50%;z-index:1;display:flex;align-items:center;justify-content:center;width:var(--button-32);height:var(--button-32);margin-top:calc(var(--button-32) / -2);padding:0;border:0;border-radius:var(--radius-full);background:var(--bg-surface);color:var(--icon-solid);box-shadow:var(--shadow-sm);cursor:pointer;opacity:0;transition:opacity .2s,background .15s}
+.hmb-ar svg{width:var(--icon-20);height:var(--icon-20)}
+.hmb-ar.l{left:var(--spacing-4)}
+.hmb-ar.r{right:var(--spacing-4)}
+.hmb:hover .hmb-ar,.hmb-ar:focus-visible{opacity:1}
+.hmb-ar:hover{background:var(--bg-ghost)}
+.hmb-ar:focus-visible{outline:var(--border-2) solid var(--ink-bg);outline-offset:var(--spacing-1)}
+.hmb-n{position:absolute;right:var(--spacing-4);bottom:var(--spacing-4);z-index:1;height:var(--button-24);padding:0 var(--spacing-4);border-radius:var(--radius-full);background:var(--bg-dim);color:var(--static-white);font-size:var(--fs-s);line-height:var(--button-24);letter-spacing:var(--tracking-tight);pointer-events:none}
+.hmb-n b{font-weight:var(--font-bold)}
+@media (hover:none){ .hmb-ar{display:none} }
+@media (min-width:768px){
+  body:is([data-page="home"],[data-page="guest"]):not(.gx-page) .gx.gx-mini:not(.tall):not(.fs):not([hidden]){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:var(--spacing-8)}
+  body:is([data-page="home"],[data-page="guest"]):not(.gx-page) .gx.gx-mini:not(.tall):not(.fs)>*{grid-column:1/-1}
+  body:is([data-page="home"],[data-page="guest"]):not(.gx-page) .gx.gx-mini:not(.tall):not(.fs)>.gx-f{grid-column:1}
+  body:is([data-page="home"],[data-page="guest"]):not(.gx-page) .gx.gx-mini:not(.tall):not(.fs)>.hmb:not([hidden]){grid-column:2;display:block}
+}
+@media (max-width:767px){
+  body:is([data-page="home"],[data-page="guest"]):not(.gx-page) .gx:not(.fs)>.hmb:not([hidden]){display:block;height:var(--hmb-h);margin-top:var(--spacing-6)}
+  .hmb-ar{display:none}
+}
