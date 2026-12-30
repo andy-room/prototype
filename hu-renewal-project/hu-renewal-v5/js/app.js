@@ -4856,7 +4856,7 @@ addEventListener('scroll', () => { if (document.getElementById('tcatNav') && Mat
 addEventListener('hashchange', () => tcatNav(false));
 addEventListener('resize', () => { if (vp() !== 'mo') tcatNav(false); });
 const pkShare = '<button type="button" class="btn line hb" data-share aria-label="공유">' + ic('<path d="m8.59 13.51 6.83 3.98m-.01-10.98-6.82 3.98M21 5c0 1.6569-1.3431 3-3 3s-3-1.3431-3-3 1.3431-3 3-3 3 1.3432 3 3M9 12c0 1.6569-1.3431 3-3 3s-3-1.3431-3-3 1.3431-3 3-3 3 1.3431 3 3m12 7c0 1.6569-1.3431 3-3 3s-3-1.3431-3-3 1.3431-3 3-3 3 1.3431 3 3"/>', 20) + '</button>';
-const pkHeart = cd => `<button class="btn line hb ${S.saved.has(cd) ? 'on' : ''}" data-save="${cd}" aria-label="찜">${I.like}</button>`;
+const pkHeart = cd => `<button class="btn line hb ${S.saved.has(cd) ? 'on' : ''}" data-save="${cd}" aria-label="찜">${CD_HRT_IC}</button>`;   // 2026-12-30: 아이콘 = 선 길이 1 버전(켤 때 선 그리기 움직임 — 카드 하트와 같음)
 /* 2026-12-06(사용자 지정 · 추가 제안): 스킬 구역 제목 오른쪽 ⓘ → 스킬 포인트 간단 설명 팝오버(스킬 획득 정책서 §4.1 — 완료하면 스킬마다 따로 적립 · 관련도에 따라 다름 · 과정은 콘텐츠 완료마다) */
 const SKPT_TIP = () => ['학습을 완료하면 스킬마다 표시된 포인트가 쌓여요', '포인트는 콘텐츠가 그 스킬과 얼마나 관련 있는지에 따라 달라요', '쌓인 포인트는 마이클래스 › 마이스킬 에서 볼 수 있어요'];   // 2026-12-08 사용자 지정 문구(콘텐츠 유형과 상관없이 같은 3줄)
 const pkSkills = (f, L = f.sks) => `<div class="pk-s"><div class="lbl"><span class="lbl-i">학습을 완료하면 이런 스킬을 얻어요<button type="button" class="ip-b" data-skpt="${['과정', '시리즈'].includes(f.type) ? 1 : 0}" aria-haspopup="dialog" aria-expanded="false" aria-label="스킬 포인트 안내">${ic('<path d="M12 16v-4m0-4h.01M22 12c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>', 16)}</button></span></div><div class="pk-tags">${L.map((k, i) => skTagBtn(k, f.pt + i * 4)).join('')}</div></div>`;
@@ -5333,7 +5333,7 @@ addEventListener('resize', () => { if (IPP) ipPop(); });
 addEventListener('hashchange', () => { if (IPP) ipPop(); });
 /* 101차: 정보 패널(스킬 · 커리어) 윗부분 = 갤럭시 오른쪽 패널 윗부분과 같은 모양의 라이트 버전 — 아이콘 상자 56 + 이름 24 + 보조 글 / 하트 · 설명 한 문단 · 큰 숫자 칸 두 개 */
 const pkTop = ({ ico, c, name, sub, save, on, lab, desc, stats, extra = '', act = '' }) => `<div class="pk-top"><div class="pk-hd"><div class="pk-ico"${c ? ` style="--c:${c}"` : ''}>${ico}</div><div class="pk-nm"><h3 class="pk-t">${esc(name)}</h3><div class="pk-sub">${esc(sub)}</div></div>
-    ${save ? `<button class="pk-heart ${on ? 'on' : ''}" data-save="${esc(save)}" aria-pressed="${on}" aria-label="${lab}${on ? '에서 빼기' : '로 담기'}">${I.like}</button>` : ''}${extra}${act}</div>
+    ${save ? `<button class="pk-heart ${on ? 'on' : ''}" data-save="${esc(save)}" aria-pressed="${on}" aria-label="${lab}${on ? '에서 빼기' : '로 담기'}">${CD_HRT_IC}</button>` : ''}${extra}${act}</div>
     <p class="pk-desc">${esc(desc)}</p><dl class="pk-stats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`;
 /* 스킬 정보 패널 포인트 = 정책서대로(「(완) 스킬 상세」 §2 · §4 · §7, 스킬·커리어 메타데이터 §4-2 — 2026-12-05 사용자 지정으로 정책서 기준으로 되돌림).
    비교 기준 = 전체 평균 포인트(그 스킬을 학습해 포인트가 있는(pt>0) 사람들의 평균 — 커리어 평균이 아님, 커리어 평균은 커리어 쪽 갭분석에서만).
@@ -7029,6 +7029,7 @@ function render() {
 document.addEventListener('click', e => {
   const sv = e.target.closest('[data-save]');
   if (sv) { e.stopPropagation(); const k = sv.dataset.save; if (!S.auth) { lgGate({ sel: lgSel(sv, 'data-save') }); return; }
+    const hk = sv.classList.contains('cd-hrt') ? '.cd-hrt' : sv.classList.contains('hb') ? '.btn.hb' : sv.classList.contains('pk-heart') ? '.pk-heart' : '', hw = sv.closest('.peek') ? '.peek ' : sv.closest('.dtp') ? '.dtp ' : '';   // 2026-12-30: 하트(카드 · 정보 패널) = 켤 때 움직임, 패널은 다시 그려지므로 새 버튼을 찾아 붙임
     if (k.startsWith('s:')) { const s = k.slice(2); S.liked.has(s) ? S.liked.delete(s) : S.liked.add(s); }
     else if (k.startsWith('k:')) { const c = k.slice(2); if (!S.careers.includes(c)) crAsk(c, sv); return; }   // 마이커리어는 늘 한 개 — 정하기 · 바꾸기만(빼기 없음), 바꿀 때는 되물음
     else { S.saved.has(k) ? S.saved.delete(k) : S.saved.add(k); }
@@ -7036,7 +7037,6 @@ document.addEventListener('click', e => {
     if (sv.closest('.sec, .peek, .sr-l, .lkh, .crx-sk')) {   // 목록·패널 안에서는 그 자리만 바꾼다(패널이 닫히지 않게)
       document.querySelectorAll('.card [data-save]').forEach(b => b.classList.toggle('on', savedOn(b.dataset.save)));
       document.querySelectorAll('.cd-hrt').forEach(b => { const on = savedOn(b.dataset.save); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `관심 목록${on ? '에서 빼기' : '에 담기'}`); });   // 2026-12-30 카드 하트
-      if (sv.classList.contains('cd-hrt') && savedOn(k)) { sv.classList.remove('beat'); void sv.offsetWidth; sv.classList.add('beat'); sv.addEventListener('animationend', () => sv.classList.remove('beat'), { once: true }); }   // 2026-12-30: 켤 때만 심장 뛰듯 움직임(끌 때는 바로)
       if (current[0] === 'contents' && lkOn() && sv.closest('#clist')) { const y = mainEl.scrollTop; listPart(); mainEl.scrollTop = y; }   // 「관심 목록만」 보는 중에 카드 하트를 끄면 그 카드는 목록에서 빠짐
       if (PK && PK.sec.isConnected) { const y = PK.sec.querySelector(':scope > .peek .pk-b')?.scrollTop || 0; peekDraw(); const b2 = PK.sec.querySelector(':scope > .peek .pk-b'); if (b2) b2.scrollTop = y; }   // 칩 줄의 찜을 눌러도 읽던 자리 그대로
       renderDash();
@@ -7044,6 +7044,7 @@ document.addEventListener('click', e => {
       if (current[0] === 'mycourses') { const y = mainEl.scrollTop; renderMyCourses(); mainEl.scrollTop = y; }   // 정보 패널에서 관심 목록을 켜고 끄면 나의 학습 전체도 바로
       if (current[0] === 'search' || current[0] === 'srskills') { const y = mainEl.scrollTop, f = sv.closest('.sr-l') ? k : null; (current[0] === 'search' ? renderSearch : renderSrSkills)(S.q); mainEl.scrollTop = y; if (f) (view.querySelector(`.sr-l [data-save="${CSS.escape(f)}"]`) || view.querySelector('[data-srlkf]'))?.focus(); }   // 통합검색 줄 핀 = 그 자리에서 켜고 끔
     } else renderAll();
+    if (hk && savedOn(k)) { const el = sv.isConnected ? sv : document.querySelector(`${hw}${hk}[data-save="${CSS.escape(k)}"]`); if (el) { el.classList.remove('beat'); void el.offsetWidth; el.classList.add('beat'); el.addEventListener('animationend', () => el.classList.remove('beat'), { once: true }); } }   // 켤 때만 — 선을 시계 방향으로 그리고 채우며 한 번 튐(끌 때는 바로)
     return; }
   const gg = e.target.closest('[data-gxgo]');
   if (gg) { const id = gg.dataset.gxgo; if (gg.hasAttribute('data-gxhome') || !GX.doc) { go(S.auth ? 'home' : 'guest'); return; }   // 대시보드에서 고르면 갤럭시가 그 노드로 이동

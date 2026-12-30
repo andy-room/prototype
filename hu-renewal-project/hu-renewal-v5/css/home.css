@@ -2553,7 +2553,7 @@ body[data-page="dashboard"].dash-full .dash>*{max-width:1800px}
 .pk-nm{flex:1;min-width:0}
 .peek .pk-nm .pk-t{margin:0;font-size:var(--text-24);font-weight:var(--font-bold);line-height:var(--lh-heading);color:var(--ink);letter-spacing:var(--tracking-tighter)}
 .pk-sub{margin-top:var(--spacing-3);font-size:var(--text-14);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
-.pk-heart{flex:none;width:32px;height:32px;border:0;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;background:none;color:var(--typography-black-60);cursor:pointer;transition:background .12s,color .12s}   /* 라이트패널 핀 = 고스트 버튼(사용자 지정 2026-12-04 — 전에는 흰 동그라미 + 선) */
+.pk-heart{flex:none;width:32px;height:32px;border:0;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;background:none;color:var(--typography-black-60);cursor:pointer;transition:background .12s}   /* 라이트패널 핀 = 고스트 버튼(사용자 지정 2026-12-04 — 전에는 흰 동그라미 + 선) */
 .pk-heart:hover{background:var(--fill);color:var(--ink)}
 .pk-heart:focus-visible{outline:none;box-shadow:inset 0 0 0 1.5px var(--ink-bg)}
 .pk-heart svg{width:20px;height:20px}   /* 아이콘 19 → 24 → 2026-12-14 20(사용자 지정 「정보패널 스크랩 아이콘 고스트 버튼 한 사이즈 아래로」 — 상자 40 → 32 · 아이콘 24 → 20) */
@@ -8472,4 +8472,8 @@ body.inapp.has-ft .main{box-sizing:border-box;min-height:100dvh}
 @keyframes cdDraw{0%{stroke-dashoffset:-1;fill-opacity:0}40%{stroke-dashoffset:0;fill-opacity:0}56%,100%{stroke-dashoffset:0;fill-opacity:1}}
 @keyframes cdBg{0%,40%{background-color:rgba(17,17,20,.4)}54%,100%{background-color:var(--color-red-700)}}
 @keyframes cdPop{0%,40%{transform:scale(1)}48%{transform:scale(.84)}70%{transform:scale(1.22)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.cd-hrt.beat,.cd-hrt.beat svg,.cd-hrt.beat svg path{animation:none}}
+/* 2026-12-30(사용자 지정 「우측 정보패널에서도 동일하게 작동」): 정보 패널 하트(콘텐츠 = 아래 [♡] .btn.hb · 스킬 · 커리어 = 제목 옆 .pk-heart)도 켤 때만 같은 움직임 —
+   선을 시계 방향으로 그림 → 살짝 움츠렸다가 채우며 한 번 튀고 제자리(0.5초), 끌 때는 바로. 색은 패널 그대로(켬 = 프라이머리 색, 2026-12-06 사용자 지정) — 선 · 채움이 그 색으로 */
+.btn.hb.beat svg,.pk-heart.beat svg{overflow:visible;animation:cdPop .5s cubic-bezier(.3,.7,.4,1)}
+.btn.hb.beat svg path,.pk-heart.beat svg path{stroke-dasharray:1;animation:cdDraw .5s linear}
+@media (prefers-reduced-motion:reduce){.cd-hrt.beat,.cd-hrt.beat svg,.cd-hrt.beat svg path,.btn.hb.beat svg,.btn.hb.beat svg path,.pk-heart.beat svg,.pk-heart.beat svg path{animation:none}}
