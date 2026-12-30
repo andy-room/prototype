@@ -1521,7 +1521,8 @@
   - 공지 더하기 = `NOTICE`에 한 칸(아이콘 · 제목 · 설명 · 모바일 설명 · 버튼 · 링크 · 닫기 여부). 점검은 정책(§8.4)대로 닫기 없음.
   - 정책과 다른 점: 높이(정책 §8.1 = 44, V5 = 52 · 모바일 72).
   - 클래스 앞글자는 `ntb`(알림 목록이 `.nt`를 이미 씀). 버전 app.js 876 · home.css 1025 · notice.js 12 · notice.css 17.
-- hds-tokens.css v2 · app.css v4 · home.css v1033 · app.js v878 · notice.js v12 · notice.css v17 · articles.js v2 · mcboard.js v50 · mcboard.css v48
+- **콘텐츠 카드 진도 막대 = 썸네일 바로 아래**(2026-12-30, 사용자 지정 「이 게이지 바는 썸네일 아래에서 나오게」): `card()` 기본 `progTop` — 썸네일(카드뉴스는 표지) 아래 8에 막대 + %(썸네일 폭), 그 아래 12에 제목 · 정보 줄. 전에는 가격 줄 아래(카드 맨 아래). 나의 학습 전체 · 마이클래스 학습 중 카드 등 진도가 있는 콘텐츠 카드 모두. HU-Library `hu/content-card` progress · cardnews-progress도 같게(막대 = body 안 절대 위치 위 8 · 썸네일 폭, body 위 여백 40 = 8 + 막대 20 + 12 — SUIT 글꼴이 피그마 연결 환경에 없어 층을 옮기지 못하고 위치만 고정)
+- hds-tokens.css v2 · app.css v4 · home.css v1033 · app.js v879 · notice.js v12 · notice.css v17 · articles.js v2 · mcboard.js v50 · mcboard.css v48
 
 ## V5 3차 (2026-12-02 · 위쪽 바 HU Plus 메뉴 · 고객행복센터 링크)
 

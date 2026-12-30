@@ -498,11 +498,11 @@ const cardPrice = f => { const rd = f.type === '아티클' || f.type === '카드
   if (f.type === '시리즈' || (rd && f.pr.t === 'free')) return '';
   if (f.pr.t === 'mem') return mem ? (rd ? '' : '<span class="pr mem">멤버십</span>') : '<span class="pr mem">멤버십 전용</span>';
   return priceR(f); };   // 정책서 §7-1: 아티클 · 카드뉴스 무료는 글자 없음, 시리즈는 가격 없음
-const card = (c, opt = {}) => { let f = info(c.cd); opt = { hrt: true, ...opt };   // 2026-12-30(사용자 지정 「콘텐츠 카드 UI 전체에 적용 · 인기 콘텐츠까지」): 썸네일 하트 = 모든 콘텐츠 카드 기본(끌 곳만 { hrt: false })
+const card = (c, opt = {}) => { let f = info(c.cd); opt = { hrt: true, progTop: true, ...opt };   // 2026-12-30(사용자 지정 「콘텐츠 카드 UI 전체에 적용 · 인기 콘텐츠까지」): 썸네일 하트 = 모든 콘텐츠 카드 기본(끌 곳만 { hrt: false }) · 같은 날 「게이지 바는 썸네일 아래에서」: 진도 막대 = 썸네일 바로 아래(progTop 기본)
   if (f.type === '아티클') { const [im, ttl, cat, mins] = arCover(c.cd); c = { ...c, title: ttl, img: `img/article/${im}.jpg`, cat2: cat, cp: '휴넷CEO' }; f = { ...f, mins }; }
   if (f.type === '카드뉴스') { const [im, ttl, sl = 12] = cnCover(c.cd); f = { ...f, slides: sl }; return `<article class="card ty-카드뉴스 cn-card ${opt.on ? 'on' : ''}" data-go="c/${c.cd}" aria-label="${esc(ttl)}">
-  <div class="cn-sq"><span class="cn-c n2" aria-hidden="true"></span><span class="cn-c n1" aria-hidden="true"></span><span class="cn-c f"><img src="img/cardnews/${im}.jpg" alt="${esc(ttl)}" loading="lazy" decoding="async"><span class="ty-tm num">${TYPE_IC.카드뉴스}${f.slides}장</span>${opt.hrt ? cdHrt(c.cd) : ''}</span></div>
-  <div class="cb"><div class="cf"><span class="mt">${cardMeta(f)}</span>${opt.right !== undefined ? opt.right : cardPrice(f)}</div>${opt.prog !== undefined ? `<div class="pg"><span class="prog"><i style="width:${opt.prog}%"></i></span>${opt.prog}%</div>` : ''}</div>
+  <div class="cn-sq"><span class="cn-c n2" aria-hidden="true"></span><span class="cn-c n1" aria-hidden="true"></span><span class="cn-c f"><img src="img/cardnews/${im}.jpg" alt="${esc(ttl)}" loading="lazy" decoding="async"><span class="ty-tm num">${TYPE_IC.카드뉴스}${f.slides}장</span>${opt.hrt ? cdHrt(c.cd) : ''}</span></div>${opt.prog !== undefined && opt.progTop ? `<div class="pg pg-t"><span class="prog"><i style="width:${opt.prog}%"></i></span>${opt.prog}%</div>` : ''}
+  <div class="cb"><div class="cf"><span class="mt">${cardMeta(f)}</span>${opt.right !== undefined ? opt.right : cardPrice(f)}</div>${opt.prog !== undefined && !opt.progTop ? `<div class="pg"><span class="prog"><i style="width:${opt.prog}%"></i></span>${opt.prog}%</div>` : ''}</div>
 </article>`; }
   return `<article class="card ty-${f.type} ${opt.on ? 'on' : ''} ${opt.rank ? 'has-rk' : ''}" data-go="c/${c.cd}">
   ${opt.hrt ? cardMedia(c, f).replace(/<\/div>$/, cdHrt(c.cd) + '</div>') : cardMedia(c, f)}${opt.prog !== undefined && opt.progTop ? `<div class="pg pg-t"><span class="prog"><i style="width:${opt.prog}%"></i></span>${opt.prog}%</div>` : ''}
