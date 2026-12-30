@@ -8451,3 +8451,13 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 body.has-ft .ft{position:sticky;top:100vh}
 @media (max-width:767px){ body.has-ft .main{box-sizing:border-box;min-height:100dvh} }   /* 모바일은 페이지 전체가 스크롤 — 본문 칸을 화면 높이까지만(위아래 여백 포함) */
 body.inapp.has-ft .main{box-sizing:border-box;min-height:100dvh}
+/* 2026-12-30(추가 제안 · 사용자 지정): 콘텐츠 목록 카드 썸네일 오른쪽 위 하트(.cd-hrt) — 반투명 검정 원 32 + 흰 선 하트 16(HDS heart, 선 2).
+   누르면 바로 관심 목록(흰색으로 채움). 원 = 썸네일 분량 칩(.ty-tm)과 같은 검정을 옅게 · 라이트 · 다크 같음(사진 위라 테마와 상관없음). 누르는 자리는 상하좌우 6씩 넓힘 */
+.cd-hrt{position:absolute;top:var(--spacing-4);right:var(--spacing-4);z-index:4;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:var(--radius-full);background:rgba(17,17,20,.4);color:var(--static-white);cursor:pointer;transition:background .15s,transform .15s}
+.cd-hrt::after{content:'';position:absolute;inset:-6px}
+.cd-hrt svg{width:16px;height:16px;stroke-width:2;color:var(--static-white)}
+.cd-hrt svg *{color:var(--static-white)}
+.cd-hrt:hover{background:rgba(17,17,20,.56)}
+.cd-hrt:active{transform:scale(.92)}
+.cd-hrt:focus-visible{outline:2px solid var(--static-white);outline-offset:2px}
+.cd-hrt.on svg{fill:currentColor}

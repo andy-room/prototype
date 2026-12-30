@@ -448,6 +448,9 @@ const skColor = k => { const s = skillOf(k); if (s && s.col) return s.col; const
 const skEn = k => (SKX[k] || [])[1] || (skillOf(k) || {}).en || '';
 const skSvg = (k, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GL[(SKX[k] || [])[0] || (skillOf(k) || {}).gl] || GL.star}</svg>`;
 const skIcon = (k, box = 48, s = 24, cls = '') => `<span class="ski ${cls}" style="--c:${skColor(k)};--b:${box}px">${skSvg(k, s)}</span>`;   // 옅은 색 둥근 사각 칸 + 같은 색 선 아이콘
+/* 2026-12-30(추가 제안 · 사용자 지정): 콘텐츠 목록 카드 썸네일 오른쪽 위 하트 — 반투명 검정 원 + 흰 선 하트, 누르면 바로 관심 목록에 담김(흰색으로 채움) · 다시 누르면 뺌.
+   지금은 콘텐츠 목록(#clist)에서만(card(…, { hrt: true })). 담기 · 빼기는 정보 패널 하트와 같은 data-save(S.saved) */
+const cdHrt = cd => { const on = S.auth && S.saved.has(cd); return `<button type="button" class="cd-hrt${on ? ' on' : ''}" data-save="${cd}" aria-pressed="${on}" aria-label="관심 목록${on ? '에서 빼기' : '에 담기'}">${I.like}</button>`; };
 const heartBtn = (key, on) => `<button class="hrt ${on ? 'on' : ''}" data-save="${esc(key)}" aria-label="저장">${I.heart}</button>`;
 const priceR = f => f.pr.t === 'free' ? '<span class="pr free">무료</span>' : f.pr.t === 'mem' ? '<span class="pr mem">멤버십</span>' : f.pr.off ? `<span class="pr sale"><s>${f.pr.was.toLocaleString()}</s><em>${f.pr.off}%</em><span>${f.pr.now.toLocaleString()}<small>원</small></span></span>` : `<span class="pr">${f.pr.now.toLocaleString()}<small>원</small></span>`;   // 53차: 무료만 보통 굵기, 멤버십 · 가격은 굵게. 92차: 할인이면 위에 줄 그은 정상가, 아래 줄에 빨간 할인율 + 할인가래 가격
 /* 2026-12-05(사용자 지정 · 정책서 콘텐츠 리스트 §4-5 · §7): 콘텐츠 카드 = 유형 5가지(과정 · 영상 · 아티클 · 카드뉴스 · 시리즈). 카드 칸 · 썸네일 16:9는 한 규격, 안쪽만 다름.
@@ -497,11 +500,11 @@ const cardPrice = f => { const rd = f.type === '아티클' || f.type === '카드
 const card = (c, opt = {}) => { let f = info(c.cd);
   if (f.type === '아티클') { const [im, ttl, cat, mins] = arCover(c.cd); c = { ...c, title: ttl, img: `img/article/${im}.jpg`, cat2: cat, cp: '휴넷CEO' }; f = { ...f, mins }; }
   if (f.type === '카드뉴스') { const [im, ttl, sl = 12] = cnCover(c.cd); f = { ...f, slides: sl }; return `<article class="card ty-카드뉴스 cn-card ${opt.on ? 'on' : ''}" data-go="c/${c.cd}" aria-label="${esc(ttl)}">
-  <div class="cn-sq"><span class="cn-c n2" aria-hidden="true"></span><span class="cn-c n1" aria-hidden="true"></span><span class="cn-c f"><img src="img/cardnews/${im}.jpg" alt="${esc(ttl)}" loading="lazy" decoding="async"><span class="ty-tm num">${TYPE_IC.카드뉴스}${f.slides}장</span></span></div>
+  <div class="cn-sq"><span class="cn-c n2" aria-hidden="true"></span><span class="cn-c n1" aria-hidden="true"></span><span class="cn-c f"><img src="img/cardnews/${im}.jpg" alt="${esc(ttl)}" loading="lazy" decoding="async"><span class="ty-tm num">${TYPE_IC.카드뉴스}${f.slides}장</span>${opt.hrt ? cdHrt(c.cd) : ''}</span></div>
   <div class="cb"><div class="cf"><span class="mt">${cardMeta(f)}</span>${opt.right !== undefined ? opt.right : cardPrice(f)}</div>${opt.prog !== undefined ? `<div class="pg"><span class="prog"><i style="width:${opt.prog}%"></i></span>${opt.prog}%</div>` : ''}</div>
 </article>`; }
   return `<article class="card ty-${f.type} ${opt.on ? 'on' : ''} ${opt.rank ? 'has-rk' : ''}" data-go="c/${c.cd}">
-  ${cardMedia(c, f)}${opt.prog !== undefined && opt.progTop ? `<div class="pg pg-t"><span class="prog"><i style="width:${opt.prog}%"></i></span>${opt.prog}%</div>` : ''}
+  ${opt.hrt ? cardMedia(c, f).replace(/<\/div>$/, cdHrt(c.cd) + '</div>') : cardMedia(c, f)}${opt.prog !== undefined && opt.progTop ? `<div class="pg pg-t"><span class="prog"><i style="width:${opt.prog}%"></i></span>${opt.prog}%</div>` : ''}
   <div class="cb">${opt.rank ? `<span class="rk" aria-label="${opt.rank}위">${opt.rank}</span>` : ''}<div class="ct"><h3>${esc(c.title)}</h3></div><p class="sub">${opt.sub || (f.type === '시리즈' ? esc(c.cat) : `${esc(c.cat2)} · ${esc(c.cp)}`)}</p>
   <div class="cf"><span class="mt">${cardMeta(f)}</span>${opt.right !== undefined ? opt.right : cardPrice(f)}</div>
   ${opt.prog !== undefined && !opt.progTop ? `<div class="pg"><span class="prog"><i style="width:${opt.prog}%"></i></span>${opt.prog}%</div>` : ''}</div>
@@ -3270,7 +3273,7 @@ function listPart() {
   const tc = document.getElementById('tcat'); if (tc) { const c2 = S.cat !== '전체' && S.cat2 !== '전체'; tc.innerHTML = `<span${c2 ? ' class="c1"' : ''}>${esc(S.cat)}</span>${c2 ? `<i aria-hidden="true">${I.right}</i><span>${esc(S.cat2)}</span>` : ''}<i class="tcat-dd" aria-hidden="true">${I.down}</i>`; tc.setAttribute('aria-label', '콘텐츠 카테고리 바꾸기'); }   // 2026-12-16(사용자 지정 「1뎁스는 레귤러 · 누르면 아래로 카테고리 네비」): 2뎁스가 있으면 1뎁스(.c1) 레귤러, 끝에 ⌄   // 2026-12-09(사용자 지정): 모바일 위쪽 바가 올라가 햄버거 · 검색이 떠 있을 때 가운데 = 지금 카테고리(같은 높이 44 · 같은 유리 모양)
   const cc = document.getElementById('cntC'); if (cc) { cc.innerHTML = S.cat !== '전체' ? `<span>${esc(S.cat)}</span>${S.cat2 !== '전체' ? `<i class="mh-sep" aria-hidden="true">${I.right}</i><span>${esc(S.cat2)}</span>` : ''}` : ''; cc.parentElement.classList.toggle('has-cat', S.cat !== '전체'); }   // 2026-12-07(모바일): 고른 카테고리 이름 = 제목(1뎁스 › 2뎁스, 개수는 그 아래 작게)
   fltBar(); fltOn(); fndBtnSync(); fndSo();
-  document.getElementById('clist').innerHTML = list.length ? `<div class="cards">${list.slice(0, S.shown).map(x => card(course(x.cd))).join('')}</div>${list.length > S.shown ? `<div class="more"><button class="btn line" id="more">더보기 <span class="num">${S.shown} / ${list.length.toLocaleString()}</span></button></div>` : ''}`
+  document.getElementById('clist').innerHTML = list.length ? `<div class="cards">${list.slice(0, S.shown).map(x => card(course(x.cd), { hrt: true })).join('')}</div>${list.length > S.shown ? `<div class="more"><button class="btn line" id="more">더보기 <span class="num">${S.shown} / ${list.length.toLocaleString()}</span></button></div>` : ''}`
     : lkOn() && !S.saved.size ? fltNone(I.like, '관심 목록에 담은 콘텐츠가 없어요', '정보 패널의 하트를 누르면 여기에 모여요') : fltNone(I.search, '찾는 결과가 없어요', '다른 조건으로 다시 찾아보세요', !!fltCount(S.flt));   // 걸린 필터가 없으면 버튼만 뺌
   const m = document.getElementById('more'); if (m) m.onclick = () => { S.shown += 24; listPart(); };
   const fr = document.querySelector('#clist [data-fnone]'); if (fr) fr.onclick = () => { S.flt = fltNew(); S.shown = 24; listPart(); barTop(); };
@@ -7031,6 +7034,8 @@ document.addEventListener('click', e => {
     if (sv.closest('.crx-sk')) toast('스크랩에서 뺐어요');   // 줄이 바로 사라지므로 알림
     if (sv.closest('.sec, .peek, .sr-l, .lkh, .crx-sk')) {   // 목록·패널 안에서는 그 자리만 바꾼다(패널이 닫히지 않게)
       document.querySelectorAll('.card [data-save]').forEach(b => b.classList.toggle('on', savedOn(b.dataset.save)));
+      document.querySelectorAll('.cd-hrt').forEach(b => { const on = savedOn(b.dataset.save); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `관심 목록${on ? '에서 빼기' : '에 담기'}`); });   // 2026-12-30 카드 하트
+      if (current[0] === 'contents' && lkOn() && sv.closest('#clist')) { const y = mainEl.scrollTop; listPart(); mainEl.scrollTop = y; }   // 「관심 목록만」 보는 중에 카드 하트를 끄면 그 카드는 목록에서 빠짐
       if (PK && PK.sec.isConnected) { const y = PK.sec.querySelector(':scope > .peek .pk-b')?.scrollTop || 0; peekDraw(); const b2 = PK.sec.querySelector(':scope > .peek .pk-b'); if (b2) b2.scrollTop = y; }   // 칩 줄의 찜을 눌러도 읽던 자리 그대로
       renderDash();
       if (current[0] === 'myskills') { const y = mainEl.scrollTop; renderMySkills(); mainEl.scrollTop = y; }
