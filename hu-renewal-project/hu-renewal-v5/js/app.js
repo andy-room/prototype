@@ -448,6 +448,10 @@ const skColor = k => { const s = skillOf(k); if (s && s.col) return s.col; const
 const skEn = k => (SKX[k] || [])[1] || (skillOf(k) || {}).en || '';
 const skSvg = (k, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GL[(SKX[k] || [])[0] || (skillOf(k) || {}).gl] || GL.star}</svg>`;
 const skIcon = (k, box = 48, s = 24, cls = '') => `<span class="ski ${cls}" style="--c:${skColor(k)};--b:${box}px">${skSvg(k, s)}</span>`;   // 옅은 색 둥근 사각 칸 + 같은 색 선 아이콘
+/* 2026-12-30(추가 제안 · 사용자 지정): 콘텐츠 목록 카드 썸네일 오른쪽 위 하트 — 반투명 검정 원 + 흰 선 하트, 누르면 바로 관심 목록에 담김(흰색으로 채움) · 다시 누르면 뺌.
+   같은 날 콘텐츠 카드 전체로(card() 기본 — 수강확인서 카드만 { hrt: false }). 담기 · 빼기는 정보 패널 하트와 같은 data-save(S.saved) */
+const CD_HRT_IC = I.like.replace('<path ', '<path pathLength="1" ');   // 켤 때 하트 선을 그리는 움직임용(선 길이 = 1)
+const cdHrt = cd => { const on = S.auth && S.saved.has(cd); return `<button type="button" class="cd-hrt${on ? ' on' : ''}" data-save="${cd}" aria-pressed="${on}" aria-label="관심 목록${on ? '에서 빼기' : '에 담기'}">${CD_HRT_IC}</button>`; };
 const heartBtn = (key, on) => `<button class="hrt ${on ? 'on' : ''}" data-save="${esc(key)}" aria-label="저장">${I.heart}</button>`;
 const priceR = f => f.pr.t === 'free' ? '<span class="pr free">무료</span>' : f.pr.t === 'mem' ? '<span class="pr mem">멤버십</span>' : f.pr.off ? `<span class="pr sale"><s>${f.pr.was.toLocaleString()}</s><em>${f.pr.off}%</em><span>${f.pr.now.toLocaleString()}<small>원</small></span></span>` : `<span class="pr">${f.pr.now.toLocaleString()}<small>원</small></span>`;   // 53차: 무료만 보통 굵기, 멤버십 · 가격은 굵게. 92차: 할인이면 위에 줄 그은 정상가, 아래 줄에 빨간 할인율 + 할인가래 가격
 /* 2026-12-05(사용자 지정 · 정책서 콘텐츠 리스트 §4-5 · §7): 콘텐츠 카드 = 유형 5가지(과정 · 영상 · 아티클 · 카드뉴스 · 시리즈). 카드 칸 · 썸네일 16:9는 한 규격, 안쪽만 다름.
@@ -494,14 +498,14 @@ const cardPrice = f => { const rd = f.type === '아티클' || f.type === '카드
   if (f.type === '시리즈' || (rd && f.pr.t === 'free')) return '';
   if (f.pr.t === 'mem') return mem ? (rd ? '' : '<span class="pr mem">멤버십</span>') : '<span class="pr mem">멤버십 전용</span>';
   return priceR(f); };   // 정책서 §7-1: 아티클 · 카드뉴스 무료는 글자 없음, 시리즈는 가격 없음
-const card = (c, opt = {}) => { let f = info(c.cd);
+const card = (c, opt = {}) => { let f = info(c.cd); opt = { hrt: true, progTop: true, ...opt };   // 2026-12-30(사용자 지정 「콘텐츠 카드 UI 전체에 적용 · 인기 콘텐츠까지」): 썸네일 하트 = 모든 콘텐츠 카드 기본(끌 곳만 { hrt: false }) · 같은 날 「게이지 바는 썸네일 아래에서」: 진도 막대 = 썸네일 바로 아래(progTop 기본)
   if (f.type === '아티클') { const [im, ttl, cat, mins] = arCover(c.cd); c = { ...c, title: ttl, img: `img/article/${im}.jpg`, cat2: cat, cp: '휴넷CEO' }; f = { ...f, mins }; }
   if (f.type === '카드뉴스') { const [im, ttl, sl = 12] = cnCover(c.cd); f = { ...f, slides: sl }; return `<article class="card ty-카드뉴스 cn-card ${opt.on ? 'on' : ''}" data-go="c/${c.cd}" aria-label="${esc(ttl)}">
-  <div class="cn-sq"><span class="cn-c n2" aria-hidden="true"></span><span class="cn-c n1" aria-hidden="true"></span><span class="cn-c f"><img src="img/cardnews/${im}.jpg" alt="${esc(ttl)}" loading="lazy" decoding="async"><span class="ty-tm num">${TYPE_IC.카드뉴스}${f.slides}장</span></span></div>
-  <div class="cb"><div class="cf"><span class="mt">${cardMeta(f)}</span>${opt.right !== undefined ? opt.right : cardPrice(f)}</div>${opt.prog !== undefined ? `<div class="pg"><span class="prog"><i style="width:${opt.prog}%"></i></span>${opt.prog}%</div>` : ''}</div>
+  <div class="cn-sq"><span class="cn-c n2" aria-hidden="true"></span><span class="cn-c n1" aria-hidden="true"></span><span class="cn-c f"><img src="img/cardnews/${im}.jpg" alt="${esc(ttl)}" loading="lazy" decoding="async"><span class="ty-tm num">${TYPE_IC.카드뉴스}${f.slides}장</span>${opt.hrt ? cdHrt(c.cd) : ''}</span></div>${opt.prog !== undefined && opt.progTop ? `<div class="pg pg-t"><span class="prog"><i style="width:${opt.prog}%"></i></span>${opt.prog}%</div>` : ''}
+  <div class="cb"><div class="cf"><span class="mt">${cardMeta(f)}</span>${opt.right !== undefined ? opt.right : cardPrice(f)}</div>${opt.prog !== undefined && !opt.progTop ? `<div class="pg"><span class="prog"><i style="width:${opt.prog}%"></i></span>${opt.prog}%</div>` : ''}</div>
 </article>`; }
   return `<article class="card ty-${f.type} ${opt.on ? 'on' : ''} ${opt.rank ? 'has-rk' : ''}" data-go="c/${c.cd}">
-  ${cardMedia(c, f)}${opt.prog !== undefined && opt.progTop ? `<div class="pg pg-t"><span class="prog"><i style="width:${opt.prog}%"></i></span>${opt.prog}%</div>` : ''}
+  ${opt.hrt ? cardMedia(c, f).replace(/<\/div>$/, cdHrt(c.cd) + '</div>') : cardMedia(c, f)}${opt.prog !== undefined && opt.progTop ? `<div class="pg pg-t"><span class="prog"><i style="width:${opt.prog}%"></i></span>${opt.prog}%</div>` : ''}
   <div class="cb">${opt.rank ? `<span class="rk" aria-label="${opt.rank}위">${opt.rank}</span>` : ''}<div class="ct"><h3>${esc(c.title)}</h3></div><p class="sub">${opt.sub || (f.type === '시리즈' ? esc(c.cat) : `${esc(c.cat2)} · ${esc(c.cp)}`)}</p>
   <div class="cf"><span class="mt">${cardMeta(f)}</span>${opt.right !== undefined ? opt.right : cardPrice(f)}</div>
   ${opt.prog !== undefined && !opt.progTop ? `<div class="pg"><span class="prog"><i style="width:${opt.prog}%"></i></span>${opt.prog}%</div>` : ''}</div>
@@ -1825,7 +1829,7 @@ const cvToday = () => { const d = new Date(2026, 11, 4); return `${d.getFullYear
 /* 증명서 줄(알림 목록 줄) · 수강확인서/오픈배지 고스트 탭 — 나의 학습 전체 · 마이클래스 상자 '증명서' 탭이 같이 씀(2026-12-04 · 2026-12-07 사용자 지정: 나의 학습 전체도 오른쪽 「수강확인서 ▾」 필터 대신 왼쪽 고스트 탭 — 공통) */
 const cvSubTabs = B => `<div class="pills fd-sk-t cv-t" role="group" aria-label="증명서 종류">${[['pdf', '수강확인서', CERT_PDF.length], ['badge', '오픈배지', CERT_BADGE.length]].map(([v, t, n]) => `<button type="button" class="pill sm${(v === 'badge') === B ? ' on' : ''}" data-cvt="${v}" aria-pressed="${(v === 'badge') === B}">${PT(`${t} ${n}`)}</button>`).join('')}</div>`;
 const cvPdfRow = x => { const c = course(x.cd); return `<button type="button" class="nl-it cv-it cv-pdf" data-cvgo="${x.cd}" aria-label="${esc(c ? c.title : x.cd)} 수강확인서 열람하기">${c ? thumb(c, 'cv-th') : ''}<span class="nl-b"><b><span class="cv-n">${esc(c ? c.title : x.cd)}</span></b><small>완료일 <span class="num">${x.to}</span></small></span><span class="cv-go" title="열람하기" aria-hidden="true">${I.docL}</span></button>`; };   // 2026-12-09(사용자 지정): 「열람하기 ›」 → 증명서 문서 아이콘 20(PC · 태블릿 · 모바일 같음, 마이클래스 상자 · 나의 학습 전체 증명서 같은 줄)
-const cvCard = x => { const c = course(x.cd); if (!c) return ''; return card(c, { right: '' }).replace('<article class="card ', '<article class="card mc-cvc ').replace(`data-go="c/${x.cd}"`, `data-cvgo="${x.cd}" role="button" tabindex="0" aria-label="${esc(c.title)} 수강확인서 열람하기"`).replace(/<span class="mt">[\s\S]*?<\/span><\/div>/, `<span class="mt mc-cvd">완료일 <span class="num">${x.to}</span></span></div>`).replace('</h3></div>', `</h3><span class="mc-cvic" title="수강확인서 열람" aria-hidden="true">${I.docL}</span></div>`); };   // 2026-12-09(사용자 지정): 수강확인서 = 학습 완료와 같은 카드(마이클래스 상자 · 나의 학습 전체) — 진도 막대 · 시간 · 가격 없이 아래 줄 = 완료일(왼쪽), 강의명 오른쪽 = 수강확인서 문서 아이콘, 강의명 줄바꿈(말줄임 없음), 썸네일 딤 없음. 누르면 수강확인서 보기(성명 확인 창)
+const cvCard = x => { const c = course(x.cd); if (!c) return ''; return card(c, { right: '', hrt: false }).replace('<article class="card ', '<article class="card mc-cvc ').replace(`data-go="c/${x.cd}"`, `data-cvgo="${x.cd}" role="button" tabindex="0" aria-label="${esc(c.title)} 수강확인서 열람하기"`).replace(/<span class="mt">[\s\S]*?<\/span><\/div>/, `<span class="mt mc-cvd">완료일 <span class="num">${x.to}</span></span></div>`).replace('</h3></div>', `</h3><span class="mc-cvic" title="수강확인서 열람" aria-hidden="true">${I.docL}</span></div>`); };   // 2026-12-09(사용자 지정): 수강확인서 = 학습 완료와 같은 카드(마이클래스 상자 · 나의 학습 전체) — 진도 막대 · 시간 · 가격 없이 아래 줄 = 완료일(왼쪽), 강의명 오른쪽 = 수강확인서 문서 아이콘, 강의명 줄바꿈(말줄임 없음), 썸네일 딤 없음. 누르면 수강확인서 보기(성명 확인 창)
 const cvBdRow = x => `<a class="nl-it cv-it" href="https://openbadge.hunet.co.kr" target="_blank" rel="noopener" aria-label="${esc(x.b)} ${CV_STT[x.st]} · 상세보기(새 창)"><span class="cv-bd ${CV_ST[x.st]}" aria-hidden="true">${ic('<path d="M7 15.0903V22l4.7029-1.8812c.1097-.0439.1646-.0658.2213-.0745a.5.5 0 0 1 .1516 0c.0567.0087.1116.0306.2213.0745L17 22v-6.9097M19.5 9.5c0 4.1421-3.3579 7.5-7.5 7.5s-7.5-3.3579-7.5-7.5S7.8579 2 12 2s7.5 3.3579 7.5 7.5"/>', 20)}<span class="cv-bdt">${CV_STT[x.st]}</span></span><span class="nl-b"><b><span class="cv-n">${esc(x.b)}</span></b><small>${esc(x.nm)} · 발행일 <span class="num">${x.at}</span>${x.exp ? ` · 유효기간 <span class="num">${x.exp}</span>까지` : ''}</small></span></a>`;   // 2026-12-09(사용자 지정): 오른쪽 「상세보기 ↗」 숨김(PC · 모바일 모두) — 줄을 누르면 그대로 오픈배지 상세(새 창). 같은 날 사용자 지정(후보 A + 댓글): 상태 = 아이콘 칸 안 아래 「발행 · 수령 · 만료」, 칸 색 = 상태 색(발행 파랑 · 수령 노랑 · 만료 회색), 제목 옆 상태 칩 없앰
 /* 2뎁스 필터 · 정렬 = 콘텐츠 목록 [콘텐츠 유형] · [인기순]과 같은 팝오버 버튼(.pill.sm 34, 2026-12-06 사용자 지정) — 나의 학습 · 증명서 · 구매내역이 같이 씀.
    1뎁스(학습 중 · 학습 완료 · 증명서 / 전체 · 과정 · 멤버십 / 알림 분류 / 커리어 스킬 · 그 외 스킬) = .pill 40, 관심(핀) 버튼 = .msa-lk 40 */
@@ -4860,7 +4864,7 @@ addEventListener('scroll', () => { if (document.getElementById('tcatNav') && Mat
 addEventListener('hashchange', () => tcatNav(false));
 addEventListener('resize', () => { if (vp() !== 'mo') tcatNav(false); });
 const pkShare = '<button type="button" class="btn line hb" data-share aria-label="공유">' + ic('<path d="m8.59 13.51 6.83 3.98m-.01-10.98-6.82 3.98M21 5c0 1.6569-1.3431 3-3 3s-3-1.3431-3-3 1.3431-3 3-3 3 1.3432 3 3M9 12c0 1.6569-1.3431 3-3 3s-3-1.3431-3-3 1.3431-3 3-3 3 1.3431 3 3m12 7c0 1.6569-1.3431 3-3 3s-3-1.3431-3-3 1.3431-3 3-3 3 1.3431 3 3"/>', 20) + '</button>';
-const pkHeart = cd => `<button class="btn line hb ${S.saved.has(cd) ? 'on' : ''}" data-save="${cd}" aria-label="찜">${I.like}</button>`;
+const pkHeart = cd => `<button class="btn line hb ${S.saved.has(cd) ? 'on' : ''}" data-save="${cd}" aria-label="찜">${CD_HRT_IC}</button>`;   // 2026-12-30: 아이콘 = 선 길이 1 버전(켤 때 선 그리기 움직임 — 카드 하트와 같음)
 /* 2026-12-06(사용자 지정 · 추가 제안): 스킬 구역 제목 오른쪽 ⓘ → 스킬 포인트 간단 설명 팝오버(스킬 획득 정책서 §4.1 — 완료하면 스킬마다 따로 적립 · 관련도에 따라 다름 · 과정은 콘텐츠 완료마다) */
 const SKPT_TIP = () => ['학습을 완료하면 스킬마다 표시된 포인트가 쌓여요', '포인트는 콘텐츠가 그 스킬과 얼마나 관련 있는지에 따라 달라요', '쌓인 포인트는 마이클래스 › 마이스킬 에서 볼 수 있어요'];   // 2026-12-08 사용자 지정 문구(콘텐츠 유형과 상관없이 같은 3줄)
 const pkSkills = (f, L = f.sks) => `<div class="pk-s"><div class="lbl"><span class="lbl-i">학습을 완료하면 이런 스킬을 얻어요<button type="button" class="ip-b" data-skpt="${['과정', '시리즈'].includes(f.type) ? 1 : 0}" aria-haspopup="dialog" aria-expanded="false" aria-label="스킬 포인트 안내">${ic('<path d="M12 16v-4m0-4h.01M22 12c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>', 16)}</button></span></div><div class="pk-tags">${L.map((k, i) => skTagBtn(k, f.pt + i * 4)).join('')}</div></div>`;
@@ -5337,7 +5341,7 @@ addEventListener('resize', () => { if (IPP) ipPop(); });
 addEventListener('hashchange', () => { if (IPP) ipPop(); });
 /* 101차: 정보 패널(스킬 · 커리어) 윗부분 = 갤럭시 오른쪽 패널 윗부분과 같은 모양의 라이트 버전 — 아이콘 상자 56 + 이름 24 + 보조 글 / 하트 · 설명 한 문단 · 큰 숫자 칸 두 개 */
 const pkTop = ({ ico, c, name, sub, save, on, lab, desc, stats, extra = '', act = '' }) => `<div class="pk-top"><div class="pk-hd"><div class="pk-ico"${c ? ` style="--c:${c}"` : ''}>${ico}</div><div class="pk-nm"><h3 class="pk-t">${esc(name)}</h3><div class="pk-sub">${esc(sub)}</div></div>
-    ${save ? `<button class="pk-heart ${on ? 'on' : ''}" data-save="${esc(save)}" aria-pressed="${on}" aria-label="${lab}${on ? '에서 빼기' : '로 담기'}">${I.like}</button>` : ''}${extra}${act}</div>
+    ${save ? `<button class="pk-heart ${on ? 'on' : ''}" data-save="${esc(save)}" aria-pressed="${on}" aria-label="${lab}${on ? '에서 빼기' : '로 담기'}">${CD_HRT_IC}</button>` : ''}${extra}${act}</div>
     <p class="pk-desc">${esc(desc)}</p><dl class="pk-stats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`;
 /* 스킬 정보 패널 포인트 = 정책서대로(「(완) 스킬 상세」 §2 · §4 · §7, 스킬·커리어 메타데이터 §4-2 — 2026-12-05 사용자 지정으로 정책서 기준으로 되돌림).
    비교 기준 = 전체 평균 포인트(그 스킬을 학습해 포인트가 있는(pt>0) 사람들의 평균 — 커리어 평균이 아님, 커리어 평균은 커리어 쪽 갭분석에서만).
@@ -5896,6 +5900,7 @@ const mbAgree = () => {
 const mbMkt = (after = false) => { if (!S.mb.mkt || S.set.mkt) return; S.mb.mkt = false; if (after) setTimeout(() => mktDone(true), 2600); else mktDone(true);
 };
 /* 가입(카드 안에서 펼침 — 처음엔 [멤버십 가입하기] 버튼만, 사용자 지정 2026-12-03) = 변경 창과 같은 틀: 왼쪽 월간 · 연간 고르기 + 결제 안내(주문 · 결제 수단 · 정기결제), 오른쪽 약관 · 미성년자 고지 · [닫기] [결제하기] → 결제창 */
+/* 정기결제 안내 한 줄(2026-12-29 · 12-30 — 정책서 멤버십 댓글 「모바일에도 넣어 주세요」) = 웹 · 앱(모바일 · 패드) 모두, 가입 · 결제 실패 화면 둘 다 */
 function mbJoin(trial = false, shut = true) {   // shut = [닫기](미구독은 가입 창이 기본이라 없음)
   const M = S.mb, p = MB_P[M.pick], ok = M.ag.every(Boolean);
   const plan = k => { const q = MB_P[k], on = M.pick === k;
@@ -5903,7 +5908,7 @@ function mbJoin(trial = false, shut = true) {   // shut = [닫기](미구독은 
       <span class="mb-pn">${q.nm} 멤버십<small>${k === 'y' ? `<em>${MB_OFF}% 할인</em> · ` : ''}${q.cyc} 자동 결제</small></span><span class="mb-pp"><b>${won(q.won)}</b> / ${q.per}</span></button>`; };
   return `<div class="mb-pane mb-two" id="mbJoin"><div class="mb-col"><h3 class="mb-h3" id="mbPickT">멤버십 선택</h3>
       <div class="mb-plans" role="radiogroup" aria-labelledby="mbPickT">${plan('m')}${plan('y')}</div>
-      ${S.app ? '' : `<p class="mb-info">오늘 결제되고 ${p.cyc} 같은 금액이 자동으로 청구돼요. 언제든 해지할 수 있어요.</p>`}
+      <p class="mb-info">오늘 결제되고 ${p.cyc} 같은 금액이 자동으로 청구돼요. 언제든 해지할 수 있어요.</p>
       ${trial ? '<p class="mb-info warn">지금 가입하면 무료체험이 끝나요. 남은 체험 기간은 사라져요.</p>' : ''}</div>
     <div class="mb-col">${M.fail ? (S.app ? `<div class="od-ban mb-ban" role="alert">${OD_WARN}<div><b>결제가 완료되지 않았어요. 다시 시도해 주세요.</b></div></div>` : '<div class="mb-fail" role="alert"><b>결제에 실패했어요. 다시 시도해 주세요.</b><span>카드 한도가 부족해요. 다른 카드로 결제하거나 카드사에 문의해 주세요.</span></div>') : ''}
       ${mbAgree()}${MB_MINOR}
@@ -7036,18 +7041,22 @@ function render() {
 document.addEventListener('click', e => {
   const sv = e.target.closest('[data-save]');
   if (sv) { e.stopPropagation(); const k = sv.dataset.save; if (!S.auth) { lgGate({ sel: lgSel(sv, 'data-save') }); return; }
+    const hk = sv.classList.contains('cd-hrt') ? '.cd-hrt' : sv.classList.contains('hb') ? '.btn.hb' : sv.classList.contains('pk-heart') ? '.pk-heart' : '', hw = sv.closest('.peek') ? '.peek ' : sv.closest('.dtp') ? '.dtp ' : '';   // 2026-12-30: 하트(카드 · 정보 패널) = 켤 때 움직임, 패널은 다시 그려지므로 새 버튼을 찾아 붙임
     if (k.startsWith('s:')) { const s = k.slice(2); S.liked.has(s) ? S.liked.delete(s) : S.liked.add(s); }
     else if (k.startsWith('k:')) { const c = k.slice(2); if (!S.careers.includes(c)) crAsk(c, sv); return; }   // 마이커리어는 늘 한 개 — 정하기 · 바꾸기만(빼기 없음), 바꿀 때는 되물음
     else { S.saved.has(k) ? S.saved.delete(k) : S.saved.add(k); }
     if (sv.closest('.crx-sk')) toast('스크랩에서 뺐어요');   // 줄이 바로 사라지므로 알림
-    if (sv.closest('.sec, .peek, .sr-l, .lkh, .crx-sk')) {   // 목록·패널 안에서는 그 자리만 바꾼다(패널이 닫히지 않게)
+    if (sv.classList.contains('cd-hrt') || sv.closest('.sec, .peek, .sr-l, .lkh, .crx-sk')) {   // 2026-12-30: 카드 하트는 어느 화면이든 그 자리에서   // 목록·패널 안에서는 그 자리만 바꾼다(패널이 닫히지 않게)
       document.querySelectorAll('.card [data-save]').forEach(b => b.classList.toggle('on', savedOn(b.dataset.save)));
+      document.querySelectorAll('.cd-hrt').forEach(b => { const on = savedOn(b.dataset.save); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `관심 목록${on ? '에서 빼기' : '에 담기'}`); });   // 2026-12-30 카드 하트
+      if (current[0] === 'contents' && lkOn() && sv.closest('#clist')) { const y = mainEl.scrollTop; listPart(); mainEl.scrollTop = y; }   // 「관심 목록만」 보는 중에 카드 하트를 끄면 그 카드는 목록에서 빠짐
       if (PK && PK.sec.isConnected) { const y = PK.sec.querySelector(':scope > .peek .pk-b')?.scrollTop || 0; peekDraw(); const b2 = PK.sec.querySelector(':scope > .peek .pk-b'); if (b2) b2.scrollTop = y; }   // 칩 줄의 찜을 눌러도 읽던 자리 그대로
       renderDash();
       if (current[0] === 'myskills') { const y = mainEl.scrollTop; renderMySkills(); mainEl.scrollTop = y; }
       if (current[0] === 'mycourses') { const y = mainEl.scrollTop; renderMyCourses(); mainEl.scrollTop = y; }   // 정보 패널에서 관심 목록을 켜고 끄면 나의 학습 전체도 바로
       if (current[0] === 'search' || current[0] === 'srskills') { const y = mainEl.scrollTop, f = sv.closest('.sr-l') ? k : null; (current[0] === 'search' ? renderSearch : renderSrSkills)(S.q); mainEl.scrollTop = y; if (f) (view.querySelector(`.sr-l [data-save="${CSS.escape(f)}"]`) || view.querySelector('[data-srlkf]'))?.focus(); }   // 통합검색 줄 핀 = 그 자리에서 켜고 끔
     } else renderAll();
+    if (hk && savedOn(k)) { const el = sv.isConnected ? sv : document.querySelector(`${hw}${hk}[data-save="${CSS.escape(k)}"]`); if (el) { el.classList.remove('beat'); void el.offsetWidth; el.classList.add('beat'); el.addEventListener('animationend', () => el.classList.remove('beat'), { once: true }); } }   // 켤 때만 — 선을 시계 방향으로 그리고 채우며 한 번 튐(끌 때는 바로)
     return; }
   const gg = e.target.closest('[data-gxgo]');
   if (gg) { const id = gg.dataset.gxgo; if (gg.hasAttribute('data-gxhome') || !GX.doc) { go(S.auth ? 'home' : 'guest'); return; }   // 대시보드에서 고르면 갤럭시가 그 노드로 이동

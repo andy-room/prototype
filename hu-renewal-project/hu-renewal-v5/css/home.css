@@ -2553,7 +2553,7 @@ body[data-page="dashboard"].dash-full .dash>*{max-width:1800px}
 .pk-nm{flex:1;min-width:0}
 .peek .pk-nm .pk-t{margin:0;font-size:var(--text-24);font-weight:var(--font-bold);line-height:var(--lh-heading);color:var(--ink);letter-spacing:var(--tracking-tighter)}
 .pk-sub{margin-top:var(--spacing-3);font-size:var(--text-14);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
-.pk-heart{flex:none;width:32px;height:32px;border:0;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;background:none;color:var(--typography-black-60);cursor:pointer;transition:background .12s,color .12s}   /* 라이트패널 핀 = 고스트 버튼(사용자 지정 2026-12-04 — 전에는 흰 동그라미 + 선) */
+.pk-heart{flex:none;width:32px;height:32px;border:0;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;background:none;color:var(--typography-black-60);cursor:pointer;transition:background .12s}   /* 라이트패널 핀 = 고스트 버튼(사용자 지정 2026-12-04 — 전에는 흰 동그라미 + 선) */
 .pk-heart:hover{background:var(--fill);color:var(--ink)}
 .pk-heart:focus-visible{outline:none;box-shadow:inset 0 0 0 1.5px var(--ink-bg)}
 .pk-heart svg{width:20px;height:20px}   /* 아이콘 19 → 24 → 2026-12-14 20(사용자 지정 「정보패널 스크랩 아이콘 고스트 버튼 한 사이즈 아래로」 — 상자 40 → 32 · 아이콘 24 → 20) */
@@ -8451,6 +8451,42 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 body.has-ft .ft{position:sticky;top:100vh}
 @media (max-width:767px){ body.has-ft .main{box-sizing:border-box;min-height:100dvh} }   /* 모바일은 페이지 전체가 스크롤 — 본문 칸을 화면 높이까지만(위아래 여백 포함) */
 body.inapp.has-ft .main{box-sizing:border-box;min-height:100dvh}
+/* 2026-12-30(추가 제안 · 사용자 지정): 콘텐츠 목록 카드 썸네일 오른쪽 위 하트(.cd-hrt) — 반투명 검정 원 28 + 흰 선 하트 12(HDS heart, 24 격자 선 2).
+   같은 날 3차(사용자 지정 「원과 하트 조금 줄이고 · 흰 라인 원복 · 튀는 건 한 번만 · 선을 한 번 그리고 색이 채워지는 모션까지 빠르게」): 원 32 → 28, 하트 16 → 12(HDS 눈금 — 14는 없어 작은 쪽),
+   선 = 흰색(2차의 회색 되돌림) · 켜짐 = 빨간 원(HDS red-700 = 휴넷 레드) + 흰 하트 채움.
+   켤 때만 움직임(.beat, JS가 누른 버튼에만 붙임, 0.5초): 하트 선을 한 바퀴 그림(0~40%) → 살짝 움츠렸다가 빨강 · 흰 채움이 들어오며 한 번 튀고(1.22) 제자리. 끌 때는 움직임 · 전환 없이 바로 꺼짐.
+   같은 날 4차(사용자 지정 「라인 그리는 거 시계 방향 · 원 하트 한 눈금 키우기」): 선 그리기 = 시계 방향(하트 가운데 위 → 오른쪽 둥근 쪽 → 아래 끝 → 왼쪽, 선의 원래 방향은 반시계라 거꾸로 그림),
+   원 28 → 32(HDS spacing-16) · 하트 12 → 16(HDS icon-16) — 한 눈금씩이라 1차 크기와 같아짐.
+   원 = 썸네일 분량 칩(.ty-tm)과 같은 검정을 옅게, 라이트 · 다크 같음(사진 위라 테마와 상관없음). 누르는 자리는 상하좌우 6씩 넓힘(44) */
+.cd-hrt{position:absolute;top:var(--spacing-4);right:var(--spacing-4);z-index:4;display:grid;place-items:center;width:var(--spacing-16);height:var(--spacing-16);padding:0;border:0;border-radius:var(--radius-full);background:rgba(17,17,20,.4);color:var(--static-white);cursor:pointer}
+.cd-hrt::after{content:'';position:absolute;inset:-6px}
+.cd-hrt svg{width:var(--icon-16);height:var(--icon-16);stroke-width:2;color:inherit;overflow:visible}
+.cd-hrt svg *{color:inherit}
+.cd-hrt:hover{background:rgba(17,17,20,.56)}
+.cd-hrt:focus-visible{outline:2px solid var(--static-white);outline-offset:2px}
+.cd-hrt.on,.cd-hrt.on:hover{background:var(--color-red-700)}
+.cd-hrt.on svg{fill:currentColor}
+.card .media.ty-sr .cd-hrt{top:calc(10px + var(--spacing-4));right:calc(9px + var(--spacing-4))}   /* 2026-12-30(사용자 지정): 시리즈 = 썸네일이 위 10 · 좌우 9 들어가 있음(뒤 겹친 두 장 자리) — 하트도 썸네일 기준 8 안쪽(일반 카드와 같은 자리), 전에는 원이 썸네일 모서리에 걸쳤음 */
+.cd-hrt.beat{animation:cdBg .5s linear}
+.cd-hrt.beat svg{animation:cdPop .5s cubic-bezier(.3,.7,.4,1)}
+.cd-hrt.beat svg path{stroke-dasharray:1;animation:cdDraw .5s linear}
+@keyframes cdDraw{0%{stroke-dashoffset:-1;fill-opacity:0}40%{stroke-dashoffset:0;fill-opacity:0}56%,100%{stroke-dashoffset:0;fill-opacity:1}}
+@keyframes cdBg{0%,40%{background-color:rgba(17,17,20,.4)}54%,100%{background-color:var(--color-red-700)}}
+@keyframes cdPop{0%,40%{transform:scale(1)}48%{transform:scale(.84)}70%{transform:scale(1.22)}100%{transform:scale(1)}}
+/* 2026-12-30(사용자 지정 「우측 정보패널에서도 동일하게 작동」): 정보 패널 하트(콘텐츠 = 아래 [♡] .btn.hb · 스킬 · 커리어 = 제목 옆 .pk-heart)도 켤 때만 같은 움직임 —
+   선을 시계 방향으로 그림 → 살짝 움츠렸다가 채우며 한 번 튀고 제자리(0.5초), 끌 때는 바로.
+   켬 색 = 빨강(HDS red-700 = 휴넷 레드, 카드 하트와 같음 — 같은 날 사용자 지정 「우측 정보 패널도 컬러는 모두 붉은색으로」, 2026-12-06의 「켬 = 프라이머리 색」을 바꿈) — 선 · 채움 모두 빨강 */
+.btn.hb.on,.pk-cps-act .btn.hb.on,.pk-heart.on,.pk-heart.on:hover{color:var(--color-red-700)}
+.btn.hb.beat svg,.pk-heart.beat svg{overflow:visible;animation:cdPop .5s cubic-bezier(.3,.7,.4,1)}
+.btn.hb.beat svg path,.pk-heart.beat svg path{stroke-dasharray:1;animation:cdDraw .5s linear}
+@media (prefers-reduced-motion:reduce){.cd-hrt.beat,.cd-hrt.beat svg,.cd-hrt.beat svg path,.btn.hb.beat svg,.btn.hb.beat svg path,.pk-heart.beat svg,.pk-heart.beat svg path{animation:none}}
+/* 2026-12-30(사용자 지정 「전체 카드 조정에 따른 추가 조정」 — 인프런 카드처럼): 콘텐츠 카드 제목 ↔ 아래 정보 줄(시간 · 별점 · 가격) 간격 16 → 8(1차), 정보 줄 = 위쪽 정렬
+   (전에는 margin-top:auto로 카드 맨 아래에 붙어 제목이 한 줄이면 간격이 38까지 벌어졌음 — 이제 제목 바로 밑부터 쌓이고, 한 줄 · 두 줄 제목 모두 8). 모바일 세로 쌓기(.sec .cards …)도 같음 */
+/* 2차(같은 날 사용자 지정 「정보값 간격은 지금보다 많이 줄이고 · 가격도 왼쪽으로 붙여 — 두 번째 이미지처럼」): 정보 줄 = 세로 쌓기 · 왼쪽 정렬
+   제목 ↔ 시간 · 별점 줄 2, 그 아래 가격 줄 2(가격이 오른쪽 끝 → 시간 · 별점 아래 왼쪽). 스킬 · 커리어 아이콘 카드(.ic-card)는 그대로 */
+.card:not(.ic-card) .cf,.sec .cards:not(.icons) .card:not(.ic-card) .cf{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:var(--spacing-1);margin-top:0;padding-top:var(--spacing-1)}
+.card:not(.ic-card) .cf>.pr{margin-left:0}
+.card:not(.ic-card) .cf .mt,.card:not(.ic-card) .cf>*{align-self:flex-start}   /* 가로 한 줄일 때 쓰던 last baseline 정렬이 세로 쌓기에서는 오른쪽 끝으로 보내서 */
 
 /* 2026-12-30 공지 배너 자리(.tmb, 그리는 곳 = js/notice.js · 모양 = notice.css) — 위쪽 바 아래 고정, 높이 52 · 모바일은 두 줄이라 72. 화면 높이 · 붙는 자리는 --top으로 계산하므로 배너가 있을 때 .app 안 --top에 배너 높이를 더함 */
 .tmb{position:sticky;top:var(--top);z-index:29;display:flex;align-items:center;height:var(--tb);box-sizing:border-box;background:var(--fill);border-bottom:var(--border-1) solid var(--line);color:var(--ink)}
