@@ -8466,6 +8466,7 @@ body.inapp.has-ft .main{box-sizing:border-box;min-height:100dvh}
 .cd-hrt:focus-visible{outline:2px solid var(--static-white);outline-offset:2px}
 .cd-hrt.on,.cd-hrt.on:hover{background:var(--color-red-700)}
 .cd-hrt.on svg{fill:currentColor}
+.card .media.ty-sr .cd-hrt{top:calc(10px + var(--spacing-4));right:calc(9px + var(--spacing-4))}   /* 2026-12-30(사용자 지정): 시리즈 = 썸네일이 위 10 · 좌우 9 들어가 있음(뒤 겹친 두 장 자리) — 하트도 썸네일 기준 8 안쪽(일반 카드와 같은 자리), 전에는 원이 썸네일 모서리에 걸쳤음 */
 .cd-hrt.beat{animation:cdBg .5s linear}
 .cd-hrt.beat svg{animation:cdPop .5s cubic-bezier(.3,.7,.4,1)}
 .cd-hrt.beat svg path{stroke-dasharray:1;animation:cdDraw .5s linear}
