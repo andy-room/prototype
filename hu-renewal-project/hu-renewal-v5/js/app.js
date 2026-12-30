@@ -5900,6 +5900,7 @@ const mbAgree = () => {
 const mbMkt = (after = false) => { if (!S.mb.mkt || S.set.mkt) return; S.mb.mkt = false; if (after) setTimeout(() => mktDone(true), 2600); else mktDone(true);
 };
 /* 가입(카드 안에서 펼침 — 처음엔 [멤버십 가입하기] 버튼만, 사용자 지정 2026-12-03) = 변경 창과 같은 틀: 왼쪽 월간 · 연간 고르기 + 결제 안내(주문 · 결제 수단 · 정기결제), 오른쪽 약관 · 미성년자 고지 · [닫기] [결제하기] → 결제창 */
+/* 정기결제 안내 한 줄(2026-12-29 · 12-30 — 정책서 멤버십 댓글 「모바일에도 넣어 주세요」) = 웹 · 앱(모바일 · 패드) 모두, 가입 · 결제 실패 화면 둘 다 */
 function mbJoin(trial = false, shut = true) {   // shut = [닫기](미구독은 가입 창이 기본이라 없음)
   const M = S.mb, p = MB_P[M.pick], ok = M.ag.every(Boolean);
   const plan = k => { const q = MB_P[k], on = M.pick === k;
@@ -5907,7 +5908,7 @@ function mbJoin(trial = false, shut = true) {   // shut = [닫기](미구독은 
       <span class="mb-pn">${q.nm} 멤버십<small>${k === 'y' ? `<em>${MB_OFF}% 할인</em> · ` : ''}${q.cyc} 자동 결제</small></span><span class="mb-pp"><b>${won(q.won)}</b> / ${q.per}</span></button>`; };
   return `<div class="mb-pane mb-two" id="mbJoin"><div class="mb-col"><h3 class="mb-h3" id="mbPickT">멤버십 선택</h3>
       <div class="mb-plans" role="radiogroup" aria-labelledby="mbPickT">${plan('m')}${plan('y')}</div>
-      ${S.app ? '' : `<p class="mb-info">오늘 결제되고 ${p.cyc} 같은 금액이 자동으로 청구돼요. 언제든 해지할 수 있어요.</p>`}
+      <p class="mb-info">오늘 결제되고 ${p.cyc} 같은 금액이 자동으로 청구돼요. 언제든 해지할 수 있어요.</p>
       ${trial ? '<p class="mb-info warn">지금 가입하면 무료체험이 끝나요. 남은 체험 기간은 사라져요.</p>' : ''}</div>
     <div class="mb-col">${M.fail ? (S.app ? `<div class="od-ban mb-ban" role="alert">${OD_WARN}<div><b>결제가 완료되지 않았어요. 다시 시도해 주세요.</b></div></div>` : '<div class="mb-fail" role="alert"><b>결제에 실패했어요. 다시 시도해 주세요.</b><span>카드 한도가 부족해요. 다른 카드로 결제하거나 카드사에 문의해 주세요.</span></div>') : ''}
       ${mbAgree()}${MB_MINOR}
