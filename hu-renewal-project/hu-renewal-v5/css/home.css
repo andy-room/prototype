@@ -8487,3 +8487,32 @@ body.inapp.has-ft .main{box-sizing:border-box;min-height:100dvh}
 .card:not(.ic-card) .cf,.sec .cards:not(.icons) .card:not(.ic-card) .cf{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:var(--spacing-1);margin-top:0;padding-top:var(--spacing-1)}
 .card:not(.ic-card) .cf>.pr{margin-left:0}
 .card:not(.ic-card) .cf .mt,.card:not(.ic-card) .cf>*{align-self:flex-start}   /* 가로 한 줄일 때 쓰던 last baseline 정렬이 세로 쌓기에서는 오른쪽 끝으로 보내서 */
+
+/* 2026-12-30 공지 배너 자리(.tmb, 그리는 곳 = js/notice.js · 모양 = notice.css) — 위쪽 바 아래 고정, 높이 52 · 모바일은 두 줄이라 72. 화면 높이 · 붙는 자리는 --top으로 계산하므로 배너가 있을 때 .app 안 --top에 배너 높이를 더함 */
+.tmb{position:sticky;top:var(--top);z-index:29;display:flex;align-items:center;height:var(--tb);box-sizing:border-box;background:var(--fill);border-bottom:var(--border-1) solid var(--line);color:var(--ink)}
+.tmb a{flex:1;min-width:0;height:100%;display:flex;align-items:center;justify-content:center;gap:var(--spacing-2);padding-left:44px;font-size:var(--fs-s);font-weight:var(--font-medium);line-height:var(--lh-heading);letter-spacing:var(--tracking-tight);color:var(--ink)}
+.tmb a>svg{flex:none;width:16px;height:16px;color:var(--icon-solid)}
+.tmb button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--icon-solid);cursor:pointer}
+.tmb button svg{width:16px;height:16px}
+.tmb a:focus-visible,.tmb button:focus-visible{outline:2px solid var(--ink-bg);outline-offset:-4px}
+body.has-tb{--tb:52px;--top-tb:calc(var(--top) + var(--tb))}
+body.has-tb .app,body.has-tb .il,body.has-tb #pkDock{--top:var(--top-tb)}
+body.m-search .tmb{display:none}
+body.m-search.has-tb{--tb:0px}
+@media (max-width:1023px){ body.has-tb:not(.m-search) .top{top:var(--tb)} }   /* 콘텐츠 카테고리 알약이 배너 아래에 뜨게 */
+@media (max-width:767px){
+  body.has-tb:not(.m-search){--tb:72px}
+  .tmb{position:fixed;left:0;right:0;top:0}   /* 모바일은 페이지 전체가 스크롤 — 붙는 자리(sticky)가 화면 하나 높이에서 끝나 고정으로 */
+  body.has-tb .app{margin-top:var(--tb)}
+  body.has-tb.has-ft .main{min-height:calc(100dvh - var(--tb))}
+  .tmb a{justify-content:flex-start;padding-left:var(--spacing-8)}
+  .tmb a>svg{margin-left:auto}
+}
+/* 갤럭시 화면(전체 다크) = 배너도 위쪽 바와 같은 어두운 색 */
+body.gx-page .tmb{background:#232327;border-bottom-color:rgba(255,255,255,.06)}
+body.gx-page .tmb a{color:#fff}
+body.gx-page .tmb a>svg,body.gx-page .tmb button{color:rgba(247,247,248,.75)}
+body.gx-page .tmb :is(a,button):focus-visible{outline-color:#fff}
+.tpol-nx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--spacing-2) var(--spacing-8);margin:var(--spacing-6) 0 var(--spacing-8);padding:var(--spacing-6) var(--spacing-8);border-radius:var(--radius-md);background:var(--fill);font-size:var(--fs-s);line-height:var(--lh-body);letter-spacing:var(--tracking-tight);color:var(--typography-black-80)}
+.tpol-nx button{display:inline-flex;align-items:center;gap:var(--spacing-1);min-height:32px;padding:0;border:0;background:none;font:inherit;font-weight:var(--font-bold);color:var(--ink);cursor:pointer}
+.tpol-nx button svg{width:16px;height:16px;color:var(--icon-solid)}
