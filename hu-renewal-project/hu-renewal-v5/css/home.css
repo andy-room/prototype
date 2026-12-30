@@ -2881,17 +2881,12 @@ button.sk-tag.lg{border:0;font-family:inherit;cursor:pointer}
 body[data-page="settings"] #view{max-width:1800px}
 .st-intro{margin-top:var(--spacing-6);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
 .st-intro .pf-txt{color:var(--ink);font-weight:var(--font-medium)}
-/* 설정 › 알림 받기(사용자 지정 2026-12-04): 받는 곳 표(알림함 = 항상 · 이메일로도 = 스위치) + 메일 받지 않는 시간(시작 · 끝 시각) + 항상 받는 알림 안내 */
+/* 설정 › 알림 받기(사용자 지정 2026-12-04): 알림 종류마다 상자(2026-12-30부터 웹도 앱과 같은 형식, 아래 .st-gh · .st-ag · .st-ar) + 메일 받지 않는 시간(시작 · 끝 시각) + 항상 받는 알림 안내 */
 .st-lead{margin:calc(var(--spacing-2) * -1) 0 var(--spacing-6);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
 .st-nt{padding:var(--spacing-3);border-radius:var(--radius-lg);background:var(--fill)}
 .st-nt+.st-nt{margin-top:var(--spacing-4)}
-.st-nh,.st-nr{display:grid;grid-template-columns:minmax(0,1fr) 96px 52px;align-items:center;column-gap:var(--spacing-4)}
-.st-nh{padding:var(--spacing-4) var(--spacing-10) var(--spacing-1);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-60);text-align:center;letter-spacing:var(--tracking-tight)}
-.st-nr{min-height:76px;padding:var(--spacing-6) var(--spacing-10);border-radius:var(--radius-md);transition:background .15s}
-.st-nr:hover{background:var(--bg-surface)}
-.st-nr b,.st-qr b{display:block;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);letter-spacing:var(--tracking-tight)}
-.st-nr small,.st-qr small{display:block;margin-top:var(--spacing-1);font-size:var(--fs-s);color:var(--typography-black-45);letter-spacing:var(--tracking-tight)}
-.st-c{display:flex;justify-content:center}
+.st-qr b{display:block;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);letter-spacing:var(--tracking-tight)}
+.st-qr small{display:block;margin-top:var(--spacing-1);font-size:var(--fs-s);color:var(--typography-black-45);letter-spacing:var(--tracking-tight)}
 .st-al{display:inline-flex;align-items:center;gap:var(--spacing-2);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
 .st-sw{display:inline-flex;padding:var(--spacing-3);border:0;border-radius:var(--radius-full);background:none;cursor:pointer}
 .st-sw .sw{width:40px;height:22px}
@@ -2900,18 +2895,16 @@ body[data-page="settings"] #view{max-width:1800px}
 .st-sw .sw:not(.on){background:#D5D6DC}
 .st-sw:disabled{cursor:default;opacity:.4}
 .st-sw:focus-visible{outline:var(--border-2) solid var(--ink-bg);outline-offset:1px}
-.st-qr{display:grid;grid-template-columns:minmax(0,1fr) 96px 52px;align-items:center;column-gap:var(--spacing-4);min-height:76px;padding:var(--spacing-6) var(--spacing-10)}   /* 위 알림 표와 같은 칸 — 스위치 = '이메일' 칸 가운데(사용자 지정 2026-12-04) */
+.st-qr{display:grid;grid-template-columns:minmax(0,1fr) 96px 52px;align-items:center;column-gap:var(--spacing-4);min-height:76px;padding:var(--spacing-6) var(--spacing-10)}
+.st-qr:not(:has(small)){min-height:52px}   /* 2026-12-30(사용자 지정 「항목 수준에 맞게 높이」): 설명 없는 한 줄(비밀번호 변경) = 76 → 52, 상자 88 → 64 */
 .st-qr>div{grid-column:1 / 3;padding-right:var(--spacing-4)}   /* 글이 알림함 칸까지 쓰게 — 안 그러면 모바일에서 글이 좁게 줄바꿈됨(2026-12-21) */
 .st-qr>.st-sw{grid-column:3;justify-self:center}
 .st-note{display:flex;gap:var(--spacing-3);margin-top:var(--spacing-6);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
-.st-note .ic{flex:none;margin-top:var(--spacing-1)}
-.pf-grid.st-one{grid-template-columns:minmax(0,1fr)}
+.st-note .ic{flex:none;width:16px;height:16px;margin-top:calc((1lh - 16px) / 2);stroke:var(--typography-black-60)}   /* 2026-12-30(사용자 지정 「아이콘을 텍스트 기준으로」): 20 · 검정 80 → 16(원 지름이 글자 14와 비슷) · 글자와 같은 검정 60, 첫 줄 가운데 — 아이콘 기본색(--icon-solid) 규칙의 예외 */
 /* 오른쪽 끝 스위치 = 왼쪽 글자와 같은 안쪽 여백(스위치 버튼의 투명 여백만큼 당김) — 좌우 같게(사용자 지정 2026-12-21) */
-.st-nh>span:last-child,.st-nr>.st-c:last-child,.st-qr>.st-sw{margin-right:calc(var(--spacing-3) * -1)}
-.st-nr>.st-c:last-child{justify-content:flex-end}
+.st-qr>.st-sw{margin-right:calc(var(--spacing-3) * -1)}
 .st-qr>.st-sw{justify-self:end}
-.st-nh>span:last-child{padding-left:var(--spacing-3)}
-@media(max-width:640px){.st-nh,.st-nr,.st-qr{grid-template-columns:minmax(0,1fr) 64px 72px}}
+@media(max-width:640px){.st-qr{grid-template-columns:minmax(0,1fr) 64px 72px}}
 .st .pf-sub:first-of-type{margin-top:var(--spacing-12)}
 
 /* 110차: 마이클래스 학습 현황 상자 — 학습 시간 분포 그래프가 남는 높이를 채우게(전에는 96px 고정이라 위가 비었음) */
@@ -3626,13 +3619,6 @@ html[data-ac] .dash .tiles.hs-tl>button.on b{color:var(--ac)}
 body.gx-page .lp .lp-nt.nbadge{box-shadow:0 0 0 2px #17171A}
 /* 꺼진 검정 버튼(.btn.ink:disabled)에 마우스를 올려도 그대로(사용자 지정 2026-12-04 — 강조색 오버 규칙이 뒤에 있어 바탕만 검게 바뀌고 글자가 안 보이던 것) */
 .btn.ink:disabled,.btn.ink:disabled:hover{background:var(--bg-faint);color:var(--typography-black-45);cursor:default}
-/* 설정 › 화면 › 테마 = 아이콘 + 글자 버튼(시스템은 글자만, 사용자 지정 2026-12-04) — 흰 버튼, 고른 것 = 강조색 선 */
-.st-thm{display:flex;flex-wrap:wrap;gap:var(--spacing-4)}
-.st-thm button{display:inline-flex;align-items:center;gap:var(--spacing-3);height:40px;padding:0 var(--spacing-8);border-radius:var(--radius-sm);background:var(--bg-surface);font-size:var(--fs-s);font-weight:var(--font-medium);color:var(--typography-black-80);cursor:pointer;transition:box-shadow .15s,color .15s;letter-spacing:var(--tracking-tight)}
-.st-thm button svg{width:16px;height:16px;flex:none}
-.st-thm button:hover{box-shadow:inset 0 0 0 1px #D5D7DB}
-.st-thm button.on{box-shadow:inset 0 0 0 1.5px var(--ac);color:var(--ac-text)}
-.st-thm button:focus-visible{outline:var(--border-2) solid var(--ac,#0066FF);outline-offset:2px}
 
 
 /* ---------- 마이 스킬 → 오른쪽 정보 패널 · 스파이더 분야 스킬 목록(사용자 지정 2026-12-04) ---------- */
@@ -5397,7 +5383,6 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
 [data-theme='dark'] .sp-pop button:hover{background:transparent}
 [data-theme='dark'] .sr-lkf:hover{background:transparent}
 [data-theme='dark'] .srs-o:hover{background:transparent}
-[data-theme='dark'] .st-nr:hover{background:transparent}
 [data-theme='dark'] .tdd-i:hover{background:transparent}
 [data-theme='dark'] .tplus-b:hover{background:transparent}
 [data-theme='dark'] .tplus-i:hover{background:transparent}
@@ -5932,15 +5917,7 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   #mcBox .mc-cards{display:flex;gap:var(--spacing-6);margin:0 calc(var(--spacing-10) * -1);padding:var(--spacing-1) var(--spacing-10) var(--spacing-2);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
   #mcBox .mc-cards::-webkit-scrollbar{display:none}
   #mcBox .mc-cards>*{flex:0 0 78%;min-width:0;scroll-snap-align:start}
-  .msg.st{padding-left:var(--spacing-4);padding-right:var(--spacing-4)}
-  .msg.st h2.pf-sub{margin:var(--spacing-16) calc(var(--spacing-12) * -1) var(--spacing-8);padding:var(--spacing-16) var(--spacing-12) 0;border-top:var(--border-1) solid var(--line-board,#EEEFF1)}
-  .msg.st .st-nt,.msg.st .pf-grid.st-one{padding:0;border-radius:0;background:none}
-  .msg.st .st-nt+.st-nt{margin:var(--spacing-12) calc(var(--spacing-12) * -1) 0;padding:var(--spacing-4) var(--spacing-12) 0;border-top:var(--border-1) solid var(--line-board,#EEEFF1)}
-  .msg.st .st-nh,.msg.st .st-nr,.msg.st .st-qr{padding-left:0;padding-right:0}
-  .msg.st .st-nh{padding-top:0}
-  .msg.st .st-nr:hover{background:none}
-  .msg.st .pf-grid.st-one .pf-tile{min-height:0;padding:0}
-  .msg.st .pf-grid.st-one button:not(.on){box-shadow:inset 0 0 0 1px var(--line-outline)}   /* 흰 바탕이 되어 테마 버튼 테두리가 안 보이던 것 */
+  .msg.st{padding-left:0;padding-right:0}   /* 2026-12-30: 설정 = 모바일도 회색 상자라 화면 좌우 16(상자 343) — 구분선 규칙은 뺌, 아래 「모바일 설정 = 회색 상자」 */
 }
 .fnd-so{display:none}
 @media (max-width:767px){ .fnd-so{display:block} }
@@ -5966,10 +5943,7 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .msg:has(>.msg-back){padding-top:0}
   .msg>.msg-back:first-child{margin-top:0;margin-bottom:var(--spacing-8)}   /* 2026-12-09: 위 · 아래 8 → 16(조금 넓게, PC와 같은 16) */
   .msg>.msg-back+*{margin-top:0}
-  .msg.st .st-nh,.msg.st .st-nr,.msg.st .st-qr{grid-template-columns:minmax(0,1fr) 64px 52px}
-  .msg.st .st-nr>.st-c:last-child{justify-content:flex-end}
-  .msg.st .st-nr>.st-c:last-child>.st-sw,.msg.st .st-qr>.st-sw{justify-self:end;margin-right:0}   /* 스위치 = 줄 안쪽 안(2026-12-21) */
-  .msg.st .st-nh>span:last-child,.msg.st .st-nr>.st-c:last-child{margin-right:0;padding-left:0}
+  .msg.st .st-qr{grid-template-columns:minmax(0,1fr) 64px 52px}
   .msa-hd .msa-hr:has(.msa-gx){margin-left:auto}
 }
 /* 2026-12-07(사용자 지정 — 모바일만, 태블릿 · PC는 알약 그대로): 분류 알약 줄 → 「고른 값 ▾」(글자 16 볼드 · 숫자 보통 회색 · 화살표 16 · 높이 40, 테두리 없음)
@@ -6096,7 +6070,7 @@ a.st-lk:focus-visible{outline:var(--border-2) solid var(--ink-bg);outline-offset
 .st-qr .st-err{margin-top:var(--spacing-3)}
 .st-sw[aria-busy="true"]{cursor:progress}
 .st-sw[aria-busy="true"] .sw{opacity:.6}
-@media (max-width:767px){ .msg.st .st-qr.st-lk:hover{background:none} .msg.st .st-qr.st-lk>svg{justify-self:end} }
+@media (max-width:767px){ .msg.st .st-qr.st-lk>svg{justify-self:end} }
 /* 2026-12-08(사용자 지정): SNS 가입 전 「휴넷에 이미 계정이 있나요?」 선택지 = 줄 테두리 카드(.cv-opt) 대신 보안설정과 같은 회색 상자(.st-nt) 안 줄
    — 줄 = 보안설정 줄과 같은 크기 · 글자(76 · 제목 16 · 설명 14 회색), 마우스를 올리면 흰 구역 · 고른 줄 = 흰 구역 + 오른쪽 동그라미 채움(--ac) */
 .lg-sq{margin-top:var(--spacing-16)}
@@ -6898,14 +6872,6 @@ body.cnfs-on{overflow:hidden}
   .lhead .bar-f>.hs.hs .hs-b.hs-b,.cat2-in.hs.hs .hs-b.hs-b{display:none}
   .lhead .bar-f>.hs.hs,.cat2-in.hs.hs{--hs-cut:0px;--hs-fade:40px}
 }
-/* 2026-12-09(사용자 지정): 모바일 설정 구역 사이 1px 선 → 마이클래스와 같은 8px 디바이더(화면 폭 회색 띠, --canvas) */
-@media (max-width:767px){
-  .msg.st h2.pf-sub,.msg.st .st-nt+.st-nt{border-top:8px solid var(--canvas)}
-}
-/* 2026-12-09(사용자 지정): 모바일 설정 맨 위 「설정」 제목 바로 아래는 디바이더 없음(첫 구역 위 띠만 뺌) */
-@media (max-width:767px){
-  .msg.st h2.pf-sub:first-of-type{border-top:0;padding-top:0;margin-top:var(--spacing-12)}
-}
 /* 2026-12-09(사용자 지정 「필터에 쓰는 선택 칩 = 알약 · 양 끝 둥글기 HDS 최대값」 → 「필터 버튼은 모두 고스트, 안쪽 패딩은 최소값」):
    필터 선택 칩(PC 상세 필터 .flt · 모바일 필터 화면 .fnd) = 고스트 알약 — 모서리 HDS 최대값(--radius-full 900) · 테두리 없음.
    → 같은 날 「가로 패딩이 너무 붙음, 상하 조금 줄이고 좌우 넓히기」: 높이 36 → 32(HDS 작은 칩 높이) · 안쪽 좌우 4 → 8(HDS 소형 컴포넌트 내부 패딩 --spacing-4) · 위아래 패딩 0.
@@ -7140,10 +7106,9 @@ body.cnfs-on{overflow:hidden}
    - 고른 칸 뒤 렌즈(.bn-lens)가 다음 칸으로 미끄러져 따라감(스프링 .55s — 움직이는 동안 가로 1.18 · 세로 .84로 눌리던 것은 같은 날 사용자 지정 「찌그러지며 이동하는 것 없애기」로 뺌)
    - 태블릿 = 꽉 채우지 않고 최대 480(알약 + 검색) 가운데. 모바일은 화면 폭 - 32
    - 숨김: 입력칸을 누른 동안(키보드) · 전체 화면 검색 · 자기 아래 고정 버튼이 있는 화면(body.bn-off — 콘텐츠 크게 보기 · 주문 · 결제 · 환불 신청 · 탈퇴 · 해지 · 수강확인서 · 로그인 등 bare)
-   - 설정 맨 아래 「고객센터」 줄(.st-cs — 글로벌 메뉴에 있던 것, PC는 왼쪽 메뉴 맨 아래 고객행복센터라 숨김)
+   - 설정 맨 아래 「고객센터」 줄은 2026-12-30에 뺌(푸터 고객행복센터로)
    - --tab = 바텀 메뉴가 차지하는 아래 높이(64 + 아래 여백) → 푸터 · 본문 아래 여백 · 토스트가 그 위로 */
 .bnav{display:none}
-@media (min-width:1024px){ .st-cs{display:none!important} }
 @media (max-width:1023px){
   :root{--bn-h:56px;--bn-p:var(--spacing-2);--bn-b:max(var(--spacing-6),env(safe-area-inset-bottom,0px));--tab:calc(var(--bn-h) + var(--bn-b))}
   body.bn-off{--tab:0px}
@@ -7939,6 +7904,9 @@ body.vp-on .toast{z-index:195}
 .st-gh{margin:var(--spacing-12) 0 0;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);letter-spacing:var(--tracking-tight)}
 .st-gd{margin:var(--spacing-1) 0 var(--spacing-4);font-size:var(--fs-s);color:var(--typography-black-45);letter-spacing:var(--tracking-tight)}
 .st-ag{margin-top:0}
+.st-s{display:inline-block}   /* 설명 한 문장 = 한 덩어리(js stS) */
+.msg.st :is(small,.st-s,.st-gd,.st-note>span,.st-dev p){word-break:keep-all;text-wrap:pretty}
+.st-nt.st-ag+.st-q{margin-top:var(--spacing-12)}   /* 메일 받지 않는 시간 = 바로 위 알림 종류와 다른 묶음 */
 .st-ar{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-4);min-height:76px;padding:var(--spacing-6) var(--spacing-10)}
 .st-ar .st-sw{margin-right:calc(var(--spacing-3) * -1)}
 .st-ar b{display:block;font-size:var(--fs-m);font-weight:var(--font-medium);color:var(--ink);letter-spacing:var(--tracking-tight)}
@@ -7948,9 +7916,14 @@ body.vp-on .toast{z-index:195}
 .st-dev p{margin:var(--spacing-2) 0 var(--spacing-6);font-size:var(--fs-s);color:var(--typography-black-60)}
 .st-dev .btn{height:40px;padding:0 var(--spacing-8)}
 
-/* 앱 알림 카드(.st-ag) — 모바일 폭에서 .msg.st .st-nt 가 배경을 없애므로 시안 1처럼 회색 카드로 다시 켬 */
-.msg.st .st-nt.st-ag{padding:var(--spacing-3);border-radius:var(--radius-lg);background:var(--fill)}
-.msg.st .st-gh{margin-top:var(--spacing-12)}
+/* 2026-12-30(사용자 지정 「PC · 태블릿의 회색 상자를 모바일에서도 그대로, 안쪽 좌우 20 → 12」): 모바일 설정 = 회색 상자
+   — 전에는 모바일만 상자를 없애고 구분선(8px 띠)으로 나눴음. 설정(웹 · 앱) · 보안설정 모두, 상자 안 줄 좌우 = PC · 태블릿 20 · 모바일 12(상자 안쪽 6은 같음).
+   「기기 알림이 꺼져 있어요」 상자 글자 = 아래 상자 줄과 같은 왼쪽 선(6 + 20 · 모바일 6 + 12) */
+.st-dev{padding-inline:calc(var(--spacing-3) + var(--spacing-10))}
+@media (max-width:767px){
+  .msg.st :is(.st-qr,.st-ar){padding-left:var(--spacing-6);padding-right:var(--spacing-6)}
+  .msg.st .st-dev{padding-inline:calc(var(--spacing-3) + var(--spacing-6))}
+}
 
 /* 2026-12-21(사용자 지정 「프로필 · 커리어 · 스킬 = 왼쪽, 누른 것의 정보 = 오른쪽」): PC 마이클래스 = 한 상자 두 칸(js renderDash crx-mc)
    2026-12-22(사용자 지정 「왼쪽 30 · 오른쪽 70, 알림은 작게, 배지 · 증명서는 더 강조」): 칸 비율 3 : 7(왼쪽 적어도 296), 알림 = 이름 아래 한 줄, 배지 · 증명서 = 프로필 아래 같은 크기 두 칸(메달 크게 · 숫자 24) */
@@ -8474,3 +8447,7 @@ body.dash-full .crx-l>.logout-row{margin:auto 0 0 calc(var(--spacing-6) * -1);pa
 @media (prefers-reduced-motion:reduce){ .totop,.totop.on{transition:none} }
 .totop svg{width:20px;height:20px}
 [data-theme='dark'] .totop{background:rgba(27,28,30,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 16px 32px -4px rgba(0,0,0,.5)}
+/* 2026-12-30(사용자 지정): 본문이 화면보다 짧으면 푸터를 화면 맨 아래에(전체 · 축약 푸터, 모든 폭 · 앱 화면). 본문 높이는 늘리지 않고 남는 자리만큼 내려 놓기만 해서 스크롤이 새로 생기지 않음. 긴 화면은 전과 같음 */
+body.has-ft .ft{position:sticky;top:100vh}
+@media (max-width:767px){ body.has-ft .main{box-sizing:border-box;min-height:100dvh} }   /* 모바일은 페이지 전체가 스크롤 — 본문 칸을 화면 높이까지만(위아래 여백 포함) */
+body.inapp.has-ft .main{box-sizing:border-box;min-height:100dvh}
