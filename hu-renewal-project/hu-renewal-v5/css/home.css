@@ -8474,7 +8474,9 @@ body.inapp.has-ft .main{box-sizing:border-box;min-height:100dvh}
 @keyframes cdBg{0%,40%{background-color:rgba(17,17,20,.4)}54%,100%{background-color:var(--color-red-700)}}
 @keyframes cdPop{0%,40%{transform:scale(1)}48%{transform:scale(.84)}70%{transform:scale(1.22)}100%{transform:scale(1)}}
 /* 2026-12-30(사용자 지정 「우측 정보패널에서도 동일하게 작동」): 정보 패널 하트(콘텐츠 = 아래 [♡] .btn.hb · 스킬 · 커리어 = 제목 옆 .pk-heart)도 켤 때만 같은 움직임 —
-   선을 시계 방향으로 그림 → 살짝 움츠렸다가 채우며 한 번 튀고 제자리(0.5초), 끌 때는 바로. 색은 패널 그대로(켬 = 프라이머리 색, 2026-12-06 사용자 지정) — 선 · 채움이 그 색으로 */
+   선을 시계 방향으로 그림 → 살짝 움츠렸다가 채우며 한 번 튀고 제자리(0.5초), 끌 때는 바로.
+   켬 색 = 빨강(HDS red-700 = 휴넷 레드, 카드 하트와 같음 — 같은 날 사용자 지정 「우측 정보 패널도 컬러는 모두 붉은색으로」, 2026-12-06의 「켬 = 프라이머리 색」을 바꿈) — 선 · 채움 모두 빨강 */
+.btn.hb.on,.pk-cps-act .btn.hb.on,.pk-heart.on,.pk-heart.on:hover{color:var(--color-red-700)}
 .btn.hb.beat svg,.pk-heart.beat svg{overflow:visible;animation:cdPop .5s cubic-bezier(.3,.7,.4,1)}
 .btn.hb.beat svg path,.pk-heart.beat svg path{stroke-dasharray:1;animation:cdDraw .5s linear}
 @media (prefers-reduced-motion:reduce){.cd-hrt.beat,.cd-hrt.beat svg,.cd-hrt.beat svg path,.btn.hb.beat svg,.btn.hb.beat svg path,.pk-heart.beat svg,.pk-heart.beat svg path{animation:none}}
