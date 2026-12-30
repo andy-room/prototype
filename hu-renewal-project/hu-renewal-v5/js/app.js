@@ -1381,7 +1381,7 @@ if (!INAPP && !VPF && window.isSecureContext && 'serviceWorker' in navigator) {
   addEventListener('load', () => navigator.serviceWorker.register('sw-reset.js').catch(() => {}));
 }
 if (VPF) document.body.classList.add('vpf');
-S.panel = 'dash'; S.nf = '전체'; S.set = { remind: true, rec: true, point: true, mkt: false, daily: '30분', autoplay: true, caption: false, theme: '라이트', font: '보통', open: true, mailLearn: true, mailMb: true, mailMkt: false, pushLearn: true, pushMb: true, pushMkt: false, quiet: true, qFrom: 21, qTo: 8, auto: (() => { try { return localStorage.getItem('hu-v5-autologin') === '1'; } catch (e) { return false; } })() };   // auto = 이 기기에서 자동 로그인(기기마다 따로 — 이 브라우저에 저장)
+S.panel = 'dash'; S.nf = '전체'; S.set = { remind: true, rec: true, point: true, mkt: false, daily: '30분', autoplay: true, caption: false, theme: '라이트', font: '보통', open: true, mailLearn: true, mailMb: true, mailMkt: true, pushLearn: true, pushMb: true, pushMkt: true, quiet: false, qFrom: 21, qTo: 8, auto: (() => { try { return localStorage.getItem('hu-v5-autologin') === '1'; } catch (e) { return false; } })() };   // auto = 이 기기에서 자동 로그인(기기마다 따로 — 이 브라우저에 저장)
 const unread = () => NOTI.filter(n => !n.read).length;
 function openPanel(p) {   // 104차: 알림 · 설정은 옆 칸(목록을 밀어내는 패널) · 서랍을 쓰지 않고 화면으로 — 알림 = 가운데 알림 목록(#noti), 설정 = 회원정보(#profile, 계정 아래 설정 항목)
   if (!S.auth) return go('login');
@@ -3899,7 +3899,7 @@ function skyRun(cv, o = {}) {   // 71차: o.n = 별 개수(기본 300), o.net = 
 }
 /* ---------- [E02] 로그인 · 온보딩 · 마이커리어 · 홈 만들기 — 왼쪽 갤럭시 그림 + 오른쪽 입력의 두 칸 화면 ---------- */
 const AU_STEPS = ['로그인', '시작하기', '마이커리어', '내 갤럭시'];
-function authShell(step, inner, foot = lgFt()) {   // foot = .au-card 다음(.au-main 안) — 약식 푸터(lgFt). 2026-12-21(사용자 지정 「로그인에서 붙던 약식 푸터도 로그인 관련 모든 프로세스에 동일한 형태로」): 기본으로 붙음(방법 고르기 · 이메일 단계 · 휴넷 아이디 전환 · 비밀번호 재설정 · 온보딩 · 마이커리어 · 패스키 등록). 2026-12-28 푸터 정책 §4.1대로: 비밀번호 재설정 · 계정 찾기는 뺌(lgDraw), 홈 「커리어 선택하기」(#pickcareer)는 온보딩과 같은 화면이라 다시 붙임
+function authShell(step, inner, foot = lgFt()) {   // foot = .au-card 다음(.au-main 안) — 약식 푸터(lgFt). 2026-12-21(사용자 지정 「로그인에서 붙던 약식 푸터도 로그인 관련 모든 프로세스에 동일한 형태로」): 기본으로 붙음(방법 고르기 · 이메일 단계 · 휴넷 아이디 전환 · 비밀번호 재설정 · 온보딩 · 마이커리어 · 패스키 등록 → 패스키 등록은 2026-12-30부터 푸터 없음). 2026-12-28 푸터 정책 §4.1대로: 비밀번호 재설정 · 계정 찾기는 뺌(lgDraw), 홈 「커리어 선택하기」(#pickcareer)는 온보딩과 같은 화면이라 다시 붙임
   requestAnimationFrame(skyMount);
   return `<div class="au"><aside class="au-side"><canvas class="au-sky" aria-hidden="true"></canvas>
     <div class="au-top"><a class="au-brand" href="#${S.auth ? 'home' : 'guest'}" aria-label="휴넷 유니버시티 홈">${HU_LOGO}</a>
@@ -6066,7 +6066,7 @@ function renderPw() {
     <p class="mbq-d"><b>${esc(NAME)}</b> 님, 새 비밀번호를 만들어요.<br>변경 후에는 새 비밀번호로 로그인할 수 있어요.</p>
     <div class="lg-fs">${fld('cur', '현재 비밀번호', 'current-password')}</div>
     <div class="lg-fs pwc-new">${fld('np', '새 비밀번호', 'new-password', `<p class="pwc-hint" id="pwRule">${PW_HINT}</p>`)}${P.c ? fld('np2', '새 비밀번호 확인', 'new-password') : ''}</div>
-    <div class="mbq-act"><a class="btn line" href="#profile">취소</a><button type="button" class="btn ink" data-pwgo${pwReady(P) && !P.busy ? '' : ' disabled'}>비밀번호 변경</button></div></article>`;
+    <div class="mbq-act"><a class="btn line" href="${S.pwFrom ? '#settings/security' : '#profile'}">취소</a><button type="button" class="btn ink" data-pwgo${pwReady(P) && !P.busy ? '' : ' disabled'}>비밀번호 변경</button></div></article>`;
 }
 function pwErr(k, m) {   // 칸 아래 오류 — 다시 입력하면 지움
   S.pw.err[k] = m; const f = document.querySelector(`.pwc-f[data-pwf="${k}"]`), e = document.getElementById('pwErr-' + k); if (!f || !e) return;
@@ -6100,14 +6100,13 @@ document.addEventListener('click', e => {
     P.busy = false;
     const bad = !lgPwOk(P.cur) ? ['cur', PW_BAD] : P.np === P.cur ? ['np', PW_SAME] : null;
     if (bad) { P.err[bad[0]] = bad[1]; if (bad[0] === 'np') { P.c = false; P.np2 = ''; } renderPw(); document.querySelector(`[data-pwc="${bad[0]}"]`)?.focus(); return; }
-    const d = new Date(), sec = !!S.pwFrom; S.pw = null; if (sec) S.secFocus = '[data-secpw]'; else S.pfFocus = '.pf-pwb';
+    const d = new Date(), sec = !!S.pwFrom; S.pw = null;
     NOTI.unshift({ id: 'pw' + d.getTime(), type: '계정', title: '비밀번호가 변경됐어요', time: '오늘 ' + ymd(d, 1).slice(11), read: false,
       body: [`${ymd(d, 1)}에 ${sec ? '보안설정' : '회원정보'}에서 비밀번호를 바꿨어요.`, '직접 바꾸지 않았다면 고객행복센터로 바로 알려 주세요.'] });
     syncLnbPanel(); syncTopM();
-    /* 2026-12-30(김나래 Figma 답 2056998255 「로그아웃이 맞습니다」 → 로그인 화면으로): 보안설정 · 회원정보 어디서 바꾸든 로그아웃 →
-       이메일 로그인(이메일 채움) + 「비밀번호가 변경됐어요 / 새 비밀번호로 다시 로그인해 주세요」 — 비밀번호 재설정 완료 화면과 같은 것. 전에는 로그인 유지 + 토스트 */
-    S.auth = false; S.panel = 'dash'; S.nudged = false; S.fresh = false; S.later = false; S.joined = false; S.secFocus = S.pfFocus = null;
-    const L = lgFresh(); L.email = S.me.email; L.pwNew = true; L.pwChg = true; S.lg = L; location.hash = '#login/email';
+    /* 2026-12-30(계정·보안 설정 §5 · §6): 바꾸면 모든 기기 로그아웃 → 로그인 첫 화면 + 토스트, 켜 둔 패스키는 꺼짐(다시 쓰려면 보안설정에서 켬). 다시 로그인하면 홈 */
+    if (S.pk === 'on') S.pk = 'off'; S.pwOut = true;
+    go('login'); toast('비밀번호를 바꿨어요. 다시 로그인해 주세요.');
   }, 700);
 });
 /* 현재 플랜 정보 — 상태별 카드(정책서 §5-1): 미구독 · 구독 만료 · 무료체험 중 · 구독중(변경예약 · 변경 당일) · 결제 확인 필요 · 해지예약 */
@@ -6388,7 +6387,6 @@ function renderProfile(arg) {
   pfBind();
   if (S.pfPc != null && tab !== 'ms') { const q = S.pfPc; S.pfPc = null; pfAddrModal(q); }
   if (tab === 'ms' && S.mb.pgAuto) { const m = S.mb.pgAuto; S.mb.pgAuto = null; mbPG(m); }   // 다이렉트 네비 '결제창'
-  if (tab !== 'ms' && S.pfFocus) { document.querySelector('#view ' + S.pfFocus)?.focus({ preventScroll: true }); S.pfFocus = null; }   // 비밀번호 변경을 마치고 돌아올 때
   if (tab === 'ms' && S.mbFocus) { document.querySelector('#view ' + S.mbFocus)?.focus({ preventScroll: true }); S.mbFocus = null; }   // 해지 페이지에서 돌아올 때
 }
 /* 회원정보 입력 칸 = 로그인 칸 양식(밑줄 · 값이 있으면 오른쪽 X로 한 번에 지우기 · 칸 아래 빨간 안내) */
@@ -6489,7 +6487,7 @@ let pfEnter = null;
 const pfSw = (k, t, d = '') => `<button class="pf-tile pf-sw" data-set="${k}" role="switch" aria-checked="${!!S.set[k]}"><span class="pf-l">${t}</span>${d ? `<span class="pf-d">${d}</span>` : ''}<span class="sw ${S.set[k] ? 'on' : ''}" aria-hidden="true"></span></button>`;
 const pfPick = (t, items, k, attr) => `<div class="pf-tile pf-pick"><span class="pf-l">${t}</span>${pills(items, S.set[k], attr)}</div>`;
 /* 설정 › 알림 받기(사용자 지정 2026-12-04): 알림은 모두 알림함으로 받고, 이메일로 함께 받을지만 고름 → 받는 곳 표(알림함 · 이메일).
-   마케팅 · 혜택은 수신 동의(선택)해야 받고, 동의해야 이메일도 고를 수 있음. 메일 받지 않는 시간 = 시간 선택 없이 21:00~08:00 고정(백엔드 설정, 스위치만 켜고 끔 — 2026-12-21 Figma 코멘트).
+   마케팅 · 혜택은 수신 동의(선택)해야 받고, 동의해야 이메일도 고를 수 있음. 밤에는 안내 메일 받지 않기 = 시간 선택 없이 21:00~08:00 고정(백엔드 설정, 스위치만 켜고 끔, 기본 꺼짐 — 2026-12-30 알림설정 §4-2).
    학습 · 글자 크기 · 개인정보 항목은 없앰(화면 = 테마만) */
 const stSw = (k, label, off, attr = 'data-stm') => `<button type="button" class="st-sw" ${attr}="${k}" role="switch" aria-checked="${!!S.set[k] && !off}" aria-label="${label}"${off ? ' disabled' : ''}><span class="sw ${S.set[k] && !off ? 'on' : ''}" aria-hidden="true"></span></button>`;
 const ST_NT = [['mailLearn', '학습 활동 알림', '학습 리마인더 · 스킬 획득'], ['mailMb', '멤버십 · 결제 · 이용권 알림', '멤버십 갱신 · 만료 예고 · 무료체험 종료']];
@@ -6499,38 +6497,35 @@ function thmApply() { const t = S.set.theme, dark = t === '다크' || (t === '�
 try { const v = localStorage.getItem('hu-v5-theme'); if (['라이트', '다크', '시스템'].includes(v)) S.set.theme = v; } catch (e) {}
 thmApply(); thmMQ.addEventListener?.('change', () => { if (S.set.theme === '시스템') thmApply(); });
 addEventListener('storage', e => { if (e.key !== 'hu-v5-theme' || !['라이트', '다크', '시스템'].includes(e.newValue)) return; S.set.theme = e.newValue; thmApply(); window.thmSync?.(); if (current[0] === 'settings' && !document.body.classList.contains('app-host')) pfRe(); });   // 앱 폰 틀 안팎(같은 저장값) — 한쪽에서 테마를 바꾸면 다른 쪽도
-const ST_THM = [['라이트', '<path d="M12 2v2m0 16v2M4 12H2m4.3141-5.6859L4.9 4.9m12.786 1.4142L19.1001 4.9M6.3141 17.69 4.9 19.1042M17.686 17.69l1.4142 1.4142M22 12h-2m-3 0c0 2.7614-2.2386 5-5 5s-5-2.2386-5-5 2.2386-5 5-5 5 2.2386 5 5"/>'], ['다크', '<path d="M22 15.8442c-1.3134.594-2.7714.9246-4.3065.9246-5.7782 0-10.4623-4.6841-10.4623-10.4623 0-1.5351.3306-2.9931.9246-4.3065C4.5258 3.6416 2 7.2947 2 11.5377 2 17.3159 6.6841 22 12.4623 22c4.243 0 7.8961-2.5258 9.5377-6.1558"/>'], ['시스템', '']];   // 테마 = 아이콘 + 글자 버튼(시스템은 글자만, 사용자 지정 2026-12-04)
 /* 2026-12-21 Figma 4116:155759 시안 1(펼침형, 최현태 코멘트 2050647659) — 앱 전용: 항목마다 알림함(항상) · 이메일 · 앱 푸시를 한 화면에서 바로 켜고 끔.
-   기기 알림이 꺼져 있으면(S.devOff) 위에 안내 상자(2026-12-30부터 앱 푸시 토글은 그대로 켜고 끔). 마케팅은 수신 동의 전까지 이메일 · 앱 푸시 꺼짐 */
-function stApp(Q, always) {
-  const dev = S.devOff, r = (t, d, c) => `<div class="st-ar"><div><b>${t}</b><small>${d}</small></div>${c}</div>`;
-  const push = (k, t, off) => r('앱 푸시', off ? '수신 동의 후 켤 수 있어요' : '휴대폰 알림으로 받아요', stSw(k, `${t} 앱 푸시로 받기`, off));   // 2026-12-30(김나래 Figma 답 2055725800 「정책 유지」 — 정책 4-3): 기기 알림이 꺼져 있어도 토글은 켜고 끔 · 문구 그대로, 위 안내 상자로만 알림
+   기기 알림이 꺼져 있으면(S.devOff) 위에 안내 상자만 — 앱 푸시 스위치와 「휴대폰 알림으로 받아요」는 그대로(2026-12-30, 알림설정 §4-3 · Figma 2055725800 김나래 「정책 유지」). 마케팅은 수신 동의 전까지 이메일 · 앱 푸시 꺼짐 */
+/* 2026-12-30(사용자 지정 「말을 축약, 줄바꿈 잘」): 설정 설명 = 문장마다 한 덩어리(.st-s) — 자리가 모자라면 문장 사이에서 먼저 줄이 바뀜 */
+const stS = (...a) => a.map(x => `<span class="st-s">${x}</span>`).join(' ');
+/* 2026-12-30(사용자 지정 「이 형식으로 구분해서 표현하는 게 더 이해가 빠르더라」): 웹도 표(알림함 · 이메일 칸) 대신 같은 형식 — 알림 종류마다 제목 + 회색 상자, 받는 곳을 한 줄씩. 「앱 푸시」 줄은 앱에만 */
+function stGrps(Q, always) {
+  const r = (t, d, c) => `<div class="st-ar"><div><b>${t}</b><small>${d}</small></div>${c}</div>`;
+  const push = (k, t, off) => !S.app ? '' : r('앱 푸시', off ? '수신 동의 후 켤 수 있어요' : '휴대폰 알림으로 받아요', stSw(k, `${t} 앱 푸시로 받기`, off));
   const grp = (t, d, body) => `<h3 class="st-gh">${t}</h3><p class="st-gd">${d}</p><div class="st-nt st-ag">${body}</div>`;
-  return ST_NT.map(([k, t, d]) => grp(t, d, r('알림함', '앱 안 알림함에서 받아요', always) + r('이메일', '등록한 이메일로 받아요', stSw(k, `${t} 이메일로 받기`)) + push(k.replace('mail', 'push'), t))).join('')
+  return ST_NT.map(([k, t, d]) => grp(t, d, r('알림함', S.app ? '앱 안 알림함에서 받아요' : '알림함에서 받아요', always) + r('이메일', '등록한 이메일로 받아요', stSw(k, `${t} 이메일로 받기`)) + push(k.replace('mail', 'push'), t))).join('')
     + grp('마케팅 · 혜택 알림', '새 콘텐츠 · 기획전 · 이벤트 소식 · 수신 동의(선택)', r('알림함', '마케팅 소식을 알림함으로 받아요(수신 동의)', stSw('mkt', '마케팅 · 혜택 알림 받기(수신 동의)', false, 'data-set')) + r('이메일', Q.mkt ? '등록한 이메일로 받아요' : '수신 동의 후 켤 수 있어요', stSw('mailMkt', '마케팅 · 혜택 알림 이메일로 받기', !Q.mkt)) + push('pushMkt', '마케팅 · 혜택 알림', !Q.mkt));
 }
 function pfSettings() {
   const Q = S.set, always = `<span class="st-al">${I.check}항상</span>`;
-  const row = (t, d, box, mail) => `<div class="st-nr"><div><b>${t}</b><small>${d}</small></div><div class="st-c">${box}</div><div class="st-c">${mail}</div></div>`;
-  return `<h2 class="pf-sub" id="pfSet">알림 받기</h2><p class="st-lead">${S.app ? '알림은 모두 알림함으로 받아요. 이메일·앱 푸시는 항목마다 바로 켜고 끌 수 있어요.' : '알림은 모두 알림함으로 받아요. 이메일로 함께 받을 알림만 켜 주세요.'}</p>${S.app && S.devOff ? `<div class="st-dev"><b>기기 알림이 꺼져 있어요</b><p>앱 푸시를 받으려면 기기 설정에서 알림을 켜 주세요.</p><button type="button" class="btn line" data-stdev>기기 설정 열기</button></div>` : ''}
-    ${S.app ? stApp(Q, always) : `<div class="st-nt"><div class="st-nh" aria-hidden="true"><span></span><span>알림함</span><span>이메일</span></div>
-      ${ST_NT.map(([k, t, d]) => row(t, d, always, stSw(k, `${t} 이메일로 함께 받기`))).join('')}
-      ${row('마케팅 · 혜택 알림', '새 콘텐츠 · 기획전 · 이벤트 소식 · 수신 동의(선택)', stSw('mkt', '마케팅 · 혜택 알림 받기(수신 동의)', false, 'data-set'), stSw('mailMkt', '마케팅 · 혜택 알림 이메일로 함께 받기', !Q.mkt))}</div>`}
-    <div class="st-nt st-q"><div class="st-qr"><div><b>메일 받지 않는 시간</b><small>${Q.quiet ? '21:00부터 08:00까지 안내 메일을 받지 않아요. 다음 날 아침에 모아서 받아요. 단, 결제·보안 알림은 그대로 받아요.' : '켜면 21:00부터 08:00까지는 안내 메일을 받지 않아요'}</small></div>${stSw('quiet', '메일 받지 않는 시간')}</div></div>
-    <p class="st-note">${ic('<path d="M12 16v-4m0-4h.01M22 12c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>', 16)}결제·환불·과정 완료·계정·보안·약관 변경·고객센터 문의 답변 알림은 항상 받아요</p>
+  return `<h2 class="pf-sub" id="pfSet">알림 받기</h2><p class="st-lead">${S.app ? stS('알림은 모두 알림함으로 받아요.', '이메일·앱 푸시는 항목마다 켤 수 있어요.') : stS('알림은 모두 알림함으로 받아요.', '이메일은 항목마다 켤 수 있어요.')}</p>${S.app && S.devOff ? `<div class="st-dev"><b>기기 알림이 꺼져 있어요</b><p>앱 푸시를 받으려면 기기 설정에서 알림을 켜 주세요.</p><button type="button" class="btn line" data-stdev>기기 설정 열기</button></div>` : ''}
+    ${stGrps(Q, always)}
+    <div class="st-nt st-q"><div class="st-qr"><div><b>밤에는 안내 메일 받지 않기</b><small>21:00~08:00에는 받지 않고, 아침에 모아 받아요</small></div>${stSw('quiet', '밤에는 안내 메일 받지 않기')}</div></div>
+    <p class="st-note">${ic('<path d="M12 16v-4m0-4h.01M22 12c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>', 16)}<span>결제·환불·과정 완료·계정·보안·약관 변경·문의 답변은 항상 받아요</span></p>
     <h2 class="pf-sub">로그인</h2>
-    ${S.app ? `<div class="st-nt st-q"><a class="st-qr st-lk" href="#settings/security"><div><b>보안설정</b><small>자동 로그인 · 패스키 · 비밀번호 변경</small></div>${I.right}</a></div>` : `<div class="st-nt st-q"><div class="st-qr"><div><b>이 기기에서 자동 로그인</b><small>${Q.auto ? '이 기기에서는 로그아웃하기 전까지(마지막 사용 기준 최대 30일) 로그인 상태가 유지돼요. 다른 기기에는 적용되지 않아요.' : '이 기기에만 적용돼요. 켜 두면 로그아웃하기 전까지(마지막 사용 기준 최대 30일) 다시 로그인하지 않아도 돼요.'}</small></div>${stSw('auto', '이 기기에서 자동 로그인', false, 'data-sta')}</div></div>`}
-    ${''/* 2026-12-30(김나래 Figma 답 2054059618 「1차 개발 범위 미포함」): 설정 「화면 › 테마」 줄 뺌 — 다크 모드 미리보기는 다이렉트 네비 해/달 버튼으로 */}`;
+    ${S.app ? `<div class="st-nt st-q"><a class="st-qr st-lk" href="#settings/security"><div><b>보안설정</b><small>자동 로그인 · 패스키 · 비밀번호 변경</small></div>${I.right}</a></div>` : `<div class="st-nt st-q"><div class="st-qr"><div><b>이 기기에서 자동 로그인</b><small>${Q.auto ? stS('이 기기에서 로그인이 유지되고 있어요.', '마지막 사용 후 최대 30일까지예요.') : stS('켜면 이 기기에서 로그인이 유지돼요.', '마지막 사용 후 최대 30일까지예요.')}</small></div>${stSw('auto', '이 기기에서 자동 로그인', false, 'data-sta')}</div></div>`}`;   // 2026-12-30(사용자 지정): 「화면 · 테마」 구역 뺌 — 테마는 기본 라이트, 바꾸기는 다이렉트 네비 해 · 달 버튼만
 }
-/* 2026-12-16(바텀 메뉴): 글로벌 메뉴의 「고객센터」 자리 = 설정 맨 아래 줄(모바일 · 태블릿만 — PC는 왼쪽 메뉴 맨 아래 고객행복센터) */
-const stCsHTML = () => `<h2 class="pf-sub st-cs">고객센터</h2><div class="st-nt st-q st-cs"><a class="st-qr st-lk" href="#cscenter" title="고객행복센터"><div><b>고객행복센터</b><small>1588-6559</small></div>${I.right}</a></div>`;
-const mcBack = pg => S.mcFrom === pg ? `<a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a>` : '';   // 2026-12-07: 마이클래스 프로필 상자(기본 정보 · 멤버십 칩 · 설정)에서 들어왔을 때만
+const mcLink = `<a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a>`;
+const mcBack = pg => S.mcFrom === pg ? mcLink : '';   // 2026-12-07: 마이클래스 프로필 상자(기본 정보 · 멤버십 칩 · 설정)에서 들어왔을 때만
 function renderSettings(arg) {   // 109차: 설정 = 별도 화면 — 알림 받기 · 화면(2026-12-04 학습 · 개인정보 없앰)
   if (!S.auth) return go('login');
   S.pwFrom = null;
   if (S.alAsk) { S.alAsk = false; requestAnimationFrame(autoAsk); }   // 다이렉트 네비 '자동 로그인 켜기 확인'
   if (arg === 'security') return S.app ? renderSecurity() : go('settings');   // 보안설정 = 앱 화면에만(웹은 설정 › 로그인 구역 그대로)
-  view.innerHTML = `<article class="msg pf st">${mcBack('settings') || (S.setFrom ? `<a class="msg-back" href="#noti">${I.left}<span>알림</span></a>` : S.app ? `<a class="msg-back" href="#dashboard">${I.left}<span>마이클래스</span></a>` : '')/* 2026-12-30(고미정 Figma 2060250317): 앱 설정은 바텀 메뉴가 없어 늘 뒤로 가기 — 알림에서 왔으면 알림, 그 밖은 마이클래스 */}<h1>설정</h1>${''/* 2026-12-09(사용자 지정): 제목 아래 부가 설명(st-intro) 없앰 — 설정 · 보안설정 · 구매내역 모두, PC · 모바일 모두 */}${pfSettings()}${stCsHTML()}</article>`;
+  view.innerHTML = `<article class="msg pf st">${mcBack('settings') || (S.setFrom ? `<a class="msg-back" href="#noti">${I.left}<span>알림</span></a>` : S.app ? mcLink : '')}<h1>설정</h1>${''/* 2026-12-09(사용자 지정): 제목 아래 부가 설명(st-intro) 없앰 — 설정 · 보안설정 · 구매내역 모두, PC · 모바일 모두 */}${pfSettings()}</article>`;   // 2026-12-30(사용자 지정): 앱 설정 = 위에 뒤로 가기 늘 있음(알림에서 오면 「‹ 알림」, 그 외 「‹ 마이클래스」) · 맨 아래 「고객센터」 줄 뺌(웹 · 앱 모두 — 고객행복센터는 푸터에서)
 }
 const pfRe = () => current[0] === 'settings' ? renderSettings(current[1]) : renderProfile();
 
@@ -6545,7 +6540,7 @@ function renderSecurity() {
   view.innerHTML = `<article class="msg pf st sec"><a class="msg-back" href="#settings">${I.left}<span>설정</span></a><h1>보안설정</h1>
     <h2 class="pf-sub">로그인</h2>
     <div class="st-nt st-q">
-      <div class="st-qr"><div><b>자동 로그인</b><small id="secAuD">${lock ? '패스키를 쓰는 동안에는 바꿀 수 없어요' : au ? '로그아웃하기 전까지(마지막 사용 기준 최대 30일) 로그인 상태가 유지돼요' : '켜 두면 다음에도 로그인 상태가 유지돼요'}</small></div><button type="button" class="st-sw" data-sta="auto" role="switch" aria-checked="${au}" aria-label="자동 로그인" aria-describedby="secAuD"${lock ? ' disabled' : ''}><span class="sw ${au ? 'on' : ''}" aria-hidden="true"></span></button></div>
+      <div class="st-qr"><div><b>자동 로그인</b><small id="secAuD">${lock ? '패스키를 쓰는 동안에는 바꿀 수 없어요' : au ? '마지막 사용 후 최대 30일까지 유지돼요' : '켜 두면 다음에도 로그인 상태가 유지돼요'}</small></div><button type="button" class="st-sw" data-sta="auto" role="switch" aria-checked="${au}" aria-label="자동 로그인" aria-describedby="secAuD"${lock ? ' disabled' : ''}><span class="sw ${au ? 'on' : ''}" aria-hidden="true"></span></button></div>
       <div class="st-qr"><div><b>패스키(생체 인증)</b><small id="secPkD">기기 지문 · 얼굴로 빠르게 로그인해요</small>${S.pkErr ? `<p class="lg-err st-err" id="secPkErr" role="alert">${PK_ERR[S.pkErr]}</p>` : ''}</div><button type="button" class="st-sw" data-pk role="switch" aria-checked="${lock}" aria-label="패스키(생체 인증)" aria-describedby="secPkD${S.pkErr ? ' secPkErr' : ''}"><span class="sw ${lock ? 'on' : ''}" aria-hidden="true"></span></button></div>
     </div>
     <h2 class="pf-sub">비밀번호</h2>
@@ -6553,7 +6548,6 @@ function renderSecurity() {
       : `<a class="st-qr st-lk" href="#profile/pw" data-secpw><div><b>비밀번호 변경</b></div>${I.right}</a>`}</div>
     <p class="st-note">${ic('<path d="M12 16v-4m0-4h.01M22 12c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>', 16)}비밀번호를 바꾸면 모든 기기에서 다시 로그인해야 해요</p>
   </article>`;
-  if (S.secFocus) { document.querySelector('#view ' + S.secFocus)?.focus({ preventScroll: true }); S.secFocus = null; }   // 비밀번호 변경을 마치고 돌아올 때
 }
 function pkToggle(btn) {
   if (btn.getAttribute('aria-busy')) return;
@@ -6759,6 +6753,7 @@ function renderPkReg() {
   view.innerHTML = authShell(0, `<div class="lg lg-step pkr"><h1>패스키를 등록하고<br>더 빠르게 로그인해요</h1><p class="lg-desc" id="pkrD">다음부터는 기기 지문 · 얼굴만으로<br>바로 로그인할 수 있어요</p>${S.pkRegErr ? `<p class="lg-err pkr-err" id="pkrErr" role="alert">${PK_ERR[S.pkRegErr]}</p>` : ''}
     <div class="au-row cv-row pkr-row"><button type="button" class="btn au-sub" data-pklater>나중에 하기</button><button type="button" class="btn au-go" data-pkreg aria-describedby="pkrD${S.pkRegErr ? ' pkrErr' : ''}">패스키 등록하기</button></div></div>`);
   view.querySelector('.au-card').classList.add('lg-s');
+  view.querySelector('.lg-ft').hidden = true;   // 2026-12-30(사용자 지정 「앱 패스키 등록은 없는걸로」): 푸터 없음 — 비밀번호 재설정 · 전환 단계와 같은 방식(lgDraw)
   view.querySelector('.lg-x')?.remove();   // 정책(로그인 §4-6): 패스키 등록 유도 화면 = 닫기 · X 없이 버튼 둘만(2026-12-21 맨 위 줄 닫기에서 뺌, 로고는 그대로)
   view.querySelector('[data-pklater]').onclick = () => { if (S.pkLast !== 'cancel') S.pkLater = true; pkGoOn(); };
   const rb = view.querySelector('[data-pkreg]');
@@ -6780,7 +6775,7 @@ function renderPkReg() {
 const ymd = (d, hm) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}` + (hm ? ` ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '');
 function mktDone(on) {   // 동의 · 철회를 반영하고 처리 결과 고지(토스트 + 알림함 카드) — 설정 토글과 가입 · 전환 약관 동의에서 같이 씀
   const d = new Date(), msg = on ? '마케팅 정보 수신에 동의했어요' : '마케팅 정보 수신을 껐어요';
-  S.set.mkt = on; if (!on) { S.set.mailMkt = false; S.set.pushMkt = false; }
+  S.set.mkt = on;   // 2026-12-30(알림설정 §4-1 · §4-4): 이메일 · 앱 푸시 선택값은 그대로 둠 — 처음 동의하면 켜진 채 시작, 철회하면 꺼져 보이기만 하고 다시 동의하면 전에 고른 대로
   NOTI.unshift({ id: 'mk' + d.getTime(), type: '계정', title: msg, time: '오늘 ' + ymd(d, 1).slice(11), read: false,
     body: [`HU가 ${ymd(d, 1)}에 처리했어요.`, on ? '설정 > 알림 받기에서 언제든 끌 수 있어요.' : '다시 받으려면 설정 > 알림 받기에서 동의해 주세요.'] });
   syncLnbPanel(); syncTopM();
@@ -6812,7 +6807,7 @@ function autoAsk() {
 }
 function mktAsk() {
   const on = !S.set.mkt;
-  const T = on ? (S.app ? ['마케팅 정보 수신에 동의하시겠어요?', '새 콘텐츠·기획전·이벤트 소식을 알림함으로 보내 드려요. 이메일과 앱 푸시는 동의한 뒤에 따로 켤 수 있어요. 동의는 언제든 이 화면에서 철회할 수 있어요.', '동의하고 켜기'] : ['마케팅 정보를 받을까요?', '휴넷 HU가 새 콘텐츠·기획전·이벤트 소식을 보내요. 설정에서 언제든 끌 수 있어요.', '동의하기'])
+  const T = on ? ['마케팅 정보를 받을까요?', '휴넷 HU가 새 콘텐츠·기획전·이벤트 소식을 보내요. 설정에서 언제든 끌 수 있어요.', '동의하기']
     : ['마케팅 정보 수신을 끌까요?', '혜택·이벤트 소식을 받을 수 없어요. 다시 받으려면 동의를 새로 해야 해요.', '끄기'];
   const o = document.createElement('div'); o.className = 'flt-ov';
   o.innerHTML = `<div class="flt rs-nf" role="alertdialog" aria-modal="true" aria-labelledby="mkT" aria-describedby="mkD">
@@ -6846,14 +6841,14 @@ function pfSave(k) {
 }
 document.addEventListener('click', e => {
   if (current[0] !== 'profile' && current[0] !== 'settings') return;
-  const t = e.target.closest('[data-pfe],[data-pfc],[data-pfs],[data-pfpc],[data-pfpic],[data-pfdef],[data-pfset],[data-pfout],[data-pftab],[data-set],[data-stm],[data-stdev],[data-sta],[data-pk],[data-secpw],[data-daily],[data-thm],[data-font],[data-pfpriv],[data-logout]'); if (!t || !t.closest('#view')) return; const d = t.dataset;
+  const t = e.target.closest('[data-pfe],[data-pfc],[data-pfs],[data-pfpc],[data-pfpic],[data-pfdef],[data-pfset],[data-pfout],[data-pftab],[data-set],[data-stm],[data-stdev],[data-sta],[data-pk],[data-secpw],[data-daily],[data-font],[data-pfpriv],[data-logout]'); if (!t || !t.closest('#view')) return; const d = t.dataset;
   if (d.sta) { if (t.disabled) return; if (S.set.auto) return autoSet(false); return autoAsk(); }
   if ('pk' in d) return pkToggle(t);   // 앱 보안설정 › 패스키
   if ('secpw' in d) { S.pwFrom = 'sec'; return; }   // 앱 보안설정 › 비밀번호 변경(주소 이동은 그대로) — 뒤로 · 마치면 보안설정으로   // 설정 › 로그인: 이 기기에서 자동 로그인(켤 때 공용 기기 주의 팝업)
   if (d.stdev !== undefined) { S.devOff = false; pfRe(); return; }   // 앱 시안: [기기 설정 열기] = 기기에서 알림을 켠 것으로 보여 줌
   if (d.stm) { if (t.disabled) return; S.set[d.stm] = !S.set[d.stm]; pfRe(); document.querySelector(`#view [data-stm="${d.stm}"]`)?.focus(); return; }   // 설정 › 알림 받기: 이메일로 함께 받기 · 메일 받지 않는 시간
   if (d.set) { if (d.set === 'mkt') return mktAsk(); S.set[d.set] = !S.set[d.set]; pfRe(); return; }   // 104차: 설정 항목(109차: 설정 화면에서도)
-  if (d.daily || d.thm || d.font) { const k = d.daily ? 'daily' : d.thm ? 'theme' : 'font'; S.set[k] = d.daily || d.thm || d.font; if (d.thm) { thmApply(); window.thmSync?.(); } pfRe(); if (d.thm) document.querySelector(`#view [data-thm="${d.thm}"]`)?.focus(); toast('설정을 바꿨어요'); return; }
+  if (d.daily || d.font) { S.set[d.daily ? 'daily' : 'font'] = d.daily || d.font; pfRe(); toast('설정을 바꿨어요'); return; }
   if ('pfpriv' in d) { toast('개인정보 처리방침은 준비 중이에요'); return; }
   if ('logout' in d) { doLogout(); return; }
   if (d.pftab) { S.pfTab = d.pftab; S.pfEdit = null; renderProfile(); }
@@ -6998,6 +6993,7 @@ function render() {
   if (page === 'dashboard' && current[0] && current[0] !== 'dashboard') S.dashFrom = current[0] + (current[1] ? '/' + encodeURIComponent(current[1]) : '');   // 66차: 마이 대시보드 화면에 들어오기 전 화면
   if (page === 'noti' || page === 'profile' || page === 'settings') S.panel = 'dash';   // 104차: 알림 · 설정 옆 칸 패널은 쓰지 않음
   if (page === 'login' && current[0] !== 'login') S.lgFrom = current[0] ? current[0] + (current[1] ? '/' + encodeURIComponent(current[1]) : '') : null;   // 2026-12-07: 로그인 X로 돌아갈 화면
+  if (page === 'login' && S.pwOut) { S.lgFrom = null; S.pwOut = false; }   // 비밀번호를 바꿔 로그아웃됨 = 비밀번호 변경 화면으로 돌아가지 않음
   if (page === 'login' && current[0] !== 'login' && !S.lgArm) S.lgRet = null; S.lgArm = false;   // 다른 길로 로그인 화면에 오면 돌아갈 곳 없음
   if (page === 'login') S.afterLogin = current[0] === 'galaxy' ? 'galaxy' : ['onboard', 'mycareer', 'building', 'login'].includes(current[0]) ? S.afterLogin : null;   // 75차: 갤럭시 화면에서 로그인하러 가면 끝난 뒤 갤럭시로 돌아온다
   const wasAuth = S.auth;
@@ -7760,7 +7756,7 @@ const DN = [
     ['새 비밀번호', 'rs3', dnRs, null, () => !S.lg.rs?.c && !S.lg.rs?.oldHit],
     ['같은 비밀번호', 'rs3', L => { dnRs(L); L.rs.np = RS_OLD; }, () => rsPwOpen(), () => !S.lg.rs?.c && !!S.lg.rs?.oldHit],   // 2026-12-15: 새 비밀번호 칸에서 [다음]을 누를 때 확인
     ['새 비밀번호 확인', 'rs3', L => { dnRs(L); L.rs.np = 'hunet2027'; L.rs.c = true; }, null, () => !!S.lg.rs?.c],
-    ['변경 완료 · 로그인', 'email', L => { L.email = DN_MEM; L.pwNew = true; }, null, () => !!S.lg.pwNew && !S.lg.pwChg]]],
+    ['변경 완료 · 로그인', 'email', L => { L.email = DN_MEM; L.pwNew = true; }, null, () => !!S.lg.pwNew]]],
   ['휴넷 계정 찾기', [
     ['아이디 찾기', 'fd', dnFd({}), null, () => dnF('mode', 'id')() && dnF('via', 'mail')()],
     ['휴대폰 번호로', 'fd', dnFd({ via: 'tel' }), null, dnF('via', 'tel')],
@@ -7803,7 +7799,6 @@ const DN = [
     ['비밀번호 변경 · 현재와 같음', '#profile/pw', () => { pfDn('info'); S.pw = pwFresh({ cur: 'hunet2026', np: 'hunet2026', err: { np: PW_SAME } }); }, null, () => current[1] === 'pw' && !!S.pw && !!S.pw.err.np],
     ['비밀번호 변경 · 새 비밀번호 확인', '#profile/pw', () => { pfDn('info'); S.pw = pwFresh({ cur: 'hunet2026', np: 'hunet2027', c: true }); }, null, () => current[1] === 'pw' && !!S.pw && !!S.pw.c && !S.pw.err.cur],   // 2026-12-15: [다음] → 확인 칸 추가(12-16부터 새 비밀번호 아래)
     ['비밀번호 변경 · 현재 비밀번호 틀림', '#profile/pw', () => { pfDn('info'); S.pw = pwFresh({ cur: 'hunet12', np: 'hunet2027', np2: 'hunet2027', c: true, err: { cur: PW_BAD } }); }, null, () => current[1] === 'pw' && !!S.pw && !!S.pw.err.cur],
-    ['비밀번호 변경 완료 · 다시 로그인', 'email', L => { S.auth = false; L.email = DN_MEM; L.pwNew = true; L.pwChg = true; }, null, () => !!S.lg.pwNew && !!S.lg.pwChg],   // 2026-12-30(김나래 Figma 답 2056998255): 비밀번호를 바꾸면 로그아웃 → 재설정 완료와 같은 로그인 화면
     ['닉네임 바꾸기', '#profile', () => pfDn('info', 'nick'), null, () => S.pfTab !== 'ms' && S.pfEdit === 'nick'],
     ['이름 등록', '#profile', () => pfDn('info', 'name'), null, () => S.pfTab !== 'ms' && S.pfEdit === 'name' && !pfErrOn()],
     ['이름 형식 오류', '#profile', () => pfDn('info', 'name', { v: '김휴넷1' }), null, () => S.pfTab !== 'ms' && S.pfEdit === 'name' && pfErrOn()],
@@ -8173,7 +8168,7 @@ if (VPF) {
   let a = 'base'; try { a = localStorage.getItem('hu-v5-accent') || 'base'; } catch (e) {}
   document.querySelectorAll('.tool-ac button').forEach(b => b.onclick = () => set(b.dataset.accent));
   const thmB = document.querySelector('[data-dnthm]'), thmSync = () => { const d = document.documentElement.dataset.theme === 'dark'; thmB.innerHTML = d ? ic('<path d="M12 2v2m0 16v2M4 12H2m4.3141-5.6859L4.9 4.9m12.786 1.4142L19.1001 4.9M6.3141 17.69 4.9 19.1042M17.686 17.69l1.4142 1.4142M22 12h-2m-3 0c0 2.7614-2.2386 5-5 5s-5-2.2386-5-5 2.2386-5 5-5 5 2.2386 5 5"/>', 16) : ic('<path d="M22 15.8442c-1.3134.594-2.7714.9246-4.3065.9246-5.7782 0-10.4623-4.6841-10.4623-10.4623 0-1.5351.3306-2.9931.9246-4.3065C4.5258 3.6416 2 7.2947 2 11.5377 2 17.3159 6.6841 22 12.4623 22c4.243 0 7.8961-2.5258 9.5377-6.1558"/>', 16); thmB.setAttribute('aria-label', d ? '라이트 모드로 보기' : '다크 모드로 보기'); thmB.classList.toggle('on', d); };
-  if (thmB) { thmSync(); thmB.onclick = () => { S.set.theme = document.documentElement.dataset.theme === 'dark' ? '라이트' : '다크'; thmApply(); thmSync(); if (current[0] === 'settings' && !document.body.classList.contains('app-host')) pfRe(); }; window.thmSync = thmSync; }   // 설정 › 테마와 같은 값(이 브라우저에 기억)
+  if (thmB) { thmSync(); thmB.onclick = () => { S.set.theme = document.documentElement.dataset.theme === 'dark' ? '라이트' : '다크'; thmApply(); thmSync(); if (current[0] === 'settings' && !document.body.classList.contains('app-host')) pfRe(); }; window.thmSync = thmSync; }   // 테마 바꾸기 = 여기만(2026-12-30 설정 › 테마 뺌, 이 브라우저에 기억)
   set(a);
   addEventListener('storage', e => { if (e.key === 'hu-v5-accent' && e.newValue) set(e.newValue); });   // 앱 폰 틀 안팎 — 바깥에서 톤을 바꾸면 틀 안도
 })();
