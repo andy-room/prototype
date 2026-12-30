@@ -6513,7 +6513,7 @@ function pfSettings() {
   const Q = S.set, always = `<span class="st-al">${I.check}항상</span>`;
   return `<h2 class="pf-sub" id="pfSet">알림 받기</h2><p class="st-lead">${S.app ? stS('알림은 모두 알림함으로 받아요.', '이메일·앱 푸시는 항목마다 켤 수 있어요.') : stS('알림은 모두 알림함으로 받아요.', '이메일은 항목마다 켤 수 있어요.')}</p>${S.app && S.devOff ? `<div class="st-dev"><b>기기 알림이 꺼져 있어요</b><p>앱 푸시를 받으려면 기기 설정에서 알림을 켜 주세요.</p><button type="button" class="btn line" data-stdev>기기 설정 열기</button></div>` : ''}
     ${stGrps(Q, always)}
-    <div class="st-nt st-q"><div class="st-qr"><div><b>밤에는 안내 메일 받지 않기</b><small>${Q.quiet ? stS('21:00~08:00 안내 메일은 아침에 모아 받아요.', '결제·보안 알림은 바로 받아요.') : '켜면 21:00~08:00 안내 메일을 아침에 모아 받아요'}</small></div>${stSw('quiet', '밤에는 안내 메일 받지 않기')}</div></div>
+    <div class="st-nt st-q"><div class="st-qr"><div><b>밤에는 안내 메일 받지 않기</b><small>21:00~08:00에는 받지 않고, 아침에 모아 받아요</small></div>${stSw('quiet', '밤에는 안내 메일 받지 않기')}</div></div>
     <p class="st-note">${ic('<path d="M12 16v-4m0-4h.01M22 12c0 5.5228-4.4772 10-10 10S2 17.5228 2 12 6.4772 2 12 2s10 4.4772 10 10"/>', 16)}<span>결제·환불·과정 완료·계정·보안·약관 변경·문의 답변은 항상 받아요</span></p>
     <h2 class="pf-sub">로그인</h2>
     ${S.app ? `<div class="st-nt st-q"><a class="st-qr st-lk" href="#settings/security"><div><b>보안설정</b><small>자동 로그인 · 패스키 · 비밀번호 변경</small></div>${I.right}</a></div>` : `<div class="st-nt st-q"><div class="st-qr"><div><b>이 기기에서 자동 로그인</b><small>${Q.auto ? stS('이 기기에서 로그인이 유지되고 있어요.', '마지막 사용 후 최대 30일까지예요.') : stS('켜면 이 기기에서 로그인이 유지돼요.', '마지막 사용 후 최대 30일까지예요.')}</small></div>${stSw('auto', '이 기기에서 자동 로그인', false, 'data-sta')}</div></div>`}`;   // 2026-12-30(사용자 지정): 「화면 · 테마」 구역 뺌 — 테마는 기본 라이트, 바꾸기는 다이렉트 네비 해 · 달 버튼만
