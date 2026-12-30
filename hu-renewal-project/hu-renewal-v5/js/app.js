@@ -450,7 +450,8 @@ const skSvg = (k, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24
 const skIcon = (k, box = 48, s = 24, cls = '') => `<span class="ski ${cls}" style="--c:${skColor(k)};--b:${box}px">${skSvg(k, s)}</span>`;   // 옅은 색 둥근 사각 칸 + 같은 색 선 아이콘
 /* 2026-12-30(추가 제안 · 사용자 지정): 콘텐츠 목록 카드 썸네일 오른쪽 위 하트 — 반투명 검정 원 + 흰 선 하트, 누르면 바로 관심 목록에 담김(흰색으로 채움) · 다시 누르면 뺌.
    지금은 콘텐츠 목록(#clist)에서만(card(…, { hrt: true })). 담기 · 빼기는 정보 패널 하트와 같은 data-save(S.saved) */
-const cdHrt = cd => { const on = S.auth && S.saved.has(cd); return `<button type="button" class="cd-hrt${on ? ' on' : ''}" data-save="${cd}" aria-pressed="${on}" aria-label="관심 목록${on ? '에서 빼기' : '에 담기'}">${I.like}</button>`; };
+const CD_HRT_IC = I.like.replace('<path ', '<path pathLength="1" ');   // 켤 때 하트 선을 그리는 움직임용(선 길이 = 1)
+const cdHrt = cd => { const on = S.auth && S.saved.has(cd); return `<button type="button" class="cd-hrt${on ? ' on' : ''}" data-save="${cd}" aria-pressed="${on}" aria-label="관심 목록${on ? '에서 빼기' : '에 담기'}">${CD_HRT_IC}</button>`; };
 const heartBtn = (key, on) => `<button class="hrt ${on ? 'on' : ''}" data-save="${esc(key)}" aria-label="저장">${I.heart}</button>`;
 const priceR = f => f.pr.t === 'free' ? '<span class="pr free">무료</span>' : f.pr.t === 'mem' ? '<span class="pr mem">멤버십</span>' : f.pr.off ? `<span class="pr sale"><s>${f.pr.was.toLocaleString()}</s><em>${f.pr.off}%</em><span>${f.pr.now.toLocaleString()}<small>원</small></span></span>` : `<span class="pr">${f.pr.now.toLocaleString()}<small>원</small></span>`;   // 53차: 무료만 보통 굵기, 멤버십 · 가격은 굵게. 92차: 할인이면 위에 줄 그은 정상가, 아래 줄에 빨간 할인율 + 할인가래 가격
 /* 2026-12-05(사용자 지정 · 정책서 콘텐츠 리스트 §4-5 · §7): 콘텐츠 카드 = 유형 5가지(과정 · 영상 · 아티클 · 카드뉴스 · 시리즈). 카드 칸 · 썸네일 16:9는 한 규격, 안쪽만 다름.
