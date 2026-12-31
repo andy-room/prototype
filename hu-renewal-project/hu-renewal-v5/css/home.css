@@ -653,10 +653,10 @@ body.dash-full .logout-row{border-top:0;display:flex;justify-content:flex-end}
 /* 왼쪽 메뉴 마우스 오버: 상자 없이 — 글자 색은 그대로, 아이콘만 진해지고 두꺼워지며 글자는 미디엄으로 */
 .lnb a:hover{background:none}
 .lnb a span{transition:font-weight .2s}
-.lnb a>svg,.lnb .ni .l{stroke-width:1px;transition:stroke-width .22s,color .22s}
-.lnb a:hover>svg{stroke-width:2px;color:var(--ink)}
+.lnb a>svg,.lnb .ni .l{stroke-width:var(--border-2);transition:color .22s}   /* 평소 선 1 → 2 = HDS 원본(2026-12-30 사용자 지정 「기본형이 너무 얇음」) */
+.lnb a:hover>svg{color:var(--ink)}
 .lnb a:hover span{font-weight:var(--font-medium)}
-.lnb a[data-dom]:hover .ni .l{color:var(--dc);stroke-width:2px}
+.lnb a[data-dom]:hover .ni .l{color:var(--dc)}
 .lnb a.on:hover span{font-weight:var(--font-bold)}
 .lnb a[data-dom].on{background:none}
 /* 로그인하면 생기는 맞춤 커리어 추천 구역 */
@@ -696,7 +696,7 @@ body.gx-big #view{padding:0 var(--spacing-16) var(--spacing-40)}
 .lnb .ni .f{opacity:0;transform:scale(.6)}
 .lnb a.on .ni .l{opacity:0;transform:scale(1.2)}
 .lnb a.on .ni .f{opacity:1;transform:none}
-.lnb a:hover .ni .l{stroke-width:2px;color:var(--ink)}
+.lnb a:hover .ni .l{color:var(--ink)}
 .lnb a[data-dom]:hover .ni .l{color:var(--dc)}
 /* 2026-12-14: 왼쪽 메뉴 아이콘 20 → 24(HDS 눈금 한 단계 위, 사용자 지정) — 평소(.l) · 고름(.f) 같은 크기, 고를 때 커지지 않게 */
 .lnb .ni svg{width:24px;height:24px}
@@ -8584,18 +8584,18 @@ body.inapp.has-ft .main{box-sizing:border-box;min-height:100dvh}
 
 /* 2026-12-30 공지 배너 자리(.tmb, 그리는 곳 = js/notice.js · 모양 = notice.css) — 위쪽 바 아래 고정, 높이 52 · 모바일은 두 줄이라 72. 화면 높이 · 붙는 자리는 --top으로 계산하므로 배너가 있을 때 .app 안 --top에 배너 높이를 더함 */
 .tmb{position:sticky;top:var(--top);z-index:29;display:flex;align-items:center;height:var(--tb);box-sizing:border-box;background:var(--fill);border-bottom:var(--border-1) solid var(--line);color:var(--ink)}
-.tmb a{flex:1;min-width:0;height:100%;display:flex;align-items:center;justify-content:center;gap:var(--spacing-2);padding-left:44px;font-size:var(--fs-s);font-weight:var(--font-medium);line-height:var(--lh-heading);letter-spacing:var(--tracking-tight);color:var(--ink)}
-.tmb a>svg{flex:none;width:16px;height:16px;color:var(--icon-solid)}
-.tmb button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--icon-solid);cursor:pointer}
-.tmb button svg{width:16px;height:16px}
-.tmb a:focus-visible,.tmb button:focus-visible{outline:2px solid var(--ink-bg);outline-offset:-4px}
-body.has-tb{--tb:52px;--top-tb:calc(var(--top) + var(--tb))}
+.tmb a{flex:1;min-width:0;height:100%;display:flex;align-items:center;justify-content:center;gap:var(--spacing-2);padding-left:var(--button-40);font-size:var(--fs-s);font-weight:var(--font-medium);line-height:var(--lh-heading);letter-spacing:var(--tracking-tight);color:var(--ink)}
+.tmb a>svg{flex:none;width:var(--icon-16);height:var(--icon-16);color:var(--icon-solid)}
+.tmb button{flex:none;display:grid;place-items:center;width:var(--button-40);height:var(--button-40);padding:0;border:0;background:none;color:var(--icon-solid);cursor:pointer}
+.tmb button svg{width:var(--icon-16);height:var(--icon-16)}
+.tmb a:focus-visible,.tmb button:focus-visible{outline:var(--border-2) solid var(--ink-bg);outline-offset:calc(var(--border-4) * -1)}
+body.has-tb{--tb:calc(var(--button-28) + var(--spacing-6) * 2);--top-tb:calc(var(--top) + var(--tb))}
 body.has-tb .app,body.has-tb .il,body.has-tb #pkDock{--top:var(--top-tb)}
 body.m-search .tmb{display:none}
 body.m-search.has-tb{--tb:0px}
 @media (max-width:1023px){ body.has-tb:not(.m-search) .top{top:var(--tb)} }   /* 콘텐츠 카테고리 알약이 배너 아래에 뜨게 */
 @media (max-width:767px){
-  body.has-tb:not(.m-search){--tb:72px}
+  body.has-tb:not(.m-search){--tb:var(--button-72)}
   .tmb{position:fixed;left:0;right:0;top:0}   /* 모바일은 페이지 전체가 스크롤 — 붙는 자리(sticky)가 화면 하나 높이에서 끝나 고정으로 */
   body.has-tb .app{margin-top:var(--tb)}
   body.has-tb.has-ft .main{min-height:calc(100dvh - var(--tb))}
