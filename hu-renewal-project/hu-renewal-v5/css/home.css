@@ -1340,6 +1340,7 @@ body.boot .top,body.boot .app{visibility:hidden}   /* 화면을 그리기 전 �
 .hp-h small{display:block;margin-top:var(--spacing-1);font-size:var(--fs-s);color:var(--typography-black-60);letter-spacing:var(--tracking-tight)}
 .hp-more{display:inline-flex;align-items:center;gap:var(--spacing-1);flex:none;font-size:var(--fs-s);color:var(--typography-black-60);white-space:nowrap;letter-spacing:var(--tracking-tight)}
 .hp-more:hover{color:var(--ink)}
+@media (min-width:768px){ .hp-more{align-self:flex-start;margin-top:calc(var(--spacing-2) * -1)} }   /* 2026-12-31(사용자 지정 「상단으로 더 붙이기」): 「서비스 소개」 = 카드 오른쪽 위(글자 위 여백이 오른쪽 여백 20과 같아 보이게 줄 높이만큼 4 올림). 모바일 = 아이콘만이라 그대로 가운데 */
 .hp-more svg{width:12px;height:12px}
 .hp-links{display:flex;flex-wrap:wrap;align-items:center;row-gap:var(--spacing-2);font-size:var(--fs-s);line-height:var(--lh-body);letter-spacing:var(--tracking-tight)}   /* 서비스 메뉴 = 글자 링크(각 페이지로), 가운데 점으로 구분 */
 .hp-links a{color:var(--typography-black-80);text-underline-offset:3px}
@@ -3399,45 +3400,114 @@ a.pf-cr.none:hover{color:var(--ink)}
   .pf-hint{display:block;margin:var(--spacing-1) 0 0;padding:0;border:0}
 }
 
-/* V5 4차(사용자 지정 2026-12-03) — 홈 프리미엄 과정: 쇼츠 비율(9:16) 세로 썸네일 + 위 큐레이션과 같은 가로 넘김(화살표 · 자석 정렬).
+/* V5 4차(사용자 지정 2026-12-03) — 홈 프리미엄 과정: 세로 썸네일(3:4 — 2026-12-30 사용자 지정, 전에는 9:16) + 위 큐레이션과 같은 가로 넘김(화살표 · 자석 정렬).
    썸네일 = 사용자가 준 글자 없는 세로 이미지(img/premium/<과정코드>.webp, 540×960) + 그 위 글자(시리즈명 · 제목)는 코드로 — 6장 모두 같은 모양. 아래 = 제목 · 분류 · 개강일, 마우스 오버 = 사진 딤 + 정보(분류 · 기간 · 강수 · 모집 · 개강 · 가격) */
-.pm .rail-track{--gap:12px;--n:2.3}
-@container (min-width:476px){ .pm .rail-track{--n:3.3} }
-@container (min-width:722px){ .pm .rail-track{--n:5} }
-@container (min-width:968px){ .pm .rail-track{--n:6} }
+.pm .rail-track{--gap:var(--spacing-6);--n:1.8}   /* 2026-12-30: 칸 수 · 바뀌는 폭 = 「12.15 개강 · 12.08까지 모집」이 잘리지 않는 카드 폭 기준 */
+@container (min-width:556px){ .pm .rail-track{--n:3.3} }
+@container (min-width:848px){ .pm .rail-track{--n:5} }
+@container (min-width:1020px){ .pm .rail-track{--n:6} }
 @container (min-width:1214px){ .pm .rail-track{--n:6} }   /* 6개 과정이 넓은 화면에서 한 줄에 꽉 차게 */
 .pv{min-width:0;cursor:pointer}
-.pv-th{position:relative;aspect-ratio:9/16;overflow:hidden;isolation:isolate;container-type:inline-size;border-radius:var(--radius-sm);background:var(--bg-ghost,#E9E9EC)}   /* 모서리 8 = 위 큐레이션 카드 썸네일과 같게 */
+.pv-th{position:relative;aspect-ratio:3/4;overflow:hidden;isolation:isolate;container-type:inline-size;border-radius:var(--radius-md);background:var(--bg-ghost,#E9E9EC)}   /* 모서리 12(2026-12-31 사용자 지정 「동일하지 않고 좀 더 크게」, 전에는 다른 카드와 같은 8) */
 .pv-th::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;box-shadow:inset 0 0 0 var(--border-1) rgba(0,0,0,.06);pointer-events:none}
 .pv-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,.9,.25,1),filter .3s}
 .pv-tt{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:var(--spacing-2);padding:var(--spacing-32) var(--spacing-6) var(--spacing-10) var(--spacing-8);color:var(--static-white);transition:opacity .2s;
-  background:linear-gradient(to top,rgba(10,10,14,.88) 0%,rgba(10,10,14,.6) 40%,rgba(10,10,14,0) 100%)}   /* 썸네일 위 글자(코드) — 아래 어둡게 깐 위에 시리즈명 · 제목, 좌 18 · 아래 20 = 오버 정보와 같은 자리 */
-.pv-tt span{font-size:var(--fs-s);font-weight:var(--font-medium);line-height:var(--lh-heading);color:rgba(255,255,255,.78);letter-spacing:var(--tracking-tight)}
-.pv-tt strong{font-size:clamp(18px,11.6cqw,24px);font-weight:var(--font-bold);line-height:var(--lh-heading);word-break:keep-all;text-shadow:0 1px 12px rgba(0,0,0,.25);letter-spacing:var(--tracking-tighter)}
-.pv.lt .pv-tt{color:var(--ink);background:linear-gradient(to top,rgba(255,255,255,.9) 0%,rgba(255,255,255,.55) 40%,rgba(255,255,255,0) 100%)}   /* 밝은 사진(lt) — 글자 검정 + 아래 흰 그라디언트(모양 · 자리는 같음) */
-.pv.lt .pv-tt span{color:var(--typography-black-60)}
+  background:linear-gradient(to top,rgba(10,10,14,.88) 0%,rgba(10,10,14,.7) 60%,rgba(10,10,14,0) 100%)}   /* 썸네일 위 글자(코드) — 아래 어둡게 깐 위에 제목 · 기간 · 일정 · 가격(2026-12-30 사용자 지정 「썸네일 아래 정보를 모두 썸네일 안으로 · 좌측정렬」) */
+.pv-tt strong{font-size:var(--text-20);font-weight:var(--font-semibold);line-height:var(--lh-heading);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 1px 12px rgba(0,0,0,.25);letter-spacing:var(--tracking-tighter)}   /* 목록도 홈과 같이 과정명 한 줄 · 세미볼드(2026-12-31, 전에는 최대 24 두 줄) */
+.pv.lt .pv-tt{color:var(--static-black);background:linear-gradient(to top,rgba(255,255,255,.92) 0%,rgba(255,255,255,.8) 60%,rgba(255,255,255,0) 100%)}   /* 밝은 사진(lt) — 글자 검정 + 아래 흰 그라디언트(모양 · 자리는 같음) */
 .pv.lt .pv-tt strong{text-shadow:none}
-.pv-bd{position:absolute;left:8px;top:8px;right:8px;z-index:3;display:flex;flex-wrap:wrap;gap:var(--spacing-2)}
-.pv-bd span{padding:var(--spacing-1) var(--spacing-4);border-radius:var(--radius-full);background:rgba(17,17,20,.72);color:var(--static-white);font-size:var(--fs-s);font-weight:var(--font-medium);line-height:var(--lh-body);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);letter-spacing:var(--tracking-tight)}   /* = HU+ '오늘의 콘텐츠' 알약 */
-.pv-bd .hot{background:var(--brand-hunet-red)}   /* 마감 임박 D-N */
-.pv-ov{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--spacing-3);padding:var(--spacing-6) var(--spacing-6) var(--spacing-10) var(--spacing-8);background:rgba(17,17,20,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--static-white);opacity:0;transition:opacity .22s}   /* 딤 + 배경 흐림(사용자 지정) — 사진 속 글자와 정보가 겹쳐도 읽히게 */
-.pv-ov>*{transform:translateY(6px);transition:transform .3s cubic-bezier(.22,.9,.25,1)}
-@media (hover:hover){ .pv:hover .pv-th img{transform:scale(1.05)} .pv:hover .pv-ov{opacity:1} .pv:hover .pv-ov>*{transform:none} .pv:hover .pv-tt{opacity:0} }   /* 마우스가 있는 기기만 — 터치 기기는 누르면 바로 상세로 */
-.pv-eb{font-size:var(--fs-s);font-weight:var(--font-medium);line-height:var(--lh-heading);color:rgba(255,255,255,.72);letter-spacing:var(--tracking-tight)}
-.pv-ot{font-size:var(--fs-l);font-weight:var(--font-bold);line-height:var(--lh-heading);word-break:keep-all;letter-spacing:var(--trk-l)}   /* 오버 때 강의명 */
-.pv-ds{margin:var(--spacing-2) 0 0;font-size:var(--fs-s);line-height:var(--lh-body);color:rgba(255,255,255,.86);word-break:keep-all;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;letter-spacing:var(--tracking-tight)}   /* 오버 때 간략 소개 — 최대 5줄 */
-.pv-sub{margin-top:var(--spacing-6);font-size:var(--fs-s);line-height:var(--lh-body);color:var(--typography-black-60);overflow:hidden;letter-spacing:var(--tracking-tight)}   /* 카드 아래(제목 없음 — 제목은 썸네일 안): 개강일 · 모집 마감 / 분류 · 학습 기간 · 총 강수 / 할인율 + 판매가 */
-.pv-sub b{font-weight:var(--font-medium);color:var(--ink)}
-.pv-row{display:flex;flex-wrap:wrap;margin-left:calc(var(--spacing-4) * -1)}   /* 칸이 좁으면 '12.08까지 모집'이 다음 줄로 — 줄 맨 앞의 가운뎃점은 왼쪽 밖으로 밀려 안 보임 */
-.pv-row>span{position:relative;padding-left:var(--spacing-4);white-space:nowrap}
-.pv-row>span::before{content:"·";position:absolute;left:3px;color:var(--typography-black-45)}
-.pv-sub2{font-size:var(--fs-s);line-height:var(--lh-body);color:var(--typography-black-60);overflow:hidden;letter-spacing:var(--tracking-tight)}
-.pv-price{display:flex;align-items:baseline;gap:var(--spacing-2);margin-top:var(--spacing-2);font-size:var(--fs-s);line-height:var(--lh-body);white-space:nowrap;letter-spacing:var(--tracking-tight)}   /* 가격 = 위 큐레이션 카드 가격과 같게(14 볼드, 원도 같은 굵기) */
-.pv-price em{font-style:normal;font-weight:var(--font-bold);color:var(--sale,#E5483D)}
-.pv-price b{font-weight:var(--font-bold);color:var(--ink)}
-.pv-price small{margin-left:1px;font-size:inherit;font-weight:inherit}
+.pv-bd{position:absolute;left:var(--spacing-6);top:var(--spacing-6);z-index:3;display:flex}
+/* 2026-12-31(사용자 지정 「왼쪽 상단에 붙어있는 파일 분할 느낌 · 레드 배경」): 썸네일 칩 = 왼쪽 위 모서리에 붙은 파일 탭 — 오른쪽 아래만 둥글고, 사진과 만나는 두 끝은 안쪽으로 둥글게 이어짐. 3열 카드(.p3-bd)와 같은 모양 */
+.p3-bd{position:relative;padding:var(--spacing-2) var(--spacing-6);border-radius:0 0 var(--radius-sm) 0;background:var(--brand-hunet-red);color:var(--static-white);font-size:var(--text-14);font-weight:var(--font-bold);line-height:var(--lh-body);letter-spacing:var(--tracking-14);white-space:nowrap}
+/* 모집 표시 = 겹치는 알약 둘(2026-12-31 사용자 지정, 전에는 왼쪽 위에 붙은 파일 탭) — 앞 빨강 「마감 D-N」(마감 7일 전부터) + 뒤 검정 바탕 · 흰 글씨 「모집 중」(검은 사진에서도 보이게 짙은 회색 선 1)이 spacing-6만큼 아래로 들어감. 마감 표시가 없는 카드는 「모집 중」 하나, 정원 마감 · 외부 과정은 없음 */
+.pv-bd span{padding:var(--spacing-1) var(--spacing-4);border-radius:var(--radius-full);background:var(--static-black);box-shadow:inset 0 0 0 var(--border-1) var(--color-gray-1200);color:var(--static-white);font-size:var(--text-14);font-weight:var(--font-bold);line-height:var(--lh-body);letter-spacing:var(--tracking-14);white-space:nowrap}
+.pv-bd .hot{position:relative;z-index:1;background:var(--brand-hunet-red);box-shadow:none}
+.pv-bd .hot+span{margin-left:calc(var(--spacing-6) * -1);padding-left:calc(var(--spacing-6) + var(--spacing-3))}
+.p3-bd::before,.p3-bd::after{content:"";position:absolute;width:var(--radius-sm);height:var(--radius-sm);background:radial-gradient(circle at 100% 100%,transparent var(--radius-sm),var(--brand-hunet-red) var(--radius-sm))}
+/* 외부 소개 페이지로 이동하는 카드(Executive 2개) = 오른쪽 위 이동 아이콘(2026-12-31 사용자 지정) — 밝은 사진에서도 보이게 옅은 어두운 동그라미 위 흰색. 누르는 자리는 카드 전체 */
+.pv-go{position:absolute;right:var(--spacing-6);top:var(--spacing-6);z-index:3;display:grid;place-items:center;width:var(--button-32);height:var(--button-32);border-radius:var(--radius-full);background:var(--bg-dim);color:var(--static-white);pointer-events:none}
+.pv-go svg{width:var(--icon-20);height:var(--icon-20)}
+@media (max-width:767px){ .pv-go{right:var(--spacing-4);top:var(--spacing-4);width:var(--button-28);height:var(--button-28)} .pv-go svg{width:var(--icon-16);height:var(--icon-16)} }
+.p3-bd::before{left:100%;top:0}
+.p3-bd::after{left:0;top:100%}
+@media (hover:hover){ .pv:hover .pv-th img{transform:scale(1.05)} }   /* 마우스가 있는 기기만 — 터치 기기는 누르면 바로 상세로 */
 .pv.full .pv-th img{filter:grayscale(.85) brightness(.82)}   /* 정원 마감 = 사진 흑백 · 글자 회색 */
-.pv.full .pv-sub b,.pv.full .pv-price b,.pv.full .pv-price em{color:var(--typography-black-45)}
+
+/* 2026-12-30(사용자 지정 「홈에 적용」): 홈 프리미엄 과정 = 큰 카드(왼쪽 · 가운데 버전) + 작은 카드(위치 · 폭 = app.js pmCar) */
+/* 정사각형 카드 가로 목록 + 아래 가운데 바(2026-12-31 사용자 지정) — 칸 수: PC 4(정보 패널로 좁아지면 3) · 태블릿 2 · 모바일 한 장 + 다음 장 살짝 */
+.pm .rail-track.pq{--gap:var(--spacing-6);--n:1.2}
+@container (min-width:556px){ .pm .rail-track.pq{--n:3} }
+@container (min-width:848px){ .pm .rail-track.pq{--n:4} }
+@media (min-width:768px) and (max-width:1023px){ .pm .rail-track.pq{--n:2} }   /* 태블릿 = 2열(2026-12-31 사용자 지정, 전에는 3) */
+@supports (width:round(down,1px,1px)){ .pm .rail-track.pq{grid-auto-columns:round(down,calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)),1px)} }   /* 카드 폭 = 정수(나눗셈 소수점 없음) */
+.pq .pv-th{aspect-ratio:1}
+.pq>.pv{scroll-snap-stop:always}   /* 손가락 · 트랙패드로 밀어도 한 칸씩 */
+.pm .pq .pv .pv-tt strong{font-size:var(--text-20)}   /* 한 눈금 올림(2026-12-31 사용자 지정, 18 → 20 · 좁은 카드 16 → 18) */
+@container (max-width:239px){ .pm .pq .pv .pv-tt strong{font-size:var(--text-18)} }
+.pm .pq.tw .pv .pv-tt strong{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.pq[aria-busy]{overflow:hidden}
+.sec.pm:has(.pq[aria-busy]) :is(.rail-nav,.pq-bar){visibility:hidden}
+.pq .pv.sk{cursor:default}
+.pq-bar{width:var(--spacing-48);height:var(--spacing-1);margin:var(--spacing-10) auto 0;border-radius:var(--radius-full);background:var(--line);overflow:hidden;pointer-events:none}
+.pq-bar[hidden]{display:none}
+.pq-bar i{display:block;width:calc(var(--w,1) * 100%);height:100%;border-radius:inherit;background:var(--ink-bg);transform:translateX(calc(var(--p,0) * (1 - var(--w,1)) / var(--w,1) * 100%))}
+.pmc{position:relative;column-gap:var(--spacing-6);margin-top:calc(var(--spacing-8) + var(--spacing-3));overflow:hidden;border-radius:var(--radius-md);touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.sec.pm>.sec-h:has(+.pmc){margin-bottom:0}
+@media (max-width:767px){ .pmc{padding:0 var(--spacing-8)} }   /* 큰 카드 옆으로 다음 카드가 보이는 폭 — 32 → 16(2026-12-31 사용자 지정, 큰 카드 더 크게) */
+.pmc.drag,.pmc.drag .pv{cursor:grabbing}
+.pmc .pv{position:absolute;left:0;top:0;height:100%;will-change:transform,width}
+.pmc .pv-th{height:100%;aspect-ratio:auto;container-type:normal}
+.pmc .pv-th img{will-change:transform;transition:transform .4s cubic-bezier(.4,0,.2,1)}   /* 마우스 오버 = 사진만 부드럽게 커졌다 돌아옴(2026-12-31 사용자 지정 「뚝딱거리지 말고 자연스럽게」 → 0.8초에서 「좀 더 빨리」 0.4초). 2026-12-31(사용자 지정): 가로형 이미지(16:9)를 카드에 꽉 채움 — 카드가 펼쳐지면 가운데를 기준으로 양옆이 드러남. 왼쪽에 깔던 바탕색 · 풀림은 없앰 */
+.pmc .pv:not(.full) .pv-th::before{content:"";position:absolute;inset:0;z-index:1;background:var(--bg-dim);opacity:calc(1 - var(--k,0));pointer-events:none}   /* 양쪽 작은 카드 = 사진 위에 옅은 딤, 글자는 딤 위(2026-12-30 사용자 지정) — 가운데로 오면서 걷힘 */
+.pmc .pv-tt{right:auto;box-sizing:border-box;width:calc(var(--bw) + var(--spacing-16) * var(--k,0));background:none}
+.pmc .pv-th>.pv-tt::before{content:"";position:absolute;inset:0 auto 0 0;z-index:-1;width:var(--cw);background:linear-gradient(to top,rgba(10,10,14,.88) 0%,rgba(10,10,14,.7) 60%,rgba(10,10,14,0) 100%)}   /* 글자 뒤 어두운 그라디언트 = 카드 폭 전체(--cw), 큰 카드에도 */
+.pmc .pv.lt .pv-tt{background:none}
+.pmc .pv.lt .pv-th>.pv-tt::before{background:linear-gradient(to top,rgba(255,255,255,.92) 0%,rgba(255,255,255,.8) 60%,rgba(255,255,255,0) 100%)}
+.pmc .pv-tt strong{font-size:calc(var(--text-16) + (var(--text-24) - var(--text-16)) * var(--k,0));font-weight:var(--font-semibold);max-width:calc(100% + (var(--aw) - var(--bw) - var(--spacing-16)) * var(--k,0));width:max-content;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}   /* 작은 카드 16 · 큰 카드 24(같은 날 「펼쳐질 때 한 눈금 키우기」, 전에는 20) · 세미볼드 · 늘 한 줄(2026-12-31 사용자 지정) — 큰 카드는 카드 폭까지 쓰고, 넘치면 말줄임 */
+@media (max-width:767px){ .pmc .pv-tt strong{font-size:calc(var(--text-16) + (var(--text-20) - var(--text-16)) * var(--k,0))} }   /* 모바일 큰 카드 = 한 눈금 아래 20(2026-12-31 사용자 지정, 18 → 20) */
+.pv-th.noimg{background:var(--pb,var(--static-black))}   /* 이미지를 받지 못함 = 과정 바탕색(깨진 그림 표시 없음) */
+.pmc.fit{touch-action:auto}
+.pmc.tw .pv-tt strong{width:auto;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}   /* 긴 과정명 두 줄 — 다이렉트 네비 비교용 */
+/* 불러오는 중(2026-12-31): 카드 자리 그대로 회색 면 + 글자 자리 막대 셋 */
+.pmc .pv.sk{cursor:default}
+.pv.sk .pv-th{background:var(--color-gray-400)}
+.pmc .pv.sk .pv-th::before,.pmc .pv.sk .pv-th>.pv-tt::before{content:none}
+.pv.sk i{width:100%;height:var(--spacing-8);border-radius:var(--radius-sm);background:var(--color-gray-200);animation:pvSk 1.2s ease-in-out infinite alternate}
+.pv.sk i:first-child{height:var(--spacing-10)}
+.pv.sk i:last-child{width:60%}
+@keyframes pvSk{to{opacity:.4}}
+@media (prefers-reduced-motion:reduce){ .pv.sk i{animation:none} }
+.pmc.nar .pv-tt{padding:var(--spacing-16) var(--spacing-4) var(--spacing-6) var(--spacing-6)}
+.pmc.nar2 .pv-wh{flex-direction:column;align-items:flex-start;gap:0}
+.pmc.nar2 .pv-wh .ms{display:none}
+.pmc.nar2 .pv-wh span~span{margin-top:calc(var(--spacing-1) * -1)}
+
+/* 2026-12-30(사용자 지정 「이런 형태로 3열」): 홈 프리미엄 3열 안 — PC 셋 · 태블릿 둘 · 모바일 하나와 다음 카드 살짝, 나머지는 화살표로 넘김 */
+.pm .rail-track.p3-r{--gap:var(--spacing-8);--n:1.2;isolation:isolate;padding-bottom:var(--spacing-3)}
+@media (min-width:768px){ .pm .rail-track.p3-r{--n:2} }
+@media (min-width:1024px){ .pm .rail-track.p3-r{--n:3} }   /* PC = 셋 · 태블릿 = 둘이 딱 맞게, 나머지는 화살표(다음 카드 살짝 보이기 없음, 2026-12-30 사용자 지정) */
+.p3{display:flex;flex-direction:column;min-width:0;position:relative;cursor:pointer}   /* 큰 콘텐츠 카드처럼 썸네일 + 글만 — 테두리 · 패딩 · 바탕 없음(2026-12-30 사용자 지정) */
+.p3::before{content:"";position:absolute;inset:calc(var(--spacing-3) * -1);z-index:-1;border-radius:var(--radius-sm);transition:background .2s}
+.p3-th{position:relative;container-type:inline-size;aspect-ratio:16/9;overflow:hidden;border-radius:var(--radius-md);background:var(--pb);color:var(--static-white)}
+.p3.lt .p3-th{color:var(--static-black)}
+.p3-th::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--border-1) rgba(0,0,0,.06);pointer-events:none}
+.p3-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (hover:hover){ .p3:hover::before{background:var(--nf6f6f8)} }   /* 오버 = 콘텐츠 카드(.card)와 같은 옅은 회색 바탕이 카드 바깥 6까지, 사진 확대 없음 */
+.p3:active::before{background:var(--nf6f6f8)}
+.p3.full .p3-th img{opacity:.5}
+.p3-cp::before{content:"";position:absolute;inset:calc(var(--spacing-16) * -1) calc(var(--spacing-8) * -1) calc(var(--spacing-8) * -1);z-index:-1;background:linear-gradient(to top,rgba(10,10,14,.88) 0%,rgba(10,10,14,.7) 60%,rgba(10,10,14,0) 100%)}   /* 문구 뒤 = 아래에서 위로 어둡게 */
+.p3.lt .p3-cp::before{background:linear-gradient(to top,rgba(255,255,255,.92) 0%,rgba(255,255,255,.8) 60%,rgba(255,255,255,0) 100%)}
+.p3-cp{isolation:isolate;position:absolute;left:var(--spacing-8);right:var(--spacing-8);bottom:var(--spacing-8);display:flex;flex-direction:column;gap:var(--spacing-2)}
+.p3-cp span{font-size:var(--text-16);line-height:var(--lh-heading);letter-spacing:var(--tracking-16)}
+.p3-cp b{font-size:var(--text-28);font-weight:var(--font-semibold);line-height:var(--lh-heading);letter-spacing:var(--tracking-28);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}   /* 늘 한 줄. 과정명 = 썸네일 안에만, 28(2026-12-30 사용자 지정 「과정명 키우기」 — 글자 크기 예외) · 세미볼드(2026-12-31 사용자 지정, 전에는 볼드). 위 보조 글만 14 → 16(같은 날 「제목 위 보조 텍스트만 한 눈금」) */
+.p3-bd{position:absolute;left:0;top:0;z-index:1}   /* 모양 = 위 .p3-bd(파일 탭) */
+.p3-b{display:flex;flex:1;flex-direction:column;gap:var(--spacing-2);padding:var(--spacing-6) var(--spacing-2) 0}
+.p3-b p{margin:0;font-size:var(--text-14);line-height:var(--lh-body);letter-spacing:var(--tracking-14);color:var(--typography-black-60)}
+.p3-b .p3-pr{font-size:var(--text-20);font-weight:var(--font-bold);line-height:var(--lh-heading);letter-spacing:var(--tracking-20);color:var(--ink)}
+.p3-pr em{margin-right:var(--spacing-2);font-style:normal;color:var(--sale)}
+
+@container (max-width:300px){ .p3-cp{left:var(--spacing-6);bottom:var(--spacing-6);gap:var(--spacing-1)} .p3-cp b{font-size:var(--text-24);letter-spacing:var(--tracking-24)} }   /* 좁은 카드(1024 · 모바일) = 배지와 문구가 붙지 않게 */
+@media (max-width:767px){ .p3-cp b{font-size:var(--text-20);letter-spacing:var(--tracking-20)} }   /* 모바일 과정명 24 → 20(2026-12-31 사용자 지정) */
 
 /* ---------- 마이클래스 프로필 — 이름 옆 펜 없앰, 프로필 줄 오른쪽 끝 아이콘(기본 정보 · 설정) · 읽지 않은 알림 칸(사용자 지정 2026-12-03) ---------- */
 .prof-t{align-self:stretch}
@@ -4085,36 +4155,67 @@ html[data-ac]{--key:var(--ac);--key-text:var(--ac-text)}
   .msg>.nl-h:first-child{margin-top:0}
 }
 /* 프리미엄 화면 목록 = 홈 '프리미엄 과정' 세로 카드(.pv)를 격자로(사용자 지정 2026-12-05) — 넓은 화면 6열, 좁으면 칸 폭 180 이상으로 줄여 감 */
-.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--spacing-16) var(--spacing-6);margin-top:var(--spacing-10)}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--spacing-6);margin-top:var(--spacing-10)}   /* 아래 정보가 썸네일 안으로 들어가 줄 간격 = 칸 간격 */
 @media (max-width:767px){ .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .pv.on .pv-th{box-shadow:0 0 0 2px var(--ink-bg)}   /* 프리미엄 화면: 정보 패널로 연 카드 */
-/* 프리미엄 카드 아래 정보 = 콘텐츠 카드 아래 정보와 같은 부품 크기(사용자 지정 2026-12-05 — 프론트에서 같은 값을 쓰게):
-   썸네일 아래 12 · 좌우 안쪽 10(.card .cb) / 정보 줄 = 14 · 60% 회색 · 줄높이 25.6 · 숫자 글꼴 · 가운뎃점(.card .mt · .ms) / 가격 = 14 볼드 · 할인율 빨강(--sale) · 원가 취소선 숨김(.card .pr.sale) — 정보 줄 왼쪽 · 가격 오른쪽, 좁으면 가격이 다음 줄 오른쪽 */
-.pv-cb{padding:var(--spacing-6) var(--spacing-4) 0}
-.pv-mt{display:flex;align-items:center;gap:var(--spacing-1);min-width:0;margin:0;font-family:var(--font-number);font-size:var(--fs-s);line-height:calc(var(--text-16) * var(--lh-body));color:var(--typography-black-60);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:var(--tracking-tight)}
+/* 프리미엄 카드 정보 = 썸네일 안 제목 아래, 왼쪽 정렬(2026-12-30 사용자 지정) — 기간 · 강수 / 개강 · 모집 / 가격. 글자색 = 썸네일 글자색(어두운 사진 흰색 · 밝은 사진 검정), 할인율만 빨강 */
+.pv-mt{display:flex;align-items:center;gap:var(--spacing-1);min-width:0;margin:0;font-family:var(--font-number);font-size:var(--fs-s);line-height:var(--lh-heading);white-space:nowrap;letter-spacing:var(--tracking-tight)}
+.pv-mt+.pv-mt{margin-top:calc(var(--spacing-1) * -1)}   /* 정보 글 줄 간격 줄임(2026-12-31 사용자 지정 「제목 외 정보 행간 줄이기」) = HDS에서 가장 좁은 행간 1.4에서 줄 사이만 spacing-1(2)만큼 더 붙임 */
+.pv-mt{color:var(--color-gray-700)}   /* 제목 아래 정보 글 = 회색(2026-12-31 사용자 지정 「좀 더 그레이로」, 전에는 흰색). 가격은 흰색 그대로 */
+.pv.lt .pv-mt{color:var(--color-gray-1100)}
 .pv-mt b{font-weight:var(--font-normal)}
-.pv-mt>b:first-child{color:var(--ink)}   /* 개강일만 검정 */
-.pv-mt .ms{margin:0 -1px;color:var(--typography-black-45)}
-.pv-cf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--spacing-2) var(--spacing-3)}
-.pv-cf .pv-mt{flex:0 0 auto}
-.pv-pr{display:flex;align-items:baseline;gap:var(--spacing-2);margin-left:auto;font-size:var(--fs-s);font-weight:var(--font-bold);line-height:calc(var(--text-16) * var(--lh-body));color:var(--ink);white-space:nowrap;letter-spacing:var(--tracking-tight)}
-.pv-pr s{display:none}
+.pv-mt .ms{margin:0 -1px}
+.pv-pr{display:flex;align-items:baseline;gap:var(--spacing-2);margin:0;font-size:var(--fs-s);font-weight:var(--font-bold);line-height:var(--lh-heading);white-space:nowrap;letter-spacing:var(--tracking-tight)}
+.pv-mt+.pv-pr{margin-top:var(--spacing-4)}   /* 부가정보 ↔ 가격 간격 0 → 8(2026-12-31 사용자 지정) */
 .pv-pr em{font-style:normal;font-weight:var(--font-bold);color:var(--sale,#E5483D)}
 .pv-pr small{margin-left:1px;font-size:inherit;font-weight:inherit;color:inherit}
-.pv.full .pv-mt>b:first-child,.pv.full .pv-pr,.pv.full .pv-pr em{color:var(--typography-black-45)}
-/* 프리미엄 화면 격자 = 가로를 꽉 채우고 한 줄 최대 6개(사용자 지정 2026-12-05) — 썸네일 9:16 그대로, 썸네일 안 제목은 썸네일 폭에 비례(11.6cqw, 18~24) */
+@container (max-width:172px){ .pv-tt{padding:var(--spacing-16) var(--spacing-4) var(--spacing-6) var(--spacing-6)} }   /* 좁은 썸네일(모바일 2열 등) = 여백 · 줄 간격을 줄여 사진을 덜 가림 */
+@container (max-width:163px){ .pv-wh{flex-direction:column;align-items:flex-start;gap:0} .pv-wh .ms{display:none} .pv-wh span~span{margin-top:calc(var(--spacing-1) * -1)} }   /* 더 좁으면(폭 360) 개강 · 모집을 두 줄로(잘리지 않게) */
+/* 프리미엄 화면 격자 = 가로를 꽉 채우고 한 줄 최대 6개(사용자 지정 2026-12-05) — 썸네일 3:4(2026-12-30, 전에는 9:16), 썸네일 안 제목은 썸네일 폭에 비례(11.6cqw, 18~24) */
 .pv-grid{grid-template-columns:repeat(auto-fill,minmax(max(180px,calc((100% - 5 * 12px) / 6)),1fr))}
 @media (max-width:767px){ .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }   /* 2026-12-09(사용자 지정): 모바일 프리미엄 목록 = 2열(한 줄 2개) — 위 최소 180 때문에 1열이던 것 */
 .pv-sort svg{width:16px;height:16px;margin-right:var(--spacing-1)}
 /* 정원 마감 카드 = 콘텐츠 '학습 완료' 카드와 같은 딤(사용자 지정 2026-12-05 — 전에는 사진 흑백 · 어둡게 + 아래 글자 회색):
    썸네일 위 검은 막 35%, 마우스를 올리면 15%(다크 톤 45%). 막은 사진 · 썸네일 안 제목 위, 배지 · 오버 소개 아래. 아래 정보 글자는 다른 카드와 같은 색 */
+/* 프리미엄 전체보기 = 정사각형 썸네일 + 그 아래 정보, PC 4열(홈과 같음) → 태블릿 2열 → 모바일 1열(2026-12-31 사용자 지정, 전에는 16:9 3 · 2 · 1열에 정보가 썸네일 안). 위아래 간격 = 32(모바일 24), 좌우 12 */
+.pv-grid.pv-sq{--n:1;grid-template-columns:repeat(var(--n),minmax(0,1fr));row-gap:var(--spacing-12)}
+@media (min-width:768px){ .pv-grid.pv-sq{--n:2;row-gap:var(--spacing-16)} }
+@media (min-width:1024px){ .pv-grid.pv-sq{--n:4} }
+@supports (width:round(down,1px,1px)){ .pv-grid.pv-sq{grid-template-columns:repeat(var(--n),round(down,calc((100% - (var(--n) - 1) * var(--spacing-6)) / var(--n)),1px))} }   /* 칸 폭 = 정수 */
+.pv-sq>.pv{container-type:inline-size}
+.pv-sq .pv-th{aspect-ratio:1}
+.pv-sq .pv>.pv-tt,.pv-sq .pv.lt>.pv-tt{position:static;padding:var(--spacing-6) 0 0;background:none;color:var(--typography-black-100)}
+.pv-sq .pv>.pv-tt strong{font-size:var(--text-16);text-shadow:none;overflow:visible;white-space:normal;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere}   /* 과정명 = 말줄임 없이 모두(2026-12-31 사용자 지정) */
+.pv-sq .pv .pv-mt{color:var(--typography-black-60)}
+/* 정보 네 줄(과정명 · 기간 · 일정 · 가격) 간격 = 콘텐츠 카드와 같음(2026-12-31 사용자 지정, 홈 정사각형 카드도) — 과정명 행간 1.4, 나머지 1.6, 줄 사이 모두 spacing-1(2) */
+:is(.pq,.pv-sq) .pv .pv-tt{gap:var(--spacing-1)}
+:is(.pq,.pv-sq) .pv :is(.pv-mt,.pv-pr){line-height:var(--lh-body)}
+:is(.pq,.pv-sq) .pv :is(.pv-mt+.pv-mt,.pv-mt+.pv-pr){margin-top:var(--spacing-1)}
+@container (max-width:163px){ :is(.pq,.pv-sq) .pv .pv-wh{gap:var(--spacing-1)} :is(.pq,.pv-sq) .pv .pv-wh span~span{margin-top:0} }
+/* 전체보기 등장 = 카드가 위 줄부터 한 줄씩 올라오며 나타남(2026-12-31 사용자 지정) — 화면에 들어올 때 한 번. --r = 줄 번호(모바일 1열 · 태블릿 2열 · PC 4열), 움직임 줄이기 설정이면 바로 보임 */
+@keyframes pvRise{from{opacity:0;transform:translateY(var(--spacing-16))}}
+@media (prefers-reduced-motion:no-preference){
+  .pv-sq>.pv{animation:pvRise .5s cubic-bezier(.22,.9,.25,1) calc(var(--r,0) * .15s) backwards}
+}
+@media (max-width:767px){ .pv-sq>:nth-child(n+2){--r:1} .pv-sq>:nth-child(n+3){--r:2} .pv-sq>:nth-child(n+4){--r:3} }
+@media (min-width:768px) and (max-width:1023px){ .pv-sq>:nth-child(n+3){--r:1} .pv-sq>:nth-child(n+5){--r:2} .pv-sq>:nth-child(n+7){--r:3} }
+@media (min-width:1024px){ .pv-sq>:nth-child(n+5){--r:1} .pv-sq>:nth-child(n+9){--r:2} .pv-sq>:nth-child(n+13){--r:3} }
+.pv-sq.still>.pv{animation:none}
+/* 프리미엄 카드 ↔ 크게 보기 전환(2026-12-31 사용자 지정, app.js pmRoute) — 썸네일이 가운데를 기준으로 커지고 줄어듦. 두 이미지는 상자 비율이 같을 때만 겹쳐 바뀜(갈 때 = 처음, 올 때 = 끝)이라 그림이 두 겹으로 보이지 않음 */
+@keyframes pmRise{from{opacity:0;transform:translateY(var(--spacing-16))}}
+[data-pmv]::view-transition-old(root),[data-pmv]::view-transition-new(root){animation-duration:.3s}
+::view-transition-group(pm-hero){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,.9,.25,1)}
+::view-transition-image-pair(pm-hero){overflow:clip;border-radius:var(--radius-xl)}
+::view-transition-old(pm-hero),::view-transition-new(pm-hero){width:100%;height:100%;object-fit:cover}
+[data-pmv='in']::view-transition-old(pm-hero),[data-pmv='in']::view-transition-new(pm-hero){animation-duration:.15s}
+[data-pmv='out']::view-transition-old(pm-hero),[data-pmv='out']::view-transition-new(pm-hero){animation-duration:.15s;animation-delay:.35s}
+::view-transition-old(pm-txt),::view-transition-old(pm-bd),::view-transition-old(pm-cap),::view-transition-old(pm-info){animation-duration:.15s}
+::view-transition-new(pm-txt),::view-transition-new(pm-bd),::view-transition-new(pm-cap){animation-duration:.2s;animation-delay:.3s}
+::view-transition-new(pm-info){animation:pmRise .4s cubic-bezier(.22,.9,.25,1) .15s both}
 .pv.full .pv-th img{filter:none}
 .pv.full .pv-th::before{content:"";position:absolute;inset:0;z-index:2;background:rgba(0,0,0,.35);pointer-events:none;transition:background .2s}
 .pv.full:hover .pv-th::before{background:rgba(0,0,0,.15)}
 [data-theme='dark'] .pv.full .pv-th::before{background:rgba(0,0,0,.45)}
-.pv.full .pv-mt>b:first-child{color:var(--ink)}
-.pv.full .pv-pr{color:var(--ink)}
-.pv.full .pv-pr em{color:var(--sale,#E5483D)}
 /* 콘텐츠 상세 필터 = A안 표 형태(사용자 지정 2026-12-05): 폭 880 · 왼쪽 축 이름 열 120 + 오른쪽 옵션 줄, 줄 사이 옅은 선.
    옵션 = 고스트 버튼 16px — 평소 테두리 · 면 없음(회색 글자), 마우스를 올리면 옅은 면만(✕ 자리 없음), 고르면 면 + 검정 굵게 + 그때 ✕가 글자 뒤에 붙음. 사이트 톤이면 톤 색 */
 .flt{width:min(880px,100%)}
@@ -4804,7 +4905,6 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .pm-tt span{font-size:var(--text-14);color:rgba(255,255,255,.8);letter-spacing:var(--tracking-tight)}
 .pm-tt strong{font-size:var(--text-20);font-weight:var(--font-bold);line-height:var(--lh-heading);word-break:keep-all;letter-spacing:var(--tracking-tighter)}
 .pm-media.dim::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
-.pm-dim{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);padding:var(--spacing-2) var(--spacing-6);border-radius:var(--radius-full);background:#fff;color:var(--ink);font-size:var(--text-14);font-weight:var(--font-bold);letter-spacing:var(--tracking-tight)}
 .pm-bd{display:inline-flex;align-items:center;height:26px;padding:0 var(--spacing-4);border-radius:var(--radius-sm);background:var(--bg-surface);font-size:var(--text-14);color:var(--typography-black-80);letter-spacing:var(--tracking-tight)}
 .pm-bd.hot{background:var(--brand-hunet-red,#E5483D);color:var(--static-white);font-weight:var(--font-medium)}
 .pm-bd.end{background:var(--ink-bg);color:var(--on-ink);font-weight:var(--font-medium)}
@@ -4994,7 +5094,6 @@ html[data-ac] .fo.on .fo-x{color:var(--ac-text)}
 .dtp>.pm-media.dtp-pm .pm-tt{padding:120px var(--spacing-20) var(--spacing-16);gap:var(--spacing-3)}
 .dtp>.pm-media.dtp-pm .pm-tt span{font-size:var(--text-16);letter-spacing:var(--tracking-tight)}
 .dtp>.pm-media.dtp-pm .pm-tt strong{font-size:var(--text-24);letter-spacing:var(--tracking-tighter)}
-.dtp>.pm-media.dtp-pm .pm-dim{font-size:var(--text-20);letter-spacing:var(--tracking-tighter)}
 .dtp .dtp-pmi>.pk-act{margin:var(--spacing-12) 0 0}
 .dtp .dtp-pmi>.pk-act .btn{flex:0 0 auto}
 .dtp .dtp-pmi>.pk-act .btn:not(.hb){flex:1 1 auto}
@@ -5426,7 +5525,7 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .lv2-cr .cr-ic svg{width:20px;height:20px}
   .fd-sk-h h3,.pk-gr b,.skc-pt,.fd-dh>b,.flt-h b,.gi-tx h2,.gc-h h2,.pm-tt strong,.mb-ttl{font-size:var(--text-16);letter-spacing:var(--tracking-tight)}
   .crl-n{font-size:var(--text-16);letter-spacing:var(--tracking-tight)}
-  .pv-tt strong{font-size:clamp(16px,11.6cqw,18px);letter-spacing:var(--tracking-tight)}
+  .pv:not(.pmc *) .pv-tt strong{font-size:var(--text-16);letter-spacing:var(--tracking-tight)}
   .dtp-hs .pk-t{font-size:var(--text-18);letter-spacing:var(--tracking-tight)}
   .dtp .dtp-box>.lbl,.dtp .dtp-recs>.lbl,.dtp .dtp-box .lbl-r>span:first-child,.dtp .dtp-box .cmt-epb{font-size:var(--text-16);letter-spacing:var(--tracking-tight)}
   .dtp .pk-prof b,.dtp .bk-tx b{font-size:var(--text-16);letter-spacing:var(--tracking-tight)}
@@ -5543,12 +5642,6 @@ html[data-ac][data-theme='dark']{--ac-tint:color-mix(in srgb,var(--ac) 20%,#1B1C
   .sec.forme:not(.pop) .fm-box .card{padding:0}
   .sec.forme:not(.pop) .fm-box .card .cb{padding:var(--spacing-6) 0 0}
   .sec.forme:not(.pop) .fm-box .rail-track{--gap:16px}   /* 카드 안 여백이 빠진 만큼 카드 사이 = 모바일 16 */
-}
-/* ⑤ 프리미엄 과정 카드(모바일 · 태블릿 세로): 가격 · 할인 = 왼쪽 정렬(정보 아래 한 줄), 개강 · 정보 · 가격 줄 사이 붙임(25.6 → 20) */
-@media (max-width:1023px){
-  .pv-cf{flex-direction:column;align-items:flex-start;gap:0}
-  .pv-mt,.pv-pr{line-height:20px}
-  .pv-pr{margin-left:0;margin-top:var(--spacing-1)}
 }
 /* 2026-12-07(사용자 지정 — 모바일 3차) */
 /* ① 모바일 콘텐츠 목록 = 1열(전에는 2열), 카드 안은 PC 모양 그대로 — 제목(16 · 두 줄) 아래 한 줄에 시간 · 차시(왼쪽) ↔ 가격 · 멤버십 전용(오른쪽).
@@ -6854,7 +6947,8 @@ body.cnfs-on{overflow:hidden}
 .fnd .ft-fj>.fo .fo-x{flex:none;margin-left:auto}
 /* ③ 모바일 프리미엄 썸네일 위 칩(온라인 · 온·오프 · 마감 임박 D-N) 글자 14 → 12(사용자 지정 예외) · 안쪽 여백도 한 단계 줄임 */
 @media (max-width:767px){
-  .pv-bd span{padding:var(--spacing-1) var(--spacing-3);font-size:var(--text-12);letter-spacing:var(--tracking-12)}
+  .pv-bd{left:var(--spacing-4);top:var(--spacing-4)}
+  .pv-bd span{padding:var(--spacing-1) var(--spacing-4);font-size:var(--text-12);letter-spacing:var(--tracking-12)}
 }
 /* ④ 모바일 카드뉴스 전체 보기: 카드 안 양끝 넘김 화살표 = 처음 1.5초만 보이고 사라짐, 카드를 누르면 보이기 · 다시 누르면 숨기기(.cnfs-ui — cnFsOpen) */
 @media (max-width:767px){
